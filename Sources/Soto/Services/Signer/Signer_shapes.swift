@@ -102,7 +102,7 @@ extension Signer {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -183,7 +183,7 @@ extension Signer {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -220,7 +220,7 @@ extension Signer {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -615,7 +615,7 @@ extension Signer {
         }
     }
 
-    public struct InternalServiceErrorException: AWSErrorShape {
+    public struct InternalServiceErrorException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -923,7 +923,7 @@ extension Signer {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1098,7 +1098,7 @@ extension Signer {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1254,7 +1254,7 @@ extension Signer {
         }
     }
 
-    public struct ServiceLimitExceededException: AWSErrorShape {
+    public struct ServiceLimitExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1784,7 +1784,7 @@ extension Signer {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1797,7 +1797,7 @@ extension Signer {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1846,7 +1846,7 @@ extension Signer {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

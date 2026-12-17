@@ -28,7 +28,7 @@ import Foundation
 
 /// Service object for interacting with AWS Lambda service.
 ///
-/// Lambda  Overview  Lambda is a compute service that lets you run code without provisioning or managing servers. Lambda runs your code on a high-availability compute infrastructure and performs all of the administration of the compute resources, including server and operating system maintenance, capacity provisioning and automatic scaling, code monitoring and logging. With Lambda, you can run code for virtually any type of application or backend service. For more information about the Lambda service, see What is Lambda in the Lambda Developer Guide. The Lambda API Reference provides information about each of the API methods, including details about the parameters in each API request and response.   You can use Software Development Kits (SDKs), Integrated Development Environment (IDE) Toolkits, and command line tools to access the API. For installation instructions, see Tools for Amazon Web Services.  For a list of Region-specific endpoints that Lambda supports, see Lambda endpoints and quotas  in the Amazon Web Services General Reference..  When making the API calls, you will need to authenticate your request by providing a signature. Lambda supports signature version 4. For more information, see Signature Version 4 signing process in the Amazon Web Services General Reference..   CA certificates  Because Amazon Web Services SDKs use the CA certificates from your computer, changes to the certificates on the Amazon Web Services servers can cause connection failures when you attempt to use an SDK. You can prevent these failures by keeping your computer's CA certificates and operating system up-to-date. If you encounter this issue in a corporate environment and do not manage your own computer, you might need to ask an administrator to assist with the update process. The following list shows minimum operating system and Java versions:   Microsoft Windows versions that have updates from January 2005 or later installed contain at least one of the required CAs in their trust list.    Mac OS X 10.4 with Java for Mac OS X 10.4 Release 5 (February 2007), Mac OS X 10.5 (October 2007), and later versions contain at least one of the required CAs in their trust list.    Red Hat Enterprise Linux 5 (March 2007), 6, and 7 and CentOS 5, 6, and 7 all contain at least one of the required CAs in their default trusted CA list.    Java 1.4.2_12 (May 2006), 5 Update 2 (March 2005), and all later versions, including Java 6 (December 2006), 7, and 8, contain at least one of the required CAs in their default trusted CA list.    When accessing the Lambda management console or Lambda API endpoints, whether through browsers or programmatically, you will need to ensure your client machines support any of the following CAs:    Amazon Root CA 1   Starfield Services Root Certificate Authority - G2   Starfield Class 2 Certification Authority   Root certificates from the first two authorities are available from Amazon trust services, but keeping your computer up-to-date is the more straightforward solution. To learn more about ACM-provided certificates, see Amazon Web Services Certificate Manager FAQs.
+/// Lambda  Overview  Lambda is a compute service that lets you run code without provisioning or managing servers. Lambda runs your code on a high-availability compute infrastructure and performs all of the administration of the compute resources, including server and operating system maintenance, capacity provisioning and automatic scaling, code monitoring and logging. With Lambda, you can run code for virtually any type of application or backend service. For more information about the Lambda service, see What is Lambda in the Lambda Developer Guide. Lambda Event Functions, previously known as Lambda functions, run your code in response to events and API calls. In the Lambda API, the Amazon Web Services SDKs, and the CLI, Event Functions are still called functions, for example in CreateFunction and Invoke. You don't need to change any existing code. The Lambda API Reference provides information about each of the API methods for Lambda Event Functions, including details about the parameters in each API request and response.  You can use Software Development Kits (SDKs), Integrated Development Environment (IDE) Toolkits, and command line tools to access the API. For installation instructions, see Tools for Amazon Web Services.  For a list of Region-specific endpoints that Lambda supports, see Lambda endpoints and quotas  in the Amazon Web Services General Reference..  When making the API calls, you will need to authenticate your request by providing a signature. Lambda supports signature version 4. For more information, see Signature Version 4 signing process in the Amazon Web Services General Reference..   CA certificates  Because Amazon Web Services SDKs use the CA certificates from your computer, changes to the certificates on the Amazon Web Services servers can cause connection failures when you attempt to use an SDK. You can prevent these failures by keeping your computer's CA certificates and operating system up-to-date. If you encounter this issue in a corporate environment and do not manage your own computer, you might need to ask an administrator to assist with the update process. The following list shows minimum operating system and Java versions:   Microsoft Windows versions that have updates from January 2005 or later installed contain at least one of the required CAs in their trust list.    Mac OS X 10.4 with Java for Mac OS X 10.4 Release 5 (February 2007), Mac OS X 10.5 (October 2007), and later versions contain at least one of the required CAs in their trust list.    Red Hat Enterprise Linux 5 (March 2007), 6, and 7 and CentOS 5, 6, and 7 all contain at least one of the required CAs in their default trusted CA list.    Java 1.4.2_12 (May 2006), 5 Update 2 (March 2005), and all later versions, including Java 6 (December 2006), 7, and 8, contain at least one of the required CAs in their default trusted CA list.    When accessing the Lambda management console or Lambda API endpoints, whether through browsers or programmatically, you will need to ensure your client machines support any of the following CAs:    Amazon Root CA 1   Starfield Services Root Certificate Authority - G2   Starfield Class 2 Certification Authority   Root certificates from the first two authorities are available from Amazon trust services, but keeping your computer up-to-date is the more straightforward solution. To learn more about ACM-provided certificates, see Amazon Web Services Certificate Manager FAQs.
 public struct Lambda: AWSService {
     // MARK: Member variables
 
@@ -183,7 +183,7 @@ public struct Lambda: AWSService {
     ///
     /// Parameters:
     ///   - action: The API action that grants access to the layer. For example, lambda:GetLayerVersion.
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - organizationId: With the principal set to *, grant permission to all accounts in the specified organization.
     ///   - principal: An account ID, or * to grant layer usage permission to all accounts in an organization, or all Amazon Web Services accounts (if organizationId is not specified). For the last case, make sure that you really do want all Amazon Web Services accounts to have usage permission to this layer.
     ///   - revisionId: Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.
@@ -313,7 +313,7 @@ public struct Lambda: AWSService {
         return try await self.checkpointDurableExecution(input, logger: logger)
     }
 
-    /// Creates an alias for a Lambda function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. You can also map an alias to split invocation requests between two versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that it receives.
+    /// Creates an alias for a Lambda Event Function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. You can also map an alias to split invocation requests between two versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that it receives.
     @Sendable
     @inlinable
     public func createAlias(_ input: CreateAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
@@ -326,7 +326,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Creates an alias for a Lambda function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. You can also map an alias to split invocation requests between two versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that it receives.
+    /// Creates an alias for a Lambda Event Function version. Use aliases to provide clients with a function identifier that you can update to invoke a different version. You can also map an alias to split invocation requests between two versions. Use the RoutingConfig parameter to specify a second version and the percentage of invocation requests that it receives.
     ///
     /// Parameters:
     ///   - description: A description of the alias.
@@ -354,7 +354,7 @@ public struct Lambda: AWSService {
         return try await self.createAlias(input, logger: logger)
     }
 
-    /// Creates a capacity provider that manages compute resources for Lambda functions
+    /// Creates a capacity provider that manages compute resources for Lambda Event Functions
     @Sendable
     @inlinable
     public func createCapacityProvider(_ input: CreateCapacityProviderRequest, logger: Logger = .current) async throws -> CreateCapacityProviderResponse {
@@ -367,7 +367,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Creates a capacity provider that manages compute resources for Lambda functions
+    /// Creates a capacity provider that manages compute resources for Lambda Event Functions
     ///
     /// Parameters:
     ///   - capacityProviderName: The name of the capacity provider.
@@ -445,7 +445,7 @@ public struct Lambda: AWSService {
         return try await self.createCodeSigningConfig(input, logger: logger)
     }
 
-    /// Creates a mapping between an event source and an Lambda function. Lambda reads items from the event source and invokes the function. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
+    /// Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
     @Sendable
     @inlinable
     public func createEventSourceMapping(_ input: CreateEventSourceMappingRequest, logger: Logger = .current) async throws -> EventSourceMappingConfiguration {
@@ -458,7 +458,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Creates a mapping between an event source and an Lambda function. Lambda reads items from the event source and invokes the function. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
+    /// Creates a mapping between an event source and an Lambda Event Function. Lambda reads items from the event source and invokes the function. For details about how to configure different event sources, see the following topics.      Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB    The following error handling options are available for stream sources (DynamoDB, Kinesis, Amazon MSK, and self-managed Apache Kafka):    BisectBatchOnFunctionError – If the function returns an error, split the batch in two and retry.    MaximumRecordAgeInSeconds – Discard records older than the specified age. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires    MaximumRetryAttempts – Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.    OnFailure – Send discarded records to an Amazon SQS queue, Amazon SNS topic, Kafka topic, or Amazon S3 bucket. For more information, see Adding a destination.   The following option is available only for DynamoDB and Kinesis event sources:    ParallelizationFactor – Process multiple batches from each shard concurrently.   For information about which configuration parameters apply to each event source, see the following topics.     Amazon DynamoDB Streams      Amazon Kinesis      Amazon SQS      Amazon MQ and RabbitMQ      Amazon MSK      Apache Kafka      Amazon DocumentDB
     ///
     /// Parameters:
     ///   - amazonManagedKafkaEventSourceConfig: Specific configuration settings for an Amazon Managed Streaming for Apache Kafka (Amazon MSK) event source.
@@ -473,9 +473,9 @@ public struct Lambda: AWSService {
     ///   - functionResponseTypes: (Kinesis, DynamoDB Streams, Amazon MSK, self-managed Apache Kafka, and Amazon SQS) A list of current response type enums applied to the event source mapping.
     ///   - kmsKeyArn:  The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's filter criteria. By default, Lambda does not encrypt your filter criteria object. Specify this property to encrypt data using your own customer managed key.
     ///   - loggingConfig: (Amazon MSK, and self-managed Apache Kafka only) The logging configuration for your event source. For more information, see Event source mapping logging.
-    ///   - maximumBatchingWindowInSeconds: The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1.
+    ///   - maximumBatchingWindowInSeconds: The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
     ///   - maximumRecordAgeInSeconds: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records older than the specified age. The default value is infinite (-1).
-    ///   - maximumRetryAttempts: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.
+    ///   - maximumRetryAttempts: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires. For Kafka event source mappings with ConsumptionMode set to Queue, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's group.share.delivery.count.limit.
     ///   - metricsConfig: The metrics configuration for your event source. For more information, see Event source mapping metrics.
     ///   - parallelizationFactor: (Kinesis and DynamoDB Streams only) The number of batches to process from each shard concurrently.
     ///   - provisionedPollerConfig: (Amazon SQS, Amazon MSK, and self-managed Apache Kafka only) The provisioned mode configuration for the event source. For more information, see provisioned mode.
@@ -484,8 +484,8 @@ public struct Lambda: AWSService {
     ///   - selfManagedEventSource: The self-managed Apache Kafka cluster to receive records from.
     ///   - selfManagedKafkaEventSourceConfig: Specific configuration settings for a self-managed Apache Kafka event source.
     ///   - sourceAccessConfigurations: An array of authentication protocols or VPC components required to secure your event source.
-    ///   - startingPosition: The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. AT_TIMESTAMP is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.
-    ///   - startingPositionTimestamp: With StartingPosition set to AT_TIMESTAMP, the time from which to start reading. StartingPositionTimestamp cannot be in the future.
+    ///   - startingPosition: The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. AT_TIMESTAMP is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
+    ///   - startingPositionTimestamp: With StartingPosition set to AT_TIMESTAMP, the time from which to start reading. StartingPositionTimestamp cannot be in the future. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
     ///   - tags: A list of tags to apply to the event source mapping.
     ///   - topics: The name of the Kafka topic.
     ///   - tumblingWindowInSeconds: (Kinesis and DynamoDB Streams only) The duration in seconds of a processing window for DynamoDB and Kinesis Streams event sources. A value of 0 seconds indicates no tumbling window.
@@ -555,7 +555,7 @@ public struct Lambda: AWSService {
         return try await self.createEventSourceMapping(input, logger: logger)
     }
 
-    /// Creates a Lambda function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. If the deployment package is a container image, then you set the package type to Image. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties. If the deployment package is a .zip file archive, then you set the package type to Zip. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). If you do not specify the architecture, then the default value is x86-64. When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The State, StateReason, and StateReasonCode fields in the response from GetFunctionConfiguration indicate when the function is ready to invoke. For more information, see Lambda function states. A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the Publish parameter to create version 1 of your function from its initial configuration. The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with UpdateFunctionConfiguration. Function-level settings apply to both the unpublished and published versions of the function, and include tags (TagResource) and per-function concurrency limits (PutFunctionConcurrency). You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with UpdateFunctionCode, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function. If another Amazon Web Services account or an Amazon Web Services service invokes your function, use AddPermission to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias. To invoke your function directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more information, see Invoking Lambda functions.
+    /// Creates a Lambda Event Function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. If the deployment package is a container image, then you set the package type to Image. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties. If the deployment package is a .zip file archive, then you set the package type to Zip. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). If you do not specify the architecture, then the default value is x86-64. When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The State, StateReason, and StateReasonCode fields in the response from GetFunctionConfiguration indicate when the function is ready to invoke. For more information, see Lambda function states. A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the Publish parameter to create version 1 of your function from its initial configuration. The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with UpdateFunctionConfiguration. Function-level settings apply to both the unpublished and published versions of the function, and include tags (TagResource) and per-function concurrency limits (PutFunctionConcurrency). You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with UpdateFunctionCode, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function. If another Amazon Web Services account or an Amazon Web Services service invokes your function, use AddPermission to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias. To invoke your function directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more information, see Invoking Lambda functions.
     @Sendable
     @inlinable
     public func createFunction(_ input: CreateFunctionRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
@@ -568,9 +568,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Creates a Lambda function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. If the deployment package is a container image, then you set the package type to Image. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties. If the deployment package is a .zip file archive, then you set the package type to Zip. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). If you do not specify the architecture, then the default value is x86-64. When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The State, StateReason, and StateReasonCode fields in the response from GetFunctionConfiguration indicate when the function is ready to invoke. For more information, see Lambda function states. A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the Publish parameter to create version 1 of your function from its initial configuration. The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with UpdateFunctionConfiguration. Function-level settings apply to both the unpublished and published versions of the function, and include tags (TagResource) and per-function concurrency limits (PutFunctionConcurrency). You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with UpdateFunctionCode, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function. If another Amazon Web Services account or an Amazon Web Services service invokes your function, use AddPermission to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias. To invoke your function directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more information, see Invoking Lambda functions.
+    /// Creates a Lambda Event Function. To create a function, you need a deployment package and an execution role. The deployment package is a .zip file archive or container image that contains your function code. The execution role grants the function permission to use Amazon Web Services services, such as Amazon CloudWatch Logs for log streaming and X-Ray for request tracing. If the deployment package is a container image, then you set the package type to Image. For a container image, the code property must include the URI of a container image in the Amazon ECR registry. You do not need to specify the handler and runtime properties. If the deployment package is a .zip file archive, then you set the package type to Zip. For a .zip file archive, the code property specifies the location of the .zip file. You must also specify the handler and runtime properties. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). If you do not specify the architecture, then the default value is x86-64. When you create a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute or so. During this time, you can't invoke or modify the function. The State, StateReason, and StateReasonCode fields in the response from GetFunctionConfiguration indicate when the function is ready to invoke. For more information, see Lambda function states. A function has an unpublished version, and can have published versions and aliases. The unpublished version changes when you update your function's code and configuration. A published version is a snapshot of your function code and configuration that can't be changed. An alias is a named resource that maps to a version, and can be changed to map to a different version. Use the Publish parameter to create version 1 of your function from its initial configuration. The other parameters let you configure version-specific and function-level settings. You can modify version-specific settings later with UpdateFunctionConfiguration. Function-level settings apply to both the unpublished and published versions of the function, and include tags (TagResource) and per-function concurrency limits (PutFunctionConcurrency). You can use code signing if your deployment package is a .zip file archive. To enable code signing for this function, specify the ARN of a code-signing configuration. When a user attempts to deploy a code package with UpdateFunctionCode, Lambda checks that the code package has a valid signature from a trusted publisher. The code-signing configuration includes set of signing profiles, which define the trusted publishers for this function. If another Amazon Web Services account or an Amazon Web Services service invokes your function, use AddPermission to grant permission by creating a resource-based Identity and Access Management (IAM) policy. You can grant permissions at the function level, on a version, or on an alias. To invoke your function directly, use Invoke. To invoke your function in response to events in other Amazon Web Services services, create an event source mapping (CreateEventSourceMapping), or configure a function trigger in the other service. For more information, see Invoking Lambda functions.
     ///
     /// Parameters:
+    ///   - acceleratorConfig: The accelerator resource settings for a Lambda execution environment.
     ///   - architectures: The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is x86_64.
     ///   - capacityProviderConfig: Configuration for the capacity provider that manages compute resources for Lambda functions.
     ///   - code: The code for the function.
@@ -579,7 +580,7 @@ public struct Lambda: AWSService {
     ///   - description: A description of the function.
     ///   - durableConfig: Configuration settings for durable functions. Enables creating functions with durability that can remember their state and continue execution even after interruptions.
     ///   - environment: Environment variables that are accessible from function code during execution.
-    ///   - ephemeralStorage: The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see Configuring ephemeral storage (console).
+    ///   - ephemeralStorage: The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use AcceleratorConfig, the maximum is 32,768 MB. For more information, see Configuring ephemeral storage (console).
     ///   - fileSystemConfigs: Connection settings for an Amazon EFS file system or an Amazon S3 Files file system.
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
     ///   - handler: The name of the method within your code that Lambda calls to run your function. Handler is required if the deployment package is a .zip file archive. The format includes the file name. It can also include namespaces and other qualifiers, depending on the runtime. For more information, see Lambda programming model.
@@ -593,15 +594,17 @@ public struct Lambda: AWSService {
     ///   - publishTo: Specifies where to publish the function version or configuration.
     ///   - role: The Amazon Resource Name (ARN) of the function's execution role.
     ///   - runtime: The identifier of the function's  runtime. Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image. The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
+    ///   - runtimeConfig: The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
     ///   - snapStart: The function's SnapStart setting.
     ///   - tags: A list of tags to apply to the function.
     ///   - tenancyConfig: Configuration for multi-tenant applications that use Lambda functions. Defines tenant isolation settings and resource allocations. Required for functions supporting multiple tenants.
-    ///   - timeout: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
+    ///   - timeout: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
     ///   - tracingConfig: Set Mode to Active to sample and trace a subset of incoming requests with X-Ray.
     ///   - vpcConfig: For network connectivity to Amazon Web Services resources in a VPC, specify a list of security groups and subnets in the VPC. When you connect a function to a VPC, it can access resources and the internet only through that VPC. For more information, see Configuring a Lambda function to access resources in a VPC.
     ///   - logger: Logger use during operation
     @inlinable
     public func createFunction(
+        acceleratorConfig: AcceleratorConfig? = nil,
         architectures: [Architecture]? = nil,
         capacityProviderConfig: CapacityProviderConfig? = nil,
         code: FunctionCode,
@@ -624,6 +627,7 @@ public struct Lambda: AWSService {
         publishTo: FunctionVersionLatestPublished? = nil,
         role: String,
         runtime: Runtime? = nil,
+        runtimeConfig: FunctionRuntimeConfig? = nil,
         snapStart: SnapStart? = nil,
         tags: [String: String]? = nil,
         tenancyConfig: TenancyConfig? = nil,
@@ -633,6 +637,7 @@ public struct Lambda: AWSService {
         logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = CreateFunctionRequest(
+            acceleratorConfig: acceleratorConfig, 
             architectures: architectures, 
             capacityProviderConfig: capacityProviderConfig, 
             code: code, 
@@ -655,6 +660,7 @@ public struct Lambda: AWSService {
             publishTo: publishTo, 
             role: role, 
             runtime: runtime, 
+            runtimeConfig: runtimeConfig, 
             snapStart: snapStart, 
             tags: tags, 
             tenancyConfig: tenancyConfig, 
@@ -706,7 +712,42 @@ public struct Lambda: AWSService {
         return try await self.createFunctionUrlConfig(input, logger: logger)
     }
 
-    /// Deletes a Lambda function alias.
+    /// Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see Define permissions based on attributes with ABAC authorization. To add a version to the layer, use PublishLayerVersion. The layer's State is Pending until the layer is ready. Use GetLayer to check when the State is Active.
+    @Sendable
+    @inlinable
+    public func createLayer(_ input: CreateLayerRequest, logger: Logger = .current) async throws -> CreateLayerResponse {
+        try await self.client.execute(
+            operation: "CreateLayer", 
+            path: "/2018-10-31/layers", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an Lambda layer resource. You can add a description and tags to the layer. You can use tags with attribute-based access control (ABAC) to control access to the layer and its versions. For more information, see Define permissions based on attributes with ABAC authorization. To add a version to the layer, use PublishLayerVersion. The layer's State is Pending until the layer is ready. Use GetLayer to check when the State is Active.
+    ///
+    /// Parameters:
+    ///   - description: A description of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - tags: A list of tags to apply to the layer.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createLayer(
+        description: String? = nil,
+        layerName: String,
+        tags: [String: String]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateLayerResponse {
+        let input = CreateLayerRequest(
+            description: description, 
+            layerName: layerName, 
+            tags: tags
+        )
+        return try await self.createLayer(input, logger: logger)
+    }
+
+    /// Deletes a Lambda Event Function alias.
     @Sendable
     @inlinable
     public func deleteAlias(_ input: DeleteAliasRequest, logger: Logger = .current) async throws {
@@ -719,7 +760,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Deletes a Lambda function alias.
+    /// Deletes a Lambda Event Function alias.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name - MyFunction.    Function ARN - arn:aws:lambda:us-west-2:123456789012:function:MyFunction.    Partial ARN - 123456789012:function:MyFunction.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -796,6 +837,35 @@ public struct Lambda: AWSService {
         return try await self.deleteCodeSigningConfig(input, logger: logger)
     }
 
+    /// Deletes a completed Lambda durable execution and its data. The execution must be in a terminal state (SUCCEEDED, FAILED, STOPPED, or TIMED_OUT). Otherwise, this operation returns a ResourceConflictException. The execution has DELETING status until the deletion finishes. For more information, see Deleting durable executions.
+    @Sendable
+    @inlinable
+    public func deleteDurableExecution(_ input: DeleteDurableExecutionRequest, logger: Logger = .current) async throws -> DeleteDurableExecutionResponse {
+        try await self.client.execute(
+            operation: "DeleteDurableExecution", 
+            path: "/2025-12-01/durable-executions/{DurableExecutionArn}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a completed Lambda durable execution and its data. The execution must be in a terminal state (SUCCEEDED, FAILED, STOPPED, or TIMED_OUT). Otherwise, this operation returns a ResourceConflictException. The execution has DELETING status until the deletion finishes. For more information, see Deleting durable executions.
+    ///
+    /// Parameters:
+    ///   - durableExecutionArn: The Amazon Resource Name (ARN) of the durable execution.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDurableExecution(
+        durableExecutionArn: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteDurableExecutionResponse {
+        let input = DeleteDurableExecutionRequest(
+            durableExecutionArn: durableExecutionArn
+        )
+        return try await self.deleteDurableExecution(input, logger: logger)
+    }
+
     /// Deletes an event source mapping. You can get the identifier of a mapping from the output of ListEventSourceMappings. When you delete an event source mapping, it enters a Deleting state and might not be completely deleted for several seconds.
     @Sendable
     @inlinable
@@ -825,7 +895,7 @@ public struct Lambda: AWSService {
         return try await self.deleteEventSourceMapping(input, logger: logger)
     }
 
-    /// Deletes a Lambda function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias.  A deleted Lambda function cannot be recovered. Ensure that you specify the correct function name and version before deleting.  To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web Services services and resources that invoke your function directly, delete the trigger in the service where you originally configured it.
+    /// Deletes a Lambda Event Function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias.  A deleted Lambda function cannot be recovered. Ensure that you specify the correct function name and version before deleting.  To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web Services services and resources that invoke your function directly, delete the trigger in the service where you originally configured it.
     @Sendable
     @inlinable
     public func deleteFunction(_ input: DeleteFunctionRequest, logger: Logger = .current) async throws -> DeleteFunctionResponse {
@@ -838,7 +908,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Deletes a Lambda function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias.  A deleted Lambda function cannot be recovered. Ensure that you specify the correct function name and version before deleting.  To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web Services services and resources that invoke your function directly, delete the trigger in the service where you originally configured it.
+    /// Deletes a Lambda Event Function. To delete a specific function version, use the Qualifier parameter. Otherwise, all versions and aliases are deleted. This doesn't require the user to have explicit permissions for DeleteAlias.  A deleted Lambda function cannot be recovered. Ensure that you specify the correct function name and version before deleting.  To delete Lambda event source mappings that invoke a function, use DeleteEventSourceMapping. For Amazon Web Services services and resources that invoke your function directly, delete the trigger in the service where you originally configured it.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function or version.  Name formats     Function name – my-function (name-only), my-function:1 (with version).    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -886,7 +956,7 @@ public struct Lambda: AWSService {
         return try await self.deleteFunctionCodeSigningConfig(input, logger: logger)
     }
 
-    /// Removes a concurrent execution limit from a function.
+    /// Removes a concurrent execution limit from a Lambda Event Function.
     @Sendable
     @inlinable
     public func deleteFunctionConcurrency(_ input: DeleteFunctionConcurrencyRequest, logger: Logger = .current) async throws {
@@ -899,7 +969,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Removes a concurrent execution limit from a function.
+    /// Removes a concurrent execution limit from a Lambda Event Function.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -979,6 +1049,35 @@ public struct Lambda: AWSService {
         return try await self.deleteFunctionUrlConfig(input, logger: logger)
     }
 
+    /// Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer. The layer enters the Deleting state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, DeleteLayer returns ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func deleteLayer(_ input: DeleteLayerRequest, logger: Logger = .current) async throws -> DeleteLayerResponse {
+        try await self.client.execute(
+            operation: "DeleteLayer", 
+            path: "/2018-10-31/layers/{LayerName}", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Lambda layer resource and all of its versions. Lambda also deletes the permissions of each version and the tags of the layer. The layer enters the Deleting state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has versions but no layer resource, DeleteLayer returns ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteLayer(
+        layerName: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteLayerResponse {
+        let input = DeleteLayerRequest(
+            layerName: layerName
+        )
+        return try await self.deleteLayer(input, logger: logger)
+    }
+
     /// Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.
     @Sendable
     @inlinable
@@ -995,7 +1094,7 @@ public struct Lambda: AWSService {
     /// Deletes a version of an Lambda layer. Deleted versions can no longer be viewed or added to functions. To avoid breaking functions, a copy of the version remains in Lambda until no functions refer to it.
     ///
     /// Parameters:
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - versionNumber: The version number.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1088,7 +1187,7 @@ public struct Lambda: AWSService {
         )
     }
 
-    /// Returns details about a Lambda function alias.
+    /// Returns details about a Lambda Event Function alias.
     @Sendable
     @inlinable
     public func getAlias(_ input: GetAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
@@ -1101,7 +1200,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns details about a Lambda function alias.
+    /// Returns details about a Lambda Event Function alias.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name - MyFunction.    Function ARN - arn:aws:lambda:us-west-2:123456789012:function:MyFunction.    Partial ARN - 123456789012:function:MyFunction.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -1318,7 +1417,7 @@ public struct Lambda: AWSService {
         return try await self.getEventSourceMapping(input, logger: logger)
     }
 
-    /// Returns information about the function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned.
+    /// Returns information about a Lambda Event Function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned.
     @Sendable
     @inlinable
     public func getFunction(_ input: GetFunctionRequest, logger: Logger = .current) async throws -> GetFunctionResponse {
@@ -1331,7 +1430,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns information about the function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned.
+    /// Returns information about a Lambda Event Function or function version, with a link to download the deployment package that's valid for 10 minutes. If you specify a function version, only details that are specific to that version are returned.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function, version, or alias.  Name formats     Function name – my-function (name-only), my-function:v1 (with alias).    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -1408,7 +1507,7 @@ public struct Lambda: AWSService {
         return try await self.getFunctionConcurrency(input, logger: logger)
     }
 
-    /// Returns the version-specific settings of a Lambda function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a function's details, including function-level settings, use GetFunction.
+    /// Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a function's details, including function-level settings, use GetFunction.
     @Sendable
     @inlinable
     public func getFunctionConfiguration(_ input: GetFunctionConfigurationRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
@@ -1421,7 +1520,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns the version-specific settings of a Lambda function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a function's details, including function-level settings, use GetFunction.
+    /// Returns the version-specific settings of a Lambda Event Function or version. The output includes only options that can vary between versions of a function. To modify these settings, use UpdateFunctionConfiguration. To get all of a function's details, including function-level settings, use GetFunction.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function, version, or alias.  Name formats     Function name – my-function (name-only), my-function:v1 (with alias).    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -1565,6 +1664,35 @@ public struct Lambda: AWSService {
         return try await self.getFunctionUrlConfig(input, logger: logger)
     }
 
+    /// Gets information about an Lambda layer resource, including its state and description. To get information about a version of the layer, use GetLayerVersion. If the layer name has versions but no layer resource, GetLayer returns ResourceNotFoundException. To get information about those versions, use ListLayerVersions and GetLayerVersion.
+    @Sendable
+    @inlinable
+    public func getLayer(_ input: GetLayerRequest, logger: Logger = .current) async throws -> GetLayerResponse {
+        try await self.client.execute(
+            operation: "GetLayer", 
+            path: "/2018-10-31/layers/{LayerName}", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets information about an Lambda layer resource, including its state and description. To get information about a version of the layer, use GetLayerVersion. If the layer name has versions but no layer resource, GetLayer returns ResourceNotFoundException. To get information about those versions, use ListLayerVersions and GetLayerVersion.
+    ///
+    /// Parameters:
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getLayer(
+        layerName: String,
+        logger: Logger = .current        
+    ) async throws -> GetLayerResponse {
+        let input = GetLayerRequest(
+            layerName: layerName
+        )
+        return try await self.getLayer(input, logger: logger)
+    }
+
     /// Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes.
     @Sendable
     @inlinable
@@ -1581,7 +1709,7 @@ public struct Lambda: AWSService {
     /// Returns information about a version of an Lambda layer, with a link to download the layer archive that's valid for 10 minutes.
     ///
     /// Parameters:
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - versionNumber: The version number.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1642,7 +1770,7 @@ public struct Lambda: AWSService {
     /// Returns the permission policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission.
     ///
     /// Parameters:
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - versionNumber: The version number.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1783,7 +1911,7 @@ public struct Lambda: AWSService {
         return try await self.getRuntimeManagementConfig(input, logger: logger)
     }
 
-    /// Invokes a Lambda function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. For synchronous invocations, the maximum payload size is 6 MB. For asynchronous invocations, the maximum payload size is 1 MB. For synchronous invocation, details about the function response, including errors, are included in the response body and headers. For either invocation type, you can find more information in the execution log and trace. When an error occurs, your function may be invoked multiple times. Retry behavior varies by error type, client, event source, and invocation type. For example, if you invoke a function asynchronously and it returns an error, Lambda executes the function up to two more times. For more information, see Error handling and automatic retries in Lambda. For asynchronous invocation, Lambda adds events to a queue before sending them to your function. If your function does not have enough capacity to keep up with the queue, events may be lost. Occasionally, your function may receive the same event multiple times, even if no error occurs. To retain events that were not processed, configure your function with a dead-letter queue. The status code in the API response doesn't reflect function errors. Error codes are reserved for errors that prevent your function from executing, such as permissions errors, quota errors, or issues with your function's code and configuration. For example, Lambda returns TooManyRequestsException if running the function would cause you to exceed a concurrency limit at either the account level (ConcurrentInvocationLimitExceeded) or function level (ReservedFunctionConcurrentInvocationLimitExceeded). For functions with a long timeout, your client might disconnect during synchronous invocation while it waits for a response. Configure your HTTP client, SDK, firewall, proxy, or operating system to allow for long connections with timeout or keep-alive settings. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
+    /// Invokes a Lambda Event Function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. For synchronous invocations, the maximum payload size is 6 MB. For asynchronous invocations, the maximum payload size is 1 MB. For synchronous invocation, details about the function response, including errors, are included in the response body and headers. For either invocation type, you can find more information in the execution log and trace. When an error occurs, your function may be invoked multiple times. Retry behavior varies by error type, client, event source, and invocation type. For example, if you invoke a function asynchronously and it returns an error, Lambda executes the function up to two more times. For more information, see Error handling and automatic retries in Lambda. For asynchronous invocation, Lambda adds events to a queue before sending them to your function. If your function does not have enough capacity to keep up with the queue, events may be lost. Occasionally, your function may receive the same event multiple times, even if no error occurs. To retain events that were not processed, configure your function with a dead-letter queue. The status code in the API response doesn't reflect function errors. Error codes are reserved for errors that prevent your function from executing, such as permissions errors, quota errors, or issues with your function's code and configuration. For example, Lambda returns TooManyRequestsException if running the function would cause you to exceed a concurrency limit at either the account level (ConcurrentInvocationLimitExceeded) or function level (ReservedFunctionConcurrentInvocationLimitExceeded). For functions with a long timeout, your client might disconnect during synchronous invocation while it waits for a response. Configure your HTTP client, SDK, firewall, proxy, or operating system to allow for long connections with timeout or keep-alive settings. Synchronous invocations can run for up to 30 minutes. Set the read timeout of your client higher than the function timeout, and turn on TCP keep-alive. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
     @Sendable
     @inlinable
     public func invoke(_ input: InvocationRequest, logger: Logger = .current) async throws -> InvocationResponse {
@@ -1796,10 +1924,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Invokes a Lambda function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. For synchronous invocations, the maximum payload size is 6 MB. For asynchronous invocations, the maximum payload size is 1 MB. For synchronous invocation, details about the function response, including errors, are included in the response body and headers. For either invocation type, you can find more information in the execution log and trace. When an error occurs, your function may be invoked multiple times. Retry behavior varies by error type, client, event source, and invocation type. For example, if you invoke a function asynchronously and it returns an error, Lambda executes the function up to two more times. For more information, see Error handling and automatic retries in Lambda. For asynchronous invocation, Lambda adds events to a queue before sending them to your function. If your function does not have enough capacity to keep up with the queue, events may be lost. Occasionally, your function may receive the same event multiple times, even if no error occurs. To retain events that were not processed, configure your function with a dead-letter queue. The status code in the API response doesn't reflect function errors. Error codes are reserved for errors that prevent your function from executing, such as permissions errors, quota errors, or issues with your function's code and configuration. For example, Lambda returns TooManyRequestsException if running the function would cause you to exceed a concurrency limit at either the account level (ConcurrentInvocationLimitExceeded) or function level (ReservedFunctionConcurrentInvocationLimitExceeded). For functions with a long timeout, your client might disconnect during synchronous invocation while it waits for a response. Configure your HTTP client, SDK, firewall, proxy, or operating system to allow for long connections with timeout or keep-alive settings. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
+    /// Invokes a Lambda Event Function. You can invoke a function synchronously (and wait for the response), or asynchronously. By default, Lambda invokes your function synchronously (i.e. theInvocationType is RequestResponse). To invoke a function asynchronously, set InvocationType to Event. Lambda passes the ClientContext object to your function for synchronous invocations only. For synchronous invocations, the maximum payload size is 6 MB. For asynchronous invocations, the maximum payload size is 1 MB. For synchronous invocation, details about the function response, including errors, are included in the response body and headers. For either invocation type, you can find more information in the execution log and trace. When an error occurs, your function may be invoked multiple times. Retry behavior varies by error type, client, event source, and invocation type. For example, if you invoke a function asynchronously and it returns an error, Lambda executes the function up to two more times. For more information, see Error handling and automatic retries in Lambda. For asynchronous invocation, Lambda adds events to a queue before sending them to your function. If your function does not have enough capacity to keep up with the queue, events may be lost. Occasionally, your function may receive the same event multiple times, even if no error occurs. To retain events that were not processed, configure your function with a dead-letter queue. The status code in the API response doesn't reflect function errors. Error codes are reserved for errors that prevent your function from executing, such as permissions errors, quota errors, or issues with your function's code and configuration. For example, Lambda returns TooManyRequestsException if running the function would cause you to exceed a concurrency limit at either the account level (ConcurrentInvocationLimitExceeded) or function level (ReservedFunctionConcurrentInvocationLimitExceeded). For functions with a long timeout, your client might disconnect during synchronous invocation while it waits for a response. Configure your HTTP client, SDK, firewall, proxy, or operating system to allow for long connections with timeout or keep-alive settings. Synchronous invocations can run for up to 30 minutes. Set the read timeout of your client higher than the function timeout, and turn on TCP keep-alive. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
     ///
     /// Parameters:
-    ///   - clientContext: Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the ClientContext object to your function for synchronous invocations only.
+    ///   - clientContext: Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the ClientContext object to your function for synchronous invocations only.  ClientContext is logged to CloudTrail if you turn on data events.
     ///   - durableExecutionName: A unique name for the durable execution. If you invoke a durable function using a name that already exists with the same payload, Lambda returns the existing execution instead of creating a duplicate. If the payload differs, Lambda returns a DurableExecutionAlreadyStartedException error. If not specified, Lambda generates a unique identifier automatically. For more information, see Execution names.
     ///   - functionName: The name or ARN of the Lambda function, version, or alias.  Name formats     Function name – my-function (name-only), my-function:v1 (with alias).    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
     ///   - invocationType: Choose from the following options.    RequestResponse (default) – Invoke the function synchronously. Keep the connection open until the function returns a response or times out. The API response includes the function response and additional data.    Event – Invoke the function asynchronously. Send events that fail multiple times to the function's dead-letter queue (if one is configured). The API response only includes a status code.    DryRun – Validate parameter values and verify that the user or role has permission to invoke the function.
@@ -1865,7 +1993,7 @@ public struct Lambda: AWSService {
         return try await self.invokeAsync(input, logger: logger)
     }
 
-    /// Configure your Lambda functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
+    /// Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
     @available(macOS 15, iOS 18, tvOS 18, watchOS 11, *)
     @Sendable
     @inlinable
@@ -1879,10 +2007,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Configure your Lambda functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
+    /// Configure your Lambda Event Functions to stream response payloads back to clients. For more information, see Configuring a Lambda function to stream responses. This operation requires permission for the lambda:InvokeFunction action. For details on how to set up permissions for cross-account invocations, see Granting function access to other accounts.
     ///
     /// Parameters:
-    ///   - clientContext: Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.
+    ///   - clientContext: Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.  ClientContext is logged to CloudTrail if you turn on data events.
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
     ///   - invocationType: Use one of the following options:    RequestResponse (default) – Invoke the function synchronously. Keep the connection open until the function returns a response or times out. The API operation response includes the function response and additional data.    DryRun – Validate parameter values and verify that the IAM user or role has permission to invoke the function.
     ///   - logType: Set to Tail to include the execution log in the response. Applies to synchronously invoked functions only.
@@ -1914,7 +2042,7 @@ public struct Lambda: AWSService {
         return try await self.invokeWithResponseStream(input, logger: logger)
     }
 
-    /// Returns a list of aliases for a Lambda function.
+    /// Returns a list of aliases for a Lambda Event Function.
     @Sendable
     @inlinable
     public func listAliases(_ input: ListAliasesRequest, logger: Logger = .current) async throws -> ListAliasesResponse {
@@ -1927,7 +2055,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of aliases for a Lambda function.
+    /// Returns a list of aliases for a Lambda Event Function.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name - MyFunction.    Function ARN - arn:aws:lambda:us-west-2:123456789012:function:MyFunction.    Partial ARN - 123456789012:function:MyFunction.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -2039,11 +2167,11 @@ public struct Lambda: AWSService {
     ///   - functionName: The name or ARN of the Lambda function. You can specify a function name, a partial ARN, or a full ARN.
     ///   - marker: Pagination token from a previous request to continue retrieving results.
     ///   - maxItems: Maximum number of executions to return (1-1000). Default is 100.
-    ///   - qualifier: The function version or alias. If not specified, lists executions for the $LATEST version.
+    ///   - qualifier: The function version to filter executions by. If you don't specify a qualifier, this operation returns executions across all versions of the Lambda function.
     ///   - reverseOrder: Set to true to return results in chronological order (oldest first). Default is false.
     ///   - startedAfter: Filter executions that started after this timestamp (ISO 8601 format).
     ///   - startedBefore: Filter executions that started before this timestamp (ISO 8601 format).
-    ///   - statuses: Filter executions by status. Valid values: RUNNING, SUCCEEDED, FAILED, TIMED_OUT, STOPPED.
+    ///   - statuses: Filters the executions by status. Specify one of the following values:    RUNNING – The execution is running or waiting for pending operations to complete.    PAUSING – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.    PAUSED – The execution is paused, and Lambda doesn't invoke your function.    SUCCEEDED – The execution completed successfully.    FAILED – The execution completed with an error.    TIMED_OUT – The execution exceeded its execution timeout.    STOPPED – A StopDurableExecution request stopped the execution.    DELETING – A DeleteDurableExecution request is deleting the execution and its data.
     ///   - logger: Logger use during operation
     @inlinable
     public func listDurableExecutionsByFunction(
@@ -2110,7 +2238,7 @@ public struct Lambda: AWSService {
         return try await self.listEventSourceMappings(input, logger: logger)
     }
 
-    /// Retrieves a list of configurations for asynchronous invocation for a function. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
+    /// Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more configurations, use the Marker parameter. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     @Sendable
     @inlinable
     public func listFunctionEventInvokeConfigs(_ input: ListFunctionEventInvokeConfigsRequest, logger: Logger = .current) async throws -> ListFunctionEventInvokeConfigsResponse {
@@ -2123,7 +2251,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Retrieves a list of configurations for asynchronous invocation for a function. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
+    /// Retrieves a list of configurations for asynchronous invocation for a Lambda Event Function. To retrieve more configurations, use the Marker parameter. To configure options for asynchronous invocation, use PutFunctionEventInvokeConfig.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name - my-function.    Function ARN - arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN - 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -2215,7 +2343,7 @@ public struct Lambda: AWSService {
         return try await self.listFunctionVersionsByCapacityProvider(input, logger: logger)
     }
 
-    /// Returns a list of Lambda functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. Set FunctionVersion to ALL to include all published versions of each function in addition to the unpublished version.  The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason, LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
+    /// Returns a list of Lambda Event Functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. Set FunctionVersion to ALL to include all published versions of each function in addition to the unpublished version.  The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason, LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
     @Sendable
     @inlinable
     public func listFunctions(_ input: ListFunctionsRequest, logger: Logger = .current) async throws -> ListFunctionsResponse {
@@ -2228,7 +2356,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of Lambda functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. Set FunctionVersion to ALL to include all published versions of each function in addition to the unpublished version.  The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason, LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
+    /// Returns a list of Lambda Event Functions, with the version-specific configuration of each. Lambda returns up to 50 functions per call. Set FunctionVersion to ALL to include all published versions of each function in addition to the unpublished version.  The ListFunctions operation returns a subset of the FunctionConfiguration fields. To get the additional fields (State, StateReasonCode, StateReason, LastUpdateStatus, LastUpdateStatusReason, LastUpdateStatusReasonCode, RuntimeVersionConfig) for a function or version, use GetFunction.
     ///
     /// Parameters:
     ///   - functionVersion: Set to ALL to include entries for all published versions of each function.
@@ -2306,7 +2434,7 @@ public struct Lambda: AWSService {
     /// Parameters:
     ///   - compatibleArchitecture: The compatible instruction set architecture.
     ///   - compatibleRuntime: A runtime identifier. The following list includes deprecated runtimes. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - marker: A pagination token returned by a previous call.
     ///   - maxItems: The maximum number of versions to return.
     ///   - logger: Logger use during operation
@@ -2349,6 +2477,7 @@ public struct Lambda: AWSService {
     ///   - compatibleRuntime: A runtime identifier. The following list includes deprecated runtimes. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
     ///   - marker: A pagination token returned by a previous call.
     ///   - maxItems: The maximum number of layers to return.
+    ///   - states: Filters the list by layer state. Use None to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.
     ///   - logger: Logger use during operation
     @inlinable
     public func listLayers(
@@ -2356,13 +2485,15 @@ public struct Lambda: AWSService {
         compatibleRuntime: Runtime? = nil,
         marker: String? = nil,
         maxItems: Int? = nil,
+        states: [LayerStateFilter]? = nil,
         logger: Logger = .current        
     ) async throws -> ListLayersResponse {
         let input = ListLayersRequest(
             compatibleArchitecture: compatibleArchitecture, 
             compatibleRuntime: compatibleRuntime, 
             marker: marker, 
-            maxItems: maxItems
+            maxItems: maxItems, 
+            states: states
         )
         return try await self.listLayers(input, logger: logger)
     }
@@ -2402,7 +2533,7 @@ public struct Lambda: AWSService {
         return try await self.listProvisionedConcurrencyConfigs(input, logger: logger)
     }
 
-    /// Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction.
+    /// Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
     @Sendable
     @inlinable
     public func listTags(_ input: ListTagsRequest, logger: Logger = .current) async throws -> ListTagsResponse {
@@ -2415,10 +2546,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns a function, event source mapping, or code signing configuration's tags. You can also view function tags with GetFunction.
+    /// Returns the tags of a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer. You can also view function tags with GetFunction.
     ///
     /// Parameters:
-    ///   - resource: The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.
+    ///   - resource: The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTags(
@@ -2431,7 +2562,7 @@ public struct Lambda: AWSService {
         return try await self.listTags(input, logger: logger)
     }
 
-    /// Returns a list of versions, with the version-specific configuration of each. Lambda returns up to 50 versions per call.
+    /// Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call.
     @Sendable
     @inlinable
     public func listVersionsByFunction(_ input: ListVersionsByFunctionRequest, logger: Logger = .current) async throws -> ListVersionsByFunctionResponse {
@@ -2444,7 +2575,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of versions, with the version-specific configuration of each. Lambda returns up to 50 versions per call.
+    /// Returns a list of versions of a Lambda Event Function, with the version-specific configuration of each. Lambda returns up to 50 versions per call.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name - MyFunction.    Function ARN - arn:aws:lambda:us-west-2:123456789012:function:MyFunction.    Partial ARN - 123456789012:function:MyFunction.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -2464,6 +2595,44 @@ public struct Lambda: AWSService {
             maxItems: maxItems
         )
         return try await self.listVersionsByFunction(input, logger: logger)
+    }
+
+    /// Pauses a running durable execution. While an execution is paused, Lambda doesn't invoke your function, but pending operations such as waits and callbacks continue to complete. If an invocation is in progress, the execution status changes to PAUSING until the invocation reaches its next checkpoint, and then changes to PAUSED. This operation returns a successful response while the execution status is still RUNNING, and the status changes when Lambda processes the request. For more information about pausing executions, see Pausing and resuming durable executions.
+    @Sendable
+    @inlinable
+    public func pauseDurableExecution(_ input: PauseDurableExecutionRequest, logger: Logger = .current) async throws -> PauseDurableExecutionResponse {
+        try await self.client.execute(
+            operation: "PauseDurableExecution", 
+            path: "/2025-12-01/durable-executions/{DurableExecutionArn}/pause", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Pauses a running durable execution. While an execution is paused, Lambda doesn't invoke your function, but pending operations such as waits and callbacks continue to complete. If an invocation is in progress, the execution status changes to PAUSING until the invocation reaches its next checkpoint, and then changes to PAUSED. This operation returns a successful response while the execution status is still RUNNING, and the status changes when Lambda processes the request. For more information about pausing executions, see Pausing and resuming durable executions.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't pause the execution again and returns a successful response instead of an error.
+    ///   - durableExecutionArn: The Amazon Resource Name (ARN) of the durable execution.
+    ///   - executionTimeoutPaused: Specifies whether to pause the execution timeout while the execution is paused. If true, Lambda extends the execution timeout by the time the execution spends paused. An execution with a paused timeout still times out 366 days after it started. The default value is true.
+    ///   - reason: A description of why you're pausing the execution. Lambda records the reason in the execution history.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func pauseDurableExecution(
+        clientToken: String? = PauseDurableExecutionRequest.idempotencyToken(),
+        durableExecutionArn: String,
+        executionTimeoutPaused: Bool? = nil,
+        reason: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> PauseDurableExecutionResponse {
+        let input = PauseDurableExecutionRequest(
+            clientToken: clientToken, 
+            durableExecutionArn: durableExecutionArn, 
+            executionTimeoutPaused: executionTimeoutPaused, 
+            reason: reason
+        )
+        return try await self.pauseDurableExecution(input, logger: logger)
     }
 
     /// Creates an Lambda layer from a ZIP archive. Each time you call PublishLayerVersion with the same layer name, a new version is created. Add layers to your function with CreateFunction or UpdateFunctionConfiguration.
@@ -2486,7 +2655,7 @@ public struct Lambda: AWSService {
     ///   - compatibleRuntimes: A list of compatible function runtimes. Used for filtering with ListLayers and ListLayerVersions. The following list includes deprecated runtimes. For more information, see Runtime deprecation policy.
     ///   - content: The function layer archive.
     ///   - description: The description of the version.
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - licenseInfo: The layer's software license. It can be any of the following:   An SPDX license identifier. For example, MIT.   The URL of a license hosted on the internet. For example, https://opensource.org/licenses/MIT.   The full text of the license.
     ///   - logger: Logger use during operation
     @inlinable
@@ -2510,7 +2679,7 @@ public struct Lambda: AWSService {
         return try await self.publishLayerVersion(input, logger: logger)
     }
 
-    /// Creates a version from the current code and configuration of a function. Use versions to create a snapshot of your function code and configuration that doesn't change. Lambda doesn't publish a version if the function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly or with an alias. To create an alias, use CreateAlias.
+    /// Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. Lambda doesn't publish a version if the function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly or with an alias. To create an alias, use CreateAlias.
     @Sendable
     @inlinable
     public func publishVersion(_ input: PublishVersionRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
@@ -2523,7 +2692,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Creates a version from the current code and configuration of a function. Use versions to create a snapshot of your function code and configuration that doesn't change. Lambda doesn't publish a version if the function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly or with an alias. To create an alias, use CreateAlias.
+    /// Creates a version from the current code and configuration of a Lambda Event Function. Use versions to create a snapshot of your function code and configuration that doesn't change. Lambda doesn't publish a version if the function's configuration and code haven't changed since the last version. Use UpdateFunctionCode or UpdateFunctionConfiguration to update the function before publishing a version. Clients can invoke versions directly or with an alias. To create an alias, use CreateAlias.
     ///
     /// Parameters:
     ///   - codeSha256: Only publish a version if the hash value matches the value that's specified. Use this option to avoid publishing a version if the function code has changed since you last updated it. You can get the hash for the version that you uploaded from the output of UpdateFunctionCode.
@@ -2583,7 +2752,7 @@ public struct Lambda: AWSService {
         return try await self.putFunctionCodeSigningConfig(input, logger: logger)
     }
 
-    /// Sets the maximum number of simultaneous executions for a function, and reserves capacity for that concurrency level. Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use GetFunction to see the current setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see Lambda function scaling.
+    /// Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use GetFunction to see the current setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see Lambda function scaling.
     @Sendable
     @inlinable
     public func putFunctionConcurrency(_ input: PutFunctionConcurrencyRequest, logger: Logger = .current) async throws -> Concurrency {
@@ -2596,7 +2765,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Sets the maximum number of simultaneous executions for a function, and reserves capacity for that concurrency level. Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use GetFunction to see the current setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see Lambda function scaling.
+    /// Sets the maximum number of simultaneous executions for a Lambda Event Function, and reserves capacity for that concurrency level. Concurrency settings apply to the function as a whole, including all published versions and the unpublished version. Reserving concurrency both ensures that your function has capacity to process the specified number of events simultaneously, and prevents it from scaling beyond that level. Use GetFunction to see the current setting for a function. Use GetAccountSettings to see your Regional concurrency limit. You can reserve concurrency for as many functions as you like, as long as you leave at least 100 simultaneous executions unreserved for functions that aren't configured with a per-function limit. For more information, see Lambda function scaling.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -2656,7 +2825,7 @@ public struct Lambda: AWSService {
         return try await self.putFunctionEventInvokeConfig(input, logger: logger)
     }
 
-    /// Sets your function's recursive loop detection configuration. When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops your function being invoked and notifies you.
+    /// Sets the recursive loop detection configuration for a Lambda Event Function. When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops your function being invoked and notifies you.
     @Sendable
     @inlinable
     public func putFunctionRecursionConfig(_ input: PutFunctionRecursionConfigRequest, logger: Logger = .current) async throws -> PutFunctionRecursionConfigResponse {
@@ -2669,7 +2838,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Sets your function's recursive loop detection configuration. When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops your function being invoked and notifies you.
+    /// Sets the recursive loop detection configuration for a Lambda Event Function. When you configure a Lambda function to output to the same service or resource that invokes the function, it's possible to create an infinite recursive loop. For example, a Lambda function might write a message to an Amazon Simple Queue Service (Amazon SQS) queue, which then invokes the same function. This invocation causes the function to write another message to the queue, which in turn invokes the function again. Lambda can detect certain types of recursive loops shortly after they occur. When Lambda detects a recursive loop and your function's recursive loop detection configuration is set to Terminate, it stops your function being invoked and notifies you.
     ///
     /// Parameters:
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
@@ -2847,7 +3016,7 @@ public struct Lambda: AWSService {
     /// Removes a statement from the permissions policy for a version of an Lambda layer. For more information, see AddLayerVersionPermission.
     ///
     /// Parameters:
-    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
     ///   - revisionId: Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.
     ///   - statementId: The identifier that was specified when the statement was added.
     ///   - versionNumber: The version number.
@@ -2907,6 +3076,41 @@ public struct Lambda: AWSService {
         return try await self.removePermission(input, logger: logger)
     }
 
+    /// Resumes a paused durable execution. If the pause interrupted an invocation, or an operation completed while the execution was paused, Lambda invokes your function. Otherwise, the execution continues to wait for its pending operations. If the execution status is PAUSING, this operation cancels the pause, and the in-progress invocation continues. This operation returns a successful response while the execution status is still PAUSED or PAUSING, and the status changes to RUNNING when Lambda processes the request. For more information about resuming executions, see Pausing and resuming durable executions.
+    @Sendable
+    @inlinable
+    public func resumeDurableExecution(_ input: ResumeDurableExecutionRequest, logger: Logger = .current) async throws -> ResumeDurableExecutionResponse {
+        try await self.client.execute(
+            operation: "ResumeDurableExecution", 
+            path: "/2025-12-01/durable-executions/{DurableExecutionArn}/resume", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Resumes a paused durable execution. If the pause interrupted an invocation, or an operation completed while the execution was paused, Lambda invokes your function. Otherwise, the execution continues to wait for its pending operations. If the execution status is PAUSING, this operation cancels the pause, and the in-progress invocation continues. This operation returns a successful response while the execution status is still PAUSED or PAUSING, and the status changes to RUNNING when Lambda processes the request. For more information about resuming executions, see Pausing and resuming durable executions.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't resume the execution again and returns a successful response instead of an error.
+    ///   - durableExecutionArn: The Amazon Resource Name (ARN) of the durable execution.
+    ///   - reason: A description of why you're resuming the execution. Lambda records the reason in the execution history.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func resumeDurableExecution(
+        clientToken: String? = ResumeDurableExecutionRequest.idempotencyToken(),
+        durableExecutionArn: String,
+        reason: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ResumeDurableExecutionResponse {
+        let input = ResumeDurableExecutionRequest(
+            clientToken: clientToken, 
+            durableExecutionArn: durableExecutionArn, 
+            reason: reason
+        )
+        return try await self.resumeDurableExecution(input, logger: logger)
+    }
+
     /// Sends a failure response for a callback operation in a durable execution. Use this API when an external system cannot complete a callback operation successfully.
     @Sendable
     @inlinable
@@ -2924,7 +3128,7 @@ public struct Lambda: AWSService {
     ///
     /// Parameters:
     ///   - callbackId: The unique identifier for the callback operation.
-    ///   - error: Error details describing why the callback operation failed.
+    ///   - error: Error details describing why the callback operation failed. The combined size of all error fields is limited to 1 MB.
     ///   - logger: Logger use during operation
     @inlinable
     public func sendDurableExecutionCallbackFailure(
@@ -2985,7 +3189,7 @@ public struct Lambda: AWSService {
     ///
     /// Parameters:
     ///   - callbackId: The unique identifier for the callback operation.
-    ///   - result: The result data from the successful callback operation. Maximum size is 256 KB.
+    ///   - result: The result data from the successful callback operation. Maximum size is 1 MB.
     ///   - logger: Logger use during operation
     @inlinable
     public func sendDurableExecutionCallbackSuccess(
@@ -3000,7 +3204,7 @@ public struct Lambda: AWSService {
         return try await self.sendDurableExecutionCallbackSuccess(input, logger: logger)
     }
 
-    /// Stops a running durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.
+    /// Stops a running or paused durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.
     @Sendable
     @inlinable
     public func stopDurableExecution(_ input: StopDurableExecutionRequest, logger: Logger = .current) async throws -> StopDurableExecutionResponse {
@@ -3013,11 +3217,11 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Stops a running durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.
+    /// Stops a running or paused durable execution. The execution transitions to STOPPED status and cannot be resumed. Any in-progress operations are terminated.
     ///
     /// Parameters:
     ///   - durableExecutionArn: The Amazon Resource Name (ARN) of the durable execution.
-    ///   - error: Optional error details explaining why the execution is being stopped.
+    ///   - error: Optional error details explaining why the execution is being stopped. The combined size of all error fields is limited to 1 MB.
     ///   - logger: Logger use during operation
     @inlinable
     public func stopDurableExecution(
@@ -3032,7 +3236,7 @@ public struct Lambda: AWSService {
         return try await self.stopDurableExecution(input, logger: logger)
     }
 
-    /// Adds tags to a function, event source mapping, or code signing configuration.
+    /// Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
     @Sendable
     @inlinable
     public func tagResource(_ input: TagResourceRequest, logger: Logger = .current) async throws {
@@ -3045,10 +3249,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Adds tags to a function, event source mapping, or code signing configuration.
+    /// Adds tags to a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
     ///
     /// Parameters:
-    ///   - resource: The resource's Amazon Resource Name (ARN).
+    ///   - resource: The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.
     ///   - tags: A list of tags to apply to the resource.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3064,7 +3268,7 @@ public struct Lambda: AWSService {
         return try await self.tagResource(input, logger: logger)
     }
 
-    /// Removes tags from a function, event source mapping, or code signing configuration.
+    /// Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
     @Sendable
     @inlinable
     public func untagResource(_ input: UntagResourceRequest, logger: Logger = .current) async throws {
@@ -3077,10 +3281,10 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Removes tags from a function, event source mapping, or code signing configuration.
+    /// Removes tags from a function, event source mapping, code signing configuration, capacity provider, network connector, customer-managed runtime, or layer.
     ///
     /// Parameters:
-    ///   - resource: The resource's Amazon Resource Name (ARN).
+    ///   - resource: The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.
     ///   - tagKeys: A list of tag keys to remove from the resource.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3096,7 +3300,7 @@ public struct Lambda: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
-    /// Updates the configuration of a Lambda function alias.
+    /// Updates the configuration of a Lambda Event Function alias.
     @Sendable
     @inlinable
     public func updateAlias(_ input: UpdateAliasRequest, logger: Logger = .current) async throws -> AliasConfiguration {
@@ -3109,7 +3313,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Updates the configuration of a Lambda function alias.
+    /// Updates the configuration of a Lambda Event Function alias.
     ///
     /// Parameters:
     ///   - description: A description of the alias.
@@ -3243,9 +3447,9 @@ public struct Lambda: AWSService {
     ///   - functionResponseTypes: (Kinesis, DynamoDB Streams, Amazon MSK, self-managed Apache Kafka, and Amazon SQS) A list of current response type enums applied to the event source mapping.
     ///   - kmsKeyArn:  The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's filter criteria. By default, Lambda does not encrypt your filter criteria object. Specify this property to encrypt data using your own customer managed key.
     ///   - loggingConfig: 
-    ///   - maximumBatchingWindowInSeconds: The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1.
+    ///   - maximumBatchingWindowInSeconds: The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
     ///   - maximumRecordAgeInSeconds: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records older than the specified age. The default value is infinite (-1).
-    ///   - maximumRetryAttempts: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.
+    ///   - maximumRetryAttempts: (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires. For Kafka event source mappings with ConsumptionMode set to Queue, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's group.share.delivery.count.limit.
     ///   - metricsConfig: The metrics configuration for your event source. For more information, see Event source mapping metrics.
     ///   - parallelizationFactor: (Kinesis and DynamoDB Streams only) The number of batches to process from each shard concurrently.
     ///   - provisionedPollerConfig: (Amazon SQS, Amazon MSK, and self-managed Apache Kafka only) The provisioned mode configuration for the event source. For more information, see provisioned mode.
@@ -3308,7 +3512,7 @@ public struct Lambda: AWSService {
         return try await self.updateEventSourceMapping(input, logger: logger)
     }
 
-    /// Updates a Lambda function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.  For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
+    /// Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.  For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
     @Sendable
     @inlinable
     public func updateFunctionCode(_ input: UpdateFunctionCodeRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
@@ -3321,7 +3525,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Updates a Lambda function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.  For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
+    /// Updates a Lambda Event Function's code. If code signing is enabled for the function, the code package must be signed by a trusted publisher. For more information, see Configuring code signing for Lambda. If the function's package type is Image, then you must specify the code package in ImageUri as the URI of a container image in the Amazon ECR registry. If the function's package type is Zip, then you must specify the deployment package as a .zip file archive. Enter the Amazon S3 bucket and key of the code .zip file location. You can also provide the function code inline using the ZipFile field. The code in the deployment package must be compatible with the target instruction set architecture of the function (x86-64 or arm64). The function's code is locked when you publish a version. You can't modify the code of a published version, only the unpublished version.  For a function defined as a container image, Lambda resolves the image tag to an image digest. In Amazon ECR, if you update the image tag to a new image, Lambda does not automatically update the function.
     ///
     /// Parameters:
     ///   - architectures: The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is x86_64.
@@ -3373,7 +3577,7 @@ public struct Lambda: AWSService {
         return try await self.updateFunctionCode(input, logger: logger)
     }
 
-    /// Modify the version-specific settings of a Lambda function. When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The LastUpdateStatus, LastUpdateStatusReason, and LastUpdateStatusReasonCode fields in the response from GetFunctionConfiguration indicate when the update is complete and the function is processing events with the new configuration. For more information, see Lambda function states. These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version. To configure function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use AddPermission.
+    /// Modifies the version-specific settings of a Lambda Event Function. When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The LastUpdateStatus, LastUpdateStatusReason, and LastUpdateStatusReasonCode fields in the response from GetFunctionConfiguration indicate when the update is complete and the function is processing events with the new configuration. For more information, see Lambda function states. These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version. To configure function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use AddPermission.
     @Sendable
     @inlinable
     public func updateFunctionConfiguration(_ input: UpdateFunctionConfigurationRequest, logger: Logger = .current) async throws -> FunctionConfiguration {
@@ -3386,15 +3590,16 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Modify the version-specific settings of a Lambda function. When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The LastUpdateStatus, LastUpdateStatusReason, and LastUpdateStatusReasonCode fields in the response from GetFunctionConfiguration indicate when the update is complete and the function is processing events with the new configuration. For more information, see Lambda function states. These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version. To configure function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use AddPermission.
+    /// Modifies the version-specific settings of a Lambda Event Function. When you update a function, Lambda provisions an instance of the function and its supporting resources. If your function connects to a VPC, this process can take a minute. During this time, you can't modify the function, but you can still invoke it. The LastUpdateStatus, LastUpdateStatusReason, and LastUpdateStatusReasonCode fields in the response from GetFunctionConfiguration indicate when the update is complete and the function is processing events with the new configuration. For more information, see Lambda function states. These settings can vary between versions of a function and are locked when you publish a version. You can't modify the configuration of a published version, only the unpublished version. To configure function concurrency, use PutFunctionConcurrency. To grant invoke permissions to an Amazon Web Services account or Amazon Web Services service, use AddPermission.
     ///
     /// Parameters:
+    ///   - acceleratorConfig: The accelerator resource settings for a Lambda execution environment.
     ///   - capacityProviderConfig: Configuration for the capacity provider that manages compute resources for Lambda functions.
     ///   - deadLetterConfig: A dead-letter queue configuration that specifies the queue or topic where Lambda sends asynchronous events when they fail processing. For more information, see Dead-letter queues.
     ///   - description: A description of the function.
     ///   - durableConfig: Configuration settings for durable functions, including execution timeout, retention period for execution history, and an optional ARN of the Key Management Service (KMS) customer managed key that is used to encrypt your durable execution's payload data, including input, output, and error payloads.
     ///   - environment: Environment variables that are accessible from function code during execution.
-    ///   - ephemeralStorage: The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see Configuring ephemeral storage (console).
+    ///   - ephemeralStorage: The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use AcceleratorConfig, the maximum is 32,768 MB. For more information, see Configuring ephemeral storage (console).
     ///   - fileSystemConfigs: Connection settings for an Amazon EFS file system or an Amazon S3 Files file system.
     ///   - functionName: The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
     ///   - handler: The name of the method within your code that Lambda calls to run your function. Handler is required if the deployment package is a .zip file archive. The format includes the file name. It can also include namespaces and other qualifiers, depending on the runtime. For more information, see Lambda programming model.
@@ -3406,13 +3611,15 @@ public struct Lambda: AWSService {
     ///   - revisionId: Update the function only if the revision ID matches the ID that's specified. Use this option to avoid modifying a function that has changed since you last read it.
     ///   - role: The Amazon Resource Name (ARN) of the function's execution role.
     ///   - runtime: The identifier of the function's  runtime. Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image. The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
+    ///   - runtimeConfig: The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
     ///   - snapStart: The function's SnapStart setting.
-    ///   - timeout: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
+    ///   - timeout: The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
     ///   - tracingConfig: Set Mode to Active to sample and trace a subset of incoming requests with X-Ray.
     ///   - vpcConfig: For network connectivity to Amazon Web Services resources in a VPC, specify a list of security groups and subnets in the VPC. When you connect a function to a VPC, it can access resources and the internet only through that VPC. For more information, see Configuring a Lambda function to access resources in a VPC.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateFunctionConfiguration(
+        acceleratorConfig: AcceleratorConfig? = nil,
         capacityProviderConfig: CapacityProviderConfig? = nil,
         deadLetterConfig: DeadLetterConfig? = nil,
         description: String? = nil,
@@ -3430,6 +3637,7 @@ public struct Lambda: AWSService {
         revisionId: String? = nil,
         role: String? = nil,
         runtime: Runtime? = nil,
+        runtimeConfig: FunctionRuntimeConfig? = nil,
         snapStart: SnapStart? = nil,
         timeout: Int? = nil,
         tracingConfig: TracingConfig? = nil,
@@ -3437,6 +3645,7 @@ public struct Lambda: AWSService {
         logger: Logger = .current        
     ) async throws -> FunctionConfiguration {
         let input = UpdateFunctionConfigurationRequest(
+            acceleratorConfig: acceleratorConfig, 
             capacityProviderConfig: capacityProviderConfig, 
             deadLetterConfig: deadLetterConfig, 
             description: description, 
@@ -3454,6 +3663,7 @@ public struct Lambda: AWSService {
             revisionId: revisionId, 
             role: role, 
             runtime: runtime, 
+            runtimeConfig: runtimeConfig, 
             snapStart: snapStart, 
             timeout: timeout, 
             tracingConfig: tracingConfig, 
@@ -3503,7 +3713,7 @@ public struct Lambda: AWSService {
         return try await self.updateFunctionEventInvokeConfig(input, logger: logger)
     }
 
-    /// Updates the configuration for a Lambda function URL.
+    /// Updates the configuration for a function URL of a Lambda Event Function.
     @Sendable
     @inlinable
     public func updateFunctionUrlConfig(_ input: UpdateFunctionUrlConfigRequest, logger: Logger = .current) async throws -> UpdateFunctionUrlConfigResponse {
@@ -3516,7 +3726,7 @@ public struct Lambda: AWSService {
             logger: logger
         )
     }
-    /// Updates the configuration for a Lambda function URL.
+    /// Updates the configuration for a function URL of a Lambda Event Function.
     ///
     /// Parameters:
     ///   - authType: The type of authentication that your function URL uses. Set to AWS_IAM if you want to restrict access to authenticated users only. Set to NONE if you want to bypass IAM authentication to create a public endpoint. For more information, see Control access to Lambda function URLs.
@@ -3542,6 +3752,38 @@ public struct Lambda: AWSService {
             qualifier: qualifier
         )
         return try await self.updateFunctionUrlConfig(input, logger: logger)
+    }
+
+    /// Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's tags, use TagResource. The layer's LastUpdateStatus is InProgress until the update finishes. Use GetLayer to check when the LastUpdateStatus is Successful.
+    @Sendable
+    @inlinable
+    public func updateLayer(_ input: UpdateLayerRequest, logger: Logger = .current) async throws -> UpdateLayerResponse {
+        try await self.client.execute(
+            operation: "UpdateLayer", 
+            path: "/2018-10-31/layers/{LayerName}", 
+            httpMethod: .put, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the description of an Lambda layer resource. The layer must be in the Active state. To change the layer's tags, use TagResource. The layer's LastUpdateStatus is InProgress until the update finishes. Use GetLayer to check when the LastUpdateStatus is Successful.
+    ///
+    /// Parameters:
+    ///   - description: A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateLayer(
+        description: String? = nil,
+        layerName: String,
+        logger: Logger = .current        
+    ) async throws -> UpdateLayerResponse {
+        let input = UpdateLayerRequest(
+            description: description, 
+            layerName: layerName
+        )
+        return try await self.updateLayer(input, logger: logger)
     }
 }
 
@@ -3702,11 +3944,11 @@ extension Lambda {
     ///   - durableExecutionName: Filter executions by name. Only executions with names that matches this string are returned.
     ///   - functionName: The name or ARN of the Lambda function. You can specify a function name, a partial ARN, or a full ARN.
     ///   - maxItems: Maximum number of executions to return (1-1000). Default is 100.
-    ///   - qualifier: The function version or alias. If not specified, lists executions for the $LATEST version.
+    ///   - qualifier: The function version to filter executions by. If you don't specify a qualifier, this operation returns executions across all versions of the Lambda function.
     ///   - reverseOrder: Set to true to return results in chronological order (oldest first). Default is false.
     ///   - startedAfter: Filter executions that started after this timestamp (ISO 8601 format).
     ///   - startedBefore: Filter executions that started before this timestamp (ISO 8601 format).
-    ///   - statuses: Filter executions by status. Valid values: RUNNING, SUCCEEDED, FAILED, TIMED_OUT, STOPPED.
+    ///   - statuses: Filters the executions by status. Specify one of the following values:    RUNNING – The execution is running or waiting for pending operations to complete.    PAUSING – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.    PAUSED – The execution is paused, and Lambda doesn't invoke your function.    SUCCEEDED – The execution completed successfully.    FAILED – The execution completed with an error.    TIMED_OUT – The execution exceeded its execution timeout.    STOPPED – A StopDurableExecution request stopped the execution.    DELETING – A DeleteDurableExecution request is deleting the execution and its data.
     ///   - logger: Logger used for logging
     @inlinable
     public func listDurableExecutionsByFunctionPaginator(
@@ -4094,6 +4336,84 @@ extension Lambda {
             qualifier: qualifier
         )
         try await self.waitUntilFunctionUpdatedV2(input, logger: logger)
+    }
+
+    /// Waiter for operation ``getLayer(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilLayerActive(
+        _ input: GetLayerRequest,
+        maxWaitTime: Swift.Duration? = nil,
+        logger: Logger = .current
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetLayerRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("state", expected: "Active")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("state", expected: "Failed")),
+                .init(state: .retry, matcher: try! JMESPathMatcher("state", expected: "Pending")),
+            ],
+            minDelayTime: .seconds(1),
+            maxDelayTime: .seconds(300),
+            command: self.getLayer
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getLayer(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilLayerActive(
+        layerName: String,
+        logger: Logger = .current        
+    ) async throws {
+        let input = GetLayerRequest(
+            layerName: layerName
+        )
+        try await self.waitUntilLayerActive(input, logger: logger)
+    }
+
+    /// Waiter for operation ``getLayer(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilLayerUpdated(
+        _ input: GetLayerRequest,
+        maxWaitTime: Swift.Duration? = nil,
+        logger: Logger = .current
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetLayerRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("lastUpdateStatus", expected: "Successful")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("lastUpdateStatus", expected: "Failed")),
+                .init(state: .retry, matcher: try! JMESPathMatcher("lastUpdateStatus", expected: "InProgress")),
+            ],
+            minDelayTime: .seconds(1),
+            maxDelayTime: .seconds(300),
+            command: self.getLayer
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getLayer(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - layerName: The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilLayerUpdated(
+        layerName: String,
+        logger: Logger = .current        
+    ) async throws {
+        let input = GetLayerRequest(
+            layerName: layerName
+        )
+        try await self.waitUntilLayerUpdated(input, logger: logger)
     }
 
     /// Waiter for operation ``getFunctionConfiguration(_:logger:)``.

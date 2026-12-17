@@ -119,6 +119,7 @@ extension Organizations {
         @inlinable public static var emailVerificationCodeExpired: Self { .init(rawValue: "EMAIL_VERIFICATION_CODE_EXPIRED") }
         @inlinable public static var handshakeRateLimitExceeded: Self { .init(rawValue: "HANDSHAKE_RATE_LIMIT_EXCEEDED") }
         @inlinable public static var invalidPaymentInstrument: Self { .init(rawValue: "INVALID_PAYMENT_INSTRUMENT") }
+        @inlinable public static var invalidResourceState: Self { .init(rawValue: "INVALID_RESOURCE_STATE") }
         @inlinable public static var masterAccountAddressDoesNotMatchMarketplace: Self { .init(rawValue: "MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE") }
         @inlinable public static var masterAccountMissingBusinessLicense: Self { .init(rawValue: "MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE") }
         @inlinable public static var masterAccountMissingContactInfo: Self { .init(rawValue: "MASTER_ACCOUNT_MISSING_CONTACT_INFO") }
@@ -129,6 +130,12 @@ extension Organizations {
         @inlinable public static var maxTagLimitExceeded: Self { .init(rawValue: "MAX_TAG_LIMIT_EXCEEDED") }
         @inlinable public static var memberAccountPaymentInstrumentRequired: Self { .init(rawValue: "MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED") }
         @inlinable public static var minPolicyTypeAttachmentLimitExceeded: Self { .init(rawValue: "MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED") }
+        @inlinable public static var oneTimePasscodeAttemptsExceeded: Self { .init(rawValue: "ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED") }
+        @inlinable public static var oneTimePasscodeExpired: Self { .init(rawValue: "ONE_TIME_PASSCODE_EXPIRED") }
+        @inlinable public static var oneTimePasscodeInvalid: Self { .init(rawValue: "ONE_TIME_PASSCODE_INVALID") }
+        @inlinable public static var oneTimePasscodeNotApplicable: Self { .init(rawValue: "ONE_TIME_PASSCODE_NOT_APPLICABLE") }
+        @inlinable public static var oneTimePasscodeRequired: Self { .init(rawValue: "ONE_TIME_PASSCODE_REQUIRED") }
+        @inlinable public static var oneTimePasscodeResendLimitExceeded: Self { .init(rawValue: "ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED") }
         @inlinable public static var organizationNotInAllFeaturesMode: Self { .init(rawValue: "ORGANIZATION_NOT_IN_ALL_FEATURES_MODE") }
         @inlinable public static var ouDepthLimitExceeded: Self { .init(rawValue: "OU_DEPTH_LIMIT_EXCEEDED") }
         @inlinable public static var ouNumberLimitExceeded: Self { .init(rawValue: "OU_NUMBER_LIMIT_EXCEEDED") }
@@ -194,9 +201,11 @@ extension Organizations {
         @inlinable public static var bedrockPolicy: Self { .init(rawValue: "BEDROCK_POLICY") }
         @inlinable public static var chatbotPolicy: Self { .init(rawValue: "CHATBOT_POLICY") }
         @inlinable public static var declarativePolicyEc2: Self { .init(rawValue: "DECLARATIVE_POLICY_EC2") }
+        @inlinable public static var guarddutyPolicy: Self { .init(rawValue: "GUARDDUTY_POLICY") }
         @inlinable public static var inspectorPolicy: Self { .init(rawValue: "INSPECTOR_POLICY") }
         @inlinable public static var networkSecurityDirectorPolicy: Self { .init(rawValue: "NETWORK_SECURITY_DIRECTOR_POLICY") }
         @inlinable public static var s3Policy: Self { .init(rawValue: "S3_POLICY") }
+        @inlinable public static var securityhubCspmPolicy: Self { .init(rawValue: "SECURITYHUB_CSPM_POLICY") }
         @inlinable public static var securityhubPolicy: Self { .init(rawValue: "SECURITYHUB_POLICY") }
         @inlinable public static var tagPolicy: Self { .init(rawValue: "TAG_POLICY") }
         @inlinable public static var upgradeRolloutPolicy: Self { .init(rawValue: "UPGRADE_ROLLOUT_POLICY") }
@@ -257,6 +266,7 @@ extension Organizations {
         @inlinable public static var responsibilityTransfer: Self { .init(rawValue: "RESPONSIBILITY_TRANSFER") }
         @inlinable public static var transferStartTimestamp: Self { .init(rawValue: "TRANSFER_START_TIMESTAMP") }
         @inlinable public static var transferType: Self { .init(rawValue: "TRANSFER_TYPE") }
+        @inlinable public static var verificationMethod: Self { .init(rawValue: "VERIFICATION_METHOD") }
     }
 
     public struct HandshakeState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -363,10 +373,12 @@ extension Organizations {
         @inlinable public static var bedrockPolicy: Self { .init(rawValue: "BEDROCK_POLICY") }
         @inlinable public static var chatbotPolicy: Self { .init(rawValue: "CHATBOT_POLICY") }
         @inlinable public static var declarativePolicyEc2: Self { .init(rawValue: "DECLARATIVE_POLICY_EC2") }
+        @inlinable public static var guarddutyPolicy: Self { .init(rawValue: "GUARDDUTY_POLICY") }
         @inlinable public static var inspectorPolicy: Self { .init(rawValue: "INSPECTOR_POLICY") }
         @inlinable public static var networkSecurityDirectorPolicy: Self { .init(rawValue: "NETWORK_SECURITY_DIRECTOR_POLICY") }
         @inlinable public static var resourceControlPolicy: Self { .init(rawValue: "RESOURCE_CONTROL_POLICY") }
         @inlinable public static var s3Policy: Self { .init(rawValue: "S3_POLICY") }
+        @inlinable public static var securityhubCspmPolicy: Self { .init(rawValue: "SECURITYHUB_CSPM_POLICY") }
         @inlinable public static var securityhubPolicy: Self { .init(rawValue: "SECURITYHUB_POLICY") }
         @inlinable public static var serviceControlPolicy: Self { .init(rawValue: "SERVICE_CONTROL_POLICY") }
         @inlinable public static var tagPolicy: Self { .init(rawValue: "TAG_POLICY") }
@@ -423,19 +435,25 @@ extension Organizations {
     public struct AcceptHandshakeRequest: AWSEncodableShape {
         /// ID for the handshake that you want to accept. The regex pattern for  handshake ID string requires "h-"  followed by from 8 to 32 lowercase letters or digits.
         public let handshakeId: String
+        /// The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with ConstraintViolationException and the reason ONE_TIME_PASSCODE_NOT_APPLICABLE.
+        public let oneTimePasscode: String?
 
         @inlinable
-        public init(handshakeId: String) {
+        public init(handshakeId: String, oneTimePasscode: String? = nil) {
             self.handshakeId = handshakeId
+            self.oneTimePasscode = oneTimePasscode
         }
 
         public func validate(name: String) throws {
             try self.validate(self.handshakeId, name: "handshakeId", parent: name, max: 34)
             try self.validate(self.handshakeId, name: "handshakeId", parent: name, pattern: "^h-[0-9a-z]{8,32}$")
+            try self.validate(self.oneTimePasscode, name: "oneTimePasscode", parent: name, max: 20)
+            try self.validate(self.oneTimePasscode, name: "oneTimePasscode", parent: name, pattern: "^[a-zA-Z0-9]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case handshakeId = "HandshakeId"
+            case oneTimePasscode = "OneTimePasscode"
         }
     }
 
@@ -453,7 +471,7 @@ extension Organizations {
         }
     }
 
-    public struct AccessDeniedForDependencyException: AWSErrorShape {
+    public struct AccessDeniedForDependencyException: AWSDecodableShape {
         public let reason: AccessDeniedForDependencyExceptionReason?
 
         @inlinable
@@ -607,7 +625,7 @@ extension Organizations {
         }
     }
 
-    public struct ConstraintViolationException: AWSErrorShape {
+    public struct ConstraintViolationException: AWSDecodableShape {
         public let reason: ConstraintViolationExceptionReason?
 
         @inlinable
@@ -861,7 +879,7 @@ extension Organizations {
         public let name: String
         /// A list of tags that you want to attach to the newly created policy. For each tag in the list, you must specify both a tag key and a value. You can set the value to an empty string, but you can't set it to null. For more information about tagging, see Tagging Organizations resources in the Organizations User Guide.  If any one of the tags is not valid or if you exceed the allowed number of tags for a policy, then the entire request fails and the policy is not created.
         public let tags: [Tag]?
-        /// The type of policy to create. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The type of policy to create. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let type: PolicyType
 
         @inlinable
@@ -1137,7 +1155,7 @@ extension Organizations {
     }
 
     public struct DescribeEffectivePolicyRequest: AWSEncodableShape {
-        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: EffectivePolicyType
         /// When you're signed in as the management account, specify the ID of the account that you want details about. Specifying an organization root or organizational unit (OU) as the target is not supported.
         public let targetId: String?
@@ -1378,7 +1396,7 @@ extension Organizations {
     }
 
     public struct DisablePolicyTypeRequest: AWSEncodableShape {
-        /// The policy type that you want to disable in this root. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The policy type that you want to disable in this root. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: PolicyType
         /// ID for the root in which you want to disable a policy type. You can get the ID from the ListRoots operation. The regex pattern for a root ID string requires "r-" followed by  from 4 to 32 lowercase letters or digits.
         public let rootId: String
@@ -1501,7 +1519,7 @@ extension Organizations {
     }
 
     public struct EnablePolicyTypeRequest: AWSEncodableShape {
-        /// The policy type that you want to enable. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The policy type that you want to enable. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: PolicyType
         /// ID for the root in which you want to enable a policy type. You can get the ID from the ListRoots operation. The regex pattern for a root ID string requires "r-" followed by  from 4 to 32 lowercase letters or digits.
         public let rootId: String
@@ -1597,7 +1615,7 @@ extension Organizations {
         }
     }
 
-    public struct HandshakeConstraintViolationException: AWSErrorShape {
+    public struct HandshakeConstraintViolationException: AWSDecodableShape {
         public let reason: HandshakeConstraintViolationExceptionReason?
 
         @inlinable
@@ -1660,7 +1678,7 @@ extension Organizations {
     public struct HandshakeResource: AWSDecodableShape {
         /// An array of HandshakeResource objects. When needed, contains additional details for a handshake. For example, the email address for the sender.
         public let resources: [HandshakeResource]?
-        /// The type of information being passed, specifying how the value is to be interpreted by the other party:    ACCOUNT: ID for an Amazon Web Services account.    ORGANIZATION: ID for an organization.    EMAIL: Email address for the recipient.    OWNER_EMAIL: Email address for the sender.    OWNER_NAME: Name of the sender.    NOTES: Additional text included by the sender for the recipient.
+        /// The type of information being passed, specifying how the value is to be interpreted by the other party:    ACCOUNT: ID for an Amazon Web Services account.    ORGANIZATION: ID for an organization.    EMAIL: Email address for the recipient.    OWNER_EMAIL: Email address for the sender.    OWNER_NAME: Name of the sender.    NOTES: Additional text included by the sender for the recipient.    VERIFICATION_METHOD: Verification required to accept the handshake. The value ONE_TIME_PASSCODE means the recipient must specify a one-time passcode in the OneTimePasscode parameter of AcceptHandshake.
         public let type: HandshakeResourceType?
         /// Additional information for the handshake. The format of the value string must match the requirements of the specified type.
         public let value: String?
@@ -1679,7 +1697,7 @@ extension Organizations {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         public let reason: InvalidInputExceptionReason?
 
         @inlinable
@@ -1936,7 +1954,7 @@ extension Organizations {
         public let maxResults: Int?
         /// The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
         public let nextToken: String?
-        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: EffectivePolicyType
 
         @inlinable
@@ -1965,7 +1983,7 @@ extension Organizations {
         public let accounts: [Account]?
         /// If present, indicates that more output is available than is  included in the current response. Use this value in the NextToken request parameter  in a subsequent call to the operation to get the next part of the output. You should repeat this  until the NextToken response element comes back as null.
         public let nextToken: String?
-        /// The specified policy type. One of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The specified policy type. One of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: EffectivePolicyType?
 
         @inlinable
@@ -2188,7 +2206,7 @@ extension Organizations {
         public let maxResults: Int?
         /// The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
         public let nextToken: String?
-        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: EffectivePolicyType
 
         @inlinable
@@ -2227,7 +2245,7 @@ extension Organizations {
         public let nextToken: String?
         /// The path in the organization where the specified account exists.
         public let path: String?
-        /// The specified policy type. One of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The specified policy type. One of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let policyType: EffectivePolicyType?
 
         @inlinable
@@ -2544,7 +2562,7 @@ extension Organizations {
     }
 
     public struct ListPoliciesForTargetRequest: AWSEncodableShape {
-        /// The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let filter: PolicyType
         /// The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
         public let maxResults: Int?
@@ -2597,7 +2615,7 @@ extension Organizations {
     }
 
     public struct ListPoliciesRequest: AWSEncodableShape {
-        /// Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+        /// Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
         public let filter: PolicyType
         /// The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
         public let maxResults: Int?
@@ -2806,6 +2824,20 @@ extension Organizations {
             case accountId = "AccountId"
             case destinationParentId = "DestinationParentId"
             case sourceParentId = "SourceParentId"
+        }
+    }
+
+    public struct OneTimePasscodeResendCooldownException: AWSDecodableShape {
+        /// The date and time when you can request the next one-time passcode.
+        public let nextPasscodeAvailableAt: Date?
+
+        @inlinable
+        public init(nextPasscodeAvailableAt: Date? = nil) {
+            self.nextPasscodeAvailableAt = nextPasscodeAvailableAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextPasscodeAvailableAt = "NextPasscodeAvailableAt"
         }
     }
 
@@ -3073,6 +3105,39 @@ extension Organizations {
         }
     }
 
+    public struct ResendOneTimePasscodeRequest: AWSEncodableShape {
+        /// The ID of the resource that you want a new one-time passcode for, such as a handshake that requires one. The regex pattern for  handshake ID string requires "h-"  followed by from 8 to 32 lowercase letters or digits.
+        public let resourceId: String
+
+        @inlinable
+        public init(resourceId: String) {
+            self.resourceId = resourceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resourceId, name: "resourceId", parent: name, max: 34)
+            try self.validate(self.resourceId, name: "resourceId", parent: name, pattern: "^(h-[0-9a-z]{8,32})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceId = "ResourceId"
+        }
+    }
+
+    public struct ResendOneTimePasscodeResponse: AWSDecodableShape {
+        /// The number of new passcodes that you can still request for this resource.
+        public let passcodesRemaining: Int?
+
+        @inlinable
+        public init(passcodesRemaining: Int? = nil) {
+            self.passcodesRemaining = passcodesRemaining
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case passcodesRemaining = "PasscodesRemaining"
+        }
+    }
+
     public struct ResourcePolicy: AWSDecodableShape {
         /// The policy text of the resource policy.
         public let content: String?
@@ -3273,7 +3338,7 @@ extension Organizations {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3493,7 +3558,7 @@ public struct OrganizationsErrorType: AWSErrorType, Decodable {
         case concurrentModificationException
         /// The request failed because it conflicts with the current state of the specified resource.
         case conflictException
-        /// Performing this operation violates a minimum or maximum value limit. For example, attempting to remove the last service control policy (SCP) from an OU or root, inviting or creating too many accounts to the organization, or attaching too many policies to an account, OU, or root. This exception includes a reason that contains additional information about the violated limit:  Some of the reasons in the following list might not be applicable to this specific API or operation.    ACCOUNT_CANNOT_LEAVE_ORGANIZATION: You attempted to remove the management account from the organization. You can't remove the management account. Instead, after you remove all member accounts, delete the organization itself.   ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION: You attempted to remove an account from the organization that doesn't yet have enough information to exist as a standalone account. This account requires you to first complete phone verification. Follow the steps at Removing a member account from your organization in the Organizations User Guide.   ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED: You attempted to exceed the number of accounts that can be in progress at a time.   ACCOUNT_CREATION_NOT_COMPLETE: Your account setup isn't complete or your account isn't fully active. You must complete the account setup before you create an organization.   ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY: Your account setup isn't complete or your account isn't fully active to invite or accept a Billing Transfer invitation.   ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS: You cannot delete organization due to an ongoing responsibility transfer process. For example, a pending invitation or an in-progress transfer. To delete the organization, you must resolve the current transfer process.   ACCOUNT_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the limit on the number of accounts in an organization. If you need more accounts, contact Amazon Web Services Support to request an increase in your limit.  Or the number of invitations that you tried to send would cause you to exceed the limit of accounts in your organization. Send fewer invitations or contact Amazon Web Services Support to request an increase in the number of accounts.  Deleted and closed accounts still count toward your limit.   If you get this exception when running a command immediately after creating the organization, wait one hour and try again. After an hour, if the command continues to fail with this error, contact Amazon Web Services Support.    ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED: Your organization has more than 5000 accounts, and you can only use the standard migration process for organizations with less than 5000 accounts. Use the assisted migration process to enable all features mode, or create a support case for assistance if you are unable to use assisted migration.   CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR: You cannot register a suspended account as a delegated administrator.   CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR: You attempted to register the management account of the organization as a delegated administrator for an Amazon Web Services service integrated with Organizations. You can designate only a member account as a delegated administrator.   CANNOT_CLOSE_MANAGEMENT_ACCOUNT: You attempted to close the management account. To close the management account for the organization, you must first either remove or close all member accounts in the organization. Follow standard account closure process using root credentials.​    CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG: You attempted to remove an account that is registered as a delegated administrator for a service integrated with your organization. To complete this operation, you must first deregister this account as a delegated administrator.    CLOSE_ACCOUNT_QUOTA_EXCEEDED: You have exceeded close account quota for the past 30 days.    CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED: You attempted to exceed the number of accounts that you can close at a time. ​    CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION: To create an organization in the specified region, you must enable all features mode.   DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE: You attempted to register an Amazon Web Services account as a delegated administrator for an Amazon Web Services service that already has a delegated administrator. To complete this operation, you must first deregister any existing delegated administrators for this service.   EMAIL_VERIFICATION_CODE_EXPIRED: The email verification code is only valid for a limited period of time. You must resubmit the request and generate a new verification code.   HANDSHAKE_RATE_LIMIT_EXCEEDED: You attempted to exceed the number of handshakes that you can send in one day.   INVALID_PAYMENT_INSTRUMENT: You cannot remove an account because no supported payment method is associated with the account. Amazon Web Services does not support cards issued by financial institutions in Russia or Belarus. For more information, see Managing your Amazon Web Services payments.   MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in this organization, you first must migrate the organization's management account to the marketplace that corresponds to the management account's address. All accounts in an organization must be associated with the same marketplace.   MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE: Applies only to the Amazon Web Services Regions in China. To create an organization, the master must have a valid business license. For more information, contact customer support.   MASTER_ACCOUNT_MISSING_CONTACT_INFO: To complete this operation, you must first provide a valid contact address and phone number for the management account. Then try the operation again.   MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED: To complete this operation, the management account must have an associated account in the Amazon Web Services GovCloud (US-West) Region. For more information, see Organizations in the  Amazon Web Services GovCloud User Guide.   MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To create an organization with this management account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED: You attempted to register more delegated administrators than allowed for the service principal.    MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to exceed the number of policies of a certain type that can be attached to an entity at one time.   MAX_TAG_LIMIT_EXCEEDED: You have exceeded the number of tags allowed on this resource.    MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To complete this operation with this member account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy from an entity that would cause the entity to have fewer than the minimum number of policies of a certain type required.   ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation that requires the organization to be configured to support all features. An organization that supports only consolidated billing features can't perform this operation.   OU_DEPTH_LIMIT_EXCEEDED: You attempted to create an OU tree that is too many levels deep.   OU_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the number of OUs that you can have in an organization.   POLICY_CONTENT_LIMIT_EXCEEDED: You attempted to create a policy that is larger than the maximum size.   POLICY_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the number of policies that you can have in an organization.   POLICY_TYPE_ENABLED_FOR_THIS_SERVICE: You attempted to disable service access before you disabled the policy type (for example, SECURITYHUB_POLICY). To complete this operation, you must first disable the policy type.   RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION: You have exceeded your inbound transfers limit.   RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION: You have exceeded the maximum length of your transfer chain.   RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION: You have exceeded your outbound transfers limit.   RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION: You have exceeded the maximum number of inbound transfers allowed in a transfer chain.   SERVICE_ACCESS_NOT_ENABLED:   You attempted to register a delegated administrator before you enabled service access. Call the EnableAWSServiceAccess API first.   You attempted to enable a policy type before you enabled service access. Call the EnableAWSServiceAccess API first.     TAG_POLICY_VIOLATION: You attempted to create or update a resource with tags that are not compliant with the tag policy requirements for this account.   TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS: The source organization cannot accept this transfer invitation because it is marked for deletion.   TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS: The source organization cannot accept this transfer invitation because target organization is marked for deletion.   TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED: You cannot update this transfer because it is no longer active. Transfers that have been withdrawn, declined, expired, or cancelled cannot be modified.   UNMET_BILLING_PREREQUISITE: Your current billing configuration is unsupported. Contact Amazon Web Services Support for assistance.   UNSUPPORTED_PRICING: Ineligible for Billing Transfer. Your organization is subject to a pricing agreement with Amazon Web Services that Billing Transfer does not support.   WAIT_PERIOD_ACTIVE: After you create an Amazon Web Services account, you must wait until at least four days after the account was created. Invited accounts aren't subject to this waiting period.
+        /// Performing this operation violates a minimum or maximum value limit. For example, attempting to remove the last service control policy (SCP) from an OU or root, inviting or creating too many accounts to the organization, or attaching too many policies to an account, OU, or root. This exception includes a reason that contains additional information about the violated limit:  Some of the reasons in the following list might not be applicable to this specific API or operation.    ACCOUNT_CANNOT_LEAVE_ORGANIZATION: You attempted to remove the management account from the organization. You can't remove the management account. Instead, after you remove all member accounts, delete the organization itself.   ACCOUNT_CANNOT_LEAVE_WITHOUT_PHONE_VERIFICATION: You attempted to remove an account from the organization that doesn't yet have enough information to exist as a standalone account. This account requires you to first complete phone verification. Follow the steps at Removing a member account from your organization in the Organizations User Guide.   ACCOUNT_CREATION_RATE_LIMIT_EXCEEDED: You attempted to exceed the number of accounts that can be in progress at a time.   ACCOUNT_CREATION_NOT_COMPLETE: Your account setup isn't complete or your account isn't fully active. You must complete the account setup before you create an organization.   ACCOUNT_NOT_ACTIVE_FOR_TRANSFER_RESPONSIBILITY: Your account setup isn't complete or your account isn't fully active to invite or accept a Billing Transfer invitation.   ACTIVE_RESPONSIBILITY_TRANSFER_PROCESS: You cannot delete organization due to an ongoing responsibility transfer process. For example, a pending invitation or an in-progress transfer. To delete the organization, you must resolve the current transfer process.   ACCOUNT_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the limit on the number of accounts in an organization. If you need more accounts, contact Amazon Web Services Support to request an increase in your limit.  Or the number of invitations that you tried to send would cause you to exceed the limit of accounts in your organization. Send fewer invitations or contact Amazon Web Services Support to request an increase in the number of accounts.  Deleted and closed accounts still count toward your limit.   If you get this exception when running a command immediately after creating the organization, wait one hour and try again. After an hour, if the command continues to fail with this error, contact Amazon Web Services Support.    ALL_FEATURES_MIGRATION_ORGANIZATION_SIZE_LIMIT_EXCEEDED: Your organization has more than 5000 accounts, and you can only use the standard migration process for organizations with less than 5000 accounts. Use the assisted migration process to enable all features mode, or create a support case for assistance if you are unable to use assisted migration.   CANNOT_REGISTER_SUSPENDED_ACCOUNT_AS_DELEGATED_ADMINISTRATOR: You cannot register a suspended account as a delegated administrator.   CANNOT_REGISTER_MASTER_AS_DELEGATED_ADMINISTRATOR: You attempted to register the management account of the organization as a delegated administrator for an Amazon Web Services service integrated with Organizations. You can designate only a member account as a delegated administrator.   CANNOT_CLOSE_MANAGEMENT_ACCOUNT: You attempted to close the management account. To close the management account for the organization, you must first either remove or close all member accounts in the organization. Follow standard account closure process using root credentials.​    CANNOT_REMOVE_DELEGATED_ADMINISTRATOR_FROM_ORG: You attempted to remove an account that is registered as a delegated administrator for a service integrated with your organization. To complete this operation, you must first deregister this account as a delegated administrator.    CLOSE_ACCOUNT_QUOTA_EXCEEDED: You have exceeded close account quota for the past 30 days.    CLOSE_ACCOUNT_REQUESTS_LIMIT_EXCEEDED: You attempted to exceed the number of accounts that you can close at a time. ​    CREATE_ORGANIZATION_IN_BILLING_MODE_UNSUPPORTED_REGION: To create an organization in the specified region, you must enable all features mode.   DELEGATED_ADMINISTRATOR_EXISTS_FOR_THIS_SERVICE: You attempted to register an Amazon Web Services account as a delegated administrator for an Amazon Web Services service that already has a delegated administrator. To complete this operation, you must first deregister any existing delegated administrators for this service.   EMAIL_VERIFICATION_CODE_EXPIRED: The email verification code is only valid for a limited period of time. You must resubmit the request and generate a new verification code.   HANDSHAKE_RATE_LIMIT_EXCEEDED: You attempted to exceed the number of handshakes that you can send in one day.   INVALID_PAYMENT_INSTRUMENT: You cannot remove an account because no supported payment method is associated with the account. Amazon Web Services does not support cards issued by financial institutions in Russia or Belarus. For more information, see Managing your Amazon Web Services payments.   INVALID_RESOURCE_STATE: The resource isn't in a valid state for this request. For example, you can't request a one-time passcode for a handshake that isn't in the OPEN state.   MASTER_ACCOUNT_ADDRESS_DOES_NOT_MATCH_MARKETPLACE: To create an account in this organization, you first must migrate the organization's management account to the marketplace that corresponds to the management account's address. All accounts in an organization must be associated with the same marketplace.   MASTER_ACCOUNT_MISSING_BUSINESS_LICENSE: Applies only to the Amazon Web Services Regions in China. To create an organization, the master must have a valid business license. For more information, contact customer support.   MASTER_ACCOUNT_MISSING_CONTACT_INFO: To complete this operation, you must first provide a valid contact address and phone number for the management account. Then try the operation again.   MASTER_ACCOUNT_NOT_GOVCLOUD_ENABLED: To complete this operation, the management account must have an associated account in the Amazon Web Services GovCloud (US-West) Region. For more information, see Organizations in the  Amazon Web Services GovCloud User Guide.   MASTER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To create an organization with this management account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   MAX_DELEGATED_ADMINISTRATORS_FOR_SERVICE_LIMIT_EXCEEDED: You attempted to register more delegated administrators than allowed for the service principal.    MAX_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to exceed the number of policies of a certain type that can be attached to an entity at one time.   MAX_TAG_LIMIT_EXCEEDED: You have exceeded the number of tags allowed on this resource.    MEMBER_ACCOUNT_PAYMENT_INSTRUMENT_REQUIRED: To complete this operation with this member account, you first must associate a valid payment instrument, such as a credit card, with the account. For more information, see Considerations before removing an account from an organization in the Organizations User Guide.   MIN_POLICY_TYPE_ATTACHMENT_LIMIT_EXCEEDED: You attempted to detach a policy from an entity that would cause the entity to have fewer than the minimum number of policies of a certain type required.   ONE_TIME_PASSCODE_ATTEMPTS_EXCEEDED: Too many incorrect one-time passcode attempts. Request a new passcode with ResendOneTimePasscode, and then try again.   ONE_TIME_PASSCODE_EXPIRED: The one-time passcode expired. A passcode is valid for 15 minutes. Request a new passcode with ResendOneTimePasscode, and then try again.   ONE_TIME_PASSCODE_INVALID: The one-time passcode doesn't match. Check the passcode in the most recent email, and then try again.   ONE_TIME_PASSCODE_NOT_APPLICABLE: One-time passcodes don't apply to this resource.   ONE_TIME_PASSCODE_REQUIRED: This operation requires a one-time passcode. In the OneTimePasscode parameter, specify the passcode that we sent to the primary email address of the account.   ONE_TIME_PASSCODE_RESEND_LIMIT_EXCEEDED: You requested the maximum number of new one-time passcodes for this resource. For next steps, see the Organizations User Guide.   ORGANIZATION_NOT_IN_ALL_FEATURES_MODE: You attempted to perform an operation that requires the organization to be configured to support all features. An organization that supports only consolidated billing features can't perform this operation.   OU_DEPTH_LIMIT_EXCEEDED: You attempted to create an OU tree that is too many levels deep.   OU_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the number of OUs that you can have in an organization.   POLICY_CONTENT_LIMIT_EXCEEDED: You attempted to create a policy that is larger than the maximum size.   POLICY_NUMBER_LIMIT_EXCEEDED: You attempted to exceed the number of policies that you can have in an organization.   POLICY_TYPE_ENABLED_FOR_THIS_SERVICE: You attempted to disable service access before you disabled the policy type (for example, SECURITYHUB_POLICY). To complete this operation, you must first disable the policy type.   RESPONSIBILITY_TRANSFER_MAX_INBOUND_QUOTA_VIOLATION: You have exceeded your inbound transfers limit.   RESPONSIBILITY_TRANSFER_MAX_LEVEL_VIOLATION: You have exceeded the maximum length of your transfer chain.   RESPONSIBILITY_TRANSFER_MAX_OUTBOUND_QUOTA_VIOLATION: You have exceeded your outbound transfers limit.   RESPONSIBILITY_TRANSFER_MAX_TRANSFERS_QUOTA_VIOLATION: You have exceeded the maximum number of inbound transfers allowed in a transfer chain.   SERVICE_ACCESS_NOT_ENABLED:   You attempted to register a delegated administrator before you enabled service access. Call the EnableAWSServiceAccess API first.   You attempted to enable a policy type before you enabled service access. Call the EnableAWSServiceAccess API first.     TAG_POLICY_VIOLATION: You attempted to create or update a resource with tags that are not compliant with the tag policy requirements for this account.   TRANSFER_RESPONSIBILITY_SOURCE_DELETION_IN_PROGRESS: The source organization cannot accept this transfer invitation because it is marked for deletion.   TRANSFER_RESPONSIBILITY_TARGET_DELETION_IN_PROGRESS: The source organization cannot accept this transfer invitation because target organization is marked for deletion.   TRANSFER_RESPONSIBILITY_UPDATE_NOT_ALLOWED: You cannot update this transfer because it is no longer active. Transfers that have been withdrawn, declined, expired, or cancelled cannot be modified.   UNMET_BILLING_PREREQUISITE: Your current billing configuration is unsupported. Contact Amazon Web Services Support for assistance.   UNSUPPORTED_PRICING: Ineligible for Billing Transfer. Your organization is subject to a pricing agreement with Amazon Web Services that Billing Transfer does not support.   WAIT_PERIOD_ACTIVE: After you create an Amazon Web Services account, you must wait until at least four days after the account was created. Invited accounts aren't subject to this waiting period.
         case constraintViolationException(Organizations.ConstraintViolationException)
         /// We can't find an create account request with the CreateAccountRequestId that you specified.
         case createAccountStatusNotFoundException
@@ -3529,6 +3594,8 @@ public struct OrganizationsErrorType: AWSErrorType, Decodable {
         case malformedPolicyDocumentException
         /// You can't remove a management account from an organization. If you want the management account to become a member account in another organization, you must first delete the current organization of the management account.
         case masterCannotLeaveOrganizationException
+        /// You just requested a one-time passcode. You can request a new one after the time shown in NextPasscodeAvailableAt.
+        case oneTimePasscodeResendCooldownException(Organizations.OneTimePasscodeResendCooldownException)
         /// The organization isn't empty. To delete an organization, you must first remove all accounts except the management account.
         case organizationNotEmptyException
         /// The specified OU is not empty. Move all accounts to another root or to other OUs, remove all child OUs, and try the operation again.
@@ -3617,6 +3684,9 @@ public struct OrganizationsErrorType: AWSErrorType, Decodable {
         case "InvalidResponsibilityTransferTransitionException": self.error = .invalidResponsibilityTransferTransitionException
         case "MalformedPolicyDocumentException": self.error = .malformedPolicyDocumentException
         case "MasterCannotLeaveOrganizationException": self.error = .masterCannotLeaveOrganizationException
+        case "OneTimePasscodeResendCooldownException":
+            let context = try singleValueContainer.decode(Organizations.OneTimePasscodeResendCooldownException.self)
+            self.error = .oneTimePasscodeResendCooldownException(context)
         case "OrganizationNotEmptyException": self.error = .organizationNotEmptyException
         case "OrganizationalUnitNotEmptyException": self.error = .organizationalUnitNotEmptyException
         case "OrganizationalUnitNotFoundException": self.error = .organizationalUnitNotFoundException
@@ -3679,6 +3749,7 @@ public struct OrganizationsErrorType: AWSErrorType, Decodable {
         case .invalidResponsibilityTransferTransitionException: "InvalidResponsibilityTransferTransitionException"
         case .malformedPolicyDocumentException: "MalformedPolicyDocumentException"
         case .masterCannotLeaveOrganizationException: "MasterCannotLeaveOrganizationException"
+        case .oneTimePasscodeResendCooldownException: "OneTimePasscodeResendCooldownException"
         case .organizationNotEmptyException: "OrganizationNotEmptyException"
         case .organizationalUnitNotEmptyException: "OrganizationalUnitNotEmptyException"
         case .organizationalUnitNotFoundException: "OrganizationalUnitNotFoundException"

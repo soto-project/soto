@@ -74,6 +74,30 @@ extension PCS {
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
     }
 
+    public struct DeepHealthCheckOnStartProfile: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var long: Self { .init(rawValue: "LONG") }
+        @inlinable public static var medium: Self { .init(rawValue: "MEDIUM") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var quick: Self { .init(rawValue: "QUICK") }
+    }
+
+    public struct DeepHealthCheckOnStartRepairAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var auto: Self { .init(rawValue: "AUTO") }
+        @inlinable public static var isolate: Self { .init(rawValue: "ISOLATE") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var replace: Self { .init(rawValue: "REPLACE") }
+    }
+
     public struct EndpointType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -93,6 +117,47 @@ extension PCS {
 
         @inlinable public static var everyBoot: Self { .init(rawValue: "EVERY_BOOT") }
         @inlinable public static var firstBootOnly: Self { .init(rawValue: "FIRST_BOOT_ONLY") }
+    }
+
+    public struct HealthMonitoringMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
+    }
+
+    public struct HealthMonitoringRepairAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var auto: Self { .init(rawValue: "AUTO") }
+        @inlinable public static var isolate: Self { .init(rawValue: "ISOLATE") }
+        @inlinable public static var none: Self { .init(rawValue: "NONE") }
+        @inlinable public static var replace: Self { .init(rawValue: "REPLACE") }
+    }
+
+    public struct JobSubmitPluginType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var starlark: Self { .init(rawValue: "STARLARK") }
+    }
+
+    public struct LaunchTemplateMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var custom: Self { .init(rawValue: "CUSTOM") }
+        @inlinable public static var managed: Self { .init(rawValue: "MANAGED") }
     }
 
     public struct NetworkType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -328,6 +393,8 @@ extension PCS {
         public let authKey: SlurmAuthKey?
         /// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
         public let cgroupCustomSettings: [CgroupCustomSetting]?
+        /// The job submit plugins to run on the cluster controller. Use job submit plugins to execute custom scripts during job submission and job modification to validate or modify the job's configuration. Custom scripts can accept or reject jobs based on their configuration or modify the configuration before job execution.
+        public let jobSubmitPlugins: [JobSubmitPlugin]?
         /// The JWT authentication configuration for Slurm REST API access.
         public let jwtAuth: JwtAuth?
         /// The time (in seconds) before an idle node is scaled down. Default: 600
@@ -340,10 +407,11 @@ extension PCS {
         public let slurmRest: SlurmRest?
 
         @inlinable
-        public init(accounting: Accounting? = nil, authKey: SlurmAuthKey? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, jwtAuth: JwtAuth? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: SlurmRest? = nil) {
+        public init(accounting: Accounting? = nil, authKey: SlurmAuthKey? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, jobSubmitPlugins: [JobSubmitPlugin]? = nil, jwtAuth: JwtAuth? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: SlurmRest? = nil) {
             self.accounting = accounting
             self.authKey = authKey
             self.cgroupCustomSettings = cgroupCustomSettings
+            self.jobSubmitPlugins = jobSubmitPlugins
             self.jwtAuth = jwtAuth
             self.scaleDownIdleTimeInSeconds = scaleDownIdleTimeInSeconds
             self.slurmCustomSettings = slurmCustomSettings
@@ -355,6 +423,7 @@ extension PCS {
             case accounting = "accounting"
             case authKey = "authKey"
             case cgroupCustomSettings = "cgroupCustomSettings"
+            case jobSubmitPlugins = "jobSubmitPlugins"
             case jwtAuth = "jwtAuth"
             case scaleDownIdleTimeInSeconds = "scaleDownIdleTimeInSeconds"
             case slurmCustomSettings = "slurmCustomSettings"
@@ -368,6 +437,8 @@ extension PCS {
         public let accounting: AccountingRequest?
         /// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
         public let cgroupCustomSettings: [CgroupCustomSetting]?
+        /// The job submit plugins to run on the cluster controller. Use job submit plugins to execute custom scripts during job submission and job modification to validate or modify the job's configuration. Custom scripts can accept or reject jobs based on their configuration or modify the configuration before job execution.
+        public let jobSubmitPlugins: [JobSubmitPlugin]?
         /// The time (in seconds) before an idle node is scaled down. Default: 600
         public let scaleDownIdleTimeInSeconds: Int?
         /// Additional Slurm-specific configuration that directly maps to Slurm settings.
@@ -378,18 +449,24 @@ extension PCS {
         public let slurmRest: SlurmRestRequest?
 
         @inlinable
-        public init(accounting: AccountingRequest? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: SlurmRestRequest? = nil) {
+        public init(accounting: AccountingRequest? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, jobSubmitPlugins: [JobSubmitPlugin]? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: SlurmRestRequest? = nil) {
             self.accounting = accounting
             self.cgroupCustomSettings = cgroupCustomSettings
+            self.jobSubmitPlugins = jobSubmitPlugins
             self.scaleDownIdleTimeInSeconds = scaleDownIdleTimeInSeconds
             self.slurmCustomSettings = slurmCustomSettings
             self.slurmdbdCustomSettings = slurmdbdCustomSettings
             self.slurmRest = slurmRest
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.jobSubmitPlugins, name: "jobSubmitPlugins", parent: name, max: 1)
+        }
+
         private enum CodingKeys: String, CodingKey {
             case accounting = "accounting"
             case cgroupCustomSettings = "cgroupCustomSettings"
+            case jobSubmitPlugins = "jobSubmitPlugins"
             case scaleDownIdleTimeInSeconds = "scaleDownIdleTimeInSeconds"
             case slurmCustomSettings = "slurmCustomSettings"
             case slurmdbdCustomSettings = "slurmdbdCustomSettings"
@@ -432,7 +509,7 @@ extension PCS {
     }
 
     public struct ComputeNodeGroup: AWSDecodableShape {
-        /// The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. If not provided, PCS uses the AMI ID specified in the custom launch template.
+        /// The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. If not present, PCS uses the AMI ID specified in the custom launch template.
         public let amiId: String?
         /// The unique Amazon Resource Name (ARN) of the compute node group.
         public let arn: String
@@ -440,7 +517,8 @@ extension PCS {
         public let clusterId: String
         /// The date and time the resource was created.
         public let createdAt: Date
-        public let customLaunchTemplate: CustomLaunchTemplate
+        /// The custom Amazon EC2 launch template associated with the compute node group. This value is present when launchTemplateMode is CUSTOM and isn't present when launchTemplateMode is MANAGED.
+        public let customLaunchTemplate: CustomLaunchTemplate?
         /// The list of errors that occurred during compute node group provisioning.
         public let errorInfo: [ErrorInfo]?
         /// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have the pcs:RegisterComputeNodeGroupInstance permission and the role name must start with AWSPCS or must have the path /aws-pcs/. For more information, see IAM instance profiles for PCS in the PCS User Guide.
@@ -449,6 +527,10 @@ extension PCS {
         public let id: String
         /// A list of EC2 instance configurations that PCS can provision in the compute node group.
         public let instanceConfigs: [InstanceConfig]
+        /// The instance health check settings of the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose.
+        public let instanceHealthChecks: InstanceHealthChecks?
+        /// Indicates whether the compute node group uses a custom launch template or a launch template that PCS manages. The default value is CUSTOM. Valid values:    CUSTOM – The compute node group uses the launch template in customLaunchTemplate.    MANAGED – PCS creates and manages the launch template.
+        public let launchTemplateMode: LaunchTemplateMode?
         /// The date and time the resource was modified.
         public let modifiedAt: Date
         /// The name that identifies the compute node group.
@@ -458,15 +540,19 @@ extension PCS {
         /// Specifies how EC2 instances are purchased on your behalf. PCS supports On-Demand Instances, Spot Instances, Interruptible Capacity Reservations, On-Demand Capacity Reservations, and Amazon EC2 Capacity Blocks for ML. For more information, see Amazon EC2 billing and purchasing options in the Amazon Elastic Compute Cloud User Guide. For more information about PCS support for Capacity Blocks, see Using Amazon EC2 Capacity Blocks for ML with PCS in the PCS User Guide. For more information about PCS support for interruptible capacity reservations, see Using I-ODCRs with PCS in the PCS User Guide. Choose On-Demand if you plan to use an On-Demand Capacity Reservation (ODCR). For more information, see Using ODCRs with PCS. If you don't provide this option, it defaults to On-Demand.
         public let purchaseOption: PurchaseOption?
         public let scalingConfiguration: ScalingConfiguration
+        /// The IDs of the EC2 security groups configured directly on the compute node group. PCS uses these security groups instead of the security groups in the custom launch template. This value isn't present if security groups aren't configured directly on the compute node group. In that case, PCS uses the security groups in the custom launch template.
+        public let securityGroupIds: [String]?
         public let slurmConfiguration: ComputeNodeGroupSlurmConfiguration?
         public let spotOptions: SpotOptions?
+        /// The name of the EC2 key pair configured directly on the compute node group. PCS uses this key pair instead of the key pair in the custom launch template. This value isn't present if a key pair isn't configured directly on the compute node group. In that case, PCS uses the key pair in the custom launch template, if one is specified.
+        public let sshKeyName: String?
         /// The provisioning status of the compute node group.  The provisioning status doesn't indicate the overall health of the compute node group.   The resource enters the SUSPENDING and SUSPENDED states when the scheduler is beyond end of life and we have suspended the cluster. When in these states, you can't use the cluster. The cluster controller is down and all compute instances are terminated. The resources still count toward your service quotas. You can delete a resource if its status is SUSPENDED. For more information, see Frequently asked questions about Slurm versions in PCS in the PCS User Guide.
         public let status: ComputeNodeGroupStatus
         /// The list of subnet IDs where instances are provisioned by the compute node group. The subnets must be in the same VPC as the cluster.
         public let subnetIds: [String]
 
         @inlinable
-        public init(amiId: String? = nil, arn: String, clusterId: String, createdAt: Date, customLaunchTemplate: CustomLaunchTemplate, errorInfo: [ErrorInfo]? = nil, iamInstanceProfileArn: String, id: String, instanceConfigs: [InstanceConfig], modifiedAt: Date, name: String, nodeLifecycleActions: NodeLifecycleActions? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfiguration, slurmConfiguration: ComputeNodeGroupSlurmConfiguration? = nil, spotOptions: SpotOptions? = nil, status: ComputeNodeGroupStatus, subnetIds: [String]) {
+        public init(amiId: String? = nil, arn: String, clusterId: String, createdAt: Date, customLaunchTemplate: CustomLaunchTemplate? = nil, errorInfo: [ErrorInfo]? = nil, iamInstanceProfileArn: String, id: String, instanceConfigs: [InstanceConfig], instanceHealthChecks: InstanceHealthChecks? = nil, launchTemplateMode: LaunchTemplateMode? = nil, modifiedAt: Date, name: String, nodeLifecycleActions: NodeLifecycleActions? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfiguration, securityGroupIds: [String]? = nil, slurmConfiguration: ComputeNodeGroupSlurmConfiguration? = nil, spotOptions: SpotOptions? = nil, sshKeyName: String? = nil, status: ComputeNodeGroupStatus, subnetIds: [String]) {
             self.amiId = amiId
             self.arn = arn
             self.clusterId = clusterId
@@ -476,13 +562,17 @@ extension PCS {
             self.iamInstanceProfileArn = iamInstanceProfileArn
             self.id = id
             self.instanceConfigs = instanceConfigs
+            self.instanceHealthChecks = instanceHealthChecks
+            self.launchTemplateMode = launchTemplateMode
             self.modifiedAt = modifiedAt
             self.name = name
             self.nodeLifecycleActions = nodeLifecycleActions
             self.purchaseOption = purchaseOption
             self.scalingConfiguration = scalingConfiguration
+            self.securityGroupIds = securityGroupIds
             self.slurmConfiguration = slurmConfiguration
             self.spotOptions = spotOptions
+            self.sshKeyName = sshKeyName
             self.status = status
             self.subnetIds = subnetIds
         }
@@ -497,13 +587,17 @@ extension PCS {
             case iamInstanceProfileArn = "iamInstanceProfileArn"
             case id = "id"
             case instanceConfigs = "instanceConfigs"
+            case instanceHealthChecks = "instanceHealthChecks"
+            case launchTemplateMode = "launchTemplateMode"
             case modifiedAt = "modifiedAt"
             case name = "name"
             case nodeLifecycleActions = "nodeLifecycleActions"
             case purchaseOption = "purchaseOption"
             case scalingConfiguration = "scalingConfiguration"
+            case securityGroupIds = "securityGroupIds"
             case slurmConfiguration = "slurmConfiguration"
             case spotOptions = "spotOptions"
+            case sshKeyName = "sshKeyName"
             case status = "status"
             case subnetIds = "subnetIds"
         }
@@ -605,7 +699,7 @@ extension PCS {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The unique identifier of the resource that caused the conflict exception.
         public let resourceId: String
         ///  The type or category of the resource that caused the conflict exception."
@@ -624,7 +718,7 @@ extension PCS {
     }
 
     public struct CreateClusterRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// A name to identify the cluster. Example: MyCluster
         public let clusterName: String
@@ -657,6 +751,7 @@ extension PCS {
             try self.validate(self.clusterName, name: "clusterName", parent: name, min: 3)
             try self.validate(self.clusterName, name: "clusterName", parent: name, pattern: "^(?!pcs_)^[A-Za-z][A-Za-z0-9-]+$")
             try self.networking.validate(name: "\(name).networking")
+            try self.slurmConfiguration?.validate(name: "\(name).slurmConfiguration")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -692,35 +787,44 @@ extension PCS {
     }
 
     public struct CreateComputeNodeGroupRequest: AWSEncodableShape {
-        ///  The ID of the Amazon Machine Image (AMI) that PCS uses to launch compute nodes (Amazon EC2 instances). If you don't provide this value, PCS uses the AMI ID specified in the custom launch template.
+        ///  The ID of the Amazon Machine Image (AMI) that PCS uses to launch compute nodes (Amazon EC2 instances). This value overrides the AMI ID in the custom launch template. If you don't provide this value, PCS uses the AMI ID specified in the custom launch template. You must provide this value if launchTemplateMode is MANAGED.
         public let amiId: String?
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster to create a compute node group in.
         public let clusterIdentifier: String
         /// A name to identify the cluster. Example: MyCluster
         public let computeNodeGroupName: String
-        public let customLaunchTemplate: CustomLaunchTemplate
+        /// The custom Amazon EC2 launch template to associate with the compute node group. Specify the launch template id and version when launchTemplateMode is CUSTOM. Don't specify this value when launchTemplateMode is MANAGED.
+        public let customLaunchTemplate: CustomLaunchTemplate?
         /// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have the pcs:RegisterComputeNodeGroupInstance permission and the role name must start with AWSPCS or must have the path /aws-pcs/. For more information, see IAM instance profiles for PCS in the PCS User Guide.
         public let iamInstanceProfileArn: String
         /// A list of EC2 instance configurations that PCS can provision in the compute node group.
         public let instanceConfigs: [InstanceConfig]
+        /// The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object ({}). Instance health checks require Slurm version 26.05 or later.
+        public let instanceHealthChecks: InstanceHealthChecksRequest?
+        /// Specifies whether the compute node group uses a custom launch template or a launch template that PCS manages. The default value is CUSTOM. If the value is CUSTOM, provide customLaunchTemplate. If the value is MANAGED, omit customLaunchTemplate and provide amiId and securityGroupIds.
+        public let launchTemplateMode: LaunchTemplateMode?
         /// The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.
         public let nodeLifecycleActions: NodeLifecycleActionsRequest?
         /// Specifies how EC2 instances are purchased on your behalf. PCS supports On-Demand Instances, Spot Instances, Interruptible Capacity Reservations, On-Demand Capacity Reservations, and Amazon EC2 Capacity Blocks for ML. For more information, see Amazon EC2 billing and purchasing options in the Amazon Elastic Compute Cloud User Guide. For more information about PCS support for Capacity Blocks, see Using Amazon EC2 Capacity Blocks for ML with PCS in the PCS User Guide. For more information about PCS support for interruptible capacity reservations, see Using I-ODCRs with PCS in the PCS User Guide. Choose On-Demand if you plan to use an On-Demand Capacity Reservation (ODCR). For more information, see Using ODCRs with PCS. If you don't provide this option, it defaults to On-Demand.
         public let purchaseOption: PurchaseOption?
         /// Specifies the boundaries of the compute node group auto scaling.
         public let scalingConfiguration: ScalingConfigurationRequest
+        /// The IDs of the EC2 security groups to configure directly on the compute node group. The security groups must be in the same VPC as the cluster. PCS uses these security groups instead of the security groups in the custom launch template. You can't specify this value if the custom launch template defines network interfaces. If you don't provide this value, PCS uses the security groups in the custom launch template. You must provide this value if launchTemplateMode is MANAGED. For more information, see Configuring instance settings for compute node groups in PCS in the PCS User Guide.
+        public let securityGroupIds: [String]?
         /// Additional options related to the Slurm scheduler.
         public let slurmConfiguration: ComputeNodeGroupSlurmConfigurationRequest?
         public let spotOptions: SpotOptions?
+        /// The name of the EC2 key pair to configure directly on the compute node group. The key pair must exist in your account and Amazon Web Services Region. PCS uses this key pair instead of the key pair in the custom launch template. If you don't provide this value, PCS uses the key pair in the custom launch template, if one is specified. You must have permission for ec2:DescribeKeyPairs. If you delete the key pair later, future instance launches can fail. For more information, see Configuring instance settings for compute node groups in PCS in the PCS User Guide.
+        public let sshKeyName: String?
         /// The list of subnet IDs where the compute node group launches instances. Subnets must be in the same VPC as the cluster.
         public let subnetIds: [String]
         /// 1 or more tags added to the resource. Each tag consists of a tag key and tag value. The tag value is optional and can be an empty string.
         public let tags: [String: String]?
 
         @inlinable
-        public init(amiId: String? = nil, clientToken: String? = CreateComputeNodeGroupRequest.idempotencyToken(), clusterIdentifier: String, computeNodeGroupName: String, customLaunchTemplate: CustomLaunchTemplate, iamInstanceProfileArn: String, instanceConfigs: [InstanceConfig], nodeLifecycleActions: NodeLifecycleActionsRequest? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfigurationRequest, slurmConfiguration: ComputeNodeGroupSlurmConfigurationRequest? = nil, spotOptions: SpotOptions? = nil, subnetIds: [String], tags: [String: String]? = nil) {
+        public init(amiId: String? = nil, clientToken: String? = CreateComputeNodeGroupRequest.idempotencyToken(), clusterIdentifier: String, computeNodeGroupName: String, customLaunchTemplate: CustomLaunchTemplate? = nil, iamInstanceProfileArn: String, instanceConfigs: [InstanceConfig], instanceHealthChecks: InstanceHealthChecksRequest? = nil, launchTemplateMode: LaunchTemplateMode? = nil, nodeLifecycleActions: NodeLifecycleActionsRequest? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfigurationRequest, securityGroupIds: [String]? = nil, slurmConfiguration: ComputeNodeGroupSlurmConfigurationRequest? = nil, spotOptions: SpotOptions? = nil, sshKeyName: String? = nil, subnetIds: [String], tags: [String: String]? = nil) {
             self.amiId = amiId
             self.clientToken = clientToken
             self.clusterIdentifier = clusterIdentifier
@@ -728,11 +832,15 @@ extension PCS {
             self.customLaunchTemplate = customLaunchTemplate
             self.iamInstanceProfileArn = iamInstanceProfileArn
             self.instanceConfigs = instanceConfigs
+            self.instanceHealthChecks = instanceHealthChecks
+            self.launchTemplateMode = launchTemplateMode
             self.nodeLifecycleActions = nodeLifecycleActions
             self.purchaseOption = purchaseOption
             self.scalingConfiguration = scalingConfiguration
+            self.securityGroupIds = securityGroupIds
             self.slurmConfiguration = slurmConfiguration
             self.spotOptions = spotOptions
+            self.sshKeyName = sshKeyName
             self.subnetIds = subnetIds
             self.tags = tags
         }
@@ -747,6 +855,11 @@ extension PCS {
             try self.validate(self.computeNodeGroupName, name: "computeNodeGroupName", parent: name, pattern: "^(?!pcs_)^[A-Za-z][A-Za-z0-9-]+$")
             try self.validate(self.iamInstanceProfileArn, name: "iamInstanceProfileArn", parent: name, pattern: "^arn:aws([a-zA-Z-]{0,10})?:iam::[0-9]{12}:instance-profile/([!-~]{1,510}/)?([\\w+=,.@-]{1,128})$")
             try self.nodeLifecycleActions?.validate(name: "\(name).nodeLifecycleActions")
+            try self.securityGroupIds?.forEach {
+                try validate($0, name: "securityGroupIds[]", parent: name, pattern: "^sg-\\w{8,17}$")
+            }
+            try self.validate(self.sshKeyName, name: "sshKeyName", parent: name, max: 255)
+            try self.validate(self.sshKeyName, name: "sshKeyName", parent: name, min: 1)
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -764,11 +877,15 @@ extension PCS {
             case customLaunchTemplate = "customLaunchTemplate"
             case iamInstanceProfileArn = "iamInstanceProfileArn"
             case instanceConfigs = "instanceConfigs"
+            case instanceHealthChecks = "instanceHealthChecks"
+            case launchTemplateMode = "launchTemplateMode"
             case nodeLifecycleActions = "nodeLifecycleActions"
             case purchaseOption = "purchaseOption"
             case scalingConfiguration = "scalingConfiguration"
+            case securityGroupIds = "securityGroupIds"
             case slurmConfiguration = "slurmConfiguration"
             case spotOptions = "spotOptions"
+            case sshKeyName = "sshKeyName"
             case subnetIds = "subnetIds"
             case tags = "tags"
         }
@@ -788,7 +905,7 @@ extension PCS {
     }
 
     public struct CreateQueueRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster for which to create a queue.
         public let clusterIdentifier: String
@@ -851,9 +968,9 @@ extension PCS {
     }
 
     public struct CustomLaunchTemplate: AWSEncodableShape & AWSDecodableShape {
-        /// The ID of the EC2 launch template to use to provision instances.  Example: lt-xxxx
+        /// The ID of the EC2 launch template to use to provision instances. Specify this value together with version.  Example: lt-xxxx
         public let id: String
-        /// The version of the EC2 launch template to use to provision instances.
+        /// The version of the EC2 launch template to use to provision instances. Specify this value together with id.
         public let version: String
 
         @inlinable
@@ -868,8 +985,40 @@ extension PCS {
         }
     }
 
+    public struct DeepHealthCheckOnStart: AWSEncodableShape & AWSDecodableShape {
+        /// The deep health check profile to run. Each profile other than NONE runs NVIDIA Data Center GPU Manager (DCGM) diagnostics. More thorough profiles run more tests and add more time to instance launch. A profile other than NONE requires instance types with NVIDIA GPUs. This value is required when you specify onStart. There is no default value. Valid values:    NONE – Turns off the deep health check. You can't specify repairAction with this profile.    QUICK – Runs basic GPU tests (DCGM diagnostics level 1). This profile adds the least time to instance launch.    MEDIUM – Runs extended GPU tests (DCGM diagnostics level 2).    LONG – Runs GPU stress and diagnostic tests (DCGM diagnostics level 3). This profile adds the most time to instance launch.
+        public let profile: DeepHealthCheckOnStartProfile?
+        /// The action that PCS takes when an instance fails the deep health check. You can't specify this value when profile is NONE. If you don't specify this value and profile isn't NONE, PCS uses AUTO. GetComputeNodeGroup doesn't return a repairAction that you didn't specify. Valid values:    AUTO – PCS chooses the repair action based on the fault.    REPLACE – Replaces the instance before it accepts jobs.    ISOLATE – Stops new jobs on the instance and keeps the instance running until you investigate.    NONE – Records the fault in Slurm and leaves the instance available for jobs.
+        public let repairAction: DeepHealthCheckOnStartRepairAction?
+
+        @inlinable
+        public init(profile: DeepHealthCheckOnStartProfile? = nil, repairAction: DeepHealthCheckOnStartRepairAction? = nil) {
+            self.profile = profile
+            self.repairAction = repairAction
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case profile = "profile"
+            case repairAction = "repairAction"
+        }
+    }
+
+    public struct DeepHealthChecks: AWSEncodableShape & AWSDecodableShape {
+        /// The deep health check to run each time an instance starts, including after a reboot, before the compute node accepts jobs. If the check fails after a reboot, PCS takes the same repairAction as at launch. For example, with REPLACE, PCS replaces the instance instead of returning it to service. If the compute node group has scripts in the nodeBootstrapped stage of nodeLifecycleActions, the deep health check runs after those scripts. If a script fails and its onError setting terminates the compute node, the deep health check doesn't run. This value is required when you specify deepHealthChecks.
+        public let onStart: DeepHealthCheckOnStart?
+
+        @inlinable
+        public init(onStart: DeepHealthCheckOnStart? = nil) {
+            self.onStart = onStart
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case onStart = "onStart"
+        }
+    }
+
     public struct DeleteClusterRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster to delete.
         public let clusterIdentifier: String
@@ -897,7 +1046,7 @@ extension PCS {
     }
 
     public struct DeleteComputeNodeGroupRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster of the compute node group.
         public let clusterIdentifier: String
@@ -930,7 +1079,7 @@ extension PCS {
     }
 
     public struct DeleteQueueRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster of the queue.
         public let clusterIdentifier: String
@@ -1114,6 +1263,24 @@ extension PCS {
         }
     }
 
+    public struct HealthMonitoring: AWSEncodableShape & AWSDecodableShape {
+        /// The health monitoring mode. This value is required when you specify healthMonitoring. There is no default value. Valid values:    NONE – Turns off health monitoring. You can't specify repairAction with this mode.    STANDARD – Continuously checks running instances for hardware and software faults.
+        public let mode: HealthMonitoringMode?
+        /// The action that PCS takes when health monitoring finds a fault on an instance. You can't specify this value when mode is NONE. If you don't specify this value and mode isn't NONE, PCS uses AUTO. GetComputeNodeGroup doesn't return a repairAction that you didn't specify. Valid values:    AUTO – PCS chooses the repair action based on the fault.    REPLACE – Replaces the instance after running jobs finish.    ISOLATE – Stops new jobs on the instance and keeps the instance running until you investigate.    NONE – Records the fault in Slurm and leaves the instance available for jobs.
+        public let repairAction: HealthMonitoringRepairAction?
+
+        @inlinable
+        public init(mode: HealthMonitoringMode? = nil, repairAction: HealthMonitoringRepairAction? = nil) {
+            self.mode = mode
+            self.repairAction = repairAction
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "mode"
+            case repairAction = "repairAction"
+        }
+    }
+
     public struct InstanceConfig: AWSEncodableShape & AWSDecodableShape {
         /// The EC2 instance type that PCS can provision in the compute node group.  Example: t2.xlarge
         public let instanceType: String?
@@ -1125,6 +1292,86 @@ extension PCS {
 
         private enum CodingKeys: String, CodingKey {
             case instanceType = "instanceType"
+        }
+    }
+
+    public struct InstanceHealthChecks: AWSDecodableShape {
+        /// The deep health check settings. Deep health checks test the graphics processing units (GPUs) of an instance each time it starts, including after a reboot, before it accepts jobs.
+        public let deepHealthChecks: DeepHealthChecks?
+        /// The health monitoring settings. Health monitoring continuously checks running instances for hardware and software faults.
+        public let healthMonitoring: HealthMonitoring?
+
+        @inlinable
+        public init(deepHealthChecks: DeepHealthChecks? = nil, healthMonitoring: HealthMonitoring? = nil) {
+            self.deepHealthChecks = deepHealthChecks
+            self.healthMonitoring = healthMonitoring
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deepHealthChecks = "deepHealthChecks"
+            case healthMonitoring = "healthMonitoring"
+        }
+    }
+
+    public struct InstanceHealthChecksRequest: AWSEncodableShape {
+        /// The deep health check settings. Deep health checks test the graphics processing units (GPUs) of an instance each time it starts, including after a reboot, before it accepts jobs. If you specify this object, it can't be empty.
+        public let deepHealthChecks: DeepHealthChecks?
+        /// The health monitoring settings. Health monitoring continuously checks running instances for hardware and software faults. If you specify this object, it can't be empty.
+        public let healthMonitoring: HealthMonitoring?
+
+        @inlinable
+        public init(deepHealthChecks: DeepHealthChecks? = nil, healthMonitoring: HealthMonitoring? = nil) {
+            self.deepHealthChecks = deepHealthChecks
+            self.healthMonitoring = healthMonitoring
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deepHealthChecks = "deepHealthChecks"
+            case healthMonitoring = "healthMonitoring"
+        }
+    }
+
+    public struct JobSubmitPlugin: AWSEncodableShape & AWSDecodableShape {
+        /// A unique name for the plugin. The name can be up to 64 characters long. Valid characters are letters, numbers, underscores (_), and hyphens (-). The first character must be a letter or a number.
+        public let name: String
+        /// The source location and integrity information for the script.
+        public let scriptSource: JobSubmitScriptSource
+        /// The runtime language used to execute the custom script. Valid values:    STARLARK – The script uses Starlark syntax.
+        public let type: JobSubmitPluginType
+
+        @inlinable
+        public init(name: String, scriptSource: JobSubmitScriptSource, type: JobSubmitPluginType) {
+            self.name = name
+            self.scriptSource = scriptSource
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case scriptSource = "scriptSource"
+            case type = "type"
+        }
+    }
+
+    public struct JobSubmitScriptSource: AWSEncodableShape & AWSDecodableShape {
+        /// The SHA-256 checksum of the script content, as a 64-character hexadecimal string. This value is optional. When specified, PCS uses this value to verify the integrity of the downloaded script.
+        public let checksum: String?
+        /// The Amazon S3 version ID of the script. Use this value to pin the script to a specific version in a versioned Amazon S3 bucket.
+        public let s3VersionId: String?
+        /// The location of the script. Specify an Amazon S3 URI in the format s3://bucket-name/key.
+        public let scriptLocation: String
+
+        @inlinable
+        public init(checksum: String? = nil, s3VersionId: String? = nil, scriptLocation: String) {
+            self.checksum = checksum
+            self.s3VersionId = s3VersionId
+            self.scriptLocation = scriptLocation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case checksum = "checksum"
+            case s3VersionId = "s3VersionId"
+            case scriptLocation = "scriptLocation"
         }
     }
 
@@ -1643,21 +1890,27 @@ extension PCS {
         public let computeNodeGroupName: String?
         /// The list of endpoints available for interaction with the scheduler.
         public let endpoints: [Endpoint]
+        /// The instance health check settings configured for the compute node group that the compute node registered into. The compute node uses these settings to configure health monitoring and deep health checks.
+        public let instanceHealthChecks: InstanceHealthChecks?
         /// The scheduler node ID for this instance.
         public let nodeID: String
         /// The node lifecycle actions configured for the node group, including scripts to run when a compute node finishes bootstrapping or becomes ready to accept jobs.
         public let nodeLifecycleActions: NodeLifecycleActions?
+        /// The scheduler version that the cluster is running. A compute node uses this value to run the matching scheduler version.
+        public let schedulerVersion: String?
         /// For the Slurm scheduler, this is the shared Munge key the scheduler uses to authenticate compute node group instances.
         public let sharedSecret: String
 
         @inlinable
-        public init(clusterName: String? = nil, computeNodeGroupId: String? = nil, computeNodeGroupName: String? = nil, endpoints: [Endpoint], nodeID: String, nodeLifecycleActions: NodeLifecycleActions? = nil, sharedSecret: String) {
+        public init(clusterName: String? = nil, computeNodeGroupId: String? = nil, computeNodeGroupName: String? = nil, endpoints: [Endpoint], instanceHealthChecks: InstanceHealthChecks? = nil, nodeID: String, nodeLifecycleActions: NodeLifecycleActions? = nil, schedulerVersion: String? = nil, sharedSecret: String) {
             self.clusterName = clusterName
             self.computeNodeGroupId = computeNodeGroupId
             self.computeNodeGroupName = computeNodeGroupName
             self.endpoints = endpoints
+            self.instanceHealthChecks = instanceHealthChecks
             self.nodeID = nodeID
             self.nodeLifecycleActions = nodeLifecycleActions
+            self.schedulerVersion = schedulerVersion
             self.sharedSecret = sharedSecret
         }
 
@@ -1666,13 +1919,15 @@ extension PCS {
             case computeNodeGroupId = "computeNodeGroupId"
             case computeNodeGroupName = "computeNodeGroupName"
             case endpoints = "endpoints"
+            case instanceHealthChecks = "instanceHealthChecks"
             case nodeID = "nodeID"
             case nodeLifecycleActions = "nodeLifecycleActions"
+            case schedulerVersion = "schedulerVersion"
             case sharedSecret = "sharedSecret"
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The unique identifier of the resource that was not found.
         public let resourceId: String
         ///  The type or category of the resource that was not found.
@@ -1784,7 +2039,7 @@ extension PCS {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The quota code of the service quota that was exceeded.
         public let quotaCode: String?
         ///  The unique identifier of the resource that caused the quota to be exceeded.
@@ -1941,7 +2196,7 @@ extension PCS {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         ///  The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -2017,7 +2272,7 @@ extension PCS {
     }
 
     public struct UpdateClusterRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster to update.
         public let clusterIdentifier: String
@@ -2038,6 +2293,7 @@ extension PCS {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 100)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 8)
             try self.validate(self.clusterIdentifier, name: "clusterIdentifier", parent: name, pattern: "^(pcs_[a-zA-Z0-9]+|[A-Za-z][A-Za-z0-9-]{2,40})$")
+            try self.slurmConfiguration?.validate(name: "\(name).slurmConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2066,6 +2322,8 @@ extension PCS {
         public let accounting: UpdateAccountingRequest?
         /// Additional Cgroup-specific configuration that directly maps to Cgroup settings.
         public let cgroupCustomSettings: [CgroupCustomSetting]?
+        /// The job submit plugins to run on the cluster controller. Use job submit plugins to execute custom scripts during job submission and job modification to validate or modify the job's configuration. Custom scripts can accept or reject jobs based on their configuration or modify the configuration before job execution.
+        public let jobSubmitPlugins: [JobSubmitPlugin]?
         /// The time (in seconds) before an idle node is scaled down. Default: 600
         public let scaleDownIdleTimeInSeconds: Int?
         /// Additional Slurm-specific configuration that directly maps to Slurm settings.
@@ -2076,18 +2334,24 @@ extension PCS {
         public let slurmRest: UpdateSlurmRestRequest?
 
         @inlinable
-        public init(accounting: UpdateAccountingRequest? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: UpdateSlurmRestRequest? = nil) {
+        public init(accounting: UpdateAccountingRequest? = nil, cgroupCustomSettings: [CgroupCustomSetting]? = nil, jobSubmitPlugins: [JobSubmitPlugin]? = nil, scaleDownIdleTimeInSeconds: Int? = nil, slurmCustomSettings: [SlurmCustomSetting]? = nil, slurmdbdCustomSettings: [SlurmdbdCustomSetting]? = nil, slurmRest: UpdateSlurmRestRequest? = nil) {
             self.accounting = accounting
             self.cgroupCustomSettings = cgroupCustomSettings
+            self.jobSubmitPlugins = jobSubmitPlugins
             self.scaleDownIdleTimeInSeconds = scaleDownIdleTimeInSeconds
             self.slurmCustomSettings = slurmCustomSettings
             self.slurmdbdCustomSettings = slurmdbdCustomSettings
             self.slurmRest = slurmRest
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.jobSubmitPlugins, name: "jobSubmitPlugins", parent: name, max: 1)
+        }
+
         private enum CodingKeys: String, CodingKey {
             case accounting = "accounting"
             case cgroupCustomSettings = "cgroupCustomSettings"
+            case jobSubmitPlugins = "jobSubmitPlugins"
             case scaleDownIdleTimeInSeconds = "scaleDownIdleTimeInSeconds"
             case slurmCustomSettings = "slurmCustomSettings"
             case slurmdbdCustomSettings = "slurmdbdCustomSettings"
@@ -2096,53 +2360,70 @@ extension PCS {
     }
 
     public struct UpdateComputeNodeGroupRequest: AWSEncodableShape {
-        /// The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. If not provided, PCS uses the AMI ID specified in the custom launch template.
+        /// The ID of the Amazon Machine Image (AMI) that PCS uses to launch instances. This value overrides the AMI ID in the custom launch template. Specify an empty string ("") to remove the AMI ID from the compute node group and use the AMI ID specified in the custom launch template. Omit this value to leave the current setting unchanged.
         public let amiId: String?
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster of the compute node group.
         public let clusterIdentifier: String
         /// The name or ID of the compute node group.
         public let computeNodeGroupIdentifier: String
+        /// The custom Amazon EC2 launch template to associate with the compute node group. To set or change the custom launch template, specify id and version. If you provide this value and omit launchTemplateMode, the compute node group must already use CUSTOM mode. To switch from MANAGED to CUSTOM, specify launchTemplateMode as CUSTOM and provide this value. If the compute node group already uses CUSTOM, omit this value while also omitting launchTemplateMode, or while specifying CUSTOM, to keep the existing custom launch template. For more information, see Migrating a compute node group from a custom launch template in the PCS User Guide.
         public let customLaunchTemplate: CustomLaunchTemplate?
         /// The Amazon Resource Name (ARN) of the IAM instance profile used to pass an IAM role when launching EC2 instances. The role contained in your instance profile must have the pcs:RegisterComputeNodeGroupInstance permission and the role name must start with AWSPCS or must have the path /aws-pcs/. For more information, see IAM instance profiles for PCS in the PCS User Guide.
         public let iamInstanceProfileArn: String?
+        /// The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object ({}). Instance health checks require Slurm version 26.05 or later. The settings that you specify replace all of the current instance health check settings of the compute node group. Include every setting that you want to keep. If you omit this member, the current settings don't change. If you omit healthMonitoring or deepHealthChecks, that check is turned off. You can also turn off a check: set healthMonitoring.mode or deepHealthChecks.onStart.profile to NONE and omit its repairAction. When you change these settings, PCS drains and replaces the instances in the compute node group.
+        public let instanceHealthChecks: UpdateInstanceHealthChecksRequest?
+        /// Specifies whether the compute node group uses a custom launch template or a launch template that PCS manages. Omit this value to keep the current mode. Valid values:    CUSTOM – Use a custom launch template. To switch from MANAGED, also provide customLaunchTemplate. If the compute node group already uses CUSTOM and you omit customLaunchTemplate, the existing launch template is unchanged.    MANAGED – Use a launch template created and managed by PCS. Omit customLaunchTemplate. Switching to this mode removes the custom launch template association but doesn't delete the launch template.   When switching to MANAGED, the compute node group must have amiId and securityGroupIds configured. You can set these values in the same request.
+        public let launchTemplateMode: LaunchTemplateMode?
         /// The lifecycle actions to run on compute nodes in the compute node group. Use lifecycle actions to run custom scripts at defined stages of a compute node's lifecycle, such as when a compute node finishes bootstrapping or becomes ready to accept jobs.
         public let nodeLifecycleActions: UpdateNodeLifecycleActionsRequest?
         /// Specifies how EC2 instances are purchased on your behalf. PCS supports On-Demand Instances, Spot Instances, Interruptible Capacity Reservations, On-Demand Capacity Reservations, and Amazon EC2 Capacity Blocks for ML. For more information, see Amazon EC2 billing and purchasing options in the Amazon Elastic Compute Cloud User Guide. For more information about PCS support for Capacity Blocks, see Using Amazon EC2 Capacity Blocks for ML with PCS in the PCS User Guide. For more information about PCS support for interruptible capacity reservations, see Using I-ODCRs with PCS in the PCS User Guide. Choose On-Demand if you plan to use an On-Demand Capacity Reservation (ODCR). For more information, see Using ODCRs with PCS. If you don't provide this option, it defaults to On-Demand.
         public let purchaseOption: PurchaseOption?
         /// Specifies the boundaries of the compute node group auto scaling.
         public let scalingConfiguration: ScalingConfigurationRequest?
+        /// The IDs of the EC2 security groups to configure directly on the compute node group. The security groups must be in the same VPC as the cluster. PCS uses these security groups instead of the security groups in the custom launch template. You can't specify this value if the custom launch template defines network interfaces. Specify an empty list ([]) to remove the security groups from the compute node group and use the security groups in the custom launch template. Omit this value to leave the current setting unchanged.
+        public let securityGroupIds: [String]?
         /// Additional options related to the Slurm scheduler.
         public let slurmConfiguration: UpdateComputeNodeGroupSlurmConfigurationRequest?
         public let spotOptions: SpotOptions?
+        /// The name of the EC2 key pair to configure directly on the compute node group. The key pair must exist in your account and Amazon Web Services Region. PCS uses this key pair instead of the key pair in the custom launch template. Specify an empty string ("") to remove the key pair from the compute node group and use the key pair in the custom launch template. Omit this value to leave the current setting unchanged. You must have permission for ec2:DescribeKeyPairs to specify a key pair. If you delete the key pair later, future instance launches can fail.
+        public let sshKeyName: String?
         /// The list of subnet IDs where the compute node group provisions instances. The subnets must be in the same VPC as the cluster.
         public let subnetIds: [String]?
 
         @inlinable
-        public init(amiId: String? = nil, clientToken: String? = UpdateComputeNodeGroupRequest.idempotencyToken(), clusterIdentifier: String, computeNodeGroupIdentifier: String, customLaunchTemplate: CustomLaunchTemplate? = nil, iamInstanceProfileArn: String? = nil, nodeLifecycleActions: UpdateNodeLifecycleActionsRequest? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfigurationRequest? = nil, slurmConfiguration: UpdateComputeNodeGroupSlurmConfigurationRequest? = nil, spotOptions: SpotOptions? = nil, subnetIds: [String]? = nil) {
+        public init(amiId: String? = nil, clientToken: String? = UpdateComputeNodeGroupRequest.idempotencyToken(), clusterIdentifier: String, computeNodeGroupIdentifier: String, customLaunchTemplate: CustomLaunchTemplate? = nil, iamInstanceProfileArn: String? = nil, instanceHealthChecks: UpdateInstanceHealthChecksRequest? = nil, launchTemplateMode: LaunchTemplateMode? = nil, nodeLifecycleActions: UpdateNodeLifecycleActionsRequest? = nil, purchaseOption: PurchaseOption? = nil, scalingConfiguration: ScalingConfigurationRequest? = nil, securityGroupIds: [String]? = nil, slurmConfiguration: UpdateComputeNodeGroupSlurmConfigurationRequest? = nil, spotOptions: SpotOptions? = nil, sshKeyName: String? = nil, subnetIds: [String]? = nil) {
             self.amiId = amiId
             self.clientToken = clientToken
             self.clusterIdentifier = clusterIdentifier
             self.computeNodeGroupIdentifier = computeNodeGroupIdentifier
             self.customLaunchTemplate = customLaunchTemplate
             self.iamInstanceProfileArn = iamInstanceProfileArn
+            self.instanceHealthChecks = instanceHealthChecks
+            self.launchTemplateMode = launchTemplateMode
             self.nodeLifecycleActions = nodeLifecycleActions
             self.purchaseOption = purchaseOption
             self.scalingConfiguration = scalingConfiguration
+            self.securityGroupIds = securityGroupIds
             self.slurmConfiguration = slurmConfiguration
             self.spotOptions = spotOptions
+            self.sshKeyName = sshKeyName
             self.subnetIds = subnetIds
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.amiId, name: "amiId", parent: name, pattern: "^ami-[a-z0-9]+$")
+            try self.validate(self.amiId, name: "amiId", parent: name, pattern: "^(ami-[a-z0-9]+)?$")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 100)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 8)
             try self.validate(self.clusterIdentifier, name: "clusterIdentifier", parent: name, pattern: "^(pcs_[a-zA-Z0-9]+|[A-Za-z][A-Za-z0-9-]{2,40})$")
             try self.validate(self.computeNodeGroupIdentifier, name: "computeNodeGroupIdentifier", parent: name, pattern: "^(pcs_[a-zA-Z0-9]+|[A-Za-z][A-Za-z0-9-]{2,25})$")
             try self.validate(self.iamInstanceProfileArn, name: "iamInstanceProfileArn", parent: name, pattern: "^arn:aws([a-zA-Z-]{0,10})?:iam::[0-9]{12}:instance-profile/([!-~]{1,510}/)?([\\w+=,.@-]{1,128})$")
             try self.nodeLifecycleActions?.validate(name: "\(name).nodeLifecycleActions")
+            try self.securityGroupIds?.forEach {
+                try validate($0, name: "securityGroupIds[]", parent: name, pattern: "^sg-\\w{8,17}$")
+            }
+            try self.validate(self.sshKeyName, name: "sshKeyName", parent: name, max: 255)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2152,11 +2433,15 @@ extension PCS {
             case computeNodeGroupIdentifier = "computeNodeGroupIdentifier"
             case customLaunchTemplate = "customLaunchTemplate"
             case iamInstanceProfileArn = "iamInstanceProfileArn"
+            case instanceHealthChecks = "instanceHealthChecks"
+            case launchTemplateMode = "launchTemplateMode"
             case nodeLifecycleActions = "nodeLifecycleActions"
             case purchaseOption = "purchaseOption"
             case scalingConfiguration = "scalingConfiguration"
+            case securityGroupIds = "securityGroupIds"
             case slurmConfiguration = "slurmConfiguration"
             case spotOptions = "spotOptions"
+            case sshKeyName = "sshKeyName"
             case subnetIds = "subnetIds"
         }
     }
@@ -2196,6 +2481,24 @@ extension PCS {
         }
     }
 
+    public struct UpdateInstanceHealthChecksRequest: AWSEncodableShape {
+        /// The deep health check settings. Deep health checks test the graphics processing units (GPUs) of an instance each time it starts, including after a reboot, before it accepts jobs. If you specify this object, it can't be empty. If you omit this object, deep health checks are turned off.
+        public let deepHealthChecks: DeepHealthChecks?
+        /// The health monitoring settings. Health monitoring continuously checks running instances for hardware and software faults. If you specify this object, it can't be empty. If you omit this object, health monitoring is turned off.
+        public let healthMonitoring: HealthMonitoring?
+
+        @inlinable
+        public init(deepHealthChecks: DeepHealthChecks? = nil, healthMonitoring: HealthMonitoring? = nil) {
+            self.deepHealthChecks = deepHealthChecks
+            self.healthMonitoring = healthMonitoring
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deepHealthChecks = "deepHealthChecks"
+            case healthMonitoring = "healthMonitoring"
+        }
+    }
+
     public struct UpdateNodeLifecycleActionsRequest: AWSEncodableShape {
         /// The caching policy for node lifecycle scripts. The default value is CACHE_ONCE. Valid values:    CACHE_ONCE – Downloads each script once and reuses it on subsequent boots.    REFRESH_ON_REBOOT – Downloads each script on every boot.
         public let scriptCachingPolicy: ScriptCachingPolicy?
@@ -2219,7 +2522,7 @@ extension PCS {
     }
 
     public struct UpdateQueueRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate 1 for you.
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Idempotency ensures that an API request completes only once. With an idempotent request, if the original request completes successfully, the subsequent retries with the same client token return the result from the original successful request and they have no additional effect. If you don't specify a client token, the CLI and SDK automatically generate one for you.
         public let clientToken: String?
         /// The name or ID of the cluster of the queue.
         public let clusterIdentifier: String
@@ -2310,7 +2613,7 @@ extension PCS {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  A list of fields or properties that failed validation.
         public let fieldList: [ValidationExceptionField]?
         ///  The specific reason or cause of the validation error.

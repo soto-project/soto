@@ -1441,7 +1441,7 @@ extension Route53RecoveryControlConfig {
 /// Error enum for Route53RecoveryControlConfig
 public struct Route53RecoveryControlConfigErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// 403 response - You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// 409 response - ConflictException. You might be using a predefined variable.

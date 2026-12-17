@@ -134,7 +134,7 @@ extension EBS {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: AccessDeniedExceptionReason
 
@@ -535,7 +535,7 @@ extension EBS {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct RequestThrottledException: AWSErrorShape {
+    public struct RequestThrottledException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: RequestThrottledExceptionReason?
 
@@ -549,7 +549,7 @@ extension EBS {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ResourceNotFoundExceptionReason?
 
@@ -563,7 +563,7 @@ extension EBS {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ServiceQuotaExceededExceptionReason?
 
@@ -717,7 +717,7 @@ extension EBS {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the validation exception.
         public let reason: ValidationExceptionReason?
 

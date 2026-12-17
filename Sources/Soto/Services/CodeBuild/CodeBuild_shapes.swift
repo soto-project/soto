@@ -6043,7 +6043,7 @@ extension CodeBuild {
 /// Error enum for CodeBuild
 public struct CodeBuildErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An Amazon Web Services service limit was exceeded for the calling Amazon Web Services account.
         case accountLimitExceededException = "AccountLimitExceededException"
         /// The CodeBuild access has been suspended for the calling Amazon Web Services account.

@@ -127,7 +127,7 @@ extension Cloud9 {
 
     // MARK: Shapes
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -143,7 +143,7 @@ extension Cloud9 {
         }
     }
 
-    public struct ConcurrentAccessException: AWSErrorShape {
+    public struct ConcurrentAccessException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -159,7 +159,7 @@ extension Cloud9 {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -579,7 +579,7 @@ extension Cloud9 {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -595,7 +595,7 @@ extension Cloud9 {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -611,7 +611,7 @@ extension Cloud9 {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -700,7 +700,7 @@ extension Cloud9 {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 
@@ -770,7 +770,7 @@ extension Cloud9 {
         public init() {}
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let className: String?
         public let code: Int?
 

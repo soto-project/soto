@@ -896,7 +896,7 @@ extension AutoScalingPlans {
 /// Error enum for AutoScalingPlans
 public struct AutoScalingPlansErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Concurrent updates caused an exception, for example, if you request an update to a scaling plan that already has a pending update.
         case concurrentUpdateException = "ConcurrentUpdateException"
         /// The service encountered an internal error.

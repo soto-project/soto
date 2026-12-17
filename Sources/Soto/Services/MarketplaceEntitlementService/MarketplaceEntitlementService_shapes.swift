@@ -166,7 +166,7 @@ extension MarketplaceEntitlementService {
 /// Error enum for MarketplaceEntitlementService
 public struct MarketplaceEntitlementServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An internal error has occurred. Retry your request. If the problem persists, post a message with details on the AWS forums.
         case internalServiceErrorException = "InternalServiceErrorException"
         /// One or more parameters in your request was invalid.

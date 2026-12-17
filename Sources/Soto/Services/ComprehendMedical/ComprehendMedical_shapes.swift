@@ -2259,7 +2259,7 @@ extension ComprehendMedical {
 /// Error enum for ComprehendMedical
 public struct ComprehendMedicalErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  An internal server error occurred. Retry your request.
         case internalServerException = "InternalServerException"
         ///  The input text was not in valid UTF-8 character encoding. Check your text then retry your request.

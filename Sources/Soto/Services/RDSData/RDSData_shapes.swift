@@ -821,7 +821,7 @@ extension RDSData {
         }
     }
 
-    public struct StatementTimeoutException: AWSErrorShape {
+    public struct StatementTimeoutException: AWSDecodableShape {
         /// The database connection ID that executed the SQL statement.
         public let dbConnectionId: Int64?
 

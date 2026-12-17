@@ -5412,7 +5412,7 @@ extension WAFRegional {
         }
     }
 
-    public struct WAFEntityMigrationException: AWSErrorShape {
+    public struct WAFEntityMigrationException: AWSDecodableShape {
         public let migrationErrorReason: String?
         public let migrationErrorType: MigrationErrorType?
 
@@ -5428,7 +5428,7 @@ extension WAFRegional {
         }
     }
 
-    public struct WAFInvalidParameterException: AWSErrorShape {
+    public struct WAFInvalidParameterException: AWSDecodableShape {
         public let field: ParameterExceptionField?
         public let parameter: String?
         public let reason: ParameterExceptionReason?

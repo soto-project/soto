@@ -162,6 +162,7 @@ extension ARCRegionSwitch {
         @inlinable public static var regionSwitch: Self { .init(rawValue: "ARCRegionSwitchPlan") }
         @inlinable public static var route53HealthCheck: Self { .init(rawValue: "Route53HealthCheck") }
         @inlinable public static var routingControl: Self { .init(rawValue: "ARCRoutingControl") }
+        @inlinable public static var ssmSendCommand: Self { .init(rawValue: "SSMSendCommand") }
     }
 
     public struct ExecutionEventType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -369,6 +370,15 @@ extension ARCRegionSwitch {
         @inlinable public static var pending: Self { .init(rawValue: "pending") }
     }
 
+    public struct SsmSendCommandUngracefulBehavior: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var skip: Self { .init(rawValue: "skip") }
+    }
+
     public struct StepStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -463,6 +473,8 @@ extension ARCRegionSwitch {
         case regionSwitchPlanConfig(RegionSwitchPlanConfiguration)
         /// The Amazon Route 53 health check configuration.
         case route53HealthCheckConfig(Route53HealthCheckConfiguration)
+        /// Specifies an AWS Systems Manager SendCommand execution block.
+        case ssmSendCommandConfig(SsmSendCommandConfiguration)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -528,6 +540,9 @@ extension ARCRegionSwitch {
             case .route53HealthCheckConfig:
                 let value = try container.decode(Route53HealthCheckConfiguration.self, forKey: .route53HealthCheckConfig)
                 self = .route53HealthCheckConfig(value)
+            case .ssmSendCommandConfig:
+                let value = try container.decode(SsmSendCommandConfiguration.self, forKey: .ssmSendCommandConfig)
+                self = .ssmSendCommandConfig(value)
             }
         }
 
@@ -570,6 +585,8 @@ extension ARCRegionSwitch {
                 try container.encode(value, forKey: .regionSwitchPlanConfig)
             case .route53HealthCheckConfig(let value):
                 try container.encode(value, forKey: .route53HealthCheckConfig)
+            case .ssmSendCommandConfig(let value):
+                try container.encode(value, forKey: .ssmSendCommandConfig)
             }
         }
 
@@ -609,6 +626,8 @@ extension ARCRegionSwitch {
                 try value.validate(name: "\(name).regionSwitchPlanConfig")
             case .route53HealthCheckConfig(let value):
                 try value.validate(name: "\(name).route53HealthCheckConfig")
+            case .ssmSendCommandConfig(let value):
+                try value.validate(name: "\(name).ssmSendCommandConfig")
             default:
                 break
             }
@@ -633,6 +652,7 @@ extension ARCRegionSwitch {
             case rdsSwitchoverReadReplicaConfig = "rdsSwitchoverReadReplicaConfig"
             case regionSwitchPlanConfig = "regionSwitchPlanConfig"
             case route53HealthCheckConfig = "route53HealthCheckConfig"
+            case ssmSendCommandConfig = "ssmSendCommandConfig"
         }
     }
 
@@ -1064,7 +1084,7 @@ extension ARCRegionSwitch {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource involved in the client token conflict.
         public let resourceId: String?
         /// The type of the resource involved in the client token conflict.
@@ -1875,7 +1895,7 @@ extension ARCRegionSwitch {
     }
 
     public struct GlobalAuroraConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The behavior for a global database, that is, only allow switchover or also allow failover.
+        /// The default behavior for the Aurora global database execution block. Valid values:    switchoverOnly - Calls SwitchoverGlobalCluster for a zero-data-loss switchover during graceful execution.    failover - Calls FailoverGlobalCluster with AllowDataLoss set to true. This operation might cause data loss, including during graceful execution.
         public let behavior: GlobalAuroraDefaultBehavior
         /// The cross account role for the configuration.
         public let crossAccountRole: String?
@@ -1887,7 +1907,7 @@ extension ARCRegionSwitch {
         public let globalClusterIdentifier: String
         /// The timeout value specified for the configuration.
         public let timeoutMinutes: Int?
-        /// The settings for ungraceful execution.
+        /// The behavior to use when the plan runs in ungraceful mode. If you omit this value, Region switch uses the value of behavior.
         public let ungraceful: GlobalAuroraUngraceful?
 
         @inlinable
@@ -1923,7 +1943,7 @@ extension ARCRegionSwitch {
     }
 
     public struct GlobalAuroraUngraceful: AWSEncodableShape & AWSDecodableShape {
-        /// The settings for ungraceful execution.
+        /// The ungraceful behavior. The only valid value is failover, which calls FailoverGlobalCluster with AllowDataLoss set to true and might cause data loss.
         public let ungraceful: GlobalAuroraUngracefulBehavior?
 
         @inlinable
@@ -2050,22 +2070,28 @@ extension ARCRegionSwitch {
         public let crossAccountRole: String?
         /// The external ID (secret key) for the configuration.
         public let externalId: String?
+        /// The JSON payload to send to the Lambda function invocation. If you don't specify a payload, Region switch invokes the function with only the execution metadata. If you provide a JSON object, Region switch merges execution metadata keys (InvokedBy, PlanArn, ExecutionId, StepName) into the top level. If one of your keys has the same name as a metadata key, your key takes precedence. If you provide any other JSON type (string, number, boolean, or array), Region switch forwards it to the Lambda function unchanged, without adding metadata.
+        public let payload: String?
 
         @inlinable
-        public init(arn: String? = nil, crossAccountRole: String? = nil, externalId: String? = nil) {
+        public init(arn: String? = nil, crossAccountRole: String? = nil, externalId: String? = nil, payload: String? = nil) {
             self.arn = arn
             self.crossAccountRole = crossAccountRole
             self.externalId = externalId
+            self.payload = payload
         }
 
         public func validate(name: String) throws {
             try self.validate(self.crossAccountRole, name: "crossAccountRole", parent: name, pattern: "^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$")
+            try self.validate(self.payload, name: "payload", parent: name, max: 786432)
+            try self.validate(self.payload, name: "payload", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case crossAccountRole = "crossAccountRole"
             case externalId = "externalId"
+            case payload = "payload"
         }
     }
 
@@ -2846,6 +2872,24 @@ extension ARCRegionSwitch {
         }
     }
 
+    public struct RetryableConflictException: AWSDecodableShape {
+        /// The identifier of the resource involved in the concurrent modification.
+        public let resourceId: String?
+        /// The type of the resource involved in the concurrent modification.
+        public let resourceType: String?
+
+        @inlinable
+        public init(resourceId: String? = nil, resourceType: String? = nil) {
+            self.resourceId = resourceId
+            self.resourceType = resourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resourceId = "resourceId"
+            case resourceType = "resourceType"
+        }
+    }
+
     public struct Route53HealthCheck: AWSDecodableShape {
         /// The Amazon Route 53 health check ID.
         public let healthCheckId: String?
@@ -3068,6 +3112,141 @@ extension ARCRegionSwitch {
             case status = "status"
             case warningCreatedAt = "warningCreatedAt"
             case warningMessage = "warningMessage"
+        }
+    }
+
+    public struct SsmDocumentConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The cross-account role for the configuration.
+        public let crossAccountRole: String?
+        /// The Amazon Resource Name (ARN) of the Systems Manager document to run.
+        public let documentArn: String
+        /// The version of the Systems Manager document to run for this Region. When you omit it, Systems Manager runs the document's default version.
+        public let documentVersion: String?
+        /// The external ID (secret key) for the configuration.
+        public let externalId: String?
+        /// The parameters that are passed to this Region's Systems Manager document. You set parameters for each document, so each Region can run its document with its own parameters.
+        public let parameters: [String: [String]]?
+        /// The target filters that Systems Manager resolves to managed nodes when the command runs. To target specific managed nodes, use the InstanceIds key. You can specify up to five target filters.
+        public let targets: [SsmTarget]
+
+        @inlinable
+        public init(crossAccountRole: String? = nil, documentArn: String, documentVersion: String? = nil, externalId: String? = nil, parameters: [String: [String]]? = nil, targets: [SsmTarget]) {
+            self.crossAccountRole = crossAccountRole
+            self.documentArn = documentArn
+            self.documentVersion = documentVersion
+            self.externalId = externalId
+            self.parameters = parameters
+            self.targets = targets
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.crossAccountRole, name: "crossAccountRole", parent: name, pattern: "^arn:aws[a-zA-Z0-9-]*:iam::[0-9]{12}:role/.+$")
+            try self.validate(self.documentArn, name: "documentArn", parent: name, max: 256)
+            try self.validate(self.documentArn, name: "documentArn", parent: name, min: 20)
+            try self.validate(self.documentArn, name: "documentArn", parent: name, pattern: "^arn:[a-z0-9\\-]+:ssm:[a-z0-9\\-]+:([0-9]{12})?:document/[a-zA-Z0-9_.\\-]+$")
+            try self.validate(self.documentVersion, name: "documentVersion", parent: name, max: 8)
+            try self.validate(self.documentVersion, name: "documentVersion", parent: name, min: 1)
+            try self.validate(self.documentVersion, name: "documentVersion", parent: name, pattern: "^([$]LATEST|[$]DEFAULT|[1-9][0-9]*)$")
+            try self.parameters?.forEach {
+                try validate($0.key, name: "parameters.key", parent: name, max: 255)
+                try validate($0.key, name: "parameters.key", parent: name, min: 1)
+                try validate($0.value, name: "parameters[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "parameters[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.parameters, name: "parameters", parent: name, max: 30)
+            try self.targets.forEach {
+                try $0.validate(name: "\(name).targets[]")
+            }
+            try self.validate(self.targets, name: "targets", parent: name, max: 5)
+            try self.validate(self.targets, name: "targets", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case crossAccountRole = "crossAccountRole"
+            case documentArn = "documentArn"
+            case documentVersion = "documentVersion"
+            case externalId = "externalId"
+            case parameters = "parameters"
+            case targets = "targets"
+        }
+    }
+
+    public struct SsmSendCommandConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Systems Manager document and target configuration for each Amazon Web Services Region in the plan. Provide an entry for each Amazon Web Services Region that you want the command to run in.
+        public let regionDocuments: [String: SsmDocumentConfig]
+        /// How often, in minutes, Region switch retries the command if it returns a failure.
+        public let retryIntervalMinutes: Float
+        /// The timeout value specified for the configuration.
+        public let timeoutMinutes: Int?
+        /// Specifies the settings that determine how the execution block behaves when the plan runs ungracefully, such as whether to skip the command.
+        public let ungraceful: SsmSendCommandUngraceful?
+
+        @inlinable
+        public init(regionDocuments: [String: SsmDocumentConfig], retryIntervalMinutes: Float, timeoutMinutes: Int? = nil, ungraceful: SsmSendCommandUngraceful? = nil) {
+            self.regionDocuments = regionDocuments
+            self.retryIntervalMinutes = retryIntervalMinutes
+            self.timeoutMinutes = timeoutMinutes
+            self.ungraceful = ungraceful
+        }
+
+        public func validate(name: String) throws {
+            try self.regionDocuments.forEach {
+                try validate($0.key, name: "regionDocuments.key", parent: name, pattern: "^[a-z]{2}-[a-z-]+-\\d+$")
+                try $0.value.validate(name: "\(name).regionDocuments[\"\($0.key)\"]")
+            }
+            try self.validate(self.regionDocuments, name: "regionDocuments", parent: name, max: 2)
+            try self.validate(self.regionDocuments, name: "regionDocuments", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regionDocuments = "regionDocuments"
+            case retryIntervalMinutes = "retryIntervalMinutes"
+            case timeoutMinutes = "timeoutMinutes"
+            case ungraceful = "ungraceful"
+        }
+    }
+
+    public struct SsmSendCommandUngraceful: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether to skip running this command during an ungraceful execution. Set to skip to skip the command.
+        public let behavior: SsmSendCommandUngracefulBehavior?
+
+        @inlinable
+        public init(behavior: SsmSendCommandUngracefulBehavior? = nil) {
+            self.behavior = behavior
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case behavior = "behavior"
+        }
+    }
+
+    public struct SsmTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The target key, such as tag:Environment or InstanceIds.
+        public let key: String
+        /// The values matched by this target key. Multiple values combine with a logical OR.
+        public let values: [String]
+
+        @inlinable
+        public init(key: String, values: [String]) {
+            self.key = key
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 163)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=\\-@]*$")
+            try self.values.forEach {
+                try validate($0, name: "values[]", parent: name, max: 256)
+                try validate($0, name: "values[]", parent: name, min: 1)
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 50)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case values = "values"
         }
     }
 
@@ -3545,6 +3724,8 @@ public struct ARCRegionSwitchErrorType: AWSErrorType, Decodable {
         case internalServerException
         /// The specified resource was not found. HTTP Status Code: 404
         case resourceNotFoundException
+        /// The request conflicted with a concurrent modification of the same resource and did not take effect.
+        case retryableConflictException(ARCRegionSwitch.RetryableConflictException)
     }
 
     public let error: Code
@@ -3563,6 +3744,9 @@ public struct ARCRegionSwitchErrorType: AWSErrorType, Decodable {
         case "IllegalStateException": self.error = .illegalStateException
         case "InternalServerException": self.error = .internalServerException
         case "ResourceNotFoundException": self.error = .resourceNotFoundException
+        case "RetryableConflictException":
+            let context = try singleValueContainer.decode(ARCRegionSwitch.RetryableConflictException.self)
+            self.error = .retryableConflictException(context)
         default:
             throw responseError
         }
@@ -3579,6 +3763,7 @@ public struct ARCRegionSwitchErrorType: AWSErrorType, Decodable {
         case .illegalStateException: "IllegalStateException"
         case .internalServerException: "InternalServerException"
         case .resourceNotFoundException: "ResourceNotFoundException"
+        case .retryableConflictException: "RetryableConflictException"
         }
     }
 }

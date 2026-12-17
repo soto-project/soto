@@ -27,6 +27,16 @@ import Foundation
 extension LakeFormation {
     // MARK: Enums
 
+    public struct AnyResourceSupportedTypes: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var all: Self { .init(rawValue: "ALL") }
+        @inlinable public static var table: Self { .init(rawValue: "TABLE") }
+    }
+
     public struct ApplicationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -56,6 +66,16 @@ extension LakeFormation {
         @inlinable public static var notContains: Self { .init(rawValue: "NOT_CONTAINS") }
     }
 
+    public struct ContextAttributeProviderType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var iam: Self { .init(rawValue: "IAM") }
+        @inlinable public static var idp: Self { .init(rawValue: "IDP") }
+    }
+
     public struct CredentialsScope: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -72,6 +92,7 @@ extension LakeFormation {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var anyResource: Self { .init(rawValue: "ANY_RESOURCE") }
         @inlinable public static var catalog: Self { .init(rawValue: "CATALOG") }
         @inlinable public static var dataLocation: Self { .init(rawValue: "DATA_LOCATION") }
         @inlinable public static var database: Self { .init(rawValue: "DATABASE") }
@@ -81,6 +102,7 @@ extension LakeFormation {
         @inlinable public static var lfTagPolicyDatabase: Self { .init(rawValue: "LF_TAG_POLICY_DATABASE") }
         @inlinable public static var lfTagPolicyTable: Self { .init(rawValue: "LF_TAG_POLICY_TABLE") }
         @inlinable public static var table: Self { .init(rawValue: "TABLE") }
+        @inlinable public static var userDefinedFunction: Self { .init(rawValue: "USER_DEFINED_FUNCTION") }
     }
 
     public struct EnableStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -91,6 +113,21 @@ extension LakeFormation {
 
         @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
         @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
+    public struct FederationSourceErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var accessDeniedException: Self { .init(rawValue: "AccessDeniedException") }
+        @inlinable public static var entityNotFoundException: Self { .init(rawValue: "EntityNotFoundException") }
+        @inlinable public static var internalServiceException: Self { .init(rawValue: "InternalServiceException") }
+        @inlinable public static var invalidInputException: Self { .init(rawValue: "InvalidInputException") }
+        @inlinable public static var invalidResponseException: Self { .init(rawValue: "InvalidResponseException") }
+        @inlinable public static var operationNotSupportedException: Self { .init(rawValue: "OperationNotSupportedException") }
+        @inlinable public static var throttlingException: Self { .init(rawValue: "ThrottlingException") }
     }
 
     public struct FieldNameString: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -133,6 +170,7 @@ extension LakeFormation {
         @inlinable public static var delete: Self { .init(rawValue: "DELETE") }
         @inlinable public static var describe: Self { .init(rawValue: "DESCRIBE") }
         @inlinable public static var drop: Self { .init(rawValue: "DROP") }
+        @inlinable public static var execute: Self { .init(rawValue: "EXECUTE") }
         @inlinable public static var grantWithLfTagExpression: Self { .init(rawValue: "GRANT_WITH_LF_TAG_EXPRESSION") }
         @inlinable public static var insert: Self { .init(rawValue: "INSERT") }
         @inlinable public static var select: Self { .init(rawValue: "SELECT") }
@@ -162,6 +200,26 @@ extension LakeFormation {
         @inlinable public static var finished: Self { .init(rawValue: "FINISHED") }
         @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
         @inlinable public static var workunitsAvailable: Self { .init(rawValue: "WORKUNITS_AVAILABLE") }
+    }
+
+    public struct RLSPolicyStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var invalid: Self { .init(rawValue: "INVALID") }
+        @inlinable public static var valid: Self { .init(rawValue: "VALID") }
+    }
+
+    public struct RLSPolicyStatusReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var referencedLookupTableDeleted: Self { .init(rawValue: "REFERENCED_LOOKUP_TABLE_DELETED") }
+        @inlinable public static var referencedUdfDeleted: Self { .init(rawValue: "REFERENCED_UDF_DELETED") }
     }
 
     public struct ResourceShareType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -241,6 +299,66 @@ extension LakeFormation {
     }
 
     // MARK: Shapes
+
+    public struct AccessContribution: AWSDecodableShape {
+        /// The permissions that contributed to the principal's access.
+        public let actions: [Permission]?
+        /// The condition of the permission.
+        public let condition: Condition?
+        /// How the permission applies to the principal, for example Explicitly Granted or Data Lake Administrator.
+        public let issuingSource: String?
+        /// The principal that the permission was granted to.
+        public let principal: DataLakePrincipal?
+        /// The resource that the permission was granted on.
+        public let resource: Resource?
+
+        @inlinable
+        public init(actions: [Permission]? = nil, condition: Condition? = nil, issuingSource: String? = nil, principal: DataLakePrincipal? = nil, resource: Resource? = nil) {
+            self.actions = actions
+            self.condition = condition
+            self.issuingSource = issuingSource
+            self.principal = principal
+            self.resource = resource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actions = "Actions"
+            case condition = "Condition"
+            case issuingSource = "IssuingSource"
+            case principal = "Principal"
+            case resource = "Resource"
+        }
+    }
+
+    public struct AccessDecision: AWSDecodableShape {
+        /// The actions the principal is authorized to perform on the resource.
+        public let authorizedActions: [Permission]?
+        /// The permissions that contributed to the principal's access.
+        public let contributingGrants: [AccessContribution]?
+        /// The row-level security policies that filter the principal's rows.
+        public let contributingRLSPolicies: [RLSContribution]?
+        /// The principal.
+        public let principal: DataLakePrincipal?
+        /// Details about the principal's SELECT access on the table.
+        public let selectActionDetails: SelectActionDetails?
+
+        @inlinable
+        public init(authorizedActions: [Permission]? = nil, contributingGrants: [AccessContribution]? = nil, contributingRLSPolicies: [RLSContribution]? = nil, principal: DataLakePrincipal? = nil, selectActionDetails: SelectActionDetails? = nil) {
+            self.authorizedActions = authorizedActions
+            self.contributingGrants = contributingGrants
+            self.contributingRLSPolicies = contributingRLSPolicies
+            self.principal = principal
+            self.selectActionDetails = selectActionDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizedActions = "AuthorizedActions"
+            case contributingGrants = "ContributingGrants"
+            case contributingRLSPolicies = "ContributingRLSPolicies"
+            case principal = "Principal"
+            case selectActionDetails = "SelectActionDetails"
+        }
+    }
 
     public struct AddLFTagsToResourceRequest: AWSEncodableShape {
         /// The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.
@@ -334,6 +452,81 @@ extension LakeFormation {
         public init() {}
     }
 
+    public struct AnalyzeAccessRequest: AWSEncodableShape {
+        /// Attributes that override the principal's attributes for the analysis. You can specify up to 50 attributes. If you don't specify any, the analysis uses the principal's existing attributes.
+        public let contextAttributes: [ContextAttribute]?
+        /// For an IAM Identity Center principal, the Amazon Resource Name (ARN) of the Identity and Access Management (IAM) role that its session uses. Only one role is supported.
+        public let groups: [String]?
+        /// The principal whose access to analyze.
+        public let principal: DataLakePrincipal
+        /// The resource on which to analyze access.
+        public let resource: Resource
+
+        @inlinable
+        public init(contextAttributes: [ContextAttribute]? = nil, groups: [String]? = nil, principal: DataLakePrincipal, resource: Resource) {
+            self.contextAttributes = contextAttributes
+            self.groups = groups
+            self.principal = principal
+            self.resource = resource
+        }
+
+        public func validate(name: String) throws {
+            try self.contextAttributes?.forEach {
+                try $0.validate(name: "\(name).contextAttributes[]")
+            }
+            try self.validate(self.contextAttributes, name: "contextAttributes", parent: name, max: 50)
+            try self.validate(self.groups, name: "groups", parent: name, max: 1)
+            try self.validate(self.groups, name: "groups", parent: name, min: 1)
+            try self.principal.validate(name: "\(name).principal")
+            try self.resource.validate(name: "\(name).resource")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextAttributes = "ContextAttributes"
+            case groups = "Groups"
+            case principal = "Principal"
+            case resource = "Resource"
+        }
+    }
+
+    public struct AnalyzeAccessResponse: AWSDecodableShape {
+        /// The principal's access on the resource.
+        public let accessDecision: AccessDecision?
+
+        @inlinable
+        public init(accessDecision: AccessDecision? = nil) {
+            self.accessDecision = accessDecision
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessDecision = "AccessDecision"
+        }
+    }
+
+    public struct AnyResource: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Data Catalog. By default, it's your account ID.
+        public let catalogId: String?
+        /// The type of resource that the grant covers. The only supported value is TABLE.
+        public let resourceType: AnyResourceSupportedTypes
+
+        @inlinable
+        public init(catalogId: String? = nil, resourceType: AnyResourceSupportedTypes) {
+            self.catalogId = catalogId
+            self.resourceType = resourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
+            case resourceType = "ResourceType"
+        }
+    }
+
     public struct AssumeDecoratedRoleWithSAMLRequest: AWSEncodableShape {
         /// The time period, between 900 and 43,200 seconds, for the timeout of the temporary credentials.
         public let durationSeconds: Int?
@@ -393,6 +586,49 @@ extension LakeFormation {
             case secretAccessKey = "SecretAccessKey"
             case sessionToken = "SessionToken"
         }
+    }
+
+    public struct AttachRLSPolicyRequest: AWSEncodableShape {
+        /// A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.
+        public let condition: Condition?
+        /// The name of the row-level security policy to attach.
+        public let name: String
+        /// The principal to which the row-level security policy applies.
+        public let principal: DataLakePrincipal?
+        /// The resource to which the row-level security policy is attached.
+        public let resource: Resource
+        /// Indicates whether this policy becomes the default row-level security policy for the resource. The default policy applies to all principals by default.
+        public let setDefault: Bool?
+
+        @inlinable
+        public init(condition: Condition? = nil, name: String, principal: DataLakePrincipal? = nil, resource: Resource, setDefault: Bool? = nil) {
+            self.condition = condition
+            self.name = name
+            self.principal = principal
+            self.resource = resource
+            self.setDefault = setDefault
+        }
+
+        public func validate(name: String) throws {
+            try self.condition?.validate(name: "\(name).condition")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.principal?.validate(name: "\(name).principal")
+            try self.resource.validate(name: "\(name).resource")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case condition = "Condition"
+            case name = "Name"
+            case principal = "Principal"
+            case resource = "Resource"
+            case setDefault = "SetDefault"
+        }
+    }
+
+    public struct AttachRLSPolicyResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct AuditContext: AWSEncodableShape {
@@ -599,6 +835,50 @@ extension LakeFormation {
         }
     }
 
+    public struct CellFilter: AWSDecodableShape {
+        /// The name of the column.
+        public let columnName: String?
+        /// The filter expression for the column.
+        public let rowFilterExpression: String?
+
+        @inlinable
+        public init(columnName: String? = nil, rowFilterExpression: String? = nil) {
+            self.columnName = columnName
+            self.rowFilterExpression = rowFilterExpression
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case columnName = "ColumnName"
+            case rowFilterExpression = "RowFilterExpression"
+        }
+    }
+
+    public struct Column: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the column.
+        public let name: String
+        /// The data type of the column.
+        public let type: String?
+
+        @inlinable
+        public init(name: String, type: String? = nil) {
+            self.name = name
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.type, name: "type", parent: name, max: 131072)
+            try self.validate(self.type, name: "type", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case type = "Type"
+        }
+    }
+
     public struct ColumnLFTag: AWSDecodableShape {
         /// The LF-tags attached to a column resource.
         public let lfTags: [LFTagPair]?
@@ -688,6 +968,35 @@ extension LakeFormation {
 
         private enum CodingKeys: String, CodingKey {
             case expression = "Expression"
+        }
+    }
+
+    public struct ContextAttribute: AWSEncodableShape {
+        /// The key of the attribute.
+        public let key: String?
+        /// The source of the attribute: IAM for IAM principal tags or IDP for identity provider claims.
+        public let providerType: ContextAttributeProviderType?
+        /// The value of the attribute.
+        public let value: String?
+
+        @inlinable
+        public init(key: String? = nil, providerType: ContextAttributeProviderType? = nil, value: String? = nil) {
+            self.key = key
+            self.providerType = providerType
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 128)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, max: 256)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case providerType = "ProviderType"
+            case value = "Value"
         }
     }
 
@@ -881,6 +1190,43 @@ extension LakeFormation {
         public init() {}
     }
 
+    public struct CreateRLSPolicyRequest: AWSEncodableShape {
+        /// The list of columns that the filter expression references. These columns define the shape of the data that the policy can be attached to.
+        public let attachmentColumns: [Column]
+        /// A filter predicate, written in a SQL-like syntax, that Lake Formation evaluates against each row. Only the rows for which the expression evaluates to true are returned to the principal.
+        public let filterExpression: String
+        /// A unique name for the row-level security policy within the Data Catalog.
+        public let name: String
+
+        @inlinable
+        public init(attachmentColumns: [Column], filterExpression: String, name: String) {
+            self.attachmentColumns = attachmentColumns
+            self.filterExpression = filterExpression
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.attachmentColumns.forEach {
+                try $0.validate(name: "\(name).attachmentColumns[]")
+            }
+            try self.validate(self.filterExpression, name: "filterExpression", parent: name, max: 2048)
+            try self.validate(self.filterExpression, name: "filterExpression", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentColumns = "AttachmentColumns"
+            case filterExpression = "FilterExpression"
+            case name = "Name"
+        }
+    }
+
+    public struct CreateRLSPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DataCellsFilter: AWSEncodableShape & AWSDecodableShape {
         /// A list of column names and/or nested column attributes. When specifying nested attributes, use a qualified dot (.) delimited format such as "address"."zip". Nested attributes within this list may not exceed a depth of 5.
         public let columnNames: [String]?
@@ -1023,6 +1369,8 @@ extension LakeFormation {
         public let dataLakeAdmins: [DataLakePrincipal]?
         /// A list of the account IDs of Amazon Web Services accounts with Amazon EMR clusters that are to perform data filtering.>
         public let externalDataFilteringAllowList: [DataLakePrincipal]?
+        /// Use these settings to control access for a session with a propagated identity from an external identity provider (IdP). If you omit IdpSettings from a PutDataLakeSettings request, Lake Formation preserves your stored IdP settings.
+        public let idpSettings: IdpSettings?
         /// A key-value map that provides an additional configuration on your data lake. The following key-value pairs are supported:    CROSS_ACCOUNT_VERSION - Accepted values are 1, 2, 3, 4, and 5.    SET_SOURCE_IDENTITY - Accepted values are TRUE and FALSE. When set to TRUE, Lake Formation includes the IAM role identifier that was used to query in the S3 data event CloudTrail logs for s3:GetObject calls. For more information, see Tracking query engine IAM roles in S3 data events.
         public let parameters: [String: String]?
         /// A list of Lake Formation principals with only view access to the resources, without the ability to make changes. Supported principals are IAM users or IAM roles.
@@ -1031,7 +1379,7 @@ extension LakeFormation {
         public let trustedResourceOwners: [String]?
 
         @inlinable
-        public init(allowExternalDataFiltering: Bool? = nil, allowFullTableExternalDataAccess: Bool? = nil, authorizedSessionTagValueList: [String]? = nil, createDatabaseDefaultPermissions: [PrincipalPermissions]? = nil, createTableDefaultPermissions: [PrincipalPermissions]? = nil, dataLakeAdmins: [DataLakePrincipal]? = nil, externalDataFilteringAllowList: [DataLakePrincipal]? = nil, parameters: [String: String]? = nil, readOnlyAdmins: [DataLakePrincipal]? = nil, trustedResourceOwners: [String]? = nil) {
+        public init(allowExternalDataFiltering: Bool? = nil, allowFullTableExternalDataAccess: Bool? = nil, authorizedSessionTagValueList: [String]? = nil, createDatabaseDefaultPermissions: [PrincipalPermissions]? = nil, createTableDefaultPermissions: [PrincipalPermissions]? = nil, dataLakeAdmins: [DataLakePrincipal]? = nil, externalDataFilteringAllowList: [DataLakePrincipal]? = nil, idpSettings: IdpSettings? = nil, parameters: [String: String]? = nil, readOnlyAdmins: [DataLakePrincipal]? = nil, trustedResourceOwners: [String]? = nil) {
             self.allowExternalDataFiltering = allowExternalDataFiltering
             self.allowFullTableExternalDataAccess = allowFullTableExternalDataAccess
             self.authorizedSessionTagValueList = authorizedSessionTagValueList
@@ -1039,6 +1387,7 @@ extension LakeFormation {
             self.createTableDefaultPermissions = createTableDefaultPermissions
             self.dataLakeAdmins = dataLakeAdmins
             self.externalDataFilteringAllowList = externalDataFilteringAllowList
+            self.idpSettings = idpSettings
             self.parameters = parameters
             self.readOnlyAdmins = readOnlyAdmins
             self.trustedResourceOwners = trustedResourceOwners
@@ -1064,6 +1413,7 @@ extension LakeFormation {
                 try $0.validate(name: "\(name).externalDataFilteringAllowList[]")
             }
             try self.validate(self.externalDataFilteringAllowList, name: "externalDataFilteringAllowList", parent: name, max: 30)
+            try self.idpSettings?.validate(name: "\(name).idpSettings")
             try self.parameters?.forEach {
                 try validate($0.key, name: "parameters.key", parent: name, max: 255)
                 try validate($0.key, name: "parameters.key", parent: name, min: 1)
@@ -1089,6 +1439,7 @@ extension LakeFormation {
             case createTableDefaultPermissions = "CreateTableDefaultPermissions"
             case dataLakeAdmins = "DataLakeAdmins"
             case externalDataFilteringAllowList = "ExternalDataFilteringAllowList"
+            case idpSettings = "IdpSettings"
             case parameters = "Parameters"
             case readOnlyAdmins = "ReadOnlyAdmins"
             case trustedResourceOwners = "TrustedResourceOwners"
@@ -1396,6 +1747,30 @@ extension LakeFormation {
         public init() {}
     }
 
+    public struct DeleteRLSPolicyRequest: AWSEncodableShape {
+        /// The name of the row-level security policy to delete.
+        public let name: String
+
+        @inlinable
+        public init(name: String) {
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+        }
+    }
+
+    public struct DeleteRLSPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeregisterResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the resource that you want to deregister.
         public let resourceArn: String
@@ -1534,6 +1909,49 @@ extension LakeFormation {
         }
     }
 
+    public struct DetachRLSPolicyRequest: AWSEncodableShape {
+        /// A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.
+        public let condition: Condition?
+        /// The name of the row-level security policy to detach.
+        public let name: String
+        /// The principal for which the row-level security policy is detached.
+        public let principal: DataLakePrincipal?
+        /// Indicates whether to remove this policy as the default row-level security policy for the resource.
+        public let removeDefault: Bool?
+        /// The resource from which the row-level security policy is detached.
+        public let resource: Resource
+
+        @inlinable
+        public init(condition: Condition? = nil, name: String, principal: DataLakePrincipal? = nil, removeDefault: Bool? = nil, resource: Resource) {
+            self.condition = condition
+            self.name = name
+            self.principal = principal
+            self.removeDefault = removeDefault
+            self.resource = resource
+        }
+
+        public func validate(name: String) throws {
+            try self.condition?.validate(name: "\(name).condition")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.principal?.validate(name: "\(name).principal")
+            try self.resource.validate(name: "\(name).resource")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case condition = "Condition"
+            case name = "Name"
+            case principal = "Principal"
+            case removeDefault = "RemoveDefault"
+            case resource = "Resource"
+        }
+    }
+
+    public struct DetachRLSPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DetailsMap: AWSDecodableShape {
         /// A resource share ARN for a catalog resource shared through RAM.
         public let resourceShare: [String]?
@@ -1627,6 +2045,20 @@ extension LakeFormation {
         private enum CodingKeys: String, CodingKey {
             case authorizedTargets = "AuthorizedTargets"
             case status = "Status"
+        }
+    }
+
+    public struct FederationSourceException: AWSDecodableShape {
+        /// The error code that the federation source returned, such as AccessDeniedException or ThrottlingException.
+        public let federationSourceErrorCode: FederationSourceErrorCode?
+
+        @inlinable
+        public init(federationSourceErrorCode: FederationSourceErrorCode? = nil) {
+            self.federationSourceErrorCode = federationSourceErrorCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case federationSourceErrorCode = "FederationSourceErrorCode"
         }
     }
 
@@ -1804,6 +2236,49 @@ extension LakeFormation {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case permissions = "Permissions"
+        }
+    }
+
+    public struct GetGlueFunctionSessionContextRequest: AWSEncodableShape {
+        /// The number of seconds the session context is valid. The default is 86,400 (24 hours).
+        public let durationSeconds: Int?
+        /// The ARNs of one or more user-defined functions to include in the session context, each in the format arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name .
+        public let userDefinedFunctionArns: [String]
+
+        @inlinable
+        public init(durationSeconds: Int? = nil, userDefinedFunctionArns: [String]) {
+            self.durationSeconds = durationSeconds
+            self.userDefinedFunctionArns = userDefinedFunctionArns
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.durationSeconds, name: "durationSeconds", parent: name, max: 86400)
+            try self.validate(self.durationSeconds, name: "durationSeconds", parent: name, min: 60)
+            try self.validate(self.userDefinedFunctionArns, name: "userDefinedFunctionArns", parent: name, max: 1000)
+            try self.validate(self.userDefinedFunctionArns, name: "userDefinedFunctionArns", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case durationSeconds = "DurationSeconds"
+            case userDefinedFunctionArns = "UserDefinedFunctionArns"
+        }
+    }
+
+    public struct GetGlueFunctionSessionContextResponse: AWSDecodableShape {
+        /// The date and time when the session context expires.
+        public let expiration: Date?
+        /// The ID of the session context.
+        public let sessionContextId: String?
+
+        @inlinable
+        public init(expiration: Date? = nil, sessionContextId: String? = nil) {
+            self.expiration = expiration
+            self.sessionContextId = sessionContextId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiration = "Expiration"
+            case sessionContextId = "SessionContextId"
         }
     }
 
@@ -1988,6 +2463,40 @@ extension LakeFormation {
         }
     }
 
+    public struct GetRLSPolicyRequest: AWSEncodableShape {
+        /// The name of the row-level security policy to retrieve.
+        public let name: String
+
+        @inlinable
+        public init(name: String) {
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+        }
+    }
+
+    public struct GetRLSPolicyResponse: AWSDecodableShape {
+        /// An RLSPolicy structure containing the definition of the requested row-level security policy.
+        public let rlsPolicy: RLSPolicy?
+
+        @inlinable
+        public init(rlsPolicy: RLSPolicy? = nil) {
+            self.rlsPolicy = rlsPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rlsPolicy = "RLSPolicy"
+        }
+    }
+
     public struct GetResourceLFTagsRequest: AWSEncodableShape {
         /// The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.
         public let catalogId: String?
@@ -2168,6 +2677,54 @@ extension LakeFormation {
             case accessibleDataLocations = "AccessibleDataLocations"
             case credentials = "Credentials"
             case credentialsScope = "CredentialsScope"
+        }
+    }
+
+    public struct GetTemporaryGlueFunctionCredentialsRequest: AWSEncodableShape {
+        /// Context for the request, such as the column names and query ID, that Lake Formation uses for auditing.
+        public let auditContext: AuditContext?
+        /// The ARN of the user-defined function whose artifacts you want to download, in the format arn:aws:glue:region:account-id:userDefinedFunction/database-name/function-name .
+        public let userDefinedFunctionArn: String
+
+        @inlinable
+        public init(auditContext: AuditContext? = nil, userDefinedFunctionArn: String) {
+            self.auditContext = auditContext
+            self.userDefinedFunctionArn = userDefinedFunctionArn
+        }
+
+        public func validate(name: String) throws {
+            try self.auditContext?.validate(name: "\(name).auditContext")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case auditContext = "AuditContext"
+            case userDefinedFunctionArn = "UserDefinedFunctionArn"
+        }
+    }
+
+    public struct GetTemporaryGlueFunctionCredentialsResponse: AWSDecodableShape {
+        /// The access key ID for the temporary credentials.
+        public let accessKeyId: String?
+        /// The date and time when the temporary credentials expire.
+        public let expiration: Date?
+        /// The secret key for the temporary credentials.
+        public let secretAccessKey: String?
+        /// The session token for the temporary credentials.
+        public let sessionToken: String?
+
+        @inlinable
+        public init(accessKeyId: String? = nil, expiration: Date? = nil, secretAccessKey: String? = nil, sessionToken: String? = nil) {
+            self.accessKeyId = accessKeyId
+            self.expiration = expiration
+            self.secretAccessKey = secretAccessKey
+            self.sessionToken = sessionToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessKeyId = "AccessKeyId"
+            case expiration = "Expiration"
+            case secretAccessKey = "SecretAccessKey"
+            case sessionToken = "SessionToken"
         }
     }
 
@@ -2457,6 +3014,31 @@ extension LakeFormation {
 
     public struct GrantPermissionsResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct IdpSettings: AWSEncodableShape & AWSDecodableShape {
+        /// Use this list to identify trusted external accounts whose IAM roles carry a propagated identity. This trust applies when sessions use permissions that your account issues. Omit a scope entry for IAM roles in your own account. You can include up to 100 unique entries. Each DataLakePrincipalIdentifier must contain one of the following:   An Amazon Web Services account ID - Identifies a single account.   An organization ARN - Identifies the accounts in an organization.   An organizational unit (OU) ARN - Identifies the accounts in an OU.   For new organization or OU entries, specify your own organization or one of its OUs. To replace the stored scope, supply a list in PutDataLakeSettings. To preserve the stored scope, omit Scope. To clear the scope, supply an empty list.
+        public let scope: [DataLakePrincipal]?
+        /// Specifies whether Lake Formation includes IAM role permissions when authorizing a session with a propagated identity. This setting applies to permissions that your account grants to the session's IAM role. You can specify the following values:    true (default) - Lake Formation combines applicable permissions for the session's IAM role with permissions applicable to the propagated identity.    false - Lake Formation excludes the IAM role permissions and continues to evaluate permissions applicable to the propagated identity.   Lake Formation uses the setting of the account that issues each grant. If a producer account grants permissions directly to a consumer account's IAM role, Lake Formation uses the producer's setting. If the consumer account re-grants permissions to that IAM role, Lake Formation uses the consumer's setting. To keep the stored value, omit UseIAMRoleGrants from your PutDataLakeSettings request. Lake Formation preserves Scope unless you also supply that field.
+        public let useIAMRoleGrants: Bool?
+
+        @inlinable
+        public init(scope: [DataLakePrincipal]? = nil, useIAMRoleGrants: Bool? = nil) {
+            self.scope = scope
+            self.useIAMRoleGrants = useIAMRoleGrants
+        }
+
+        public func validate(name: String) throws {
+            try self.scope?.forEach {
+                try $0.validate(name: "\(name).scope[]")
+            }
+            try self.validate(self.scope, name: "scope", parent: name, max: 100)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "Scope"
+            case useIAMRoleGrants = "UseIAMRoleGrants"
+        }
     }
 
     public struct LFTag: AWSEncodableShape & AWSDecodableShape {
@@ -2965,6 +3547,105 @@ extension LakeFormation {
         }
     }
 
+    public struct ListRLSPoliciesRequest: AWSEncodableShape {
+        /// The maximum number of row-level security policies to return in a single response.
+        public let maxResults: Int?
+        /// A continuation token, if this is a continuation call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListRLSPoliciesResponse: AWSDecodableShape {
+        /// A continuation token, if not all row-level security policies have been returned.
+        public let nextToken: String?
+        /// A list of RLSPolicy structures.
+        public let rlsPolicies: [RLSPolicy]?
+
+        @inlinable
+        public init(nextToken: String? = nil, rlsPolicies: [RLSPolicy]? = nil) {
+            self.nextToken = nextToken
+            self.rlsPolicies = rlsPolicies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case rlsPolicies = "RLSPolicies"
+        }
+    }
+
+    public struct ListRLSPolicyAttachmentsRequest: AWSEncodableShape {
+        /// The maximum number of attachments to return in a single response.
+        public let maxResults: Int?
+        /// A continuation token, if this is a continuation call.
+        public let nextToken: String?
+        /// If specified, returns only the attachments for the row-level security policy with this name.
+        public let policyName: String?
+        /// If specified, returns only the attachments for the given principal.
+        public let principal: DataLakePrincipal?
+        /// If specified, returns only the attachments for the given resource.
+        public let resource: Resource?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, policyName: String? = nil, principal: DataLakePrincipal? = nil, resource: Resource? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.policyName = policyName
+            self.principal = principal
+            self.resource = resource
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.policyName, name: "policyName", parent: name, max: 255)
+            try self.validate(self.policyName, name: "policyName", parent: name, min: 1)
+            try self.validate(self.policyName, name: "policyName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.principal?.validate(name: "\(name).principal")
+            try self.resource?.validate(name: "\(name).resource")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case policyName = "PolicyName"
+            case principal = "Principal"
+            case resource = "Resource"
+        }
+    }
+
+    public struct ListRLSPolicyAttachmentsResponse: AWSDecodableShape {
+        /// A continuation token, if not all attachments have been returned.
+        public let nextToken: String?
+        /// A list of RLSPolicyAttachment structures.
+        public let rlsPolicyAttachments: [RLSPolicyAttachment]?
+
+        @inlinable
+        public init(nextToken: String? = nil, rlsPolicyAttachments: [RLSPolicyAttachment]? = nil) {
+            self.nextToken = nextToken
+            self.rlsPolicyAttachments = rlsPolicyAttachments
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case rlsPolicyAttachments = "RLSPolicyAttachments"
+        }
+    }
+
     public struct ListResourcesRequest: AWSEncodableShape {
         /// Any applicable row-level and/or column-level filtering conditions for the resources.
         public let filterConditionList: [FilterCondition]?
@@ -3371,6 +4052,131 @@ extension LakeFormation {
         }
     }
 
+    public struct RLSContribution: AWSDecodableShape {
+        /// The condition of the attachment.
+        public let condition: Condition?
+        /// How the policy applies to the principal, for example Explicitly Attached.
+        public let issuingSource: String?
+        /// The name of the row-level security policy.
+        public let policyName: String?
+        /// The principal that the policy is attached to.
+        public let principal: DataLakePrincipal?
+        /// The resource that the policy is attached to.
+        public let resource: Resource?
+
+        @inlinable
+        public init(condition: Condition? = nil, issuingSource: String? = nil, policyName: String? = nil, principal: DataLakePrincipal? = nil, resource: Resource? = nil) {
+            self.condition = condition
+            self.issuingSource = issuingSource
+            self.policyName = policyName
+            self.principal = principal
+            self.resource = resource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case condition = "Condition"
+            case issuingSource = "IssuingSource"
+            case policyName = "PolicyName"
+            case principal = "Principal"
+            case resource = "Resource"
+        }
+    }
+
+    public struct RLSPolicy: AWSDecodableShape {
+        /// The list of columns that the filter expression references.
+        public let attachmentColumns: [Column]?
+        /// The identifier for the Data Catalog that contains the policy. By default, the account ID.
+        public let catalogId: String?
+        /// The filter predicate, written in a SQL-like syntax, that determines which rows are returned to the principal.
+        public let filterExpression: String?
+        /// The name of the row-level security policy.
+        public let name: String?
+        /// Whether the row-level security policy can be evaluated. VALID means that every lookup table and user-defined function the filter expression references exists. INVALID means that a lookup table or user-defined function the filter expression references was deleted.
+        public let status: RLSPolicyStatus?
+        /// The reason the row-level security policy is INVALID. REFERENCED_LOOKUP_TABLE_DELETED means that a lookup table the filter expression references was deleted. REFERENCED_UDF_DELETED means that a user-defined function the filter expression references was deleted. Not returned when the status is VALID.
+        public let statusReason: RLSPolicyStatusReason?
+
+        @inlinable
+        public init(attachmentColumns: [Column]? = nil, catalogId: String? = nil, filterExpression: String? = nil, name: String? = nil, status: RLSPolicyStatus? = nil, statusReason: RLSPolicyStatusReason? = nil) {
+            self.attachmentColumns = attachmentColumns
+            self.catalogId = catalogId
+            self.filterExpression = filterExpression
+            self.name = name
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentColumns = "AttachmentColumns"
+            case catalogId = "CatalogId"
+            case filterExpression = "FilterExpression"
+            case name = "Name"
+            case status = "Status"
+            case statusReason = "StatusReason"
+        }
+    }
+
+    public struct RLSPolicyAttachment: AWSDecodableShape {
+        /// The identifier for the Data Catalog that contains the attachment. By default, the account ID.
+        public let catalogId: String?
+        /// A Lake Formation condition, which applies to the row-level security policy attachment and contains an expression.
+        public let condition: Condition?
+        /// Indicates whether this attachment is the default row-level security policy for the resource.
+        public let defaultRLSPolicy: Bool?
+        /// The name of the attached row-level security policy.
+        public let policyName: String?
+        /// The principal to which the attached policy applies.
+        public let principal: DataLakePrincipal?
+        /// The resource to which the policy is attached.
+        public let resource: Resource?
+
+        @inlinable
+        public init(catalogId: String? = nil, condition: Condition? = nil, defaultRLSPolicy: Bool? = nil, policyName: String? = nil, principal: DataLakePrincipal? = nil, resource: Resource? = nil) {
+            self.catalogId = catalogId
+            self.condition = condition
+            self.defaultRLSPolicy = defaultRLSPolicy
+            self.policyName = policyName
+            self.principal = principal
+            self.resource = resource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
+            case condition = "Condition"
+            case defaultRLSPolicy = "DefaultRLSPolicy"
+            case policyName = "PolicyName"
+            case principal = "Principal"
+            case resource = "Resource"
+        }
+    }
+
+    public struct RLSPolicyResource: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier for the Data Catalog that contains the policy. By default, the account ID.
+        public let catalogId: String?
+        /// The name of the row-level security policy.
+        public let name: String
+
+        @inlinable
+        public init(catalogId: String? = nil, name: String) {
+            self.catalogId = catalogId
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
+            case name = "Name"
+        }
+    }
+
     public struct RedshiftConnect: AWSEncodableShape & AWSDecodableShape {
         /// The authorization status for Redshift Connect. Valid values are ENABLED or DISABLED.
         public let authorization: ServiceAuthorization
@@ -3481,6 +4287,8 @@ extension LakeFormation {
     }
 
     public struct Resource: AWSEncodableShape & AWSDecodableShape {
+        /// All resources of the specified type in a Data Catalog. When you grant or revoke permissions on this resource, the principal must be a user-defined function whose GovernanceMode is LAKE_FORMATION, and the Data Catalog must be in your account.
+        public let anyResource: AnyResource?
         /// The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your Lake Formation environment.
         public let catalog: CatalogResource?
         /// The database for the resource. Unique to the Data Catalog. A database is a set of associated table definitions organized into a logical group. You can Grant and Revoke database permissions to a principal.
@@ -3495,13 +4303,18 @@ extension LakeFormation {
         public let lfTagExpression: LFTagExpressionResource?
         /// A list of LF-tag conditions or saved LF-Tag expressions that define a resource's LF-tag policy.
         public let lfTagPolicy: LFTagPolicyResource?
+        /// A row-level security policy resource. Specify this when granting or revoking permissions on a row-level security policy.
+        public let rlsPolicy: RLSPolicyResource?
         /// The table for the resource. A table is a metadata definition that represents your data. You can Grant and Revoke table privileges to a principal.
         public let table: TableResource?
         /// The table with columns for the resource. A principal with permissions to this resource can select metadata from the columns of a table in the Data Catalog and the underlying data in Amazon S3.
         public let tableWithColumns: TableWithColumnsResource?
+        /// The user-defined function that you want to grant or revoke permissions on. The function's GovernanceMode must be LAKE_FORMATION. You can grant the following permissions:    EXECUTE – Use the function in a job, and get credentials to download its artifacts.    DESCRIBE – View the function's definition.    ALTER – Update the function.    DROP – Delete the function.    ALL – All of the preceding permissions.
+        public let userDefinedFunction: UserDefinedFunctionResource?
 
         @inlinable
-        public init(catalog: CatalogResource? = nil, database: DatabaseResource? = nil, dataCellsFilter: DataCellsFilterResource? = nil, dataLocation: DataLocationResource? = nil, lfTag: LFTagKeyResource? = nil, lfTagExpression: LFTagExpressionResource? = nil, lfTagPolicy: LFTagPolicyResource? = nil, table: TableResource? = nil, tableWithColumns: TableWithColumnsResource? = nil) {
+        public init(anyResource: AnyResource? = nil, catalog: CatalogResource? = nil, database: DatabaseResource? = nil, dataCellsFilter: DataCellsFilterResource? = nil, dataLocation: DataLocationResource? = nil, lfTag: LFTagKeyResource? = nil, lfTagExpression: LFTagExpressionResource? = nil, lfTagPolicy: LFTagPolicyResource? = nil, rlsPolicy: RLSPolicyResource? = nil, table: TableResource? = nil, tableWithColumns: TableWithColumnsResource? = nil, userDefinedFunction: UserDefinedFunctionResource? = nil) {
+            self.anyResource = anyResource
             self.catalog = catalog
             self.database = database
             self.dataCellsFilter = dataCellsFilter
@@ -3509,11 +4322,14 @@ extension LakeFormation {
             self.lfTag = lfTag
             self.lfTagExpression = lfTagExpression
             self.lfTagPolicy = lfTagPolicy
+            self.rlsPolicy = rlsPolicy
             self.table = table
             self.tableWithColumns = tableWithColumns
+            self.userDefinedFunction = userDefinedFunction
         }
 
         public func validate(name: String) throws {
+            try self.anyResource?.validate(name: "\(name).anyResource")
             try self.catalog?.validate(name: "\(name).catalog")
             try self.database?.validate(name: "\(name).database")
             try self.dataCellsFilter?.validate(name: "\(name).dataCellsFilter")
@@ -3521,11 +4337,14 @@ extension LakeFormation {
             try self.lfTag?.validate(name: "\(name).lfTag")
             try self.lfTagExpression?.validate(name: "\(name).lfTagExpression")
             try self.lfTagPolicy?.validate(name: "\(name).lfTagPolicy")
+            try self.rlsPolicy?.validate(name: "\(name).rlsPolicy")
             try self.table?.validate(name: "\(name).table")
             try self.tableWithColumns?.validate(name: "\(name).tableWithColumns")
+            try self.userDefinedFunction?.validate(name: "\(name).userDefinedFunction")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case anyResource = "AnyResource"
             case catalog = "Catalog"
             case database = "Database"
             case dataCellsFilter = "DataCellsFilter"
@@ -3533,8 +4352,10 @@ extension LakeFormation {
             case lfTag = "LFTag"
             case lfTagExpression = "LFTagExpression"
             case lfTagPolicy = "LFTagPolicy"
+            case rlsPolicy = "RLSPolicy"
             case table = "Table"
             case tableWithColumns = "TableWithColumns"
+            case userDefinedFunction = "UserDefinedFunction"
         }
     }
 
@@ -3756,6 +4577,28 @@ extension LakeFormation {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case tableList = "TableList"
+        }
+    }
+
+    public struct SelectActionDetails: AWSDecodableShape {
+        /// The columns the principal can access. Present only when access is limited to some columns.
+        public let authorizedColumns: [String]?
+        /// The row filter that applies to each column. Present only when different row filters apply to different columns.
+        public let cellFilters: [CellFilter]?
+        /// The row filter that applies to the principal's access. Present only when access is limited to some rows.
+        public let rowFilter: RowFilter?
+
+        @inlinable
+        public init(authorizedColumns: [String]? = nil, cellFilters: [CellFilter]? = nil, rowFilter: RowFilter? = nil) {
+            self.authorizedColumns = authorizedColumns
+            self.cellFilters = cellFilters
+            self.rowFilter = rowFilter
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizedColumns = "AuthorizedColumns"
+            case cellFilters = "CellFilters"
+            case rowFilter = "RowFilter"
         }
     }
 
@@ -4223,6 +5066,36 @@ extension LakeFormation {
         public init() {}
     }
 
+    public struct UpdateRLSPolicyRequest: AWSEncodableShape {
+        /// The new filter predicate, written in a SQL-like syntax, that replaces the policy's current filter expression.
+        public let filterExpression: String?
+        /// The name of the row-level security policy to update.
+        public let name: String
+
+        @inlinable
+        public init(filterExpression: String? = nil, name: String) {
+            self.filterExpression = filterExpression
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.filterExpression, name: "filterExpression", parent: name, max: 2048)
+            try self.validate(self.filterExpression, name: "filterExpression", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\r\\n\\t]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filterExpression = "FilterExpression"
+            case name = "Name"
+        }
+    }
+
+    public struct UpdateRLSPolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateResourceRequest: AWSEncodableShape {
         /// The Amazon Web Services account that owns the Glue tables associated with specific Amazon S3 locations.
         public let expectedResourceOwnerAccount: String?
@@ -4368,6 +5241,48 @@ extension LakeFormation {
         }
     }
 
+    public struct UserDefinedFunctionResource: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Data Catalog. By default, it's your account ID.
+        public let catalogId: String?
+        /// The name of the database that contains the function.
+        public let databaseName: String
+        /// The name of the function. Exactly one of UserDefinedFunctionResource$Name or UserDefinedFunctionResource$UserDefinedFunctionWildcard is required.
+        public let name: String?
+        /// A wildcard object representing every user-defined function in the database, including functions created after the grant. Exactly one of UserDefinedFunctionResource$Name or UserDefinedFunctionResource$UserDefinedFunctionWildcard is required.
+        public let userDefinedFunctionWildcard: UserDefinedFunctionWildcard?
+
+        @inlinable
+        public init(catalogId: String? = nil, databaseName: String, name: String? = nil, userDefinedFunctionWildcard: UserDefinedFunctionWildcard? = nil) {
+            self.catalogId = catalogId
+            self.databaseName = databaseName
+            self.name = name
+            self.userDefinedFunctionWildcard = userDefinedFunctionWildcard
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalogId, name: "catalogId", parent: name, max: 255)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, min: 1)
+            try self.validate(self.catalogId, name: "catalogId", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.databaseName, name: "databaseName", parent: name, max: 255)
+            try self.validate(self.databaseName, name: "databaseName", parent: name, min: 1)
+            try self.validate(self.databaseName, name: "databaseName", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\uD7FF\\uE000-\\uFFFD\\uD800\\uDC00-\\uDBFF\\uDFFF\\t]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalogId = "CatalogId"
+            case databaseName = "DatabaseName"
+            case name = "Name"
+            case userDefinedFunctionWildcard = "UserDefinedFunctionWildcard"
+        }
+    }
+
+    public struct UserDefinedFunctionWildcard: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct VirtualObject: AWSEncodableShape {
         /// The ETag of the Amazon S3 object.
         public let eTag: String?
@@ -4474,45 +5389,49 @@ extension LakeFormation {
 /// Error enum for LakeFormation
 public struct LakeFormationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: Sendable {
         /// Access to a resource was denied.
-        case accessDeniedException = "AccessDeniedException"
+        case accessDeniedException
         /// A resource to be created or added already exists.
-        case alreadyExistsException = "AlreadyExistsException"
+        case alreadyExistsException
         /// Two processes are trying to modify a resource simultaneously.
-        case concurrentModificationException = "ConcurrentModificationException"
+        case concurrentModificationException
         /// Multiple resources exist with the same Amazon S3 location
-        case conflictException = "ConflictException"
+        case conflictException
         /// A specified entity does not exist.
-        case entityNotFoundException = "EntityNotFoundException"
+        case entityNotFoundException
         /// Contains details about an error where the query request expired.
-        case expiredException = "ExpiredException"
+        case expiredException
+        /// A generic exception encapsulating exceptions from the federation source that are not actionable by query engines.
+        case federationSourceException(LakeFormation.FederationSourceException)
+        /// The federation source failed. This failure might be temporary. Retry the request.
+        case federationSourceRetryableException
         /// An encryption operation failed.
-        case glueEncryptionException = "GlueEncryptionException"
+        case glueEncryptionException
         /// An internal service error occurred.
-        case internalServiceException = "InternalServiceException"
+        case internalServiceException
         /// The input provided was not valid.
-        case invalidInputException = "InvalidInputException"
+        case invalidInputException
         /// The operation timed out.
-        case operationTimeoutException = "OperationTimeoutException"
+        case operationTimeoutException
         /// The engine does not support filtering data based on the enforced permissions. For example, if you call the GetTemporaryGlueTableCredentials operation with SupportedPermissionType equal to ColumnPermission, but cell-level permissions exist on the table, this exception is thrown.
-        case permissionTypeMismatchException = "PermissionTypeMismatchException"
+        case permissionTypeMismatchException
         /// Contains details about an error related to a resource which is not ready for a transaction.
-        case resourceNotReadyException = "ResourceNotReadyException"
+        case resourceNotReadyException
         /// A resource numerical limit was exceeded.
-        case resourceNumberLimitExceededException = "ResourceNumberLimitExceededException"
+        case resourceNumberLimitExceededException
         /// Contains details about an error related to statistics not being ready.
-        case statisticsNotReadyYetException = "StatisticsNotReadyYetException"
+        case statisticsNotReadyYetException
         /// Contains details about an error where the query request was throttled.
-        case throttledException = "ThrottledException"
+        case throttledException
         /// Contains details about an error related to a transaction that was cancelled.
-        case transactionCanceledException = "TransactionCanceledException"
+        case transactionCanceledException
         /// Contains details about an error related to a transaction commit that was in progress.
-        case transactionCommitInProgressException = "TransactionCommitInProgressException"
+        case transactionCommitInProgressException
         /// Contains details about an error where the specified transaction has already been committed and cannot be used for UpdateTableObjects.
-        case transactionCommittedException = "TransactionCommittedException"
+        case transactionCommittedException
         /// Contains details about an error related to work units not being ready.
-        case workUnitsNotReadyYetException = "WorkUnitsNotReadyYetException"
+        case workUnitsNotReadyYetException
     }
 
     public let error: Code
@@ -4522,14 +5441,61 @@ public struct LakeFormationErrorType: AWSErrorType, Decodable {
     public init(from decoder: any Decoder) throws {
         let singleValueContainer = try decoder.singleValueContainer()
         let responseError = try singleValueContainer.decode(AWSResponseError.self)
-        if let code = Code(rawValue: responseError.errorCode) {
-            self.error = code
-        } else {
+        switch responseError.errorCode {
+        case "AccessDeniedException": self.error = .accessDeniedException
+        case "AlreadyExistsException": self.error = .alreadyExistsException
+        case "ConcurrentModificationException": self.error = .concurrentModificationException
+        case "ConflictException": self.error = .conflictException
+        case "EntityNotFoundException": self.error = .entityNotFoundException
+        case "ExpiredException": self.error = .expiredException
+        case "FederationSourceException":
+            let context = try singleValueContainer.decode(LakeFormation.FederationSourceException.self)
+            self.error = .federationSourceException(context)
+        case "FederationSourceRetryableException": self.error = .federationSourceRetryableException
+        case "GlueEncryptionException": self.error = .glueEncryptionException
+        case "InternalServiceException": self.error = .internalServiceException
+        case "InvalidInputException": self.error = .invalidInputException
+        case "OperationTimeoutException": self.error = .operationTimeoutException
+        case "PermissionTypeMismatchException": self.error = .permissionTypeMismatchException
+        case "ResourceNotReadyException": self.error = .resourceNotReadyException
+        case "ResourceNumberLimitExceededException": self.error = .resourceNumberLimitExceededException
+        case "StatisticsNotReadyYetException": self.error = .statisticsNotReadyYetException
+        case "ThrottledException": self.error = .throttledException
+        case "TransactionCanceledException": self.error = .transactionCanceledException
+        case "TransactionCommitInProgressException": self.error = .transactionCommitInProgressException
+        case "TransactionCommittedException": self.error = .transactionCommittedException
+        case "WorkUnitsNotReadyYetException": self.error = .workUnitsNotReadyYetException
+        default:
             throw responseError
         }
         self.message = responseError.message
         self.response = responseError.response
     }
 
-    public var errorCode: String { self.error.rawValue }
+    /// return error code string
+    public var errorCode: String {
+        switch error {
+        case .accessDeniedException: "AccessDeniedException"
+        case .alreadyExistsException: "AlreadyExistsException"
+        case .concurrentModificationException: "ConcurrentModificationException"
+        case .conflictException: "ConflictException"
+        case .entityNotFoundException: "EntityNotFoundException"
+        case .expiredException: "ExpiredException"
+        case .federationSourceException: "FederationSourceException"
+        case .federationSourceRetryableException: "FederationSourceRetryableException"
+        case .glueEncryptionException: "GlueEncryptionException"
+        case .internalServiceException: "InternalServiceException"
+        case .invalidInputException: "InvalidInputException"
+        case .operationTimeoutException: "OperationTimeoutException"
+        case .permissionTypeMismatchException: "PermissionTypeMismatchException"
+        case .resourceNotReadyException: "ResourceNotReadyException"
+        case .resourceNumberLimitExceededException: "ResourceNumberLimitExceededException"
+        case .statisticsNotReadyYetException: "StatisticsNotReadyYetException"
+        case .throttledException: "ThrottledException"
+        case .transactionCanceledException: "TransactionCanceledException"
+        case .transactionCommitInProgressException: "TransactionCommitInProgressException"
+        case .transactionCommittedException: "TransactionCommittedException"
+        case .workUnitsNotReadyYetException: "WorkUnitsNotReadyYetException"
+        }
+    }
 }

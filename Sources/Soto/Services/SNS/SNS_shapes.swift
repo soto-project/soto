@@ -1566,7 +1566,7 @@ extension SNS {
         public init() {}
     }
 
-    public struct VerificationException: AWSErrorShape {
+    public struct VerificationException: AWSDecodableShape {
         /// The status of the verification error.
         public let status: String
 

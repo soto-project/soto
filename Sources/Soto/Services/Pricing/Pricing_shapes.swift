@@ -404,7 +404,7 @@ extension Pricing {
 /// Error enum for Pricing
 public struct PricingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// General authentication failure. The request wasn't signed correctly.
         case accessDeniedException = "AccessDeniedException"
         /// The pagination token expired. Try again without a pagination token.

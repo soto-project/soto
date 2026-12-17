@@ -1375,7 +1375,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The resource on which there are conflicting operations.
         public let resource: String
         /// The type of resource on which there are conflicting operations..
@@ -2427,7 +2427,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct DecoderManifestValidationException: AWSErrorShape {
+    public struct DecoderManifestValidationException: AWSDecodableShape {
         /// The request couldn't be completed because of invalid network interfaces in the request.
         public let invalidNetworkInterfaces: [InvalidNetworkInterface]?
         /// The request couldn't be completed because of invalid signals in the request.
@@ -3610,7 +3610,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the command.
         public let retryAfterSeconds: Int?
 
@@ -3645,7 +3645,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct InvalidNodeException: AWSErrorShape {
+    public struct InvalidNodeException: AWSDecodableShape {
         /// The specified node type isn't valid.
         public let invalidNodes: [Node]?
         /// The reason the node validation failed.
@@ -3703,7 +3703,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct InvalidSignalsException: AWSErrorShape {
+    public struct InvalidSignalsException: AWSDecodableShape {
         /// The signals which caused the exception.
         public let invalidSignals: [InvalidSignal]?
 
@@ -3717,7 +3717,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         /// The identifier of the resource that was exceeded.
         public let resourceId: String
         /// The type of resource that was exceeded.
@@ -4957,7 +4957,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that wasn't found.
         public let resourceId: String
         /// The type of resource that wasn't found.
@@ -5460,7 +5460,7 @@ extension IoTFleetWise {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota identifier of the applied throttling rules for this request.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the command.
@@ -6394,7 +6394,7 @@ extension IoTFleetWise {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that fail to satisfy the constraints specified by an Amazon Web Services service.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the input failed to satisfy the constraints specified by an Amazon Web Services service.

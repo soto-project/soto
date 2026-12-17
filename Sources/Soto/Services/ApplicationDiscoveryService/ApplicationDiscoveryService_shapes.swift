@@ -2255,7 +2255,7 @@ extension ApplicationDiscoveryService {
 /// Error enum for ApplicationDiscoveryService
 public struct ApplicationDiscoveryServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The user does not have permission to perform the action. Check the IAM policy associated with this user.
         case authorizationErrorException = "AuthorizationErrorException"
         /// Conflict error.

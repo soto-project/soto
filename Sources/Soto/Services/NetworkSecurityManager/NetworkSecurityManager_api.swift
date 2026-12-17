@@ -396,6 +396,7 @@ public struct NetworkSecurityManager: AWSService {
     ///   - scopeConfiguration: The configuration that defines which accounts and resources are in scope.
     ///   - scopeDescription: A description of the scope.
     ///   - scopeName: The name of the scope.
+    ///   - specializedScopeType: The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
     ///   - tags: The tags to add to the resource when it is created.
     ///   - logger: Logger use during operation
     @inlinable
@@ -405,6 +406,7 @@ public struct NetworkSecurityManager: AWSService {
         scopeConfiguration: ScopeConfiguration,
         scopeDescription: String? = nil,
         scopeName: String,
+        specializedScopeType: SpecializedScopeType? = nil,
         tags: [String: String]? = nil,
         logger: Logger = .current        
     ) async throws -> CreateScopeOutput {
@@ -414,6 +416,7 @@ public struct NetworkSecurityManager: AWSService {
             scopeConfiguration: scopeConfiguration, 
             scopeDescription: scopeDescription, 
             scopeName: scopeName, 
+            specializedScopeType: specializedScopeType, 
             tags: tags
         )
         return try await self.createScope(input, logger: logger)
@@ -1065,6 +1068,44 @@ public struct NetworkSecurityManager: AWSService {
         return try await self.listDeployments(input, logger: logger)
     }
 
+    /// Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity.
+    @Sendable
+    @inlinable
+    public func listEntityCoverages(_ input: ListEntityCoveragesInput, logger: Logger = .current) async throws -> ListEntityCoveragesOutput {
+        try await self.client.execute(
+            operation: "ListEntityCoverages", 
+            path: "/resource-coverage/entities", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the protected resources that the specified Network Security Manager entity covers. You can filter the results to the resources owned by a single account and page through them. You must call this operation from the administrator account that owns the Network Security Manager entity.
+    ///
+    /// Parameters:
+    ///   - entityArn: The Amazon Resource Name (ARN) of the Network Security Manager entity to list covered resources for. The ARN must not include a :DRAFT qualifier.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+    ///   - nextToken: The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+    ///   - resourceOwnerAccountId: Filters the results to the protected resources owned by the specified AWS account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listEntityCoverages(
+        entityArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        resourceOwnerAccountId: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListEntityCoveragesOutput {
+        let input = ListEntityCoveragesInput(
+            entityArn: entityArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            resourceOwnerAccountId: resourceOwnerAccountId
+        )
+        return try await self.listEntityCoverages(input, logger: logger)
+    }
+
     /// Lists the policies in the account. You can filter the results by status and page through them using maxResults and nextToken.
     @Sendable
     @inlinable
@@ -1133,6 +1174,44 @@ public struct NetworkSecurityManager: AWSService {
             policyIdentifier: policyIdentifier
         )
         return try await self.listPolicySnapshots(input, logger: logger)
+    }
+
+    /// Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource.
+    @Sendable
+    @inlinable
+    public func listProtectedResourceCoverages(_ input: ListProtectedResourceCoveragesInput, logger: Logger = .current) async throws -> ListProtectedResourceCoveragesOutput {
+        try await self.client.execute(
+            operation: "ListProtectedResourceCoverages", 
+            path: "/resource-coverage/protected-resources", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the AWS Network Security Manager entities that cover the specified protected resource. You can filter the results by entity type and page through them. You must own the resource.
+    ///
+    /// Parameters:
+    ///   - entityType: Filters the results by the type of the entity that covers the resource. The only supported value is Policy.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+    ///   - nextToken: The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the protected resource to list coverage for. You must own the resource.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listProtectedResourceCoverages(
+        entityType: ServiceResourceType? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        resourceArn: String,
+        logger: Logger = .current        
+    ) async throws -> ListProtectedResourceCoveragesOutput {
+        let input = ListProtectedResourceCoveragesInput(
+            entityType: entityType, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            resourceArn: resourceArn
+        )
+        return try await self.listProtectedResourceCoverages(input, logger: logger)
     }
 
     /// Lists the resources associated with the specified resource.
@@ -1431,18 +1510,21 @@ public struct NetworkSecurityManager: AWSService {
     ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
     ///   - nextToken: The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
     ///   - status: Filters the results by status, either ACTIVE or DRAFT.
+    ///   - templateOwner: Specifies which templates to list. The default is CUSTOMER. Valid values:    CUSTOMER – Lists the templates in your account.    AWS – Lists the AWS managed templates.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTemplates(
         maxResults: Int? = nil,
         nextToken: String? = nil,
         status: EntityStatusFilter? = nil,
+        templateOwner: TemplateOwner? = nil,
         logger: Logger = .current        
     ) async throws -> ListTemplatesOutput {
         let input = ListTemplatesInput(
             maxResults: maxResults, 
             nextToken: nextToken, 
-            status: status
+            status: status, 
+            templateOwner: templateOwner
         )
         return try await self.listTemplates(input, logger: logger)
     }
@@ -1940,6 +2022,46 @@ extension NetworkSecurityManager {
         return self.listDeploymentsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listEntityCoverages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listEntityCoveragesPaginator(
+        _ input: ListEntityCoveragesInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListEntityCoveragesInput, ListEntityCoveragesOutput> {
+        return .init(
+            input: input,
+            command: self.listEntityCoverages,
+            inputKey: \ListEntityCoveragesInput.nextToken,
+            outputKey: \ListEntityCoveragesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listEntityCoverages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - entityArn: The Amazon Resource Name (ARN) of the Network Security Manager entity to list covered resources for. The ARN must not include a :DRAFT qualifier.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+    ///   - resourceOwnerAccountId: Filters the results to the protected resources owned by the specified AWS account.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listEntityCoveragesPaginator(
+        entityArn: String,
+        maxResults: Int? = nil,
+        resourceOwnerAccountId: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListEntityCoveragesInput, ListEntityCoveragesOutput> {
+        let input = ListEntityCoveragesInput(
+            entityArn: entityArn, 
+            maxResults: maxResults, 
+            resourceOwnerAccountId: resourceOwnerAccountId
+        )
+        return self.listEntityCoveragesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listPolicies(_:logger:)``.
     ///
     /// - Parameters:
@@ -2012,6 +2134,46 @@ extension NetworkSecurityManager {
             policyIdentifier: policyIdentifier
         )
         return self.listPolicySnapshotsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listProtectedResourceCoverages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProtectedResourceCoveragesPaginator(
+        _ input: ListProtectedResourceCoveragesInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListProtectedResourceCoveragesInput, ListProtectedResourceCoveragesOutput> {
+        return .init(
+            input: input,
+            command: self.listProtectedResourceCoverages,
+            inputKey: \ListProtectedResourceCoveragesInput.nextToken,
+            outputKey: \ListProtectedResourceCoveragesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listProtectedResourceCoverages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - entityType: Filters the results by the type of the entity that covers the resource. The only supported value is Policy.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the protected resource to list coverage for. You must own the resource.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProtectedResourceCoveragesPaginator(
+        entityType: ServiceResourceType? = nil,
+        maxResults: Int? = nil,
+        resourceArn: String,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListProtectedResourceCoveragesInput, ListProtectedResourceCoveragesOutput> {
+        let input = ListProtectedResourceCoveragesInput(
+            entityType: entityType, 
+            maxResults: maxResults, 
+            resourceArn: resourceArn
+        )
+        return self.listProtectedResourceCoveragesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listResourceAssociations(_:logger:)``.
@@ -2299,16 +2461,19 @@ extension NetworkSecurityManager {
     /// - Parameters:
     ///   - maxResults: The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
     ///   - status: Filters the results by status, either ACTIVE or DRAFT.
+    ///   - templateOwner: Specifies which templates to list. The default is CUSTOMER. Valid values:    CUSTOMER – Lists the templates in your account.    AWS – Lists the AWS managed templates.
     ///   - logger: Logger used for logging
     @inlinable
     public func listTemplatesPaginator(
         maxResults: Int? = nil,
         status: EntityStatusFilter? = nil,
+        templateOwner: TemplateOwner? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListTemplatesInput, ListTemplatesOutput> {
         let input = ListTemplatesInput(
             maxResults: maxResults, 
-            status: status
+            status: status, 
+            templateOwner: templateOwner
         )
         return self.listTemplatesPaginator(input, logger: logger)
     }
@@ -2357,6 +2522,18 @@ extension NetworkSecurityManager.ListDeploymentsInput: AWSPaginateToken {
     }
 }
 
+extension NetworkSecurityManager.ListEntityCoveragesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListEntityCoveragesInput {
+        return .init(
+            entityArn: self.entityArn,
+            maxResults: self.maxResults,
+            nextToken: token,
+            resourceOwnerAccountId: self.resourceOwnerAccountId
+        )
+    }
+}
+
 extension NetworkSecurityManager.ListPoliciesInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListPoliciesInput {
@@ -2375,6 +2552,18 @@ extension NetworkSecurityManager.ListPolicySnapshotsInput: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             policyIdentifier: self.policyIdentifier
+        )
+    }
+}
+
+extension NetworkSecurityManager.ListProtectedResourceCoveragesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkSecurityManager.ListProtectedResourceCoveragesInput {
+        return .init(
+            entityType: self.entityType,
+            maxResults: self.maxResults,
+            nextToken: token,
+            resourceArn: self.resourceArn
         )
     }
 }
@@ -2463,7 +2652,8 @@ extension NetworkSecurityManager.ListTemplatesInput: AWSPaginateToken {
         return .init(
             maxResults: self.maxResults,
             nextToken: token,
-            status: self.status
+            status: self.status,
+            templateOwner: self.templateOwner
         )
     }
 }

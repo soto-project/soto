@@ -2096,7 +2096,7 @@ extension MTurk {
         public init() {}
     }
 
-    public struct RequestError: AWSErrorShape {
+    public struct RequestError: AWSDecodableShape {
         public let turkErrorCode: String?
 
         @inlinable
@@ -2289,7 +2289,7 @@ extension MTurk {
         public init() {}
     }
 
-    public struct ServiceFault: AWSErrorShape {
+    public struct ServiceFault: AWSDecodableShape {
         public let turkErrorCode: String?
 
         @inlinable

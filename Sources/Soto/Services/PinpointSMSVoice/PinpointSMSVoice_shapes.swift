@@ -476,7 +476,7 @@ extension PinpointSMSVoice {
 /// Error enum for PinpointSMSVoice
 public struct PinpointSMSVoiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The resource specified in your request already exists.
         case alreadyExistsException = "AlreadyExistsException"
         /// The input you provided is invalid.

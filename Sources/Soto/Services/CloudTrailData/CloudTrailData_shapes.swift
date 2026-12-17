@@ -161,7 +161,7 @@ extension CloudTrailData {
 /// Error enum for CloudTrailData
 public struct CloudTrailDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The caller's account ID must be the same as the channel owner's account ID.
         case channelInsufficientPermission = "ChannelInsufficientPermission"
         /// The channel could not be found.

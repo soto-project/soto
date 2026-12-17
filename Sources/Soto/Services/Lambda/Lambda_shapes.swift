@@ -27,6 +27,14 @@ import Foundation
 extension Lambda {
     // MARK: Enums
 
+    public struct AcceleratorMemoryGB: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+    }
+
     public struct ApplicationLogLevel: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -58,6 +66,7 @@ extension Lambda {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var lambdaCapacityProviderAverageCPUUtilization: Self { .init(rawValue: "LambdaCapacityProviderAverageCPUUtilization") }
+        @inlinable public static var lambdaCapacityProviderAverageGPUUtilization: Self { .init(rawValue: "LambdaCapacityProviderAverageGPUUtilization") }
     }
 
     public struct CapacityProviderScalingMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -164,6 +173,8 @@ extension Lambda {
         @inlinable public static var contextStarted: Self { .init(rawValue: "ContextStarted") }
         @inlinable public static var contextSucceeded: Self { .init(rawValue: "ContextSucceeded") }
         @inlinable public static var executionFailed: Self { .init(rawValue: "ExecutionFailed") }
+        @inlinable public static var executionPaused: Self { .init(rawValue: "ExecutionPaused") }
+        @inlinable public static var executionResumed: Self { .init(rawValue: "ExecutionResumed") }
         @inlinable public static var executionStarted: Self { .init(rawValue: "ExecutionStarted") }
         @inlinable public static var executionStopped: Self { .init(rawValue: "ExecutionStopped") }
         @inlinable public static var executionSucceeded: Self { .init(rawValue: "ExecutionSucceeded") }
@@ -183,7 +194,10 @@ extension Lambda {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var deleting: Self { .init(rawValue: "DELETING") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var paused: Self { .init(rawValue: "PAUSED") }
+        @inlinable public static var pausing: Self { .init(rawValue: "PAUSING") }
         @inlinable public static var running: Self { .init(rawValue: "RUNNING") }
         @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
         @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
@@ -258,6 +272,16 @@ extension Lambda {
         @inlinable public static var responseStream: Self { .init(rawValue: "RESPONSE_STREAM") }
     }
 
+    public struct KafkaEventSourceMappingConsumptionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var queue: Self { .init(rawValue: "Queue") }
+        @inlinable public static var stream: Self { .init(rawValue: "Stream") }
+    }
+
     public struct KafkaSchemaRegistryAuthType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -266,6 +290,7 @@ extension Lambda {
 
         @inlinable public static var basicAuth: Self { .init(rawValue: "BASIC_AUTH") }
         @inlinable public static var clientCertificateTlsAuth: Self { .init(rawValue: "CLIENT_CERTIFICATE_TLS_AUTH") }
+        @inlinable public static var oauthbearerAuth: Self { .init(rawValue: "OAUTHBEARER_AUTH") }
         @inlinable public static var serverRootCaCertificate: Self { .init(rawValue: "SERVER_ROOT_CA_CERTIFICATE") }
     }
 
@@ -318,6 +343,7 @@ extension Lambda {
         @inlinable public static var functionErrorTooManyExtensions: Self { .init(rawValue: "FunctionError.TooManyExtensions") }
         @inlinable public static var imageAccessDenied: Self { .init(rawValue: "ImageAccessDenied") }
         @inlinable public static var imageDeleted: Self { .init(rawValue: "ImageDeleted") }
+        @inlinable public static var incompatibleAcceleratorInstanceTypes: Self { .init(rawValue: "IncompatibleAcceleratorInstanceTypes") }
         @inlinable public static var insufficientCapacity: Self { .init(rawValue: "InsufficientCapacity") }
         @inlinable public static var insufficientRolePermissions: Self { .init(rawValue: "InsufficientRolePermissions") }
         @inlinable public static var internalError: Self { .init(rawValue: "InternalError") }
@@ -333,6 +359,49 @@ extension Lambda {
         @inlinable public static var serviceQuotaExceededException: Self { .init(rawValue: "ServiceQuotaExceededException") }
         @inlinable public static var subnetOutOfIPAddresses: Self { .init(rawValue: "SubnetOutOfIPAddresses") }
         @inlinable public static var vcpuLimitExceeded: Self { .init(rawValue: "VcpuLimitExceeded") }
+    }
+
+    public struct LayerLastUpdateStatusReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var internalError: Self { .init(rawValue: "InternalError") }
+    }
+
+    public struct LayerState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+    }
+
+    public struct LayerStateFilter: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var deleting: Self { .init(rawValue: "Deleting") }
+        @inlinable public static var failed: Self { .init(rawValue: "Failed") }
+        @inlinable public static var none: Self { .init(rawValue: "None") }
+        @inlinable public static var pending: Self { .init(rawValue: "Pending") }
+    }
+
+    public struct LayerStateReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var internalError: Self { .init(rawValue: "InternalError") }
     }
 
     public struct LogFormat: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -457,6 +526,7 @@ extension Lambda {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var custom: Self { .init(rawValue: "custom") }
         @inlinable public static var dotnet10: Self { .init(rawValue: "dotnet10") }
         @inlinable public static var dotnet6: Self { .init(rawValue: "dotnet6") }
         @inlinable public static var dotnet8: Self { .init(rawValue: "dotnet8") }
@@ -560,6 +630,13 @@ extension Lambda {
 
         @inlinable public static var basicAuth: Self { .init(rawValue: "BASIC_AUTH") }
         @inlinable public static var clientCertificateTlsAuth: Self { .init(rawValue: "CLIENT_CERTIFICATE_TLS_AUTH") }
+        @inlinable public static var iamAuth: Self { .init(rawValue: "IAM_AUTH") }
+        @inlinable public static var iamOauthbearerAuth: Self { .init(rawValue: "IAM_OAUTHBEARER_AUTH") }
+        @inlinable public static var oauthbearerAudience: Self { .init(rawValue: "OAUTHBEARER_AUDIENCE") }
+        @inlinable public static var oauthbearerAuth: Self { .init(rawValue: "OAUTHBEARER_AUTH") }
+        @inlinable public static var oauthbearerIdentityPool: Self { .init(rawValue: "OAUTHBEARER_IDENTITY_POOL") }
+        @inlinable public static var oauthbearerLogicalCluster: Self { .init(rawValue: "OAUTHBEARER_LOGICAL_CLUSTER") }
+        @inlinable public static var oauthbearerScope: Self { .init(rawValue: "OAUTHBEARER_SCOPE") }
         @inlinable public static var saslScram256Auth: Self { .init(rawValue: "SASL_SCRAM_256_AUTH") }
         @inlinable public static var saslScram512Auth: Self { .init(rawValue: "SASL_SCRAM_512_AUTH") }
         @inlinable public static var serverRootCaCertificate: Self { .init(rawValue: "SERVER_ROOT_CA_CERTIFICATE") }
@@ -614,6 +691,7 @@ extension Lambda {
         @inlinable public static var idle: Self { .init(rawValue: "Idle") }
         @inlinable public static var imageAccessDenied: Self { .init(rawValue: "ImageAccessDenied") }
         @inlinable public static var imageDeleted: Self { .init(rawValue: "ImageDeleted") }
+        @inlinable public static var incompatibleAcceleratorInstanceTypes: Self { .init(rawValue: "IncompatibleAcceleratorInstanceTypes") }
         @inlinable public static var insufficientCapacity: Self { .init(rawValue: "InsufficientCapacity") }
         @inlinable public static var insufficientRolePermissions: Self { .init(rawValue: "InsufficientRolePermissions") }
         @inlinable public static var internalError: Self { .init(rawValue: "InternalError") }
@@ -720,6 +798,20 @@ extension Lambda {
 
     // MARK: Shapes
 
+    public struct AcceleratorConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more, depending on the accelerator instance types available.
+        public let acceleratorMemorySize: AcceleratorMemoryGB
+
+        @inlinable
+        public init(acceleratorMemorySize: AcceleratorMemoryGB) {
+            self.acceleratorMemorySize = acceleratorMemorySize
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case acceleratorMemorySize = "AcceleratorMemorySize"
+        }
+    }
+
     public struct AccountLimit: AWSDecodableShape {
         /// The maximum size of a function's deployment package and layers when they're extracted.
         public let codeSizeUnzipped: Int64?
@@ -771,7 +863,7 @@ extension Lambda {
     public struct AddLayerVersionPermissionRequest: AWSEncodableShape {
         /// The API action that grants access to the layer. For example, lambda:GetLayerVersion.
         public let action: String
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// With the principal set to *, grant permission to all accounts in the specified organization.
         public let organizationId: String?
@@ -810,9 +902,9 @@ extension Lambda {
         public func validate(name: String) throws {
             try self.validate(self.action, name: "action", parent: name, max: 22)
             try self.validate(self.action, name: "action", parent: name, pattern: "^lambda:GetLayerVersion$")
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
             try self.validate(self.organizationId, name: "organizationId", parent: name, max: 34)
             try self.validate(self.organizationId, name: "organizationId", parent: name, pattern: "^o-[a-z0-9]{10,32}$")
             try self.validate(self.principal, name: "principal", parent: name, max: 10000)
@@ -994,7 +1086,7 @@ extension Lambda {
         }
     }
 
-    public struct AliasLimitExceededException: AWSErrorShape {
+    public struct AliasLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1189,7 +1281,7 @@ extension Lambda {
         }
     }
 
-    public struct CallbackTimeoutException: AWSErrorShape {
+    public struct CallbackTimeoutException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1270,7 +1362,7 @@ extension Lambda {
         }
     }
 
-    public struct CapacityProviderLimitExceededException: AWSErrorShape {
+    public struct CapacityProviderLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1446,11 +1538,14 @@ extension Lambda {
         public let functionName: String
         /// The tenant identifier for the chained invocation.
         public let tenantId: String?
+        /// The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child invocation inherits the parent durable execution's trace header. Specify this value on the START update for the chained invocation operation. For more information about the header format, see Tracing header in the X-Ray Developer Guide.
+        public let xAmznTraceId: String?
 
         @inlinable
-        public init(functionName: String, tenantId: String? = nil) {
+        public init(functionName: String, tenantId: String? = nil, xAmznTraceId: String? = nil) {
             self.functionName = functionName
             self.tenantId = tenantId
+            self.xAmznTraceId = xAmznTraceId
         }
 
         public func validate(name: String) throws {
@@ -1460,11 +1555,13 @@ extension Lambda {
             try self.validate(self.tenantId, name: "tenantId", parent: name, max: 256)
             try self.validate(self.tenantId, name: "tenantId", parent: name, min: 1)
             try self.validate(self.tenantId, name: "tenantId", parent: name, pattern: "^[a-zA-Z0-9\\._:\\/=+\\-@ ]+$")
+            try self.validate(self.xAmznTraceId, name: "xAmznTraceId", parent: name, max: 8192)
         }
 
         private enum CodingKeys: String, CodingKey {
             case functionName = "FunctionName"
             case tenantId = "TenantId"
+            case xAmznTraceId = "XAmznTraceId"
         }
     }
 
@@ -1625,7 +1722,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserDeletedException: AWSErrorShape {
+    public struct CodeArtifactUserDeletedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1639,7 +1736,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserFailedException: AWSErrorShape {
+    public struct CodeArtifactUserFailedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1653,7 +1750,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserPendingException: AWSErrorShape {
+    public struct CodeArtifactUserPendingException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1701,7 +1798,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeSigningConfigNotFoundException: AWSErrorShape {
+    public struct CodeSigningConfigNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -1728,7 +1825,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeStorageExceededException: AWSErrorShape {
+    public struct CodeStorageExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1742,7 +1839,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeVerificationFailedException: AWSErrorShape {
+    public struct CodeVerificationFailedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -2108,11 +2205,11 @@ extension Lambda {
         public let kmsKeyArn: String?
         /// (Amazon MSK, and self-managed Apache Kafka only) The logging configuration for your event source. For more information, see Event source mapping logging.
         public let loggingConfig: EventSourceMappingLoggingConfig?
-        /// The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1.
+        /// The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
         public let maximumBatchingWindowInSeconds: Int?
         /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records older than the specified age. The default value is infinite (-1).
         public let maximumRecordAgeInSeconds: Int?
-        /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.
+        /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires. For Kafka event source mappings with ConsumptionMode set to Queue, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's group.share.delivery.count.limit.
         public let maximumRetryAttempts: Int?
         /// The metrics configuration for your event source. For more information, see Event source mapping metrics.
         public let metricsConfig: EventSourceMappingMetricsConfig?
@@ -2130,9 +2227,9 @@ extension Lambda {
         public let selfManagedKafkaEventSourceConfig: SelfManagedKafkaEventSourceConfig?
         /// An array of authentication protocols or VPC components required to secure your event source.
         public let sourceAccessConfigurations: [SourceAccessConfiguration]?
-        /// The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. AT_TIMESTAMP is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka.
+        /// The position in a stream from which to start reading. Required for Amazon Kinesis and Amazon DynamoDB Stream event sources. AT_TIMESTAMP is supported only for Amazon Kinesis streams, Amazon DocumentDB, Amazon MSK, and self-managed Apache Kafka. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
         public let startingPosition: EventSourcePosition?
-        /// With StartingPosition set to AT_TIMESTAMP, the time from which to start reading. StartingPositionTimestamp cannot be in the future.
+        /// With StartingPosition set to AT_TIMESTAMP, the time from which to start reading. StartingPositionTimestamp cannot be in the future. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
         public let startingPositionTimestamp: Date?
         /// A list of tags to apply to the event source mapping.
         public let tags: [String: String]?
@@ -2263,6 +2360,8 @@ extension Lambda {
     }
 
     public struct CreateFunctionRequest: AWSEncodableShape {
+        /// The accelerator resource settings for a Lambda execution environment.
+        public let acceleratorConfig: AcceleratorConfig?
         /// The instruction set architecture that the function supports. Enter a string array with one of the valid values (arm64 or x86_64). The default value is x86_64.
         public let architectures: [Architecture]?
         /// Configuration for the capacity provider that manages compute resources for Lambda functions.
@@ -2279,7 +2378,7 @@ extension Lambda {
         public let durableConfig: DurableConfig?
         /// Environment variables that are accessible from function code during execution.
         public let environment: Environment?
-        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see Configuring ephemeral storage (console).
+        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use AcceleratorConfig, the maximum is 32,768 MB. For more information, see Configuring ephemeral storage (console).
         public let ephemeralStorage: EphemeralStorage?
         /// Connection settings for an Amazon EFS file system or an Amazon S3 Files file system.
         public let fileSystemConfigs: [FileSystemConfig]?
@@ -2307,13 +2406,15 @@ extension Lambda {
         public let role: String
         /// The identifier of the function's  runtime. Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image. The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
         public let runtime: Runtime?
+        /// The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
+        public let runtimeConfig: FunctionRuntimeConfig?
         /// The function's SnapStart setting.
         public let snapStart: SnapStart?
         /// A list of tags to apply to the function.
         public let tags: [String: String]?
         /// Configuration for multi-tenant applications that use Lambda functions. Defines tenant isolation settings and resource allocations. Required for functions supporting multiple tenants.
         public let tenancyConfig: TenancyConfig?
-        /// The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
+        /// The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
         public let timeout: Int?
         /// Set Mode to Active to sample and trace a subset of incoming requests with X-Ray.
         public let tracingConfig: TracingConfig?
@@ -2321,7 +2422,8 @@ extension Lambda {
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(architectures: [Architecture]? = nil, capacityProviderConfig: CapacityProviderConfig? = nil, code: FunctionCode, codeSigningConfigArn: String? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: Environment? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionName: String, handler: String? = nil, imageConfig: ImageConfig? = nil, kmsKeyArn: String? = nil, layers: [String]? = nil, loggingConfig: LoggingConfig? = nil, memorySize: Int? = nil, packageType: PackageType? = nil, publish: Bool? = nil, publishTo: FunctionVersionLatestPublished? = nil, role: String, runtime: Runtime? = nil, snapStart: SnapStart? = nil, tags: [String: String]? = nil, tenancyConfig: TenancyConfig? = nil, timeout: Int? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(acceleratorConfig: AcceleratorConfig? = nil, architectures: [Architecture]? = nil, capacityProviderConfig: CapacityProviderConfig? = nil, code: FunctionCode, codeSigningConfigArn: String? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: Environment? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionName: String, handler: String? = nil, imageConfig: ImageConfig? = nil, kmsKeyArn: String? = nil, layers: [String]? = nil, loggingConfig: LoggingConfig? = nil, memorySize: Int? = nil, packageType: PackageType? = nil, publish: Bool? = nil, publishTo: FunctionVersionLatestPublished? = nil, role: String, runtime: Runtime? = nil, runtimeConfig: FunctionRuntimeConfig? = nil, snapStart: SnapStart? = nil, tags: [String: String]? = nil, tenancyConfig: TenancyConfig? = nil, timeout: Int? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
+            self.acceleratorConfig = acceleratorConfig
             self.architectures = architectures
             self.capacityProviderConfig = capacityProviderConfig
             self.code = code
@@ -2344,6 +2446,7 @@ extension Lambda {
             self.publishTo = publishTo
             self.role = role
             self.runtime = runtime
+            self.runtimeConfig = runtimeConfig
             self.snapStart = snapStart
             self.tags = tags
             self.tenancyConfig = tenancyConfig
@@ -2386,6 +2489,7 @@ extension Lambda {
             try self.validate(self.memorySize, name: "memorySize", parent: name, min: 128)
             try self.validate(self.role, name: "role", parent: name, max: 10000)
             try self.validate(self.role, name: "role", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+            try self.runtimeConfig?.validate(name: "\(name).runtimeConfig")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -2399,6 +2503,7 @@ extension Lambda {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorConfig = "AcceleratorConfig"
             case architectures = "Architectures"
             case capacityProviderConfig = "CapacityProviderConfig"
             case code = "Code"
@@ -2421,6 +2526,7 @@ extension Lambda {
             case publishTo = "PublishTo"
             case role = "Role"
             case runtime = "Runtime"
+            case runtimeConfig = "RuntimeConfig"
             case snapStart = "SnapStart"
             case tags = "Tags"
             case tenancyConfig = "TenancyConfig"
@@ -2509,6 +2615,92 @@ extension Lambda {
             case functionArn = "FunctionArn"
             case functionUrl = "FunctionUrl"
             case invokeMode = "InvokeMode"
+        }
+    }
+
+    public struct CreateLayerRequest: AWSEncodableShape {
+        /// A description of the layer.
+        public let description: String?
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+        public let layerName: String
+        /// A list of tags to apply to the layer.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(description: String? = nil, layerName: String, tags: [String: String]? = nil) {
+            self.description = description
+            self.layerName = layerName
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
+            try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case layerName = "LayerName"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateLayerResponse: AWSDecodableShape {
+        /// The description of the layer.
+        public let description: String?
+        /// The date and time that the layer was last modified.
+        public let lastModified: String?
+        /// The status of the last update to the layer. CreateLayer doesn't return this value.
+        public let lastUpdateStatus: LastUpdateStatus?
+        /// The reason for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReason: String?
+        /// The reason code for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode?
+        /// The ARN of the layer.
+        public let layerArn: String?
+        /// The name of the layer.
+        public let layerName: String?
+        /// The current state of the layer. Possible values are Pending, Active, Failed, and Deleting.
+        public let state: LayerState?
+        /// The reason for the layer's current state. You get this value only when State is Failed.
+        public let stateReason: String?
+        /// The reason code for the layer's current state. You get this value only when State is Failed.
+        public let stateReasonCode: LayerStateReasonCode?
+
+        @inlinable
+        public init(description: String? = nil, lastModified: String? = nil, lastUpdateStatus: LastUpdateStatus? = nil, lastUpdateStatusReason: String? = nil, lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode? = nil, layerArn: String? = nil, layerName: String? = nil, state: LayerState? = nil, stateReason: String? = nil, stateReasonCode: LayerStateReasonCode? = nil) {
+            self.description = description
+            self.lastModified = lastModified
+            self.lastUpdateStatus = lastUpdateStatus
+            self.lastUpdateStatusReason = lastUpdateStatusReason
+            self.lastUpdateStatusReasonCode = lastUpdateStatusReasonCode
+            self.layerArn = layerArn
+            self.layerName = layerName
+            self.state = state
+            self.stateReason = stateReason
+            self.stateReasonCode = stateReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case lastModified = "LastModified"
+            case lastUpdateStatus = "LastUpdateStatus"
+            case lastUpdateStatusReason = "LastUpdateStatusReason"
+            case lastUpdateStatusReasonCode = "LastUpdateStatusReasonCode"
+            case layerArn = "LayerArn"
+            case layerName = "LayerName"
+            case state = "State"
+            case stateReason = "StateReason"
+            case stateReasonCode = "StateReasonCode"
         }
     }
 
@@ -2625,6 +2817,44 @@ extension Lambda {
 
     public struct DeleteCodeSigningConfigResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct DeleteDurableExecutionRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the durable execution.
+        public let durableExecutionArn: String
+
+        @inlinable
+        public init(durableExecutionArn: String) {
+            self.durableExecutionArn = durableExecutionArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, max: 1024)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, min: 1)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, pattern: "^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteDurableExecutionResponse: AWSDecodableShape {
+        /// The timestamp when Lambda accepted the deletion request (ISO 8601 format).
+        public let deletionRequestTimestamp: Date
+
+        @inlinable
+        public init(deletionRequestTimestamp: Date) {
+            self.deletionRequestTimestamp = deletionRequestTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deletionRequestTimestamp = "DeletionRequestTimestamp"
+        }
     }
 
     public struct DeleteEventSourceMappingRequest: AWSEncodableShape {
@@ -2808,8 +3038,62 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
+    public struct DeleteLayerRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+        public let layerName: String
+
+        @inlinable
+        public init(layerName: String) {
+            self.layerName = layerName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.layerName, key: "LayerName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
+            try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteLayerResponse: AWSDecodableShape {
+        /// The description of the layer.
+        public let description: String?
+        /// The date and time that the layer was last modified.
+        public let lastModified: String?
+        /// The ARN of the layer.
+        public let layerArn: String?
+        /// The name of the layer.
+        public let layerName: String?
+        /// The current state of the layer. Possible values are Pending, Active, Failed, and Deleting.
+        public let state: LayerState?
+
+        @inlinable
+        public init(description: String? = nil, lastModified: String? = nil, layerArn: String? = nil, layerName: String? = nil, state: LayerState? = nil) {
+            self.description = description
+            self.lastModified = lastModified
+            self.layerArn = layerArn
+            self.layerName = layerName
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case lastModified = "LastModified"
+            case layerArn = "LayerArn"
+            case layerName = "LayerName"
+            case state = "State"
+        }
+    }
+
     public struct DeleteLayerVersionRequest: AWSEncodableShape {
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// The version number.
         public let versionNumber: Int64
@@ -2828,9 +3112,9 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2887,8 +3171,8 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 256)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 512)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?|runtime/[a-zA-Z0-9-_./]+)$")
             try self.validate(self.revisionId, name: "revisionId", parent: name, max: 36)
             try self.validate(self.revisionId, name: "revisionId", parent: name, min: 36)
             try self.validate(self.revisionId, name: "revisionId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -2982,7 +3266,7 @@ extension Lambda {
         }
     }
 
-    public struct DurableExecutionAlreadyStartedException: AWSErrorShape {
+    public struct DurableExecutionAlreadyStartedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -2996,7 +3280,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2AccessDeniedException: AWSErrorShape {
+    public struct EC2AccessDeniedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3009,7 +3293,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2ThrottledException: AWSErrorShape {
+    public struct EC2ThrottledException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3022,7 +3306,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2UnexpectedException: AWSErrorShape {
+    public struct EC2UnexpectedException: AWSDecodableShape {
         public let ec2ErrorCode: String?
         public let type: String?
 
@@ -3038,7 +3322,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSIOException: AWSErrorShape {
+    public struct EFSIOException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3051,7 +3335,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountConnectivityException: AWSErrorShape {
+    public struct EFSMountConnectivityException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3064,7 +3348,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountFailureException: AWSErrorShape {
+    public struct EFSMountFailureException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3077,7 +3361,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountTimeoutException: AWSErrorShape {
+    public struct EFSMountTimeoutException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3090,7 +3374,7 @@ extension Lambda {
         }
     }
 
-    public struct ENILimitReachedException: AWSErrorShape {
+    public struct ENILimitReachedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3103,7 +3387,7 @@ extension Lambda {
         }
     }
 
-    public struct ENINotReadyException: AWSErrorShape {
+    public struct ENINotReadyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -3245,6 +3529,10 @@ extension Lambda {
         public let eventType: EventType?
         /// Details about an execution that failed.
         public let executionFailedDetails: ExecutionFailedDetails?
+        /// The details of an ExecutionPaused event.
+        public let executionPausedDetails: ExecutionPausedDetails?
+        /// The details of an ExecutionResumed event.
+        public let executionResumedDetails: ExecutionResumedDetails?
         /// Details about an execution that started.
         public let executionStartedDetails: ExecutionStartedDetails?
         /// Details about an execution that was stopped.
@@ -3277,7 +3565,7 @@ extension Lambda {
         public let waitSucceededDetails: WaitSucceededDetails?
 
         @inlinable
-        public init(callbackFailedDetails: CallbackFailedDetails? = nil, callbackStartedDetails: CallbackStartedDetails? = nil, callbackSucceededDetails: CallbackSucceededDetails? = nil, callbackTimedOutDetails: CallbackTimedOutDetails? = nil, chainedInvokeFailedDetails: ChainedInvokeFailedDetails? = nil, chainedInvokeStartedDetails: ChainedInvokeStartedDetails? = nil, chainedInvokeStoppedDetails: ChainedInvokeStoppedDetails? = nil, chainedInvokeSucceededDetails: ChainedInvokeSucceededDetails? = nil, chainedInvokeTimedOutDetails: ChainedInvokeTimedOutDetails? = nil, contextFailedDetails: ContextFailedDetails? = nil, contextStartedDetails: ContextStartedDetails? = nil, contextSucceededDetails: ContextSucceededDetails? = nil, eventId: Int? = nil, eventTimestamp: Date? = nil, eventType: EventType? = nil, executionFailedDetails: ExecutionFailedDetails? = nil, executionStartedDetails: ExecutionStartedDetails? = nil, executionStoppedDetails: ExecutionStoppedDetails? = nil, executionSucceededDetails: ExecutionSucceededDetails? = nil, executionTimedOutDetails: ExecutionTimedOutDetails? = nil, id: String? = nil, invocationCompletedDetails: InvocationCompletedDetails? = nil, name: String? = nil, parentId: String? = nil, stepFailedDetails: StepFailedDetails? = nil, stepStartedDetails: StepStartedDetails? = nil, stepSucceededDetails: StepSucceededDetails? = nil, subType: String? = nil, waitCancelledDetails: WaitCancelledDetails? = nil, waitStartedDetails: WaitStartedDetails? = nil, waitSucceededDetails: WaitSucceededDetails? = nil) {
+        public init(callbackFailedDetails: CallbackFailedDetails? = nil, callbackStartedDetails: CallbackStartedDetails? = nil, callbackSucceededDetails: CallbackSucceededDetails? = nil, callbackTimedOutDetails: CallbackTimedOutDetails? = nil, chainedInvokeFailedDetails: ChainedInvokeFailedDetails? = nil, chainedInvokeStartedDetails: ChainedInvokeStartedDetails? = nil, chainedInvokeStoppedDetails: ChainedInvokeStoppedDetails? = nil, chainedInvokeSucceededDetails: ChainedInvokeSucceededDetails? = nil, chainedInvokeTimedOutDetails: ChainedInvokeTimedOutDetails? = nil, contextFailedDetails: ContextFailedDetails? = nil, contextStartedDetails: ContextStartedDetails? = nil, contextSucceededDetails: ContextSucceededDetails? = nil, eventId: Int? = nil, eventTimestamp: Date? = nil, eventType: EventType? = nil, executionFailedDetails: ExecutionFailedDetails? = nil, executionPausedDetails: ExecutionPausedDetails? = nil, executionResumedDetails: ExecutionResumedDetails? = nil, executionStartedDetails: ExecutionStartedDetails? = nil, executionStoppedDetails: ExecutionStoppedDetails? = nil, executionSucceededDetails: ExecutionSucceededDetails? = nil, executionTimedOutDetails: ExecutionTimedOutDetails? = nil, id: String? = nil, invocationCompletedDetails: InvocationCompletedDetails? = nil, name: String? = nil, parentId: String? = nil, stepFailedDetails: StepFailedDetails? = nil, stepStartedDetails: StepStartedDetails? = nil, stepSucceededDetails: StepSucceededDetails? = nil, subType: String? = nil, waitCancelledDetails: WaitCancelledDetails? = nil, waitStartedDetails: WaitStartedDetails? = nil, waitSucceededDetails: WaitSucceededDetails? = nil) {
             self.callbackFailedDetails = callbackFailedDetails
             self.callbackStartedDetails = callbackStartedDetails
             self.callbackSucceededDetails = callbackSucceededDetails
@@ -3294,6 +3582,8 @@ extension Lambda {
             self.eventTimestamp = eventTimestamp
             self.eventType = eventType
             self.executionFailedDetails = executionFailedDetails
+            self.executionPausedDetails = executionPausedDetails
+            self.executionResumedDetails = executionResumedDetails
             self.executionStartedDetails = executionStartedDetails
             self.executionStoppedDetails = executionStoppedDetails
             self.executionSucceededDetails = executionSucceededDetails
@@ -3328,6 +3618,8 @@ extension Lambda {
             case eventTimestamp = "EventTimestamp"
             case eventType = "EventType"
             case executionFailedDetails = "ExecutionFailedDetails"
+            case executionPausedDetails = "ExecutionPausedDetails"
+            case executionResumedDetails = "ExecutionResumedDetails"
             case executionStartedDetails = "ExecutionStartedDetails"
             case executionStoppedDetails = "ExecutionStoppedDetails"
             case executionSucceededDetails = "ExecutionSucceededDetails"
@@ -3382,10 +3674,46 @@ extension Lambda {
         }
     }
 
+    public struct EventPauseReason: AWSDecodableShape {
+        /// The reason that you provided when you paused the execution. This field is only present if you set IncludeExecutionData to true in the request.
+        public let payload: String?
+        /// Specifies whether Lambda omitted the reason from the response because IncludeExecutionData is false.
+        public let truncated: Bool?
+
+        @inlinable
+        public init(payload: String? = nil, truncated: Bool? = nil) {
+            self.payload = payload
+            self.truncated = truncated
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case payload = "Payload"
+            case truncated = "Truncated"
+        }
+    }
+
     public struct EventResult: AWSDecodableShape {
         /// The result payload.
         public let payload: String?
         /// Indicates if the error payload was truncated due to size limits.
+        public let truncated: Bool?
+
+        @inlinable
+        public init(payload: String? = nil, truncated: Bool? = nil) {
+            self.payload = payload
+            self.truncated = truncated
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case payload = "Payload"
+            case truncated = "Truncated"
+        }
+    }
+
+    public struct EventResumeReason: AWSDecodableShape {
+        /// The reason that you provided when you resumed the execution. This field is only present if you set IncludeExecutionData to true in the request.
+        public let payload: String?
+        /// Specifies whether Lambda omitted the reason from the response because IncludeExecutionData is false.
         public let truncated: Bool?
 
         @inlinable
@@ -3637,6 +3965,46 @@ extension Lambda {
 
         private enum CodingKeys: String, CodingKey {
             case error = "Error"
+        }
+    }
+
+    public struct ExecutionPausedDetails: AWSDecodableShape {
+        /// Specifies whether the pause also paused the execution timeout.
+        public let executionTimeoutPaused: Bool
+        /// The date and time when you requested the pause, in ISO-8601 format (YYYY-MM-DDThh:mm:ss.sTZD).
+        public let pauseRequestTimestamp: Date
+        /// The reason that you provided when you paused the execution.
+        public let reason: EventPauseReason?
+
+        @inlinable
+        public init(executionTimeoutPaused: Bool, pauseRequestTimestamp: Date, reason: EventPauseReason? = nil) {
+            self.executionTimeoutPaused = executionTimeoutPaused
+            self.pauseRequestTimestamp = pauseRequestTimestamp
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case executionTimeoutPaused = "ExecutionTimeoutPaused"
+            case pauseRequestTimestamp = "PauseRequestTimestamp"
+            case reason = "Reason"
+        }
+    }
+
+    public struct ExecutionResumedDetails: AWSDecodableShape {
+        /// The reason that you provided when you resumed the execution.
+        public let reason: EventResumeReason?
+        /// The date and time when you requested the resume, in ISO-8601 format (YYYY-MM-DDThh:mm:ss.sTZD).
+        public let resumeRequestTimestamp: Date
+
+        @inlinable
+        public init(reason: EventResumeReason? = nil, resumeRequestTimestamp: Date) {
+            self.reason = reason
+            self.resumeRequestTimestamp = resumeRequestTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "Reason"
+            case resumeRequestTimestamp = "ResumeRequestTimestamp"
         }
     }
 
@@ -3895,6 +4263,8 @@ extension Lambda {
     }
 
     public struct FunctionConfiguration: AWSDecodableShape {
+        /// The accelerator resource settings for a Lambda execution environment.
+        public let acceleratorConfig: AcceleratorConfig?
         /// The instruction set architecture that the function supports. Architecture is a string array with one of the valid values. The default architecture value is x86_64.
         public let architectures: [Architecture]?
         /// Configuration for the capacity provider that manages compute resources for Lambda functions.
@@ -3913,7 +4283,7 @@ extension Lambda {
         public let durableConfig: DurableConfig?
         /// The function's environment variables. Omitted from CloudTrail logs.
         public let environment: EnvironmentResponse?
-        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see Configuring ephemeral storage (console).
+        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use AcceleratorConfig, the maximum is 32,768 MB. For more information, see Configuring ephemeral storage (console).
         public let ephemeralStorage: EphemeralStorage?
         /// Connection settings for an Amazon EFS file system or an Amazon S3 file system.
         public let fileSystemConfigs: [FileSystemConfig]?
@@ -3951,6 +4321,8 @@ extension Lambda {
         public let role: String?
         /// The identifier of the function's  runtime. Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image. The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
         public let runtime: Runtime?
+        /// The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
+        public let runtimeConfig: FunctionRuntimeConfig?
         /// The ARN of the runtime and any errors that occured.
         public let runtimeVersionConfig: RuntimeVersionConfig?
         /// The ARN of the signing job.
@@ -3977,7 +4349,8 @@ extension Lambda {
         public let vpcConfig: VpcConfigResponse?
 
         @inlinable
-        public init(architectures: [Architecture]? = nil, capacityProviderConfig: CapacityProviderConfig? = nil, codeSha256: String? = nil, codeSize: Int64? = nil, configSha256: String? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: EnvironmentResponse? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionArn: String? = nil, functionName: String? = nil, handler: String? = nil, imageConfigResponse: ImageConfigResponse? = nil, kmsKeyArn: String? = nil, lastModified: String? = nil, lastUpdateStatus: LastUpdateStatus? = nil, lastUpdateStatusReason: String? = nil, lastUpdateStatusReasonCode: LastUpdateStatusReasonCode? = nil, layers: [Layer]? = nil, loggingConfig: LoggingConfig? = nil, masterArn: String? = nil, memorySize: Int? = nil, packageType: PackageType? = nil, revisionId: String? = nil, role: String? = nil, runtime: Runtime? = nil, runtimeVersionConfig: RuntimeVersionConfig? = nil, signingJobArn: String? = nil, signingProfileVersionArn: String? = nil, snapStart: SnapStartResponse? = nil, state: State? = nil, stateReason: String? = nil, stateReasonCode: StateReasonCode? = nil, tenancyConfig: TenancyConfig? = nil, timeout: Int? = nil, tracingConfig: TracingConfigResponse? = nil, version: String? = nil, vpcConfig: VpcConfigResponse? = nil) {
+        public init(acceleratorConfig: AcceleratorConfig? = nil, architectures: [Architecture]? = nil, capacityProviderConfig: CapacityProviderConfig? = nil, codeSha256: String? = nil, codeSize: Int64? = nil, configSha256: String? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: EnvironmentResponse? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionArn: String? = nil, functionName: String? = nil, handler: String? = nil, imageConfigResponse: ImageConfigResponse? = nil, kmsKeyArn: String? = nil, lastModified: String? = nil, lastUpdateStatus: LastUpdateStatus? = nil, lastUpdateStatusReason: String? = nil, lastUpdateStatusReasonCode: LastUpdateStatusReasonCode? = nil, layers: [Layer]? = nil, loggingConfig: LoggingConfig? = nil, masterArn: String? = nil, memorySize: Int? = nil, packageType: PackageType? = nil, revisionId: String? = nil, role: String? = nil, runtime: Runtime? = nil, runtimeConfig: FunctionRuntimeConfig? = nil, runtimeVersionConfig: RuntimeVersionConfig? = nil, signingJobArn: String? = nil, signingProfileVersionArn: String? = nil, snapStart: SnapStartResponse? = nil, state: State? = nil, stateReason: String? = nil, stateReasonCode: StateReasonCode? = nil, tenancyConfig: TenancyConfig? = nil, timeout: Int? = nil, tracingConfig: TracingConfigResponse? = nil, version: String? = nil, vpcConfig: VpcConfigResponse? = nil) {
+            self.acceleratorConfig = acceleratorConfig
             self.architectures = architectures
             self.capacityProviderConfig = capacityProviderConfig
             self.codeSha256 = codeSha256
@@ -4006,6 +4379,7 @@ extension Lambda {
             self.revisionId = revisionId
             self.role = role
             self.runtime = runtime
+            self.runtimeConfig = runtimeConfig
             self.runtimeVersionConfig = runtimeVersionConfig
             self.signingJobArn = signingJobArn
             self.signingProfileVersionArn = signingProfileVersionArn
@@ -4021,6 +4395,7 @@ extension Lambda {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorConfig = "AcceleratorConfig"
             case architectures = "Architectures"
             case capacityProviderConfig = "CapacityProviderConfig"
             case codeSha256 = "CodeSha256"
@@ -4049,6 +4424,7 @@ extension Lambda {
             case revisionId = "RevisionId"
             case role = "Role"
             case runtime = "Runtime"
+            case runtimeConfig = "RuntimeConfig"
             case runtimeVersionConfig = "RuntimeVersionConfig"
             case signingJobArn = "SigningJobArn"
             case signingProfileVersionArn = "SigningProfileVersionArn"
@@ -4091,6 +4467,32 @@ extension Lambda {
             case lastModified = "LastModified"
             case maximumEventAgeInSeconds = "MaximumEventAgeInSeconds"
             case maximumRetryAttempts = "MaximumRetryAttempts"
+        }
+    }
+
+    public struct FunctionRuntimeConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the customer-managed runtime alias that your function uses. A runtime alias is a name that points to a runtime version.
+        public let runtimeAlias: String
+        /// The Amazon Resource Name (ARN) of the customer-managed runtime that your function uses.
+        public let runtimeArn: String
+
+        @inlinable
+        public init(runtimeAlias: String, runtimeArn: String) {
+            self.runtimeAlias = runtimeAlias
+            self.runtimeArn = runtimeArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.runtimeAlias, name: "runtimeAlias", parent: name, max: 128)
+            try self.validate(self.runtimeAlias, name: "runtimeAlias", parent: name, min: 1)
+            try self.validate(self.runtimeArn, name: "runtimeArn", parent: name, max: 2048)
+            try self.validate(self.runtimeArn, name: "runtimeArn", parent: name, min: 48)
+            try self.validate(self.runtimeArn, name: "runtimeArn", parent: name, pattern: "^arn:[a-z-]+:lambda:[a-z0-9-]+:\\d{12}:runtime/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case runtimeAlias = "RuntimeAlias"
+            case runtimeArn = "RuntimeArn"
         }
     }
 
@@ -4175,7 +4577,7 @@ extension Lambda {
         }
     }
 
-    public struct FunctionVersionsPerCapacityProviderLimitExceededException: AWSErrorShape {
+    public struct FunctionVersionsPerCapacityProviderLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -4410,19 +4812,23 @@ extension Lambda {
         public let durableExecutionName: String
         /// The date and time when the durable execution ended, in Unix timestamp format. This field is only present if the execution has completed (status is SUCCEEDED, FAILED, TIMED_OUT, or STOPPED).
         public let endTimestamp: Date?
-        /// Error information if the durable execution failed. This field is only present when the execution status is FAILED, TIMED_OUT, or STOPPED. The combined size of all error fields is limited to 256 KB.
+        /// Error information if the durable execution failed. This field is only present when the execution status is FAILED, TIMED_OUT, or STOPPED. The combined size of all error fields is limited to 1 MB.
         public let error: ErrorObject?
         /// Indicates whether execution data is included in this response. Returns false when IncludeExecutionData is set to false in the request.
         public let executionDataIncluded: Bool?
+        /// The date and time when the durable execution will time out, in Unix timestamp format. This value includes any extension from time the execution spent paused. While the execution is paused with its execution timeout paused, this value is 366 days after the start time. This field isn't present for completed executions.
+        public let expectedExecutionTimeoutTimestamp: Date?
         /// The Amazon Resource Name (ARN) of the Lambda function that was invoked to start this durable execution.
         public let functionArn: String
-        /// The JSON input payload that was provided when the durable execution was started. For asynchronous invocations, this is limited to 256 KB. For synchronous invocations, this can be up to 6 MB.
+        /// The JSON input payload that you provided when you started the durable execution. Asynchronous invocations support up to 1 MB, and synchronous invocations support up to 6 MB.
         public let inputPayload: String?
-        /// The JSON result returned by the durable execution if it completed successfully. This field is only present when the execution status is SUCCEEDED. The result is limited to 256 KB.
+        /// The details of the pause, including when you requested it and whether it pauses the execution timeout. This field is only present when the execution status is PAUSING or PAUSED.
+        public let pauseDetails: PauseDetails?
+        /// The JSON result returned by the durable execution if it completed successfully. This field is only present when the execution status is SUCCEEDED. Asynchronous invocations support up to 1 MB, and synchronous invocations support up to 6 MB.
         public let result: String?
         /// The date and time when the durable execution started, in Unix timestamp format.
         public let startTimestamp: Date
-        /// The current status of the durable execution. Valid values are RUNNING, SUCCEEDED, FAILED, TIMED_OUT, and STOPPED.
+        /// The durable execution has one of the following statuses:    RUNNING – The execution is running or waiting for pending operations to complete.    PAUSING – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.    PAUSED – The execution is paused, and Lambda doesn't invoke your function.    SUCCEEDED – The execution completed successfully.    FAILED – The execution completed with an error.    TIMED_OUT – The execution exceeded its execution timeout.    STOPPED – A StopDurableExecution request stopped the execution.    DELETING – A DeleteDurableExecution request is deleting the execution and its data.
         public let status: ExecutionStatus
         /// The trace headers associated with the durable execution.
         public let traceHeader: TraceHeader?
@@ -4430,15 +4836,17 @@ extension Lambda {
         public let version: String?
 
         @inlinable
-        public init(durableConfig: DurableConfig? = nil, durableExecutionArn: String, durableExecutionName: String, endTimestamp: Date? = nil, error: ErrorObject? = nil, executionDataIncluded: Bool? = nil, functionArn: String, inputPayload: String? = nil, result: String? = nil, startTimestamp: Date, status: ExecutionStatus, traceHeader: TraceHeader? = nil, version: String? = nil) {
+        public init(durableConfig: DurableConfig? = nil, durableExecutionArn: String, durableExecutionName: String, endTimestamp: Date? = nil, error: ErrorObject? = nil, executionDataIncluded: Bool? = nil, expectedExecutionTimeoutTimestamp: Date? = nil, functionArn: String, inputPayload: String? = nil, pauseDetails: PauseDetails? = nil, result: String? = nil, startTimestamp: Date, status: ExecutionStatus, traceHeader: TraceHeader? = nil, version: String? = nil) {
             self.durableConfig = durableConfig
             self.durableExecutionArn = durableExecutionArn
             self.durableExecutionName = durableExecutionName
             self.endTimestamp = endTimestamp
             self.error = error
             self.executionDataIncluded = executionDataIncluded
+            self.expectedExecutionTimeoutTimestamp = expectedExecutionTimeoutTimestamp
             self.functionArn = functionArn
             self.inputPayload = inputPayload
+            self.pauseDetails = pauseDetails
             self.result = result
             self.startTimestamp = startTimestamp
             self.status = status
@@ -4453,8 +4861,10 @@ extension Lambda {
             case endTimestamp = "EndTimestamp"
             case error = "Error"
             case executionDataIncluded = "ExecutionDataIncluded"
+            case expectedExecutionTimeoutTimestamp = "ExpectedExecutionTimeoutTimestamp"
             case functionArn = "FunctionArn"
             case inputPayload = "InputPayload"
+            case pauseDetails = "PauseDetails"
             case result = "Result"
             case startTimestamp = "StartTimestamp"
             case status = "Status"
@@ -4908,6 +5318,80 @@ extension Lambda {
         }
     }
 
+    public struct GetLayerRequest: AWSEncodableShape {
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+        public let layerName: String
+
+        @inlinable
+        public init(layerName: String) {
+            self.layerName = layerName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.layerName, key: "LayerName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
+            try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetLayerResponse: AWSDecodableShape {
+        /// The description of the layer.
+        public let description: String?
+        /// The date and time that the layer was last modified.
+        public let lastModified: String?
+        /// The status of the last update to the layer.
+        public let lastUpdateStatus: LastUpdateStatus?
+        /// The reason for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReason: String?
+        /// The reason code for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode?
+        /// The ARN of the layer.
+        public let layerArn: String?
+        /// The name of the layer.
+        public let layerName: String?
+        /// The current state of the layer. Possible values are Pending, Active, Failed, and Deleting.
+        public let state: LayerState?
+        /// The reason for the layer's current state. You get this value only when State is Failed.
+        public let stateReason: String?
+        /// The reason code for the layer's current state. You get this value only when State is Failed.
+        public let stateReasonCode: LayerStateReasonCode?
+
+        @inlinable
+        public init(description: String? = nil, lastModified: String? = nil, lastUpdateStatus: LastUpdateStatus? = nil, lastUpdateStatusReason: String? = nil, lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode? = nil, layerArn: String? = nil, layerName: String? = nil, state: LayerState? = nil, stateReason: String? = nil, stateReasonCode: LayerStateReasonCode? = nil) {
+            self.description = description
+            self.lastModified = lastModified
+            self.lastUpdateStatus = lastUpdateStatus
+            self.lastUpdateStatusReason = lastUpdateStatusReason
+            self.lastUpdateStatusReasonCode = lastUpdateStatusReasonCode
+            self.layerArn = layerArn
+            self.layerName = layerName
+            self.state = state
+            self.stateReason = stateReason
+            self.stateReasonCode = stateReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case lastModified = "LastModified"
+            case lastUpdateStatus = "LastUpdateStatus"
+            case lastUpdateStatusReason = "LastUpdateStatusReason"
+            case lastUpdateStatusReasonCode = "LastUpdateStatusReasonCode"
+            case layerArn = "LayerArn"
+            case layerName = "LayerName"
+            case state = "State"
+            case stateReason = "StateReason"
+            case stateReasonCode = "StateReasonCode"
+        }
+    }
+
     public struct GetLayerVersionByArnRequest: AWSEncodableShape {
         /// The ARN of the layer version.
         public let arn: String
@@ -4933,7 +5417,7 @@ extension Lambda {
     }
 
     public struct GetLayerVersionPolicyRequest: AWSEncodableShape {
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// The version number.
         public let versionNumber: Int64
@@ -4952,9 +5436,9 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -4979,7 +5463,7 @@ extension Lambda {
     }
 
     public struct GetLayerVersionRequest: AWSEncodableShape {
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// The version number.
         public let versionNumber: Int64
@@ -4998,9 +5482,9 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -5182,8 +5666,8 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 256)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 512)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?|runtime/[a-zA-Z0-9-_./]+)$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -5363,7 +5847,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidCodeSignatureException: AWSErrorShape {
+    public struct InvalidCodeSignatureException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5376,7 +5860,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -5390,7 +5874,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidRequestContentException: AWSErrorShape {
+    public struct InvalidRequestContentException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -5404,7 +5888,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidRuntimeException: AWSErrorShape {
+    public struct InvalidRuntimeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5417,7 +5901,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidSecurityGroupIDException: AWSErrorShape {
+    public struct InvalidSecurityGroupIDException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5430,7 +5914,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidSubnetIDException: AWSErrorShape {
+    public struct InvalidSubnetIDException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5443,7 +5927,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidZipFileException: AWSErrorShape {
+    public struct InvalidZipFileException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5483,7 +5967,7 @@ extension Lambda {
     }
 
     public struct InvocationRequest: AWSEncodableShape {
-        /// Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the ClientContext object to your function for synchronous invocations only.
+        /// Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object. Lambda passes the ClientContext object to your function for synchronous invocations only.  ClientContext is logged to CloudTrail if you turn on data events.
         public let clientContext: String?
         /// A unique name for the durable execution. If you invoke a durable function using a name that already exists with the same payload, Lambda returns the existing execution instead of creating a duplicate. If the payload differs, Lambda returns a DurableExecutionAlreadyStartedException error. If not specified, Lambda generates a unique identifier automatically. For more information, see Execution names.
         public let durableExecutionName: String?
@@ -5668,7 +6152,7 @@ extension Lambda {
     }
 
     public struct InvokeWithResponseStreamRequest: AWSEncodableShape {
-        /// Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.
+        /// Up to 3,583 bytes of base64-encoded data about the invoking client to pass to the function in the context object.  ClientContext is logged to CloudTrail if you turn on data events.
         public let clientContext: String?
         /// The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
         public let functionName: String
@@ -5753,7 +6237,7 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct KMSAccessDeniedException: AWSErrorShape {
+    public struct KMSAccessDeniedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5766,7 +6250,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSDisabledException: AWSErrorShape {
+    public struct KMSDisabledException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5779,7 +6263,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSInvalidStateException: AWSErrorShape {
+    public struct KMSInvalidStateException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5792,7 +6276,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSNotFoundException: AWSErrorShape {
+    public struct KMSNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5806,7 +6290,7 @@ extension Lambda {
     }
 
     public struct KafkaSchemaRegistryAccessConfig: AWSEncodableShape & AWSDecodableShape {
-        ///  The type of authentication Lambda uses to access your schema registry.
+        ///  The type of authentication Lambda uses to access your schema registry.     BASIC_AUTH – The Secrets Manager ARN of your secret key used for basic authentication with your Confluent schema registry.    CLIENT_CERTIFICATE_TLS_AUTH – The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication with your Confluent schema registry.    SERVER_ROOT_CA_CERTIFICATE – The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption with your Confluent schema registry.    OAUTHBEARER_AUTH – The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses to acquire an access token for your Confluent schema registry. For the contents of the secret, see Configuring the OAuth secret.
         public let type: KafkaSchemaRegistryAuthType?
         ///  The URI of the secret (Secrets Manager secret ARN) to authenticate with your schema registry.
         public let uri: String?
@@ -6050,24 +6534,32 @@ extension Lambda {
     }
 
     public struct LayersListItem: AWSDecodableShape {
-        /// The newest version of the layer.
+        /// The description of the layer. Not returned for layer versions that have no parent layer.
+        public let description: String?
+        /// The newest version of the layer. Not returned when the layer has no versions or is in the Deleting state.
         public let latestMatchingVersion: LayerVersionsListItem?
         /// The Amazon Resource Name (ARN) of the function layer.
         public let layerArn: String?
         /// The name of the layer.
         public let layerName: String?
+        /// The current state of the layer. Possible values are Pending, Active, Failed, and Deleting. Not returned for layer versions that have no parent layer.
+        public let state: LayerState?
 
         @inlinable
-        public init(latestMatchingVersion: LayerVersionsListItem? = nil, layerArn: String? = nil, layerName: String? = nil) {
+        public init(description: String? = nil, latestMatchingVersion: LayerVersionsListItem? = nil, layerArn: String? = nil, layerName: String? = nil, state: LayerState? = nil) {
+            self.description = description
             self.latestMatchingVersion = latestMatchingVersion
             self.layerArn = layerArn
             self.layerName = layerName
+            self.state = state
         }
 
         private enum CodingKeys: String, CodingKey {
+            case description = "Description"
             case latestMatchingVersion = "LatestMatchingVersion"
             case layerArn = "LayerArn"
             case layerName = "LayerName"
+            case state = "State"
         }
     }
 
@@ -6233,7 +6725,7 @@ extension Lambda {
         public let marker: String?
         /// Maximum number of executions to return (1-1000). Default is 100.
         public let maxItems: Int?
-        /// The function version or alias. If not specified, lists executions for the $LATEST version.
+        /// The function version to filter executions by. If you don't specify a qualifier, this operation returns executions across all versions of the Lambda function.
         public let qualifier: String?
         /// Set to true to return results in chronological order (oldest first). Default is false.
         public let reverseOrder: Bool?
@@ -6241,7 +6733,7 @@ extension Lambda {
         public let startedAfter: Date?
         /// Filter executions that started before this timestamp (ISO 8601 format).
         public let startedBefore: Date?
-        /// Filter executions by status. Valid values: RUNNING, SUCCEEDED, FAILED, TIMED_OUT, STOPPED.
+        /// Filters the executions by status. Specify one of the following values:    RUNNING – The execution is running or waiting for pending operations to complete.    PAUSING – The execution is waiting for an in-progress invocation to reach its next checkpoint before it pauses.    PAUSED – The execution is paused, and Lambda doesn't invoke your function.    SUCCEEDED – The execution completed successfully.    FAILED – The execution completed with an error.    TIMED_OUT – The execution exceeded its execution timeout.    STOPPED – A StopDurableExecution request stopped the execution.    DELETING – A DeleteDurableExecution request is deleting the execution and its data.
         public let statuses: [ExecutionStatus]?
 
         @inlinable
@@ -6635,7 +7127,7 @@ extension Lambda {
         public let compatibleArchitecture: Architecture?
         /// A runtime identifier. The following list includes deprecated runtimes. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
         public let compatibleRuntime: Runtime?
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// A pagination token returned by a previous call.
         public let marker: String?
@@ -6662,9 +7154,9 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
             try self.validate(self.maxItems, name: "maxItems", parent: name, max: 50)
             try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
         }
@@ -6699,13 +7191,16 @@ extension Lambda {
         public let marker: String?
         /// The maximum number of layers to return.
         public let maxItems: Int?
+        /// Filters the list by layer state. Use None to list only layers that have versions but no layer resource. If you don't specify a state, the list includes every layer, including layers that have versions but no layer resource.
+        public let states: [LayerStateFilter]?
 
         @inlinable
-        public init(compatibleArchitecture: Architecture? = nil, compatibleRuntime: Runtime? = nil, marker: String? = nil, maxItems: Int? = nil) {
+        public init(compatibleArchitecture: Architecture? = nil, compatibleRuntime: Runtime? = nil, marker: String? = nil, maxItems: Int? = nil, states: [LayerStateFilter]? = nil) {
             self.compatibleArchitecture = compatibleArchitecture
             self.compatibleRuntime = compatibleRuntime
             self.marker = marker
             self.maxItems = maxItems
+            self.states = states
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -6715,11 +7210,14 @@ extension Lambda {
             request.encodeQuery(self.compatibleRuntime, key: "CompatibleRuntime")
             request.encodeQuery(self.marker, key: "Marker")
             request.encodeQuery(self.maxItems, key: "MaxItems")
+            request.encodeQuery(self.states, key: "States")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.maxItems, name: "maxItems", parent: name, max: 50)
             try self.validate(self.maxItems, name: "maxItems", parent: name, min: 1)
+            try self.validate(self.states, name: "states", parent: name, max: 5)
+            try self.validate(self.states, name: "states", parent: name, min: 1)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -6796,7 +7294,7 @@ extension Lambda {
     }
 
     public struct ListTagsRequest: AWSEncodableShape {
-        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to function aliases or versions.
+        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support tags on versions or aliases, for example function versions or function aliases.
         public let resource: String
 
         @inlinable
@@ -6813,14 +7311,14 @@ extension Lambda {
         public func validate(name: String) throws {
             try self.validate(self.resource, name: "resource", parent: name, max: 10000)
             try self.validate(self.resource, name: "resource", parent: name, min: 1)
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
         }
 
         private enum CodingKeys: CodingKey {}
     }
 
     public struct ListTagsResponse: AWSDecodableShape {
-        /// The function's tags.
+        /// The resource's tags.
         public let tags: [String: String]?
 
         @inlinable
@@ -6917,7 +7415,7 @@ extension Lambda {
         }
     }
 
-    public struct ModeNotSupportedException: AWSErrorShape {
+    public struct ModeNotSupportedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -6931,7 +7429,7 @@ extension Lambda {
         }
     }
 
-    public struct NoPublishedVersionException: AWSErrorShape {
+    public struct NoPublishedVersionException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7054,7 +7552,7 @@ extension Lambda {
         public let chainedInvokeOptions: ChainedInvokeOptions?
         /// Options for context operations.
         public let contextOptions: ContextOptions?
-        /// The error information for failed operations.
+        /// The error information for failed operations. The combined size of all error fields is limited to 1 MB.
         public let error: ErrorObject?
         /// The unique identifier for this operation.
         public let id: String
@@ -7062,7 +7560,7 @@ extension Lambda {
         public let name: String?
         /// The unique identifier of the parent operation, if this operation is running within a child context.
         public let parentId: String?
-        /// The payload for successful operations. The maximum payload size is 6 MB for synchronous EXECUTION operations (RequestResponse invocationType), 1 MB for asynchronous EXECUTION (Event invocationType) and CHAINED_INVOKE operations, and 256 KB for CONTEXT, STEP, WAIT, and CALLBACK operations.
+        /// The payload for successful operations. The maximum payload size is 6 MB for synchronous EXECUTION operations (RequestResponse invocationType), and 1 MB for asynchronous EXECUTION (Event invocationType), CHAINED_INVOKE, CONTEXT, STEP, WAIT, and CALLBACK operations.
         public let payload: String?
         /// Options for step operations.
         public let stepOptions: StepOptions?
@@ -7127,7 +7625,77 @@ extension Lambda {
         }
     }
 
-    public struct PolicyLengthExceededException: AWSErrorShape {
+    public struct PauseDetails: AWSDecodableShape {
+        /// Specifies whether the pause also pauses the execution timeout.
+        public let executionTimeoutPaused: Bool
+        /// The date and time when you requested the pause, in ISO-8601 format (YYYY-MM-DDThh:mm:ss.sTZD).
+        public let pauseRequestTimestamp: Date
+        /// The reason that you provided when you paused the execution. This field is only present if you set IncludeExecutionData to true in the request.
+        public let reason: String?
+
+        @inlinable
+        public init(executionTimeoutPaused: Bool, pauseRequestTimestamp: Date, reason: String? = nil) {
+            self.executionTimeoutPaused = executionTimeoutPaused
+            self.pauseRequestTimestamp = pauseRequestTimestamp
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case executionTimeoutPaused = "ExecutionTimeoutPaused"
+            case pauseRequestTimestamp = "PauseRequestTimestamp"
+            case reason = "Reason"
+        }
+    }
+
+    public struct PauseDurableExecutionRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't pause the execution again and returns a successful response instead of an error.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the durable execution.
+        public let durableExecutionArn: String
+        /// Specifies whether to pause the execution timeout while the execution is paused. If true, Lambda extends the execution timeout by the time the execution spends paused. An execution with a paused timeout still times out 366 days after it started. The default value is true.
+        public let executionTimeoutPaused: Bool?
+        /// A description of why you're pausing the execution. Lambda records the reason in the execution history.
+        public let reason: String?
+
+        @inlinable
+        public init(clientToken: String? = PauseDurableExecutionRequest.idempotencyToken(), durableExecutionArn: String, executionTimeoutPaused: Bool? = nil, reason: String? = nil) {
+            self.clientToken = clientToken
+            self.durableExecutionArn = durableExecutionArn
+            self.executionTimeoutPaused = executionTimeoutPaused
+            self.reason = reason
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
+            try container.encodeIfPresent(self.executionTimeoutPaused, forKey: .executionTimeoutPaused)
+            try container.encodeIfPresent(self.reason, forKey: .reason)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, max: 1024)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, min: 1)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, pattern: "^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$")
+            try self.validate(self.reason, name: "reason", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case executionTimeoutPaused = "ExecutionTimeoutPaused"
+            case reason = "Reason"
+        }
+    }
+
+    public struct PauseDurableExecutionResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct PolicyLengthExceededException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7140,7 +7708,7 @@ extension Lambda {
         }
     }
 
-    public struct PreconditionFailedException: AWSErrorShape {
+    public struct PreconditionFailedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7220,7 +7788,7 @@ extension Lambda {
         }
     }
 
-    public struct ProvisionedConcurrencyConfigNotFoundException: AWSErrorShape {
+    public struct ProvisionedConcurrencyConfigNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7264,7 +7832,7 @@ extension Lambda {
         }
     }
 
-    public struct PublicPolicyException: AWSErrorShape {
+    public struct PublicPolicyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7287,7 +7855,7 @@ extension Lambda {
         public let content: LayerVersionContentInput
         /// The description of the version.
         public let description: String?
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// The layer's software license. It can be any of the following:   An SPDX license identifier. For example, MIT.   The URL of a license hosted on the internet. For example, https://opensource.org/licenses/MIT.   The full text of the license.
         public let licenseInfo: String?
@@ -7318,9 +7886,9 @@ extension Lambda {
             try self.validate(self.compatibleRuntimes, name: "compatibleRuntimes", parent: name, max: 15)
             try self.content.validate(name: "\(name).content")
             try self.validate(self.description, name: "description", parent: name, max: 256)
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
             try self.validate(self.licenseInfo, name: "licenseInfo", parent: name, max: 512)
             try self.validate(self.licenseInfo, name: "licenseInfo", parent: name, pattern: "^.*$")
         }
@@ -7754,8 +8322,8 @@ extension Lambda {
             try self.validate(self.policy, name: "policy", parent: name, max: 20480)
             try self.validate(self.policy, name: "policy", parent: name, min: 1)
             try self.validate(self.policy, name: "policy", parent: name, pattern: "^[\\s\\S]+$")
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 256)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 512)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST(\\.PUBLISHED)?|[a-zA-Z0-9-_])+)?|runtime/[a-zA-Z0-9-_./]+)$")
             try self.validate(self.revisionId, name: "revisionId", parent: name, max: 36)
             try self.validate(self.revisionId, name: "revisionId", parent: name, min: 36)
             try self.validate(self.revisionId, name: "revisionId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -7821,7 +8389,7 @@ extension Lambda {
             try self.validate(self.qualifier, name: "qualifier", parent: name, pattern: "^\\$(LATEST(\\.PUBLISHED)?)|[a-zA-Z0-9-_$]+$")
             try self.validate(self.runtimeVersionArn, name: "runtimeVersionArn", parent: name, max: 2048)
             try self.validate(self.runtimeVersionArn, name: "runtimeVersionArn", parent: name, min: 26)
-            try self.validate(self.runtimeVersionArn, name: "runtimeVersionArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+$")
+            try self.validate(self.runtimeVersionArn, name: "runtimeVersionArn", parent: name, pattern: "^((arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}::runtime:.+)|(arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:runtime/[A-Za-z0-9_.-]{1,128}/version/[A-Za-z0-9_.-]{1,128}))$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7852,7 +8420,7 @@ extension Lambda {
         }
     }
 
-    public struct RecursiveInvocationException: AWSErrorShape {
+    public struct RecursiveInvocationException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7867,7 +8435,7 @@ extension Lambda {
     }
 
     public struct RemoveLayerVersionPermissionRequest: AWSEncodableShape {
-        /// The name or Amazon Resource Name (ARN) of the layer.
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
         public let layerName: String
         /// Only update the policy if the revision ID matches the ID specified. Use this option to avoid modifying a policy that has changed since you last read it.
         public let revisionId: String?
@@ -7894,9 +8462,9 @@ extension Lambda {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.layerName, name: "layerName", parent: name, max: 140)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
             try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
-            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+$")
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
             try self.validate(self.statementId, name: "statementId", parent: name, max: 100)
             try self.validate(self.statementId, name: "statementId", parent: name, min: 1)
             try self.validate(self.statementId, name: "statementId", parent: name, pattern: "^([a-zA-Z0-9-_]+)$")
@@ -7947,7 +8515,7 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct RequestTooLargeException: AWSErrorShape {
+    public struct RequestTooLargeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7982,7 +8550,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceConflictException: AWSErrorShape {
+    public struct ResourceConflictException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7996,7 +8564,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8009,7 +8577,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8022,7 +8590,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceNotReadyException: AWSErrorShape {
+    public struct ResourceNotReadyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8034,6 +8602,49 @@ extension Lambda {
         private enum CodingKeys: String, CodingKey {
             case type = "Type"
         }
+    }
+
+    public struct ResumeDurableExecutionRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide so that the request completes no more than one time. If you repeat a request with the same client token and parameters within 15 minutes, Lambda doesn't resume the execution again and returns a successful response instead of an error.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the durable execution.
+        public let durableExecutionArn: String
+        /// A description of why you're resuming the execution. Lambda records the reason in the execution history.
+        public let reason: String?
+
+        @inlinable
+        public init(clientToken: String? = ResumeDurableExecutionRequest.idempotencyToken(), durableExecutionArn: String, reason: String? = nil) {
+            self.clientToken = clientToken
+            self.durableExecutionArn = durableExecutionArn
+            self.reason = reason
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.durableExecutionArn, key: "DurableExecutionArn")
+            try container.encodeIfPresent(self.reason, forKey: .reason)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, max: 1024)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, min: 1)
+            try self.validate(self.durableExecutionArn, name: "durableExecutionArn", parent: name, pattern: "^arn:([a-zA-Z0-9-]+):lambda:([a-zA-Z0-9-]+):(\\d{12}):function:([a-zA-Z0-9_-]+):(\\$LATEST(?:\\.PUBLISHED)?|[0-9]+)/durable-execution/([a-zA-Z0-9_-]+)/([a-zA-Z0-9_-]+)$")
+            try self.validate(self.reason, name: "reason", parent: name, max: 1024)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case reason = "Reason"
+        }
+    }
+
+    public struct ResumeDurableExecutionResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct RetryDetails: AWSDecodableShape {
@@ -8054,6 +8665,20 @@ extension Lambda {
         }
     }
 
+    public struct RuntimeAliasDeletedException: AWSDecodableShape {
+        /// Indicates the exception type for a deleted runtime alias.
+        public let type: String?
+
+        @inlinable
+        public init(type: String? = nil) {
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case type = "Type"
+        }
+    }
+
     public struct RuntimeVersionConfig: AWSDecodableShape {
         /// Error response when Lambda is unable to retrieve the runtime version for a function.
         public let error: RuntimeVersionError?
@@ -8069,6 +8694,20 @@ extension Lambda {
         private enum CodingKeys: String, CodingKey {
             case error = "Error"
             case runtimeVersionArn = "RuntimeVersionArn"
+        }
+    }
+
+    public struct RuntimeVersionDeletedException: AWSDecodableShape {
+        /// Indicates the exception type for a deleted runtime version.
+        public let type: String?
+
+        @inlinable
+        public init(type: String? = nil) {
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case type = "Type"
         }
     }
 
@@ -8104,7 +8743,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountConnectivityException: AWSErrorShape {
+    public struct S3FilesMountConnectivityException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8118,7 +8757,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountFailureException: AWSErrorShape {
+    public struct S3FilesMountFailureException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8132,7 +8771,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountTimeoutException: AWSErrorShape {
+    public struct S3FilesMountTimeoutException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8191,12 +8830,15 @@ extension Lambda {
     public struct SelfManagedKafkaEventSourceConfig: AWSEncodableShape & AWSDecodableShape {
         ///  The identifier for the Kafka consumer group to join. The consumer group ID must be unique among all your Kafka event sources. After creating a Kafka event source mapping with the consumer group ID specified, you cannot update this value. For more information, see Customizable consumer group ID.
         public let consumerGroupId: String?
+        /// The mode that Lambda uses to consume records from your self-managed Apache Kafka topic. Valid values are the following:    Stream (default) – Lambda consumes records using a Kafka consumer group and preserves the order of records within each partition.    Queue – Lambda consumes records using a Kafka share group. Multiple consumers can process records from the same partition concurrently, so Lambda doesn't preserve per-partition order. To use Queue mode, your cluster must run Apache Kafka version 4.2 or later with share groups enabled.   If you omit this parameter, Lambda uses Stream. You cannot change ConsumptionMode after you create the event source mapping. To use a different consumption mode, create a new event source mapping. When ConsumptionMode is Queue, the StartingPosition, StartingPositionTimestamp, and MaximumBatchingWindowInSeconds parameters are not supported.
+        public let consumptionMode: KafkaEventSourceMappingConsumptionMode?
         /// Specific configuration settings for a Kafka schema registry.
         public let schemaRegistryConfig: KafkaSchemaRegistryConfig?
 
         @inlinable
-        public init(consumerGroupId: String? = nil, schemaRegistryConfig: KafkaSchemaRegistryConfig? = nil) {
+        public init(consumerGroupId: String? = nil, consumptionMode: KafkaEventSourceMappingConsumptionMode? = nil, schemaRegistryConfig: KafkaSchemaRegistryConfig? = nil) {
             self.consumerGroupId = consumerGroupId
+            self.consumptionMode = consumptionMode
             self.schemaRegistryConfig = schemaRegistryConfig
         }
 
@@ -8209,6 +8851,7 @@ extension Lambda {
 
         private enum CodingKeys: String, CodingKey {
             case consumerGroupId = "ConsumerGroupId"
+            case consumptionMode = "ConsumptionMode"
             case schemaRegistryConfig = "SchemaRegistryConfig"
         }
     }
@@ -8216,7 +8859,7 @@ extension Lambda {
     public struct SendDurableExecutionCallbackFailureRequest: AWSEncodableShape {
         /// The unique identifier for the callback operation.
         public let callbackId: String
-        /// Error details describing why the callback operation failed.
+        /// Error details describing why the callback operation failed. The combined size of all error fields is limited to 1 MB.
         public let error: ErrorObject?
 
         @inlinable
@@ -8276,7 +8919,7 @@ extension Lambda {
     public struct SendDurableExecutionCallbackSuccessRequest: AWSEncodableShape {
         /// The unique identifier for the callback operation.
         public let callbackId: String
-        /// The result data from the successful callback operation. Maximum size is 256 KB.
+        /// The result data from the successful callback operation. Maximum size is 1 MB.
         public let result: AWSHTTPBody?
 
         @inlinable
@@ -8296,7 +8939,7 @@ extension Lambda {
             try self.validate(self.callbackId, name: "callbackId", parent: name, max: 1024)
             try self.validate(self.callbackId, name: "callbackId", parent: name, min: 1)
             try self.validate(self.callbackId, name: "callbackId", parent: name, pattern: "^[A-Za-z0-9+/]+={0,2}$")
-            try self.validate(self.result, name: "result", parent: name, max: 262144)
+            try self.validate(self.result, name: "result", parent: name, max: 1048576)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -8306,7 +8949,7 @@ extension Lambda {
         public init() {}
     }
 
-    public struct SerializedRequestEntityTooLargeException: AWSErrorShape {
+    public struct SerializedRequestEntityTooLargeException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -8320,7 +8963,7 @@ extension Lambda {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8333,7 +8976,7 @@ extension Lambda {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8361,7 +9004,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartException: AWSErrorShape {
+    public struct SnapStartException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8374,7 +9017,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartNotReadyException: AWSErrorShape {
+    public struct SnapStartNotReadyException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8387,7 +9030,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartRegenerationFailureException: AWSErrorShape {
+    public struct SnapStartRegenerationFailureException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8419,7 +9062,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartTimeoutException: AWSErrorShape {
+    public struct SnapStartTimeoutException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8433,7 +9076,7 @@ extension Lambda {
     }
 
     public struct SourceAccessConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The type of authentication protocol, VPC components, or virtual host for your event source. For example: "Type":"SASL_SCRAM_512_AUTH".    BASIC_AUTH – (Amazon MQ) The Secrets Manager secret that stores your broker credentials.    BASIC_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL/PLAIN authentication of your Apache Kafka brokers.    VPC_SUBNET – (Self-managed Apache Kafka) The subnets associated with your VPC. Lambda connects to these subnets to fetch data from your self-managed Apache Kafka cluster.    VPC_SECURITY_GROUP – (Self-managed Apache Kafka) The VPC security group used to manage access to your self-managed Apache Kafka brokers.    SASL_SCRAM_256_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL SCRAM-256 authentication of your self-managed Apache Kafka brokers.    SASL_SCRAM_512_AUTH – (Amazon MSK, Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL SCRAM-512 authentication of your self-managed Apache Kafka brokers.    VIRTUAL_HOST –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.    CLIENT_CERTIFICATE_TLS_AUTH – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.    SERVER_ROOT_CA_CERTIFICATE – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.
+        /// The type of authentication protocol, VPC components, or virtual host for your event source. For example: "Type":"SASL_SCRAM_512_AUTH".    BASIC_AUTH – (Amazon MQ) The Secrets Manager secret that stores your broker credentials.    BASIC_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL/PLAIN authentication of your Apache Kafka brokers.    VPC_SUBNET – (Self-managed Apache Kafka) The subnets associated with your VPC. Lambda connects to these subnets to fetch data from your self-managed Apache Kafka cluster.    VPC_SECURITY_GROUP – (Self-managed Apache Kafka) The VPC security group used to manage access to your self-managed Apache Kafka brokers.    SASL_SCRAM_256_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL SCRAM-256 authentication of your self-managed Apache Kafka brokers.    SASL_SCRAM_512_AUTH – (Amazon MSK, Self-managed Apache Kafka) The Secrets Manager ARN of your secret key used for SASL SCRAM-512 authentication of your self-managed Apache Kafka brokers.    VIRTUAL_HOST –- (RabbitMQ) The name of the virtual host in your RabbitMQ broker. Lambda uses this RabbitMQ host as the event source. This property cannot be specified in an UpdateEventSourceMapping API call.    CLIENT_CERTIFICATE_TLS_AUTH – (Amazon MSK, self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the certificate chain (X.509 PEM), private key (PKCS#8 PEM), and private key password (optional) used for mutual TLS authentication of your MSK/Apache Kafka brokers.    SERVER_ROOT_CA_CERTIFICATE – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the root CA certificate (X.509 PEM) used for TLS encryption of your Apache Kafka brokers.     OAUTHBEARER_AUTH – (Self-managed Apache Kafka) The Secrets Manager ARN of your secret key containing the OAuth 2.0 credentials that Lambda uses for SASL/OAUTHBEARER authentication with your Apache Kafka brokers. For the contents of the secret, see Configuring the OAuth secret.    OAUTHBEARER_SCOPE – (Self-managed Apache Kafka) The OAuth 2.0 scope that Lambda requests when it acquires an access token. The URI field holds the scope value, not a secret ARN. This type requires OAUTHBEARER_AUTH.    OAUTHBEARER_AUDIENCE – (Self-managed Apache Kafka) The OAuth 2.0 audience that Lambda requests when it acquires an access token. The URI field holds the audience value, not a secret ARN. This type requires either OAUTHBEARER_AUTH or IAM_OAUTHBEARER_AUTH.    OAUTHBEARER_LOGICAL_CLUSTER – (Self-managed Apache Kafka) The logical cluster identifier that Lambda sends to a Confluent Cloud broker. The URI field holds the identifier, not a secret ARN. This type requires OAUTHBEARER_AUTH.    OAUTHBEARER_IDENTITY_POOL – (Self-managed Apache Kafka) The identity pool identifier that Lambda sends to a Confluent Cloud broker. The URI field holds the identifier, not a secret ARN. This type requires OAUTHBEARER_AUTH.    IAM_AUTH – (Self-managed Apache Kafka) Authenticate with Identity and Access Management (IAM). Your function's execution role signs each connection, so there is no secret to provide. Omit the URI field for this type.    IAM_OAUTHBEARER_AUTH – (Self-managed Apache Kafka) Authenticate with an Amazon Web Services web identity token over SASL/OAUTHBEARER. Lambda requests the token for your function's execution role, so there is no secret to provide. Omit the URI field for this type. This type requires OAUTHBEARER_AUDIENCE and does not support the other OAUTHBEARER types.
         public let type: SourceAccessType?
         /// The value for your chosen configuration in Type. For example: "URI": "arn:aws:secretsmanager:us-east-1:01234567890:secret:MyBrokerSecretName".
         public let uri: String?
@@ -8543,7 +9186,7 @@ extension Lambda {
     public struct StopDurableExecutionRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the durable execution.
         public let durableExecutionArn: String
-        /// Optional error details explaining why the execution is being stopped.
+        /// Optional error details explaining why the execution is being stopped. The combined size of all error fields is limited to 1 MB.
         public let error: ErrorObject?
 
         @inlinable
@@ -8582,7 +9225,7 @@ extension Lambda {
         }
     }
 
-    public struct SubnetIPAddressLimitReachedException: AWSErrorShape {
+    public struct SubnetIPAddressLimitReachedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8596,7 +9239,7 @@ extension Lambda {
     }
 
     public struct TagResourceRequest: AWSEncodableShape {
-        /// The resource's Amazon Resource Name (ARN).
+        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function versions or function aliases.
         public let resource: String
         /// A list of tags to apply to the resource.
         public let tags: [String: String]
@@ -8617,7 +9260,7 @@ extension Lambda {
         public func validate(name: String) throws {
             try self.validate(self.resource, name: "resource", parent: name, max: 10000)
             try self.validate(self.resource, name: "resource", parent: name, min: 1)
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -8687,7 +9330,7 @@ extension Lambda {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let reason: ThrottleReason?
         /// The number of seconds the caller should wait before retrying.
         public let retryAfterSeconds: String?
@@ -8756,7 +9399,7 @@ extension Lambda {
         }
     }
 
-    public struct UnsupportedMediaTypeException: AWSErrorShape {
+    public struct UnsupportedMediaTypeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8770,7 +9413,7 @@ extension Lambda {
     }
 
     public struct UntagResourceRequest: AWSEncodableShape {
-        /// The resource's Amazon Resource Name (ARN).
+        /// The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function versions or function aliases.
         public let resource: String
         /// A list of tag keys to remove from the resource.
         public let tagKeys: [String]
@@ -8791,7 +9434,7 @@ extension Lambda {
         public func validate(name: String) throws {
             try self.validate(self.resource, name: "resource", parent: name, max: 10000)
             try self.validate(self.resource, name: "resource", parent: name, min: 1)
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:(aws[a-zA-Z-]*):lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:(function:[a-zA-Z0-9-_]+(:(\\$LATEST|[a-zA-Z0-9-_]+))?|layer:([a-zA-Z0-9-_]+)|code-signing-config:csc-[a-z0-9]{17}|event-source-mapping:[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}|(capacity-provider|network-connector):[a-zA-Z0-9-_]{1,64})$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -8991,11 +9634,11 @@ extension Lambda {
         ///  The ARN of the Key Management Service (KMS) customer managed key that Lambda uses to encrypt your function's filter criteria. By default, Lambda does not encrypt your filter criteria object. Specify this property to encrypt data using your own customer managed key.
         public let kmsKeyArn: String?
         public let loggingConfig: EventSourceMappingLoggingConfig?
-        /// The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1.
+        /// The maximum amount of time, in seconds, that Lambda spends gathering records before invoking the function. You can configure MaximumBatchingWindowInSeconds to any value from 0 seconds to 300 seconds in increments of seconds. For Kinesis, DynamoDB, and Amazon SQS event sources, the default batching window is 0 seconds. For Amazon MSK, Self-managed Apache Kafka, Amazon MQ, and DocumentDB event sources, the default batching window is 500 ms. Note that because you can only change MaximumBatchingWindowInSeconds in increments of seconds, you cannot revert back to the 500 ms default batching window after you have changed it. To restore the default batching window, you must create a new event source mapping. Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set BatchSize to a value greater than 10, you must set MaximumBatchingWindowInSeconds to at least 1. Not supported for Kafka event source mappings when ConsumptionMode is Queue.
         public let maximumBatchingWindowInSeconds: Int?
         /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records older than the specified age. The default value is infinite (-1).
         public let maximumRecordAgeInSeconds: Int?
-        /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires.
+        /// (Kinesis, DynamoDB Streams, Amazon MSK, and self-managed Apache Kafka) Discard records after the specified number of retries. The default value is infinite (-1). When set to infinite (-1), failed records are retried until the record expires. For Kafka event source mappings with ConsumptionMode set to Queue, the value -1 (infinite retries) is not supported and the default is 0 (no retries). Lambda releases failed records back to the broker, which redelivers them up to the share group's group.share.delivery.count.limit.
         public let maximumRetryAttempts: Int?
         /// The metrics configuration for your event source. For more information, see Event source mapping metrics.
         public let metricsConfig: EventSourceMappingMetricsConfig?
@@ -9225,6 +9868,8 @@ extension Lambda {
     }
 
     public struct UpdateFunctionConfigurationRequest: AWSEncodableShape {
+        /// The accelerator resource settings for a Lambda execution environment.
+        public let acceleratorConfig: AcceleratorConfig?
         /// Configuration for the capacity provider that manages compute resources for Lambda functions.
         public let capacityProviderConfig: CapacityProviderConfig?
         /// A dead-letter queue configuration that specifies the queue or topic where Lambda sends asynchronous events when they fail processing. For more information, see Dead-letter queues.
@@ -9235,7 +9880,7 @@ extension Lambda {
         public let durableConfig: DurableConfig?
         /// Environment variables that are accessible from function code during execution.
         public let environment: Environment?
-        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For more information, see Configuring ephemeral storage (console).
+        /// The size of the function's /tmp directory in MB. The default value is 512, but can be any whole number between 512 and 10,240 MB. For functions that use AcceleratorConfig, the maximum is 32,768 MB. For more information, see Configuring ephemeral storage (console).
         public let ephemeralStorage: EphemeralStorage?
         /// Connection settings for an Amazon EFS file system or an Amazon S3 Files file system.
         public let fileSystemConfigs: [FileSystemConfig]?
@@ -9259,9 +9904,11 @@ extension Lambda {
         public let role: String?
         /// The identifier of the function's  runtime. Runtime is required if the deployment package is a .zip file archive. Specifying a runtime results in an error if you're deploying a function using a container image. The following list includes deprecated runtimes. Lambda blocks creating new functions and updating existing functions shortly after each runtime is deprecated. For more information, see Runtime use after deprecation. For a list of all currently supported runtimes, see Supported runtimes.
         public let runtime: Runtime?
+        /// The customer-managed runtime configuration for your function. Specifies the customer-managed runtime and the runtime alias that your function uses.
+        public let runtimeConfig: FunctionRuntimeConfig?
         /// The function's SnapStart setting.
         public let snapStart: SnapStart?
-        /// The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 900 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
+        /// The amount of time (in seconds) that Lambda allows a function to run before stopping it. The default is 3 seconds, and the maximum allowed value is 1,800 seconds. For functions using Lambda Managed Instances, asynchronous invocations and event source mapping invocations (except Amazon MQ and Amazon DocumentDB) support a maximum allowed value of 5,400 seconds (90 minutes). For more information, see Lambda execution environment.
         public let timeout: Int?
         /// Set Mode to Active to sample and trace a subset of incoming requests with X-Ray.
         public let tracingConfig: TracingConfig?
@@ -9269,7 +9916,8 @@ extension Lambda {
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(capacityProviderConfig: CapacityProviderConfig? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: Environment? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionName: String, handler: String? = nil, imageConfig: ImageConfig? = nil, kmsKeyArn: String? = nil, layers: [String]? = nil, loggingConfig: LoggingConfig? = nil, memorySize: Int? = nil, revisionId: String? = nil, role: String? = nil, runtime: Runtime? = nil, snapStart: SnapStart? = nil, timeout: Int? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(acceleratorConfig: AcceleratorConfig? = nil, capacityProviderConfig: CapacityProviderConfig? = nil, deadLetterConfig: DeadLetterConfig? = nil, description: String? = nil, durableConfig: DurableConfig? = nil, environment: Environment? = nil, ephemeralStorage: EphemeralStorage? = nil, fileSystemConfigs: [FileSystemConfig]? = nil, functionName: String, handler: String? = nil, imageConfig: ImageConfig? = nil, kmsKeyArn: String? = nil, layers: [String]? = nil, loggingConfig: LoggingConfig? = nil, memorySize: Int? = nil, revisionId: String? = nil, role: String? = nil, runtime: Runtime? = nil, runtimeConfig: FunctionRuntimeConfig? = nil, snapStart: SnapStart? = nil, timeout: Int? = nil, tracingConfig: TracingConfig? = nil, vpcConfig: VpcConfig? = nil) {
+            self.acceleratorConfig = acceleratorConfig
             self.capacityProviderConfig = capacityProviderConfig
             self.deadLetterConfig = deadLetterConfig
             self.description = description
@@ -9287,6 +9935,7 @@ extension Lambda {
             self.revisionId = revisionId
             self.role = role
             self.runtime = runtime
+            self.runtimeConfig = runtimeConfig
             self.snapStart = snapStart
             self.timeout = timeout
             self.tracingConfig = tracingConfig
@@ -9296,6 +9945,7 @@ extension Lambda {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.acceleratorConfig, forKey: .acceleratorConfig)
             try container.encodeIfPresent(self.capacityProviderConfig, forKey: .capacityProviderConfig)
             try container.encodeIfPresent(self.deadLetterConfig, forKey: .deadLetterConfig)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -9313,6 +9963,7 @@ extension Lambda {
             try container.encodeIfPresent(self.revisionId, forKey: .revisionId)
             try container.encodeIfPresent(self.role, forKey: .role)
             try container.encodeIfPresent(self.runtime, forKey: .runtime)
+            try container.encodeIfPresent(self.runtimeConfig, forKey: .runtimeConfig)
             try container.encodeIfPresent(self.snapStart, forKey: .snapStart)
             try container.encodeIfPresent(self.timeout, forKey: .timeout)
             try container.encodeIfPresent(self.tracingConfig, forKey: .tracingConfig)
@@ -9348,12 +9999,14 @@ extension Lambda {
             try self.validate(self.memorySize, name: "memorySize", parent: name, min: 128)
             try self.validate(self.role, name: "role", parent: name, max: 10000)
             try self.validate(self.role, name: "role", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
+            try self.runtimeConfig?.validate(name: "\(name).runtimeConfig")
             try self.validate(self.timeout, name: "timeout", parent: name, max: 5400)
             try self.validate(self.timeout, name: "timeout", parent: name, min: 1)
             try self.vpcConfig?.validate(name: "\(name).vpcConfig")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case acceleratorConfig = "AcceleratorConfig"
             case capacityProviderConfig = "CapacityProviderConfig"
             case deadLetterConfig = "DeadLetterConfig"
             case description = "Description"
@@ -9370,6 +10023,7 @@ extension Lambda {
             case revisionId = "RevisionId"
             case role = "Role"
             case runtime = "Runtime"
+            case runtimeConfig = "RuntimeConfig"
             case snapStart = "SnapStart"
             case timeout = "Timeout"
             case tracingConfig = "TracingConfig"
@@ -9512,6 +10166,87 @@ extension Lambda {
             case functionUrl = "FunctionUrl"
             case invokeMode = "InvokeMode"
             case lastModifiedTime = "LastModifiedTime"
+        }
+    }
+
+    public struct UpdateLayerRequest: AWSEncodableShape {
+        /// A description of the layer. If you don't specify a description, Lambda keeps the current one. To remove the description, specify an empty string.
+        public let description: String?
+        /// The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
+        public let layerName: String
+
+        @inlinable
+        public init(description: String? = nil, layerName: String) {
+            self.description = description
+            self.layerName = layerName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.layerName, key: "LayerName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.layerName, name: "layerName", parent: name, max: 2048)
+            try self.validate(self.layerName, name: "layerName", parent: name, min: 1)
+            try self.validate(self.layerName, name: "layerName", parent: name, pattern: "^(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\\d{1}:\\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+        }
+    }
+
+    public struct UpdateLayerResponse: AWSDecodableShape {
+        /// The description of the layer.
+        public let description: String?
+        /// The date and time that the layer was last modified.
+        public let lastModified: String?
+        /// The status of the last update to the layer.
+        public let lastUpdateStatus: LastUpdateStatus?
+        /// The reason for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReason: String?
+        /// The reason code for the last update to the layer. You get this value only when LastUpdateStatus is Failed.
+        public let lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode?
+        /// The ARN of the layer.
+        public let layerArn: String?
+        /// The name of the layer.
+        public let layerName: String?
+        /// The current state of the layer. Possible values are Pending, Active, Failed, and Deleting.
+        public let state: LayerState?
+        /// The reason for the layer's current state. You get this value only when State is Failed.
+        public let stateReason: String?
+        /// The reason code for the layer's current state. You get this value only when State is Failed.
+        public let stateReasonCode: LayerStateReasonCode?
+
+        @inlinable
+        public init(description: String? = nil, lastModified: String? = nil, lastUpdateStatus: LastUpdateStatus? = nil, lastUpdateStatusReason: String? = nil, lastUpdateStatusReasonCode: LayerLastUpdateStatusReasonCode? = nil, layerArn: String? = nil, layerName: String? = nil, state: LayerState? = nil, stateReason: String? = nil, stateReasonCode: LayerStateReasonCode? = nil) {
+            self.description = description
+            self.lastModified = lastModified
+            self.lastUpdateStatus = lastUpdateStatus
+            self.lastUpdateStatusReason = lastUpdateStatusReason
+            self.lastUpdateStatusReasonCode = lastUpdateStatusReasonCode
+            self.layerArn = layerArn
+            self.layerName = layerName
+            self.state = state
+            self.stateReason = stateReason
+            self.stateReasonCode = stateReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case lastModified = "LastModified"
+            case lastUpdateStatus = "LastUpdateStatus"
+            case lastUpdateStatusReason = "LastUpdateStatusReason"
+            case lastUpdateStatusReasonCode = "LastUpdateStatusReasonCode"
+            case layerArn = "LayerArn"
+            case layerName = "LayerName"
+            case state = "State"
+            case stateReason = "StateReason"
+            case stateReasonCode = "StateReasonCode"
         }
     }
 
@@ -9747,6 +10482,10 @@ public struct LambdaErrorType: AWSErrorType, Decodable {
         case resourceNotFoundException(Lambda.ResourceNotFoundException)
         /// The function is inactive and its VPC connection is no longer available. Wait for the VPC connection to reestablish and try again.
         case resourceNotReadyException(Lambda.ResourceNotReadyException)
+        /// The runtime alias for your function is no longer available. Update your function to use an available runtime alias.
+        case runtimeAliasDeletedException(Lambda.RuntimeAliasDeletedException)
+        /// The runtime version used by your function is no longer available. Update your function to use an available runtime version or runtime alias.
+        case runtimeVersionDeletedException(Lambda.RuntimeVersionDeletedException)
         /// The Lambda function couldn't make a network connection to the configured S3 Files access point.
         case s3FilesMountConnectivityException(Lambda.S3FilesMountConnectivityException)
         /// The Lambda function couldn't mount the configured S3 Files access point due to a permission or configuration issue.
@@ -9912,6 +10651,12 @@ public struct LambdaErrorType: AWSErrorType, Decodable {
         case "ResourceNotReadyException":
             let context = try singleValueContainer.decode(Lambda.ResourceNotReadyException.self)
             self.error = .resourceNotReadyException(context)
+        case "RuntimeAliasDeletedException":
+            let context = try singleValueContainer.decode(Lambda.RuntimeAliasDeletedException.self)
+            self.error = .runtimeAliasDeletedException(context)
+        case "RuntimeVersionDeletedException":
+            let context = try singleValueContainer.decode(Lambda.RuntimeVersionDeletedException.self)
+            self.error = .runtimeVersionDeletedException(context)
         case "S3FilesMountConnectivityException":
             let context = try singleValueContainer.decode(Lambda.S3FilesMountConnectivityException.self)
             self.error = .s3FilesMountConnectivityException(context)
@@ -10004,6 +10749,8 @@ public struct LambdaErrorType: AWSErrorType, Decodable {
         case .resourceInUseException: "ResourceInUseException"
         case .resourceNotFoundException: "ResourceNotFoundException"
         case .resourceNotReadyException: "ResourceNotReadyException"
+        case .runtimeAliasDeletedException: "RuntimeAliasDeletedException"
+        case .runtimeVersionDeletedException: "RuntimeVersionDeletedException"
         case .s3FilesMountConnectivityException: "S3FilesMountConnectivityException"
         case .s3FilesMountFailureException: "S3FilesMountFailureException"
         case .s3FilesMountTimeoutException: "S3FilesMountTimeoutException"

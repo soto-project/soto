@@ -330,7 +330,7 @@ extension CodeArtifact {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The ID of the resource.
         public let resourceId: String?
         ///  The type of Amazon Web Services resource.
@@ -3915,7 +3915,7 @@ extension CodeArtifact {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The ID of the resource.
         public let resourceId: String?
         ///  The type of Amazon Web Services resource.
@@ -3955,7 +3955,7 @@ extension CodeArtifact {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The ID of the resource.
         public let resourceId: String?
         ///  The type of Amazon Web Services resource.
@@ -4055,7 +4055,7 @@ extension CodeArtifact {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         ///  The time period, in seconds, to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -4469,7 +4469,7 @@ extension CodeArtifact {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///
         public let reason: ValidationExceptionReason?
 

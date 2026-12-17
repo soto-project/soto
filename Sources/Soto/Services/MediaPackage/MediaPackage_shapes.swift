@@ -2167,7 +2167,7 @@ extension MediaPackage {
 /// Error enum for MediaPackage
 public struct MediaPackageErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The client is not authorized to access the requested resource.
         case forbiddenException = "ForbiddenException"
         /// An unexpected error occurred.

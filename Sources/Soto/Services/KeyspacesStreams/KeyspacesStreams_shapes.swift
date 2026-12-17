@@ -730,7 +730,7 @@ extension KeyspacesStreams {
 /// Error enum for KeyspacesStreams
 public struct KeyspacesStreamsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have sufficient access permissions to perform this operation.  This exception occurs when your IAM user or role lacks the required permissions to access the Amazon Keyspaces resource or perform the requested action. Check your IAM policies and ensure they grant the necessary permissions.
         case accessDeniedException = "AccessDeniedException"
         /// The Amazon Keyspaces service encountered an unexpected error while processing the request.  This internal server error is not related to your request parameters. Retry your request after a brief delay. If the issue persists, contact Amazon Web Services Support with details of your request to help identify and resolve the problem.

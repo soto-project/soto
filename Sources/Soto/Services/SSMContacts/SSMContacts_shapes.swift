@@ -241,7 +241,7 @@ extension SSMContacts {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// List of dependent entities containing information on relation type and resourceArns linked to the resource in use
         public let dependentEntities: [DependentEntity]?
         /// Identifier of the resource in use
@@ -1254,7 +1254,7 @@ extension SSMContacts {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried
         public let retryAfterSeconds: Int?
 
@@ -2161,7 +2161,7 @@ extension SSMContacts {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Hypothetical resource identifier that was not found
         public let resourceId: String
         /// Hypothetical resource type that was not found
@@ -2297,7 +2297,7 @@ extension SSMContacts {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service Quotas requirement to identify originating service
         public let quotaCode: String
         /// Identifier of the resource affected
@@ -2554,7 +2554,7 @@ extension SSMContacts {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Service Quotas requirement to identify originating service
         public let quotaCode: String?
         /// Advice to clients on when the call can be safely retried
@@ -2756,7 +2756,7 @@ extension SSMContacts {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that caused the error
         public let fields: [ValidationExceptionField]?
         /// Reason the request failed validation

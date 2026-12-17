@@ -5935,7 +5935,7 @@ extension WorkMail {
 /// Error enum for WorkMail
 public struct WorkMailErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The directory is already in use by another WorkMail organization in the same account and Region.
         case directoryInUseException = "DirectoryInUseException"
         /// The directory service doesn't recognize the credentials supplied by WorkMail.

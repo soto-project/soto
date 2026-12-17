@@ -378,6 +378,7 @@ public struct MediaLive: AWSService {
     ///   - inferenceSettings: Include this setting to include Elemental Inference features in this channel.
     ///   - inputAttachments: List of input attachments for channel.
     ///   - inputSpecification: Specification of network and file inputs for this channel
+    ///   - jpegXsInputSpecification: Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
     ///   - linkedChannelSettings: The linked channel settings for the channel.
     ///   - logLevel: The log level to write to CloudWatch Logs.
     ///   - maintenance: Maintenance settings for this channel.
@@ -400,6 +401,7 @@ public struct MediaLive: AWSService {
         inferenceSettings: InferenceSettings? = nil,
         inputAttachments: [InputAttachment]? = nil,
         inputSpecification: InputSpecification? = nil,
+        jpegXsInputSpecification: JpegXsInputSpecification? = nil,
         linkedChannelSettings: LinkedChannelSettings? = nil,
         logLevel: LogLevel? = nil,
         maintenance: MaintenanceCreateSettings? = nil,
@@ -422,6 +424,7 @@ public struct MediaLive: AWSService {
             inferenceSettings: inferenceSettings, 
             inputAttachments: inputAttachments, 
             inputSpecification: inputSpecification, 
+            jpegXsInputSpecification: jpegXsInputSpecification, 
             linkedChannelSettings: linkedChannelSettings, 
             logLevel: logLevel, 
             maintenance: maintenance, 
@@ -1568,7 +1571,7 @@ public struct MediaLive: AWSService {
         return try await self.deleteNode(input, logger: logger)
     }
 
-    /// Delete an expired reservation.
+    /// Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
     @Sendable
     @inlinable
     public func deleteReservation(_ input: DeleteReservationRequest, logger: Logger = .current) async throws -> DeleteReservationResponse {
@@ -1581,7 +1584,7 @@ public struct MediaLive: AWSService {
             logger: logger
         )
     }
-    /// Delete an expired reservation.
+    /// Delete an expired reservation, or cancel an active reservation during the calendar month (UTC) in which you purchased it. You can't cancel an active reservation that you purchased in an earlier month, including one that renewed automatically. You also can't cancel an active reservation during the last hour of the month, from 23:00 UTC on the last day of the month.
     ///
     /// Parameters:
     ///   - reservationId: Unique reservation ID, e.g. '1234567'
@@ -3767,6 +3770,7 @@ public struct MediaLive: AWSService {
     ///   - inferenceSettings: Include this setting to include Elemental Inference features in this channel.
     ///   - inputAttachments: 
     ///   - inputSpecification: Specification of network and file inputs for this channel
+    ///   - jpegXsInputSpecification: Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
     ///   - linkedChannelSettings: The linked channel settings for the channel.
     ///   - logLevel: The log level to write to CloudWatch Logs.
     ///   - maintenance: Maintenance settings for this channel.
@@ -3787,6 +3791,7 @@ public struct MediaLive: AWSService {
         inferenceSettings: InferenceSettings? = nil,
         inputAttachments: [InputAttachment]? = nil,
         inputSpecification: InputSpecification? = nil,
+        jpegXsInputSpecification: JpegXsInputSpecification? = nil,
         linkedChannelSettings: LinkedChannelSettings? = nil,
         logLevel: LogLevel? = nil,
         maintenance: MaintenanceUpdateSettings? = nil,
@@ -3807,6 +3812,7 @@ public struct MediaLive: AWSService {
             inferenceSettings: inferenceSettings, 
             inputAttachments: inputAttachments, 
             inputSpecification: inputSpecification, 
+            jpegXsInputSpecification: jpegXsInputSpecification, 
             linkedChannelSettings: linkedChannelSettings, 
             logLevel: logLevel, 
             maintenance: maintenance, 

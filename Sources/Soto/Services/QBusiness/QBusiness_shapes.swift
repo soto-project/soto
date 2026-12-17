@@ -2933,7 +2933,7 @@ extension QBusiness {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource affected.
         public let resourceId: String
         /// The type of the resource affected.
@@ -8554,7 +8554,7 @@ extension QBusiness {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource affected.
         public let resourceId: String
         /// The type of the resource affected.
@@ -8843,7 +8843,7 @@ extension QBusiness {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The identifier of the resource affected.
         public let resourceId: String
         /// The type of the resource affected.
@@ -10217,7 +10217,7 @@ extension QBusiness {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The input field(s) that failed validation.
         public let fields: [ValidationExceptionField]?
         /// The reason for the ValidationException.

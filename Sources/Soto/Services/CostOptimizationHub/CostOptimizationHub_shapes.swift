@@ -2264,7 +2264,7 @@ extension CostOptimizationHub {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
 
@@ -2575,7 +2575,7 @@ extension CostOptimizationHub {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that are invalid.
         public let fields: [ValidationExceptionDetail]?
         /// The reason for the validation exception.

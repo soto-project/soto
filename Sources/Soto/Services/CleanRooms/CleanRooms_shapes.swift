@@ -107,6 +107,7 @@ extension CleanRooms {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var pyspark10: Self { .init(rawValue: "PYSPARK_1_0") }
+        @inlinable public static var pyspark20: Self { .init(rawValue: "PYSPARK_2_0") }
         @inlinable public static var sql: Self { .init(rawValue: "SQL") }
     }
 
@@ -621,6 +622,7 @@ extension CleanRooms {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var job: Self { .init(rawValue: "JOB") }
         @inlinable public static var query: Self { .init(rawValue: "QUERY") }
     }
 
@@ -893,6 +895,18 @@ extension CleanRooms {
 
         @inlinable public static var categorical: Self { .init(rawValue: "CATEGORICAL") }
         @inlinable public static var numerical: Self { .init(rawValue: "NUMERICAL") }
+    }
+
+    public struct TableReferenceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var athena: Self { .init(rawValue: "ATHENA") }
+        @inlinable public static var databricks: Self { .init(rawValue: "DATABRICKS") }
+        @inlinable public static var glue: Self { .init(rawValue: "GLUE") }
+        @inlinable public static var snowflake: Self { .init(rawValue: "SNOWFLAKE") }
     }
 
     public struct TargetProtectedJobStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1235,6 +1249,86 @@ extension CleanRooms {
         }
     }
 
+    public enum IntermediateTableComputeConfiguration: AWSEncodableShape, Sendable {
+        /// Specifies the compute configuration for the PySpark job that populates the intermediate table.
+        case jobComputeConfiguration(ProtectedJobComputeConfiguration)
+        case queryComputeConfiguration(WorkerComputeConfiguration)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .jobComputeConfiguration(let value):
+                try container.encode(value, forKey: .jobComputeConfiguration)
+            case .queryComputeConfiguration(let value):
+                try container.encode(value, forKey: .queryComputeConfiguration)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .jobComputeConfiguration(let value):
+                try value.validate(name: "\(name).jobComputeConfiguration")
+            case .queryComputeConfiguration(let value):
+                try value.validate(name: "\(name).queryComputeConfiguration")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobComputeConfiguration = "jobComputeConfiguration"
+            case queryComputeConfiguration = "queryComputeConfiguration"
+        }
+    }
+
+    public enum PopulationAnalysisConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Specifies the PySpark job parameters for the population analysis. Use jobParameters instead of sqlParameters when you populate the intermediate table with results from a PySpark job.
+        case jobParameters(PopulationAnalysisJobParameters)
+        /// The SQL parameters for the population analysis, including the query string or analysis template ARN.
+        case sqlParameters(PopulationAnalysisSqlParameters)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .jobParameters:
+                let value = try container.decode(PopulationAnalysisJobParameters.self, forKey: .jobParameters)
+                self = .jobParameters(value)
+            case .sqlParameters:
+                let value = try container.decode(PopulationAnalysisSqlParameters.self, forKey: .sqlParameters)
+                self = .sqlParameters(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .jobParameters(let value):
+                try container.encode(value, forKey: .jobParameters)
+            case .sqlParameters(let value):
+                try container.encode(value, forKey: .sqlParameters)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .jobParameters(let value):
+                try value.validate(name: "\(name).jobParameters")
+            case .sqlParameters(let value):
+                try value.validate(name: "\(name).sqlParameters")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobParameters = "jobParameters"
+            case sqlParameters = "sqlParameters"
+        }
+    }
+
     public enum PrivacyBudget: AWSDecodableShape, Sendable {
         /// Access budget information associated with this privacy budget.
         case accessBudget(AccessBudget)
@@ -1391,6 +1485,8 @@ extension CleanRooms {
     }
 
     public enum ProtectedJobOutputConfigurationOutput: AWSDecodableShape, Sendable {
+        /// Specifies the intermediate table that the protected job populated, identified by its ID, Amazon Resource Name (ARN), and name. This field is present when the protected job was triggered by a PopulateIntermediateTable operation.
+        case intermediateTable(IntermediateTableOutputConfiguration)
         ///  The member output configuration for a protected job.
         case member(ProtectedJobMemberOutputConfigurationOutput)
         /// If present, the output for a protected job with an `S3` output type.
@@ -1406,6 +1502,9 @@ extension CleanRooms {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .intermediateTable:
+                let value = try container.decode(IntermediateTableOutputConfiguration.self, forKey: .intermediateTable)
+                self = .intermediateTable(value)
             case .member:
                 let value = try container.decode(ProtectedJobMemberOutputConfigurationOutput.self, forKey: .member)
                 self = .member(value)
@@ -1416,6 +1515,7 @@ extension CleanRooms {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case intermediateTable = "intermediateTable"
             case member = "member"
             case s3 = "s3"
         }
@@ -1616,6 +1716,8 @@ extension CleanRooms {
     public enum TableReference: AWSEncodableShape & AWSDecodableShape, Sendable {
         ///  If present, a reference to the Athena table referred to by this table reference.
         case athena(AthenaTableReference)
+        ///  If present, a reference to the Databricks table referred to by this table reference.
+        case databricks(DatabricksTableReference)
         /// If present, a reference to the Glue table referred to by this table reference.
         case glue(GlueTableReference)
         ///  If present, a reference to the Snowflake table referred to by this table reference.
@@ -1634,6 +1736,9 @@ extension CleanRooms {
             case .athena:
                 let value = try container.decode(AthenaTableReference.self, forKey: .athena)
                 self = .athena(value)
+            case .databricks:
+                let value = try container.decode(DatabricksTableReference.self, forKey: .databricks)
+                self = .databricks(value)
             case .glue:
                 let value = try container.decode(GlueTableReference.self, forKey: .glue)
                 self = .glue(value)
@@ -1648,6 +1753,8 @@ extension CleanRooms {
             switch self {
             case .athena(let value):
                 try container.encode(value, forKey: .athena)
+            case .databricks(let value):
+                try container.encode(value, forKey: .databricks)
             case .glue(let value):
                 try container.encode(value, forKey: .glue)
             case .snowflake(let value):
@@ -1659,6 +1766,8 @@ extension CleanRooms {
             switch self {
             case .athena(let value):
                 try value.validate(name: "\(name).athena")
+            case .databricks(let value):
+                try value.validate(name: "\(name).databricks")
             case .glue(let value):
                 try value.validate(name: "\(name).glue")
             case .snowflake(let value):
@@ -1668,6 +1777,7 @@ extension CleanRooms {
 
         private enum CodingKeys: String, CodingKey {
             case athena = "athena"
+            case databricks = "databricks"
             case glue = "glue"
             case snowflake = "snowflake"
         }
@@ -1799,7 +1909,7 @@ extension CleanRooms {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// A reason code for the exception.
         public let reason: AccessDeniedExceptionReason?
 
@@ -3964,11 +4074,13 @@ extension CleanRooms {
         public let selectedAnalysisMethods: [SelectedAnalysisMethod]?
         /// The table that this configured table represents.
         public let tableReference: TableReference
+        /// Type of the Configured Table DataSource, example: Glue, Snowflake, Athena, Databricks
+        public let tableType: TableReferenceType?
         /// The time the configured table was last updated
         public let updateTime: Date
 
         @inlinable
-        public init(allowedColumns: [String], analysisMethod: AnalysisMethod, analysisRuleTypes: [ConfiguredTableAnalysisRuleType], arn: String, createTime: Date, description: String? = nil, id: String, name: String, selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil, tableReference: TableReference, updateTime: Date) {
+        public init(allowedColumns: [String], analysisMethod: AnalysisMethod, analysisRuleTypes: [ConfiguredTableAnalysisRuleType], arn: String, createTime: Date, description: String? = nil, id: String, name: String, selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil, tableReference: TableReference, tableType: TableReferenceType? = nil, updateTime: Date) {
             self.allowedColumns = allowedColumns
             self.analysisMethod = analysisMethod
             self.analysisRuleTypes = analysisRuleTypes
@@ -3979,6 +4091,7 @@ extension CleanRooms {
             self.name = name
             self.selectedAnalysisMethods = selectedAnalysisMethods
             self.tableReference = tableReference
+            self.tableType = tableType
             self.updateTime = updateTime
         }
 
@@ -3993,6 +4106,7 @@ extension CleanRooms {
             case name = "name"
             case selectedAnalysisMethods = "selectedAnalysisMethods"
             case tableReference = "tableReference"
+            case tableType = "tableType"
             case updateTime = "updateTime"
         }
     }
@@ -4299,11 +4413,13 @@ extension CleanRooms {
         public let name: String
         ///  The selected analysis methods for the configured table summary.
         public let selectedAnalysisMethods: [SelectedAnalysisMethod]?
+        /// Type of the Configured Table DataSource, example: Glue, Snowflake, Athena, Databricks
+        public let tableType: TableReferenceType?
         /// The time the configured table was last updated.
         public let updateTime: Date
 
         @inlinable
-        public init(analysisMethod: AnalysisMethod, analysisRuleTypes: [ConfiguredTableAnalysisRuleType], arn: String, createTime: Date, id: String, name: String, selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil, updateTime: Date) {
+        public init(analysisMethod: AnalysisMethod, analysisRuleTypes: [ConfiguredTableAnalysisRuleType], arn: String, createTime: Date, id: String, name: String, selectedAnalysisMethods: [SelectedAnalysisMethod]? = nil, tableType: TableReferenceType? = nil, updateTime: Date) {
             self.analysisMethod = analysisMethod
             self.analysisRuleTypes = analysisRuleTypes
             self.arn = arn
@@ -4311,6 +4427,7 @@ extension CleanRooms {
             self.id = id
             self.name = name
             self.selectedAnalysisMethods = selectedAnalysisMethods
+            self.tableType = tableType
             self.updateTime = updateTime
         }
 
@@ -4322,11 +4439,12 @@ extension CleanRooms {
             case id = "id"
             case name = "name"
             case selectedAnalysisMethods = "selectedAnalysisMethods"
+            case tableType = "tableType"
             case updateTime = "updateTime"
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// A reason code for the exception.
         public let reason: ConflictExceptionReason?
         /// The ID of the conflicting resource.
@@ -5520,6 +5638,72 @@ extension CleanRooms {
             case allowDuplicates = "allowDuplicates"
             case allowJoinsOnColumnsWithDifferentNames = "allowJoinsOnColumnsWithDifferentNames"
             case preserveNulls = "preserveNulls"
+        }
+    }
+
+    public struct DatabricksDeltaSharingConnection: AWSEncodableShape & AWSDecodableShape {
+        /// The base URL of a Delta Sharing server that hosts shared datasets.
+        public let deltaShareEndpoint: String
+        /// Name of the Share used for OpenSharing (Delta Sharing) the Databricks Table.
+        public let shareName: String
+
+        @inlinable
+        public init(deltaShareEndpoint: String, shareName: String) {
+            self.deltaShareEndpoint = deltaShareEndpoint
+            self.shareName = shareName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.deltaShareEndpoint, name: "deltaShareEndpoint", parent: name, max: 1024)
+            try self.validate(self.deltaShareEndpoint, name: "deltaShareEndpoint", parent: name, min: 10)
+            try self.validate(self.deltaShareEndpoint, name: "deltaShareEndpoint", parent: name, pattern: "^https://(?:[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/api/2\\.0/delta-sharing|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\\.opensharing\\.[a-z0-9-]+\\.cloud\\.databricks\\.com/api/2\\.0/opensharing)/metastores/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/recipients/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.shareName, name: "shareName", parent: name, max: 255)
+            try self.validate(self.shareName, name: "shareName", parent: name, min: 1)
+            try self.validate(self.shareName, name: "shareName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deltaShareEndpoint = "deltaShareEndpoint"
+            case shareName = "shareName"
+        }
+    }
+
+    public struct DatabricksTableReference: AWSEncodableShape & AWSDecodableShape {
+        /// Type of the connector to be used for connecting to Databricks. Supported connector: Delta Sharing
+        public let connectionType: DatabricksConnectionType
+        /// Name of the Schema within Databricks.
+        public let schemaName: String
+        /// Name of the Table within Databricks.
+        public let tableName: String
+        /// URL for the Databricks Workspace.
+        public let workspaceUrl: String
+
+        @inlinable
+        public init(connectionType: DatabricksConnectionType, schemaName: String, tableName: String, workspaceUrl: String) {
+            self.connectionType = connectionType
+            self.schemaName = schemaName
+            self.tableName = tableName
+            self.workspaceUrl = workspaceUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.connectionType.validate(name: "\(name).connectionType")
+            try self.validate(self.schemaName, name: "schemaName", parent: name, max: 255)
+            try self.validate(self.schemaName, name: "schemaName", parent: name, min: 1)
+            try self.validate(self.schemaName, name: "schemaName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$")
+            try self.validate(self.tableName, name: "tableName", parent: name, max: 255)
+            try self.validate(self.tableName, name: "tableName", parent: name, min: 1)
+            try self.validate(self.tableName, name: "tableName", parent: name, pattern: "^[\\p{L}\\p{M}\\p{N}\\p{Pc}\\p{Pd}]+$")
+            try self.validate(self.workspaceUrl, name: "workspaceUrl", parent: name, max: 256)
+            try self.validate(self.workspaceUrl, name: "workspaceUrl", parent: name, min: 10)
+            try self.validate(self.workspaceUrl, name: "workspaceUrl", parent: name, pattern: "^https://[a-zA-Z0-9.-]+\\.cloud\\.databricks\\.com/?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectionType = "connectionType"
+            case schemaName = "schemaName"
+            case tableName = "tableName"
+            case workspaceUrl = "workspaceUrl"
         }
     }
 
@@ -10426,6 +10610,25 @@ extension CleanRooms {
         }
     }
 
+    public struct PopulationAnalysisJobParameters: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies the ARN of the PySpark analysis template that populates the intermediate table. Provide this ARN in jobParameters when you populate the intermediate table with results from a PySpark job.
+        public let analysisTemplateArn: String
+
+        @inlinable
+        public init(analysisTemplateArn: String) {
+            self.analysisTemplateArn = analysisTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisTemplateArn, name: "analysisTemplateArn", parent: name, max: 200)
+            try self.validate(self.analysisTemplateArn, name: "analysisTemplateArn", parent: name, pattern: "^arn:aws[-a-z]*:cleanrooms:[\\w]{2}-[\\w]{4,9}-[\\d]:[\\d]{12}:membership/[\\d\\w-]+/analysistemplate/[\\d\\w-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisTemplateArn = "analysisTemplateArn"
+        }
+    }
+
     public struct PopulationAnalysisSqlParameters: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the analysis template to use for populating the intermediate table.
         public let analysisTemplateArn: String?
@@ -10721,20 +10924,24 @@ extension CleanRooms {
     }
 
     public struct ProtectedJobError: AWSDecodableShape {
-        ///  The error code for the protected job.
+        /// A code that identifies the category of the failure. Valid values are:    MALFORMED_SCRIPT – The job script or its execution environment is not valid (code, imports, entry point, virtual environment, or dependencies).    RESOURCE_NOT_FOUND – A referenced resource doesn't exist.    INVALID_RESOURCE – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.    RESOURCE_ACCESS_DENIED – A required permission is missing for a data source or resource.    INSUFFICIENT_COMPUTE – The job exceeded the available compute (memory, disk, or time).    TRANSIENT_ERROR – A temporary condition caused the failure, such as throttling or a network interruption.    INTERNAL_ERROR – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.    UNKNOWN_ERROR – The failure couldn't be classified.   For more information about error codes, see https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html in the Clean Rooms User Guide.
         public let code: String
-        ///  The message for the protected job error.
+        /// A description of why the protected job failed.
         public let message: String
+        /// Contains information about whether running the same protected job again might succeed.
+        public let retry: RetryInfo?
 
         @inlinable
-        public init(code: String, message: String) {
+        public init(code: String, message: String, retry: RetryInfo? = nil) {
             self.code = code
             self.message = message
+            self.retry = retry
         }
 
         private enum CodingKeys: String, CodingKey {
             case code = "code"
             case message = "message"
+            case retry = "retry"
         }
     }
 
@@ -10884,11 +11091,14 @@ extension CleanRooms {
         public let bucket: String
         /// The S3 prefix to unload the protected job results.
         public let keyPrefix: String?
+        /// The file format of the protected job results. If you don't specify a format, results are written as CSV.
+        public let resultFormat: ResultFormat?
 
         @inlinable
-        public init(bucket: String, keyPrefix: String? = nil) {
+        public init(bucket: String, keyPrefix: String? = nil, resultFormat: ResultFormat? = nil) {
             self.bucket = bucket
             self.keyPrefix = keyPrefix
+            self.resultFormat = resultFormat
         }
 
         public func validate(name: String) throws {
@@ -10899,6 +11109,7 @@ extension CleanRooms {
         private enum CodingKeys: String, CodingKey {
             case bucket = "bucket"
             case keyPrefix = "keyPrefix"
+            case resultFormat = "resultFormat"
         }
     }
 
@@ -10957,6 +11168,8 @@ extension CleanRooms {
         public let createTime: Date
         ///  The ID of the protected job.
         public let id: String
+        /// The intermediate table that the protected job populated. This field is present when the protected job was triggered by a PopulateIntermediateTable operation.
+        public let intermediateTableConfiguration: IntermediateTableOutputConfiguration?
         /// The account ID of the member that pays for the job compute costs.
         public let jobComputePayerAccountId: String?
         /// The unique ARN for the membership that initiated the protected job.
@@ -10969,9 +11182,10 @@ extension CleanRooms {
         public let status: ProtectedJobStatus
 
         @inlinable
-        public init(createTime: Date, id: String, jobComputePayerAccountId: String? = nil, membershipArn: String, membershipId: String, receiverConfigurations: [ProtectedJobReceiverConfiguration], status: ProtectedJobStatus) {
+        public init(createTime: Date, id: String, intermediateTableConfiguration: IntermediateTableOutputConfiguration? = nil, jobComputePayerAccountId: String? = nil, membershipArn: String, membershipId: String, receiverConfigurations: [ProtectedJobReceiverConfiguration], status: ProtectedJobStatus) {
             self.createTime = createTime
             self.id = id
+            self.intermediateTableConfiguration = intermediateTableConfiguration
             self.jobComputePayerAccountId = jobComputePayerAccountId
             self.membershipArn = membershipArn
             self.membershipId = membershipId
@@ -10982,6 +11196,7 @@ extension CleanRooms {
         private enum CodingKeys: String, CodingKey {
             case createTime = "createTime"
             case id = "id"
+            case intermediateTableConfiguration = "intermediateTableConfiguration"
             case jobComputePayerAccountId = "jobComputePayerAccountId"
             case membershipArn = "membershipArn"
             case membershipId = "membershipId"
@@ -11116,20 +11331,24 @@ extension CleanRooms {
     }
 
     public struct ProtectedQueryError: AWSDecodableShape {
-        /// An error code for the error.
+        /// A code that identifies the category of the failure. Valid values are:    MALFORMED_QUERY – The query is not valid (syntax, semantics, columns, or an unsupported operation).    RESOURCE_NOT_FOUND – A referenced resource doesn't exist.    INVALID_RESOURCE – A referenced resource exists, but you can't use it because its configuration, state, or data is not valid.    RESOURCE_ACCESS_DENIED – A required permission is missing for a data source or resource.    INSUFFICIENT_COMPUTE – The query exceeded the available compute (memory, disk, or time).    TRANSIENT_ERROR – A temporary condition caused the failure, such as throttling or a network interruption.    INTERNAL_ERROR – Clean Rooms encountered an unexpected error. If the error persists, contact AWS Support.    UNKNOWN_ERROR – The failure couldn't be classified.   For more information about error codes, see https://docs.aws.amazon.com/clean-rooms/latest/userguide/error-codes.html in the Clean Rooms User Guide.
         public let code: String
-        /// A description of why the query failed.
+        /// A description of why the protected query failed.
         public let message: String
+        /// Contains information about whether running the same protected query again might succeed.
+        public let retry: RetryInfo?
 
         @inlinable
-        public init(code: String, message: String) {
+        public init(code: String, message: String, retry: RetryInfo? = nil) {
             self.code = code
             self.message = message
+            self.retry = retry
         }
 
         private enum CodingKeys: String, CodingKey {
             case code = "code"
             case message = "message"
+            case retry = "retry"
         }
     }
 
@@ -11383,7 +11602,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The Id of the missing resource.
         public let resourceId: String
         /// The type of the missing resource.
@@ -11398,6 +11617,20 @@ extension CleanRooms {
         private enum CodingKeys: String, CodingKey {
             case resourceId = "resourceId"
             case resourceType = "resourceType"
+        }
+    }
+
+    public struct RetryInfo: AWSDecodableShape {
+        /// Specifies whether running the same request again might succeed. true means that the failure was transient. false means that running the same request again is not expected to succeed.
+        public let retryable: Bool?
+
+        @inlinable
+        public init(retryable: Bool? = nil) {
+            self.retryable = retryable
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case retryable = "retryable"
         }
     }
 
@@ -11618,7 +11851,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The name of the quota.
         public let quotaName: String
         /// The value of the quota.
@@ -12989,7 +13222,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Validation errors for specific input parameters.
         public let fieldList: [ValidationExceptionField]?
         /// A reason code for the exception.
@@ -13161,6 +13394,24 @@ extension CleanRooms {
         }
     }
 
+    public struct DatabricksConnectionType: AWSEncodableShape & AWSDecodableShape {
+        /// Details about Connector for Databricks
+        public let deltaSharing: DatabricksDeltaSharingConnection?
+
+        @inlinable
+        public init(deltaSharing: DatabricksDeltaSharingConnection? = nil) {
+            self.deltaSharing = deltaSharing
+        }
+
+        public func validate(name: String) throws {
+            try self.deltaSharing?.validate(name: "\(name).deltaSharing")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deltaSharing = "deltaSharing"
+        }
+    }
+
     public struct IntermediateTableAnalysisRulePolicy: AWSEncodableShape & AWSDecodableShape {
         /// The version 1 policy for the analysis rule.
         public let v1: IntermediateTableAnalysisRulePolicyV1?
@@ -13197,23 +13448,6 @@ extension CleanRooms {
         }
     }
 
-    public struct IntermediateTableComputeConfiguration: AWSEncodableShape {
-        public let queryComputeConfiguration: WorkerComputeConfiguration?
-
-        @inlinable
-        public init(queryComputeConfiguration: WorkerComputeConfiguration? = nil) {
-            self.queryComputeConfiguration = queryComputeConfiguration
-        }
-
-        public func validate(name: String) throws {
-            try self.queryComputeConfiguration?.validate(name: "\(name).queryComputeConfiguration")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case queryComputeConfiguration = "queryComputeConfiguration"
-        }
-    }
-
     public struct MembershipProtectedJobOutputConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Contains the configuration to write the job results to S3.
         public let s3: ProtectedJobS3OutputConfigurationInput?
@@ -13246,24 +13480,6 @@ extension CleanRooms {
 
         private enum CodingKeys: String, CodingKey {
             case s3 = "s3"
-        }
-    }
-
-    public struct PopulationAnalysisConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// The SQL parameters for the population analysis, including the query string or analysis template ARN.
-        public let sqlParameters: PopulationAnalysisSqlParameters?
-
-        @inlinable
-        public init(sqlParameters: PopulationAnalysisSqlParameters? = nil) {
-            self.sqlParameters = sqlParameters
-        }
-
-        public func validate(name: String) throws {
-            try self.sqlParameters?.validate(name: "\(name).sqlParameters")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case sqlParameters = "sqlParameters"
         }
     }
 

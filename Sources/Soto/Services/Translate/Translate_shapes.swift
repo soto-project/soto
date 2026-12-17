@@ -331,7 +331,7 @@ extension Translate {
         }
     }
 
-    public struct DetectedLanguageLowConfidenceException: AWSErrorShape {
+    public struct DetectedLanguageLowConfidenceException: AWSDecodableShape {
         /// The language code of the auto-detected language from Amazon Comprehend.
         public let detectedLanguageCode: String?
 
@@ -1397,7 +1397,7 @@ extension Translate {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let resourceArn: String?
 
         @inlinable
@@ -1593,7 +1593,7 @@ extension Translate {
         }
     }
 
-    public struct UnsupportedDisplayLanguageCodeException: AWSErrorShape {
+    public struct UnsupportedDisplayLanguageCodeException: AWSDecodableShape {
         /// Language code passed in with the request.
         public let displayLanguageCode: String?
 
@@ -1607,7 +1607,7 @@ extension Translate {
         }
     }
 
-    public struct UnsupportedLanguagePairException: AWSErrorShape {
+    public struct UnsupportedLanguagePairException: AWSDecodableShape {
         /// The language code for the language of the input text.
         public let sourceLanguageCode: String?
         /// The language code for the language of the translated text.

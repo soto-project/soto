@@ -461,7 +461,7 @@ extension ApplicationCostProfiler {
 /// Error enum for ApplicationCostProfiler
 public struct ApplicationCostProfilerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have permission to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// An internal server error occurred. Retry your request.

@@ -743,7 +743,7 @@ extension Billingconductor {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Reason for the inconsistent state.
         public let reason: ConflictExceptionReason?
         /// Identifier of the resource in use.
@@ -1787,7 +1787,7 @@ extension Billingconductor {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Number of seconds you can retry after the call.
         public let retryAfterSeconds: Int?
 
@@ -2900,7 +2900,7 @@ extension Billingconductor {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Resource identifier that was not found.
         public let resourceId: String
         /// Resource type that was not found.
@@ -2918,7 +2918,7 @@ extension Billingconductor {
         }
     }
 
-    public struct ServiceLimitExceededException: AWSErrorShape {
+    public struct ServiceLimitExceededException: AWSDecodableShape {
         /// The unique code identifier of the service limit that is being exceeded.
         public let limitCode: String
         /// Identifier of the resource affected.
@@ -3008,7 +3008,7 @@ extension Billingconductor {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Number of seconds you can safely retry after the call.
         public let retryAfterSeconds: Int?
 
@@ -3608,7 +3608,7 @@ extension Billingconductor {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that caused the error, if applicable.
         public let fields: [ValidationExceptionField]?
         /// The reason the request's validation failed.

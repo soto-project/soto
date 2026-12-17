@@ -2348,7 +2348,7 @@ extension SsmSap {
 /// Error enum for SsmSap
 public struct SsmSapErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// A conflict has occurred.
         case conflictException = "ConflictException"
         /// An internal error has occurred.

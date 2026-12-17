@@ -72,7 +72,7 @@ extension AppConfigData {
 
     // MARK: Shapes
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// Details describing why the request was invalid.
         public let details: BadRequestDetails?
         /// Code indicating the reason the request was invalid.
@@ -161,7 +161,7 @@ extension AppConfigData {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// A map indicating which parameters in the request reference the resource that was not found.
         public let referencedBy: [String: String]?
         /// The type of resource that was not found.

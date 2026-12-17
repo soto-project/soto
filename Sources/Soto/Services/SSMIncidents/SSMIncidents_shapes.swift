@@ -626,7 +626,7 @@ extension SSMIncidents {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the requested resource
         public let resourceIdentifier: String?
         /// The resource type
@@ -2084,7 +2084,7 @@ extension SSMIncidents {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier for the requested resource
         public let resourceIdentifier: String?
         /// The resource type
@@ -2146,7 +2146,7 @@ extension SSMIncidents {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Originating quota code
         public let quotaCode: String
         /// The identifier for the requested resource
@@ -2320,7 +2320,7 @@ extension SSMIncidents {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Originating quota code
         public let quotaCode: String
         /// Originating service code

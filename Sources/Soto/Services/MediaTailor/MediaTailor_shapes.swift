@@ -68,6 +68,7 @@ extension MediaTailor {
 
         @inlinable public static var adMarkerFound: Self { .init(rawValue: "AD_MARKER_FOUND") }
         @inlinable public static var beaconFired: Self { .init(rawValue: "BEACON_FIRED") }
+        @inlinable public static var beaconReceived: Self { .init(rawValue: "BEACON_RECEIVED") }
         @inlinable public static var emptyVastResponse: Self { .init(rawValue: "EMPTY_VAST_RESPONSE") }
         @inlinable public static var emptyVmapResponse: Self { .init(rawValue: "EMPTY_VMAP_RESPONSE") }
         @inlinable public static var errorAdsInvalidResponse: Self { .init(rawValue: "ERROR_ADS_INVALID_RESPONSE") }
@@ -155,6 +156,18 @@ extension MediaTailor {
         @inlinable public static var europe: Self { .init(rawValue: "EUROPE") }
     }
 
+    public struct BeaconEventType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var mute: Self { .init(rawValue: "MUTE") }
+        @inlinable public static var pause: Self { .init(rawValue: "PAUSE") }
+        @inlinable public static var skip: Self { .init(rawValue: "SKIP") }
+        @inlinable public static var unmute: Self { .init(rawValue: "UNMUTE") }
+    }
+
     public struct ChannelState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -163,6 +176,19 @@ extension MediaTailor {
 
         @inlinable public static var running: Self { .init(rawValue: "RUNNING") }
         @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+    }
+
+    public struct ClientSideBeaconingMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Tracking response returned unmodified.
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        /// EMT beacon URLs added alongside the ad server's. Effective default when
+        /// BeaconingConfiguration is absent.
+        @inlinable public static var insights: Self { .init(rawValue: "INSIGHTS") }
     }
 
     public struct CompressionMethod: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -182,6 +208,7 @@ extension MediaTailor {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var postAdsResponse: Self { .init(rawValue: "POST_ADS_RESPONSE") }
+        @inlinable public static var postOriginResponse: Self { .init(rawValue: "POST_ORIGIN_RESPONSE") }
         @inlinable public static var preAdsRequest: Self { .init(rawValue: "PRE_ADS_REQUEST") }
         @inlinable public static var preManifestInsertion: Self { .init(rawValue: "PRE_MANIFEST_INSERTION") }
         @inlinable public static var preSessionInitialization: Self { .init(rawValue: "PRE_SESSION_INITIALIZATION") }
@@ -206,9 +233,20 @@ extension MediaTailor {
         @inlinable public static var awsServiceRequest: Self { .init(rawValue: "AWS_SERVICE_REQUEST") }
         @inlinable public static var concurrentExecutor: Self { .init(rawValue: "CONCURRENT_EXECUTOR") }
         @inlinable public static var customOutput: Self { .init(rawValue: "CUSTOM_OUTPUT") }
+        @inlinable public static var hlsTagProcessor: Self { .init(rawValue: "HLS_TAG_PROCESSOR") }
         @inlinable public static var httpRequest: Self { .init(rawValue: "HTTP_REQUEST") }
         @inlinable public static var sequentialExecutor: Self { .init(rawValue: "SEQUENTIAL_EXECUTOR") }
         @inlinable public static var vastRequest: Self { .init(rawValue: "VAST_REQUEST") }
+    }
+
+    public struct HlsTagName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The EXT-X-DATERANGE tag in an HLS media playlist.
+        @inlinable public static var extXDaterange: Self { .init(rawValue: "EXT-X-DATERANGE") }
     }
 
     public struct InsertionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -282,6 +320,8 @@ extension MediaTailor {
         @inlinable public static var noMediaPlaylist: Self { .init(rawValue: "NO_MEDIA_PLAYLIST") }
         @inlinable public static var originManifest: Self { .init(rawValue: "ORIGIN_MANIFEST") }
         @inlinable public static var parsingError: Self { .init(rawValue: "PARSING_ERROR") }
+        @inlinable public static var postOriginResponseFunctionError: Self { .init(rawValue: "POST_ORIGIN_RESPONSE_FUNCTION_ERROR") }
+        @inlinable public static var postOriginResponseHookError: Self { .init(rawValue: "POST_ORIGIN_RESPONSE_HOOK_ERROR") }
         @inlinable public static var preSessionInitFunctionError: Self { .init(rawValue: "PRE_SESSION_INIT_FUNCTION_ERROR") }
         @inlinable public static var preSessionInitHookError: Self { .init(rawValue: "PRE_SESSION_INIT_HOOK_ERROR") }
         @inlinable public static var scte35ParsingError: Self { .init(rawValue: "SCTE35_PARSING_ERROR") }
@@ -299,6 +339,8 @@ extension MediaTailor {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var postOriginResponseFunctionCompleted: Self { .init(rawValue: "POST_ORIGIN_RESPONSE_FUNCTION_COMPLETED") }
+        @inlinable public static var postOriginResponseHookSummary: Self { .init(rawValue: "POST_ORIGIN_RESPONSE_HOOK_SUMMARY") }
         @inlinable public static var preSessionInitFunctionCompleted: Self { .init(rawValue: "PRE_SESSION_INIT_FUNCTION_COMPLETED") }
         @inlinable public static var preSessionInitHookSummary: Self { .init(rawValue: "PRE_SESSION_INIT_HOOK_SUMMARY") }
     }
@@ -688,20 +730,27 @@ extension MediaTailor {
         public let liveSourceName: String?
         /// The date and time that the alternateMedia is scheduled to start, in epoch milliseconds.
         public let scheduledStartTimeMillis: Int64?
+        /// The SCTE-35 marker configuration for this alternate media item. Configured independently of the parent program's markers.
+        public let scte35Markers: Scte35Markers?
         /// The name of the source location for alternateMedia.
         public let sourceLocationName: String?
         /// The name of the VOD source for alternateMedia.
         public let vodSourceName: String?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, clipRange: ClipRange? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, scheduledStartTimeMillis: Int64? = nil, sourceLocationName: String? = nil, vodSourceName: String? = nil) {
+        public init(adBreaks: [AdBreak]? = nil, clipRange: ClipRange? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, scheduledStartTimeMillis: Int64? = nil, scte35Markers: Scte35Markers? = nil, sourceLocationName: String? = nil, vodSourceName: String? = nil) {
             self.adBreaks = adBreaks
             self.clipRange = clipRange
             self.durationMillis = durationMillis
             self.liveSourceName = liveSourceName
             self.scheduledStartTimeMillis = scheduledStartTimeMillis
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.vodSourceName = vodSourceName
+        }
+
+        public func validate(name: String) throws {
+            try self.scte35Markers?.validate(name: "\(name).scte35Markers")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -710,6 +759,7 @@ extension MediaTailor {
             case durationMillis = "DurationMillis"
             case liveSourceName = "LiveSourceName"
             case scheduledStartTimeMillis = "ScheduledStartTimeMillis"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case vodSourceName = "VodSourceName"
         }
@@ -725,6 +775,12 @@ extension MediaTailor {
         public init(alternateMedia: [AlternateMedia]? = nil, audience: String? = nil) {
             self.alternateMedia = alternateMedia
             self.audience = audience
+        }
+
+        public func validate(name: String) throws {
+            try self.alternateMedia?.forEach {
+                try $0.validate(name: "\(name).alternateMedia[]")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -776,6 +832,8 @@ extension MediaTailor {
     public struct AwsServiceRequestConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// An expression that evaluates to the request body for the AWS service API call. The body must conform to the input format that the target service operation expects. Applies only when the target operation accepts a request body. The maximum size after evaluation is 64 KB.
         public let body: String?
+        /// The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the AWS service, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.
+        public let cache: HttpRequestCacheConfiguration?
         /// A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request to the AWS service. Use this to pass any headers required by the target service operation. You can include a maximum of 50 headers.
         public let headers: [String: String]?
         /// Specifies how the function sends the request to the target service. The value must match what the target service operation requires. Valid values:    GET – Retrieves data from the target service.    POST – Submits a request body to the target service.
@@ -794,8 +852,9 @@ extension MediaTailor {
         public let url: String
 
         @inlinable
-        public init(body: String? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, targetRegion: String, targetService: String, url: String) {
+        public init(body: String? = nil, cache: HttpRequestCacheConfiguration? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, targetRegion: String, targetService: String, url: String) {
             self.body = body
+            self.cache = cache
             self.headers = headers
             self.methodType = methodType
             self.output = output
@@ -807,6 +866,7 @@ extension MediaTailor {
         }
 
         public func validate(name: String) throws {
+            try self.cache?.validate(name: "\(name).cache")
             try self.validate(self.targetService, name: "targetService", parent: name, max: 63)
             try self.validate(self.targetService, name: "targetService", parent: name, min: 1)
             try self.validate(self.targetService, name: "targetService", parent: name, pattern: "^[a-z0-9-]+$")
@@ -814,6 +874,7 @@ extension MediaTailor {
 
         private enum CodingKeys: String, CodingKey {
             case body = "Body"
+            case cache = "Cache"
             case headers = "Headers"
             case methodType = "MethodType"
             case output = "Output"
@@ -822,6 +883,20 @@ extension MediaTailor {
             case targetRegion = "TargetRegion"
             case targetService = "TargetService"
             case url = "Url"
+        }
+    }
+
+    public struct BeaconingConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The beaconing settings for client-side reporting sessions. If you omit this object, MediaTailor uses INSIGHTS reporting mode.
+        public let clientSide: ClientSideBeaconingConfiguration?
+
+        @inlinable
+        public init(clientSide: ClientSideBeaconingConfiguration? = nil) {
+            self.clientSide = clientSide
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSide = "ClientSide"
         }
     }
 
@@ -918,6 +993,24 @@ extension MediaTailor {
             case playbackMode = "PlaybackMode"
             case tags = "tags"
             case tier = "Tier"
+        }
+    }
+
+    public struct ClientSideBeaconingConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The player operation events to report on, in addition to the ad progress events that MediaTailor always reports on. The default is an empty list. This parameter is valid only when ReportingMode is INSIGHTS. MediaTailor rejects the request if you specify a value while ReportingMode is DISABLED, or if you specify duplicate values.
+        public let additionalEventTypes: [BeaconEventType]?
+        /// Specifies whether MediaTailor includes its beacons in the ad tracking response. Valid values, which are case-sensitive:    INSIGHTS – MediaTailor includes its beacons in the ad tracking response.    DISABLED – MediaTailor doesn't include its beacons in the ad tracking response.   If you send a ClientSide object, this setting is required. If you omit BeaconingConfiguration or ClientSide entirely, MediaTailor uses INSIGHTS.  PutPlaybackConfiguration replaces the whole playback configuration. To keep beaconing off, include DISABLED in every subsequent write.
+        public let reportingMode: ClientSideBeaconingMode
+
+        @inlinable
+        public init(additionalEventTypes: [BeaconEventType]? = nil, reportingMode: ClientSideBeaconingMode) {
+            self.additionalEventTypes = additionalEventTypes
+            self.reportingMode = reportingMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalEventTypes = "AdditionalEventTypes"
+            case reportingMode = "ReportingMode"
         }
     }
 
@@ -1364,6 +1457,8 @@ extension MediaTailor {
         public let programName: String
         /// The schedule configuration settings.
         public let scheduleConfiguration: ScheduleConfiguration
+        /// The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify ProgramStartEndMarkers. To disable markers, omit Scte35Markers or include it without ProgramStartEndMarkers.
+        public let scte35Markers: Scte35Markers?
         /// The name of the source location.
         public let sourceLocationName: String
         /// The tags to assign to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
@@ -1372,13 +1467,14 @@ extension MediaTailor {
         public let vodSourceName: String?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String, liveSourceName: String? = nil, programName: String, scheduleConfiguration: ScheduleConfiguration, sourceLocationName: String, tags: [String: String]? = nil, vodSourceName: String? = nil) {
+        public init(adBreaks: [AdBreak]? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String, liveSourceName: String? = nil, programName: String, scheduleConfiguration: ScheduleConfiguration, scte35Markers: Scte35Markers? = nil, sourceLocationName: String, tags: [String: String]? = nil, vodSourceName: String? = nil) {
             self.adBreaks = adBreaks
             self.audienceMedia = audienceMedia
             self.channelName = channelName
             self.liveSourceName = liveSourceName
             self.programName = programName
             self.scheduleConfiguration = scheduleConfiguration
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.tags = tags
             self.vodSourceName = vodSourceName
@@ -1393,9 +1489,17 @@ extension MediaTailor {
             try container.encodeIfPresent(self.liveSourceName, forKey: .liveSourceName)
             request.encodePath(self.programName, key: "ProgramName")
             try container.encode(self.scheduleConfiguration, forKey: .scheduleConfiguration)
+            try container.encodeIfPresent(self.scte35Markers, forKey: .scte35Markers)
             try container.encode(self.sourceLocationName, forKey: .sourceLocationName)
             try container.encodeIfPresent(self.tags, forKey: .tags)
             try container.encodeIfPresent(self.vodSourceName, forKey: .vodSourceName)
+        }
+
+        public func validate(name: String) throws {
+            try self.audienceMedia?.forEach {
+                try $0.validate(name: "\(name).audienceMedia[]")
+            }
+            try self.scte35Markers?.validate(name: "\(name).scte35Markers")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1403,6 +1507,7 @@ extension MediaTailor {
             case audienceMedia = "AudienceMedia"
             case liveSourceName = "LiveSourceName"
             case scheduleConfiguration = "ScheduleConfiguration"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case tags = "tags"
             case vodSourceName = "VodSourceName"
@@ -1432,6 +1537,8 @@ extension MediaTailor {
         /// The scheduled start time for this Program.
         @OptionalCustomCoding<UnixEpochDateCoder>
         public var scheduledStartTime: Date?
+        /// The SCTE-35 marker configuration for the program, if configured.
+        public let scte35Markers: Scte35Markers?
         /// The name to assign to the source location for this program.
         public let sourceLocationName: String?
         /// The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
@@ -1440,7 +1547,7 @@ extension MediaTailor {
         public let vodSourceName: String?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
+        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, scte35Markers: Scte35Markers? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
             self.adBreaks = adBreaks
             self.arn = arn
             self.audienceMedia = audienceMedia
@@ -1451,6 +1558,7 @@ extension MediaTailor {
             self.liveSourceName = liveSourceName
             self.programName = programName
             self.scheduledStartTime = scheduledStartTime
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.tags = tags
             self.vodSourceName = vodSourceName
@@ -1467,6 +1575,7 @@ extension MediaTailor {
             case liveSourceName = "LiveSourceName"
             case programName = "ProgramName"
             case scheduledStartTime = "ScheduledStartTime"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case tags = "tags"
             case vodSourceName = "VodSourceName"
@@ -2143,6 +2252,8 @@ extension MediaTailor {
         /// The date and time that the program is scheduled to start in ISO 8601 format and Coordinated Universal Time (UTC). For example, the value 2021-03-27T17:48:16.751Z represents March 27, 2021 at 17:48:16.751 UTC.
         @OptionalCustomCoding<UnixEpochDateCoder>
         public var scheduledStartTime: Date?
+        /// The SCTE-35 marker configuration for the program, if configured.
+        public let scte35Markers: Scte35Markers?
         /// The source location name.
         public let sourceLocationName: String?
         /// The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
@@ -2151,7 +2262,7 @@ extension MediaTailor {
         public let vodSourceName: String?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
+        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, scte35Markers: Scte35Markers? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
             self.adBreaks = adBreaks
             self.arn = arn
             self.audienceMedia = audienceMedia
@@ -2162,6 +2273,7 @@ extension MediaTailor {
             self.liveSourceName = liveSourceName
             self.programName = programName
             self.scheduledStartTime = scheduledStartTime
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.tags = tags
             self.vodSourceName = vodSourceName
@@ -2178,6 +2290,7 @@ extension MediaTailor {
             case liveSourceName = "LiveSourceName"
             case programName = "ProgramName"
             case scheduledStartTime = "ScheduledStartTime"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case tags = "tags"
             case vodSourceName = "VodSourceName"
@@ -2331,6 +2444,8 @@ extension MediaTailor {
         public let functionId: String
         /// The type of the function.
         public let functionType: FunctionType
+        /// The configuration for an HLS_TAG_PROCESSOR function.
+        public let hlsTagProcessorConfiguration: HlsTagProcessorConfiguration?
         /// The configuration for an HTTP_REQUEST function.
         public let httpRequestConfiguration: HttpRequestConfiguration?
         /// The configuration for a SEQUENTIAL_EXECUTOR function.
@@ -2341,7 +2456,7 @@ extension MediaTailor {
         public let vastRequestConfiguration: VastRequestConfiguration?
 
         @inlinable
-        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
+        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, hlsTagProcessorConfiguration: HlsTagProcessorConfiguration? = nil, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
             self.arn = arn
             self.awsServiceRequestConfiguration = awsServiceRequestConfiguration
             self.concurrentExecutorConfiguration = concurrentExecutorConfiguration
@@ -2349,6 +2464,7 @@ extension MediaTailor {
             self.description = description
             self.functionId = functionId
             self.functionType = functionType
+            self.hlsTagProcessorConfiguration = hlsTagProcessorConfiguration
             self.httpRequestConfiguration = httpRequestConfiguration
             self.sequentialExecutorConfiguration = sequentialExecutorConfiguration
             self.tags = tags
@@ -2363,6 +2479,7 @@ extension MediaTailor {
             case description = "Description"
             case functionId = "FunctionId"
             case functionType = "FunctionType"
+            case hlsTagProcessorConfiguration = "HlsTagProcessorConfiguration"
             case httpRequestConfiguration = "HttpRequestConfiguration"
             case sequentialExecutorConfiguration = "SequentialExecutorConfiguration"
             case tags = "tags"
@@ -2514,6 +2631,8 @@ extension MediaTailor {
         public let functionId: String
         /// The type of the function.
         public let functionType: FunctionType
+        /// The configuration for an HLS_TAG_PROCESSOR function.
+        public let hlsTagProcessorConfiguration: HlsTagProcessorConfiguration?
         /// The configuration for an HTTP_REQUEST function.
         public let httpRequestConfiguration: HttpRequestConfiguration?
         /// The configuration for a SEQUENTIAL_EXECUTOR function.
@@ -2524,7 +2643,7 @@ extension MediaTailor {
         public let vastRequestConfiguration: VastRequestConfiguration?
 
         @inlinable
-        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
+        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, hlsTagProcessorConfiguration: HlsTagProcessorConfiguration? = nil, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
             self.arn = arn
             self.awsServiceRequestConfiguration = awsServiceRequestConfiguration
             self.concurrentExecutorConfiguration = concurrentExecutorConfiguration
@@ -2532,6 +2651,7 @@ extension MediaTailor {
             self.description = description
             self.functionId = functionId
             self.functionType = functionType
+            self.hlsTagProcessorConfiguration = hlsTagProcessorConfiguration
             self.httpRequestConfiguration = httpRequestConfiguration
             self.sequentialExecutorConfiguration = sequentialExecutorConfiguration
             self.tags = tags
@@ -2546,6 +2666,7 @@ extension MediaTailor {
             case description = "Description"
             case functionId = "FunctionId"
             case functionType = "FunctionType"
+            case hlsTagProcessorConfiguration = "HlsTagProcessorConfiguration"
             case httpRequestConfiguration = "HttpRequestConfiguration"
             case sequentialExecutorConfiguration = "SequentialExecutorConfiguration"
             case tags = "tags"
@@ -2584,6 +2705,8 @@ extension MediaTailor {
         public let adsPersonalizationTimeouts: AdsPersonalizationTimeouts?
         /// The configuration for avail suppression, also known as ad suppression. For more information about ad suppression, see Ad Suppression.
         public let availSuppression: AvailSuppression?
+        /// The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response. MediaTailor always returns this setting. If you created the playback configuration before this setting existed, MediaTailor reports ReportingMode as INSIGHTS. This is also the value MediaTailor uses for that configuration at playback time.
+        public let beaconingConfiguration: BeaconingConfiguration?
         /// The configuration for bumpers. Bumpers are short audio or video clips that play at the start or before the end of an ad break. To learn more about bumpers, see Bumpers.
         public let bumper: Bumper?
         /// The configuration for using a content delivery network (CDN), like Amazon CloudFront, for content and ad segment management.
@@ -2596,7 +2719,7 @@ extension MediaTailor {
         public let dualStackPlaybackEndpointPrefix: String?
         /// The dual-stack (IPv4 and IPv6) URL that your player uses to initialize a session that uses client-side reporting.
         public let dualStackSessionInitializationEndpointPrefix: String?
-        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
+        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, POST_ORIGIN_RESPONSE, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
         public let functionMapping: [EventName: String]?
         /// The configuration for HLS content.
         public let hlsConfiguration: HlsConfiguration?
@@ -2630,13 +2753,14 @@ extension MediaTailor {
         public let yieldOptimizationConfiguration: YieldOptimizationConfiguration?
 
         @inlinable
-        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
+        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, beaconingConfiguration: BeaconingConfiguration? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
             self.adConditioningConfiguration = adConditioningConfiguration
             self.adDecisionServerConfiguration = adDecisionServerConfiguration
             self.adDecisionServerUrl = adDecisionServerUrl
             self.adsPersonalizationConcurrency = adsPersonalizationConcurrency
             self.adsPersonalizationTimeouts = adsPersonalizationTimeouts
             self.availSuppression = availSuppression
+            self.beaconingConfiguration = beaconingConfiguration
             self.bumper = bumper
             self.cdnConfiguration = cdnConfiguration
             self.configurationAliases = configurationAliases
@@ -2668,6 +2792,7 @@ extension MediaTailor {
             case adsPersonalizationConcurrency = "AdsPersonalizationConcurrency"
             case adsPersonalizationTimeouts = "AdsPersonalizationTimeouts"
             case availSuppression = "AvailSuppression"
+            case beaconingConfiguration = "BeaconingConfiguration"
             case bumper = "Bumper"
             case cdnConfiguration = "CdnConfiguration"
             case configurationAliases = "ConfigurationAliases"
@@ -2797,6 +2922,36 @@ extension MediaTailor {
         }
     }
 
+    public struct HlsTagProcessorConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// A map of output bindings that MediaTailor evaluates for each HLS tag that matches TagFilter and, when specified, passes RunCondition. The required tag binding must return exactly one tag action: $updateTag, $removeTag, or $passthroughTag. Optional player_params.&lt;name&gt; bindings write strings, numbers, or booleans that persist for the player session. Optional temp.&lt;name&gt; bindings hold any JSON value for the current invocation and are not persisted. For more information about expression syntax, see JSONata expression reference in the MediaTailor User Guide.
+        public let output: [String: String]?
+        /// JSONata expression that must evaluate to true for the processor to run.
+        public let runCondition: String?
+        /// The expression language used to evaluate expressions in the function configuration. The only supported value is JSONATA.
+        public let runtime: RuntimeType
+        /// A list of HLS tag names that trigger function evaluation. Specify ["EXT-X-DATERANGE"].
+        public let tagFilter: [HlsTagName]
+
+        @inlinable
+        public init(output: [String: String]? = nil, runCondition: String? = nil, runtime: RuntimeType, tagFilter: [HlsTagName]) {
+            self.output = output
+            self.runCondition = runCondition
+            self.runtime = runtime
+            self.tagFilter = tagFilter
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tagFilter, name: "tagFilter", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case output = "Output"
+            case runCondition = "RunCondition"
+            case runtime = "Runtime"
+            case tagFilter = "TagFilter"
+        }
+    }
+
     public struct HttpConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The base URL for the source location host server. This string must include the protocol, such as https://.
         public let baseUrl: String
@@ -2859,9 +3014,38 @@ extension MediaTailor {
         }
     }
 
+    public struct HttpRequestCacheConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// A JSONata expression that MediaTailor evaluates to a custom cache key. By default, the cache key is a hash of the HTTP URL, the request body, and the HTTP method; request headers are not included. You can specify a custom cache key expression to vary caching by request headers and more. The evaluated key must be smaller than 1 KB; otherwise the HTTP function will fail.
+        public let key: String?
+        /// The upper bound, in seconds, on how long MediaTailor caches a response. This value must be greater than or equal to TtlMinimumSeconds.
+        public let ttlMaximumSeconds: Int
+        /// The lower bound, in seconds, on how long MediaTailor caches a response. MediaTailor also uses this value as the cache duration when a response has no Cache-Control max-age directive.
+        public let ttlMinimumSeconds: Int
+
+        @inlinable
+        public init(key: String? = nil, ttlMaximumSeconds: Int, ttlMinimumSeconds: Int) {
+            self.key = key
+            self.ttlMaximumSeconds = ttlMaximumSeconds
+            self.ttlMinimumSeconds = ttlMinimumSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.ttlMaximumSeconds, name: "ttlMaximumSeconds", parent: name, min: 1)
+            try self.validate(self.ttlMinimumSeconds, name: "ttlMinimumSeconds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case ttlMaximumSeconds = "TtlMaximumSeconds"
+            case ttlMinimumSeconds = "TtlMinimumSeconds"
+        }
+    }
+
     public struct HttpRequestConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// An expression that evaluates to the request body. Used with POST requests. The maximum size after evaluation is 64 KB.
         public let body: String?
+        /// The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.
+        public let cache: HttpRequestCacheConfiguration?
         /// A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound HTTP request. Maximum 50 headers.
         public let headers: [String: String]?
         /// The HTTP method for the request. Valid values: GET and POST.
@@ -2876,8 +3060,9 @@ extension MediaTailor {
         public let url: String
 
         @inlinable
-        public init(body: String? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, url: String) {
+        public init(body: String? = nil, cache: HttpRequestCacheConfiguration? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, url: String) {
             self.body = body
+            self.cache = cache
             self.headers = headers
             self.methodType = methodType
             self.output = output
@@ -2886,8 +3071,13 @@ extension MediaTailor {
             self.url = url
         }
 
+        public func validate(name: String) throws {
+            try self.cache?.validate(name: "\(name).cache")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case body = "Body"
+            case cache = "Cache"
             case headers = "Headers"
             case methodType = "MethodType"
             case output = "Output"
@@ -3482,6 +3672,8 @@ extension MediaTailor {
         public let adsPersonalizationTimeouts: AdsPersonalizationTimeouts?
         /// The configuration for avail suppression, also known as ad suppression. For more information about ad suppression, see Ad Suppression.
         public let availSuppression: AvailSuppression?
+        /// The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response.
+        public let beaconingConfiguration: BeaconingConfiguration?
         /// The configuration for bumpers. Bumpers are short audio or video clips that play at the start or before the end of an ad break. To learn more about bumpers, see Bumpers.
         public let bumper: Bumper?
         /// The configuration for using a content delivery network (CDN), like Amazon CloudFront, for content and ad segment management.
@@ -3494,7 +3686,7 @@ extension MediaTailor {
         public let dualStackPlaybackEndpointPrefix: String?
         /// The dual-stack (IPv4 and IPv6) URL that your player uses to initialize a session that uses client-side reporting.
         public let dualStackSessionInitializationEndpointPrefix: String?
-        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
+        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, POST_ORIGIN_RESPONSE, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
         public let functionMapping: [EventName: String]?
         /// The configuration for HLS content.
         public let hlsConfiguration: HlsConfiguration?
@@ -3528,13 +3720,14 @@ extension MediaTailor {
         public let yieldOptimizationConfiguration: YieldOptimizationConfiguration?
 
         @inlinable
-        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
+        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, beaconingConfiguration: BeaconingConfiguration? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
             self.adConditioningConfiguration = adConditioningConfiguration
             self.adDecisionServerConfiguration = adDecisionServerConfiguration
             self.adDecisionServerUrl = adDecisionServerUrl
             self.adsPersonalizationConcurrency = adsPersonalizationConcurrency
             self.adsPersonalizationTimeouts = adsPersonalizationTimeouts
             self.availSuppression = availSuppression
+            self.beaconingConfiguration = beaconingConfiguration
             self.bumper = bumper
             self.cdnConfiguration = cdnConfiguration
             self.configurationAliases = configurationAliases
@@ -3566,6 +3759,7 @@ extension MediaTailor {
             case adsPersonalizationConcurrency = "AdsPersonalizationConcurrency"
             case adsPersonalizationTimeouts = "AdsPersonalizationTimeouts"
             case availSuppression = "AvailSuppression"
+            case beaconingConfiguration = "BeaconingConfiguration"
             case bumper = "Bumper"
             case cdnConfiguration = "CdnConfiguration"
             case configurationAliases = "ConfigurationAliases"
@@ -3725,6 +3919,29 @@ extension MediaTailor {
         }
     }
 
+    public struct ProgramStartEndMarkers: AWSEncodableShape & AWSDecodableShape {
+        /// The Unique Program Identifier (UPID) value in the SCTE-35 segmentation descriptor. The format depends on SegmentationUpidType. The value can be up to 255 bytes and can contain only printable ASCII characters. If SegmentationUpidType is 0, specify an empty string.
+        public let segmentationUpid: String
+        /// An integer from 0 to 17 that identifies the format of the Unique Program Identifier (UPID), as defined in Table 20 of the SCTE-35 specification. If you specify 0 (not used), SegmentationUpid must be an empty string.
+        public let segmentationUpidType: Int
+
+        @inlinable
+        public init(segmentationUpid: String, segmentationUpidType: Int) {
+            self.segmentationUpid = segmentationUpid
+            self.segmentationUpidType = segmentationUpidType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.segmentationUpidType, name: "segmentationUpidType", parent: name, max: 17)
+            try self.validate(self.segmentationUpidType, name: "segmentationUpidType", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case segmentationUpid = "SegmentationUpid"
+            case segmentationUpidType = "SegmentationUpidType"
+        }
+    }
+
     public struct PutChannelPolicyRequest: AWSEncodableShape {
         /// The channel name associated with this Channel Policy.
         public let channelName: String
@@ -3764,8 +3981,10 @@ extension MediaTailor {
         public let description: String?
         /// The identifier of the function. The identifier must be unique within your account.
         public let functionId: String
-        /// The type of the function, which determines what the function can do at runtime. Valid values:    CUSTOM_OUTPUT – Evaluates expressions and produces output bindings with no external calls.    HTTP_REQUEST – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.    AWS_SERVICE_REQUEST – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.    VAST_REQUEST – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.    SEQUENTIAL_EXECUTOR – Runs a sequence of child functions in order, passing data between steps through temporary data.    CONCURRENT_EXECUTOR – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.   For more information, see Function types and composition in the MediaTailor User Guide.
+        /// The type of the function, which determines what the function can do at runtime. Valid values:    CUSTOM_OUTPUT – Evaluates expressions and produces output bindings with no external calls.    HTTP_REQUEST – Makes an HTTP call to an external service and evaluates output expressions that can reference the response.    AWS_SERVICE_REQUEST – Makes an authenticated request to a supported AWS service API and evaluates output expressions that can reference the response.    HLS_TAG_PROCESSOR – Reads and changes HLS tags in the origin manifest at the POST_ORIGIN_RESPONSE lifecycle hook.    VAST_REQUEST – Calls a VAST endpoint, parses the response as VAST, and makes the parsed ads available to output expressions.    SEQUENTIAL_EXECUTOR – Runs a sequence of child functions in order, passing data between steps through temporary data.    CONCURRENT_EXECUTOR – Runs a set of child functions in parallel, up to a maximum concurrency, and combines their output when all functions complete.   For more information, see Function types and composition in the MediaTailor User Guide.
         public let functionType: FunctionType
+        /// The configuration for an HLS_TAG_PROCESSOR function. Specifies the runtime, tag filter, optional run condition, and output expressions. Required when FunctionType is HLS_TAG_PROCESSOR.
+        public let hlsTagProcessorConfiguration: HlsTagProcessorConfiguration?
         /// The configuration for an HTTP_REQUEST function. Specifies the HTTP method, URL, headers, body, timeout, and output expressions. Required when FunctionType is HTTP_REQUEST.
         public let httpRequestConfiguration: HttpRequestConfiguration?
         /// The configuration for a SEQUENTIAL_EXECUTOR function. Specifies the ordered list of child functions to execute, an optional output block, and a timeout. Required when FunctionType is SEQUENTIAL_EXECUTOR.
@@ -3776,13 +3995,14 @@ extension MediaTailor {
         public let vastRequestConfiguration: VastRequestConfiguration?
 
         @inlinable
-        public init(awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
+        public init(awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, hlsTagProcessorConfiguration: HlsTagProcessorConfiguration? = nil, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
             self.awsServiceRequestConfiguration = awsServiceRequestConfiguration
             self.concurrentExecutorConfiguration = concurrentExecutorConfiguration
             self.customOutputConfiguration = customOutputConfiguration
             self.description = description
             self.functionId = functionId
             self.functionType = functionType
+            self.hlsTagProcessorConfiguration = hlsTagProcessorConfiguration
             self.httpRequestConfiguration = httpRequestConfiguration
             self.sequentialExecutorConfiguration = sequentialExecutorConfiguration
             self.tags = tags
@@ -3798,6 +4018,7 @@ extension MediaTailor {
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.functionId, key: "FunctionId")
             try container.encode(self.functionType, forKey: .functionType)
+            try container.encodeIfPresent(self.hlsTagProcessorConfiguration, forKey: .hlsTagProcessorConfiguration)
             try container.encodeIfPresent(self.httpRequestConfiguration, forKey: .httpRequestConfiguration)
             try container.encodeIfPresent(self.sequentialExecutorConfiguration, forKey: .sequentialExecutorConfiguration)
             try container.encodeIfPresent(self.tags, forKey: .tags)
@@ -3806,6 +4027,9 @@ extension MediaTailor {
 
         public func validate(name: String) throws {
             try self.awsServiceRequestConfiguration?.validate(name: "\(name).awsServiceRequestConfiguration")
+            try self.hlsTagProcessorConfiguration?.validate(name: "\(name).hlsTagProcessorConfiguration")
+            try self.httpRequestConfiguration?.validate(name: "\(name).httpRequestConfiguration")
+            try self.vastRequestConfiguration?.validate(name: "\(name).vastRequestConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3814,6 +4038,7 @@ extension MediaTailor {
             case customOutputConfiguration = "CustomOutputConfiguration"
             case description = "Description"
             case functionType = "FunctionType"
+            case hlsTagProcessorConfiguration = "HlsTagProcessorConfiguration"
             case httpRequestConfiguration = "HttpRequestConfiguration"
             case sequentialExecutorConfiguration = "SequentialExecutorConfiguration"
             case tags = "tags"
@@ -3836,6 +4061,8 @@ extension MediaTailor {
         public let functionId: String
         /// The type of the function.
         public let functionType: FunctionType
+        /// The configuration for an HLS_TAG_PROCESSOR function.
+        public let hlsTagProcessorConfiguration: HlsTagProcessorConfiguration?
         /// The configuration for an HTTP_REQUEST function.
         public let httpRequestConfiguration: HttpRequestConfiguration?
         /// The configuration for a SEQUENTIAL_EXECUTOR function.
@@ -3846,7 +4073,7 @@ extension MediaTailor {
         public let vastRequestConfiguration: VastRequestConfiguration?
 
         @inlinable
-        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
+        public init(arn: String? = nil, awsServiceRequestConfiguration: AwsServiceRequestConfiguration? = nil, concurrentExecutorConfiguration: ConcurrentExecutorConfiguration? = nil, customOutputConfiguration: CustomOutputConfiguration? = nil, description: String? = nil, functionId: String, functionType: FunctionType, hlsTagProcessorConfiguration: HlsTagProcessorConfiguration? = nil, httpRequestConfiguration: HttpRequestConfiguration? = nil, sequentialExecutorConfiguration: SequentialExecutorConfiguration? = nil, tags: [String: String]? = nil, vastRequestConfiguration: VastRequestConfiguration? = nil) {
             self.arn = arn
             self.awsServiceRequestConfiguration = awsServiceRequestConfiguration
             self.concurrentExecutorConfiguration = concurrentExecutorConfiguration
@@ -3854,6 +4081,7 @@ extension MediaTailor {
             self.description = description
             self.functionId = functionId
             self.functionType = functionType
+            self.hlsTagProcessorConfiguration = hlsTagProcessorConfiguration
             self.httpRequestConfiguration = httpRequestConfiguration
             self.sequentialExecutorConfiguration = sequentialExecutorConfiguration
             self.tags = tags
@@ -3868,6 +4096,7 @@ extension MediaTailor {
             case description = "Description"
             case functionId = "FunctionId"
             case functionType = "FunctionType"
+            case hlsTagProcessorConfiguration = "HlsTagProcessorConfiguration"
             case httpRequestConfiguration = "HttpRequestConfiguration"
             case sequentialExecutorConfiguration = "SequentialExecutorConfiguration"
             case tags = "tags"
@@ -3888,6 +4117,8 @@ extension MediaTailor {
         public let adsPersonalizationTimeouts: AdsPersonalizationTimeouts?
         /// The configuration for avail suppression, also known as ad suppression. For more information about ad suppression, see Ad Suppression.
         public let availSuppression: AvailSuppression?
+        /// The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response. If you omit this setting, MediaTailor uses INSIGHTS.
+        public let beaconingConfiguration: BeaconingConfiguration?
         /// The configuration for bumpers. Bumpers are short audio or video clips that play at the start or before the end of an ad break. To learn more about bumpers, see Bumpers.
         public let bumper: Bumper?
         /// The configuration for using a content delivery network (CDN), like Amazon CloudFront, for content and ad segment management.
@@ -3896,7 +4127,7 @@ extension MediaTailor {
         public let configurationAliases: [String: [String: String]]?
         /// The configuration for DASH content.
         public let dashConfiguration: DashConfigurationForPut?
-        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
+        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, POST_ORIGIN_RESPONSE, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
         public let functionMapping: [EventName: String]?
         /// The setting that controls whether players can use stitched or guided ad insertion. The default, STITCHED_ONLY, forces all player sessions to use stitched (server-side) ad insertion. Choosing PLAYER_SELECT allows players to select either stitched or guided ad insertion at session-initialization time. The default for players that do not specify an insertion mode is stitched.
         public let insertionMode: InsertionMode?
@@ -3920,13 +4151,14 @@ extension MediaTailor {
         public let yieldOptimizationConfiguration: YieldOptimizationConfiguration?
 
         @inlinable
-        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfigurationForPut? = nil, functionMapping: [EventName: String]? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String, personalizationThresholdSeconds: Int? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
+        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, beaconingConfiguration: BeaconingConfiguration? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfigurationForPut? = nil, functionMapping: [EventName: String]? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String, personalizationThresholdSeconds: Int? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
             self.adConditioningConfiguration = adConditioningConfiguration
             self.adDecisionServerConfiguration = adDecisionServerConfiguration
             self.adDecisionServerUrl = adDecisionServerUrl
             self.adsPersonalizationConcurrency = adsPersonalizationConcurrency
             self.adsPersonalizationTimeouts = adsPersonalizationTimeouts
             self.availSuppression = availSuppression
+            self.beaconingConfiguration = beaconingConfiguration
             self.bumper = bumper
             self.cdnConfiguration = cdnConfiguration
             self.configurationAliases = configurationAliases
@@ -3956,6 +4188,7 @@ extension MediaTailor {
             case adsPersonalizationConcurrency = "AdsPersonalizationConcurrency"
             case adsPersonalizationTimeouts = "AdsPersonalizationTimeouts"
             case availSuppression = "AvailSuppression"
+            case beaconingConfiguration = "BeaconingConfiguration"
             case bumper = "Bumper"
             case cdnConfiguration = "CdnConfiguration"
             case configurationAliases = "ConfigurationAliases"
@@ -3987,6 +4220,8 @@ extension MediaTailor {
         public let adsPersonalizationTimeouts: AdsPersonalizationTimeouts?
         /// The configuration for avail suppression, also known as ad suppression. For more information about ad suppression, see Ad Suppression.
         public let availSuppression: AvailSuppression?
+        /// The beaconing configuration for this playback configuration, which controls whether MediaTailor includes beacons of its own in the ad tracking response.
+        public let beaconingConfiguration: BeaconingConfiguration?
         /// The configuration for bumpers. Bumpers are short audio or video clips that play at the start or before the end of an ad break. To learn more about bumpers, see Bumpers.
         public let bumper: Bumper?
         /// The configuration for using a content delivery network (CDN), like Amazon CloudFront, for content and ad segment management.
@@ -3999,7 +4234,7 @@ extension MediaTailor {
         public let dualStackPlaybackEndpointPrefix: String?
         /// The dual-stack (IPv4 and IPv6) session initialization endpoint prefix associated with the playback configuration.
         public let dualStackSessionInitializationEndpointPrefix: String?
-        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
+        /// A map of lifecycle hook event names to function identifiers. The function mapping specifies which function MediaTailor executes at each lifecycle hook during ad insertion. Valid keys are PRE_SESSION_INITIALIZATION, POST_ORIGIN_RESPONSE, PRE_ADS_REQUEST, POST_ADS_RESPONSE, and PRE_MANIFEST_INSERTION. For more information, see Functions lifecycle hooks in the MediaTailor User Guide.
         public let functionMapping: [EventName: String]?
         /// The configuration for HLS content.
         public let hlsConfiguration: HlsConfiguration?
@@ -4033,13 +4268,14 @@ extension MediaTailor {
         public let yieldOptimizationConfiguration: YieldOptimizationConfiguration?
 
         @inlinable
-        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
+        public init(adConditioningConfiguration: AdConditioningConfiguration? = nil, adDecisionServerConfiguration: AdDecisionServerConfiguration? = nil, adDecisionServerUrl: String? = nil, adsPersonalizationConcurrency: AdsPersonalizationConcurrency? = nil, adsPersonalizationTimeouts: AdsPersonalizationTimeouts? = nil, availSuppression: AvailSuppression? = nil, beaconingConfiguration: BeaconingConfiguration? = nil, bumper: Bumper? = nil, cdnConfiguration: CdnConfiguration? = nil, configurationAliases: [String: [String: String]]? = nil, dashConfiguration: DashConfiguration? = nil, dualStackPlaybackEndpointPrefix: String? = nil, dualStackSessionInitializationEndpointPrefix: String? = nil, functionMapping: [EventName: String]? = nil, hlsConfiguration: HlsConfiguration? = nil, insertionMode: InsertionMode? = nil, livePreRollConfiguration: LivePreRollConfiguration? = nil, logConfiguration: LogConfiguration? = nil, manifestProcessingRules: ManifestProcessingRules? = nil, name: String? = nil, personalizationThresholdSeconds: Int? = nil, playbackConfigurationArn: String? = nil, playbackEndpointPrefix: String? = nil, sessionInitializationEndpointPrefix: String? = nil, slateAdUrl: String? = nil, tags: [String: String]? = nil, transcodeProfileName: String? = nil, videoContentSourceUrl: String? = nil, yieldOptimizationConfiguration: YieldOptimizationConfiguration? = nil) {
             self.adConditioningConfiguration = adConditioningConfiguration
             self.adDecisionServerConfiguration = adDecisionServerConfiguration
             self.adDecisionServerUrl = adDecisionServerUrl
             self.adsPersonalizationConcurrency = adsPersonalizationConcurrency
             self.adsPersonalizationTimeouts = adsPersonalizationTimeouts
             self.availSuppression = availSuppression
+            self.beaconingConfiguration = beaconingConfiguration
             self.bumper = bumper
             self.cdnConfiguration = cdnConfiguration
             self.configurationAliases = configurationAliases
@@ -4071,6 +4307,7 @@ extension MediaTailor {
             case adsPersonalizationConcurrency = "AdsPersonalizationConcurrency"
             case adsPersonalizationTimeouts = "AdsPersonalizationTimeouts"
             case availSuppression = "AvailSuppression"
+            case beaconingConfiguration = "BeaconingConfiguration"
             case bumper = "Bumper"
             case cdnConfiguration = "CdnConfiguration"
             case configurationAliases = "ConfigurationAliases"
@@ -4297,13 +4534,15 @@ extension MediaTailor {
         public let scheduleAdBreaks: [ScheduleAdBreak]?
         /// The type of schedule entry.
         public let scheduleEntryType: ScheduleEntryType?
+        /// The SCTE-35 marker configuration for the program in this schedule entry, if configured.
+        public let scte35Markers: Scte35Markers?
         /// The name of the source location.
         public let sourceLocationName: String
         /// The name of the VOD source.
         public let vodSourceName: String?
 
         @inlinable
-        public init(approximateDurationSeconds: Int64? = nil, approximateStartTime: Date? = nil, arn: String, audiences: [String]? = nil, channelName: String, liveSourceName: String? = nil, programName: String, scheduleAdBreaks: [ScheduleAdBreak]? = nil, scheduleEntryType: ScheduleEntryType? = nil, sourceLocationName: String, vodSourceName: String? = nil) {
+        public init(approximateDurationSeconds: Int64? = nil, approximateStartTime: Date? = nil, arn: String, audiences: [String]? = nil, channelName: String, liveSourceName: String? = nil, programName: String, scheduleAdBreaks: [ScheduleAdBreak]? = nil, scheduleEntryType: ScheduleEntryType? = nil, scte35Markers: Scte35Markers? = nil, sourceLocationName: String, vodSourceName: String? = nil) {
             self.approximateDurationSeconds = approximateDurationSeconds
             self.approximateStartTime = approximateStartTime
             self.arn = arn
@@ -4313,6 +4552,7 @@ extension MediaTailor {
             self.programName = programName
             self.scheduleAdBreaks = scheduleAdBreaks
             self.scheduleEntryType = scheduleEntryType
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.vodSourceName = vodSourceName
         }
@@ -4327,8 +4567,27 @@ extension MediaTailor {
             case programName = "ProgramName"
             case scheduleAdBreaks = "ScheduleAdBreaks"
             case scheduleEntryType = "ScheduleEntryType"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case vodSourceName = "VodSourceName"
+        }
+    }
+
+    public struct Scte35Markers: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration for program start and end boundary markers. When specified, Channel Assembly emits SCTE-35 segmentation descriptors with a segmentation_type_id of 0x10 (program start) and 0x11 (program end) at the content boundaries.
+        public let programStartEndMarkers: ProgramStartEndMarkers?
+
+        @inlinable
+        public init(programStartEndMarkers: ProgramStartEndMarkers? = nil) {
+            self.programStartEndMarkers = programStartEndMarkers
+        }
+
+        public func validate(name: String) throws {
+            try self.programStartEndMarkers?.validate(name: "\(name).programStartEndMarkers")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case programStartEndMarkers = "ProgramStartEndMarkers"
         }
     }
 
@@ -4890,14 +5149,17 @@ extension MediaTailor {
         public let programName: String
         /// The schedule configuration settings.
         public let scheduleConfiguration: UpdateProgramScheduleConfiguration
+        /// The SCTE-35 marker configuration for the program. To emit program start and end boundary markers in the output manifests, specify ProgramStartEndMarkers. Omitting Scte35Markers removes any existing marker configuration from the program.
+        public let scte35Markers: Scte35Markers?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String, programName: String, scheduleConfiguration: UpdateProgramScheduleConfiguration) {
+        public init(adBreaks: [AdBreak]? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String, programName: String, scheduleConfiguration: UpdateProgramScheduleConfiguration, scte35Markers: Scte35Markers? = nil) {
             self.adBreaks = adBreaks
             self.audienceMedia = audienceMedia
             self.channelName = channelName
             self.programName = programName
             self.scheduleConfiguration = scheduleConfiguration
+            self.scte35Markers = scte35Markers
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -4908,12 +5170,21 @@ extension MediaTailor {
             request.encodePath(self.channelName, key: "ChannelName")
             request.encodePath(self.programName, key: "ProgramName")
             try container.encode(self.scheduleConfiguration, forKey: .scheduleConfiguration)
+            try container.encodeIfPresent(self.scte35Markers, forKey: .scte35Markers)
+        }
+
+        public func validate(name: String) throws {
+            try self.audienceMedia?.forEach {
+                try $0.validate(name: "\(name).audienceMedia[]")
+            }
+            try self.scte35Markers?.validate(name: "\(name).scte35Markers")
         }
 
         private enum CodingKeys: String, CodingKey {
             case adBreaks = "AdBreaks"
             case audienceMedia = "AudienceMedia"
             case scheduleConfiguration = "ScheduleConfiguration"
+            case scte35Markers = "Scte35Markers"
         }
     }
 
@@ -4940,6 +5211,8 @@ extension MediaTailor {
         /// The scheduled start time for this Program.
         @OptionalCustomCoding<UnixEpochDateCoder>
         public var scheduledStartTime: Date?
+        /// The SCTE-35 marker configuration for the program, if configured.
+        public let scte35Markers: Scte35Markers?
         /// The name to assign to the source location for this program.
         public let sourceLocationName: String?
         /// The tags assigned to the program. Tags are key-value pairs that you can associate with Amazon resources to help with organization, access control, and cost tracking. For more information, see Tagging AWS Elemental MediaTailor Resources.
@@ -4948,7 +5221,7 @@ extension MediaTailor {
         public let vodSourceName: String?
 
         @inlinable
-        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
+        public init(adBreaks: [AdBreak]? = nil, arn: String? = nil, audienceMedia: [AudienceMedia]? = nil, channelName: String? = nil, clipRange: ClipRange? = nil, creationTime: Date? = nil, durationMillis: Int64? = nil, liveSourceName: String? = nil, programName: String? = nil, scheduledStartTime: Date? = nil, scte35Markers: Scte35Markers? = nil, sourceLocationName: String? = nil, tags: [String: String]? = nil, vodSourceName: String? = nil) {
             self.adBreaks = adBreaks
             self.arn = arn
             self.audienceMedia = audienceMedia
@@ -4959,6 +5232,7 @@ extension MediaTailor {
             self.liveSourceName = liveSourceName
             self.programName = programName
             self.scheduledStartTime = scheduledStartTime
+            self.scte35Markers = scte35Markers
             self.sourceLocationName = sourceLocationName
             self.tags = tags
             self.vodSourceName = vodSourceName
@@ -4975,6 +5249,7 @@ extension MediaTailor {
             case liveSourceName = "LiveSourceName"
             case programName = "ProgramName"
             case scheduledStartTime = "ScheduledStartTime"
+            case scte35Markers = "Scte35Markers"
             case sourceLocationName = "SourceLocationName"
             case tags = "tags"
             case vodSourceName = "VodSourceName"
@@ -5175,6 +5450,8 @@ extension MediaTailor {
     public struct VastRequestConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// An expression that evaluates to the request body, for example to send an OpenRTB bid request. The expression can be up to 100,000 characters, and the body after evaluation can be up to 64 KB.
         public let body: String?
+        /// The optional response-caching configuration for the function. When present, MediaTailor caches the responses that the function receives from the HTTP endpoint, within the time-to-live (TTL) bounds that you specify. Omit this configuration to disable response caching.
+        public let cache: HttpRequestCacheConfiguration?
         /// A map of HTTP header names to expression values. MediaTailor evaluates each header value expression at runtime and includes the result in the outbound request. Headers beginning with X-Amz- are reserved by the service, and method override headers are not allowed.
         public let headers: [String: String]?
         /// The HTTP method for the request to the VAST endpoint. Valid values: GET and POST. Use POST to send a bid request body, such as an OpenRTB payload.
@@ -5189,8 +5466,9 @@ extension MediaTailor {
         public let url: String
 
         @inlinable
-        public init(body: String? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, url: String) {
+        public init(body: String? = nil, cache: HttpRequestCacheConfiguration? = nil, headers: [String: String]? = nil, methodType: MethodType, output: [String: String]? = nil, requestTimeoutMilliseconds: Int, runtime: RuntimeType, url: String) {
             self.body = body
+            self.cache = cache
             self.headers = headers
             self.methodType = methodType
             self.output = output
@@ -5199,8 +5477,13 @@ extension MediaTailor {
             self.url = url
         }
 
+        public func validate(name: String) throws {
+            try self.cache?.validate(name: "\(name).cache")
+        }
+
         private enum CodingKeys: String, CodingKey {
             case body = "Body"
+            case cache = "Cache"
             case headers = "Headers"
             case methodType = "MethodType"
             case output = "Output"
@@ -5306,7 +5589,7 @@ extension MediaTailor {
 /// Error enum for MediaTailor
 public struct MediaTailorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// A request contains unexpected data.
         case badRequestException = "BadRequestException"
     }

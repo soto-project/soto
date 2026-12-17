@@ -65,6 +65,8 @@ extension CloudWatchOmni {
         @inlinable public static var idcGroup: Self { .init(rawValue: "IDC_GROUP") }
         /// An Identity Center user.
         @inlinable public static var idcUser: Self { .init(rawValue: "IDC_USER") }
+        /// A service level objective (SLO).
+        @inlinable public static var slo: Self { .init(rawValue: "SLO") }
     }
 
     public struct AccessGrantType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -123,14 +125,26 @@ extension CloudWatchOmni {
 
         /// The alert is breaching its critical threshold.
         @inlinable public static var critical: Self { .init(rawValue: "CRITICAL") }
-        /// The evaluation produced no data. Reported only when
+        /// The evaluation produced no data. For a telemetry alert, reported only when
         /// {@code rule.telemetryRule.noData.treatAs} resolves to {@code NODATA},
-        /// which is also the behaviour when {@code noData} is omitted.
+        /// which is also the behaviour when {@code noData} is omitted. An SLO alert
+        /// reports NODATA while the SLO has no published measurement for the window.
         @inlinable public static var nodata: Self { .init(rawValue: "NODATA") }
         /// The alert is within its normal threshold.
         @inlinable public static var ok: Self { .init(rawValue: "OK") }
         /// The alert is breaching its warning threshold.
         @inlinable public static var warning: Self { .init(rawValue: "WARNING") }
+    }
+
+    public struct AnomalySignalType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var logs: Self { .init(rawValue: "logs") }
+        @inlinable public static var metrics: Self { .init(rawValue: "metrics") }
+        @inlinable public static var traces: Self { .init(rawValue: "traces") }
     }
 
     public struct AssumeStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -156,6 +170,68 @@ extension CloudWatchOmni {
         @inlinable public static var oauth2: Self { .init(rawValue: "OAUTH2") }
     }
 
+    public struct CaseExecutionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The case or turn ran to completion.
+        @inlinable public static var completed: Self { .init(rawValue: "COMPLETED") }
+        /// The case or turn was not run, for example because the run was stopped first.
+        @inlinable public static var notRun: Self { .init(rawValue: "NOT_RUN") }
+        /// The target could not be invoked or returned an invalid response.
+        @inlinable public static var targetError: Self { .init(rawValue: "TARGET_ERROR") }
+        /// The case or turn exceeded its time limit.
+        @inlinable public static var timedOut: Self { .init(rawValue: "TIMED_OUT") }
+    }
+
+    public struct CaseStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The case ran and was scored, and the run has no rule to pass or fail it against.
+        @inlinable public static var completed: Self { .init(rawValue: "COMPLETED") }
+        /// The case did not meet at least one case criterion of the run's rule.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// The case was not run.
+        @inlinable public static var notRun: Self { .init(rawValue: "NOT_RUN") }
+        /// The case ran but could not be scored. The status reason gives the cause.
+        @inlinable public static var notScored: Self { .init(rawValue: "NOT_SCORED") }
+        /// The case met every case criterion of the run's rule.
+        @inlinable public static var passed: Self { .init(rawValue: "PASSED") }
+        /// The target could not be invoked or returned an invalid response.
+        @inlinable public static var targetError: Self { .init(rawValue: "TARGET_ERROR") }
+        /// The case exceeded its time limit.
+        @inlinable public static var timedOut: Self { .init(rawValue: "TIMED_OUT") }
+    }
+
+    public struct CaseStatusReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// An evaluator returned an error for the case.
+        @inlinable public static var evaluatorError: Self { .init(rawValue: "EVALUATOR_ERROR") }
+        /// The run was stopped before the case finished.
+        @inlinable public static var runStopped: Self { .init(rawValue: "RUN_STOPPED") }
+        /// Scoring the case failed.
+        @inlinable public static var scoringError: Self { .init(rawValue: "SCORING_ERROR") }
+        /// Scoring the case was throttled.
+        @inlinable public static var scoringThrottled: Self { .init(rawValue: "SCORING_THROTTLED") }
+        /// No spans were found for the case, so it could not be scored.
+        @inlinable public static var spansMissing: Self { .init(rawValue: "SPANS_MISSING") }
+        /// The target could not be invoked, so no trace exists for the turn.
+        @inlinable public static var targetInvokeError: Self { .init(rawValue: "TARGET_INVOKE_ERROR") }
+        /// The target responded, but its response could not be used.
+        @inlinable public static var targetResponseInvalid: Self { .init(rawValue: "TARGET_RESPONSE_INVALID") }
+        /// A turn took longer than the turn time limit.
+        @inlinable public static var turnTimeLimit: Self { .init(rawValue: "TURN_TIME_LIMIT") }
+    }
+
     public struct Comparator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -170,6 +246,32 @@ extension CloudWatchOmni {
         @inlinable public static var lt: Self { .init(rawValue: "LT") }
         /// Less than or equal to.
         @inlinable public static var lte: Self { .init(rawValue: "LTE") }
+    }
+
+    public struct DatasetSourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// An AgentCore dataset, identified by its ID.
+        @inlinable public static var agentcore: Self { .init(rawValue: "AGENTCORE") }
+        /// A dataset file, identified by an ID or a name.
+        @inlinable public static var file: Self { .init(rawValue: "FILE") }
+        /// Any other source, identified by an ID or a name.
+        @inlinable public static var other: Self { .init(rawValue: "OTHER") }
+    }
+
+    public struct DeltaMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A change in the metric's own units. A pass rate change of 0.02 is 2 points.
+        @inlinable public static var absolute: Self { .init(rawValue: "ABSOLUTE") }
+        /// A change relative to the control's value. 0.10 is 10%.
+        @inlinable public static var ratio: Self { .init(rawValue: "RATIO") }
     }
 
     public struct DomainStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -206,6 +308,65 @@ extension CloudWatchOmni {
         @inlinable public static var customerManaged: Self { .init(rawValue: "CUSTOMER_MANAGED") }
     }
 
+    public struct ExperimentRunSource: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The service runs the dataset against the target with AgentCore batch evaluation. Started with
+        /// StartExperimentRun.
+        @inlinable public static var hosted: Self { .init(rawValue: "HOSTED") }
+        /// The caller's code runs the cases and reports them with PutExperimentRunResults. The first
+        /// PutExperimentRunResults call with a new runId creates the run.
+        @inlinable public static var reported: Self { .init(rawValue: "REPORTED") }
+    }
+
+    public struct ExperimentRunStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The run ended normally.
+        @inlinable public static var completed: Self { .init(rawValue: "COMPLETED") }
+        /// The run ended without finishing. See statusReason.
+        @inlinable public static var didNotFinish: Self { .init(rawValue: "DID_NOT_FINISH") }
+        /// The run has started and has not ended.
+        @inlinable public static var running: Self { .init(rawValue: "RUNNING") }
+        /// A stop was requested and the hosted run is ending.
+        @inlinable public static var stopping: Self { .init(rawValue: "STOPPING") }
+    }
+
+    public struct ExperimentRunStatusReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The run ended because of an internal error.
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        /// Access was denied when writing the run's records to the results log group.
+        @inlinable public static var resultsWriteDenied: Self { .init(rawValue: "RESULTS_WRITE_DENIED") }
+        /// Writing to the results log group failed for a reason other than access and could not be retried.
+        /// No run record is written.
+        @inlinable public static var resultsWriteFailed: Self { .init(rawValue: "RESULTS_WRITE_FAILED") }
+        /// The AgentCore batch evaluation for the hosted run failed. statusDetail contains its error details.
+        @inlinable public static var runnerFailed: Self { .init(rawValue: "RUNNER_FAILED") }
+        /// The run was stopped with StopExperimentRun.
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+    }
+
+    public struct ExperimentType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Runs test the target against the cases of a dataset.
+        @inlinable public static var dataset: Self { .init(rawValue: "DATASET") }
+    }
+
     public struct IdentityProvider: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -238,10 +399,61 @@ extension CloudWatchOmni {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var awsConfigAzureSlrec: Self { .init(rawValue: "AWS_CONFIG_AZURE_SLREC") }
         @inlinable public static var awsConfigSlrec: Self { .init(rawValue: "AWS_CONFIG_SLREC") }
         @inlinable public static var awsIntegration: Self { .init(rawValue: "AWS_INTEGRATION") }
         @inlinable public static var externalAgent: Self { .init(rawValue: "EXTERNAL_AGENT") }
+        @inlinable public static var github: Self { .init(rawValue: "GITHUB") }
+        @inlinable public static var githubEnterprise: Self { .init(rawValue: "GITHUB_ENTERPRISE") }
+        @inlinable public static var pagerduty: Self { .init(rawValue: "PAGERDUTY") }
         @inlinable public static var slack: Self { .init(rawValue: "SLACK") }
+    }
+
+    public struct IntelligenceNotificationTargetType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// PagerDuty target.
+        @inlinable public static var pagerduty: Self { .init(rawValue: "pagerduty") }
+        /// Slack target.
+        @inlinable public static var slack: Self { .init(rawValue: "slack") }
+        /// Amazon SNS topic target: a standard (not FIFO) topic in the partition and Region of
+        /// the configuration, in any account. arn is the topic ARN. It has no integration and no
+        /// metadata. When the target is added, the caller needs sns:GetTopicAttributes on the
+        /// topic, and the topic's access policy must allow the CloudWatch service principal
+        /// (cloudwatch.amazonaws.com) to call sns:Publish with an aws:SourceAccount condition set
+        /// to the caller's account. An aws:SourceArn condition is optional, and when the policy
+        /// sets one it must admit every intelligence-notification-target ARN of the account,
+        /// because the service assigns the target identifier at save time. A topic encrypted
+        /// with the AWS managed key alias/aws/sns is rejected; a customer managed key must
+        /// allow CloudWatch to use it.
+        @inlinable public static var sns: Self { .init(rawValue: "sns") }
+    }
+
+    public struct MetricAggregationTemporality: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Each data point contains values accumulated since a fixed start time or stream reset.
+        @inlinable public static var cumulative: Self { .init(rawValue: "cumulative") }
+        /// Each data point contains values accumulated since the preceding reporting interval.
+        @inlinable public static var delta: Self { .init(rawValue: "delta") }
+    }
+
+    public struct MetricMonotonicity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Delta values are non-negative; cumulative values do not decrease except at a stream reset.
+        @inlinable public static var monotonic: Self { .init(rawValue: "monotonic") }
+        /// Delta values can be negative; cumulative values can increase or decrease.
+        @inlinable public static var nonMonotonic: Self { .init(rawValue: "non_monotonic") }
     }
 
     public struct NodeCategory: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -288,6 +500,17 @@ extension CloudWatchOmni {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        /// Investigation target. When the alert enters one of the rule's trigger states,
+        /// CloudWatch requests an investigation of the alert. While an investigation of the
+        /// alert is open, later requests for the alert join it instead of starting another. The
+        /// target's {@code arn} is the ARN of an external agent integration, as returned by
+        /// {@code ListIntegrations}. When the alert is saved, the integration must be an active
+        /// external agent integration in the caller's account and this endpoint's Region.
+        /// {@code trigger.stateValues} must name the states that request an investigation, from
+        /// {@code WARNING}, {@code CRITICAL} and {@code NODATA}. An omitted or empty list, which
+        /// means any state, is rejected, as is {@code OK}: a recovery has nothing to investigate.
+        /// Any metadata key is rejected.
+        @inlinable public static var investigation: Self { .init(rawValue: "investigation") }
         /// PagerDuty target.
         @inlinable public static var pagerduty: Self { .init(rawValue: "pagerduty") }
         /// Slack target.
@@ -296,12 +519,35 @@ extension CloudWatchOmni {
         @inlinable public static var sns: Self { .init(rawValue: "sns") }
     }
 
+    public struct ObservationSeverity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var high: Self { .init(rawValue: "HIGH") }
+        @inlinable public static var low: Self { .init(rawValue: "LOW") }
+        @inlinable public static var medium: Self { .init(rawValue: "MEDIUM") }
+    }
+
+    public struct ObservationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var inactive: Self { .init(rawValue: "INACTIVE") }
+    }
+
     public struct OrganizationCredentialType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        /// Credentials for setting up the service in the target member account.
+        @inlinable public static var provisioning: Self { .init(rawValue: "PROVISIONING") }
         /// Credentials for operating on the space.
         @inlinable public static var spaceOperation: Self { .init(rawValue: "SPACE_OPERATION") }
     }
@@ -346,6 +592,18 @@ extension CloudWatchOmni {
         @inlinable public static var user: Self { .init(rawValue: "USER") }
     }
 
+    public struct ProducerKind: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The run's results are reported by a custom producer, such as the caller's own tool or script.
+        @inlinable public static var custom: Self { .init(rawValue: "CUSTOM") }
+        /// The run's results are reported through an SDK.
+        @inlinable public static var sdk: Self { .init(rawValue: "SDK") }
+    }
+
     public struct QueryLanguage: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -370,6 +628,28 @@ extension CloudWatchOmni {
         @inlinable public static var running: Self { .init(rawValue: "Running") }
     }
 
+    public struct RatingScale: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The evaluator produces a label.
+        @inlinable public static var categorical: Self { .init(rawValue: "CATEGORICAL") }
+        /// The evaluator produces a numeric score.
+        @inlinable public static var numeric: Self { .init(rawValue: "NUMERIC") }
+    }
+
+    public struct RelatedChangeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var configChange: Self { .init(rawValue: "CONFIG_CHANGE") }
+        @inlinable public static var deploy: Self { .init(rawValue: "DEPLOY") }
+    }
+
     public struct RowScopeOperator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -378,6 +658,30 @@ extension CloudWatchOmni {
 
         /// The field value must be one of the listed values.
         @inlinable public static var `in`: Self { .init(rawValue: "IN") }
+    }
+
+    public struct RuleSource: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The rule was read from a rule file in the code repository.
+        @inlinable public static var file: Self { .init(rawValue: "FILE") }
+        /// The rule was defined in the request or in the console.
+        @inlinable public static var inline: Self { .init(rawValue: "INLINE") }
+    }
+
+    public struct RunRole: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A live control run. It keeps the target's full rule but never has a verdict or checks.
+        @inlinable public static var control: Self { .init(rawValue: "CONTROL") }
+        /// The run under test.
+        @inlinable public static var target: Self { .init(rawValue: "TARGET") }
     }
 
     public struct Scope: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -390,6 +694,47 @@ extension CloudWatchOmni {
         @inlinable public static var organization: Self { .init(rawValue: "ORGANIZATION") }
     }
 
+    public struct ScoreDirection: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A higher score is a better result.
+        @inlinable public static var higherIsBetter: Self { .init(rawValue: "HIGHER_IS_BETTER") }
+        /// A lower score is a better result.
+        @inlinable public static var lowerIsBetter: Self { .init(rawValue: "LOWER_IS_BETTER") }
+    }
+
+    public struct ScoringErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The evaluator returned an error.
+        @inlinable public static var evaluatorError: Self { .init(rawValue: "EVALUATOR_ERROR") }
+        /// Scoring failed.
+        @inlinable public static var scoringError: Self { .init(rawValue: "SCORING_ERROR") }
+        /// Scoring was throttled.
+        @inlinable public static var scoringThrottled: Self { .init(rawValue: "SCORING_THROTTLED") }
+        /// No spans were found for the case.
+        @inlinable public static var spansMissing: Self { .init(rawValue: "SPANS_MISSING") }
+    }
+
+    public struct Severity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var critical: Self { .init(rawValue: "critical") }
+        @inlinable public static var high: Self { .init(rawValue: "high") }
+        @inlinable public static var info: Self { .init(rawValue: "info") }
+        @inlinable public static var low: Self { .init(rawValue: "low") }
+        @inlinable public static var medium: Self { .init(rawValue: "medium") }
+    }
+
     public struct Signal: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -399,6 +744,8 @@ extension CloudWatchOmni {
         @inlinable public static var config: Self { .init(rawValue: "CONFIG") }
         @inlinable public static var logs: Self { .init(rawValue: "LOGS") }
         @inlinable public static var metrics: Self { .init(rawValue: "METRICS") }
+        /// The element has observed profiling data. Recently ingested profiles may not be queryable yet.
+        @inlinable public static var profiles: Self { .init(rawValue: "PROFILES") }
         @inlinable public static var traces: Self { .init(rawValue: "TRACES") }
         @inlinable public static var unknown: Self { .init(rawValue: "UNKNOWN") }
     }
@@ -413,6 +760,103 @@ extension CloudWatchOmni {
         @inlinable public static var logs: Self { .init(rawValue: "LOGS") }
         /// Trace signal type.
         @inlinable public static var traces: Self { .init(rawValue: "TRACES") }
+    }
+
+    public struct SloBudgetUnit: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Counted in events, for request-based SLIs.
+        @inlinable public static var events: Self { .init(rawValue: "EVENTS") }
+        /// Counted in periods, for time-slice SLIs.
+        @inlinable public static var periods: Self { .init(rawValue: "PERIODS") }
+    }
+
+    public struct SloCalendarUnit: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A calendar month.
+        @inlinable public static var month: Self { .init(rawValue: "MONTH") }
+        /// A calendar week.
+        @inlinable public static var week: Self { .init(rawValue: "WEEK") }
+    }
+
+    public struct SloReportErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The SLO does not exist in the space: it never existed, was deleted, or
+        /// belongs to another space.
+        @inlinable public static var notFound: Self { .init(rawValue: "NOT_FOUND") }
+    }
+
+    public struct SloSortField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Sort by SLO name.
+        @inlinable public static var name: Self { .init(rawValue: "NAME") }
+        /// Sort by state. Descending order is CRITICAL, WARNING, NODATA, OK.
+        @inlinable public static var state: Self { .init(rawValue: "STATE") }
+    }
+
+    public struct SloSortOrder: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Ascending order.
+        @inlinable public static var asc: Self { .init(rawValue: "ASC") }
+        /// Descending order.
+        @inlinable public static var desc: Self { .init(rawValue: "DESC") }
+    }
+
+    public struct SloState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The error budget is exhausted, so the target is missed.
+        @inlinable public static var critical: Self { .init(rawValue: "CRITICAL") }
+        /// The SLO cannot be measured. The reason is reported separately.
+        @inlinable public static var nodata: Self { .init(rawValue: "NODATA") }
+        /// The target is met and the error budget consumed is below the warning ratio.
+        @inlinable public static var ok: Self { .init(rawValue: "OK") }
+        /// The target is met, but the error budget consumed has reached the warning ratio.
+        @inlinable public static var warning: Self { .init(rawValue: "WARNING") }
+    }
+
+    public struct SloWeekDay: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Weeks start on Friday.
+        @inlinable public static var friday: Self { .init(rawValue: "FRIDAY") }
+        /// Weeks start on Monday.
+        @inlinable public static var monday: Self { .init(rawValue: "MONDAY") }
+        /// Weeks start on Saturday.
+        @inlinable public static var saturday: Self { .init(rawValue: "SATURDAY") }
+        /// Weeks start on Sunday.
+        @inlinable public static var sunday: Self { .init(rawValue: "SUNDAY") }
+        /// Weeks start on Thursday.
+        @inlinable public static var thursday: Self { .init(rawValue: "THURSDAY") }
+        /// Weeks start on Tuesday.
+        @inlinable public static var tuesday: Self { .init(rawValue: "TUESDAY") }
+        /// Weeks start on Wednesday.
+        @inlinable public static var wednesday: Self { .init(rawValue: "WEDNESDAY") }
     }
 
     public struct Source: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -433,6 +877,20 @@ extension CloudWatchOmni {
         @inlinable public static var telemetry: Self { .init(rawValue: "TELEMETRY") }
         @inlinable public static var vpcFlowLog: Self { .init(rawValue: "VPC_FLOW_LOG") }
         @inlinable public static var wafAccessLog: Self { .init(rawValue: "WAF_ACCESS_LOG") }
+    }
+
+    public struct SpaceDataAccessRoleManagedPolicy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Attaches CloudWatchOmniAWSIntegrationPolicy.
+        @inlinable public static var awsIntegration: Self { .init(rawValue: "AWS_INTEGRATION") }
+        /// Attaches AIDevOpsAgentFullAccess.
+        @inlinable public static var devopsAgent: Self { .init(rawValue: "DEVOPS_AGENT") }
+        /// Attaches CloudWatchOmniModelInferencePolicy.
+        @inlinable public static var modelInference: Self { .init(rawValue: "MODEL_INFERENCE") }
     }
 
     public struct SpaceStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -473,6 +931,145 @@ extension CloudWatchOmni {
         @inlinable public static var fieldValue: Self { .init(rawValue: "FIELD_VALUE") }
     }
 
+    public struct TraceAttributeName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The model of each model call.
+        @inlinable public static var model: Self { .init(rawValue: "MODEL") }
+        /// The system instructions, as SHA-256 hashes of their text rather than the text itself. Present only
+        /// when the instrumentation records them.
+        @inlinable public static var systemInstructions: Self { .init(rawValue: "SYSTEM_INSTRUCTIONS") }
+        /// The names of the tools the agent called.
+        @inlinable public static var toolName: Self { .init(rawValue: "TOOL_NAME") }
+    }
+
+    public struct TraceMetricName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// 1 for a case with a failed span, otherwise 0. The mean is the share of cases that failed.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// The number of input tokens per case.
+        @inlinable public static var inputTokens: Self { .init(rawValue: "INPUT_TOKENS") }
+        /// The number of model calls per case, with each call counted once.
+        @inlinable public static var modelCalls: Self { .init(rawValue: "MODEL_CALLS") }
+        /// The number of output tokens per case.
+        @inlinable public static var outputTokens: Self { .init(rawValue: "OUTPUT_TOKENS") }
+        /// The number of tool calls per case.
+        @inlinable public static var toolCalls: Self { .init(rawValue: "TOOL_CALLS") }
+        /// The mean latency of a case's turns, in milliseconds.
+        @inlinable public static var turnLatencyMs: Self { .init(rawValue: "TURN_LATENCY_MS") }
+    }
+
+    public struct TraceStatsStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The stats are computed.
+        @inlinable public static var available: Self { .init(rawValue: "AVAILABLE") }
+        /// The run ended and the stats are being computed.
+        @inlinable public static var pending: Self { .init(rawValue: "PENDING") }
+        /// No stats could be computed. See statusReason.
+        @inlinable public static var unavailable: Self { .init(rawValue: "UNAVAILABLE") }
+    }
+
+    public struct TraceStatsStatusReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The execution role was denied a telemetry query.
+        @inlinable public static var accessDenied: Self { .init(rawValue: "ACCESS_DENIED") }
+        /// The stats could not be computed because of an internal error.
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        /// No case of the run has a traced turn.
+        @inlinable public static var noTraces: Self { .init(rawValue: "NO_TRACES") }
+        /// Telemetry queries kept failing or returned partial results.
+        @inlinable public static var queryFailed: Self { .init(rawValue: "QUERY_FAILED") }
+        /// Reading the spans would scan more than the run's scan budget.
+        @inlinable public static var scanLimit: Self { .init(rawValue: "SCAN_LIMIT") }
+        /// No spans of the agent were found for the cases read.
+        @inlinable public static var spansNotFound: Self { .init(rawValue: "SPANS_NOT_FOUND") }
+    }
+
+    public struct TruncatedField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The turn input.
+        @inlinable public static var input: Self { .init(rawValue: "input") }
+        /// The target's output.
+        @inlinable public static var output: Self { .init(rawValue: "output") }
+    }
+
+    public struct Verdict: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// No pass or fail was decided because the run did not finish. See verdictReasonCode.
+        @inlinable public static var didNotFinish: Self { .init(rawValue: "DID_NOT_FINISH") }
+        /// At least one gate of the rule did not hold.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// Every gate of the rule held.
+        @inlinable public static var passed: Self { .init(rawValue: "PASSED") }
+    }
+
+    public struct VerdictReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The average score of an evaluator whose scoreDirection is LOWER_IS_BETTER was above the gate's
+        /// maximum.
+        @inlinable public static var averageAboveMax: Self { .init(rawValue: "AVERAGE_ABOVE_MAX") }
+        /// An evaluator's average score was below the gate's minimum.
+        @inlinable public static var averageBelowMin: Self { .init(rawValue: "AVERAGE_BELOW_MIN") }
+        /// A vsControl check failed.
+        @inlinable public static var belowControl: Self { .init(rawValue: "BELOW_CONTROL") }
+        /// The control run ended as DID_NOT_FINISH, so there is nothing to compare with.
+        @inlinable public static var controlDidNotFinish: Self { .init(rawValue: "CONTROL_DID_NOT_FINISH") }
+        /// The number of fixed cases was below the gate's minimum.
+        @inlinable public static var fixedCasesBelowMin: Self { .init(rawValue: "FIXED_CASES_BELOW_MIN") }
+        /// The run ended because of an internal error.
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        /// The share of cases with no score was above the gate's maximum.
+        @inlinable public static var notScoredRateAboveMax: Self { .init(rawValue: "NOT_SCORED_RATE_ABOVE_MAX") }
+        /// The share of cases that passed was below the gate's minimum.
+        @inlinable public static var passRateBelowMin: Self { .init(rawValue: "PASS_RATE_BELOW_MIN") }
+        /// Every gate of the rule held.
+        @inlinable public static var passed: Self { .init(rawValue: "PASSED") }
+        /// The number of regressed cases was above the gate's maximum.
+        @inlinable public static var regressedCasesAboveMax: Self { .init(rawValue: "REGRESSED_CASES_ABOVE_MAX") }
+        /// Access was denied when writing the run's records. Returned by the API only, because no run record
+        /// can be written.
+        @inlinable public static var resultsWriteDenied: Self { .init(rawValue: "RESULTS_WRITE_DENIED") }
+        /// Writing the run's records failed for a reason other than access and could not be retried.
+        /// Returned by the API only, because no run record can be written.
+        @inlinable public static var resultsWriteFailed: Self { .init(rawValue: "RESULTS_WRITE_FAILED") }
+        /// The AgentCore batch evaluation for the hosted run failed.
+        @inlinable public static var runnerFailed: Self { .init(rawValue: "RUNNER_FAILED") }
+        /// A regressedScores check failed: the target scored worse than the control on at least one case
+        /// and evaluator.
+        @inlinable public static var scoreRegressed: Self { .init(rawValue: "SCORE_REGRESSED") }
+        /// The run was stopped before it finished.
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+        /// The share of unpaired cases was above the gate's maximum.
+        @inlinable public static var unpairedCaseRateAboveMax: Self { .init(rawValue: "UNPAIRED_CASE_RATE_ABOVE_MAX") }
+    }
+
     public struct ViewType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -484,6 +1081,166 @@ extension CloudWatchOmni {
         @inlinable public static var managed: Self { .init(rawValue: "MANAGED") }
         /// A view created and owned by the customer.
         @inlinable public static var user: Self { .init(rawValue: "USER") }
+    }
+
+    public enum ControlSource: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Uses the newest earlier run of this experiment with verdict PASSED that matches this run: the same
+        /// dataset at the same dataset version (a run with no version matches only a run with no version), and
+        /// the same set of evaluator IDs, in any order. Resolved when the run starts, with the endpointArn
+        /// filter when given. Fails with CONTROL_RUN_NOT_FOUND if there is none.
+        case latestPassed(LatestPassedFilter)
+        /// The ID of an earlier run of this experiment. The run must be COMPLETED, must not be a CONTROL run,
+        /// and must match this run: the same dataset at the same dataset version (a run with no version
+        /// matches only a run with no version), and the same set of evaluator IDs, in any order. Fails with
+        /// CONTROL_RUN_INVALID otherwise, naming what differs: the dataset version expected and found, or the
+        /// evaluators the control is missing or has in extra.
+        case runId(String)
+        /// A version of the experiment's target to run alongside the run as a live control. Hosted runs
+        /// only. Must be the same kind as the experiment's target (TARGET_MISMATCH); not supported on
+        /// reported runs (CONTROL_TARGET_UNSUPPORTED).
+        case target(TargetConfig)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .latestPassed:
+                let value = try container.decode(LatestPassedFilter.self, forKey: .latestPassed)
+                self = .latestPassed(value)
+            case .runId:
+                let value = try container.decode(String.self, forKey: .runId)
+                self = .runId(value)
+            case .target:
+                let value = try container.decode(TargetConfig.self, forKey: .target)
+                self = .target(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .latestPassed(let value):
+                try container.encode(value, forKey: .latestPassed)
+            case .runId(let value):
+                try container.encode(value, forKey: .runId)
+            case .target(let value):
+                try container.encode(value, forKey: .target)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .runId(let value):
+                try self.validate(value, name: "runId", parent: name, max: 128)
+                try self.validate(value, name: "runId", parent: name, min: 1)
+                try self.validate(value, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+            case .target(let value):
+                try value.validate(name: "\(name).target")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case latestPassed = "latestPassed"
+            case runId = "runId"
+            case target = "target"
+        }
+    }
+
+    public enum EvidenceDetails: AWSDecodableShape, Sendable {
+        case log(LogEvidenceDetails)
+        case metric(MetricEvidenceDetails)
+        case trace(TraceEvidenceDetails)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .log:
+                let value = try container.decode(LogEvidenceDetails.self, forKey: .log)
+                self = .log(value)
+            case .metric:
+                let value = try container.decode(MetricEvidenceDetails.self, forKey: .metric)
+                self = .metric(value)
+            case .trace:
+                let value = try container.decode(TraceEvidenceDetails.self, forKey: .trace)
+                self = .trace(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case log = "log"
+            case metric = "metric"
+            case trace = "trace"
+        }
+    }
+
+    public enum GateBound: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The maximum value of the metric. A finite number from 0 to 1.
+        case max(Double)
+        /// The minimum value of the metric. A finite number from 0 to 1 for a rate, or from -1e9 to 1e9 for
+        /// an evaluator average.
+        case min(Double)
+        /// A bound relative to the control's value of the same metric, both over the cases both runs have:
+        /// passRate and notScoredRate judged by the rule's criteria on the evaluators both runs have,
+        /// evaluatorAverage over the cases both runs scored on it. A check with nothing to compare (an
+        /// evaluator the control doesn't have, or no such cases) is skipped and left out of the checks.
+        /// Not valid on regressedCases, fixedCases, regressedScores or unpairedCaseRate, which already
+        /// compare with the control (RULE_BOUND_INVALID). Requires a control (RULE_CONTROL_REQUIRED).
+        case vsControl(ControlBound)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .max:
+                let value = try container.decode(Double.self, forKey: .max)
+                self = .max(value)
+            case .min:
+                let value = try container.decode(Double.self, forKey: .min)
+                self = .min(value)
+            case .vsControl:
+                let value = try container.decode(ControlBound.self, forKey: .vsControl)
+                self = .vsControl(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .max(let value):
+                try container.encode(value, forKey: .max)
+            case .min(let value):
+                try container.encode(value, forKey: .min)
+            case .vsControl(let value):
+                try container.encode(value, forKey: .vsControl)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case max = "max"
+            case min = "min"
+            case vsControl = "vsControl"
+        }
     }
 
     public enum IntegrationCredential: AWSEncodableShape, Sendable {
@@ -537,6 +1294,447 @@ extension CloudWatchOmni {
             case integrationArn = "integrationArn"
             case integrationId = "integrationId"
             case integrationName = "integrationName"
+        }
+    }
+
+    public enum Rule: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An alert on the burn rate or the error budget of a service level objective
+        /// (SLO) in the same space. On UpdateAlert, omitted members stay unchanged and
+        /// a supplied block replaces that block whole. An alert cannot switch between
+        /// telemetryRule and sloRule.
+        case sloRule(SloRule)
+        /// The telemetry-based rule definition.
+        case telemetryRule(TelemetryRule)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .sloRule:
+                let value = try container.decode(SloRule.self, forKey: .sloRule)
+                self = .sloRule(value)
+            case .telemetryRule:
+                let value = try container.decode(TelemetryRule.self, forKey: .telemetryRule)
+                self = .telemetryRule(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .sloRule(let value):
+                try container.encode(value, forKey: .sloRule)
+            case .telemetryRule(let value):
+                try container.encode(value, forKey: .telemetryRule)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .sloRule(let value):
+                try value.validate(name: "\(name).sloRule")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sloRule = "sloRule"
+            case telemetryRule = "telemetryRule"
+        }
+    }
+
+    public enum RuleThreshold: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The maximum passing score, for a numeric evaluator whose scoreDirection is LOWER_IS_BETTER. A
+        /// finite number from -1e9 to 1e9.
+        case maxScore(Double)
+        /// The minimum passing score, for a numeric evaluator. A finite number from -1e9 to 1e9.
+        case minScore(Double)
+        /// The labels that pass, for a categorical evaluator. From 1 to 16 labels, each up to 256 characters.
+        case passLabels([String])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .maxScore:
+                let value = try container.decode(Double.self, forKey: .maxScore)
+                self = .maxScore(value)
+            case .minScore:
+                let value = try container.decode(Double.self, forKey: .minScore)
+                self = .minScore(value)
+            case .passLabels:
+                let value = try container.decode([String].self, forKey: .passLabels)
+                self = .passLabels(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .maxScore(let value):
+                try container.encode(value, forKey: .maxScore)
+            case .minScore(let value):
+                try container.encode(value, forKey: .minScore)
+            case .passLabels(let value):
+                try container.encode(value, forKey: .passLabels)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .passLabels(let value):
+                try value.forEach {
+                    try validate($0, name: "passLabels[]", parent: name, max: 256)
+                    try validate($0, name: "passLabels[]", parent: name, min: 1)
+                    try validate($0, name: "passLabels[]", parent: name, pattern: "^[^\\p{C}]+$")
+                }
+                try self.validate(value, name: "passLabels", parent: name, max: 16)
+                try self.validate(value, name: "passLabels", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxScore = "maxScore"
+            case minScore = "minScore"
+            case passLabels = "passLabels"
+        }
+    }
+
+    public enum RunMetric: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The average score of a numeric evaluator. Higher is better, so the gate takes min, unless the
+        /// evaluator's scoreDirection is LOWER_IS_BETTER, when it takes max.
+        case evaluatorAverage(EvaluatorRef)
+        /// The cases that fail on the control and pass on the target, of the cases both runs have, each
+        /// judged on both sides by the rule's criteria on the evaluators both runs have. Higher is better.
+        /// Requires a control (RULE_CONTROL_REQUIRED).
+        case fixedCases
+        /// The share of cases with no score. Lower is better. When no min or max gate names this metric, a
+        /// max of 0.05 applies; a vsControl gate on it does not replace that default.
+        case notScoredRate
+        /// The share of cases that pass. Higher is better.
+        case passRate
+        /// The cases that pass on the control and fail on the target, of the cases both runs have, each
+        /// judged on both sides by the rule's criteria on the evaluators both runs have. Lower is better.
+        /// Requires a control (RULE_CONTROL_REQUIRED).
+        case regressedCases
+        /// Fails the run when, for any case that both runs scored, on any evaluator that both runs have,
+        /// the target scored worse than the control: lower, or higher for an evaluator whose scoreDirection
+        /// is LOWER_IS_BETTER on the target run. Requires a control (RULE_CONTROL_REQUIRED). Takes no bound.
+        case regressedScores
+        /// The share of cases that are not judged on both the target and the control. Lower is better.
+        /// Requires a control (RULE_CONTROL_REQUIRED). Checked only when the rule has a gate on it:
+        /// comparing with a control adds no gate.
+        case unpairedCaseRate
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .evaluatorAverage:
+                let value = try container.decode(EvaluatorRef.self, forKey: .evaluatorAverage)
+                self = .evaluatorAverage(value)
+            case .fixedCases:
+                self = .fixedCases
+            case .notScoredRate:
+                self = .notScoredRate
+            case .passRate:
+                self = .passRate
+            case .regressedCases:
+                self = .regressedCases
+            case .regressedScores:
+                self = .regressedScores
+            case .unpairedCaseRate:
+                self = .unpairedCaseRate
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .evaluatorAverage(let value):
+                try container.encode(value, forKey: .evaluatorAverage)
+            case .fixedCases:
+                try container.encode([String: String](), forKey: .fixedCases)
+            case .notScoredRate:
+                try container.encode([String: String](), forKey: .notScoredRate)
+            case .passRate:
+                try container.encode([String: String](), forKey: .passRate)
+            case .regressedCases:
+                try container.encode([String: String](), forKey: .regressedCases)
+            case .regressedScores:
+                try container.encode([String: String](), forKey: .regressedScores)
+            case .unpairedCaseRate:
+                try container.encode([String: String](), forKey: .unpairedCaseRate)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .evaluatorAverage(let value):
+                try value.validate(name: "\(name).evaluatorAverage")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluatorAverage = "evaluatorAverage"
+            case fixedCases = "fixedCases"
+            case notScoredRate = "notScoredRate"
+            case passRate = "passRate"
+            case regressedCases = "regressedCases"
+            case regressedScores = "regressedScores"
+            case unpairedCaseRate = "unpairedCaseRate"
+        }
+    }
+
+    public enum Sli: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Request-based: the share of events that were good, out of all events.
+        case events(SliEvents)
+        /// Time-slice: the share of periods that were good.
+        case periods(SliPeriods)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .events:
+                let value = try container.decode(SliEvents.self, forKey: .events)
+                self = .events(value)
+            case .periods:
+                let value = try container.decode(SliPeriods.self, forKey: .periods)
+                self = .periods(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .events(let value):
+                try container.encode(value, forKey: .events)
+            case .periods(let value):
+                try container.encode(value, forKey: .periods)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case events = "events"
+            case periods = "periods"
+        }
+    }
+
+    public enum SloAlertCondition: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Fire on how fast the error budget is being spent.
+        case burnRate(SloBurnRateCondition)
+        /// Fire on how much of the error budget has been spent.
+        case errorBudget(SloErrorBudgetCondition)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .burnRate:
+                let value = try container.decode(SloBurnRateCondition.self, forKey: .burnRate)
+                self = .burnRate(value)
+            case .errorBudget:
+                let value = try container.decode(SloErrorBudgetCondition.self, forKey: .errorBudget)
+                self = .errorBudget(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .burnRate(let value):
+                try container.encode(value, forKey: .burnRate)
+            case .errorBudget(let value):
+                try container.encode(value, forKey: .errorBudget)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case burnRate = "burnRate"
+            case errorBudget = "errorBudget"
+        }
+    }
+
+    public enum SloTimeWindow: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// A calendar week or month. The totals restart at each boundary.
+        case calendar(SloCalendarWindow)
+        /// A window covering the most recent days, moving with every evaluation.
+        case rolling(SloRollingWindow)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .calendar:
+                let value = try container.decode(SloCalendarWindow.self, forKey: .calendar)
+                self = .calendar(value)
+            case .rolling:
+                let value = try container.decode(SloRollingWindow.self, forKey: .rolling)
+                self = .rolling(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .calendar(let value):
+                try container.encode(value, forKey: .calendar)
+            case .rolling(let value):
+                try container.encode(value, forKey: .rolling)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case calendar = "calendar"
+            case rolling = "rolling"
+        }
+    }
+
+    public enum TargetConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An endpoint of the experiment's AgentCore Runtime.
+        case agentCoreRuntime(AgentCoreRuntimeTarget)
+        /// A label for what was tried, for a custom target.
+        case custom(CustomTarget)
+        /// A URL of the experiment's HTTPS service.
+        case httpsEndpoint(HttpsEndpointTarget)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .agentCoreRuntime:
+                let value = try container.decode(AgentCoreRuntimeTarget.self, forKey: .agentCoreRuntime)
+                self = .agentCoreRuntime(value)
+            case .custom:
+                let value = try container.decode(CustomTarget.self, forKey: .custom)
+                self = .custom(value)
+            case .httpsEndpoint:
+                let value = try container.decode(HttpsEndpointTarget.self, forKey: .httpsEndpoint)
+                self = .httpsEndpoint(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .agentCoreRuntime(let value):
+                try container.encode(value, forKey: .agentCoreRuntime)
+            case .custom(let value):
+                try container.encode(value, forKey: .custom)
+            case .httpsEndpoint(let value):
+                try container.encode(value, forKey: .httpsEndpoint)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .agentCoreRuntime(let value):
+                try value.validate(name: "\(name).agentCoreRuntime")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreRuntime = "agentCoreRuntime"
+            case custom = "custom"
+            case httpsEndpoint = "httpsEndpoint"
+        }
+    }
+
+    public enum TargetDefinition: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An AgentCore Runtime, identified by its ARN.
+        case agentCoreRuntime(AgentCoreRuntimeDefinition)
+        /// Any other target, such as a prompt, a model, or a script. Reported runs only.
+        case custom
+        /// A service reached over HTTPS, identified by its base URL.
+        case httpsEndpoint(HttpsEndpointDefinition)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .agentCoreRuntime:
+                let value = try container.decode(AgentCoreRuntimeDefinition.self, forKey: .agentCoreRuntime)
+                self = .agentCoreRuntime(value)
+            case .custom:
+                self = .custom
+            case .httpsEndpoint:
+                let value = try container.decode(HttpsEndpointDefinition.self, forKey: .httpsEndpoint)
+                self = .httpsEndpoint(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .agentCoreRuntime(let value):
+                try container.encode(value, forKey: .agentCoreRuntime)
+            case .custom:
+                try container.encode([String: String](), forKey: .custom)
+            case .httpsEndpoint(let value):
+                try container.encode(value, forKey: .httpsEndpoint)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreRuntime = "agentCoreRuntime"
+            case custom = "custom"
+            case httpsEndpoint = "httpsEndpoint"
         }
     }
 
@@ -778,6 +1976,68 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct AgentCoreEvaluationRole: AWSDecodableShape {
+        /// The ARN of the AgentCore evaluation role in the target account.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct AgentCoreEvaluationRoleConfiguration: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct AgentCoreRuntimeDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the AgentCore Runtime. Each run specifies one of its endpoints.
+        public let runtimeArn: String
+
+        @inlinable
+        public init(runtimeArn: String) {
+            self.runtimeArn = runtimeArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case runtimeArn = "runtimeArn"
+        }
+    }
+
+    public struct AgentCoreRuntimeTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the runtime endpoint. Must belong to the experiment's runtimeArn.
+        public let endpointArn: String
+        /// The request sent to the agent for each turn, in the AgentCore datasetExecutionConfig format:
+        /// a JSON object containing exactly one {{turn.input}} as a complete string value. The
+        /// AgentCore default is {"prompt":"{{turn.input}}"}. An invalid template fails with a
+        /// ValidationException.
+        public let requestTemplate: String?
+        /// The runtime version the endpoint pointed to. For hosted runs, output only and resolved when
+        /// the run starts. Optional for reported runs.
+        public let version: String?
+
+        @inlinable
+        public init(endpointArn: String, requestTemplate: String? = nil, version: String? = nil) {
+            self.endpointArn = endpointArn
+            self.requestTemplate = requestTemplate
+            self.version = version
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.requestTemplate, name: "requestTemplate", parent: name, max: 10240)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointArn = "endpointArn"
+            case requestTemplate = "requestTemplate"
+            case version = "version"
+        }
+    }
+
     public struct Alert: AWSDecodableShape {
         /// The AWS account ID that owns the alert.
         public let accountId: String
@@ -911,15 +2171,21 @@ extension CloudWatchOmni {
         public let names: [String]?
         /// Filter to alerts by whether notifications are enabled.
         public let notificationsEnabled: Bool?
+        /// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR
+        /// semantics). Alerts with a telemetryRule never match, and an unknown id
+        /// matches nothing. Combines with the other filters using AND; it is not
+        /// part of the {@code names}, {@code namePrefix}, {@code ids} exclusion.
+        public let sloIds: [String]?
         /// Filter to alerts currently in any of these states (OR semantics).
         public let stateValue: [AlertState]?
 
         @inlinable
-        public init(ids: [String]? = nil, namePrefix: String? = nil, names: [String]? = nil, notificationsEnabled: Bool? = nil, stateValue: [AlertState]? = nil) {
+        public init(ids: [String]? = nil, namePrefix: String? = nil, names: [String]? = nil, notificationsEnabled: Bool? = nil, sloIds: [String]? = nil, stateValue: [AlertState]? = nil) {
             self.ids = ids
             self.namePrefix = namePrefix
             self.names = names
             self.notificationsEnabled = notificationsEnabled
+            self.sloIds = sloIds
             self.stateValue = stateValue
         }
 
@@ -933,6 +2199,13 @@ extension CloudWatchOmni {
             try self.validate(self.ids, name: "ids", parent: name, min: 1)
             try self.validate(self.names, name: "names", parent: name, max: 50)
             try self.validate(self.names, name: "names", parent: name, min: 1)
+            try self.sloIds?.forEach {
+                try validate($0, name: "sloIds[]", parent: name, max: 32)
+                try validate($0, name: "sloIds[]", parent: name, min: 32)
+                try validate($0, name: "sloIds[]", parent: name, pattern: "^[0-9a-f]{32}$")
+            }
+            try self.validate(self.sloIds, name: "sloIds", parent: name, max: 50)
+            try self.validate(self.sloIds, name: "sloIds", parent: name, min: 1)
             try self.validate(self.stateValue, name: "stateValue", parent: name, max: 4)
         }
 
@@ -941,6 +2214,7 @@ extension CloudWatchOmni {
             case namePrefix = "namePrefix"
             case names = "names"
             case notificationsEnabled = "notificationsEnabled"
+            case sloIds = "sloIds"
             case stateValue = "stateValue"
         }
     }
@@ -1021,6 +2295,9 @@ extension CloudWatchOmni {
         public let notificationStatus: NotificationStatus?
         /// The ID of the access profile associated with the alert.
         public let profileId: String?
+        /// The SLO the alert is built on. Present only for alerts with an sloRule;
+        /// absent for telemetry alerts.
+        public let sloId: String?
         /// The ID of the space the alert belongs to.
         public let spaceId: String?
         /// Live evaluation state (read-only, system-managed).
@@ -1029,13 +2306,14 @@ extension CloudWatchOmni {
         public let updatedAt: Date
 
         @inlinable
-        public init(alertArn: String, alertId: String? = nil, createdAt: Date, name: String, notificationStatus: NotificationStatus? = nil, profileId: String? = nil, spaceId: String? = nil, state: AlertStateInfo, updatedAt: Date) {
+        public init(alertArn: String, alertId: String? = nil, createdAt: Date, name: String, notificationStatus: NotificationStatus? = nil, profileId: String? = nil, sloId: String? = nil, spaceId: String? = nil, state: AlertStateInfo, updatedAt: Date) {
             self.alertArn = alertArn
             self.alertId = alertId
             self.createdAt = createdAt
             self.name = name
             self.notificationStatus = notificationStatus
             self.profileId = profileId
+            self.sloId = sloId
             self.spaceId = spaceId
             self.state = state
             self.updatedAt = updatedAt
@@ -1048,9 +2326,89 @@ extension CloudWatchOmni {
             case name = "name"
             case notificationStatus = "notificationStatus"
             case profileId = "profileId"
+            case sloId = "sloId"
             case spaceId = "spaceId"
             case state = "state"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct Anomaly: AWSDecodableShape {
+        /// The unique identifier of the anomaly episode.
+        public let anomalyId: String
+        /// The analyzer-specific classification of what kind of anomaly this is.
+        public let anomalyType: String?
+        /// Cloud provider from the topology node identity (e.g. "aws", "azure").
+        public let cloudProvider: String?
+        /// A human-readable description of the detected behavior. Sensitive customer content.
+        public let description: String?
+        /// Arbitrary key-value details. Nested values are flattened to strings. Sensitive customer content.
+        public let details: [String: String]?
+        /// Up to 100 timestamped per-occurrence samples.
+        public let evidenceSamples: [Evidence]?
+        /// Timestamp of the first occurrence in this episode, serialized as epoch seconds.
+        public let firstSeenAt: Date?
+        /// Timestamp of the most recent occurrence in this episode, serialized as epoch seconds.
+        public let lastSeenAt: Date?
+        /// Topology graph node ID resolved at write time. Absent when the topology
+        /// resolver could not match the service to a graph node.
+        public let nodeId: String?
+        /// Whether the node is a service, a resource, or a remote service.
+        public let nodeType: NodeType?
+        /// Total occurrences merged into this anomaly episode.
+        public let occurrenceCount: Int?
+        /// The monitored service the anomaly was detected on.
+        public let service: String
+        /// The severity of the anomaly as most recently evaluated.
+        public let severity: Severity?
+        /// The kind of telemetry signal the anomaly was detected in.
+        public let signalType: AnomalySignalType
+        /// Account that produced the signal (may differ from owner for centralized monitoring).
+        public let sourceAccountId: String?
+        /// Region where the source signal was produced.
+        public let sourceRegion: String?
+        /// Short human-readable label assigned by the analyzer. Sensitive customer content.
+        public let title: String?
+
+        @inlinable
+        public init(anomalyId: String, anomalyType: String? = nil, cloudProvider: String? = nil, description: String? = nil, details: [String: String]? = nil, evidenceSamples: [Evidence]? = nil, firstSeenAt: Date? = nil, lastSeenAt: Date? = nil, nodeId: String? = nil, nodeType: NodeType? = nil, occurrenceCount: Int? = nil, service: String, severity: Severity? = nil, signalType: AnomalySignalType, sourceAccountId: String? = nil, sourceRegion: String? = nil, title: String? = nil) {
+            self.anomalyId = anomalyId
+            self.anomalyType = anomalyType
+            self.cloudProvider = cloudProvider
+            self.description = description
+            self.details = details
+            self.evidenceSamples = evidenceSamples
+            self.firstSeenAt = firstSeenAt
+            self.lastSeenAt = lastSeenAt
+            self.nodeId = nodeId
+            self.nodeType = nodeType
+            self.occurrenceCount = occurrenceCount
+            self.service = service
+            self.severity = severity
+            self.signalType = signalType
+            self.sourceAccountId = sourceAccountId
+            self.sourceRegion = sourceRegion
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case anomalyId = "anomalyId"
+            case anomalyType = "anomalyType"
+            case cloudProvider = "cloudProvider"
+            case description = "description"
+            case details = "details"
+            case evidenceSamples = "evidenceSamples"
+            case firstSeenAt = "firstSeenAt"
+            case lastSeenAt = "lastSeenAt"
+            case nodeId = "nodeId"
+            case nodeType = "nodeType"
+            case occurrenceCount = "occurrenceCount"
+            case service = "service"
+            case severity = "severity"
+            case signalType = "signalType"
+            case sourceAccountId = "sourceAccountId"
+            case sourceRegion = "sourceRegion"
+            case title = "title"
         }
     }
 
@@ -1065,6 +2423,38 @@ extension CloudWatchOmni {
 
         private enum CodingKeys: String, CodingKey {
             case apiKeyValue = "apiKeyValue"
+        }
+    }
+
+    public struct AutoInvestigationEntry: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of an active AWS DevOps Agent integration in the account and Region of the
+        /// configuration. At most 1011 characters, the AWS-wide ARN limit.
+        public let integrationArn: String
+        /// The lowest observation severity that starts an investigation. An investigation
+        /// starts only for an observation whose severity, ranked LOW below MEDIUM below HIGH,
+        /// is at or above this value. In a PutIntelligenceConfiguration request, an entry for the
+        /// stored entry's integration sent without this member keeps the stored value. A new
+        /// entry, or an entry for another integration, sent without it gets HIGH, so only HIGH
+        /// observations start an investigation. GetIntelligenceConfiguration and the
+        /// PutIntelligenceConfiguration output always show the value in effect, HIGH for an entry
+        /// stored without one.
+        public let minimumSeverity: ObservationSeverity?
+
+        @inlinable
+        public init(integrationArn: String, minimumSeverity: ObservationSeverity? = nil) {
+            self.integrationArn = integrationArn
+            self.minimumSeverity = minimumSeverity
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.integrationArn, name: "integrationArn", parent: name, max: 2048)
+            try self.validate(self.integrationArn, name: "integrationArn", parent: name, min: 1)
+            try self.validate(self.integrationArn, name: "integrationArn", parent: name, pattern: "^arn:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case integrationArn = "integrationArn"
+            case minimumSeverity = "minimumSeverity"
         }
     }
 
@@ -1094,7 +2484,241 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct BatchEvaluationProgress: AWSDecodableShape {
+        /// The ARN of the AgentCore batch evaluation that runs the hosted run. Absent until AgentCore accepts
+        /// the start of the hosted run.
+        public let batchEvaluationArn: String?
+        /// The number of sessions that have completed.
+        public let sessionsCompleted: Int?
+        /// The number of sessions that failed.
+        public let sessionsFailed: Int?
+        /// The number of sessions the batch evaluation ignored.
+        public let sessionsIgnored: Int?
+        /// The number of sessions in progress.
+        public let sessionsInProgress: Int?
+        /// The total number of sessions in the batch evaluation.
+        public let totalSessions: Int?
+
+        @inlinable
+        public init(batchEvaluationArn: String? = nil, sessionsCompleted: Int? = nil, sessionsFailed: Int? = nil, sessionsIgnored: Int? = nil, sessionsInProgress: Int? = nil, totalSessions: Int? = nil) {
+            self.batchEvaluationArn = batchEvaluationArn
+            self.sessionsCompleted = sessionsCompleted
+            self.sessionsFailed = sessionsFailed
+            self.sessionsIgnored = sessionsIgnored
+            self.sessionsInProgress = sessionsInProgress
+            self.totalSessions = totalSessions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case batchEvaluationArn = "batchEvaluationArn"
+            case sessionsCompleted = "sessionsCompleted"
+            case sessionsFailed = "sessionsFailed"
+            case sessionsIgnored = "sessionsIgnored"
+            case sessionsInProgress = "sessionsInProgress"
+            case totalSessions = "totalSessions"
+        }
+    }
+
+    public struct BatchGetOmniSloReportInput: AWSEncodableShape {
+        /// The burn-rate window. Omitted means a 60-minute window.
+        public let burnRate: SloReportBurnRateInput?
+        /// The SLOs to report on: 1 to 50 identifiers, each at most once.
+        public let sloIds: [String]
+        /// The unique ID of the space that owns the SLOs.
+        public let spaceId: String
+
+        @inlinable
+        public init(burnRate: SloReportBurnRateInput? = nil, sloIds: [String], spaceId: String) {
+            self.burnRate = burnRate
+            self.sloIds = sloIds
+            self.spaceId = spaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.sloIds.forEach {
+                try validate($0, name: "sloIds[]", parent: name, max: 32)
+                try validate($0, name: "sloIds[]", parent: name, min: 32)
+                try validate($0, name: "sloIds[]", parent: name, pattern: "^[0-9a-f]{32}$")
+            }
+            try self.validate(self.sloIds, name: "sloIds", parent: name, max: 50)
+            try self.validate(self.sloIds, name: "sloIds", parent: name, min: 1)
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case burnRate = "burnRate"
+            case sloIds = "sloIds"
+            case spaceId = "spaceId"
+        }
+    }
+
+    public struct BatchGetOmniSloReportOutput: AWSDecodableShape {
+        /// One entry for each requested SLO that could not be reported on.
+        public let errors: [SloReportError]
+        /// One report for each requested SLO that exists in the space.
+        public let reports: [SloReport]
+
+        @inlinable
+        public init(errors: [SloReportError], reports: [SloReport]) {
+            self.errors = errors
+            self.reports = reports
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "errors"
+            case reports = "reports"
+        }
+    }
+
+    public struct CaseEvaluatorResult: AWSEncodableShape {
+        /// The error, when the evaluator produced no result for the case. Cannot be set together with
+        /// score or label.
+        public let error: ScoringError?
+        /// The ID of the evaluator that produced this result. Must be one of the run's evaluators.
+        public let evaluatorId: String
+        /// The evaluator's explanation of the result. Truncated above 4 KB, in which case
+        /// explanationTruncated is true.
+        public let explanation: String?
+        /// Whether explanation was truncated.
+        public let explanationTruncated: Bool?
+        /// The categorical label the evaluator assigned to the case.
+        public let label: String?
+        /// The numeric score, a finite number from -1e9 to 1e9. The service keeps up to 12 decimal
+        /// places.
+        public let score: Double?
+
+        @inlinable
+        public init(error: ScoringError? = nil, evaluatorId: String, explanation: String? = nil, explanationTruncated: Bool? = nil, label: String? = nil, score: Double? = nil) {
+            self.error = error
+            self.evaluatorId = evaluatorId
+            self.explanation = explanation
+            self.explanationTruncated = explanationTruncated
+            self.label = label
+            self.score = score
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, max: 256)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, min: 1)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, pattern: "^[A-Za-z0-9._:/-]+$")
+            try self.validate(self.explanation, name: "explanation", parent: name, max: 262144)
+            try self.validate(self.label, name: "label", parent: name, max: 256)
+            try self.validate(self.label, name: "label", parent: name, min: 1)
+            try self.validate(self.label, name: "label", parent: name, pattern: "^[^\\p{C}]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case error = "error"
+            case evaluatorId = "evaluatorId"
+            case explanation = "explanation"
+            case explanationTruncated = "explanationTruncated"
+            case label = "label"
+            case score = "score"
+        }
+    }
+
+    public struct CaseTurn: AWSEncodableShape {
+        /// The input sent to the target for the turn. Truncated above 16 KB (UTF-8) in the case record,
+        /// and then listed in truncated.
+        public let input: String?
+        /// The target's response to the turn. Truncated above 16 KB (UTF-8) in the case record.
+        public let output: String?
+        /// The trace ID of the turn. Required on every turn of a COMPLETED case. A case that didn't
+        /// complete may end in turns without a trace ID, such as turns that weren't run; every turn
+        /// before them must have one.
+        public let traceId: String?
+        /// The fields that were truncated. List the fields shortened before sending; the service adds
+        /// the fields it truncates.
+        public let truncated: [TruncatedField]?
+
+        @inlinable
+        public init(input: String? = nil, output: String? = nil, traceId: String? = nil, truncated: [TruncatedField]? = nil) {
+            self.input = input
+            self.output = output
+            self.traceId = traceId
+            self.truncated = truncated
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.input, name: "input", parent: name, max: 262144)
+            try self.validate(self.output, name: "output", parent: name, max: 262144)
+            try self.validate(self.traceId, name: "traceId", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+            try self.validate(self.truncated, name: "truncated", parent: name, max: 2)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case input = "input"
+            case output = "output"
+            case traceId = "traceId"
+            case truncated = "truncated"
+        }
+    }
+
+    public struct CaseWriteResult: AWSDecodableShape {
+        /// The ID of the case that was written.
+        public let caseId: String
+        /// The status of the case, derived from its scores and the run's rule, if the run has one.
+        public let status: CaseStatus
+        /// The reason for the status. Present only for statuses that have a reason.
+        public let statusReason: CaseStatusReason?
+
+        @inlinable
+        public init(caseId: String, status: CaseStatus, statusReason: CaseStatusReason? = nil) {
+            self.caseId = caseId
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseId = "caseId"
+            case status = "status"
+            case statusReason = "statusReason"
+        }
+    }
+
+    public struct CompleteExperimentRunInput: AWSEncodableShape {
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// The ID of the run to complete.
+        public let runId: String
+
+        @inlinable
+        public init(experimentId: String, runId: String) {
+            self.experimentId = experimentId
+            self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 128)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+            case runId = "runId"
+        }
+    }
+
+    public struct CompleteExperimentRunOutput: AWSDecodableShape {
+        /// The details of the completed run, with its summary, evaluator metrics, and its verdict
+        /// when it has a rule.
+        public let run: ExperimentRunDetails
+
+        @inlinable
+        public init(run: ExperimentRunDetails) {
+            self.run = run
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case run = "run"
+        }
+    }
+
+    public struct ConflictException: AWSDecodableShape {
         /// The type of conflict that caused the request to fail. Not always present.
         public let conflictType: String?
         /// The identifier of the resource that is in conflict. Not always present.
@@ -1131,6 +2755,25 @@ extension CloudWatchOmni {
         private enum CodingKeys: String, CodingKey {
             case criticalCount = "criticalCount"
             case warningCount = "warningCount"
+        }
+    }
+
+    public struct ControlBound: AWSEncodableShape & AWSDecodableShape {
+        /// The least acceptable change, where positive is always better. For example, -0.02 allows at most
+        /// 0.02 worse, 0 requires no worse, and 0.01 requires at least 0.01 better.
+        public let minDelta: Double
+        /// Whether minDelta is an absolute change or a change relative to the control's value.
+        public let mode: DeltaMode
+
+        @inlinable
+        public init(minDelta: Double, mode: DeltaMode) {
+            self.minDelta = minDelta
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case minDelta = "minDelta"
+            case mode = "mode"
         }
     }
 
@@ -1321,6 +2964,7 @@ extension CloudWatchOmni {
             try self.validate(self.profileId, name: "profileId", parent: name, max: 64)
             try self.validate(self.profileId, name: "profileId", parent: name, min: 1)
             try self.validate(self.profileId, name: "profileId", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.rule.validate(name: "\(name).rule")
             try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
@@ -1560,6 +3204,81 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct CreateExperimentInput: AWSEncodableShape {
+        /// Idempotency token for safe retries. Repeated requests with the same token return the original result
+        /// instead of creating a second experiment.
+        public let clientToken: String?
+        /// An optional description of the experiment. Up to 1,024 characters, with no control characters.
+        public let description: String?
+        /// The configuration for the experiment's type. Its member must match experimentType: a DATASET experiment
+        /// takes experimentConfig.dataset. The caller must have iam:PassRole on the execution role, the role must be
+        /// assumable, and the results log group must exist and use the Standard log class.
+        public let experimentConfig: ExperimentConfig
+        /// The type of the experiment. Cannot be changed after the experiment is created.
+        public let experimentType: ExperimentType
+        /// The name of the experiment.
+        public let name: String?
+        /// The tags to associate with the experiment. Tag keys that begin with the reserved `aws:` prefix are
+        /// rejected with a ValidationException.
+        public let tags: [String: String]?
+        /// The target that the experiment tests, including its service name, environment, and definition. Cannot
+        /// be changed after the experiment is created.
+        public let target: ExperimentTarget
+
+        @inlinable
+        public init(clientToken: String? = CreateExperimentInput.idempotencyToken(), description: String? = nil, experimentConfig: ExperimentConfig, experimentType: ExperimentType, name: String? = nil, tags: [String: String]? = nil, target: ExperimentTarget) {
+            self.clientToken = clientToken
+            self.description = description
+            self.experimentConfig = experimentConfig
+            self.experimentType = experimentType
+            self.name = name
+            self.tags = tags
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\p{C}]*$")
+            try self.experimentConfig.validate(name: "\(name).experimentConfig")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\p{C}]*$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case description = "description"
+            case experimentConfig = "experimentConfig"
+            case experimentType = "experimentType"
+            case name = "name"
+            case tags = "tags"
+            case target = "target"
+        }
+    }
+
+    public struct CreateExperimentOutput: AWSDecodableShape {
+        /// The details of the created experiment.
+        public let experiment: ExperimentDetails
+
+        @inlinable
+        public init(experiment: ExperimentDetails) {
+            self.experiment = experiment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experiment = "experiment"
+        }
+    }
+
     public struct CreateIntegrationInput: AWSEncodableShape {
         /// Idempotency token for safe retries. Retrying with the same token
         /// returns the original integration instead of creating a duplicate.
@@ -1620,6 +3339,89 @@ extension CloudWatchOmni {
 
         private enum CodingKeys: String, CodingKey {
             case integration = "integration"
+        }
+    }
+
+    public struct CreateLookupRequest: AWSEncodableShape {
+        /// The CSV content of the lookup table. Exactly one of body and queryId
+        /// must be specified.
+        public let body: String?
+        /// Idempotency token for safe retries. Retrying with the same token
+        /// returns the original lookup table instead of creating a duplicate.
+        public let clientToken: String?
+        /// A description of the lookup table. An empty string is equivalent to
+        /// omitting this field: the table is created with no description.
+        public let description: String?
+        /// The ARN of a customer managed KMS key used to encrypt the lookup
+        /// table's content.
+        public let kmsKeyArn: String?
+        /// The name of the lookup table. Lookup table names must be unique within
+        /// the account and Region.
+        public let name: String
+        /// The identifier of a query whose results become the lookup table's
+        /// content.
+        public let queryId: String?
+        /// Resource tags.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(body: String? = nil, clientToken: String? = CreateLookupRequest.idempotencyToken(), description: String? = nil, kmsKeyArn: String? = nil, name: String, queryId: String? = nil, tags: [String: String]? = nil) {
+            self.body = body
+            self.clientToken = clientToken
+            self.description = description
+            self.kmsKeyArn = kmsKeyArn
+            self.name = name
+            self.queryId = queryId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.body, name: "body", parent: name, max: 10485760)
+            try self.validate(self.body, name: "body", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/(mrk-)?[a-f0-9-]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-z_][a-z0-9_]*$")
+            try self.validate(self.queryId, name: "queryId", parent: name, max: 256)
+            try self.validate(self.queryId, name: "queryId", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case body = "body"
+            case clientToken = "clientToken"
+            case description = "description"
+            case kmsKeyArn = "kmsKeyArn"
+            case name = "name"
+            case queryId = "queryId"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateLookupResponse: AWSDecodableShape {
+        /// The ARN of the lookup table.
+        public let arn: String
+        /// The timestamp when the lookup table was created.
+        public let createdAt: Date
+
+        @inlinable
+        public init(arn: String, createdAt: Date) {
+            self.arn = arn
+            self.createdAt = createdAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case createdAt = "createdAt"
         }
     }
 
@@ -1685,6 +3487,86 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct CreateOmniSloInput: AWSEncodableShape {
+        /// Idempotency token for safe retries. Retrying with the same token returns
+        /// the original SLO instead of creating a duplicate.
+        public let clientToken: String?
+        /// An optional description of the SLO.
+        public let description: String?
+        /// The display name of the SLO. Not unique within a space; the sloId
+        /// returned in the response identifies the SLO.
+        public let name: String
+        /// The reliability target, the warning threshold and the window the target
+        /// is measured over.
+        public let objective: SloObjective
+        /// The service the SLO is about. Descriptive only: it is not checked
+        /// against the SLI and never used for authorization.
+        public let serviceAttributes: SloServiceAttributes
+        /// What the SLO measures.
+        public let sli: Sli
+        /// The unique ID of the space to create the SLO in.
+        public let spaceId: String
+        /// The tags to associate with the SLO.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(clientToken: String? = CreateOmniSloInput.idempotencyToken(), description: String? = nil, name: String, objective: SloObjective, serviceAttributes: SloServiceAttributes, sli: Sli, spaceId: String, tags: [String: String]? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.name = name
+            self.objective = objective
+            self.serviceAttributes = serviceAttributes
+            self.sli = sli
+            self.spaceId = spaceId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\p{L}\\p{N} _.,:/=+\\-@%~()]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9_.@~()-]+$")
+            try self.serviceAttributes.validate(name: "\(name).serviceAttributes")
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case description = "description"
+            case name = "name"
+            case objective = "objective"
+            case serviceAttributes = "serviceAttributes"
+            case sli = "sli"
+            case spaceId = "spaceId"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateOmniSloOutput: AWSDecodableShape {
+        /// The SLO that was created, in the same shape GetOmniSlo returns. The state
+        /// is absent, because a new SLO has not been evaluated yet.
+        public let slo: OmniSlo
+
+        @inlinable
+        public init(slo: OmniSlo) {
+            self.slo = slo
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case slo = "slo"
+        }
+    }
+
     public struct CreateOneTimeDeepLinkCodeInput: AWSEncodableShape {
         /// The ID of the domain to generate the code for.
         public let domainId: String
@@ -1735,6 +3617,77 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct CreateProvisioningRolesForOrganizationInput: AWSEncodableShape {
+        /// Settings for the AgentCore evaluation role. Omit this to create none.
+        public let agentCoreEvaluationRoleConfiguration: AgentCoreEvaluationRoleConfiguration?
+        /// A unique token that makes retries create a single set of roles. Reusing
+        /// a token with different input is an error. A concurrent request with the
+        /// same token returns a ConflictException and can be retried.
+        public let clientToken: String?
+        /// The ID of the organization domain.
+        public let domainId: String
+        /// Settings for the space data access role, which is always created. Omit
+        /// for the default: only CloudWatchOmniSpaceAccessPolicy is attached.
+        public let spaceDataAccessRoleConfiguration: SpaceDataAccessRoleConfiguration?
+        /// The ID of the member account to create the roles in.
+        public let targetAccountId: String
+
+        @inlinable
+        public init(agentCoreEvaluationRoleConfiguration: AgentCoreEvaluationRoleConfiguration? = nil, clientToken: String? = CreateProvisioningRolesForOrganizationInput.idempotencyToken(), domainId: String, spaceDataAccessRoleConfiguration: SpaceDataAccessRoleConfiguration? = nil, targetAccountId: String) {
+            self.agentCoreEvaluationRoleConfiguration = agentCoreEvaluationRoleConfiguration
+            self.clientToken = clientToken
+            self.domainId = domainId
+            self.spaceDataAccessRoleConfiguration = spaceDataAccessRoleConfiguration
+            self.targetAccountId = targetAccountId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^d-[0-9a-z]{1,25}$")
+            try self.spaceDataAccessRoleConfiguration?.validate(name: "\(name).spaceDataAccessRoleConfiguration")
+            try self.validate(self.targetAccountId, name: "targetAccountId", parent: name, max: 12)
+            try self.validate(self.targetAccountId, name: "targetAccountId", parent: name, min: 12)
+            try self.validate(self.targetAccountId, name: "targetAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreEvaluationRoleConfiguration = "agentCoreEvaluationRoleConfiguration"
+            case clientToken = "clientToken"
+            case domainId = "domainId"
+            case spaceDataAccessRoleConfiguration = "spaceDataAccessRoleConfiguration"
+            case targetAccountId = "targetAccountId"
+        }
+    }
+
+    public struct CreateProvisioningRolesForOrganizationOutput: AWSDecodableShape {
+        /// The AgentCore evaluation role in the target account, for the service's
+        /// Region. Present only when `agentCoreEvaluationRoleConfiguration` is set.
+        public let agentCoreEvaluationRole: AgentCoreEvaluationRole?
+        /// The dataset integration role in the target account.
+        public let datasetIntegrationRole: DatasetIntegrationRole
+        /// The provisioning role in the target account.
+        public let provisioningRole: ProvisioningRole
+        /// The space data access role in the target account.
+        public let spaceDataAccessRole: SpaceDataAccessRole
+
+        @inlinable
+        public init(agentCoreEvaluationRole: AgentCoreEvaluationRole? = nil, datasetIntegrationRole: DatasetIntegrationRole, provisioningRole: ProvisioningRole, spaceDataAccessRole: SpaceDataAccessRole) {
+            self.agentCoreEvaluationRole = agentCoreEvaluationRole
+            self.datasetIntegrationRole = datasetIntegrationRole
+            self.provisioningRole = provisioningRole
+            self.spaceDataAccessRole = spaceDataAccessRole
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreEvaluationRole = "agentCoreEvaluationRole"
+            case datasetIntegrationRole = "datasetIntegrationRole"
+            case provisioningRole = "provisioningRole"
+            case spaceDataAccessRole = "spaceDataAccessRole"
+        }
+    }
+
     public struct CreateSpaceInput: AWSEncodableShape {
         /// The ARN of the IAM role used by AgentCore online evaluation. Must be in the
         /// caller's account. Omit if the space does not use AgentCore online evaluation.
@@ -1750,6 +3703,8 @@ extension CloudWatchOmni {
         /// How to encrypt the space's data at rest. Omit for service owned encryption,
         /// which is equivalent to passing `encryptionStrategy` AWS_OWNED.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// Identity Center settings for this space. Omit to use the space's Region.
+        public let identityCenterConfiguration: SpaceIdentityCenterConfiguration?
         /// A name that identifies the space. Must be 3-64 characters: lowercase letters,
         /// numbers, and hyphens. It must begin and end with a letter or number and cannot
         /// contain consecutive hyphens.
@@ -1758,12 +3713,13 @@ extension CloudWatchOmni {
         public let tags: [String: String]?
 
         @inlinable
-        public init(agentCoreEvaluationRoleArn: String? = nil, clientToken: String? = CreateSpaceInput.idempotencyToken(), dataAccessRoleArn: String, domainId: String, encryptionConfiguration: EncryptionConfiguration? = nil, name: String, tags: [String: String]? = nil) {
+        public init(agentCoreEvaluationRoleArn: String? = nil, clientToken: String? = CreateSpaceInput.idempotencyToken(), dataAccessRoleArn: String, domainId: String, encryptionConfiguration: EncryptionConfiguration? = nil, identityCenterConfiguration: SpaceIdentityCenterConfiguration? = nil, name: String, tags: [String: String]? = nil) {
             self.agentCoreEvaluationRoleArn = agentCoreEvaluationRoleArn
             self.clientToken = clientToken
             self.dataAccessRoleArn = dataAccessRoleArn
             self.domainId = domainId
             self.encryptionConfiguration = encryptionConfiguration
+            self.identityCenterConfiguration = identityCenterConfiguration
             self.name = name
             self.tags = tags
         }
@@ -1780,6 +3736,7 @@ extension CloudWatchOmni {
             try self.validate(self.dataAccessRoleArn, name: "dataAccessRoleArn", parent: name, pattern: "^arn:.+$")
             try self.validate(self.domainId, name: "domainId", parent: name, pattern: "^d-[0-9a-z]{1,25}$")
             try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.identityCenterConfiguration?.validate(name: "\(name).identityCenterConfiguration")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1794,6 +3751,7 @@ extension CloudWatchOmni {
             case dataAccessRoleArn = "dataAccessRoleArn"
             case domainId = "domainId"
             case encryptionConfiguration = "encryptionConfiguration"
+            case identityCenterConfiguration = "identityCenterConfiguration"
             case name = "name"
             case tags = "tags"
         }
@@ -1842,7 +3800,7 @@ extension CloudWatchOmni {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 6)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9_-]{0,250}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9._-]{0,250}$")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1895,6 +3853,116 @@ extension CloudWatchOmni {
             case name = "name"
             case type = "type"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct CustomTarget: AWSEncodableShape & AWSDecodableShape {
+        /// A free-form description of where or how the custom target was invoked, for example a URL or
+        /// a prompt name.
+        public let endpoint: String?
+        /// A label for the version that was tried, for example "sonnet-5.5 + prompt-v3".
+        public let version: String?
+
+        @inlinable
+        public init(endpoint: String? = nil, version: String? = nil) {
+            self.endpoint = endpoint
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoint = "endpoint"
+            case version = "version"
+        }
+    }
+
+    public struct DataAccessTarget: AWSEncodableShape {
+        /// The actions of one service, each with its service prefix, for example "logs:StartQuery".
+        public let actions: [String]
+
+        @inlinable
+        public init(actions: [String]) {
+            self.actions = actions
+        }
+
+        public func validate(name: String) throws {
+            try self.actions.forEach {
+                try validate($0, name: "actions[]", parent: name, max: 256)
+                try validate($0, name: "actions[]", parent: name, min: 3)
+                try validate($0, name: "actions[]", parent: name, pattern: "^[a-z0-9][a-z0-9-]*:[A-Za-z][A-Za-z0-9]*$")
+            }
+            try self.validate(self.actions, name: "actions", parent: name, max: 50)
+            try self.validate(self.actions, name: "actions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actions = "actions"
+        }
+    }
+
+    public struct DatasetExperimentConfig: AWSEncodableShape & AWSDecodableShape {
+        /// Whether to collect statistics from the agent's spans after each run ends. When true, the
+        /// service collects them for the run's cases (models, tools, calls, tokens, latency, and
+        /// failures) and includes them on the run as traceStats. When absent or false, runs have no
+        /// trace stats.
+        /// When true, the execution role needs telemetry query permissions, and the queries are billed
+        /// to the caller's account. The service verifies the role's access when this is set: the call
+        /// fails with TRACE_STATS_ACCESS_DENIED if access is denied, with TRACE_STATS_CHECK_FAILED if
+        /// the check fails for another reason, and with TRACE_STATS_UNAVAILABLE where trace stats
+        /// are not yet available.
+        public let collectTraceStats: Bool?
+        /// The ARN of the IAM role that the service assumes to perform hosted runs and write run
+        /// records.
+        public let executionRoleArn: String
+        /// The name of a Standard-class log group in the caller's account for run results. Each run
+        /// writes to its own log stream in it.
+        public let resultsLogGroup: String
+        /// The log groups that contain the target's spans, if they are not in aws/spans. 1 to 10 log
+        /// groups.
+        public let traceLogGroups: [String]?
+
+        @inlinable
+        public init(collectTraceStats: Bool? = nil, executionRoleArn: String, resultsLogGroup: String, traceLogGroups: [String]? = nil) {
+            self.collectTraceStats = collectTraceStats
+            self.executionRoleArn = executionRoleArn
+            self.resultsLogGroup = resultsLogGroup
+            self.traceLogGroups = traceLogGroups
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, min: 20)
+            try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:aws[a-z-]*:iam::[0-9]{12}:role/.+$")
+            try self.validate(self.resultsLogGroup, name: "resultsLogGroup", parent: name, max: 512)
+            try self.validate(self.resultsLogGroup, name: "resultsLogGroup", parent: name, min: 1)
+            try self.validate(self.resultsLogGroup, name: "resultsLogGroup", parent: name, pattern: "^[\\.\\-_/#A-Za-z0-9]+$")
+            try self.traceLogGroups?.forEach {
+                try validate($0, name: "traceLogGroups[]", parent: name, max: 512)
+                try validate($0, name: "traceLogGroups[]", parent: name, min: 1)
+                try validate($0, name: "traceLogGroups[]", parent: name, pattern: "^[\\.\\-_/#A-Za-z0-9]+$")
+            }
+            try self.validate(self.traceLogGroups, name: "traceLogGroups", parent: name, max: 10)
+            try self.validate(self.traceLogGroups, name: "traceLogGroups", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case collectTraceStats = "collectTraceStats"
+            case executionRoleArn = "executionRoleArn"
+            case resultsLogGroup = "resultsLogGroup"
+            case traceLogGroups = "traceLogGroups"
+        }
+    }
+
+    public struct DatasetIntegrationRole: AWSDecodableShape {
+        /// The ARN of the dataset integration role in the target account.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
         }
     }
 
@@ -2044,6 +4112,61 @@ extension CloudWatchOmni {
         public init() {}
     }
 
+    public struct DeleteExperimentInput: AWSEncodableShape {
+        /// The ID of the experiment to delete.
+        public let experimentId: String
+
+        @inlinable
+        public init(experimentId: String) {
+            self.experimentId = experimentId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+        }
+    }
+
+    public struct DeleteExperimentOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteExperimentRunInput: AWSEncodableShape {
+        /// The ID of the experiment the run belongs to. The experiment must exist.
+        public let experimentId: String
+        /// The ID of the run to delete.
+        public let runId: String
+
+        @inlinable
+        public init(experimentId: String, runId: String) {
+            self.experimentId = experimentId
+            self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 128)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+            case runId = "runId"
+        }
+    }
+
+    public struct DeleteExperimentRunOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteIntegrationInput: AWSEncodableShape {
         /// Identifies the integration to delete — exactly one of integrationId,
         /// integrationArn, or integrationName.
@@ -2060,6 +4183,29 @@ extension CloudWatchOmni {
     }
 
     public struct DeleteIntegrationOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteLookupRequest: AWSEncodableShape {
+        /// The id of the lookup table to delete.
+        public let identifier: String
+
+        @inlinable
+        public init(identifier: String) {
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 25)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "identifier"
+        }
+    }
+
+    public struct DeleteLookupResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -2089,6 +4235,40 @@ extension CloudWatchOmni {
     }
 
     public struct DeleteOmniDashboardOutput: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteOmniSloInput: AWSEncodableShape {
+        /// Delete the SLO even when alerts reference it. Those alerts go to their
+        /// noData state. Defaults to false.
+        public let force: Bool?
+        /// The SLO to delete.
+        public let sloId: String
+        /// The unique ID of the space that owns the SLO.
+        public let spaceId: String
+
+        @inlinable
+        public init(force: Bool? = nil, sloId: String, spaceId: String) {
+            self.force = force
+            self.sloId = sloId
+            self.spaceId = spaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sloId, name: "sloId", parent: name, max: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, min: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, pattern: "^[0-9a-f]{32}$")
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case force = "force"
+            case sloId = "sloId"
+            case spaceId = "spaceId"
+        }
+    }
+
+    public struct DeleteOmniSloOutput: AWSDecodableShape {
         public init() {}
     }
 
@@ -2126,7 +4306,7 @@ extension CloudWatchOmni {
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 6)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9_-]{0,250}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9._-]{0,250}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2463,6 +4643,900 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct EvaluatorCount: AWSDecodableShape {
+        /// For regressedScores, the number of cases the target scored worse than the control on this evaluator.
+        public let count: Int
+        /// The ID of the evaluator.
+        public let evaluatorId: String
+
+        @inlinable
+        public init(count: Int, evaluatorId: String) {
+            self.count = count
+            self.evaluatorId = evaluatorId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case evaluatorId = "evaluatorId"
+        }
+    }
+
+    public struct EvaluatorCriterion: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the evaluator to check. Must be one of the run's evaluators.
+        public let evaluatorId: String
+        /// The minimum score, the maximum score or the passing labels for the evaluator.
+        public let threshold: RuleThreshold
+
+        @inlinable
+        public init(evaluatorId: String, threshold: RuleThreshold) {
+            self.evaluatorId = evaluatorId
+            self.threshold = threshold
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, max: 256)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, min: 1)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, pattern: "^[A-Za-z0-9._:/-]+$")
+            try self.threshold.validate(name: "\(name).threshold")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluatorId = "evaluatorId"
+            case threshold = "threshold"
+        }
+    }
+
+    public struct EvaluatorMetric: AWSDecodableShape {
+        /// The average score across the scored cases, for a numeric evaluator.
+        public let average: Double?
+        /// The ID of the evaluator.
+        public let evaluatorId: String
+        /// The number of cases with each label, for a categorical evaluator.
+        public let labelCounts: [String: Int]?
+        /// The highest score across the scored cases, for a numeric evaluator.
+        public let max: Double?
+        /// The lowest score across the scored cases, for a numeric evaluator.
+        public let min: Double?
+        /// The number of cases that met the rule's criterion for this evaluator. Runs with a rule only.
+        public let passedCount: Int?
+        /// The number of cases the evaluator scored.
+        public let scoredCount: Int?
+
+        @inlinable
+        public init(average: Double? = nil, evaluatorId: String, labelCounts: [String: Int]? = nil, max: Double? = nil, min: Double? = nil, passedCount: Int? = nil, scoredCount: Int? = nil) {
+            self.average = average
+            self.evaluatorId = evaluatorId
+            self.labelCounts = labelCounts
+            self.max = max
+            self.min = min
+            self.passedCount = passedCount
+            self.scoredCount = scoredCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case average = "average"
+            case evaluatorId = "evaluatorId"
+            case labelCounts = "labelCounts"
+            case max = "max"
+            case min = "min"
+            case passedCount = "passedCount"
+            case scoredCount = "scoredCount"
+        }
+    }
+
+    public struct EvaluatorRef: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the evaluator. Must be one of the run's evaluators.
+        public let evaluatorId: String
+
+        @inlinable
+        public init(evaluatorId: String) {
+            self.evaluatorId = evaluatorId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, max: 256)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, min: 1)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, pattern: "^[A-Za-z0-9._:/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluatorId = "evaluatorId"
+        }
+    }
+
+    public struct Evidence: AWSDecodableShape {
+        /// The rule that raised this occurrence. May differ between occurrences in the same
+        /// episode.
+        public let detector: String?
+        /// End of the window these figures cover.
+        public let endedAt: Date?
+        /// What was measured in this window and how it compared to expectation.
+        public let measurement: EvidenceMeasurement?
+        /// Contributors with excess beyond those listed in topContributors.
+        public let omittedContributors: Int?
+        /// The trace sampling rate: the share of the service's calls that its raw spans kept,
+        /// measured over the last hour against a view that counts every call. When `source` is
+        /// "raw", this is the lowest share measured against any of the service's views. When
+        /// `source` names a view, it is the share measured against that view. Absent when the view
+        /// it is measured against (for raw evidence, every view of the service) counted too few
+        /// calls in the last hour. Present only on trace evidence.
+        public let sampledFraction: Double?
+        /// Fields specific to the signal type.
+        public let signalDetails: EvidenceDetails?
+        /// What the figures were computed from.
+        public let source: String?
+        /// Start of the window these figures cover.
+        public let startedAt: Date?
+        /// Telemetry recorded in this window. May be absent on older occurrences even when the
+        /// signal type produces samples, because the total retained per anomaly is bounded and
+        /// the most recent occurrences are kept.
+        public let telemetrySamples: [TelemetrySample]?
+        /// What accounted for the anomalous excess, by dimension.
+        public let topContributors: [TopContributor]?
+
+        @inlinable
+        public init(detector: String? = nil, endedAt: Date? = nil, measurement: EvidenceMeasurement? = nil, omittedContributors: Int? = nil, sampledFraction: Double? = nil, signalDetails: EvidenceDetails? = nil, source: String? = nil, startedAt: Date? = nil, telemetrySamples: [TelemetrySample]? = nil, topContributors: [TopContributor]? = nil) {
+            self.detector = detector
+            self.endedAt = endedAt
+            self.measurement = measurement
+            self.omittedContributors = omittedContributors
+            self.sampledFraction = sampledFraction
+            self.signalDetails = signalDetails
+            self.source = source
+            self.startedAt = startedAt
+            self.telemetrySamples = telemetrySamples
+            self.topContributors = topContributors
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case detector = "detector"
+            case endedAt = "endedAt"
+            case measurement = "measurement"
+            case omittedContributors = "omittedContributors"
+            case sampledFraction = "sampledFraction"
+            case signalDetails = "signalDetails"
+            case source = "source"
+            case startedAt = "startedAt"
+            case telemetrySamples = "telemetrySamples"
+            case topContributors = "topContributors"
+        }
+    }
+
+    public struct EvidenceMeasurement: AWSDecodableShape {
+        /// True when the expectation came from a newly learned, still-thin baseline, so the
+        /// comparison is less reliable than usual.
+        public let baselineIsNew: Bool?
+        /// The value observed in this window.
+        public let currentValue: Double?
+        /// Lower bound of the expected range. Absent when the detector produces a point
+        /// prediction instead, or bounds only the other side.
+        public let expectedLower: Double?
+        /// Upper bound of the expected range. Absent when the detector produces a point
+        /// prediction instead, or bounds only the other side.
+        public let expectedUpper: Double?
+        /// The point prediction. Absent when the detector produces a band instead.
+        public let expectedValue: Double?
+        /// Minutes the figures cover: the aggregation bucket width on most detectors, and the
+        /// elapsed span of the episode so far on detectors that report running totals.
+        public let periodMinutes: Int?
+        /// What was measured. Absent on a metric anomaly, where the anomaly itself already names
+        /// the metric.
+        public let quantity: String?
+        /// How many units the figures were computed over — calls for an error rate, turns for a
+        /// per-turn quantity, events for a log count, buckets for a volume drop. A rate alone
+        /// cannot distinguish 5 failures in 20 calls from 5 in 20,000.
+        public let sampleCount: Int?
+        /// How the quantity was aggregated, as a CloudWatch statistic name — "Sum", "Average",
+        /// "Maximum", "Minimum", "SampleCount" or a percentile. Absent when nothing aggregated
+        /// the figure in CloudWatch's sense, as on a derived error rate or request rate.
+        public let statistic: String?
+        /// The value the comparison had to cross for this detector to fire, in the same unit as
+        /// currentValue. Distinct from expectedLower and expectedUpper, which describe the learned
+        /// normal range: a detector can fire on a boundary it chose rather than on the edge of
+        /// that range. Absent whenever the band itself was the boundary, which is every anomaly
+        /// but a trace one today.
+        public let threshold: Double?
+        /// Transform applied before comparison. Absent when the raw value was compared.
+        public let transform: String?
+        /// Unit of currentValue, expectedValue, expectedLower and expectedUpper. On a metric
+        /// anomaly this is the unit CloudWatch published the metric as, so it is absent when the
+        /// metric was published without one, and on a counted statistic, which has no unit.
+        public let unit: String?
+
+        @inlinable
+        public init(baselineIsNew: Bool? = nil, currentValue: Double? = nil, expectedLower: Double? = nil, expectedUpper: Double? = nil, expectedValue: Double? = nil, periodMinutes: Int? = nil, quantity: String? = nil, sampleCount: Int? = nil, statistic: String? = nil, threshold: Double? = nil, transform: String? = nil, unit: String? = nil) {
+            self.baselineIsNew = baselineIsNew
+            self.currentValue = currentValue
+            self.expectedLower = expectedLower
+            self.expectedUpper = expectedUpper
+            self.expectedValue = expectedValue
+            self.periodMinutes = periodMinutes
+            self.quantity = quantity
+            self.sampleCount = sampleCount
+            self.statistic = statistic
+            self.threshold = threshold
+            self.transform = transform
+            self.unit = unit
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baselineIsNew = "baselineIsNew"
+            case currentValue = "currentValue"
+            case expectedLower = "expectedLower"
+            case expectedUpper = "expectedUpper"
+            case expectedValue = "expectedValue"
+            case periodMinutes = "periodMinutes"
+            case quantity = "quantity"
+            case sampleCount = "sampleCount"
+            case statistic = "statistic"
+            case threshold = "threshold"
+            case transform = "transform"
+            case unit = "unit"
+        }
+    }
+
+    public struct ExperimentCaseResult: AWSEncodableShape {
+        /// The ID of the dataset case. Each case can appear at most once in a request.
+        public let caseId: String
+        /// The evaluator results for the case, up to 20. Each entry refers to one of the run's
+        /// evaluators.
+        public let evaluators: [CaseEvaluatorResult]?
+        /// The outcome of running the case against the target, before scoring.
+        public let executionStatus: CaseExecutionStatus
+        /// The ID of the session in which the target ran the case.
+        public let sessionId: String?
+        /// The reason for the execution status. Required when executionStatus is TARGET_ERROR or
+        /// TIMED_OUT, optional for NOT_RUN, and absent for COMPLETED.
+        public let statusReason: CaseStatusReason?
+        /// The turns of the case, up to 50, in the order they ran.
+        public let turns: [CaseTurn]?
+
+        @inlinable
+        public init(caseId: String, evaluators: [CaseEvaluatorResult]? = nil, executionStatus: CaseExecutionStatus, sessionId: String? = nil, statusReason: CaseStatusReason? = nil, turns: [CaseTurn]? = nil) {
+            self.caseId = caseId
+            self.evaluators = evaluators
+            self.executionStatus = executionStatus
+            self.sessionId = sessionId
+            self.statusReason = statusReason
+            self.turns = turns
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.caseId, name: "caseId", parent: name, max: 256)
+            try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[a-zA-Z0-9_.:/-]+$")
+            try self.evaluators?.forEach {
+                try $0.validate(name: "\(name).evaluators[]")
+            }
+            try self.validate(self.evaluators, name: "evaluators", parent: name, max: 20)
+            try self.turns?.forEach {
+                try $0.validate(name: "\(name).turns[]")
+            }
+            try self.validate(self.turns, name: "turns", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseId = "caseId"
+            case evaluators = "evaluators"
+            case executionStatus = "executionStatus"
+            case sessionId = "sessionId"
+            case statusReason = "statusReason"
+            case turns = "turns"
+        }
+    }
+
+    public struct ExperimentCaseSummary: AWSDecodableShape {
+        /// The number of cases that have reached a final status.
+        public let casesDone: Int?
+        /// The number of cases reported so far.
+        public let casesReported: Int?
+        /// The total number of cases in the run.
+        public let casesTotal: Int?
+        /// The number of cases with status COMPLETED.
+        public let completed: Int?
+        /// The number of cases with status FAILED.
+        public let failed: Int?
+        /// The number of cases with status NOT_RUN, including cases that were never reported.
+        public let notRun: Int?
+        /// The number of cases with status NOT_SCORED.
+        public let notScored: Int?
+        /// The share of cases with no score, from 0 to 1.
+        public let notScoredRate: Double?
+        /// The number of cases with status PASSED.
+        public let passed: Int?
+        /// The share of cases that passed, from 0 to 1. Present only for runs with a rule.
+        public let passRate: Double?
+        /// The number of cases with status TARGET_ERROR.
+        public let targetError: Int?
+        /// The number of cases with status TIMED_OUT.
+        public let timedOut: Int?
+
+        @inlinable
+        public init(casesDone: Int? = nil, casesReported: Int? = nil, casesTotal: Int? = nil, completed: Int? = nil, failed: Int? = nil, notRun: Int? = nil, notScored: Int? = nil, notScoredRate: Double? = nil, passed: Int? = nil, passRate: Double? = nil, targetError: Int? = nil, timedOut: Int? = nil) {
+            self.casesDone = casesDone
+            self.casesReported = casesReported
+            self.casesTotal = casesTotal
+            self.completed = completed
+            self.failed = failed
+            self.notRun = notRun
+            self.notScored = notScored
+            self.notScoredRate = notScoredRate
+            self.passed = passed
+            self.passRate = passRate
+            self.targetError = targetError
+            self.timedOut = timedOut
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case casesDone = "casesDone"
+            case casesReported = "casesReported"
+            case casesTotal = "casesTotal"
+            case completed = "completed"
+            case failed = "failed"
+            case notRun = "notRun"
+            case notScored = "notScored"
+            case notScoredRate = "notScoredRate"
+            case passed = "passed"
+            case passRate = "passRate"
+            case targetError = "targetError"
+            case timedOut = "timedOut"
+        }
+    }
+
+    public struct ExperimentDetails: AWSDecodableShape {
+        /// The ID of the run chosen as the experiment's baseline with UpdateExperiment. Always a COMPLETED
+        /// target run, never a live control run. Absent when no baseline is set; deleting that run clears it.
+        public let baselineRunId: String?
+        /// The time when the experiment was created.
+        public let createdAt: Date
+        /// The description of the experiment.
+        public let description: String?
+        /// The ARN of the experiment.
+        public let experimentArn: String
+        /// The configuration for the experiment's type.
+        public let experimentConfig: ExperimentConfig
+        /// The ID of the experiment.
+        public let experimentId: String
+        /// The type of the experiment.
+        public let experimentType: ExperimentType
+        /// The most recently started run, including its verdict when it has a rule.
+        public let latestRun: ExperimentRunSummary?
+        /// The name of the experiment.
+        public let name: String?
+        /// The number of runs of the experiment, including live control runs.
+        public let runCount: Int
+        /// What the experiment tests.
+        public let target: ExperimentTarget
+        /// The number of runs of the experiment, excluding live control runs, which share the number of their
+        /// target run.
+        public let targetRunCount: Int
+        /// The time when the experiment was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(baselineRunId: String? = nil, createdAt: Date, description: String? = nil, experimentArn: String, experimentConfig: ExperimentConfig, experimentId: String, experimentType: ExperimentType, latestRun: ExperimentRunSummary? = nil, name: String? = nil, runCount: Int, target: ExperimentTarget, targetRunCount: Int, updatedAt: Date) {
+            self.baselineRunId = baselineRunId
+            self.createdAt = createdAt
+            self.description = description
+            self.experimentArn = experimentArn
+            self.experimentConfig = experimentConfig
+            self.experimentId = experimentId
+            self.experimentType = experimentType
+            self.latestRun = latestRun
+            self.name = name
+            self.runCount = runCount
+            self.target = target
+            self.targetRunCount = targetRunCount
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baselineRunId = "baselineRunId"
+            case createdAt = "createdAt"
+            case description = "description"
+            case experimentArn = "experimentArn"
+            case experimentConfig = "experimentConfig"
+            case experimentId = "experimentId"
+            case experimentType = "experimentType"
+            case latestRun = "latestRun"
+            case name = "name"
+            case runCount = "runCount"
+            case target = "target"
+            case targetRunCount = "targetRunCount"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ExperimentEvaluator: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the evaluator, unique among the run's evaluators. The run's rule and case results
+        /// refer to the evaluator by this ID.
+        public let evaluatorId: String
+        /// The kind of result the evaluator produces. Must be NUMERIC when the run's rule has an
+        /// evaluatorAverage gate on this evaluator. When set, a case criterion's threshold must match
+        /// it: minScore or maxScore for NUMERIC, passLabels for CATEGORICAL.
+        public let ratingScale: RatingScale?
+        /// Whether a higher or a lower score is better for the evaluator. The default is HIGHER_IS_BETTER.
+        /// A case criterion and an evaluatorAverage gate on this evaluator must follow it: minScore and min
+        /// for HIGHER_IS_BETTER, maxScore and max for LOWER_IS_BETTER. When the run is compared with a
+        /// control, a score that moves the other way counts as a regression. Not valid when ratingScale is
+        /// CATEGORICAL.
+        public let scoreDirection: ScoreDirection?
+
+        @inlinable
+        public init(evaluatorId: String, ratingScale: RatingScale? = nil, scoreDirection: ScoreDirection? = nil) {
+            self.evaluatorId = evaluatorId
+            self.ratingScale = ratingScale
+            self.scoreDirection = scoreDirection
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, max: 256)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, min: 1)
+            try self.validate(self.evaluatorId, name: "evaluatorId", parent: name, pattern: "^[A-Za-z0-9._:/-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case evaluatorId = "evaluatorId"
+            case ratingScale = "ratingScale"
+            case scoreDirection = "scoreDirection"
+        }
+    }
+
+    public struct ExperimentProducer: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the job in the producing system, such as a CI run ID.
+        public let externalId: String?
+        /// The kind of producer.
+        public let kind: ProducerKind
+        /// The name of the producer, from 1 to 128 characters.
+        public let name: String
+        /// The version of the producer, from 1 to 64 characters.
+        public let version: String?
+
+        @inlinable
+        public init(externalId: String? = nil, kind: ProducerKind, name: String, version: String? = nil) {
+            self.externalId = externalId
+            self.kind = kind
+            self.name = name
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case externalId = "externalId"
+            case kind = "kind"
+            case name = "name"
+            case version = "version"
+        }
+    }
+
+    public struct ExperimentRule: AWSEncodableShape & AWSDecodableShape {
+        /// The conditions each case must meet to pass, up to 20. May be empty when the rule gates only on
+        /// run-level metrics.
+        public let caseCriteria: [CaseCriterion]?
+        /// A SHA-256 hash of the rule's caseCriteria and gates, in the form sha256:. Output
+        /// only; ignored on input. Member order and explicit default values do not affect the hash; list
+        /// order does.
+        public let contentHash: String?
+        /// The run-level checks the run must meet to pass, from 1 to 20.
+        public let gates: [RunGate]
+        /// The name of the rule, from 1 to 256 characters.
+        public let name: String?
+        /// The origin of the rule. Informational only; it does not change how the rule is applied.
+        public let source: RuleSource
+
+        @inlinable
+        public init(caseCriteria: [CaseCriterion]? = nil, contentHash: String? = nil, gates: [RunGate], name: String? = nil, source: RuleSource) {
+            self.caseCriteria = caseCriteria
+            self.contentHash = contentHash
+            self.gates = gates
+            self.name = name
+            self.source = source
+        }
+
+        public func validate(name: String) throws {
+            try self.caseCriteria?.forEach {
+                try $0.validate(name: "\(name).caseCriteria[]")
+            }
+            try self.validate(self.caseCriteria, name: "caseCriteria", parent: name, max: 20)
+            try self.gates.forEach {
+                try $0.validate(name: "\(name).gates[]")
+            }
+            try self.validate(self.gates, name: "gates", parent: name, max: 20)
+            try self.validate(self.gates, name: "gates", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseCriteria = "caseCriteria"
+            case contentHash = "contentHash"
+            case gates = "gates"
+            case name = "name"
+            case source = "source"
+        }
+    }
+
+    public struct ExperimentRunDataset: AWSEncodableShape & AWSDecodableShape {
+        /// The number of cases the run will report. Cases that are never reported count as not run. Output
+        /// only for hosted runs.
+        public let caseCount: Int?
+        /// A SHA-256 hash of the dataset's content, in the form sha256:. Output only for
+        /// hosted runs.
+        public let contentHash: String?
+        /// The ID of the dataset, from 1 to 256 characters. Required for AGENTCORE datasets. FILE and OTHER
+        /// datasets require an id or a name (DATASET_ID_REQUIRED).
+        public let id: String?
+        /// The name of the dataset, from 1 to 256 characters. FILE and OTHER datasets require an id or a name.
+        public let name: String?
+        /// Where the dataset comes from.
+        public let source: DatasetSourceType
+        /// The version of the dataset. For AGENTCORE datasets, a published version number. Required for
+        /// hosted runs (FIELD_REQUIRED without it), and DRAFT is rejected. Optional and informational for
+        /// reported runs.
+        public let version: String?
+
+        @inlinable
+        public init(caseCount: Int? = nil, contentHash: String? = nil, id: String? = nil, name: String? = nil, source: DatasetSourceType, version: String? = nil) {
+            self.caseCount = caseCount
+            self.contentHash = contentHash
+            self.id = id
+            self.name = name
+            self.source = source
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseCount = "caseCount"
+            case contentHash = "contentHash"
+            case id = "id"
+            case name = "name"
+            case source = "source"
+            case version = "version"
+        }
+    }
+
+    public struct ExperimentRunDetails: AWSDecodableShape {
+        /// The progress of the hosted run's batch evaluation. Hosted runs only.
+        public let batchEvaluation: BatchEvaluationProgress?
+        /// The number of case records written, across every attempt and revision.
+        public let caseRecordsWritten: Int?
+        /// The result of checking each of the rule's gates.
+        public let checks: [VerdictCheck]?
+        /// The time when the run ended.
+        public let completedAt: Date?
+        /// What the run is compared against, as given.
+        public let control: ControlSource?
+        /// The ID of the run this run is compared with, resolved when the run starts: either the live control
+        /// run or the earlier run.
+        public let controlRunId: String?
+        /// The time when the run was created.
+        public let createdAt: Date
+        /// The dataset the run tested.
+        public let dataset: ExperimentRunDataset?
+        /// The description of the run, as given to StartExperimentRun for hosted runs or to the creating
+        /// PutExperimentRunResults call for reported runs. Absent when none was given.
+        public let description: String?
+        /// The evaluators the run is scored with, as given to StartExperimentRun for hosted runs or to the
+        /// creating PutExperimentRunResults call for reported runs.
+        public let evaluators: [ExperimentEvaluator]?
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// Key-value facts about what the run tested, as given when the run was created.
+        public let metadata: [String: String]?
+        /// Statistics for each of the run's evaluators.
+        public let metrics: [EvaluatorMetric]?
+        /// The producer that reports the run. Reported runs only.
+        public let producer: ExperimentProducer?
+        /// The IAM principal that started the run, without the session name.
+        public let producerPrincipal: String
+        /// The role of the run: TARGET, or CONTROL for a live control run.
+        public let role: RunRole
+        /// The rule the run is checked against, as given to StartExperimentRun for hosted runs or to the
+        /// creating PutExperimentRunResults call for reported runs. Absent when the run has no rule, in which
+        /// case the run has no verdict.
+        public let rule: ExperimentRule?
+        /// The ID of the run.
+        public let runId: String
+        /// Whether the run is reported by the caller's code or hosted by the service.
+        public let source: ExperimentRunSource
+        /// The time when the run started. For reported runs, the declared run.startedAt, or createdAt if none
+        /// was declared. For hosted runs, the time when the batch evaluation was created.
+        public let startedAt: Date?
+        /// The status of the run.
+        public let status: ExperimentRunStatus
+        /// Additional detail about the status: the StopExperimentRun detail, or for RUNNER_FAILED, the
+        /// AgentCore error details as one string of up to 1,000 characters.
+        public let statusDetail: String?
+        /// Why the run did not finish. Present when status is DID_NOT_FINISH.
+        public let statusReason: ExperimentRunStatusReason?
+        /// Case counts and rates for the run. Updated live for reported runs; for hosted runs, filled in when
+        /// the AgentCore batch evaluation finishes.
+        public let summary: ExperimentCaseSummary?
+        /// The version of the experiment's target that the run tested, as given when the run was started or
+        /// created.
+        public let target: TargetConfig
+        /// For a CONTROL run, the ID of the run it is the control for.
+        public let targetRunId: String?
+        /// Statistics from the agent's spans for the run, read after the run ended. Present once collection
+        /// has started, which happens for a run that ends while its experiment has collectTraceStats enabled.
+        /// Absent otherwise, including while the run is open.
+        public let traceStats: RunTraceStats?
+        /// The time when the run was last updated.
+        public let updatedAt: Date
+        /// The verdict of the run. Present only for runs with a rule, once the run has ended.
+        public let verdict: Verdict?
+        /// A readable explanation of verdictReasonCode, such as "pass rate 82% (required 90%)".
+        public let verdictReason: String?
+        /// The reason for the run's verdict.
+        public let verdictReasonCode: VerdictReasonCode?
+
+        @inlinable
+        public init(batchEvaluation: BatchEvaluationProgress? = nil, caseRecordsWritten: Int? = nil, checks: [VerdictCheck]? = nil, completedAt: Date? = nil, control: ControlSource? = nil, controlRunId: String? = nil, createdAt: Date, dataset: ExperimentRunDataset? = nil, description: String? = nil, evaluators: [ExperimentEvaluator]? = nil, experimentId: String, metadata: [String: String]? = nil, metrics: [EvaluatorMetric]? = nil, producer: ExperimentProducer? = nil, producerPrincipal: String, role: RunRole, rule: ExperimentRule? = nil, runId: String, source: ExperimentRunSource, startedAt: Date? = nil, status: ExperimentRunStatus, statusDetail: String? = nil, statusReason: ExperimentRunStatusReason? = nil, summary: ExperimentCaseSummary? = nil, target: TargetConfig, targetRunId: String? = nil, traceStats: RunTraceStats? = nil, updatedAt: Date, verdict: Verdict? = nil, verdictReason: String? = nil, verdictReasonCode: VerdictReasonCode? = nil) {
+            self.batchEvaluation = batchEvaluation
+            self.caseRecordsWritten = caseRecordsWritten
+            self.checks = checks
+            self.completedAt = completedAt
+            self.control = control
+            self.controlRunId = controlRunId
+            self.createdAt = createdAt
+            self.dataset = dataset
+            self.description = description
+            self.evaluators = evaluators
+            self.experimentId = experimentId
+            self.metadata = metadata
+            self.metrics = metrics
+            self.producer = producer
+            self.producerPrincipal = producerPrincipal
+            self.role = role
+            self.rule = rule
+            self.runId = runId
+            self.source = source
+            self.startedAt = startedAt
+            self.status = status
+            self.statusDetail = statusDetail
+            self.statusReason = statusReason
+            self.summary = summary
+            self.target = target
+            self.targetRunId = targetRunId
+            self.traceStats = traceStats
+            self.updatedAt = updatedAt
+            self.verdict = verdict
+            self.verdictReason = verdictReason
+            self.verdictReasonCode = verdictReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case batchEvaluation = "batchEvaluation"
+            case caseRecordsWritten = "caseRecordsWritten"
+            case checks = "checks"
+            case completedAt = "completedAt"
+            case control = "control"
+            case controlRunId = "controlRunId"
+            case createdAt = "createdAt"
+            case dataset = "dataset"
+            case description = "description"
+            case evaluators = "evaluators"
+            case experimentId = "experimentId"
+            case metadata = "metadata"
+            case metrics = "metrics"
+            case producer = "producer"
+            case producerPrincipal = "producerPrincipal"
+            case role = "role"
+            case rule = "rule"
+            case runId = "runId"
+            case source = "source"
+            case startedAt = "startedAt"
+            case status = "status"
+            case statusDetail = "statusDetail"
+            case statusReason = "statusReason"
+            case summary = "summary"
+            case target = "target"
+            case targetRunId = "targetRunId"
+            case traceStats = "traceStats"
+            case updatedAt = "updatedAt"
+            case verdict = "verdict"
+            case verdictReason = "verdictReason"
+            case verdictReasonCode = "verdictReasonCode"
+        }
+    }
+
+    public struct ExperimentRunSummary: AWSDecodableShape {
+        /// The total number of cases in the run.
+        public let casesTotal: Int?
+        /// The time when the run ended.
+        public let completedAt: Date?
+        /// The control's pass rate under this run's caseCriteria, set when the run ends.
+        public let controlPassRate: Double?
+        /// The ID of the run this run is compared with.
+        public let controlRunId: String?
+        /// The time when the run was created.
+        public let createdAt: Date
+        /// The ID of the run's dataset.
+        public let datasetId: String?
+        /// The name of the run's dataset.
+        public let datasetName: String?
+        /// The source of the run's dataset. FILE and OTHER datasets might have only a name, without an ID.
+        public let datasetSource: DatasetSourceType?
+        /// The version of the run's dataset.
+        public let datasetVersion: String?
+        /// The description of the run.
+        public let description: String?
+        /// Key-value facts about what the run tested.
+        public let metadata: [String: String]?
+        /// The number of cases that passed.
+        public let passed: Int?
+        /// The share of the run's cases that passed, from 0 to 1. Runs with a rule only.
+        public let passRate: Double?
+        /// The kind of producer that reports the run. Reported runs only.
+        public let producerKind: ProducerKind?
+        /// The role of the run: TARGET, or CONTROL for a live control run.
+        public let role: RunRole
+        /// The contentHash of the run's rule. Runs with equal hashes have the same case criteria and gates.
+        public let ruleContentHash: String?
+        /// The name of the run's rule.
+        public let ruleName: String?
+        /// The ID of the run.
+        public let runId: String
+        /// Whether the run is reported by the caller's code or hosted by the service.
+        public let source: ExperimentRunSource
+        /// The status of the run.
+        public let status: ExperimentRunStatus
+        /// Why the run did not finish. Present when status is DID_NOT_FINISH.
+        public let statusReason: ExperimentRunStatusReason?
+        /// The version of the run's target.
+        public let targetVersion: String?
+        /// The trace stats of the run. Absent on an experiment's latestRun.
+        public let traceStats: RunTraceStats?
+        /// The verdict of the run. Present only for runs with a rule, once the run has ended.
+        public let verdict: Verdict?
+        /// A readable explanation of verdictReasonCode, such as "pass rate 82% (required 90%)".
+        public let verdictReason: String?
+        /// The reason for the run's verdict.
+        public let verdictReasonCode: VerdictReasonCode?
+
+        @inlinable
+        public init(casesTotal: Int? = nil, completedAt: Date? = nil, controlPassRate: Double? = nil, controlRunId: String? = nil, createdAt: Date, datasetId: String? = nil, datasetName: String? = nil, datasetSource: DatasetSourceType? = nil, datasetVersion: String? = nil, description: String? = nil, metadata: [String: String]? = nil, passed: Int? = nil, passRate: Double? = nil, producerKind: ProducerKind? = nil, role: RunRole, ruleContentHash: String? = nil, ruleName: String? = nil, runId: String, source: ExperimentRunSource, status: ExperimentRunStatus, statusReason: ExperimentRunStatusReason? = nil, targetVersion: String? = nil, traceStats: RunTraceStats? = nil, verdict: Verdict? = nil, verdictReason: String? = nil, verdictReasonCode: VerdictReasonCode? = nil) {
+            self.casesTotal = casesTotal
+            self.completedAt = completedAt
+            self.controlPassRate = controlPassRate
+            self.controlRunId = controlRunId
+            self.createdAt = createdAt
+            self.datasetId = datasetId
+            self.datasetName = datasetName
+            self.datasetSource = datasetSource
+            self.datasetVersion = datasetVersion
+            self.description = description
+            self.metadata = metadata
+            self.passed = passed
+            self.passRate = passRate
+            self.producerKind = producerKind
+            self.role = role
+            self.ruleContentHash = ruleContentHash
+            self.ruleName = ruleName
+            self.runId = runId
+            self.source = source
+            self.status = status
+            self.statusReason = statusReason
+            self.targetVersion = targetVersion
+            self.traceStats = traceStats
+            self.verdict = verdict
+            self.verdictReason = verdictReason
+            self.verdictReasonCode = verdictReasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case casesTotal = "casesTotal"
+            case completedAt = "completedAt"
+            case controlPassRate = "controlPassRate"
+            case controlRunId = "controlRunId"
+            case createdAt = "createdAt"
+            case datasetId = "datasetId"
+            case datasetName = "datasetName"
+            case datasetSource = "datasetSource"
+            case datasetVersion = "datasetVersion"
+            case description = "description"
+            case metadata = "metadata"
+            case passed = "passed"
+            case passRate = "passRate"
+            case producerKind = "producerKind"
+            case role = "role"
+            case ruleContentHash = "ruleContentHash"
+            case ruleName = "ruleName"
+            case runId = "runId"
+            case source = "source"
+            case status = "status"
+            case statusReason = "statusReason"
+            case targetVersion = "targetVersion"
+            case traceStats = "traceStats"
+            case verdict = "verdict"
+            case verdictReason = "verdictReason"
+            case verdictReasonCode = "verdictReasonCode"
+        }
+    }
+
+    public struct ExperimentSummary: AWSDecodableShape {
+        /// The ID of the run chosen as the experiment's baseline with UpdateExperiment. Always a COMPLETED
+        /// target run, never a live control run. Absent when no baseline is set; deleting that run clears it.
+        public let baselineRunId: String?
+        /// The time when the experiment was created.
+        public let createdAt: Date
+        /// The ARN of the experiment.
+        public let experimentArn: String
+        /// The configuration for the experiment's type.
+        public let experimentConfig: ExperimentConfig
+        /// The ID of the experiment.
+        public let experimentId: String
+        /// The type of the experiment.
+        public let experimentType: ExperimentType
+        /// The most recently started run, including its verdict when it has a rule.
+        public let latestRun: ExperimentRunSummary?
+        /// The name of the experiment.
+        public let name: String?
+        /// The number of runs of the experiment, including live control runs.
+        public let runCount: Int
+        /// What the experiment tests.
+        public let target: ExperimentTarget
+        /// The number of runs of the experiment, excluding live control runs, which share the number of their
+        /// target run.
+        public let targetRunCount: Int
+
+        @inlinable
+        public init(baselineRunId: String? = nil, createdAt: Date, experimentArn: String, experimentConfig: ExperimentConfig, experimentId: String, experimentType: ExperimentType, latestRun: ExperimentRunSummary? = nil, name: String? = nil, runCount: Int, target: ExperimentTarget, targetRunCount: Int) {
+            self.baselineRunId = baselineRunId
+            self.createdAt = createdAt
+            self.experimentArn = experimentArn
+            self.experimentConfig = experimentConfig
+            self.experimentId = experimentId
+            self.experimentType = experimentType
+            self.latestRun = latestRun
+            self.name = name
+            self.runCount = runCount
+            self.target = target
+            self.targetRunCount = targetRunCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baselineRunId = "baselineRunId"
+            case createdAt = "createdAt"
+            case experimentArn = "experimentArn"
+            case experimentConfig = "experimentConfig"
+            case experimentId = "experimentId"
+            case experimentType = "experimentType"
+            case latestRun = "latestRun"
+            case name = "name"
+            case runCount = "runCount"
+            case target = "target"
+            case targetRunCount = "targetRunCount"
+        }
+    }
+
+    public struct ExperimentTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The kind of target and its identity. Cannot be changed after the experiment is created.
+        public let definition: TargetDefinition
+        /// The environment the target runs in, for example beta or prod. Copied, with serviceName, into
+        /// every case and run record.
+        public let environment: String
+        /// A display name for the target.
+        public let name: String?
+        /// The service.name of the target's spans. Copied, with environment, into every case and run
+        /// record. Control characters, apostrophes and backslashes are not allowed, because this value
+        /// and environment are matched against span attributes and interpolated into telemetry query
+        /// filters.
+        public let serviceName: String
+
+        @inlinable
+        public init(definition: TargetDefinition, environment: String, name: String? = nil, serviceName: String) {
+            self.definition = definition
+            self.environment = environment
+            self.name = name
+            self.serviceName = serviceName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case definition = "definition"
+            case environment = "environment"
+            case name = "name"
+            case serviceName = "serviceName"
+        }
+    }
+
     public struct Field: AWSDecodableShape {
         /// Child fields nested under this field.
         public let children: [Field]?
@@ -2762,6 +5836,81 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct GetExperimentInput: AWSEncodableShape {
+        /// The ID of the experiment.
+        public let experimentId: String
+
+        @inlinable
+        public init(experimentId: String) {
+            self.experimentId = experimentId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+        }
+    }
+
+    public struct GetExperimentOutput: AWSDecodableShape {
+        /// The details of the experiment, including its run count and latest run.
+        public let experiment: ExperimentDetails
+
+        @inlinable
+        public init(experiment: ExperimentDetails) {
+            self.experiment = experiment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experiment = "experiment"
+        }
+    }
+
+    public struct GetExperimentRunInput: AWSEncodableShape {
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// The ID of the run to retrieve.
+        public let runId: String
+
+        @inlinable
+        public init(experimentId: String, runId: String) {
+            self.experimentId = experimentId
+            self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 128)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+            case runId = "runId"
+        }
+    }
+
+    public struct GetExperimentRunOutput: AWSDecodableShape {
+        /// The details of the run in its current state.
+        public let run: ExperimentRunDetails
+
+        @inlinable
+        public init(run: ExperimentRunDetails) {
+            self.run = run
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case run = "run"
+        }
+    }
+
     public struct GetIntegrationInput: AWSEncodableShape {
         /// Identifies the integration to return — exactly one of integrationId,
         /// integrationArn, or integrationName.
@@ -2794,25 +5943,143 @@ extension CloudWatchOmni {
     public struct GetIntelligenceConfigurationOutput: AWSDecodableShape {
         /// The AWS account ID this configuration applies to.
         public let accountId: String
+        /// The automatic-investigation entries for the account in this Region. Absent or
+        /// empty means automatic investigations are off.
+        /// Observations is in preview release and is subject to change.
+        public let autoInvestigations: [AutoInvestigationEntry]?
         /// ISO-8601 timestamp of initial creation.
         public let createdAt: Date
+        /// Whether Observations, which detects anomalies and correlates them into observations,
+        /// is enabled for the account. It is false when the account has not enabled it.
+        /// Observations is in preview release and is subject to change.
+        public let intelligenceEnabled: Bool?
         /// The currently active KMS key ARN for customer-managed encryption, if configured.
         public let kmsKeyArn: String?
+        /// The destinations Intelligence notifications are sent to. Every entry carries
+        /// its service-assigned targetId.
+        /// Observations is in preview release and is subject to change.
+        public let notificationTargets: [IntelligenceNotificationTargetEntry]?
         /// ISO-8601 timestamp of the last update.
         public let updatedAt: Date
 
         @inlinable
-        public init(accountId: String, createdAt: Date, kmsKeyArn: String? = nil, updatedAt: Date) {
+        public init(accountId: String, autoInvestigations: [AutoInvestigationEntry]? = nil, createdAt: Date, intelligenceEnabled: Bool? = nil, kmsKeyArn: String? = nil, notificationTargets: [IntelligenceNotificationTargetEntry]? = nil, updatedAt: Date) {
             self.accountId = accountId
+            self.autoInvestigations = autoInvestigations
             self.createdAt = createdAt
+            self.intelligenceEnabled = intelligenceEnabled
             self.kmsKeyArn = kmsKeyArn
+            self.notificationTargets = notificationTargets
             self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountId = "accountId"
+            case autoInvestigations = "autoInvestigations"
             case createdAt = "createdAt"
+            case intelligenceEnabled = "intelligenceEnabled"
             case kmsKeyArn = "kmsKeyArn"
+            case notificationTargets = "notificationTargets"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetLookupDataRequest: AWSEncodableShape {
+        /// The id of the lookup table whose content to return.
+        public let identifier: String
+
+        @inlinable
+        public init(identifier: String) {
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 25)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "identifier"
+        }
+    }
+
+    public struct GetLookupDataResponse: AWSDecodableShape {
+        /// The content of the lookup table in CSV: a header record of the column
+        /// names, then one record per row.
+        public let rows: String
+
+        @inlinable
+        public init(rows: String) {
+            self.rows = rows
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rows = "rows"
+        }
+    }
+
+    public struct GetLookupRequest: AWSEncodableShape {
+        /// The id of the lookup table to return.
+        public let identifier: String
+
+        @inlinable
+        public init(identifier: String) {
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 25)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "identifier"
+        }
+    }
+
+    public struct GetLookupResponse: AWSDecodableShape {
+        /// The ARN of the lookup table.
+        public let arn: String
+        /// The column names, in header order.
+        public let columns: [String]
+        /// The timestamp when the lookup table was created.
+        public let createdAt: Date
+        /// The description of the lookup table.
+        public let description: String?
+        /// The ARN of the customer managed KMS key the lookup table's content is
+        /// encrypted with, if one was supplied when the table was created.
+        public let kmsKeyArn: String?
+        /// The name of the lookup table.
+        public let name: String
+        /// The number of data rows, excluding the CSV header record.
+        public let rowCount: Int64
+        /// The size in bytes of the CSV content the table was last written from.
+        public let sizeBytes: Int64
+        /// The timestamp when the lookup table's content was last written.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(arn: String, columns: [String], createdAt: Date, description: String? = nil, kmsKeyArn: String? = nil, name: String, rowCount: Int64, sizeBytes: Int64, updatedAt: Date) {
+            self.arn = arn
+            self.columns = columns
+            self.createdAt = createdAt
+            self.description = description
+            self.kmsKeyArn = kmsKeyArn
+            self.name = name
+            self.rowCount = rowCount
+            self.sizeBytes = sizeBytes
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case columns = "columns"
+            case createdAt = "createdAt"
+            case description = "description"
+            case kmsKeyArn = "kmsKeyArn"
+            case name = "name"
+            case rowCount = "rowCount"
+            case sizeBytes = "sizeBytes"
             case updatedAt = "updatedAt"
         }
     }
@@ -2856,10 +6123,49 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct GetOmniSloInput: AWSEncodableShape {
+        /// The identifier of the SLO to retrieve.
+        public let sloId: String
+        /// The unique ID of the space that owns the SLO.
+        public let spaceId: String
+
+        @inlinable
+        public init(sloId: String, spaceId: String) {
+            self.sloId = sloId
+            self.spaceId = spaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sloId, name: "sloId", parent: name, max: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, min: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, pattern: "^[0-9a-f]{32}$")
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sloId = "sloId"
+            case spaceId = "spaceId"
+        }
+    }
+
+    public struct GetOmniSloOutput: AWSDecodableShape {
+        /// The full SLO entity, including its current state.
+        public let slo: OmniSlo
+
+        @inlinable
+        public init(slo: OmniSlo) {
+            self.slo = slo
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case slo = "slo"
+        }
+    }
+
     public struct GetSpaceCredentialsForOrganizationInput: AWSEncodableShape {
         /// Context for credential resolution.
         public let context: SpaceCredentialRequestContext
-        /// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+        /// Selects which member-account credential to return.
         public let credentialType: OrganizationCredentialType
 
         @inlinable
@@ -2879,6 +6185,57 @@ extension CloudWatchOmni {
     }
 
     public struct GetSpaceCredentialsForOrganizationOutput: AWSDecodableShape {
+        /// The temporary AWS credentials for the space.
+        public let credentials: AwsCredentials
+
+        @inlinable
+        public init(credentials: AwsCredentials) {
+            self.credentials = credentials
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case credentials = "credentials"
+        }
+    }
+
+    public struct GetSpaceDataAccessInput: AWSEncodableShape {
+        /// Caller-supplied key-value pairs that are recorded for auditing. They do not
+        /// affect authorization or the permissions of the credentials.
+        public let auditContext: [String: String]?
+        /// The lifetime of the credentials, in seconds. Defaults to 3600.
+        public let durationSeconds: Int?
+        /// The unique ID of the space to return credentials for.
+        public let spaceId: String
+        /// The actions to include in the credentials, grouped by service.
+        public let targetScopes: [DataAccessTarget]
+
+        @inlinable
+        public init(auditContext: [String: String]? = nil, durationSeconds: Int? = nil, spaceId: String, targetScopes: [DataAccessTarget]) {
+            self.auditContext = auditContext
+            self.durationSeconds = durationSeconds
+            self.spaceId = spaceId
+            self.targetScopes = targetScopes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.auditContext, name: "auditContext", parent: name, max: 10)
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.targetScopes.forEach {
+                try $0.validate(name: "\(name).targetScopes[]")
+            }
+            try self.validate(self.targetScopes, name: "targetScopes", parent: name, max: 10)
+            try self.validate(self.targetScopes, name: "targetScopes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case auditContext = "auditContext"
+            case durationSeconds = "durationSeconds"
+            case spaceId = "spaceId"
+            case targetScopes = "targetScopes"
+        }
+    }
+
+    public struct GetSpaceDataAccessOutput: AWSDecodableShape {
         /// The temporary AWS credentials for the space.
         public let credentials: AwsCredentials
 
@@ -2984,7 +6341,7 @@ extension CloudWatchOmni {
         public func validate(name: String) throws {
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 6)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9_-]{0,250}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9._-]{0,250}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3030,12 +6387,49 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct HttpsEndpointDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The base URL of the service. Must use https:// and cannot include userinfo, a query, or a
+        /// fragment.
+        public let baseUrl: String
+
+        @inlinable
+        public init(baseUrl: String) {
+            self.baseUrl = baseUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baseUrl = "baseUrl"
+        }
+    }
+
+    public struct HttpsEndpointTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The URL of the service that the run tests. Userinfo and the query string are removed when it
+        /// is stored.
+        public let url: String?
+        /// The build or release deployed at url.
+        public let version: String?
+
+        @inlinable
+        public init(url: String? = nil, version: String? = nil) {
+            self.url = url
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case url = "url"
+            case version = "version"
+        }
+    }
+
     public struct IdentityCenterConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Cross-Region Identity Center access for Spaces in this domain.
+        public let crossRegionConfiguration: IdentityCenterCrossRegionConfiguration?
         /// Identity Center instance ARN
         public let identityCenterInstanceArn: String?
 
         @inlinable
-        public init(identityCenterInstanceArn: String? = nil) {
+        public init(crossRegionConfiguration: IdentityCenterCrossRegionConfiguration? = nil, identityCenterInstanceArn: String? = nil) {
+            self.crossRegionConfiguration = crossRegionConfiguration
             self.identityCenterInstanceArn = identityCenterInstanceArn
         }
 
@@ -3046,7 +6440,22 @@ extension CloudWatchOmni {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case crossRegionConfiguration = "crossRegionConfiguration"
             case identityCenterInstanceArn = "identityCenterInstanceArn"
+        }
+    }
+
+    public struct IdentityCenterCrossRegionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Whether Spaces in this domain may use Identity Center in a different Region.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
         }
     }
 
@@ -3136,6 +6545,129 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct IntelligenceNotificationFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The lowest severity that reaches this target. The observation reaches the target
+        /// when its severity, ranked LOW below MEDIUM below HIGH, is at or above this value. Absent means all severities. LOW has the same effect as absent.
+        public let minimumSeverity: ObservationSeverity?
+        /// The services whose observations reach this target. The observation reaches the
+        /// target when any of its affected service names equals a listed name, ignoring case.
+        /// An observation can name several services, and one match is enough. An observation
+        /// with no affected services matches no list. Empty or absent means all services.
+        /// Each name is 1 to 256 characters with no leading or trailing whitespace, and two
+        /// names that differ only in case are rejected as duplicates. Names are stored as
+        /// given and are not checked against the account's services.
+        public let services: [String]?
+
+        @inlinable
+        public init(minimumSeverity: ObservationSeverity? = nil, services: [String]? = nil) {
+            self.minimumSeverity = minimumSeverity
+            self.services = services
+        }
+
+        public func validate(name: String) throws {
+            try self.services?.forEach {
+                try validate($0, name: "services[]", parent: name, max: 256)
+                try validate($0, name: "services[]", parent: name, min: 1)
+                try validate($0, name: "services[]", parent: name, pattern: "^\\S(?:[\\s\\S]*\\S)?$")
+            }
+            try self.validate(self.services, name: "services", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case minimumSeverity = "minimumSeverity"
+            case services = "services"
+        }
+    }
+
+    public struct IntelligenceNotificationTarget: AWSEncodableShape & AWSDecodableShape {
+        /// For slack and pagerduty, the ARN of the connected integration, as returned by
+        /// ListIntegrations, in the account and Region of the configuration. This is the
+        /// integration ARN, not a channel or service ARN. For sns, the ARN of a standard SNS
+        /// topic in the same partition and Region, in any account. At most 1011 characters, the
+        /// AWS-wide ARN limit.
+        public let arn: String
+        /// Target-specific metadata. The accepted keys depend on type, and any other key
+        /// is rejected with ValidationException.
+        /// - slack: channel (required), the Slack channel name, and channelId (optional), the Slack channel identifier. When a target is added, the service resolves the channel name to its identifier and stores it as channelId, and notifications are posted to that identifier, so renaming the channel does not break the target. A channel the integration's app cannot see is rejected. A channelId sent with a new target must identify the named channel. No other key is accepted.
+        /// - pagerduty: service_name (required), the exact, case-sensitive name of the PagerDuty service or event orchestration to page, and the optional keys serviceId (the PagerDuty service identifier), class, group, and component. No other key is accepted.
+        /// - sns: absent or empty. No key is accepted.
+        public let metadata: [String: String]?
+        /// The kind of destination.
+        public let type: IntelligenceNotificationTargetType
+
+        @inlinable
+        public init(arn: String, metadata: [String: String]? = nil, type: IntelligenceNotificationTargetType) {
+            self.arn = arn
+            self.metadata = metadata
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 1)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case metadata = "metadata"
+            case type = "type"
+        }
+    }
+
+    public struct IntelligenceNotificationTargetEntry: AWSEncodableShape & AWSDecodableShape {
+        /// The routing filter that selects which notifications reach this target. Optional.
+        /// The filter sent with an entry replaces the stored one, and an entry sent without
+        /// filter has no filter, so to keep an existing entry's filter, send it back with the
+        /// entry. Unlike target, the filter of an existing entry may change, and a change to
+        /// it is a change to notificationTargets.
+        public let filter: IntelligenceNotificationFilter?
+        /// The destination.
+        public let target: IntelligenceNotificationTarget
+        /// The identifier the service assigns to the entry when it is first saved. Omit it
+        /// on a new entry. To keep an existing entry, echo its targetId and its target
+        /// unchanged; its filter may change. An entry whose targetId is not stored on the
+        /// configuration, or whose target differs from the stored target for that targetId,
+        /// is rejected.
+        public let targetId: String?
+
+        @inlinable
+        public init(filter: IntelligenceNotificationFilter? = nil, target: IntelligenceNotificationTarget, targetId: String? = nil) {
+            self.filter = filter
+            self.target = target
+            self.targetId = targetId
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+            try self.target.validate(name: "\(name).target")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "filter"
+            case target = "target"
+            case targetId = "targetId"
+        }
+    }
+
+    public struct IntelligenceTimeRange: AWSEncodableShape {
+        /// The inclusive end of the range.
+        public let end: Date?
+        /// The inclusive start of the range.
+        public let start: Date?
+
+        @inlinable
+        public init(end: Date? = nil, start: Date? = nil) {
+            self.end = end
+            self.start = start
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case end = "end"
+            case start = "start"
+        }
+    }
+
     public struct KeyFilter: AWSEncodableShape {
         /// The tag or attribute key to filter on.
         public let key: String
@@ -3161,6 +6693,21 @@ extension CloudWatchOmni {
         private enum CodingKeys: String, CodingKey {
             case key = "key"
             case values = "values"
+        }
+    }
+
+    public struct LatestPassedFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of an endpoint of the experiment's AgentCore runtime. Selects only runs whose target is
+        /// this endpoint (TARGET_MISMATCH otherwise).
+        public let endpointArn: String?
+
+        @inlinable
+        public init(endpointArn: String? = nil) {
+            self.endpointArn = endpointArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpointArn = "endpointArn"
         }
     }
 
@@ -3339,6 +6886,96 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct ListAnomaliesInput: AWSEncodableShape {
+        /// Optional batch-get filter. When set, anomalies are fetched by ID
+        /// under the caller's account. Pagination still applies: maxResults bounds
+        /// the returned anomalies per page; nextToken cursors through the input
+        /// ID list. An ID that does not exist, or that the caller is not permitted
+        /// to read, is omitted from items; compare the IDs you requested against
+        /// the IDs returned across all pages to find them.
+        /// anomalyIds is mutually exclusive with the other filters
+        /// (timeRange, services, signalTypes, severity, sourceAccountId) — passing
+        /// any of them alongside anomalyIds returns a ValidationException. Use a
+        /// follow-up ListAnomalies call without anomalyIds for filtered queries.
+        public let anomalyIds: [String]?
+        /// Maximum number of anomalies to return per page.
+        public let maxResults: Int?
+        /// Pagination token from a previous response.
+        public let nextToken: String?
+        /// Filter by service names.
+        public let services: [String]?
+        /// Filter by severity level. Anomaly severities are lowercase, so send "high", not
+        /// "HIGH". One level only; there is no severity list and no minimum-severity filter.
+        public let severity: Severity?
+        /// Filter by signal types (e.g. logs, metrics, traces).
+        public let signalTypes: [AnomalySignalType]?
+        /// Filter by the accounts that produced the signal.
+        public let sourceAccountId: [String]?
+        /// Time window to scope the anomaly search.
+        public let timeRange: IntelligenceTimeRange?
+
+        @inlinable
+        public init(anomalyIds: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, services: [String]? = nil, severity: Severity? = nil, signalTypes: [AnomalySignalType]? = nil, sourceAccountId: [String]? = nil, timeRange: IntelligenceTimeRange? = nil) {
+            self.anomalyIds = anomalyIds
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.services = services
+            self.severity = severity
+            self.signalTypes = signalTypes
+            self.sourceAccountId = sourceAccountId
+            self.timeRange = timeRange
+        }
+
+        public func validate(name: String) throws {
+            try self.anomalyIds?.forEach {
+                try validate($0, name: "anomalyIds[]", parent: name, max: 64)
+                try validate($0, name: "anomalyIds[]", parent: name, min: 64)
+                try validate($0, name: "anomalyIds[]", parent: name, pattern: "^[0-9a-f]{64}$")
+            }
+            try self.validate(self.anomalyIds, name: "anomalyIds", parent: name, max: 100)
+            try self.validate(self.anomalyIds, name: "anomalyIds", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.services?.forEach {
+                try validate($0, name: "services[]", parent: name, max: 1024)
+                try validate($0, name: "services[]", parent: name, min: 1)
+            }
+            try self.validate(self.services, name: "services", parent: name, max: 50)
+            try self.validate(self.signalTypes, name: "signalTypes", parent: name, max: 3)
+            try self.validate(self.sourceAccountId, name: "sourceAccountId", parent: name, max: 100)
+            try self.validate(self.sourceAccountId, name: "sourceAccountId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case anomalyIds = "anomalyIds"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case services = "services"
+            case severity = "severity"
+            case signalTypes = "signalTypes"
+            case sourceAccountId = "sourceAccountId"
+            case timeRange = "timeRange"
+        }
+    }
+
+    public struct ListAnomaliesOutput: AWSDecodableShape {
+        /// The anomalies matching the request, up to maxResults.
+        public let items: [Anomaly]
+        /// Opaque cursor for fetching the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [Anomaly], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListDomainAccessGrantsForOrganizationInput: AWSEncodableShape {
         /// Filter by domain ID.
         public let domainId: String?
@@ -3444,6 +7081,111 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct ListExperimentRunsInput: AWSEncodableShape {
+        /// The ID of the experiment to list runs for.
+        public let experimentId: String
+        /// The maximum number of runs to return in one page, from 1 to 100. Defaults to 50.
+        public let maxResults: Int?
+        /// A token to retrieve the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(experimentId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.experimentId = experimentId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experimentId = "experimentId"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListExperimentRunsOutput: AWSDecodableShape {
+        /// The summaries of the experiment's runs on this page, newest first.
+        public let items: [ExperimentRunSummary]
+        /// A token to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [ExperimentRunSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListExperimentsInput: AWSEncodableShape {
+        /// Returns only experiments created after this time.
+        public let createdAfter: Date?
+        /// Returns only experiments created before this time.
+        public let createdBefore: Date?
+        /// Filter by experiment type.
+        public let experimentType: ExperimentType?
+        /// The maximum number of experiments to return in one page, from 1 to 100. Defaults to 50.
+        public let maxResults: Int?
+        /// A token to retrieve the next page of results.
+        public let nextToken: String?
+        /// Filter by target service name.
+        public let targetServiceName: String?
+
+        @inlinable
+        public init(createdAfter: Date? = nil, createdBefore: Date? = nil, experimentType: ExperimentType? = nil, maxResults: Int? = nil, nextToken: String? = nil, targetServiceName: String? = nil) {
+            self.createdAfter = createdAfter
+            self.createdBefore = createdBefore
+            self.experimentType = experimentType
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.targetServiceName = targetServiceName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAfter = "createdAfter"
+            case createdBefore = "createdBefore"
+            case experimentType = "experimentType"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case targetServiceName = "targetServiceName"
+        }
+    }
+
+    public struct ListExperimentsOutput: AWSDecodableShape {
+        /// The list of experiment summaries on this page, newest first.
+        public let items: [ExperimentSummary]
+        /// A token to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [ExperimentSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListIntegrationsInput: AWSEncodableShape {
         /// Returns only integrations of this provider type.
         public let integrationType: IntegrationType?
@@ -3482,6 +7224,108 @@ extension CloudWatchOmni {
 
         @inlinable
         public init(items: [Integration], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListLookupsRequest: AWSEncodableShape {
+        /// The maximum number of lookup tables to return per page.
+        public let maxResults: Int?
+        /// A token to retrieve the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListLookupsResponse: AWSDecodableShape {
+        /// The list of lookup table summaries.
+        public let items: [LookupSummary]
+        /// A token to retrieve the next page of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [LookupSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListObservationsInput: AWSEncodableShape {
+        /// Criteria restricting which observations are returned.
+        public let filters: ObservationFilters?
+        /// The maximum number of observations to return in a single page. Valid range is 1 to
+        /// 100. When omitted, the service defaults to 50.
+        public let maxResults: Int?
+        /// Pagination token from a previous response, to retrieve the next page.
+        public let nextToken: String?
+        /// Optional batch-get filter. When set, observations are fetched by ID
+        /// under the caller's account. Pagination still applies: maxResults bounds
+        /// the returned observations per page; nextToken cursors through the input
+        /// ID list. An ID that does not exist, or that the caller is not permitted
+        /// to read, is omitted from items; compare the IDs you requested against
+        /// the IDs returned across all pages to find them.
+        /// observationIds is mutually exclusive with filters: passing filters alongside
+        /// observationIds returns a ValidationException. Use a follow-up ListObservations
+        /// call without observationIds for filtered queries.
+        public let observationIds: [String]?
+
+        @inlinable
+        public init(filters: ObservationFilters? = nil, maxResults: Int? = nil, nextToken: String? = nil, observationIds: [String]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.observationIds = observationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.observationIds?.forEach {
+                try validate($0, name: "observationIds[]", parent: name, max: 64)
+                try validate($0, name: "observationIds[]", parent: name, min: 1)
+                try validate($0, name: "observationIds[]", parent: name, pattern: "^[a-z0-9]{1,64}$")
+            }
+            try self.validate(self.observationIds, name: "observationIds", parent: name, max: 100)
+            try self.validate(self.observationIds, name: "observationIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "filters"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case observationIds = "observationIds"
+        }
+    }
+
+    public struct ListObservationsOutput: AWSDecodableShape {
+        /// The observations matching the request, most recently updated first.
+        public let items: [Observation]
+        /// Pagination token for the next page; absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [Observation], nextToken: String? = nil) {
             self.items = items
             self.nextToken = nextToken
         }
@@ -3534,6 +7378,67 @@ extension CloudWatchOmni {
 
         @inlinable
         public init(items: [OmniDashboardSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListOmniSlosInput: AWSEncodableShape {
+        /// Filters that narrow which SLOs are returned. All members are optional;
+        /// the names, namePrefix and ids filters are mutually exclusive.
+        public let filterCriteria: SloFilterCriteria?
+        /// The maximum number of SLOs to return per page. Defaults to 50.
+        public let maxResults: Int?
+        /// A token to retrieve the next page of results.
+        public let nextToken: String?
+        /// The field to sort results by. Defaults to NAME.
+        public let sortBy: SloSortField?
+        /// The order in which to sort results.
+        public let sortOrder: SloSortOrder?
+        /// The unique ID of the space.
+        public let spaceId: String
+
+        @inlinable
+        public init(filterCriteria: SloFilterCriteria? = nil, maxResults: Int? = nil, nextToken: String? = nil, sortBy: SloSortField? = nil, sortOrder: SloSortOrder? = nil, spaceId: String) {
+            self.filterCriteria = filterCriteria
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+            self.spaceId = spaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.filterCriteria?.validate(name: "\(name).filterCriteria")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filterCriteria = "filterCriteria"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case sortBy = "sortBy"
+            case sortOrder = "sortOrder"
+            case spaceId = "spaceId"
+        }
+    }
+
+    public struct ListOmniSlosOutput: AWSDecodableShape {
+        /// The SLO summaries on this page.
+        public let items: [OmniSloSummary]
+        /// A token to retrieve the next page of results, or absent if there are no
+        /// more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [OmniSloSummary], nextToken: String? = nil) {
             self.items = items
             self.nextToken = nextToken
         }
@@ -3761,6 +7666,25 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct LogEvidenceDetails: AWSDecodableShape {
+        /// The class of HTTP status code a status-code anomaly counted: "1xx" through "5xx".
+        /// Open-ended — treat an unrecognized value as opaque rather than failing.
+        public let statusClass: String?
+        /// The name of the log field the status codes were read from.
+        public let statusCodeField: String?
+
+        @inlinable
+        public init(statusClass: String? = nil, statusCodeField: String? = nil) {
+            self.statusClass = statusClass
+            self.statusCodeField = statusCodeField
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case statusClass = "statusClass"
+            case statusCodeField = "statusCodeField"
+        }
+    }
+
     public struct LogMetadata: AWSDecodableShape {
         public let attributes: [String: String]?
 
@@ -3774,25 +7698,71 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct LookupSummary: AWSDecodableShape {
+        /// The ARN of the lookup table.
+        public let arn: String
+        /// The column names, in header order.
+        public let columns: [String]
+        /// The timestamp when the lookup table was created.
+        public let createdAt: Date
+        /// The description of the lookup table.
+        public let description: String?
+        /// The name of the lookup table.
+        public let name: String
+        /// The number of data rows, excluding the CSV header record.
+        public let rowCount: Int64
+        /// The size in bytes of the CSV content the table was last written from.
+        public let sizeBytes: Int64
+        /// The timestamp when the lookup table's content was last written.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(arn: String, columns: [String], createdAt: Date, description: String? = nil, name: String, rowCount: Int64, sizeBytes: Int64, updatedAt: Date) {
+            self.arn = arn
+            self.columns = columns
+            self.createdAt = createdAt
+            self.description = description
+            self.name = name
+            self.rowCount = rowCount
+            self.sizeBytes = sizeBytes
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case columns = "columns"
+            case createdAt = "createdAt"
+            case description = "description"
+            case name = "name"
+            case rowCount = "rowCount"
+            case sizeBytes = "sizeBytes"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct Metadata: AWSDecodableShape {
-        /// Per-signal LOGS query selectors: a LIST of blocks the console ORs, each an AND of exact
-        /// store column -> raw values. Node-level (edges carry only traces). Populated when the request
-        /// sets includeMetadata; derived labels (logSourceType) are added by the service projection, not
-        /// stored here.
+        /// LOGS query selectors: a list of blocks to OR together, each block an AND of exact store
+        /// column to raw value. Present on node metadata only — edges carry trace selectors. Returned
+        /// when the request sets includeMetadata.
         public let logs: [LogMetadata]?
         /// The metrics observed on the element.
         public let metrics: [MetricMetadata]?
+        /// Profile query selectors. Attributes within one block are ANDed, and blocks are ORed.
+        /// Present on nodes only. Label names and values match the Profile query API exactly.
+        /// Returned when the request sets includeMetadata.
+        public let profiles: [ProfileMetadata]?
         /// Semantic description of the node. Absent on an edge, because semantics
         /// describe a service rather than a relationship.
         public let semantics: NodeSemantics?
-        /// Per-signal TRACES query selectors (same block shape as logs). Present on both node and edge
-        /// metadata. serviceName is derived at the service projection, not stored here.
+        /// TRACES query selectors, same block shape as the logs selectors. Present on both node and
+        /// edge metadata. Returned when the request sets includeMetadata.
         public let traces: [TraceMetadata]?
 
         @inlinable
-        public init(logs: [LogMetadata]? = nil, metrics: [MetricMetadata]? = nil, semantics: NodeSemantics? = nil, traces: [TraceMetadata]? = nil) {
+        public init(logs: [LogMetadata]? = nil, metrics: [MetricMetadata]? = nil, profiles: [ProfileMetadata]? = nil, semantics: NodeSemantics? = nil, traces: [TraceMetadata]? = nil) {
             self.logs = logs
             self.metrics = metrics
+            self.profiles = profiles
             self.semantics = semantics
             self.traces = traces
         }
@@ -3800,29 +7770,81 @@ extension CloudWatchOmni {
         private enum CodingKeys: String, CodingKey {
             case logs = "logs"
             case metrics = "metrics"
+            case profiles = "profiles"
             case semantics = "semantics"
             case traces = "traces"
         }
     }
 
+    public struct MetricCountDrop: AWSDecodableShape {
+        /// Probability of seeing this many zero buckets under the learned zero rate.
+        public let tailProbability: Double?
+        /// Buckets in the examined window that reported exactly zero, out of
+        /// `measurement.sampleCount`.
+        public let zeroCount: Int?
+
+        @inlinable
+        public init(tailProbability: Double? = nil, zeroCount: Int? = nil) {
+            self.tailProbability = tailProbability
+            self.zeroCount = zeroCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tailProbability = "tailProbability"
+            case zeroCount = "zeroCount"
+        }
+    }
+
+    public struct MetricEvidenceDetails: AWSDecodableShape {
+        /// Present when the metric's event volume fell away.
+        public let countDrop: MetricCountDrop?
+        /// Present when the metric stopped reporting.
+        public let signalLoss: MetricSignalLoss?
+        /// Present when the metric resumed reporting after an absence.
+        public let signalOnset: MetricSignalOnset?
+
+        @inlinable
+        public init(countDrop: MetricCountDrop? = nil, signalLoss: MetricSignalLoss? = nil, signalOnset: MetricSignalOnset? = nil) {
+            self.countDrop = countDrop
+            self.signalLoss = signalLoss
+            self.signalOnset = signalOnset
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case countDrop = "countDrop"
+            case signalLoss = "signalLoss"
+            case signalOnset = "signalOnset"
+        }
+    }
+
     public struct MetricMetadata: AWSDecodableShape {
-        /// Per-metric qualifying attributes the console uses to query this metric's telemetry.
-        /// These are the RAW, store-matching values keyed by their OTel names ("service.name",
-        /// "service.namespace", "cloud.provider", "cloud.account.id", "cloud.region",
-        /// "instrumentation_scope") — deliberately NOT the node's normalized/merged identity, so
-        /// the query selectors match the emitted series. A merged node can carry different values
-        /// per metric, which is why they live here rather than on the node.
+        /// Aggregation temporality for the selected metric stream represented by this metadata entry.
+        /// Present when known, including cumulative for OTel Summary metrics. Absent for Gauge metrics
+        /// or when the information is unavailable.
+        public let aggregationTemporality: MetricAggregationTemporality?
+        /// Per-metric qualifying attributes used to query this metric's telemetry. Keys are the
+        /// metric store's own label names, not bare OTel attribute names: service identity arrives
+        /// as "@resource.service.name" and "@resource.service.namespace", and the instrumentation
+        /// scope as "@instrumentation.@name". Span-derived metrics can additionally carry the service
+        /// as a bare data point "service.name" label. Cloud provider, account and region are not
+        /// repeated per metric — read those from the node. Values are RAW, deliberately NOT the node's
+        /// merged identity, so a selector built from them matches the emitted series. A merged node
+        /// can carry different values per metric, which is why these live here rather than on the
+        /// node.
         public let attributes: [String: String]?
         /// OTel metric kind: "gauge", "sum", "histogram", "exponential_histogram", or "summary"
         /// (CloudWatch-vended metrics carry the same kinds). Absent when the producer did not
         /// report one.
         public let metricType: String?
+        /// Whether the selected Sum metric stream represented by this metadata entry is a non-negative
+        /// accumulation. Absent for metrics other than Sum or when the information is unavailable.
+        public let monotonicity: MetricMonotonicity?
         /// The metric name as emitted, such as "Duration".
         public let name: String?
-        /// DEPRECATED: read attributes["service.namespace"] instead. Retained (deprecated) for
-        /// backward compatibility with existing consumers; will be removed once they migrate. The
-        /// logical service grouping the metric belongs to.
-        public let namespace: String?
+        /// Names of the operations this metric measures. Each is a key in the node's
+        /// `operationDetails`, whose identifier sets select that operation on this metric.
+        /// Absent when the metric measures no operation or when the association is unknown.
+        public let operations: [String]?
         /// The statistic to chart or alarm on, such as "p99" or "Sum". Free-form and
         /// frequently absent.
         public let preferredStat: String?
@@ -3830,31 +7852,24 @@ extension CloudWatchOmni {
         public let semantics: MetricSemantics?
 
         @inlinable
-        public init(attributes: [String: String]? = nil, metricType: String? = nil, name: String? = nil, preferredStat: String? = nil, semantics: MetricSemantics? = nil) {
+        public init(aggregationTemporality: MetricAggregationTemporality? = nil, attributes: [String: String]? = nil, metricType: String? = nil, monotonicity: MetricMonotonicity? = nil, name: String? = nil, operations: [String]? = nil, preferredStat: String? = nil, semantics: MetricSemantics? = nil) {
+            self.aggregationTemporality = aggregationTemporality
             self.attributes = attributes
             self.metricType = metricType
+            self.monotonicity = monotonicity
             self.name = name
-            self.namespace = nil
-            self.preferredStat = preferredStat
-            self.semantics = semantics
-        }
-
-        @available(*, deprecated, message: "Members namespace have been deprecated")
-        @inlinable
-        public init(attributes: [String: String]? = nil, metricType: String? = nil, name: String? = nil, namespace: String? = nil, preferredStat: String? = nil, semantics: MetricSemantics? = nil) {
-            self.attributes = attributes
-            self.metricType = metricType
-            self.name = name
-            self.namespace = namespace
+            self.operations = operations
             self.preferredStat = preferredStat
             self.semantics = semantics
         }
 
         private enum CodingKeys: String, CodingKey {
+            case aggregationTemporality = "aggregationTemporality"
             case attributes = "attributes"
             case metricType = "metricType"
+            case monotonicity = "monotonicity"
             case name = "name"
-            case namespace = "namespace"
+            case operations = "operations"
             case preferredStat = "preferredStat"
             case semantics = "semantics"
         }
@@ -3875,6 +7890,46 @@ extension CloudWatchOmni {
         private enum CodingKeys: String, CodingKey {
             case description = "description"
             case unit = "unit"
+        }
+    }
+
+    public struct MetricSignalLoss: AWSDecodableShape {
+        /// When the metric last reported a value.
+        public let lastReportedAt: Date?
+        /// The last value reported before the gap.
+        public let lastValue: Double?
+        /// Minutes with no data as of this occurrence.
+        public let missingMinutes: Int?
+
+        @inlinable
+        public init(lastReportedAt: Date? = nil, lastValue: Double? = nil, missingMinutes: Int? = nil) {
+            self.lastReportedAt = lastReportedAt
+            self.lastValue = lastValue
+            self.missingMinutes = missingMinutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lastReportedAt = "lastReportedAt"
+            case lastValue = "lastValue"
+            case missingMinutes = "missingMinutes"
+        }
+    }
+
+    public struct MetricSignalOnset: AWSDecodableShape {
+        /// Minutes the metric was absent before it returned.
+        public let absentMinutes: Int?
+        /// The first value reported after the gap.
+        public let firstValue: Double?
+
+        @inlinable
+        public init(absentMinutes: Int? = nil, firstValue: Double? = nil) {
+            self.absentMinutes = absentMinutes
+            self.firstValue = firstValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case absentMinutes = "absentMinutes"
+            case firstValue = "firstValue"
         }
     }
 
@@ -4222,6 +8277,147 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct Observation: AWSDecodableShape {
+        /// The account the observation belongs to.
+        public let accountId: String
+        /// The nodes this observation affects.
+        public let affectedNodes: [ObservationNode]?
+        /// The identifiers of the anomalies this observation correlates. At most 100 are
+        /// listed: when it correlates more, the 100 most recent.
+        public let anomalies: [String]
+        /// When the observation was created.
+        public let createdAt: Date
+        /// The unique identifier of the observation.
+        public let observationId: String
+        /// The explanation of how the correlated anomalies led to this observation. It is either
+        /// plain text, or a JSON array written as a string, where each element is an object with
+        /// a statement and the anomalyIds that statement is based on, in the order of the
+        /// explanation. It is the array form only if it parses as a JSON array of objects, each
+        /// with a statement; any other value is plain text. The value can be empty.
+        public let reasoning: String
+        /// The changes that the observation cites as related, oldest first. A change tied to more than
+        /// one node appears once for each node, with the same changeId. At most 50 are listed: when the
+        /// observation cites more, the 50 oldest. Absent when it cites none.
+        public let relatedChanges: [RelatedChange]?
+        /// The severity assigned to the observation.
+        public let severity: ObservationSeverity
+        /// The current status of the observation.
+        public let status: ObservationStatus
+        /// A human-readable summary of what was found.
+        public let summary: String
+        /// A short human-readable headline for the observation.
+        public let title: String
+        /// When the observation was last modified.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(accountId: String, affectedNodes: [ObservationNode]? = nil, anomalies: [String], createdAt: Date, observationId: String, reasoning: String, relatedChanges: [RelatedChange]? = nil, severity: ObservationSeverity, status: ObservationStatus, summary: String, title: String, updatedAt: Date) {
+            self.accountId = accountId
+            self.affectedNodes = affectedNodes
+            self.anomalies = anomalies
+            self.createdAt = createdAt
+            self.observationId = observationId
+            self.reasoning = reasoning
+            self.relatedChanges = relatedChanges
+            self.severity = severity
+            self.status = status
+            self.summary = summary
+            self.title = title
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case affectedNodes = "affectedNodes"
+            case anomalies = "anomalies"
+            case createdAt = "createdAt"
+            case observationId = "observationId"
+            case reasoning = "reasoning"
+            case relatedChanges = "relatedChanges"
+            case severity = "severity"
+            case status = "status"
+            case summary = "summary"
+            case title = "title"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ObservationFilters: AWSEncodableShape {
+        /// Match observations affecting any of these services.
+        public let services: [String]?
+        /// Match observations at any of these severities.
+        public let severity: [ObservationSeverity]?
+        /// Match observations in any of these statuses.
+        public let status: [ObservationStatus]?
+        /// Match observations whose lifetime overlaps this range — those created at or
+        /// before end and last updated at or after start.
+        public let timeRange: IntelligenceTimeRange?
+
+        @inlinable
+        public init(services: [String]? = nil, severity: [ObservationSeverity]? = nil, status: [ObservationStatus]? = nil, timeRange: IntelligenceTimeRange? = nil) {
+            self.services = services
+            self.severity = severity
+            self.status = status
+            self.timeRange = timeRange
+        }
+
+        public func validate(name: String) throws {
+            try self.services?.forEach {
+                try validate($0, name: "services[]", parent: name, max: 1024)
+                try validate($0, name: "services[]", parent: name, min: 1)
+            }
+            try self.validate(self.services, name: "services", parent: name, max: 50)
+            try self.validate(self.severity, name: "severity", parent: name, max: 3)
+            try self.validate(self.status, name: "status", parent: name, max: 2)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case services = "services"
+            case severity = "severity"
+            case status = "status"
+            case timeRange = "timeRange"
+        }
+    }
+
+    public struct ObservationNode: AWSDecodableShape {
+        /// The account that owns the affected node.
+        public let accountId: String
+        /// The cloud provider hosting the affected node.
+        public let cloudProvider: String
+        /// The display name of the affected node.
+        public let name: String
+        /// The context graph identifier of the affected node, when the observation resolved
+        /// to a node already in the graph.
+        public let nodeId: String?
+        /// Whether the affected node is a service, a resource, or a remote service.
+        public let nodeType: NodeType
+        /// The region the affected node is in.
+        public let region: String
+        /// Account where the signal was detected (may differ for centralized monitoring).
+        public let sourceAccountId: String?
+
+        @inlinable
+        public init(accountId: String, cloudProvider: String, name: String, nodeId: String? = nil, nodeType: NodeType, region: String, sourceAccountId: String? = nil) {
+            self.accountId = accountId
+            self.cloudProvider = cloudProvider
+            self.name = name
+            self.nodeId = nodeId
+            self.nodeType = nodeType
+            self.region = region
+            self.sourceAccountId = sourceAccountId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case cloudProvider = "cloudProvider"
+            case name = "name"
+            case nodeId = "nodeId"
+            case nodeType = "nodeType"
+            case region = "region"
+            case sourceAccountId = "sourceAccountId"
+        }
+    }
+
     public struct OmniDashboard: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the dashboard.
         public let arn: String
@@ -4306,6 +8502,111 @@ extension CloudWatchOmni {
             case description = "description"
             case name = "name"
             case tags = "tags"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct OmniSlo: AWSDecodableShape {
+        /// The AWS account ID that owns the SLO.
+        public let accountId: String
+        /// An optional description of the SLO.
+        public let description: String?
+        /// The display name of the SLO.
+        public let name: String
+        /// The reliability target, the warning threshold and the window the target is
+        /// measured over.
+        public let objective: SloObjective
+        /// Increments when the SLI changes, including its period length. Marks the
+        /// point at which the window totals restarted.
+        public let revision: Int
+        /// The service the SLO is about. Absent when the SLO has none.
+        /// Descriptive only: never used for authorization.
+        public let serviceAttributes: SloServiceAttributes?
+        /// What the SLO measures.
+        public let sli: Sli
+        /// The Amazon Resource Name (ARN) of the SLO.
+        public let sloArn: String
+        /// The stable identifier of the SLO, used to address it in every operation.
+        public let sloId: String
+        /// The ID of the space that owns the SLO.
+        public let spaceId: String
+        /// The current state of the SLO. Read-only and system-managed. Absent when
+        /// the SLO has not been evaluated yet.
+        public let state: SloStateInfo?
+        /// The timestamp when the SLO was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(accountId: String, description: String? = nil, name: String, objective: SloObjective, revision: Int, serviceAttributes: SloServiceAttributes? = nil, sli: Sli, sloArn: String, sloId: String, spaceId: String, state: SloStateInfo? = nil, updatedAt: Date) {
+            self.accountId = accountId
+            self.description = description
+            self.name = name
+            self.objective = objective
+            self.revision = revision
+            self.serviceAttributes = serviceAttributes
+            self.sli = sli
+            self.sloArn = sloArn
+            self.sloId = sloId
+            self.spaceId = spaceId
+            self.state = state
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case description = "description"
+            case name = "name"
+            case objective = "objective"
+            case revision = "revision"
+            case serviceAttributes = "serviceAttributes"
+            case sli = "sli"
+            case sloArn = "sloArn"
+            case sloId = "sloId"
+            case spaceId = "spaceId"
+            case state = "state"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct OmniSloSummary: AWSDecodableShape {
+        /// The display name of the SLO.
+        public let name: String
+        /// The target, warning ratio and time window of the SLO, so a list page can
+        /// show them without a GetOmniSlo per item.
+        public let objective: SloObjective?
+        /// The service the SLO is about. Absent when the SLO has none.
+        public let serviceAttributes: SloServiceAttributes?
+        /// The Amazon Resource Name (ARN) of the SLO.
+        public let sloArn: String
+        /// The stable identifier of the SLO.
+        public let sloId: String
+        /// The ID of the space that owns the SLO.
+        public let spaceId: String
+        /// The current state of the SLO. Absent when the SLO has not been evaluated yet.
+        public let state: SloStateInfo?
+        /// The timestamp when the SLO was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(name: String, objective: SloObjective? = nil, serviceAttributes: SloServiceAttributes? = nil, sloArn: String, sloId: String, spaceId: String, state: SloStateInfo? = nil, updatedAt: Date) {
+            self.name = name
+            self.objective = objective
+            self.serviceAttributes = serviceAttributes
+            self.sloArn = sloArn
+            self.sloId = sloId
+            self.spaceId = spaceId
+            self.state = state
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case objective = "objective"
+            case serviceAttributes = "serviceAttributes"
+            case sloArn = "sloArn"
+            case sloId = "sloId"
+            case spaceId = "spaceId"
+            case state = "state"
             case updatedAt = "updatedAt"
         }
     }
@@ -4552,35 +8853,210 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct PutIntelligenceConfigurationInput: AWSEncodableShape {
-        /// Idempotency token for safe retries. Repeating a request with the same token
-        /// applies the update at most once instead of reprocessing it.
-        public let clientToken: String?
-        /// Optional KMS key ARN to configure customer-managed encryption for anomaly data.
-        public let kmsKeyArn: String?
-        /// Set to true to disassociate the configured KMS key. Mutually exclusive with
-        /// kmsKeyArn; the service returns ValidationException if both are provided.
-        public let removeKmsKey: Bool?
+    public struct ProfileMetadata: AWSDecodableShape {
+        public let attributes: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = PutIntelligenceConfigurationInput.idempotencyToken(), kmsKeyArn: String? = nil, removeKmsKey: Bool? = nil) {
+        public init(attributes: [String: String]? = nil) {
+            self.attributes = attributes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributes = "attributes"
+        }
+    }
+
+    public struct ProvisioningRole: AWSDecodableShape {
+        /// The ARN of the provisioning role in the target account.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct PutExperimentRunResultsInput: AWSEncodableShape {
+        /// Idempotency token for safe retries. Repeated requests with the same token and identical
+        /// input return the recorded response. A call that fails validation frees the token, so the
+        /// corrected batch can be resent with the same token.
+        public let clientToken: String?
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// The cases to report: up to 25 distinct cases, written atomically so that all are accepted
+        /// or none are. Each item is at most 256 KB as canonical JSON.
+        public let results: [ExperimentCaseResult]
+        /// The details of the run. Required on the call that creates the run; optional afterwards,
+        /// and must match the run when present.
+        public let run: ReportedRunInfo?
+        /// The ID of the run, chosen by the caller. A runId that is new to the experiment creates a
+        /// run. A call that fails validation does not create the run.
+        public let runId: String
+
+        @inlinable
+        public init(clientToken: String? = PutExperimentRunResultsInput.idempotencyToken(), experimentId: String, results: [ExperimentCaseResult], run: ReportedRunInfo? = nil, runId: String) {
             self.clientToken = clientToken
-            self.kmsKeyArn = kmsKeyArn
-            self.removeKmsKey = removeKmsKey
+            self.experimentId = experimentId
+            self.results = results
+            self.run = run
+            self.runId = runId
         }
 
         public func validate(name: String) throws {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
-            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
-            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
-            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):kms:[a-z0-9-]+:[0-9]{12}:key/(?:mrk-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.results.forEach {
+                try $0.validate(name: "\(name).results[]")
+            }
+            try self.validate(self.results, name: "results", parent: name, max: 25)
+            try self.validate(self.results, name: "results", parent: name, min: 1)
+            try self.run?.validate(name: "\(name).run")
+            try self.validate(self.runId, name: "runId", parent: name, max: 128)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
+            case experimentId = "experimentId"
+            case results = "results"
+            case run = "run"
+            case runId = "runId"
+        }
+    }
+
+    public struct PutExperimentRunResultsOutput: AWSDecodableShape {
+        /// One entry for each reported case, with the status the service derived from its scores
+        /// and the run's rule.
+        public let caseWrites: [CaseWriteResult]
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// Whether this call created the run.
+        public let runCreated: Bool
+        /// The ID of the run the cases were reported for.
+        public let runId: String
+
+        @inlinable
+        public init(caseWrites: [CaseWriteResult], experimentId: String, runCreated: Bool, runId: String) {
+            self.caseWrites = caseWrites
+            self.experimentId = experimentId
+            self.runCreated = runCreated
+            self.runId = runId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseWrites = "caseWrites"
+            case experimentId = "experimentId"
+            case runCreated = "runCreated"
+            case runId = "runId"
+        }
+    }
+
+    public struct PutIntelligenceConfigurationInput: AWSEncodableShape {
+        /// The automatic-investigation entries for the account in this Region. Omit it to
+        /// leave the stored entries unchanged, send an empty list to turn automatic
+        /// investigations off, and send any other list to replace the stored entries in full.
+        /// An entry for the stored integration sent without minimumSeverity keeps the stored
+        /// minimumSeverity.
+        /// Each entry names the ARN of an active AWS DevOps Agent integration in the
+        /// account and Region. For each entry that the request adds, or whose integration or
+        /// effective minimumSeverity it changes, the caller needs permission to view and to
+        /// invoke that integration. At most one entry is accepted, and it covers the entire
+        /// account. If any check fails, the request fails and nothing is stored. If the stored
+        /// entries change while the request is being saved, the request fails with
+        /// ConflictException and nothing is stored, so the caller reads the configuration
+        /// again and retries. There is no version member to send for these entries: the
+        /// service compares against the entries it read for this request.
+        /// Observations is in preview release and is subject to change.
+        public let autoInvestigations: [AutoInvestigationEntry]?
+        /// A token that identifies the request: 1 to 64 printable ASCII characters, with no spaces.
+        /// For this operation, the token does not make a retry safe: the service checks only its
+        /// format, and does not store the token or compare it with earlier requests, so a request
+        /// sent again with the same token is processed again as a new request, not answered with
+        /// the first result.
+        /// Sending the same settings again saves them again, and a notification target sent
+        /// without a targetId is added again with a new targetId. A retry fails with
+        /// ConflictException only if another update of the configuration is saved while the
+        /// retry is being processed. To find out whether an earlier attempt was saved, call
+        /// GetIntelligenceConfiguration.
+        public let clientToken: String?
+        /// Whether to enable Observations, which detects anomalies and correlates them into
+        /// observations, for the calling account. Set it to true to enable and to false to disable.
+        /// Observations is in preview release and is subject to change.
+        public let intelligenceEnabled: Bool?
+        /// Optional KMS key ARN to configure customer-managed encryption for anomaly data. The key
+        /// must be in the calling account and in the current Region. A key in another account or
+        /// another Region fails with ValidationException and nothing is saved.
+        public let kmsKeyArn: String?
+        /// The destinations Intelligence notifications are sent to. Omit it to leave the
+        /// stored targets unchanged, send an empty list to remove all targets, and send any
+        /// other list to replace the stored list in full.
+        /// Send a new entry without a targetId; the service assigns one. For an existing
+        /// entry, echo its targetId and its target, including metadata, unchanged; its filter
+        /// may change. Every write that changes the list re-validates all of its targets,
+        /// and if any target fails, the request fails with ValidationException and nothing
+        /// is stored.
+        /// A save that adds a target, or changes the filter of a stored target, needs
+        /// Intelligence already enabled on the account and not turned off by the same request,
+        /// permission to view observations (cloudwatch:ListObservations), and kms:Decrypt on
+        /// the configuration's customer managed key when one is set. A save that adds a slack
+        /// or pagerduty target, or changes its filter, also needs cloudwatch:InvokeIntegration
+        /// on its integration. A save that adds an sns target also needs sns:GetTopicAttributes
+        /// on its topic. Removing targets and sending an empty list need none of these.
+        /// The list replaces the targets stored when the service reads the configuration for
+        /// this request, so of two requests that change the targets one after the other, the
+        /// later one replaces the list the earlier one saved. If the stored targets change
+        /// while the request is being saved, the request fails with ConflictException and
+        /// nothing is stored, so the caller reads the configuration again and retries. There is
+        /// no version member to send for the targets: the service compares against the targets
+        /// it read for this request.
+        /// Observations is in preview release and is subject to change.
+        public let notificationTargets: [IntelligenceNotificationTargetEntry]?
+        /// Set to true to disassociate the configured KMS key. Mutually exclusive with
+        /// kmsKeyArn; the service returns ValidationException if both are provided.
+        public let removeKmsKey: Bool?
+
+        @inlinable
+        public init(autoInvestigations: [AutoInvestigationEntry]? = nil, clientToken: String? = PutIntelligenceConfigurationInput.idempotencyToken(), intelligenceEnabled: Bool? = nil, kmsKeyArn: String? = nil, notificationTargets: [IntelligenceNotificationTargetEntry]? = nil, removeKmsKey: Bool? = nil) {
+            self.autoInvestigations = autoInvestigations
+            self.clientToken = clientToken
+            self.intelligenceEnabled = intelligenceEnabled
+            self.kmsKeyArn = kmsKeyArn
+            self.notificationTargets = notificationTargets
+            self.removeKmsKey = removeKmsKey
+        }
+
+        public func validate(name: String) throws {
+            try self.autoInvestigations?.forEach {
+                try $0.validate(name: "\(name).autoInvestigations[]")
+            }
+            try self.validate(self.autoInvestigations, name: "autoInvestigations", parent: name, max: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov):kms:[a-z0-9-]+:[0-9]{12}:key/(?:(?:mrk-)?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|mrk-[0-9a-f]{32})$")
+            try self.notificationTargets?.forEach {
+                try $0.validate(name: "\(name).notificationTargets[]")
+            }
+            try self.validate(self.notificationTargets, name: "notificationTargets", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoInvestigations = "autoInvestigations"
+            case clientToken = "clientToken"
+            case intelligenceEnabled = "intelligenceEnabled"
             case kmsKeyArn = "kmsKeyArn"
+            case notificationTargets = "notificationTargets"
             case removeKmsKey = "removeKmsKey"
         }
     }
@@ -4588,25 +9064,43 @@ extension CloudWatchOmni {
     public struct PutIntelligenceConfigurationOutput: AWSDecodableShape {
         /// The AWS account ID this configuration applies to.
         public let accountId: String
+        /// The automatic-investigation entries for the account in this Region. Absent or
+        /// empty means automatic investigations are off.
+        /// Observations is in preview release and is subject to change.
+        public let autoInvestigations: [AutoInvestigationEntry]?
         /// ISO-8601 timestamp of initial creation.
         public let createdAt: Date
+        /// Whether Observations, which detects anomalies and correlates them into observations,
+        /// is enabled for the account. It is false when the account has not enabled it.
+        /// Observations is in preview release and is subject to change.
+        public let intelligenceEnabled: Bool?
         /// The currently active KMS key ARN for customer-managed encryption, if configured.
         public let kmsKeyArn: String?
+        /// The destinations Intelligence notifications are sent to. Every entry carries
+        /// its service-assigned targetId.
+        /// Observations is in preview release and is subject to change.
+        public let notificationTargets: [IntelligenceNotificationTargetEntry]?
         /// ISO-8601 timestamp of the last update.
         public let updatedAt: Date
 
         @inlinable
-        public init(accountId: String, createdAt: Date, kmsKeyArn: String? = nil, updatedAt: Date) {
+        public init(accountId: String, autoInvestigations: [AutoInvestigationEntry]? = nil, createdAt: Date, intelligenceEnabled: Bool? = nil, kmsKeyArn: String? = nil, notificationTargets: [IntelligenceNotificationTargetEntry]? = nil, updatedAt: Date) {
             self.accountId = accountId
+            self.autoInvestigations = autoInvestigations
             self.createdAt = createdAt
+            self.intelligenceEnabled = intelligenceEnabled
             self.kmsKeyArn = kmsKeyArn
+            self.notificationTargets = notificationTargets
             self.updatedAt = updatedAt
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountId = "accountId"
+            case autoInvestigations = "autoInvestigations"
             case createdAt = "createdAt"
+            case intelligenceEnabled = "intelligenceEnabled"
             case kmsKeyArn = "kmsKeyArn"
+            case notificationTargets = "notificationTargets"
             case updatedAt = "updatedAt"
         }
     }
@@ -4641,7 +9135,113 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct RelatedChange: AWSDecodableShape {
+        /// When the change happened at its source.
+        public let changedAt: Date
+        /// The identifier of the change.
+        public let changeId: String
+        /// The node where the change happened, in the same shape as an affected node.
+        public let node: ObservationNode
+        /// The system that reported the change.
+        public let source: String
+        /// One line on what the change did.
+        public let summary: String
+        /// The kind of change.
+        public let type: RelatedChangeType
+
+        @inlinable
+        public init(changedAt: Date, changeId: String, node: ObservationNode, source: String, summary: String, type: RelatedChangeType) {
+            self.changedAt = changedAt
+            self.changeId = changeId
+            self.node = node
+            self.source = source
+            self.summary = summary
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changedAt = "changedAt"
+            case changeId = "changeId"
+            case node = "node"
+            case source = "source"
+            case summary = "summary"
+            case type = "type"
+        }
+    }
+
+    public struct ReportedRunInfo: AWSEncodableShape {
+        /// An earlier run to compare this run with. Only runId or latestPassed is supported
+        /// (CONTROL_TARGET_UNSUPPORTED for target). Required by rules that use vsControl bounds or paired
+        /// metrics.
+        public let control: ControlSource?
+        /// The dataset the run tested. Required on the creating call, with its identity and caseCount. Later
+        /// calls must repeat it exactly or omit the run block (RUN_DEFINITION_MISMATCH).
+        public let dataset: ExperimentRunDataset
+        /// A description of what the run is for, up to 1024 characters with no control characters. Later
+        /// calls must repeat it exactly or omit the run block (RUN_DEFINITION_MISMATCH).
+        public let description: String?
+        /// The evaluators the run is scored with, from 1 to 20. Required on the creating call. The rule and
+        /// every reported case can name only these evaluators. Later calls must repeat it exactly or omit the
+        /// run block (RUN_DEFINITION_MISMATCH).
+        public let evaluators: [ExperimentEvaluator]?
+        /// Key-value facts about what the run tested, beyond the target and dataset versions.
+        public let metadata: [String: String]?
+        /// The tool or system that runs the cases and reports their results.
+        public let producer: ExperimentProducer
+        /// The rule to check the run against. Optional; with a rule, the run gets a verdict when it completes.
+        public let rule: ExperimentRule?
+        /// The time when the producer started the run, if it began before the first PutExperimentRunResults
+        /// call.
+        public let startedAt: Date?
+        /// The version of the experiment's target that the run tested. Must be the same kind as the
+        /// experiment's target.
+        public let target: TargetConfig?
+
+        @inlinable
+        public init(control: ControlSource? = nil, dataset: ExperimentRunDataset, description: String? = nil, evaluators: [ExperimentEvaluator]? = nil, metadata: [String: String]? = nil, producer: ExperimentProducer, rule: ExperimentRule? = nil, startedAt: Date? = nil, target: TargetConfig? = nil) {
+            self.control = control
+            self.dataset = dataset
+            self.description = description
+            self.evaluators = evaluators
+            self.metadata = metadata
+            self.producer = producer
+            self.rule = rule
+            self.startedAt = startedAt
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.control?.validate(name: "\(name).control")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\p{C}]*$")
+            try self.evaluators?.forEach {
+                try $0.validate(name: "\(name).evaluators[]")
+            }
+            try self.validate(self.evaluators, name: "evaluators", parent: name, max: 20)
+            try self.validate(self.evaluators, name: "evaluators", parent: name, min: 1)
+            try self.metadata?.forEach {
+                try validate($0.value, name: "metadata[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "metadata[\"\($0.key)\"]", parent: name, pattern: "^[^\\p{C}]*$")
+            }
+            try self.validate(self.metadata, name: "metadata", parent: name, max: 50)
+            try self.rule?.validate(name: "\(name).rule")
+            try self.target?.validate(name: "\(name).target")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case control = "control"
+            case dataset = "dataset"
+            case description = "description"
+            case evaluators = "evaluators"
+            case metadata = "metadata"
+            case producer = "producer"
+            case rule = "rule"
+            case startedAt = "startedAt"
+            case target = "target"
+        }
+    }
+
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that could not be found. Not always present.
         public let resourceId: String?
         /// The type of the resource that could not be found. Not always present.
@@ -4740,6 +9340,76 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct RunGate: AWSEncodableShape & AWSDecodableShape {
+        /// The bound the metric must meet for the gate to hold. Required for every metric except
+        /// regressedScores, which takes no bound (RULE_BOUND_INVALID if it has one, FIELD_REQUIRED if
+        /// another metric has none).
+        public let bound: GateBound?
+        /// The metric the gate measures over the run's cases.
+        public let metric: RunMetric
+
+        @inlinable
+        public init(bound: GateBound? = nil, metric: RunMetric) {
+            self.bound = bound
+            self.metric = metric
+        }
+
+        public func validate(name: String) throws {
+            try self.metric.validate(name: "\(name).metric")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bound = "bound"
+            case metric = "metric"
+        }
+    }
+
+    public struct RunTraceStats: AWSDecodableShape {
+        /// The values each span attribute took across the cases with spans, up to 20 attributes.
+        public let attributes: [TraceAttributeStats]?
+        /// The number of cases with a traced turn that were read. All such cases, up to 1,000; beyond that,
+        /// the 1,000 whose caseId has the smallest SHA-256 hash, or fewer when their turns exceed 10,000
+        /// traces.
+        public let casesRead: Int?
+        /// The number of cases read that had at least one of the agent's spans. Every value in attributes and
+        /// metrics is computed over these cases.
+        public let casesWithSpans: Int?
+        /// The time when the stats were computed.
+        public let computedAt: Date?
+        /// Per-case metrics, with their statistics across the cases with spans, up to 20 metrics.
+        public let metrics: [TraceMetricStats]?
+        /// Whether the run had more cases with a traced turn than casesRead.
+        public let sampled: Bool?
+        /// The status of the stats. PENDING from the end of the run until they are computed, usually
+        /// a minute or two and up to about 15 minutes while the run's spans are still arriving.
+        public let status: TraceStatsStatus
+        /// Why the stats are UNAVAILABLE. Absent otherwise.
+        public let statusReason: TraceStatsStatusReason?
+
+        @inlinable
+        public init(attributes: [TraceAttributeStats]? = nil, casesRead: Int? = nil, casesWithSpans: Int? = nil, computedAt: Date? = nil, metrics: [TraceMetricStats]? = nil, sampled: Bool? = nil, status: TraceStatsStatus, statusReason: TraceStatsStatusReason? = nil) {
+            self.attributes = attributes
+            self.casesRead = casesRead
+            self.casesWithSpans = casesWithSpans
+            self.computedAt = computedAt
+            self.metrics = metrics
+            self.sampled = sampled
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributes = "attributes"
+            case casesRead = "casesRead"
+            case casesWithSpans = "casesWithSpans"
+            case computedAt = "computedAt"
+            case metrics = "metrics"
+            case sampled = "sampled"
+            case status = "status"
+            case statusReason = "statusReason"
+        }
+    }
+
     public struct ScopedActions: AWSEncodableShape & AWSDecodableShape {
         /// The actions this group applies to.
         public let actions: [String]
@@ -4777,15 +9447,27 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct ScoringError: AWSEncodableShape {
+        /// The reason the evaluator produced no result.
+        public let code: ScoringErrorCode
+
+        @inlinable
+        public init(code: ScoringErrorCode) {
+            self.code = code
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+        }
+    }
+
     public struct SearchPrincipalsInput: AWSEncodableShape {
         /// The ID of the domain to search within.
         public let domainId: String
-        /// The maximum number of results to return. Defaults to 10. Valid only when searchQuery
-        /// is *; other searches reject this parameter and return at most 10 results.
+        /// The maximum number of results to return. Defaults to 100.
         public let maxResults: Int?
-        /// A token to retrieve the next page of results. Valid only when searchQuery is *;
-        /// other searches do not paginate and reject this parameter. Tokens expire after
-        /// 24 hours.
+        /// A token to retrieve the next page of results. Supply the same searchQuery used
+        /// on the request that returned it. Tokens expire after 24 hours.
         public let nextToken: String?
         /// A search term to match against user names, display names, and IDs. Pass * to list
         /// all principals. Maximum 128 characters.
@@ -4856,6 +9538,536 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct SliEvents: AWSEncodableShape & AWSDecodableShape {
+        /// Query counting bad events over the given range.
+        public let bad: AlertRuleQuery?
+        /// Query counting good events over the given range.
+        public let good: AlertRuleQuery?
+        /// Query counting all events over the given range.
+        public let total: AlertRuleQuery
+
+        @inlinable
+        public init(bad: AlertRuleQuery? = nil, good: AlertRuleQuery? = nil, total: AlertRuleQuery) {
+            self.bad = bad
+            self.good = good
+            self.total = total
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bad = "bad"
+            case good = "good"
+            case total = "total"
+        }
+    }
+
+    public struct SliPeriodCondition: AWSEncodableShape & AWSDecodableShape {
+        /// The comparison applied to the period's value.
+        public let comparator: Comparator
+        /// The value the period's result is compared against.
+        public let threshold: Double
+
+        @inlinable
+        public init(comparator: Comparator, threshold: Double) {
+            self.comparator = comparator
+            self.threshold = threshold
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparator = "comparator"
+            case threshold = "threshold"
+        }
+    }
+
+    public struct SliPeriods: AWSEncodableShape & AWSDecodableShape {
+        /// A period is bad when its value meets this condition.
+        public let bad: SliPeriodCondition?
+        /// A period is good when its value meets this condition.
+        public let good: SliPeriodCondition?
+        /// The length of each period in minutes, aligned to the clock: 1 or 5.
+        /// Defaults to 1. The error budget is counted in periods.
+        public let periodMinutes: Int?
+        /// Query for the per-period value, such as a p99 latency or a success ratio,
+        /// evaluated once per period over that period's data only.
+        public let query: AlertRuleQuery
+
+        @inlinable
+        public init(bad: SliPeriodCondition? = nil, good: SliPeriodCondition? = nil, periodMinutes: Int? = nil, query: AlertRuleQuery) {
+            self.bad = bad
+            self.good = good
+            self.periodMinutes = periodMinutes
+            self.query = query
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bad = "bad"
+            case good = "good"
+            case periodMinutes = "periodMinutes"
+            case query = "query"
+        }
+    }
+
+    public struct SloBurnRateCondition: AWSEncodableShape & AWSDecodableShape {
+        /// The alert is CRITICAL when the burn rate reaches or exceeds this multiple
+        /// of the sustainable rate. Greater than 0, and greater than
+        /// warningThreshold when both are set.
+        public let criticalThreshold: Double?
+        /// The short window of a pair, in multiples of 5 minutes from 5 through 10080 and
+        /// shorter than windowMinutes. Omit for a single window. Recommended pairs
+        /// are 60/5, 360/30, 1440/60 and 4320/360.
+        public let shortWindowMinutes: Int?
+        /// The alert is WARNING when the burn rate reaches or exceeds this multiple
+        /// of the sustainable rate. Greater than 0.
+        public let warningThreshold: Double?
+        /// The burn-rate window in multiples of 5 minutes, from 5 through 10080 (7 days).
+        public let windowMinutes: Int
+
+        @inlinable
+        public init(criticalThreshold: Double? = nil, shortWindowMinutes: Int? = nil, warningThreshold: Double? = nil, windowMinutes: Int) {
+            self.criticalThreshold = criticalThreshold
+            self.shortWindowMinutes = shortWindowMinutes
+            self.warningThreshold = warningThreshold
+            self.windowMinutes = windowMinutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criticalThreshold = "criticalThreshold"
+            case shortWindowMinutes = "shortWindowMinutes"
+            case warningThreshold = "warningThreshold"
+            case windowMinutes = "windowMinutes"
+        }
+    }
+
+    public struct SloCalendarWindow: AWSEncodableShape & AWSDecodableShape {
+        /// The IANA time zone that defines the period boundaries, such as
+        /// Europe/London. Defaults to UTC.
+        public let timeZone: String?
+        /// The calendar unit of the window.
+        public let unit: SloCalendarUnit
+        /// The day a week starts on. Allowed only when the unit is WEEK. Defaults
+        /// to MONDAY.
+        public let weekStartDay: SloWeekDay?
+
+        @inlinable
+        public init(timeZone: String? = nil, unit: SloCalendarUnit, weekStartDay: SloWeekDay? = nil) {
+            self.timeZone = timeZone
+            self.unit = unit
+            self.weekStartDay = weekStartDay
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case timeZone = "timeZone"
+            case unit = "unit"
+            case weekStartDay = "weekStartDay"
+        }
+    }
+
+    public struct SloErrorBudget: AWSDecodableShape {
+        /// The budget spent in the window so far.
+        public let consumed: Double?
+        /// The budget allowed in the window so far.
+        public let total: Double?
+        /// Whether the budget is counted in events or in periods.
+        public let unit: SloBudgetUnit
+
+        @inlinable
+        public init(consumed: Double? = nil, total: Double? = nil, unit: SloBudgetUnit) {
+            self.consumed = consumed
+            self.total = total
+            self.unit = unit
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case consumed = "consumed"
+            case total = "total"
+            case unit = "unit"
+        }
+    }
+
+    public struct SloErrorBudgetCondition: AWSEncodableShape & AWSDecodableShape {
+        /// The alert is CRITICAL when the consumed ratio reaches or exceeds this
+        /// value. Greater than 0 and at most 1, and greater than warningThreshold
+        /// when both are set.
+        public let criticalThreshold: Double?
+        /// The alert is WARNING when the consumed ratio reaches or exceeds this
+        /// value. Greater than 0 and at most 1.
+        public let warningThreshold: Double?
+
+        @inlinable
+        public init(criticalThreshold: Double? = nil, warningThreshold: Double? = nil) {
+            self.criticalThreshold = criticalThreshold
+            self.warningThreshold = warningThreshold
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case criticalThreshold = "criticalThreshold"
+            case warningThreshold = "warningThreshold"
+        }
+    }
+
+    public struct SloFilterCriteria: AWSEncodableShape {
+        /// SLOs whose sloId exactly matches any entry. Mutually exclusive with names
+        /// and namePrefix.
+        public let ids: [String]?
+        /// SLOs whose name starts with this prefix. Mutually exclusive with names
+        /// and ids.
+        public let namePrefix: String?
+        /// SLOs whose name exactly matches any entry. Mutually exclusive with
+        /// namePrefix and ids.
+        public let names: [String]?
+        /// SLOs currently in any of these states.
+        public let stateValue: [SloState]?
+
+        @inlinable
+        public init(ids: [String]? = nil, namePrefix: String? = nil, names: [String]? = nil, stateValue: [SloState]? = nil) {
+            self.ids = ids
+            self.namePrefix = namePrefix
+            self.names = names
+            self.stateValue = stateValue
+        }
+
+        public func validate(name: String) throws {
+            try self.ids?.forEach {
+                try validate($0, name: "ids[]", parent: name, max: 32)
+                try validate($0, name: "ids[]", parent: name, min: 32)
+                try validate($0, name: "ids[]", parent: name, pattern: "^[0-9a-f]{32}$")
+            }
+            try self.validate(self.ids, name: "ids", parent: name, max: 50)
+            try self.validate(self.ids, name: "ids", parent: name, min: 1)
+            try self.validate(self.namePrefix, name: "namePrefix", parent: name, max: 256)
+            try self.validate(self.namePrefix, name: "namePrefix", parent: name, min: 1)
+            try self.validate(self.namePrefix, name: "namePrefix", parent: name, pattern: "^[a-zA-Z0-9_.@~()-]+$")
+            try self.names?.forEach {
+                try validate($0, name: "names[]", parent: name, max: 256)
+                try validate($0, name: "names[]", parent: name, min: 1)
+                try validate($0, name: "names[]", parent: name, pattern: "^[a-zA-Z0-9_.@~()-]+$")
+            }
+            try self.validate(self.names, name: "names", parent: name, max: 50)
+            try self.validate(self.names, name: "names", parent: name, min: 1)
+            try self.validate(self.stateValue, name: "stateValue", parent: name, max: 4)
+            try self.validate(self.stateValue, name: "stateValue", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ids = "ids"
+            case namePrefix = "namePrefix"
+            case names = "names"
+            case stateValue = "stateValue"
+        }
+    }
+
+    public struct SloObjective: AWSEncodableShape & AWSDecodableShape {
+        /// The target attainment as a percentage, greater than 0 and less than 100,
+        /// with at most three decimal places. For example, 99.9.
+        public let target: Double
+        /// The window the target is measured over. Together with the target it
+        /// defines the error budget.
+        public let timeWindow: SloTimeWindow
+        /// The share of the error budget consumed at which the SLO enters the
+        /// WARNING state, greater than 0 and less than 1. There is no default: when
+        /// absent, the SLO is never WARNING.
+        public let warningBudgetConsumedRatio: Double?
+
+        @inlinable
+        public init(target: Double, timeWindow: SloTimeWindow, warningBudgetConsumedRatio: Double? = nil) {
+            self.target = target
+            self.timeWindow = timeWindow
+            self.warningBudgetConsumedRatio = warningBudgetConsumedRatio
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case target = "target"
+            case timeWindow = "timeWindow"
+            case warningBudgetConsumedRatio = "warningBudgetConsumedRatio"
+        }
+    }
+
+    public struct SloReport: AWSDecodableShape {
+        /// The percentage of good events or good periods over the SLO's own window,
+        /// from 0 to 100.
+        public let attainment: Double?
+        /// The burn rate over the requested window.
+        public let burnRate: SloReportBurnRate?
+        /// The share of the error budget consumed over the window: 0 means untouched,
+        /// 1 means used up, and above 1 means overspent.
+        public let errorBudgetConsumedRatio: Double?
+        /// The time the report was computed. The same for every report in a
+        /// response. The figures reflect readings published shortly before this time;
+        /// a reading too old to use leaves the figures absent rather than reporting a
+        /// stale value.
+        public let measuredAt: Date
+        /// The identifier of the SLO, as requested.
+        public let sloId: String
+        /// The current state of the SLO.
+        public let state: SloReportState
+
+        @inlinable
+        public init(attainment: Double? = nil, burnRate: SloReportBurnRate? = nil, errorBudgetConsumedRatio: Double? = nil, measuredAt: Date, sloId: String, state: SloReportState) {
+            self.attainment = attainment
+            self.burnRate = burnRate
+            self.errorBudgetConsumedRatio = errorBudgetConsumedRatio
+            self.measuredAt = measuredAt
+            self.sloId = sloId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attainment = "attainment"
+            case burnRate = "burnRate"
+            case errorBudgetConsumedRatio = "errorBudgetConsumedRatio"
+            case measuredAt = "measuredAt"
+            case sloId = "sloId"
+            case state = "state"
+        }
+    }
+
+    public struct SloReportBurnRate: AWSDecodableShape {
+        /// When the error budget runs out if this burn rate continues. A projection,
+        /// not a guarantee. Absent when the budget is used up or the rate does not
+        /// exhaust it before the window ends.
+        public let estimatedExhaustionTime: Date?
+        /// The rate of budget spend over the window. 1 means on pace to use exactly
+        /// the budget over the SLO's window. Absent when there was no traffic in it.
+        public let value: Double?
+        /// The window actually used, in minutes: the requested window, shortened to
+        /// the time the SLO's current SLI took effect when it reaches back before it.
+        public let windowMinutes: Int
+
+        @inlinable
+        public init(estimatedExhaustionTime: Date? = nil, value: Double? = nil, windowMinutes: Int) {
+            self.estimatedExhaustionTime = estimatedExhaustionTime
+            self.value = value
+            self.windowMinutes = windowMinutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case estimatedExhaustionTime = "estimatedExhaustionTime"
+            case value = "value"
+            case windowMinutes = "windowMinutes"
+        }
+    }
+
+    public struct SloReportBurnRateInput: AWSEncodableShape {
+        /// The window in minutes: 10 to 10080 (7 days), a multiple of 5. Defaults
+        /// to 60.
+        public let windowMinutes: Int?
+
+        @inlinable
+        public init(windowMinutes: Int? = nil) {
+            self.windowMinutes = windowMinutes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case windowMinutes = "windowMinutes"
+        }
+    }
+
+    public struct SloReportError: AWSDecodableShape {
+        /// Why the SLO could not be reported on.
+        public let errorCode: SloReportErrorCode
+        /// A description of the error.
+        public let message: String
+        /// The identifier of the SLO, as requested.
+        public let sloId: String
+
+        @inlinable
+        public init(errorCode: SloReportErrorCode, message: String, sloId: String) {
+            self.errorCode = errorCode
+            self.message = message
+            self.sloId = sloId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "errorCode"
+            case message = "message"
+            case sloId = "sloId"
+        }
+    }
+
+    public struct SloReportState: AWSDecodableShape {
+        /// Why the SLO cannot be measured. Set only when the state is NODATA.
+        public let noDataReason: String?
+        /// When the state last changed. Absent when the SLO has not been evaluated
+        /// yet.
+        public let transitionedAt: Date?
+        /// The current state of the SLO.
+        public let value: SloState
+
+        @inlinable
+        public init(noDataReason: String? = nil, transitionedAt: Date? = nil, value: SloState) {
+            self.noDataReason = noDataReason
+            self.transitionedAt = transitionedAt
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case noDataReason = "noDataReason"
+            case transitionedAt = "transitionedAt"
+            case value = "value"
+        }
+    }
+
+    public struct SloRollingWindow: AWSEncodableShape & AWSDecodableShape {
+        /// The length of the window in days: 1, 7, 28 or 30.
+        public let days: Int
+
+        @inlinable
+        public init(days: Int) {
+            self.days = days
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case days = "days"
+        }
+    }
+
+    public struct SloRule: AWSEncodableShape & AWSDecodableShape {
+        /// What makes the alert fire. Exactly one member is set. Required on create;
+        /// omit on update to keep the current condition. When supplied on update,
+        /// the condition block is replaced whole.
+        public let condition: SloAlertCondition?
+        /// The evaluation cadence and durations. Required on create; omit on update
+        /// to keep the current evaluation settings. When supplied on update, the
+        /// evaluation block is replaced whole.
+        public let evaluation: AlertEvaluation?
+        /// How the alert behaves when no fresh SLO measurement is available. Omit on
+        /// create to use NODATA. Omit on update to keep the current behavior. When
+        /// supplied on update, the noData block is replaced whole.
+        public let noData: NoData?
+        /// The SLO the alert is built on. It must be in the same space as the alert,
+        /// and the caller must be allowed to read it. Required on create; omit on
+        /// update to keep the current SLO.
+        public let sloId: String?
+
+        @inlinable
+        public init(condition: SloAlertCondition? = nil, evaluation: AlertEvaluation? = nil, noData: NoData? = nil, sloId: String? = nil) {
+            self.condition = condition
+            self.evaluation = evaluation
+            self.noData = noData
+            self.sloId = sloId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sloId, name: "sloId", parent: name, max: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, min: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, pattern: "^[0-9a-f]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case condition = "condition"
+            case evaluation = "evaluation"
+            case noData = "noData"
+            case sloId = "sloId"
+        }
+    }
+
+    public struct SloServiceAttributes: AWSEncodableShape & AWSDecodableShape {
+        /// The cloud account the service runs in, the OpenTelemetry cloud.account.id
+        /// attribute.
+        public let cloudAccountId: String?
+        /// The cloud provider the service runs on, the OpenTelemetry cloud.provider
+        /// attribute, such as aws.
+        public let cloudProvider: String?
+        /// The cloud region the service runs in, the OpenTelemetry cloud.region
+        /// attribute, such as us-east-1.
+        public let cloudRegion: String?
+        /// The deployment environment of the service, the OpenTelemetry
+        /// deployment.environment.name attribute, such as prod.
+        public let deploymentEnvironmentName: String?
+        /// The name of the service, the OpenTelemetry service.name attribute.
+        public let serviceName: String
+        /// The namespace of the service, the OpenTelemetry service.namespace attribute.
+        public let serviceNamespace: String?
+
+        @inlinable
+        public init(cloudAccountId: String? = nil, cloudProvider: String? = nil, cloudRegion: String? = nil, deploymentEnvironmentName: String? = nil, serviceName: String, serviceNamespace: String? = nil) {
+            self.cloudAccountId = cloudAccountId
+            self.cloudProvider = cloudProvider
+            self.cloudRegion = cloudRegion
+            self.deploymentEnvironmentName = deploymentEnvironmentName
+            self.serviceName = serviceName
+            self.serviceNamespace = serviceNamespace
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.cloudAccountId, name: "cloudAccountId", parent: name, max: 256)
+            try self.validate(self.cloudAccountId, name: "cloudAccountId", parent: name, min: 1)
+            try self.validate(self.cloudAccountId, name: "cloudAccountId", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+            try self.validate(self.cloudProvider, name: "cloudProvider", parent: name, max: 256)
+            try self.validate(self.cloudProvider, name: "cloudProvider", parent: name, min: 1)
+            try self.validate(self.cloudProvider, name: "cloudProvider", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+            try self.validate(self.cloudRegion, name: "cloudRegion", parent: name, max: 256)
+            try self.validate(self.cloudRegion, name: "cloudRegion", parent: name, min: 1)
+            try self.validate(self.cloudRegion, name: "cloudRegion", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+            try self.validate(self.deploymentEnvironmentName, name: "deploymentEnvironmentName", parent: name, max: 256)
+            try self.validate(self.deploymentEnvironmentName, name: "deploymentEnvironmentName", parent: name, min: 1)
+            try self.validate(self.deploymentEnvironmentName, name: "deploymentEnvironmentName", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+            try self.validate(self.serviceName, name: "serviceName", parent: name, max: 256)
+            try self.validate(self.serviceName, name: "serviceName", parent: name, min: 1)
+            try self.validate(self.serviceName, name: "serviceName", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+            try self.validate(self.serviceNamespace, name: "serviceNamespace", parent: name, max: 256)
+            try self.validate(self.serviceNamespace, name: "serviceNamespace", parent: name, min: 1)
+            try self.validate(self.serviceNamespace, name: "serviceNamespace", parent: name, pattern: "^[a-zA-Z0-9_:/.@-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cloudAccountId = "cloudAccountId"
+            case cloudProvider = "cloudProvider"
+            case cloudRegion = "cloudRegion"
+            case deploymentEnvironmentName = "deploymentEnvironmentName"
+            case serviceName = "serviceName"
+            case serviceNamespace = "serviceNamespace"
+        }
+    }
+
+    public struct SloStateInfo: AWSDecodableShape {
+        /// Why the SLO cannot be measured. Set only when the state is NODATA.
+        public let noDataReason: String?
+        /// The measurement at the time the state last changed. Not a live figure.
+        public let stateTransitionMeasurement: SloStateTransitionMeasurement?
+        /// When the state last changed.
+        public let transitionedAt: Date?
+        /// The current state of the SLO.
+        public let value: SloState
+
+        @inlinable
+        public init(noDataReason: String? = nil, stateTransitionMeasurement: SloStateTransitionMeasurement? = nil, transitionedAt: Date? = nil, value: SloState) {
+            self.noDataReason = noDataReason
+            self.stateTransitionMeasurement = stateTransitionMeasurement
+            self.transitionedAt = transitionedAt
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case noDataReason = "noDataReason"
+            case stateTransitionMeasurement = "stateTransitionMeasurement"
+            case transitionedAt = "transitionedAt"
+            case value = "value"
+        }
+    }
+
+    public struct SloStateTransitionMeasurement: AWSDecodableShape {
+        /// The percentage of good events or good periods over the window, from 0 to 100.
+        public let attainment: Double?
+        /// The error budget allowed and consumed over the window so far.
+        public let errorBudget: SloErrorBudget?
+        /// The share of the error budget consumed. Greater than 1 when the state is
+        /// CRITICAL.
+        public let errorBudgetConsumedRatio: Double?
+
+        @inlinable
+        public init(attainment: Double? = nil, errorBudget: SloErrorBudget? = nil, errorBudgetConsumedRatio: Double? = nil) {
+            self.attainment = attainment
+            self.errorBudget = errorBudget
+            self.errorBudgetConsumedRatio = errorBudgetConsumedRatio
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attainment = "attainment"
+            case errorBudget = "errorBudget"
+            case errorBudgetConsumedRatio = "errorBudgetConsumedRatio"
+        }
+    }
+
     public struct Space: AWSDecodableShape {
         /// The ARN of the IAM role used by AgentCore online evaluation. Absent when the space
         /// was created without one.
@@ -4870,6 +10082,8 @@ extension CloudWatchOmni {
         /// How the space's data at rest is encrypted. Always populated: a space with no
         /// customer managed key reports `encryptionStrategy` AWS_OWNED and no `kmsKeyArn`.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// Identity Center settings for this space. Absent for IAM-only spaces.
+        public let identityCenterConfiguration: SpaceIdentityCenterConfiguration?
         /// A name that identifies the space.
         public let name: String
         /// AWS account ID that owns this space.
@@ -4888,12 +10102,13 @@ extension CloudWatchOmni {
         public let updatedAt: Date
 
         @inlinable
-        public init(agentCoreEvaluationRoleArn: String? = nil, createdAt: Date, dataAccessRoleArn: String, domainArn: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, name: String, ownerAccountId: String, region: String, spaceArn: String, spaceId: String, status: SpaceStatus, statusReason: String? = nil, updatedAt: Date) {
+        public init(agentCoreEvaluationRoleArn: String? = nil, createdAt: Date, dataAccessRoleArn: String, domainArn: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, identityCenterConfiguration: SpaceIdentityCenterConfiguration? = nil, name: String, ownerAccountId: String, region: String, spaceArn: String, spaceId: String, status: SpaceStatus, statusReason: String? = nil, updatedAt: Date) {
             self.agentCoreEvaluationRoleArn = agentCoreEvaluationRoleArn
             self.createdAt = createdAt
             self.dataAccessRoleArn = dataAccessRoleArn
             self.domainArn = domainArn
             self.encryptionConfiguration = encryptionConfiguration
+            self.identityCenterConfiguration = identityCenterConfiguration
             self.name = name
             self.ownerAccountId = ownerAccountId
             self.region = region
@@ -4910,6 +10125,7 @@ extension CloudWatchOmni {
             case dataAccessRoleArn = "dataAccessRoleArn"
             case domainArn = "domainArn"
             case encryptionConfiguration = "encryptionConfiguration"
+            case identityCenterConfiguration = "identityCenterConfiguration"
             case name = "name"
             case ownerAccountId = "ownerAccountId"
             case region = "region"
@@ -4949,6 +10165,58 @@ extension CloudWatchOmni {
             case domainId = "domainId"
             case spaceId = "spaceId"
             case targetAccountId = "targetAccountId"
+        }
+    }
+
+    public struct SpaceDataAccessRole: AWSDecodableShape {
+        /// The ARN of the space data access role in the target account.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct SpaceDataAccessRoleConfiguration: AWSEncodableShape {
+        /// Optional AWS managed policies to attach to the space data access role. Omit
+        /// or leave empty for none.
+        public let includePolicies: [SpaceDataAccessRoleManagedPolicy]?
+
+        @inlinable
+        public init(includePolicies: [SpaceDataAccessRoleManagedPolicy]? = nil) {
+            self.includePolicies = includePolicies
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.includePolicies, name: "includePolicies", parent: name, max: 3)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case includePolicies = "includePolicies"
+        }
+    }
+
+    public struct SpaceIdentityCenterConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Region where this space sends Identity Center requests.
+        public let region: String
+
+        @inlinable
+        public init(region: String) {
+            self.region = region
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.region, name: "region", parent: name, max: 64)
+            try self.validate(self.region, name: "region", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case region = "region"
         }
     }
 
@@ -5000,6 +10268,98 @@ extension CloudWatchOmni {
             case status = "status"
             case statusReason = "statusReason"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct StartExperimentRunInput: AWSEncodableShape {
+        /// Idempotency token for safe retries. Repeated requests with the same token return the
+        /// original run instead of starting another.
+        public let clientToken: String?
+        /// An optional control to compare the run with. A target control starts a second run on the
+        /// same dataset alongside this one, which uses a second AgentCore batch evaluation and counts
+        /// toward the experiment's run quota. Required by rules that use vsControl or paired metrics
+        /// (RULE_CONTROL_REQUIRED).
+        public let control: ControlSource?
+        /// The dataset to run, with source AGENTCORE, an id and a published version. Fails with
+        /// FIELD_REQUIRED without a version, and the version cannot be DRAFT. Omit caseCount and
+        /// contentHash.
+        public let dataset: ExperimentRunDataset
+        /// An optional description of the run, up to 1024 characters with no control characters.
+        /// Cannot be changed after the run starts.
+        public let description: String?
+        /// The evaluators to score the run with, from 1 to 10 for a hosted run. The run's rule can
+        /// reference only these evaluators.
+        public let evaluators: [ExperimentEvaluator]
+        /// The ID of the experiment to start the run in.
+        public let experimentId: String
+        /// Additional details about what the run tested, beyond the target and dataset versions.
+        public let metadata: [String: String]?
+        /// An optional rule. When present, the run gets a verdict when it ends.
+        public let rule: ExperimentRule?
+        /// The version of the experiment's target to run. Hosted runs support only agentCoreRuntime.
+        public let target: TargetConfig
+
+        @inlinable
+        public init(clientToken: String? = StartExperimentRunInput.idempotencyToken(), control: ControlSource? = nil, dataset: ExperimentRunDataset, description: String? = nil, evaluators: [ExperimentEvaluator], experimentId: String, metadata: [String: String]? = nil, rule: ExperimentRule? = nil, target: TargetConfig) {
+            self.clientToken = clientToken
+            self.control = control
+            self.dataset = dataset
+            self.description = description
+            self.evaluators = evaluators
+            self.experimentId = experimentId
+            self.metadata = metadata
+            self.rule = rule
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.control?.validate(name: "\(name).control")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\p{C}]*$")
+            try self.evaluators.forEach {
+                try $0.validate(name: "\(name).evaluators[]")
+            }
+            try self.validate(self.evaluators, name: "evaluators", parent: name, max: 20)
+            try self.validate(self.evaluators, name: "evaluators", parent: name, min: 1)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.metadata?.forEach {
+                try validate($0.value, name: "metadata[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "metadata[\"\($0.key)\"]", parent: name, pattern: "^[^\\p{C}]*$")
+            }
+            try self.validate(self.metadata, name: "metadata", parent: name, max: 50)
+            try self.rule?.validate(name: "\(name).rule")
+            try self.target.validate(name: "\(name).target")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case control = "control"
+            case dataset = "dataset"
+            case description = "description"
+            case evaluators = "evaluators"
+            case experimentId = "experimentId"
+            case metadata = "metadata"
+            case rule = "rule"
+            case target = "target"
+        }
+    }
+
+    public struct StartExperimentRunOutput: AWSDecodableShape {
+        /// The details of the started run, including its service-generated runId.
+        public let run: ExperimentRunDetails
+
+        @inlinable
+        public init(run: ExperimentRunDetails) {
+            self.run = run
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case run = "run"
         }
     }
 
@@ -5068,6 +10428,53 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct StopExperimentRunInput: AWSEncodableShape {
+        /// An optional reason for stopping the run, stored as the run's statusDetail. For example,
+        /// "agent unreachable after 5 consecutive errors".
+        public let detail: String?
+        /// The ID of the experiment the run belongs to.
+        public let experimentId: String
+        /// The ID of the run to stop.
+        public let runId: String
+
+        @inlinable
+        public init(detail: String? = nil, experimentId: String, runId: String) {
+            self.detail = detail
+            self.experimentId = experimentId
+            self.runId = runId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.detail, name: "detail", parent: name, max: 1024)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.runId, name: "runId", parent: name, max: 128)
+            try self.validate(self.runId, name: "runId", parent: name, min: 1)
+            try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case detail = "detail"
+            case experimentId = "experimentId"
+            case runId = "runId"
+        }
+    }
+
+    public struct StopExperimentRunOutput: AWSDecodableShape {
+        /// The details of the run after the stop request.
+        public let run: ExperimentRunDetails
+
+        @inlinable
+        public init(run: ExperimentRunDetails) {
+            self.run = run
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case run = "run"
+        }
+    }
+
     public struct StopTelemetryQueryRequest: AWSEncodableShape {
         /// The unique ID of the query.
         public let queryId: String
@@ -5104,6 +10511,30 @@ extension CloudWatchOmni {
         public init() {}
     }
 
+    public struct SubmitFeedbackInput: AWSEncodableShape {
+        /// The feedback to record, as free text — what was helpful, wrong, or missing. A request
+        /// that omits it, or whose value is only whitespace, returns a ValidationException.
+        public let text: String
+
+        @inlinable
+        public init(text: String) {
+            self.text = text
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.text, name: "text", parent: name, max: 8192)
+            try self.validate(self.text, name: "text", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case text = "text"
+        }
+    }
+
+    public struct SubmitFeedbackOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct TelemetryRule: AWSEncodableShape & AWSDecodableShape {
         /// The condition that determines when the alert fires.
         public let condition: AlertCondition?
@@ -5130,7 +10561,26 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct TelemetrySample: AWSDecodableShape {
+        /// The sample text, as it was recorded.
+        public let message: String
+        /// Time the sample was recorded. Absent for log samples — the service does not store
+        /// a per-line time, so the member is omitted. Present when a sample type records one.
+        public let recordedAt: Date?
+
+        @inlinable
+        public init(message: String, recordedAt: Date? = nil) {
+            self.message = message
+            self.recordedAt = recordedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case recordedAt = "recordedAt"
+        }
+    }
+
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request. Not always
         /// present.
         public let retryAfterSeconds: Int?
@@ -5145,6 +10595,105 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct TopContributor: AWSDecodableShape {
+        /// The dimension this contributor is a value of.
+        public let dimension: String?
+        /// The contributor's name.
+        public let name: String?
+        /// Share attributed to this contributor, from 0.0 to 1.0. The basis differs by dimension:
+        /// a tool share is a share of the anomalous excess, while an error-class or status-code
+        /// share is a share of the total. The total is not on the response, so the bases cannot be
+        /// reconciled — compare shares within a dimension, and do not sum across dimensions.
+        public let share: Double?
+
+        @inlinable
+        public init(dimension: String? = nil, name: String? = nil, share: Double? = nil) {
+            self.dimension = dimension
+            self.name = name
+            self.share = share
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dimension = "dimension"
+            case name = "name"
+            case share = "share"
+        }
+    }
+
+    public struct TraceAttributeStats: AWSDecodableShape {
+        /// The number of distinct values across the cases.
+        public let distinct: Int
+        /// The span attribute these values are for.
+        public let name: TraceAttributeName
+        /// The most common values, up to 10, ordered by number of cases (most first) and then by value.
+        public let values: [TraceAttributeValue]
+        /// A SHA-256 hash of the sorted distinct values, one per line, in the form sha256:.
+        /// Equal sets of values have equal hashes, even when values is truncated.
+        public let valuesHash: String
+        /// The version of the attribute's definition. Two runs' stats are comparable only at equal versions.
+        public let version: Int
+
+        @inlinable
+        public init(distinct: Int, name: TraceAttributeName, values: [TraceAttributeValue], valuesHash: String, version: Int) {
+            self.distinct = distinct
+            self.name = name
+            self.values = values
+            self.valuesHash = valuesHash
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case distinct = "distinct"
+            case name = "name"
+            case values = "values"
+            case valuesHash = "valuesHash"
+            case version = "version"
+        }
+    }
+
+    public struct TraceAttributeValue: AWSDecodableShape {
+        /// The number of cases with spans that had this value.
+        public let cases: Int
+        /// The value, as the spans carry it.
+        public let value: String
+
+        @inlinable
+        public init(cases: Int, value: String) {
+            self.cases = cases
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cases = "cases"
+            case value = "value"
+        }
+    }
+
+    public struct TraceEvidenceDetails: AWSDecodableShape {
+        /// Tools that also crossed their own threshold in this window. See topContributors for
+        /// what accounted for the excess.
+        public let alarmedTools: [String]?
+        /// Tools that also alarmed beyond those listed in alarmedTools.
+        public let alarmedToolsOmitted: Int?
+        /// Failed calls in this window — the exact numerator behind an error-rate measurement.
+        /// Kept rather than derived because reconstructing it from a rounded rate loses
+        /// precision at high call volumes.
+        public let errorCount: Int?
+
+        @inlinable
+        public init(alarmedTools: [String]? = nil, alarmedToolsOmitted: Int? = nil, errorCount: Int? = nil) {
+            self.alarmedTools = alarmedTools
+            self.alarmedToolsOmitted = alarmedToolsOmitted
+            self.errorCount = errorCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case alarmedTools = "alarmedTools"
+            case alarmedToolsOmitted = "alarmedToolsOmitted"
+            case errorCount = "errorCount"
+        }
+    }
+
     public struct TraceMetadata: AWSDecodableShape {
         public let attributes: [String: String]?
 
@@ -5155,6 +10704,40 @@ extension CloudWatchOmni {
 
         private enum CodingKeys: String, CodingKey {
             case attributes = "attributes"
+        }
+    }
+
+    public struct TraceMetricStats: AWSDecodableShape {
+        /// The number of cases with spans that had a value. The statistics are computed over these cases.
+        public let count: Int
+        /// The mean across the cases. Absent when count is 0.
+        public let mean: Double?
+        /// The metric these statistics are for.
+        public let name: TraceMetricName
+        /// The median across the cases. Absent when count is 0.
+        public let p50: Double?
+        /// The 90th percentile across the cases. Absent when count is 0.
+        public let p90: Double?
+        /// The version of the metric's definition. Two runs' stats are comparable only at equal versions.
+        public let version: Int
+
+        @inlinable
+        public init(count: Int, mean: Double? = nil, name: TraceMetricName, p50: Double? = nil, p90: Double? = nil, version: Int) {
+            self.count = count
+            self.mean = mean
+            self.name = name
+            self.p50 = p50
+            self.p90 = p90
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case mean = "mean"
+            case name = "name"
+            case p50 = "p50"
+            case p90 = "p90"
+            case version = "version"
         }
     }
 
@@ -5227,11 +10810,14 @@ extension CloudWatchOmni {
         /// The ID of the access profile associated with the alert.
         public let profileId: String?
         /// The rule that defines how the alert is evaluated. Omit to leave unchanged.
-        /// Each sub-block is replaced whole when present: {@code query}, {@code condition},
-        /// {@code evaluation} and {@code noData} are applied only when supplied, and within a
-        /// supplied block an omitted optional member is cleared to unset (null/absent) rather
-        /// than preserved from the stored alert or defaulted. See {@link AlertCondition} and
-        /// {@link AlertEvaluation}.
+        /// For a telemetryRule, each of {@code query}, {@code condition}, {@code evaluation}
+        /// and {@code noData} is replaced whole when present. For an sloRule, each of
+        /// {@code sloId}, {@code condition}, {@code evaluation} and {@code noData} is applied
+        /// only when supplied; omitted members keep their stored value, and a supplied block
+        /// is replaced whole. Within any supplied block, an omitted optional member is cleared
+        /// to unset (null/absent), not preserved from the stored alert or defaulted. The rule
+        /// kind cannot change: supplying a sloRule for a telemetry alert, or a telemetryRule
+        /// for an SLO alert, is a validation error.
         public let rule: Rule?
         /// The unique ID of the space.
         public let spaceId: String
@@ -5259,6 +10845,7 @@ extension CloudWatchOmni {
             try self.validate(self.profileId, name: "profileId", parent: name, max: 64)
             try self.validate(self.profileId, name: "profileId", parent: name, min: 1)
             try self.validate(self.profileId, name: "profileId", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.rule?.validate(name: "\(name).rule")
             try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
         }
 
@@ -5376,6 +10963,71 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct UpdateExperimentInput: AWSEncodableShape {
+        /// The ID of the run to make the experiment's baseline. Omit to leave unchanged; an empty string clears it.
+        /// The run must be a COMPLETED target run of this experiment. A live control's run is rejected whether or
+        /// not it has ended, but a run used as another run's historical control is a target run and is accepted.
+        /// Otherwise fails with a ValidationException. Deleting the baseline run clears the baseline.
+        public let baselineRunId: String?
+        /// A new description of the experiment. Omit to leave unchanged; an empty string clears it.
+        public let description: String?
+        /// A new configuration for the experiment. Omit to leave unchanged. Replaces the configuration in full, and
+        /// its member must match the experiment's type: a DATASET experiment takes only experimentConfig.dataset.
+        /// The configuration is validated as in CreateExperiment: a new execution role requires iam:PassRole, the
+        /// role must be assumable, and the results log group must exist and use the Standard log class. Applies to
+        /// runs started after the update.
+        public let experimentConfig: ExperimentConfig?
+        /// The ID of the experiment to update.
+        public let experimentId: String
+        /// A new name for the experiment. Omit to leave unchanged.
+        public let name: String?
+
+        @inlinable
+        public init(baselineRunId: String? = nil, description: String? = nil, experimentConfig: ExperimentConfig? = nil, experimentId: String, name: String? = nil) {
+            self.baselineRunId = baselineRunId
+            self.description = description
+            self.experimentConfig = experimentConfig
+            self.experimentId = experimentId
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.baselineRunId, name: "baselineRunId", parent: name, max: 128)
+            try self.validate(self.baselineRunId, name: "baselineRunId", parent: name, pattern: "^[a-zA-Z0-9_.-]*$")
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[^\\p{C}]*$")
+            try self.experimentConfig?.validate(name: "\(name).experimentConfig")
+            try self.validate(self.experimentId, name: "experimentId", parent: name, max: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, min: 30)
+            try self.validate(self.experimentId, name: "experimentId", parent: name, pattern: "^exp-[0-9A-Z]{26}$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\p{C}]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case baselineRunId = "baselineRunId"
+            case description = "description"
+            case experimentConfig = "experimentConfig"
+            case experimentId = "experimentId"
+            case name = "name"
+        }
+    }
+
+    public struct UpdateExperimentOutput: AWSDecodableShape {
+        /// The updated details of the experiment.
+        public let experiment: ExperimentDetails
+
+        @inlinable
+        public init(experiment: ExperimentDetails) {
+            self.experiment = experiment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case experiment = "experiment"
+        }
+    }
+
     public struct UpdateIntegrationInput: AWSEncodableShape {
         /// The replacement credential used to authenticate with the provider.
         public let credential: IntegrationCredential?
@@ -5416,6 +11068,70 @@ extension CloudWatchOmni {
 
         private enum CodingKeys: String, CodingKey {
             case integration = "integration"
+        }
+    }
+
+    public struct UpdateLookupRequest: AWSEncodableShape {
+        /// The replacement CSV content of the lookup table. Omit to leave the
+        /// content unchanged. At most one of body and queryId may be specified.
+        public let body: String?
+        /// The new description of the lookup table. Omit to leave the description
+        /// unchanged, or supply an empty string to remove it, leaving the table
+        /// with no description.
+        public let description: String?
+        /// The id of the lookup table to update.
+        public let identifier: String
+        /// The ARN of a customer managed KMS key used to encrypt the lookup
+        /// table's content.
+        public let kmsKeyArn: String?
+        /// The identifier of a query whose results become the lookup table's
+        /// content.
+        public let queryId: String?
+
+        @inlinable
+        public init(body: String? = nil, description: String? = nil, identifier: String, kmsKeyArn: String? = nil, queryId: String? = nil) {
+            self.body = body
+            self.description = description
+            self.identifier = identifier
+            self.kmsKeyArn = kmsKeyArn
+            self.queryId = queryId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.body, name: "body", parent: name, max: 10485760)
+            try self.validate(self.body, name: "body", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 25)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 25)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/(mrk-)?[a-f0-9-]+$")
+            try self.validate(self.queryId, name: "queryId", parent: name, max: 256)
+            try self.validate(self.queryId, name: "queryId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case body = "body"
+            case description = "description"
+            case identifier = "identifier"
+            case kmsKeyArn = "kmsKeyArn"
+            case queryId = "queryId"
+        }
+    }
+
+    public struct UpdateLookupResponse: AWSDecodableShape {
+        /// The ARN of the lookup table.
+        public let arn: String
+        /// The timestamp when the lookup table's content was last written.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(arn: String, updatedAt: Date) {
+            self.arn = arn
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -5471,11 +11187,74 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct UpdateOmniSloInput: AWSEncodableShape {
+        /// A new description.
+        public let description: String?
+        /// A new display name. Renaming never changes the sloId or the ARN.
+        public let name: String?
+        /// Replaces the whole objective, including the time window, so resend every
+        /// member to keep. The error budget is recomputed from the stored window
+        /// totals; no new revision starts.
+        public let objective: SloObjective?
+        /// Replaces the whole service attributes block, so resend every member to
+        /// keep. Omit it to leave the stored attributes unchanged.
+        public let serviceAttributes: SloServiceAttributes?
+        /// Replaces the whole SLI. Starts a new revision.
+        public let sli: Sli?
+        /// The SLO to update.
+        public let sloId: String
+        /// The unique ID of the space that owns the SLO.
+        public let spaceId: String
+
+        @inlinable
+        public init(description: String? = nil, name: String? = nil, objective: SloObjective? = nil, serviceAttributes: SloServiceAttributes? = nil, sli: Sli? = nil, sloId: String, spaceId: String) {
+            self.description = description
+            self.name = name
+            self.objective = objective
+            self.serviceAttributes = serviceAttributes
+            self.sli = sli
+            self.sloId = sloId
+            self.spaceId = spaceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 1024)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\p{L}\\p{N} _.,:/=+\\-@%~()]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9_.@~()-]+$")
+            try self.serviceAttributes?.validate(name: "\(name).serviceAttributes")
+            try self.validate(self.sloId, name: "sloId", parent: name, max: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, min: 32)
+            try self.validate(self.sloId, name: "sloId", parent: name, pattern: "^[0-9a-f]{32}$")
+            try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case name = "name"
+            case objective = "objective"
+            case serviceAttributes = "serviceAttributes"
+            case sli = "sli"
+            case sloId = "sloId"
+            case spaceId = "spaceId"
+        }
+    }
+
+    public struct UpdateOmniSloOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct UpdateSpaceInput: AWSEncodableShape {
+        /// The ARN of the IAM role used by AgentCore online evaluation. Must be in the
+        /// caller's account. Omit if the space does not use AgentCore online evaluation.
+        public let agentCoreEvaluationRoleArn: String?
         /// How to encrypt the space's data at rest. Omit to leave encryption unchanged.
         /// Pass `encryptionStrategy` AWS_OWNED to stop using a customer managed key and
         /// revert to service owned encryption.
         public let encryptionConfiguration: EncryptionConfiguration?
+        /// Identity Center settings for this space. Omit to leave the configuration unchanged.
+        public let identityCenterConfiguration: SpaceIdentityCenterConfiguration?
         /// A new name for the space. Omit to leave unchanged. Must be 3-64 characters:
         /// lowercase letters, numbers, and hyphens. It must begin and end with a letter or
         /// number and cannot contain consecutive hyphens.
@@ -5484,19 +11263,27 @@ extension CloudWatchOmni {
         public let spaceId: String
 
         @inlinable
-        public init(encryptionConfiguration: EncryptionConfiguration? = nil, name: String? = nil, spaceId: String) {
+        public init(agentCoreEvaluationRoleArn: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, identityCenterConfiguration: SpaceIdentityCenterConfiguration? = nil, name: String? = nil, spaceId: String) {
+            self.agentCoreEvaluationRoleArn = agentCoreEvaluationRoleArn
             self.encryptionConfiguration = encryptionConfiguration
+            self.identityCenterConfiguration = identityCenterConfiguration
             self.name = name
             self.spaceId = spaceId
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.agentCoreEvaluationRoleArn, name: "agentCoreEvaluationRoleArn", parent: name, max: 2048)
+            try self.validate(self.agentCoreEvaluationRoleArn, name: "agentCoreEvaluationRoleArn", parent: name, min: 1)
+            try self.validate(self.agentCoreEvaluationRoleArn, name: "agentCoreEvaluationRoleArn", parent: name, pattern: "^arn:.+$")
             try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.identityCenterConfiguration?.validate(name: "\(name).identityCenterConfiguration")
             try self.validate(self.spaceId, name: "spaceId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case agentCoreEvaluationRoleArn = "agentCoreEvaluationRoleArn"
             case encryptionConfiguration = "encryptionConfiguration"
+            case identityCenterConfiguration = "identityCenterConfiguration"
             case name = "name"
             case spaceId = "spaceId"
         }
@@ -5537,7 +11324,7 @@ extension CloudWatchOmni {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.name, name: "name", parent: name, max: 256)
             try self.validate(self.name, name: "name", parent: name, min: 6)
-            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9_-]{0,250}$")
+            try self.validate(self.name, name: "name", parent: name, pattern: "^view\\.[a-z0-9][a-z0-9._-]{0,250}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5585,6 +11372,51 @@ extension CloudWatchOmni {
         }
     }
 
+    public struct VerdictCheck: AWSDecodableShape {
+        /// The gate's bound. Absent for regressedScores, which takes none.
+        public let bound: GateBound?
+        /// The control's value of the metric. Present for vsControl checks.
+        public let controlObserved: Double?
+        /// Whether this check decided a FAILED verdict.
+        public let decisive: Bool
+        /// The change from the control, in the bound's mode, signed so that positive is better. Absent when
+        /// the change is not finite, such as in RATIO mode against a control value of 0.
+        public let delta: Double?
+        /// The gate's metric.
+        public let metric: RunMetric
+        /// The metric's value for this run.
+        public let observed: Double?
+        /// The regressed scores for each evaluator: one entry for each evaluator both runs have on which the
+        /// target scored at least one case worse than the control. Present only on a regressedScores check,
+        /// where it's empty when nothing regressed.
+        public let observedByEvaluator: [EvaluatorCount]?
+        /// Whether the gate held.
+        public let passed: Bool
+
+        @inlinable
+        public init(bound: GateBound? = nil, controlObserved: Double? = nil, decisive: Bool, delta: Double? = nil, metric: RunMetric, observed: Double? = nil, observedByEvaluator: [EvaluatorCount]? = nil, passed: Bool) {
+            self.bound = bound
+            self.controlObserved = controlObserved
+            self.decisive = decisive
+            self.delta = delta
+            self.metric = metric
+            self.observed = observed
+            self.observedByEvaluator = observedByEvaluator
+            self.passed = passed
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bound = "bound"
+            case controlObserved = "controlObserved"
+            case decisive = "decisive"
+            case delta = "delta"
+            case metric = "metric"
+            case observed = "observed"
+            case observedByEvaluator = "observedByEvaluator"
+            case passed = "passed"
+        }
+    }
+
     public struct ViewSummary: AWSDecodableShape {
         /// The timestamp when the view was created.
         public let createdAt: Date
@@ -5615,17 +11447,39 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct Rule: AWSEncodableShape & AWSDecodableShape {
-        /// The telemetry-based rule definition.
-        public let telemetryRule: TelemetryRule?
+    public struct CaseCriterion: AWSEncodableShape & AWSDecodableShape {
+        /// A condition on the case's result for one of the run's evaluators.
+        public let evaluator: EvaluatorCriterion?
 
         @inlinable
-        public init(telemetryRule: TelemetryRule? = nil) {
-            self.telemetryRule = telemetryRule
+        public init(evaluator: EvaluatorCriterion? = nil) {
+            self.evaluator = evaluator
+        }
+
+        public func validate(name: String) throws {
+            try self.evaluator?.validate(name: "\(name).evaluator")
         }
 
         private enum CodingKeys: String, CodingKey {
-            case telemetryRule = "telemetryRule"
+            case evaluator = "evaluator"
+        }
+    }
+
+    public struct ExperimentConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of a DATASET experiment.
+        public let dataset: DatasetExperimentConfig?
+
+        @inlinable
+        public init(dataset: DatasetExperimentConfig? = nil) {
+            self.dataset = dataset
+        }
+
+        public func validate(name: String) throws {
+            try self.dataset?.validate(name: "\(name).dataset")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataset = "dataset"
         }
     }
 }
@@ -5643,6 +11497,9 @@ public struct CloudWatchOmniErrorType: AWSErrorType, Decodable {
         case conflictException(CloudWatchOmni.ConflictException)
         /// An unexpected error occurred while processing the request.
         case internalServerException
+        /// The requested actions produce a credential that exceeds the maximum size. Request fewer
+        /// actions.
+        case policyTooLargeException
         /// The specified resource does not exist.
         case resourceNotFoundException(CloudWatchOmni.ResourceNotFoundException)
         /// A service quota was exceeded.
@@ -5666,6 +11523,7 @@ public struct CloudWatchOmniErrorType: AWSErrorType, Decodable {
             let context = try singleValueContainer.decode(CloudWatchOmni.ConflictException.self)
             self.error = .conflictException(context)
         case "InternalServerException": self.error = .internalServerException
+        case "PolicyTooLargeException": self.error = .policyTooLargeException
         case "ResourceNotFoundException":
             let context = try singleValueContainer.decode(CloudWatchOmni.ResourceNotFoundException.self)
             self.error = .resourceNotFoundException(context)
@@ -5687,6 +11545,7 @@ public struct CloudWatchOmniErrorType: AWSErrorType, Decodable {
         case .accessDeniedException: "AccessDeniedException"
         case .conflictException: "ConflictException"
         case .internalServerException: "InternalServerException"
+        case .policyTooLargeException: "PolicyTooLargeException"
         case .resourceNotFoundException: "ResourceNotFoundException"
         case .serviceQuotaExceededException: "ServiceQuotaExceededException"
         case .throttlingException: "ThrottlingException"

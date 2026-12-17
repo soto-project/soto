@@ -99,6 +99,16 @@ extension MarketplaceCatalog {
         @inlinable public static var restricted: Self { .init(rawValue: "Restricted") }
     }
 
+    public struct ContentRecommendationStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var generated: Self { .init(rawValue: "GENERATED") }
+        @inlinable public static var insufficientContext: Self { .init(rawValue: "INSUFFICIENT_CONTEXT") }
+    }
+
     public struct ControlAssessmentResult: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -136,6 +146,28 @@ extension MarketplaceCatalog {
         @inlinable public static var unavailable: Self { .init(rawValue: "Unavailable") }
     }
 
+    public struct ExpressPrivateOfferConfigurationSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var entityId: Self { .init(rawValue: "EntityId") }
+        @inlinable public static var lastModifiedDate: Self { .init(rawValue: "LastModifiedDate") }
+        @inlinable public static var productId: Self { .init(rawValue: "ProductId") }
+        @inlinable public static var state: Self { .init(rawValue: "State") }
+    }
+
+    public struct ExpressPrivateOfferConfigurationStateString: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var inactive: Self { .init(rawValue: "INACTIVE") }
+    }
+
     public struct FailureCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -154,6 +186,28 @@ extension MarketplaceCatalog {
 
         @inlinable public static var apply: Self { .init(rawValue: "APPLY") }
         @inlinable public static var validate: Self { .init(rawValue: "VALIDATE") }
+    }
+
+    public struct ListingFindingStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var fail: Self { .init(rawValue: "FAIL") }
+        @inlinable public static var pass: Self { .init(rawValue: "PASS") }
+    }
+
+    public struct ListingQualityTier: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var basic: Self { .init(rawValue: "BASIC") }
+        @inlinable public static var excellent: Self { .init(rawValue: "EXCELLENT") }
+        @inlinable public static var needsImprovement: Self { .init(rawValue: "NEEDS_IMPROVEMENT") }
+        @inlinable public static var strong: Self { .init(rawValue: "STRONG") }
     }
 
     public struct MachineLearningProductSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -231,6 +285,7 @@ extension MarketplaceCatalog {
         @inlinable public static var releaseDate: Self { .init(rawValue: "ReleaseDate") }
         @inlinable public static var resaleAuthorizationId: Self { .init(rawValue: "ResaleAuthorizationId") }
         @inlinable public static var state: Self { .init(rawValue: "State") }
+        @inlinable public static var subsidiaryAuthorizationId: Self { .init(rawValue: "SubsidiaryAuthorizationId") }
         @inlinable public static var targetAgreementId: Self { .init(rawValue: "TargetAgreementId") }
         @inlinable public static var targetAgreementIntent: Self { .init(rawValue: "TargetAgreementIntent") }
         @inlinable public static var targeting: Self { .init(rawValue: "Targeting") }
@@ -252,6 +307,7 @@ extension MarketplaceCatalog {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var amend: Self { .init(rawValue: "Amend") }
         @inlinable public static var renew: Self { .init(rawValue: "Renew") }
     }
 
@@ -275,6 +331,39 @@ extension MarketplaceCatalog {
 
         @inlinable public static var _self: Self { .init(rawValue: "SELF") }
         @inlinable public static var shared: Self { .init(rawValue: "SHARED") }
+    }
+
+    public struct RecommendationSeverity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var advisory: Self { .init(rawValue: "ADVISORY") }
+        @inlinable public static var blocking: Self { .init(rawValue: "BLOCKING") }
+    }
+
+    public struct RecommendedFeatureId: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var freeTrial: Self { .init(rawValue: "FREE_TRIAL") }
+        @inlinable public static var promotionalMedia: Self { .init(rawValue: "PROMOTIONAL_MEDIA") }
+        @inlinable public static var quickLaunch: Self { .init(rawValue: "QUICK_LAUNCH") }
+        @inlinable public static var requestADemo: Self { .init(rawValue: "REQUEST_A_DEMO") }
+        @inlinable public static var requestPrivateOffer: Self { .init(rawValue: "REQUEST_PRIVATE_OFFER") }
+    }
+
+    public struct RecommendedFeatureStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var fail: Self { .init(rawValue: "FAIL") }
+        @inlinable public static var pass: Self { .init(rawValue: "PASS") }
     }
 
     public struct ResaleAuthorizationResellerRoleString: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -357,6 +446,31 @@ extension MarketplaceCatalog {
         @inlinable public static var descending: Self { .init(rawValue: "DESCENDING") }
     }
 
+    public struct SubsidiaryAuthorizationSortBy: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var createdDate: Self { .init(rawValue: "CreatedDate") }
+        @inlinable public static var entityId: Self { .init(rawValue: "EntityId") }
+        @inlinable public static var lastModifiedDate: Self { .init(rawValue: "LastModifiedDate") }
+        @inlinable public static var resourceId: Self { .init(rawValue: "ResourceId") }
+        @inlinable public static var status: Self { .init(rawValue: "Status") }
+        @inlinable public static var subsidiaryAccountId: Self { .init(rawValue: "SubsidiaryAccountId") }
+    }
+
+    public struct SubsidiaryAuthorizationStatusString: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "Active") }
+        @inlinable public static var draft: Self { .init(rawValue: "Draft") }
+        @inlinable public static var restricted: Self { .init(rawValue: "Restricted") }
+    }
+
     public struct ValidationExceptionReason: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -369,6 +483,65 @@ extension MarketplaceCatalog {
         @inlinable public static var unknownOperation: Self { .init(rawValue: "UnknownOperation") }
     }
 
+    public struct VerificationSource: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var awsVerified: Self { .init(rawValue: "AWS_VERIFIED") }
+        @inlinable public static var selfAttested: Self { .init(rawValue: "SELF_ATTESTED") }
+    }
+
+    public enum ContentAlternatives: AWSDecodableShape, Sendable {
+        /// The proposed values for AdditionalResources. You can have up to 3 alternatives.
+        case additionalResources([AdditionalResourcesAlternative])
+        /// The proposed values for CaseStudies. You can have up to 3 alternatives.
+        case caseStudies([CaseStudiesAlternative])
+        /// The proposed values for a text field, such as ProductTitle or LongDescription. You can have up to 3 alternatives.
+        case text([TextAlternative])
+        /// The proposed values for Highlights, SearchKeywords, or Categories. You can have up to 3 alternatives.
+        case textList([TextListAlternative])
+        /// The proposed values for UseCases. You can have up to 3 alternatives.
+        case useCases([UseCasesAlternative])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .additionalResources:
+                let value = try container.decode([AdditionalResourcesAlternative].self, forKey: .additionalResources)
+                self = .additionalResources(value)
+            case .caseStudies:
+                let value = try container.decode([CaseStudiesAlternative].self, forKey: .caseStudies)
+                self = .caseStudies(value)
+            case .text:
+                let value = try container.decode([TextAlternative].self, forKey: .text)
+                self = .text(value)
+            case .textList:
+                let value = try container.decode([TextListAlternative].self, forKey: .textList)
+                self = .textList(value)
+            case .useCases:
+                let value = try container.decode([UseCasesAlternative].self, forKey: .useCases)
+                self = .useCases(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalResources = "AdditionalResources"
+            case caseStudies = "CaseStudies"
+            case text = "Text"
+            case textList = "TextList"
+            case useCases = "UseCases"
+        }
+    }
+
     public enum EntityTypeFilters: AWSEncodableShape, Sendable {
         /// A filter for AMI products.
         case amiProductFilters(AmiProductFilters)
@@ -376,6 +549,8 @@ extension MarketplaceCatalog {
         case containerProductFilters(ContainerProductFilters)
         /// A filter for data products.
         case dataProductFilters(DataProductFilters)
+        /// A filter for express private offer configurations.
+        case expressPrivateOfferConfigurationFilters(ExpressPrivateOfferConfigurationFilters)
         case machineLearningProductFilters(MachineLearningProductFilters)
         /// A filter for offers.
         case offerFilters(OfferFilters)
@@ -385,6 +560,8 @@ extension MarketplaceCatalog {
         case resaleAuthorizationFilters(ResaleAuthorizationFilters)
         /// A filter for SaaS products.
         case saaSProductFilters(SaaSProductFilters)
+        /// A filter for subsidiary authorizations.
+        case subsidiaryAuthorizationFilters(SubsidiaryAuthorizationFilters)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -395,6 +572,8 @@ extension MarketplaceCatalog {
                 try container.encode(value, forKey: .containerProductFilters)
             case .dataProductFilters(let value):
                 try container.encode(value, forKey: .dataProductFilters)
+            case .expressPrivateOfferConfigurationFilters(let value):
+                try container.encode(value, forKey: .expressPrivateOfferConfigurationFilters)
             case .machineLearningProductFilters(let value):
                 try container.encode(value, forKey: .machineLearningProductFilters)
             case .offerFilters(let value):
@@ -405,6 +584,8 @@ extension MarketplaceCatalog {
                 try container.encode(value, forKey: .resaleAuthorizationFilters)
             case .saaSProductFilters(let value):
                 try container.encode(value, forKey: .saaSProductFilters)
+            case .subsidiaryAuthorizationFilters(let value):
+                try container.encode(value, forKey: .subsidiaryAuthorizationFilters)
             }
         }
 
@@ -416,6 +597,8 @@ extension MarketplaceCatalog {
                 try value.validate(name: "\(name).containerProductFilters")
             case .dataProductFilters(let value):
                 try value.validate(name: "\(name).dataProductFilters")
+            case .expressPrivateOfferConfigurationFilters(let value):
+                try value.validate(name: "\(name).expressPrivateOfferConfigurationFilters")
             case .machineLearningProductFilters(let value):
                 try value.validate(name: "\(name).machineLearningProductFilters")
             case .offerFilters(let value):
@@ -426,6 +609,8 @@ extension MarketplaceCatalog {
                 try value.validate(name: "\(name).resaleAuthorizationFilters")
             case .saaSProductFilters(let value):
                 try value.validate(name: "\(name).saaSProductFilters")
+            case .subsidiaryAuthorizationFilters(let value):
+                try value.validate(name: "\(name).subsidiaryAuthorizationFilters")
             }
         }
 
@@ -433,11 +618,13 @@ extension MarketplaceCatalog {
             case amiProductFilters = "AmiProductFilters"
             case containerProductFilters = "ContainerProductFilters"
             case dataProductFilters = "DataProductFilters"
+            case expressPrivateOfferConfigurationFilters = "ExpressPrivateOfferConfigurationFilters"
             case machineLearningProductFilters = "MachineLearningProductFilters"
             case offerFilters = "OfferFilters"
             case offerSetFilters = "OfferSetFilters"
             case resaleAuthorizationFilters = "ResaleAuthorizationFilters"
             case saaSProductFilters = "SaaSProductFilters"
+            case subsidiaryAuthorizationFilters = "SubsidiaryAuthorizationFilters"
         }
     }
 
@@ -448,6 +635,8 @@ extension MarketplaceCatalog {
         case containerProductSort(ContainerProductSort)
         /// A sort for data products.
         case dataProductSort(DataProductSort)
+        /// A sort for express private offer configurations.
+        case expressPrivateOfferConfigurationSort(ExpressPrivateOfferConfigurationSort)
         case machineLearningProductSort(MachineLearningProductSort)
         /// A sort for offer sets.
         case offerSetSort(OfferSetSort)
@@ -457,6 +646,8 @@ extension MarketplaceCatalog {
         case resaleAuthorizationSort(ResaleAuthorizationSort)
         /// A sort for SaaS products.
         case saaSProductSort(SaaSProductSort)
+        /// A sort for subsidiary authorizations.
+        case subsidiaryAuthorizationSort(SubsidiaryAuthorizationSort)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -467,6 +658,8 @@ extension MarketplaceCatalog {
                 try container.encode(value, forKey: .containerProductSort)
             case .dataProductSort(let value):
                 try container.encode(value, forKey: .dataProductSort)
+            case .expressPrivateOfferConfigurationSort(let value):
+                try container.encode(value, forKey: .expressPrivateOfferConfigurationSort)
             case .machineLearningProductSort(let value):
                 try container.encode(value, forKey: .machineLearningProductSort)
             case .offerSetSort(let value):
@@ -477,6 +670,8 @@ extension MarketplaceCatalog {
                 try container.encode(value, forKey: .resaleAuthorizationSort)
             case .saaSProductSort(let value):
                 try container.encode(value, forKey: .saaSProductSort)
+            case .subsidiaryAuthorizationSort(let value):
+                try container.encode(value, forKey: .subsidiaryAuthorizationSort)
             }
         }
 
@@ -484,11 +679,13 @@ extension MarketplaceCatalog {
             case amiProductSort = "AmiProductSort"
             case containerProductSort = "ContainerProductSort"
             case dataProductSort = "DataProductSort"
+            case expressPrivateOfferConfigurationSort = "ExpressPrivateOfferConfigurationSort"
             case machineLearningProductSort = "MachineLearningProductSort"
             case offerSetSort = "OfferSetSort"
             case offerSort = "OfferSort"
             case resaleAuthorizationSort = "ResaleAuthorizationSort"
             case saaSProductSort = "SaaSProductSort"
+            case subsidiaryAuthorizationSort = "SubsidiaryAuthorizationSort"
         }
     }
 
@@ -528,6 +725,10 @@ extension MarketplaceCatalog {
         case amiSecuritySummary(AMISecuritySummary)
         /// The details of the resource assessed under the Container Security framework.
         case containerSecuritySummary(ContainerSecuritySummary)
+        /// The details of the resource assessed under the Listing Quality framework.
+        case listingQualitySummary(ListingQualitySummary)
+        /// The details of the resource assessed under the Listing Recommendations framework.
+        case listingRecommendationsSummary(ListingRecommendationsSummary)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -545,12 +746,57 @@ extension MarketplaceCatalog {
             case .containerSecuritySummary:
                 let value = try container.decode(ContainerSecuritySummary.self, forKey: .containerSecuritySummary)
                 self = .containerSecuritySummary(value)
+            case .listingQualitySummary:
+                let value = try container.decode(ListingQualitySummary.self, forKey: .listingQualitySummary)
+                self = .listingQualitySummary(value)
+            case .listingRecommendationsSummary:
+                let value = try container.decode(ListingRecommendationsSummary.self, forKey: .listingRecommendationsSummary)
+                self = .listingRecommendationsSummary(value)
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case amiSecuritySummary = "AMISecuritySummary"
             case containerSecuritySummary = "ContainerSecuritySummary"
+            case listingQualitySummary = "ListingQualitySummary"
+            case listingRecommendationsSummary = "ListingRecommendationsSummary"
+        }
+    }
+
+    public enum ListingRecommendations: AWSDecodableShape, Sendable {
+        /// The recommendations for AWS Marketplace features to use with the listing, for a product or a solution.
+        case featureRecommendations(FeatureRecommendations)
+        /// The content recommendations for a product listing.
+        case productContentRecommendations(ProductContentRecommendations)
+        /// The content recommendations for a solution listing.
+        case solutionContentRecommendations(SolutionContentRecommendations)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .featureRecommendations:
+                let value = try container.decode(FeatureRecommendations.self, forKey: .featureRecommendations)
+                self = .featureRecommendations(value)
+            case .productContentRecommendations:
+                let value = try container.decode(ProductContentRecommendations.self, forKey: .productContentRecommendations)
+                self = .productContentRecommendations(value)
+            case .solutionContentRecommendations:
+                let value = try container.decode(SolutionContentRecommendations.self, forKey: .solutionContentRecommendations)
+                self = .solutionContentRecommendations(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case featureRecommendations = "FeatureRecommendations"
+            case productContentRecommendations = "ProductContentRecommendations"
+            case solutionContentRecommendations = "SolutionContentRecommendations"
         }
     }
 
@@ -587,6 +833,46 @@ extension MarketplaceCatalog {
 
         private enum CodingKeys: String, CodingKey {
             case deliveryOptionId = "DeliveryOptionId"
+        }
+    }
+
+    public struct AdditionalResource: AWSDecodableShape {
+        /// The text to display for the resource.
+        public let text: String
+        /// The type of the resource. Currently, the only value that the service returns is Link.
+        public let type: String
+        /// The URL of the resource.
+        public let url: String
+
+        @inlinable
+        public init(text: String, type: String, url: String) {
+            self.text = text
+            self.type = type
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case text = "Text"
+            case type = "Type"
+            case url = "Url"
+        }
+    }
+
+    public struct AdditionalResourcesAlternative: AWSDecodableShape {
+        /// Why this alternative is recommended.
+        public let rationale: String
+        /// The proposed additional resources.
+        public let value: [AdditionalResource]
+
+        @inlinable
+        public init(rationale: String, value: [AdditionalResource]) {
+            self.rationale = rationale
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rationale = "Rationale"
+            case value = "Value"
         }
     }
 
@@ -825,11 +1111,14 @@ extension MarketplaceCatalog {
         public let changeSetId: String?
         /// The unique ID of the entity whose assessments you want to list.
         public let entityId: String?
+        /// A list of up to 50 entity IDs whose assessments you want to list. The response includes only the latest published assessment of each entity. You must also specify FrameworkId in the request, and you can't combine EntityIds with EntityId or ChangeSetId.
+        public let entityIds: [String]?
 
         @inlinable
-        public init(changeSetId: String? = nil, entityId: String? = nil) {
+        public init(changeSetId: String? = nil, entityId: String? = nil, entityIds: [String]? = nil) {
             self.changeSetId = changeSetId
             self.entityId = entityId
+            self.entityIds = entityIds
         }
 
         public func validate(name: String) throws {
@@ -839,11 +1128,19 @@ extension MarketplaceCatalog {
             try self.validate(self.entityId, name: "entityId", parent: name, max: 255)
             try self.validate(self.entityId, name: "entityId", parent: name, min: 1)
             try self.validate(self.entityId, name: "entityId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.entityIds?.forEach {
+                try validate($0, name: "entityIds[]", parent: name, max: 255)
+                try validate($0, name: "entityIds[]", parent: name, min: 1)
+                try validate($0, name: "entityIds[]", parent: name, pattern: "^[\\w\\-]+$")
+            }
+            try self.validate(self.entityIds, name: "entityIds", parent: name, max: 50)
+            try self.validate(self.entityIds, name: "entityIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case changeSetId = "ChangeSetId"
             case entityId = "EntityId"
+            case entityIds = "EntityIds"
         }
     }
 
@@ -945,7 +1242,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, max: 255)
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, min: 1)
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, pattern: "^[\\w\\-]+$")
@@ -969,6 +1266,24 @@ extension MarketplaceCatalog {
         private enum CodingKeys: String, CodingKey {
             case changeSetArn = "ChangeSetArn"
             case changeSetId = "ChangeSetId"
+        }
+    }
+
+    public struct CaseStudiesAlternative: AWSDecodableShape {
+        /// Why this set of case studies fits the solution.
+        public let rationale: String
+        /// The proposed case studies.
+        public let value: [ListingCaseStudy]
+
+        @inlinable
+        public init(rationale: String, value: [ListingCaseStudy]) {
+            self.rationale = rationale
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rationale = "Rationale"
+            case value = "Value"
         }
     }
 
@@ -1322,25 +1637,59 @@ extension MarketplaceCatalog {
         }
     }
 
+    public struct ContentRecommendation: AWSDecodableShape {
+        /// The proposed values for the field, in ranked order.
+        public let alternatives: ContentAlternatives
+        /// The checklist of criteria for the field, in ranked order. It includes the criteria that the field passes and the criteria that it fails. The list is empty if there are none.
+        public let findings: [ListingFinding]
+        /// Questions that you can answer to get a better recommendation. The list is empty if there are none.
+        public let followUpQuestions: [FollowUpQuestion]
+        /// The status of the recommendation. Valid values are:    GENERATED - The service proposed values for the field.    INSUFFICIENT_CONTEXT - The service couldn't propose a value. The follow-up questions say what is missing.
+        public let status: ContentRecommendationStatus
+
+        @inlinable
+        public init(alternatives: ContentAlternatives, findings: [ListingFinding], followUpQuestions: [FollowUpQuestion], status: ContentRecommendationStatus) {
+            self.alternatives = alternatives
+            self.findings = findings
+            self.followUpQuestions = followUpQuestions
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case alternatives = "Alternatives"
+            case findings = "Findings"
+            case followUpQuestions = "FollowUpQuestions"
+            case status = "Status"
+        }
+    }
+
     public struct ControlAssessment: AWSDecodableShape {
         /// The result of the control evaluation.
         public let controlAssessmentResult: ControlAssessmentResult?
         /// The unique ID of the control that was evaluated.
         public let controlId: String?
+        /// A summary of what the control produced, such as recommendations for the listing.
+        public let controlSummary: ControlSummary?
         /// An array of ControlError objects associated with the control evaluation.
         public let errors: [ControlError]?
+        /// Where the result of the control came from. This value doesn't say whether the control passed. A control that you attested to can still have a result of PASS. Valid values are:    AWS_VERIFIED - AWS evaluated the control.    SELF_ATTESTED - You attested to the result of the control.
+        public let verificationSource: VerificationSource?
 
         @inlinable
-        public init(controlAssessmentResult: ControlAssessmentResult? = nil, controlId: String? = nil, errors: [ControlError]? = nil) {
+        public init(controlAssessmentResult: ControlAssessmentResult? = nil, controlId: String? = nil, controlSummary: ControlSummary? = nil, errors: [ControlError]? = nil, verificationSource: VerificationSource? = nil) {
             self.controlAssessmentResult = controlAssessmentResult
             self.controlId = controlId
+            self.controlSummary = controlSummary
             self.errors = errors
+            self.verificationSource = verificationSource
         }
 
         private enum CodingKeys: String, CodingKey {
             case controlAssessmentResult = "ControlAssessmentResult"
             case controlId = "ControlId"
+            case controlSummary = "ControlSummary"
             case errors = "Errors"
+            case verificationSource = "VerificationSource"
         }
     }
 
@@ -1363,6 +1712,30 @@ extension MarketplaceCatalog {
             case code = "Code"
             case message = "Message"
             case scope = "Scope"
+        }
+    }
+
+    public struct ControlInput: AWSEncodableShape {
+        /// The unique identifier of the control to run.
+        public let controlId: String
+        /// Optional. The input for the control, as a JSON document. The fields that a control accepts depend on the control.
+        public let input: AWSDocument?
+
+        @inlinable
+        public init(controlId: String, input: AWSDocument? = nil) {
+            self.controlId = controlId
+            self.input = input
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.controlId, name: "controlId", parent: name, max: 255)
+            try self.validate(self.controlId, name: "controlId", parent: name, min: 1)
+            try self.validate(self.controlId, name: "controlId", parent: name, pattern: "^[\\w\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case controlId = "ControlId"
+            case input = "Input"
         }
     }
 
@@ -1606,7 +1979,7 @@ extension MarketplaceCatalog {
             try self.validate(self.assessmentIdentifier, name: "assessmentIdentifier", parent: name, pattern: "^(assessment-[a-zA-Z0-9]+|arn:[a-zA-Z0-9-]+:[a-zA-Z0-9-]+:[a-zA-Z0-9-]*:[0-9]*:[a-zA-Z0-9-]+/Assessment/assessment-[a-zA-Z0-9]+)$")
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
@@ -1694,7 +2067,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, max: 255)
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, min: 1)
             try self.validate(self.changeSetId, name: "changeSetId", parent: name, pattern: "^[\\w\\-]+$")
@@ -1775,7 +2148,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.entityId, name: "entityId", parent: name, max: 255)
             try self.validate(self.entityId, name: "entityId", parent: name, min: 1)
             try self.validate(self.entityId, name: "entityId", parent: name, pattern: "^[\\w\\-]+$")
@@ -1890,7 +2263,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.entityId, name: "entityId", parent: name, max: 255)
             try self.validate(self.entityId, name: "entityId", parent: name, min: 1)
             try self.validate(self.entityId, name: "entityId", parent: name, pattern: "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$")
@@ -1915,6 +2288,8 @@ extension MarketplaceCatalog {
         public let entityId: String?
         /// The type of the entity.
         public let entityType: String?
+        /// An object that contains summary information about the express private offer configuration.
+        public let expressPrivateOfferConfigurationSummary: ExpressPrivateOfferConfigurationSummary?
         /// The last time the entity was published, using ISO 8601 format (2018-02-27T13:45:22Z).
         public let lastModifiedDate: String?
         public let machineLearningProductSummary: MachineLearningProductSummary?
@@ -1928,17 +2303,20 @@ extension MarketplaceCatalog {
         public let resaleAuthorizationSummary: ResaleAuthorizationSummary?
         /// An object that contains summary information about the SaaS product.
         public let saaSProductSummary: SaaSProductSummary?
+        /// An object that contains summary information about the subsidiary authorization, such as its status and authorized resource, when the entity type is SubsidiaryAuthorization.
+        public let subsidiaryAuthorizationSummary: SubsidiaryAuthorizationSummary?
         /// The visibility status of the entity to buyers. This value can be Public (everyone can view the entity), Limited (the entity is visible to limited accounts only), or Restricted (the entity was published and then unpublished and only existing buyers can view it).
         public let visibility: String?
 
         @inlinable
-        public init(amiProductSummary: AmiProductSummary? = nil, containerProductSummary: ContainerProductSummary? = nil, dataProductSummary: DataProductSummary? = nil, entityArn: String? = nil, entityId: String? = nil, entityType: String? = nil, lastModifiedDate: String? = nil, machineLearningProductSummary: MachineLearningProductSummary? = nil, name: String? = nil, offerSetSummary: OfferSetSummary? = nil, offerSummary: OfferSummary? = nil, resaleAuthorizationSummary: ResaleAuthorizationSummary? = nil, saaSProductSummary: SaaSProductSummary? = nil, visibility: String? = nil) {
+        public init(amiProductSummary: AmiProductSummary? = nil, containerProductSummary: ContainerProductSummary? = nil, dataProductSummary: DataProductSummary? = nil, entityArn: String? = nil, entityId: String? = nil, entityType: String? = nil, expressPrivateOfferConfigurationSummary: ExpressPrivateOfferConfigurationSummary? = nil, lastModifiedDate: String? = nil, machineLearningProductSummary: MachineLearningProductSummary? = nil, name: String? = nil, offerSetSummary: OfferSetSummary? = nil, offerSummary: OfferSummary? = nil, resaleAuthorizationSummary: ResaleAuthorizationSummary? = nil, saaSProductSummary: SaaSProductSummary? = nil, subsidiaryAuthorizationSummary: SubsidiaryAuthorizationSummary? = nil, visibility: String? = nil) {
             self.amiProductSummary = amiProductSummary
             self.containerProductSummary = containerProductSummary
             self.dataProductSummary = dataProductSummary
             self.entityArn = entityArn
             self.entityId = entityId
             self.entityType = entityType
+            self.expressPrivateOfferConfigurationSummary = expressPrivateOfferConfigurationSummary
             self.lastModifiedDate = lastModifiedDate
             self.machineLearningProductSummary = machineLearningProductSummary
             self.name = name
@@ -1946,6 +2324,7 @@ extension MarketplaceCatalog {
             self.offerSummary = offerSummary
             self.resaleAuthorizationSummary = resaleAuthorizationSummary
             self.saaSProductSummary = saaSProductSummary
+            self.subsidiaryAuthorizationSummary = subsidiaryAuthorizationSummary
             self.visibility = visibility
         }
 
@@ -1956,6 +2335,7 @@ extension MarketplaceCatalog {
             case entityArn = "EntityArn"
             case entityId = "EntityId"
             case entityType = "EntityType"
+            case expressPrivateOfferConfigurationSummary = "ExpressPrivateOfferConfigurationSummary"
             case lastModifiedDate = "LastModifiedDate"
             case machineLearningProductSummary = "MachineLearningProductSummary"
             case name = "Name"
@@ -1963,6 +2343,7 @@ extension MarketplaceCatalog {
             case offerSummary = "OfferSummary"
             case resaleAuthorizationSummary = "ResaleAuthorizationSummary"
             case saaSProductSummary = "SaaSProductSummary"
+            case subsidiaryAuthorizationSummary = "SubsidiaryAuthorizationSummary"
             case visibility = "Visibility"
         }
     }
@@ -2003,6 +2384,181 @@ extension MarketplaceCatalog {
         }
     }
 
+    public struct ExpressPrivateOfferConfigurationEntityIdFilter: AWSEncodableShape {
+        /// A list of EntityId values to filter on.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct ExpressPrivateOfferConfigurationFilters: AWSEncodableShape {
+        /// You can filter on the EntityId of an express private offer configuration.
+        public let entityId: ExpressPrivateOfferConfigurationEntityIdFilter?
+        /// You can filter on the ProductId of an express private offer configuration.
+        public let productId: ExpressPrivateOfferConfigurationProductIdFilter?
+        /// The state of the express private offer configuration to filter on. Valid values are the following:    ACTIVE – The configuration is active and you can use it to generate offers.    INACTIVE – The configuration is deprecated or deleted.
+        public let state: ExpressPrivateOfferConfigurationStateFilter?
+
+        @inlinable
+        public init(entityId: ExpressPrivateOfferConfigurationEntityIdFilter? = nil, productId: ExpressPrivateOfferConfigurationProductIdFilter? = nil, state: ExpressPrivateOfferConfigurationStateFilter? = nil) {
+            self.entityId = entityId
+            self.productId = productId
+            self.state = state
+        }
+
+        public func validate(name: String) throws {
+            try self.entityId?.validate(name: "\(name).entityId")
+            try self.productId?.validate(name: "\(name).productId")
+            try self.state?.validate(name: "\(name).state")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entityId = "EntityId"
+            case productId = "ProductId"
+            case state = "State"
+        }
+    }
+
+    public struct ExpressPrivateOfferConfigurationProductIdFilter: AWSEncodableShape {
+        /// A list of ProductId values to filter on.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct ExpressPrivateOfferConfigurationSort: AWSEncodableShape {
+        /// The field to sort by. Valid values are EntityId, LastModifiedDate, ProductId, and State.
+        public let sortBy: ExpressPrivateOfferConfigurationSortBy?
+        /// The sorting order. Valid values are ASCENDING and DESCENDING.
+        public let sortOrder: SortOrder?
+
+        @inlinable
+        public init(sortBy: ExpressPrivateOfferConfigurationSortBy? = nil, sortOrder: SortOrder? = nil) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct ExpressPrivateOfferConfigurationStateFilter: AWSEncodableShape {
+        /// A list of State values to filter on. Valid values are ACTIVE and INACTIVE.
+        public let valueList: [ExpressPrivateOfferConfigurationStateString]?
+
+        @inlinable
+        public init(valueList: [ExpressPrivateOfferConfigurationStateString]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct ExpressPrivateOfferConfigurationSummary: AWSDecodableShape {
+        /// The product ID associated with the express private offer configuration.
+        public let productId: String?
+        /// The state of the express private offer configuration. Valid values are the following:    ACTIVE – The configuration is active and you can use it to generate offers.    INACTIVE – The configuration is deprecated or deleted.
+        public let state: ExpressPrivateOfferConfigurationStateString?
+
+        @inlinable
+        public init(productId: String? = nil, state: ExpressPrivateOfferConfigurationStateString? = nil) {
+            self.productId = productId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case productId = "ProductId"
+            case state = "State"
+        }
+    }
+
+    public struct FeatureRecommendation: AWSDecodableShape {
+        /// What you should do. It might contain a link to the console.
+        public let action: String
+        /// The feature that is recommended. Valid values are REQUEST_PRIVATE_OFFER, REQUEST_A_DEMO, PROMOTIONAL_MEDIA, FREE_TRIAL, and QUICK_LAUNCH.
+        public let featureId: RecommendedFeatureId
+        /// Why the feature is recommended.
+        public let rationale: String
+        /// How much the recommendation blocks the listing. Valid values are BLOCKING and ADVISORY.
+        public let severity: RecommendationSeverity
+        /// Whether the listing has the feature. Valid values are:    PASS - The listing already has the feature.    FAIL - The feature is one to turn on.
+        public let status: RecommendedFeatureStatus
+
+        @inlinable
+        public init(action: String, featureId: RecommendedFeatureId, rationale: String, severity: RecommendationSeverity, status: RecommendedFeatureStatus) {
+            self.action = action
+            self.featureId = featureId
+            self.rationale = rationale
+            self.severity = severity
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case featureId = "FeatureId"
+            case rationale = "Rationale"
+            case severity = "Severity"
+            case status = "Status"
+        }
+    }
+
+    public struct FeatureRecommendations: AWSDecodableShape {
+        /// The recommended features, in ranked order. The list has at most one entry for each feature and up to 5 entries.
+        public let recommendations: [FeatureRecommendation]
+
+        @inlinable
+        public init(recommendations: [FeatureRecommendation]) {
+            self.recommendations = recommendations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recommendations = "Recommendations"
+        }
+    }
+
     public struct Filter: AWSEncodableShape {
         /// For ListEntities, the supported value for this is an EntityId. For ListChangeSets, the supported values are as follows:
         public let name: String?
@@ -2031,6 +2587,24 @@ extension MarketplaceCatalog {
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
             case valueList = "ValueList"
+        }
+    }
+
+    public struct FollowUpQuestion: AWSDecodableShape {
+        /// Why the question is asked.
+        public let justification: String
+        /// The question to answer.
+        public let question: String
+
+        @inlinable
+        public init(justification: String, question: String) {
+            self.justification = justification
+            self.question = question
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case justification = "Justification"
+            case question = "Question"
         }
     }
 
@@ -2079,7 +2653,7 @@ extension MarketplaceCatalog {
         public let catalog: String
         /// Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.
         public let frameworkFilters: FrameworkFilters?
-        /// The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity.
+        /// The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity. Required when you use EntityIds in AssessmentTargetFilter.
         public let frameworkId: String?
         /// Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.
         public let maxResults: Int?
@@ -2100,7 +2674,7 @@ extension MarketplaceCatalog {
             try self.assessmentTargetFilter?.validate(name: "\(name).assessmentTargetFilter")
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.frameworkFilters?.validate(name: "\(name).frameworkFilters")
             try self.validate(self.frameworkId, name: "frameworkId", parent: name, max: 255)
             try self.validate(self.frameworkId, name: "frameworkId", parent: name, min: 1)
@@ -2164,7 +2738,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.filterList?.forEach {
                 try $0.validate(name: "\(name).filterList[]")
             }
@@ -2208,7 +2782,7 @@ extension MarketplaceCatalog {
     public struct ListEntitiesRequest: AWSEncodableShape {
         /// The catalog related to the request. Fixed value: AWSMarketplace
         public let catalog: String
-        /// The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution.
+        /// The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution, SubsidiaryAuthorization.
         public let entityType: String
         /// A Union object containing filter shapes for all EntityTypes. Each EntityTypeFilter shape will have filters applicable for that EntityType that can be used to search or filter entities.
         public let entityTypeFilters: EntityTypeFilters?
@@ -2241,7 +2815,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.validate(self.entityType, name: "entityType", parent: name, max: 255)
             try self.validate(self.entityType, name: "entityType", parent: name, min: 1)
             try self.validate(self.entityType, name: "entityType", parent: name, pattern: "^[a-zA-Z]+$")
@@ -2325,6 +2899,128 @@ extension MarketplaceCatalog {
         private enum CodingKeys: String, CodingKey {
             case resourceArn = "ResourceArn"
             case tags = "Tags"
+        }
+    }
+
+    public struct ListingCaseStudy: AWSDecodableShape {
+        /// The ID of the case study entity. Identify a case study by this ID and not by Title, which you can edit.
+        public let id: String
+        /// Why this case study was selected.
+        public let rationale: String
+        /// The title of the case study.
+        public let title: String
+
+        @inlinable
+        public init(id: String, rationale: String, title: String) {
+            self.id = id
+            self.rationale = rationale
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case rationale = "Rationale"
+            case title = "Title"
+        }
+    }
+
+    public struct ListingFinding: AWSDecodableShape {
+        /// What you should do to meet the criterion.
+        public let action: String
+        /// What the criterion asks for. The text is the same for every listing. The reasoning for a specific listing is in the rationale of the alternatives.
+        public let description: String
+        /// How much the criterion blocks the listing. It is set on every row. For a row with a status of PASS, it is the weight of a criterion that is already met. Valid values are BLOCKING and ADVISORY.
+        public let severity: RecommendationSeverity
+        /// The result for the criterion. Valid values are:    PASS - The criterion is met and no action is needed.    FAIL - The criterion isn't met or wasn't scored.   This value is different from the status of the content recommendation.
+        public let status: ListingFindingStatus
+
+        @inlinable
+        public init(action: String, description: String, severity: RecommendationSeverity, status: ListingFindingStatus) {
+            self.action = action
+            self.description = description
+            self.severity = severity
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case description = "Description"
+            case severity = "Severity"
+            case status = "Status"
+        }
+    }
+
+    public struct ListingQualitySummary: AWSDecodableShape {
+        /// The revision of the entity that the tier was evaluated against. To check whether the tier is out of date, compare this value with the current revision of the entity.
+        public let entityRevision: String?
+        /// The quality tier of the listing. Valid values are NEEDS_IMPROVEMENT, BASIC, STRONG, and EXCELLENT.
+        public let tier: ListingQualityTier
+
+        @inlinable
+        public init(entityRevision: String? = nil, tier: ListingQualityTier) {
+            self.entityRevision = entityRevision
+            self.tier = tier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entityRevision = "EntityRevision"
+            case tier = "Tier"
+        }
+    }
+
+    public struct ListingRecommendationsSummary: AWSDecodableShape {
+        /// The revision of the entity that the recommendations were generated against. To check whether the recommendations are out of date, compare this value with the current revision of the entity.
+        public let entityRevision: String?
+        /// The quality tier of the listing. Valid values are NEEDS_IMPROVEMENT, BASIC, STRONG, and EXCELLENT.
+        public let tier: ListingQualityTier
+
+        @inlinable
+        public init(entityRevision: String? = nil, tier: ListingQualityTier) {
+            self.entityRevision = entityRevision
+            self.tier = tier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entityRevision = "EntityRevision"
+            case tier = "Tier"
+        }
+    }
+
+    public struct ListingUseCase: AWSDecodableShape {
+        /// The group of the use case in the taxonomy.
+        public let group: String
+        /// The unique identifier of the use case.
+        public let id: String
+        /// The name of the use case.
+        public let name: String
+        /// The rank of the use case. A rank of 1 is the strongest match. Valid values range from 1 to 5.
+        public let rank: Int
+        /// Why this use case is recommended.
+        public let rationale: String
+        /// The subgroup of the use case in the taxonomy.
+        public let subgroup: String
+        /// How the solution serves the use case.
+        public let useCaseDetails: String?
+
+        @inlinable
+        public init(group: String, id: String, name: String, rank: Int, rationale: String, subgroup: String, useCaseDetails: String? = nil) {
+            self.group = group
+            self.id = id
+            self.name = name
+            self.rank = rank
+            self.rationale = rationale
+            self.subgroup = subgroup
+            self.useCaseDetails = useCaseDetails
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case group = "Group"
+            case id = "Id"
+            case name = "Name"
+            case rank = "Rank"
+            case rationale = "Rationale"
+            case subgroup = "Subgroup"
+            case useCaseDetails = "UseCaseDetails"
         }
     }
 
@@ -2647,6 +3343,8 @@ extension MarketplaceCatalog {
         public let resaleAuthorizationId: OfferResaleAuthorizationIdFilter?
         /// Allows filtering on the State of an offer.
         public let state: OfferStateFilter?
+        /// A filter that matches offers by the ID of the subsidiary authorization that they were created from.  Not all offers have a SubsidiaryAuthorizationId.
+        public let subsidiaryAuthorizationId: OfferSubsidiaryAuthorizationIdFilter?
         /// Allows filtering on the TargetAgreementId of an offer.
         public let targetAgreementId: OfferTargetAgreementIdFilter?
         /// Allows filtering on the TargetAgreementIntent of an offer.
@@ -2655,7 +3353,7 @@ extension MarketplaceCatalog {
         public let targeting: OfferTargetingFilter?
 
         @inlinable
-        public init(availabilityEndDate: OfferAvailabilityEndDateFilter? = nil, buyerAccounts: OfferBuyerAccountsFilter? = nil, createdBySource: OfferCreatedBySourceFilter? = nil, entityId: OfferEntityIdFilter? = nil, lastModifiedDate: OfferLastModifiedDateFilter? = nil, name: OfferNameFilter? = nil, offerSetId: OfferSetIdFilter? = nil, productId: OfferProductIdFilter? = nil, releaseDate: OfferReleaseDateFilter? = nil, resaleAuthorizationId: OfferResaleAuthorizationIdFilter? = nil, state: OfferStateFilter? = nil, targetAgreementId: OfferTargetAgreementIdFilter? = nil, targetAgreementIntent: OfferTargetAgreementIntentFilter? = nil, targeting: OfferTargetingFilter? = nil) {
+        public init(availabilityEndDate: OfferAvailabilityEndDateFilter? = nil, buyerAccounts: OfferBuyerAccountsFilter? = nil, createdBySource: OfferCreatedBySourceFilter? = nil, entityId: OfferEntityIdFilter? = nil, lastModifiedDate: OfferLastModifiedDateFilter? = nil, name: OfferNameFilter? = nil, offerSetId: OfferSetIdFilter? = nil, productId: OfferProductIdFilter? = nil, releaseDate: OfferReleaseDateFilter? = nil, resaleAuthorizationId: OfferResaleAuthorizationIdFilter? = nil, state: OfferStateFilter? = nil, subsidiaryAuthorizationId: OfferSubsidiaryAuthorizationIdFilter? = nil, targetAgreementId: OfferTargetAgreementIdFilter? = nil, targetAgreementIntent: OfferTargetAgreementIntentFilter? = nil, targeting: OfferTargetingFilter? = nil) {
             self.availabilityEndDate = availabilityEndDate
             self.buyerAccounts = buyerAccounts
             self.createdBySource = createdBySource
@@ -2667,6 +3365,7 @@ extension MarketplaceCatalog {
             self.releaseDate = releaseDate
             self.resaleAuthorizationId = resaleAuthorizationId
             self.state = state
+            self.subsidiaryAuthorizationId = subsidiaryAuthorizationId
             self.targetAgreementId = targetAgreementId
             self.targetAgreementIntent = targetAgreementIntent
             self.targeting = targeting
@@ -2684,6 +3383,7 @@ extension MarketplaceCatalog {
             try self.releaseDate?.validate(name: "\(name).releaseDate")
             try self.resaleAuthorizationId?.validate(name: "\(name).resaleAuthorizationId")
             try self.state?.validate(name: "\(name).state")
+            try self.subsidiaryAuthorizationId?.validate(name: "\(name).subsidiaryAuthorizationId")
             try self.targetAgreementId?.validate(name: "\(name).targetAgreementId")
             try self.targetAgreementIntent?.validate(name: "\(name).targetAgreementIntent")
             try self.targeting?.validate(name: "\(name).targeting")
@@ -2701,6 +3401,7 @@ extension MarketplaceCatalog {
             case releaseDate = "ReleaseDate"
             case resaleAuthorizationId = "ResaleAuthorizationId"
             case state = "State"
+            case subsidiaryAuthorizationId = "SubsidiaryAuthorizationId"
             case targetAgreementId = "TargetAgreementId"
             case targetAgreementIntent = "TargetAgreementIntent"
             case targeting = "Targeting"
@@ -3238,6 +3939,30 @@ extension MarketplaceCatalog {
         }
     }
 
+    public struct OfferSubsidiaryAuthorizationIdFilter: AWSEncodableShape {
+        /// A list of subsidiary authorization IDs to filter offers by. You can include up to 10 subsidiary authorization IDs in this list.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 22)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^subauthz-[a-zA-Z0-9]{13}$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
     public struct OfferSummary: AWSDecodableShape {
         /// The availability end date of the offer.
         public let availabilityEndDate: String?
@@ -3257,6 +3982,8 @@ extension MarketplaceCatalog {
         public let resaleAuthorizationId: String?
         /// The status of the offer.
         public let state: OfferStateString?
+        /// The ID of the subsidiary authorization that the offer was created from. The ID begins with subauthz- followed by 13 alphanumeric characters.
+        public let subsidiaryAuthorizationId: String?
         /// The target agreement ID of the offer.
         public let targetAgreementId: String?
         /// The target agreement intent of the offer.
@@ -3265,7 +3992,7 @@ extension MarketplaceCatalog {
         public let targeting: [OfferTargetingString]?
 
         @inlinable
-        public init(availabilityEndDate: String? = nil, buyerAccounts: [String]? = nil, createdBySource: OfferCreatedBySourceString? = nil, name: String? = nil, offerSetId: String? = nil, productId: String? = nil, releaseDate: String? = nil, resaleAuthorizationId: String? = nil, state: OfferStateString? = nil, targetAgreementId: String? = nil, targetAgreementIntent: OfferTargetAgreementIntentString? = nil, targeting: [OfferTargetingString]? = nil) {
+        public init(availabilityEndDate: String? = nil, buyerAccounts: [String]? = nil, createdBySource: OfferCreatedBySourceString? = nil, name: String? = nil, offerSetId: String? = nil, productId: String? = nil, releaseDate: String? = nil, resaleAuthorizationId: String? = nil, state: OfferStateString? = nil, subsidiaryAuthorizationId: String? = nil, targetAgreementId: String? = nil, targetAgreementIntent: OfferTargetAgreementIntentString? = nil, targeting: [OfferTargetingString]? = nil) {
             self.availabilityEndDate = availabilityEndDate
             self.buyerAccounts = buyerAccounts
             self.createdBySource = createdBySource
@@ -3275,6 +4002,7 @@ extension MarketplaceCatalog {
             self.releaseDate = releaseDate
             self.resaleAuthorizationId = resaleAuthorizationId
             self.state = state
+            self.subsidiaryAuthorizationId = subsidiaryAuthorizationId
             self.targetAgreementId = targetAgreementId
             self.targetAgreementIntent = targetAgreementIntent
             self.targeting = targeting
@@ -3290,6 +4018,7 @@ extension MarketplaceCatalog {
             case releaseDate = "ReleaseDate"
             case resaleAuthorizationId = "ResaleAuthorizationId"
             case state = "State"
+            case subsidiaryAuthorizationId = "SubsidiaryAuthorizationId"
             case targetAgreementId = "TargetAgreementId"
             case targetAgreementIntent = "TargetAgreementIntent"
             case targeting = "Targeting"
@@ -3358,6 +4087,52 @@ extension MarketplaceCatalog {
         }
     }
 
+    public struct ProductContentRecommendations: AWSDecodableShape {
+        /// The recommendation for the additional resources. Each alternative has up to 3 resources.
+        public let additionalResources: ContentRecommendation?
+        /// The recommendation for the categories.
+        public let categories: ContentRecommendation?
+        /// The sources that the recommendations are based on. You can have up to 5 sources. The list is empty if there are none.
+        public let citations: [RecommendationCitation]
+        /// The recommendation for the highlights.
+        public let highlights: ContentRecommendation?
+        /// The recommendation for the long description.
+        public let longDescription: ContentRecommendation?
+        /// The recommendation for the product title.
+        public let productTitle: ContentRecommendation?
+        /// The recommendation for the search keywords.
+        public let searchKeywords: ContentRecommendation?
+        /// The recommendation for the short description.
+        public let shortDescription: ContentRecommendation?
+        /// The recommendation for the support description.
+        public let supportDescription: ContentRecommendation?
+
+        @inlinable
+        public init(additionalResources: ContentRecommendation? = nil, categories: ContentRecommendation? = nil, citations: [RecommendationCitation], highlights: ContentRecommendation? = nil, longDescription: ContentRecommendation? = nil, productTitle: ContentRecommendation? = nil, searchKeywords: ContentRecommendation? = nil, shortDescription: ContentRecommendation? = nil, supportDescription: ContentRecommendation? = nil) {
+            self.additionalResources = additionalResources
+            self.categories = categories
+            self.citations = citations
+            self.highlights = highlights
+            self.longDescription = longDescription
+            self.productTitle = productTitle
+            self.searchKeywords = searchKeywords
+            self.shortDescription = shortDescription
+            self.supportDescription = supportDescription
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalResources = "AdditionalResources"
+            case categories = "Categories"
+            case citations = "Citations"
+            case highlights = "Highlights"
+            case longDescription = "LongDescription"
+            case productTitle = "ProductTitle"
+            case searchKeywords = "SearchKeywords"
+            case shortDescription = "ShortDescription"
+            case supportDescription = "SupportDescription"
+        }
+    }
+
     public struct PutResourcePolicyRequest: AWSEncodableShape {
         /// The policy document to set; formatted in JSON.
         public let policy: String
@@ -3387,6 +4162,20 @@ extension MarketplaceCatalog {
 
     public struct PutResourcePolicyResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct RecommendationCitation: AWSDecodableShape {
+        /// The HTTPS URL of the source.
+        public let url: String
+
+        @inlinable
+        public init(url: String) {
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case url = "Url"
+        }
     }
 
     public struct ResaleAuthorizationAvailabilityEndDateFilter: AWSEncodableShape {
@@ -4262,6 +5051,48 @@ extension MarketplaceCatalog {
         }
     }
 
+    public struct SolutionContentRecommendations: AWSDecodableShape {
+        /// The recommendation for the additional resources. Each alternative has up to 8 resources.
+        public let additionalResources: ContentRecommendation?
+        /// The recommendation for the case studies of the solution. Each alternative has up to 20 case studies.
+        public let caseStudies: ContentRecommendation?
+        /// The sources that the recommendations are based on. You can have up to 5 sources. The list is empty if there are none.
+        public let citations: [RecommendationCitation]
+        /// The recommendation for the integration details of the solution.
+        public let integrationDetails: ContentRecommendation?
+        /// The recommendation for the long description of the solution.
+        public let longDescription: ContentRecommendation?
+        /// The recommendation for the value proposition of the solution.
+        public let shortDescription: ContentRecommendation?
+        /// The recommendation for the external title of the solution.
+        public let title: ContentRecommendation?
+        /// The recommendation for the use cases of the solution.
+        public let useCases: ContentRecommendation?
+
+        @inlinable
+        public init(additionalResources: ContentRecommendation? = nil, caseStudies: ContentRecommendation? = nil, citations: [RecommendationCitation], integrationDetails: ContentRecommendation? = nil, longDescription: ContentRecommendation? = nil, shortDescription: ContentRecommendation? = nil, title: ContentRecommendation? = nil, useCases: ContentRecommendation? = nil) {
+            self.additionalResources = additionalResources
+            self.caseStudies = caseStudies
+            self.citations = citations
+            self.integrationDetails = integrationDetails
+            self.longDescription = longDescription
+            self.shortDescription = shortDescription
+            self.title = title
+            self.useCases = useCases
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalResources = "AdditionalResources"
+            case caseStudies = "CaseStudies"
+            case citations = "Citations"
+            case integrationDetails = "IntegrationDetails"
+            case longDescription = "LongDescription"
+            case shortDescription = "ShortDescription"
+            case title = "Title"
+            case useCases = "UseCases"
+        }
+    }
+
     public struct Sort: AWSEncodableShape {
         /// For ListEntities, supported attributes include LastModifiedDate (default) and EntityId. In addition to LastModifiedDate and EntityId, each EntityType might support additional fields. For ListChangeSets, supported attributes include StartTime and EndTime.
         public let sortBy: String?
@@ -4283,6 +5114,83 @@ extension MarketplaceCatalog {
         private enum CodingKeys: String, CodingKey {
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct StartAssessmentRequest: AWSEncodableShape {
+        /// The catalog related to the request. Fixed value: AWSMarketplace
+        public let catalog: String
+        /// A unique token to identify the request to ensure idempotency.
+        public let clientToken: String?
+        /// The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls.
+        public let controls: [ControlInput]?
+        /// The unique ID of the product entity to assess.
+        public let entityId: String
+        /// The unique identifier of the framework that defines the controls to run.
+        public let frameworkId: String
+        /// A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = StartAssessmentRequest.idempotencyToken(), controls: [ControlInput]? = nil, entityId: String, frameworkId: String, tags: [String: String]? = nil) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.controls = controls
+            self.entityId = entityId
+            self.frameworkId = frameworkId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.controls?.forEach {
+                try $0.validate(name: "\(name).controls[]")
+            }
+            try self.validate(self.controls, name: "controls", parent: name, max: 100)
+            try self.validate(self.controls, name: "controls", parent: name, min: 1)
+            try self.validate(self.entityId, name: "entityId", parent: name, max: 255)
+            try self.validate(self.entityId, name: "entityId", parent: name, min: 1)
+            try self.validate(self.entityId, name: "entityId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.frameworkId, name: "frameworkId", parent: name, max: 255)
+            try self.validate(self.frameworkId, name: "frameworkId", parent: name, min: 1)
+            try self.validate(self.frameworkId, name: "frameworkId", parent: name, pattern: "^[\\w\\-@]+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case controls = "Controls"
+            case entityId = "EntityId"
+            case frameworkId = "FrameworkId"
+            case tags = "Tags"
+        }
+    }
+
+    public struct StartAssessmentResponse: AWSDecodableShape {
+        /// The unique ID of the assessment that was started.
+        public let assessmentId: String?
+
+        @inlinable
+        public init(assessmentId: String? = nil) {
+            self.assessmentId = assessmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentId = "AssessmentId"
         }
     }
 
@@ -4313,7 +5221,7 @@ extension MarketplaceCatalog {
         public func validate(name: String) throws {
             try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
             try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
-            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^(?![.-])(?!.*[.-]{2})(?![0-9]+\\.[0-9.]+$)[a-zA-Z0-9.-]{1,47}(?<![.-])$")
             try self.changeSet.forEach {
                 try $0.validate(name: "\(name).changeSet[]")
             }
@@ -4357,6 +5265,354 @@ extension MarketplaceCatalog {
         private enum CodingKeys: String, CodingKey {
             case changeSetArn = "ChangeSetArn"
             case changeSetId = "ChangeSetId"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationCreatedDateFilter: AWSEncodableShape {
+        /// A date range to filter by. The operation returns subsidiary authorizations with creation dates that fall within this range.
+        public let dateRange: SubsidiaryAuthorizationCreatedDateFilterDateRange?
+
+        @inlinable
+        public init(dateRange: SubsidiaryAuthorizationCreatedDateFilterDateRange? = nil) {
+            self.dateRange = dateRange
+        }
+
+        public func validate(name: String) throws {
+            try self.dateRange?.validate(name: "\(name).dateRange")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateRange = "DateRange"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationCreatedDateFilterDateRange: AWSEncodableShape {
+        /// The start date (inclusive) of the date range. The operation returns subsidiary authorizations created on or after this date.
+        public let afterValue: String?
+        /// The end date (inclusive) of the date range. The operation returns subsidiary authorizations created on or before this date.
+        public let beforeValue: String?
+
+        @inlinable
+        public init(afterValue: String? = nil, beforeValue: String? = nil) {
+            self.afterValue = afterValue
+            self.beforeValue = beforeValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.afterValue, name: "afterValue", parent: name, max: 20)
+            try self.validate(self.afterValue, name: "afterValue", parent: name, min: 20)
+            try self.validate(self.afterValue, name: "afterValue", parent: name, pattern: "^([\\d]{4})\\-(1[0-2]|0[1-9])\\-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$")
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, max: 20)
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, min: 20)
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, pattern: "^([\\d]{4})\\-(1[0-2]|0[1-9])\\-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case afterValue = "AfterValue"
+            case beforeValue = "BeforeValue"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationEntityIdFilter: AWSEncodableShape {
+        /// A list of entity IDs to filter by. The operation returns subsidiary authorizations with an entity ID that matches any value in this list. You can include up to 10 entity IDs in this list.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^[a-zA-Z0-9][.a-zA-Z0-9/-]+[a-zA-Z0-9]$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationFilters: AWSEncodableShape {
+        /// A filter that matches subsidiary authorizations by creation date.
+        public let createdDate: SubsidiaryAuthorizationCreatedDateFilter?
+        /// A filter that matches subsidiary authorizations by entity ID.
+        public let entityId: SubsidiaryAuthorizationEntityIdFilter?
+        /// A filter that matches subsidiary authorizations by last modified date.
+        public let lastModifiedDate: SubsidiaryAuthorizationLastModifiedDateFilter?
+        /// A filter that matches subsidiary authorizations by name.
+        public let name: SubsidiaryAuthorizationNameFilter?
+        /// A filter that matches subsidiary authorizations by the ID of the authorized resource.
+        public let resourceId: SubsidiaryAuthorizationResourceIdFilter?
+        /// A filter that matches subsidiary authorizations by the name of the authorized resource.
+        public let resourceName: SubsidiaryAuthorizationResourceNameFilter?
+        /// A filter that matches subsidiary authorizations by status.
+        public let status: SubsidiaryAuthorizationStatusFilter?
+        /// A filter that matches subsidiary authorizations by the AWS account ID of the subsidiary account.
+        public let subsidiaryAccountId: SubsidiaryAuthorizationSubsidiaryAccountIdFilter?
+
+        @inlinable
+        public init(createdDate: SubsidiaryAuthorizationCreatedDateFilter? = nil, entityId: SubsidiaryAuthorizationEntityIdFilter? = nil, lastModifiedDate: SubsidiaryAuthorizationLastModifiedDateFilter? = nil, name: SubsidiaryAuthorizationNameFilter? = nil, resourceId: SubsidiaryAuthorizationResourceIdFilter? = nil, resourceName: SubsidiaryAuthorizationResourceNameFilter? = nil, status: SubsidiaryAuthorizationStatusFilter? = nil, subsidiaryAccountId: SubsidiaryAuthorizationSubsidiaryAccountIdFilter? = nil) {
+            self.createdDate = createdDate
+            self.entityId = entityId
+            self.lastModifiedDate = lastModifiedDate
+            self.name = name
+            self.resourceId = resourceId
+            self.resourceName = resourceName
+            self.status = status
+            self.subsidiaryAccountId = subsidiaryAccountId
+        }
+
+        public func validate(name: String) throws {
+            try self.createdDate?.validate(name: "\(name).createdDate")
+            try self.entityId?.validate(name: "\(name).entityId")
+            try self.lastModifiedDate?.validate(name: "\(name).lastModifiedDate")
+            try self.name?.validate(name: "\(name).name")
+            try self.resourceId?.validate(name: "\(name).resourceId")
+            try self.resourceName?.validate(name: "\(name).resourceName")
+            try self.status?.validate(name: "\(name).status")
+            try self.subsidiaryAccountId?.validate(name: "\(name).subsidiaryAccountId")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdDate = "CreatedDate"
+            case entityId = "EntityId"
+            case lastModifiedDate = "LastModifiedDate"
+            case name = "Name"
+            case resourceId = "ResourceId"
+            case resourceName = "ResourceName"
+            case status = "Status"
+            case subsidiaryAccountId = "SubsidiaryAccountId"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationLastModifiedDateFilter: AWSEncodableShape {
+        /// A date range to filter by. The operation returns subsidiary authorizations with last modified dates that fall within this range.
+        public let dateRange: SubsidiaryAuthorizationLastModifiedDateFilterDateRange?
+
+        @inlinable
+        public init(dateRange: SubsidiaryAuthorizationLastModifiedDateFilterDateRange? = nil) {
+            self.dateRange = dateRange
+        }
+
+        public func validate(name: String) throws {
+            try self.dateRange?.validate(name: "\(name).dateRange")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateRange = "DateRange"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationLastModifiedDateFilterDateRange: AWSEncodableShape {
+        /// The start date (inclusive) of the date range. The operation returns subsidiary authorizations last modified on or after this date.
+        public let afterValue: String?
+        /// The end date (inclusive) of the date range. The operation returns subsidiary authorizations last modified on or before this date.
+        public let beforeValue: String?
+
+        @inlinable
+        public init(afterValue: String? = nil, beforeValue: String? = nil) {
+            self.afterValue = afterValue
+            self.beforeValue = beforeValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.afterValue, name: "afterValue", parent: name, max: 20)
+            try self.validate(self.afterValue, name: "afterValue", parent: name, min: 20)
+            try self.validate(self.afterValue, name: "afterValue", parent: name, pattern: "^([\\d]{4})\\-(1[0-2]|0[1-9])\\-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$")
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, max: 20)
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, min: 20)
+            try self.validate(self.beforeValue, name: "beforeValue", parent: name, pattern: "^([\\d]{4})\\-(1[0-2]|0[1-9])\\-(3[01]|0[1-9]|[12][\\d])T(2[0-3]|[01][\\d]):([0-5][\\d]):([0-5][\\d])Z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case afterValue = "AfterValue"
+            case beforeValue = "BeforeValue"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationNameFilter: AWSEncodableShape {
+        /// A list of names to filter by. The operation returns subsidiary authorizations with a name that matches any value in this list. You can include up to 10 names in this list.
+        public let valueList: [String]?
+        /// A partial name to filter by. The operation returns subsidiary authorizations whose name contains this value. The value must be at least 3 characters.
+        public let wildCardValue: String?
+
+        @inlinable
+        public init(valueList: [String]? = nil, wildCardValue: String? = nil) {
+            self.valueList = valueList
+            self.wildCardValue = wildCardValue
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^(.)+$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, max: 255)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, min: 3)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, pattern: "^(.)+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+            case wildCardValue = "WildCardValue"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationResourceIdFilter: AWSEncodableShape {
+        /// A list of resource IDs to filter by. The operation returns subsidiary authorizations for resources with an ID that matches any value in this list. You can include up to 10 resource IDs in this list.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^(.)+$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationResourceNameFilter: AWSEncodableShape {
+        /// A list of resource names to filter by. The operation returns subsidiary authorizations for resources with a name that matches any value in this list. You can include up to 10 resource names in this list.
+        public let valueList: [String]?
+        /// A partial resource name to filter by. The operation returns subsidiary authorizations for resources whose name contains this value. The value must be at least 3 characters.
+        public let wildCardValue: String?
+
+        @inlinable
+        public init(valueList: [String]? = nil, wildCardValue: String? = nil) {
+            self.valueList = valueList
+            self.wildCardValue = wildCardValue
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 255)
+                try validate($0, name: "valueList[]", parent: name, min: 1)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^(.)+$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, max: 255)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, min: 3)
+            try self.validate(self.wildCardValue, name: "wildCardValue", parent: name, pattern: "^(.)+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+            case wildCardValue = "WildCardValue"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationSort: AWSEncodableShape {
+        /// The field to sort subsidiary authorizations by. Valid values are EntityId, Status, ResourceId, SubsidiaryAccountId, CreatedDate, and LastModifiedDate.
+        public let sortBy: SubsidiaryAuthorizationSortBy?
+        /// The sorting order. Can be ASCENDING or DESCENDING. The default value is DESCENDING.
+        public let sortOrder: SortOrder?
+
+        @inlinable
+        public init(sortBy: SubsidiaryAuthorizationSortBy? = nil, sortOrder: SortOrder? = nil) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationStatusFilter: AWSEncodableShape {
+        /// A list of statuses to filter by. The operation returns subsidiary authorizations with a status that matches a value in this list. Valid values are:    Draft - The subsidiary authorization was created but not yet released. The subsidiary account can't see it.    Active - The subsidiary account can use the subsidiary authorization to create offers for the authorized product.    Restricted - The subsidiary authorization was discarded while in Draft or revoked while Active. It can't be used to create new offers. This status is final.
+        public let valueList: [SubsidiaryAuthorizationStatusString]?
+
+        @inlinable
+        public init(valueList: [SubsidiaryAuthorizationStatusString]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationSubsidiaryAccountIdFilter: AWSEncodableShape {
+        /// A list of AWS account IDs to filter by. The operation returns subsidiary authorizations whose subsidiary account ID matches any value in this list. You can include up to 10 account IDs in this list.
+        public let valueList: [String]?
+
+        @inlinable
+        public init(valueList: [String]? = nil) {
+            self.valueList = valueList
+        }
+
+        public func validate(name: String) throws {
+            try self.valueList?.forEach {
+                try validate($0, name: "valueList[]", parent: name, max: 12)
+                try validate($0, name: "valueList[]", parent: name, min: 12)
+                try validate($0, name: "valueList[]", parent: name, pattern: "^[0-9]{12}$")
+            }
+            try self.validate(self.valueList, name: "valueList", parent: name, max: 10)
+            try self.validate(self.valueList, name: "valueList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case valueList = "ValueList"
+        }
+    }
+
+    public struct SubsidiaryAuthorizationSummary: AWSDecodableShape {
+        /// The date the subsidiary authorization was created.
+        public let createdDate: String?
+        /// The name of the subsidiary authorization.
+        public let name: String?
+        /// The ID of the resource that the subsidiary authorization applies to. Currently, this is always a product ID, such as prod-example123.
+        public let resourceId: String?
+        /// The name of the resource that the subsidiary authorization applies to. Currently, this is always a product name.
+        public let resourceName: String?
+        /// The status of the subsidiary authorization. Valid values are:    Draft - The subsidiary authorization was created but not yet released. The subsidiary account can't see it.    Active - The subsidiary account can use the subsidiary authorization to create offers for the authorized product.    Restricted - The subsidiary authorization was discarded while in Draft or revoked while Active. It can't be used to create new offers. This status is final.
+        public let status: String?
+        /// The 12-digit AWS account ID of the subsidiary account.
+        public let subsidiaryAccountId: String?
+
+        @inlinable
+        public init(createdDate: String? = nil, name: String? = nil, resourceId: String? = nil, resourceName: String? = nil, status: String? = nil, subsidiaryAccountId: String? = nil) {
+            self.createdDate = createdDate
+            self.name = name
+            self.resourceId = resourceId
+            self.resourceName = resourceName
+            self.status = status
+            self.subsidiaryAccountId = subsidiaryAccountId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdDate = "CreatedDate"
+            case name = "Name"
+            case resourceId = "ResourceId"
+            case resourceName = "ResourceName"
+            case status = "Status"
+            case subsidiaryAccountId = "SubsidiaryAccountId"
         }
     }
 
@@ -4419,6 +5675,42 @@ extension MarketplaceCatalog {
         public init() {}
     }
 
+    public struct TextAlternative: AWSDecodableShape {
+        /// Why this alternative is recommended.
+        public let rationale: String
+        /// The proposed text. The limit of the field itself, such as 255 characters for a title, applies.
+        public let value: String
+
+        @inlinable
+        public init(rationale: String, value: String) {
+            self.rationale = rationale
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rationale = "Rationale"
+            case value = "Value"
+        }
+    }
+
+    public struct TextListAlternative: AWSDecodableShape {
+        /// Why this alternative is recommended.
+        public let rationale: String
+        /// The proposed list of text values. The list has 1–15 items.
+        public let value: [String]
+
+        @inlinable
+        public init(rationale: String, value: [String]) {
+            self.rationale = rationale
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rationale = "Rationale"
+            case value = "Value"
+        }
+    }
+
     public struct UntagResourceRequest: AWSEncodableShape {
         /// Required. The Amazon Resource Name (ARN) associated with the resource you want to remove the tag from.
         public let resourceArn: String
@@ -4454,7 +5746,25 @@ extension MarketplaceCatalog {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct UseCasesAlternative: AWSDecodableShape {
+        /// Why this alternative is recommended.
+        public let rationale: String
+        /// The proposed use cases, in ranked order.
+        public let value: [ListingUseCase]
+
+        @inlinable
+        public init(rationale: String, value: [ListingUseCase]) {
+            self.rationale = rationale
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rationale = "Rationale"
+            case value = "Value"
+        }
+    }
+
+    public struct ValidationException: AWSDecodableShape {
         /// A list of detailed entries describing the request fields that failed validation. Present when the failure can be attributed to one or more specific fields.
         public let validationExceptionFieldList: [ValidationExceptionField]?
 
@@ -4499,6 +5809,20 @@ extension MarketplaceCatalog {
             case field = "Field"
             case message = "Message"
             case reason = "Reason"
+        }
+    }
+
+    public struct ControlSummary: AWSDecodableShape {
+        /// The recommendations that a listing recommendations control produced for the listing.
+        public let listingRecommendations: ListingRecommendations?
+
+        @inlinable
+        public init(listingRecommendations: ListingRecommendations? = nil) {
+            self.listingRecommendations = listingRecommendations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case listingRecommendations = "ListingRecommendations"
         }
     }
 }

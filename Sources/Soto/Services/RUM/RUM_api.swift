@@ -643,6 +643,7 @@ public struct RUM: AWSService {
     ///   - batchId: A unique identifier for this batch of RUM event data.
     ///   - id: The ID of the app monitor that is sending this data.
     ///   - rumEvents: An array of structures that contain the telemetry event data.
+    ///   - sessionMetadata: A JSON serialization of attributes that apply to every event in this batch, such as the browser, device, and operating system of the end user. CloudWatch RUM merges these attributes into each event in the batch, so you send them once for the batch instead of once for each event. If an attribute appears both here and in an individual event's metadata, CloudWatch RUM uses the value in the event's metadata.
     ///   - userDetails: A structure that contains information about the user session that this batch of events was collected from.
     ///   - logger: Logger use during operation
     @inlinable
@@ -652,6 +653,7 @@ public struct RUM: AWSService {
         batchId: String,
         id: String,
         rumEvents: [RumEvent],
+        sessionMetadata: String? = nil,
         userDetails: UserDetails,
         logger: Logger = .current        
     ) async throws -> PutRumEventsResponse {
@@ -661,6 +663,7 @@ public struct RUM: AWSService {
             batchId: batchId, 
             id: id, 
             rumEvents: rumEvents, 
+            sessionMetadata: sessionMetadata, 
             userDetails: userDetails
         )
         return try await self.putRumEvents(input, logger: logger)

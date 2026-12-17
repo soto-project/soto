@@ -1162,7 +1162,7 @@ extension IoTDeviceAdvisor {
 /// Error enum for IoTDeviceAdvisor
 public struct IoTDeviceAdvisorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Sends a Conflict Exception.
         case conflictException = "ConflictException"
         /// Sends an Internal Failure exception.

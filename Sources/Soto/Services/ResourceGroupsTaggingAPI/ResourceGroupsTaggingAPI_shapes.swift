@@ -682,7 +682,7 @@ extension ResourceGroupsTaggingAPI {
 /// Error enum for ResourceGroupsTaggingAPI
 public struct ResourceGroupsTaggingAPIErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request failed because the target of the operation is currently being modified by a different request. Try again later.
         case concurrentModificationException = "ConcurrentModificationException"
         /// The request failed because performing the operation would violate a constraint. Some of the reasons in the following list might not apply to this specific operation.   You must meet the prerequisites for using tag policies. For information, see Prerequisites and permissions in the Tagging Amazon Web Services resources and Tag Editor user guide.    You must enable the tag policies service principal (tagpolicies.tag.amazonaws.com) to integrate with Organizations For information, see EnableAWSServiceAccess.   You must have a tag policy attached to the organization root, an OU, or an account.

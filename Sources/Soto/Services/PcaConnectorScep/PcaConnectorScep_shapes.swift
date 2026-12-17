@@ -162,7 +162,7 @@ extension PcaConnectorScep {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the Amazon Web Services resource.
         public let resourceId: String
         /// The resource type, which can be either Connector or Challenge.
@@ -728,7 +728,7 @@ extension PcaConnectorScep {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the Amazon Web Services resource.
         public let resourceId: String
         /// The resource type, which can be either Connector or Challenge.
@@ -746,7 +746,7 @@ extension PcaConnectorScep {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota identifier.
         public let quotaCode: String
         /// The resource type, which can be either Connector or Challenge.
@@ -814,7 +814,7 @@ extension PcaConnectorScep {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the validation error, if available. The service doesn't return a reason for every validation exception.
         public let reason: ValidationExceptionReason?
 

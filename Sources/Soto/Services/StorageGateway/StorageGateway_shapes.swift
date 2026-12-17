@@ -143,6 +143,9 @@ extension StorageGateway {
         @inlinable public static var invalidParameters: Self { .init(rawValue: "InvalidParameters") }
         @inlinable public static var invalidSchedule: Self { .init(rawValue: "InvalidSchedule") }
         @inlinable public static var joinDomainInProgress: Self { .init(rawValue: "JoinDomainInProgress") }
+        @inlinable public static var ldapsCertificateExpired: Self { .init(rawValue: "LdapsCertificateExpired") }
+        @inlinable public static var ldapsCertificateInvalid: Self { .init(rawValue: "LdapsCertificateInvalid") }
+        @inlinable public static var ldapsCertificateNotFound: Self { .init(rawValue: "LdapsCertificateNotFound") }
         @inlinable public static var localStorageLimitExceeded: Self { .init(rawValue: "LocalStorageLimitExceeded") }
         @inlinable public static var lunAlreadyAllocated: Self { .init(rawValue: "LunAlreadyAllocated ") }
         @inlinable public static var lunInvalid: Self { .init(rawValue: "LunInvalid") }
@@ -211,6 +214,16 @@ extension StorageGateway {
         @inlinable public static var other: Self { .init(rawValue: "OTHER") }
         @inlinable public static var snowball: Self { .init(rawValue: "SNOWBALL") }
         @inlinable public static var vmware: Self { .init(rawValue: "VMWARE") }
+    }
+
+    public struct LdapTransport: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var ldap: Self { .init(rawValue: "LDAP") }
+        @inlinable public static var ldaps: Self { .init(rawValue: "LDAPS") }
     }
 
     public struct ObjectACL: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1102,7 +1115,7 @@ extension StorageGateway {
         public let gatewayARN: String
         /// Set to true to use Amazon S3 server-side encryption with your own KMS key, or false to use a key managed by Amazon S3. Optional. Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional.
+        /// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional.
         public let kmsKey: String?
         /// The network interface of the gateway on which to expose the iSCSI target. Accepts IPv4 and IPv6 addresses. Use DescribeGatewayInformation to get a list of the network interfaces available on a gateway. Valid Values: A valid IP address.
         public let networkInterfaceId: String
@@ -1206,7 +1219,7 @@ extension StorageGateway {
         public let guessMIMETypeEnabled: Bool?
         /// Optional. Set to true to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or false to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the EncryptionType parameter instead.  We recommend using EncryptionType instead of KMSEncrypted to set the file share encryption method. You do not need to provide values for both parameters. If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if EncryptionType is SseS3, then KMSEncrypted must be false. If EncryptionType is SseKms or DsseKms, then KMSEncrypted must be true.  Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
+        /// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
         public let kmsKey: String?
         /// A custom ARN for the backend storage used for storing data for file shares. It includes a resource ARN with an optional prefix concatenation. The prefix must end with a forward slash (/).  You can specify LocationARN as a bucket ARN, access point ARN or access point alias, as shown in the following examples. Bucket ARN:  arn:aws:s3:::amzn-s3-demo-bucket/prefix/  Access point ARN:  arn:aws:s3:region:account-id:accesspoint/access-point-name/prefix/  If you specify an access point, the bucket policy must be configured to delegate access control to the access point. For information, see Delegating access control to access points in the Amazon S3 User Guide. Access point alias:  test-ap-ab123cdef4gehijklmn5opqrstuvuse1a-s3alias
         public let locationARN: String
@@ -1392,7 +1405,7 @@ extension StorageGateway {
         public let invalidUserList: [String]?
         /// Optional. Set to true to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or false to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the EncryptionType parameter instead.  We recommend using EncryptionType instead of KMSEncrypted to set the file share encryption method. You do not need to provide values for both parameters. If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if EncryptionType is SseS3, then KMSEncrypted must be false. If EncryptionType is SseKms or DsseKms, then KMSEncrypted must be true.  Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
+        /// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
         public let kmsKey: String?
         /// A custom ARN for the backend storage used for storing data for file shares. It includes a resource ARN with an optional prefix concatenation. The prefix must end with a forward slash (/).  You can specify LocationARN as a bucket ARN, access point ARN or access point alias, as shown in the following examples. Bucket ARN:  arn:aws:s3:::amzn-s3-demo-bucket/prefix/  Access point ARN:  arn:aws:s3:region:account-id:accesspoint/access-point-name/prefix/  If you specify an access point, the bucket policy must be configured to delegate access control to the access point. For information, see Delegating access control to access points in the Amazon S3 User Guide. Access point alias:  test-ap-ab123cdef4gehijklmn5opqrstuvuse1a-s3alias
         public let locationARN: String
@@ -1685,7 +1698,7 @@ extension StorageGateway {
         public let gatewayARN: String
         /// Set to true to use Amazon S3 server-side encryption with your own KMS key, or false to use a key managed by Amazon S3. Optional. Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional.
+        /// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional.
         public let kmsKey: String?
         /// The network interface of the gateway on which to expose the iSCSI target. Accepts IPv4 and IPv6 addresses. Use DescribeGatewayInformation to get a list of the network interfaces available on a gateway. Valid Values: A valid IP address.
         public let networkInterfaceId: String
@@ -1823,7 +1836,7 @@ extension StorageGateway {
         public let gatewayARN: String
         /// Set to true to use Amazon S3 server-side encryption with your own KMS key, or false to use a key managed by Amazon S3. Optional. Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional.
+        /// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional.
         public let kmsKey: String?
         /// The ID of the pool that you want to add your tape to for archiving. The tape in this pool is archived in the S3 storage class that is associated with the pool. When you use your backup application to eject the tape, the tape is archived directly into the storage class (S3 Glacier or S3 Deep Archive) that corresponds to the pool.
         public let poolId: String?
@@ -1897,7 +1910,7 @@ extension StorageGateway {
         public let gatewayARN: String
         /// Set to true to use Amazon S3 server-side encryption with your own KMS key, or false to use a key managed by Amazon S3. Optional. Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value can only be set when KMSEncrypted is true. Optional.
+        /// The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value can only be set when KMSEncrypted is true. Optional.
         public let kmsKey: String?
         /// The number of virtual tapes that you want to create.
         public let numTapesToCreate: Int
@@ -2949,18 +2962,21 @@ extension StorageGateway {
         public let gatewayARN: String?
         /// This value is true if a password for the guest user smbguest is set, otherwise false. Only supported for S3 File Gateways. Valid Values: true | false
         public let smbGuestPasswordSet: Bool?
+        /// The transport that is set for the gateway's communication with your Active Directory domain controllers, and details of the certificates in the certificate authority (CA) certificate bundle that the gateway stores for LDAPS. Only supported for Amazon S3 File Gateways.
+        public let smbLdapsSettings: SMBLdapsSettings?
         /// A list of Active Directory users and groups that have special permissions for SMB file shares on the gateway.
         public let smbLocalGroups: SMBLocalGroups?
         /// The type of security strategy that was specified for file gateway.    ClientSpecified: If you choose this option, requests are established based on what is negotiated by the client. This option is recommended when you want to maximize compatibility across different clients in your environment. Supported only for S3 File Gateway.    MandatorySigning: If you choose this option, File Gateway only allows connections from SMBv2 or SMBv3 clients that have signing turned on. This option works with SMB clients on Microsoft Windows Vista, Windows Server 2008, or later.     MandatoryEncryption: If you choose this option, File Gateway only allows connections from SMBv3 clients that have encryption turned on. Both 256-bit and 128-bit algorithms are allowed. This option is recommended for environments that handle sensitive data. It works with SMB clients on Microsoft Windows 8, Windows Server 2012, or later.    MandatoryEncryptionNoAes128: If you choose this option, File Gateway only allows connections from SMBv3 clients that use 256-bit AES encryption algorithms. 128-bit algorithms are not allowed. This option is recommended for environments that handle sensitive data. It works with SMB clients on Microsoft Windows 8, Windows Server 2012, or later.
         public let smbSecurityStrategy: SMBSecurityStrategy?
 
         @inlinable
-        public init(activeDirectoryStatus: ActiveDirectoryStatus? = nil, domainName: String? = nil, fileSharesVisible: Bool? = nil, gatewayARN: String? = nil, smbGuestPasswordSet: Bool? = nil, smbLocalGroups: SMBLocalGroups? = nil, smbSecurityStrategy: SMBSecurityStrategy? = nil) {
+        public init(activeDirectoryStatus: ActiveDirectoryStatus? = nil, domainName: String? = nil, fileSharesVisible: Bool? = nil, gatewayARN: String? = nil, smbGuestPasswordSet: Bool? = nil, smbLdapsSettings: SMBLdapsSettings? = nil, smbLocalGroups: SMBLocalGroups? = nil, smbSecurityStrategy: SMBSecurityStrategy? = nil) {
             self.activeDirectoryStatus = activeDirectoryStatus
             self.domainName = domainName
             self.fileSharesVisible = fileSharesVisible
             self.gatewayARN = gatewayARN
             self.smbGuestPasswordSet = smbGuestPasswordSet
+            self.smbLdapsSettings = smbLdapsSettings
             self.smbLocalGroups = smbLocalGroups
             self.smbSecurityStrategy = smbSecurityStrategy
         }
@@ -2971,6 +2987,7 @@ extension StorageGateway {
             case fileSharesVisible = "FileSharesVisible"
             case gatewayARN = "GatewayARN"
             case smbGuestPasswordSet = "SMBGuestPasswordSet"
+            case smbLdapsSettings = "SMBLdapsSettings"
             case smbLocalGroups = "SMBLocalGroups"
             case smbSecurityStrategy = "SMBSecurityStrategy"
         }
@@ -3762,7 +3779,7 @@ extension StorageGateway {
         }
     }
 
-    public struct InternalServerError: AWSErrorShape {
+    public struct InternalServerError: AWSDecodableShape {
         /// A StorageGatewayError that provides more information about the cause of the error.
         public let error: StorageGatewayError?
 
@@ -3776,7 +3793,7 @@ extension StorageGateway {
         }
     }
 
-    public struct InvalidGatewayRequestException: AWSErrorShape {
+    public struct InvalidGatewayRequestException: AWSDecodableShape {
         /// A StorageGatewayError that provides more detail about the cause of the error.
         public let error: StorageGatewayError?
 
@@ -5002,6 +5019,50 @@ extension StorageGateway {
         }
     }
 
+    public struct SMBLdapsCertificateInfo: AWSDecodableShape {
+        /// The common name (CN) of the certificate subject, or the full subject distinguished name if the subject has no CN.
+        public let commonName: String?
+        /// The date and time when the certificate expires.
+        public let expiresAt: Date?
+        /// The date and time when the gateway accepted the bundle that contains this certificate. All certificates in one bundle have the same value.
+        public let importedAt: Date?
+        /// The common name (CN) of the certificate issuer, or the full issuer distinguished name if the issuer has no CN.
+        public let issuer: String?
+
+        @inlinable
+        public init(commonName: String? = nil, expiresAt: Date? = nil, importedAt: Date? = nil, issuer: String? = nil) {
+            self.commonName = commonName
+            self.expiresAt = expiresAt
+            self.importedAt = importedAt
+            self.issuer = issuer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commonName = "CommonName"
+            case expiresAt = "ExpiresAt"
+            case importedAt = "ImportedAt"
+            case issuer = "Issuer"
+        }
+    }
+
+    public struct SMBLdapsSettings: AWSDecodableShape {
+        /// One entry for each certificate in the bundle that the gateway stores. This field is absent if the gateway has no stored bundle, or if DescribeSMBSettings can't reach the gateway. The certificate contents are never returned.
+        public let certificates: [SMBLdapsCertificateInfo]?
+        /// The transport set by your last successful UpdateSMBLdapsSettings call: LDAP or LDAPS. It's LDAP if you have never set the transport.
+        public let transport: LdapTransport?
+
+        @inlinable
+        public init(certificates: [SMBLdapsCertificateInfo]? = nil, transport: LdapTransport? = nil) {
+            self.certificates = certificates
+            self.transport = transport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificates = "Certificates"
+            case transport = "Transport"
+        }
+    }
+
     public struct SMBLocalGroups: AWSEncodableShape & AWSDecodableShape {
         /// A list of Active Directory users and groups that have local Gateway Admin permissions. Acceptable formats include: DOMAIN\User1, user1, DOMAIN\group1, and group1. Gateway Admins can use the Shared Folders Microsoft Management Console snap-in to force-close files that are open and locked.
         public let gatewayAdmins: [String]?
@@ -5024,7 +5085,7 @@ extension StorageGateway {
         }
     }
 
-    public struct ServiceUnavailableError: AWSErrorShape {
+    public struct ServiceUnavailableError: AWSDecodableShape {
         /// A StorageGatewayError that provides more information about the cause of the error.
         public let error: StorageGatewayError?
 
@@ -5203,11 +5264,11 @@ extension StorageGateway {
         public let inclusionFilters: [CacheReportFilter]?
         /// The ARN of the Amazon S3 bucket where you want to save the cache report.  We do not recommend saving the cache report to the same Amazon S3 bucket for which you are generating the report. This field does not accept access point ARNs.
         public let locationARN: String
-        /// The ARN of the IAM role used when saving the cache report to Amazon S3.
+        /// The ARN of the IAM role used when saving the cache report to Amazon S3.  The IAM role you specify must have the following permissions to write objects and stop multipart uploads to the report bucket:    s3:PutObject     s3:AbortMultipartUpload    The role must also allow the storagegateway.amazonaws.com service to assume the role using the sts:AssumeRole action.
         public let role: String
         /// A list of up to 50 key/value tags that you can assign to the cache report. Using tags can help you categorize your reports and more easily locate them in search results.
         public let tags: [Tag]?
-        /// The DNS name of the VPC endpoint associated with the Amazon S3 where you want to save the cache report. Optional.
+        /// The DNS name of the VPC endpoint associated with the Amazon S3 bucket where you want to save the cache report. Optional.  If your file share uses a VPC endpoint to connect to Amazon S3 for normal operations, we recommend using the same VPC in your StartCacheReport request. Cache report creation will fail if the gateway can't connect to the Amazon S3 bucket for any reason, including invalid VPC configuration.
         public let vpcEndpointDNSName: String?
 
         @inlinable
@@ -5898,32 +5959,43 @@ extension StorageGateway {
 
     public struct UpdateGatewaySoftwareNowInput: AWSEncodableShape {
         public let gatewayARN: String
+        /// The available software version that you want to update the gateway to.
+        public let targetSoftwareVersion: String?
 
         @inlinable
-        public init(gatewayARN: String) {
+        public init(gatewayARN: String, targetSoftwareVersion: String? = nil) {
             self.gatewayARN = gatewayARN
+            self.targetSoftwareVersion = targetSoftwareVersion
         }
 
         public func validate(name: String) throws {
             try self.validate(self.gatewayARN, name: "gatewayARN", parent: name, max: 500)
             try self.validate(self.gatewayARN, name: "gatewayARN", parent: name, min: 50)
+            try self.validate(self.targetSoftwareVersion, name: "targetSoftwareVersion", parent: name, max: 32)
+            try self.validate(self.targetSoftwareVersion, name: "targetSoftwareVersion", parent: name, min: 5)
+            try self.validate(self.targetSoftwareVersion, name: "targetSoftwareVersion", parent: name, pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case gatewayARN = "GatewayARN"
+            case targetSoftwareVersion = "TargetSoftwareVersion"
         }
     }
 
     public struct UpdateGatewaySoftwareNowOutput: AWSDecodableShape {
         public let gatewayARN: String?
+        /// The available software version that you want to update the gateway to.
+        public let targetSoftwareVersion: String?
 
         @inlinable
-        public init(gatewayARN: String? = nil) {
+        public init(gatewayARN: String? = nil, targetSoftwareVersion: String? = nil) {
             self.gatewayARN = gatewayARN
+            self.targetSoftwareVersion = targetSoftwareVersion
         }
 
         private enum CodingKeys: String, CodingKey {
             case gatewayARN = "GatewayARN"
+            case targetSoftwareVersion = "TargetSoftwareVersion"
         }
     }
 
@@ -6005,7 +6077,7 @@ extension StorageGateway {
         public let guessMIMETypeEnabled: Bool?
         /// Optional. Set to true to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or false to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the EncryptionType parameter instead.  We recommend using EncryptionType instead of KMSEncrypted to set the file share encryption method. You do not need to provide values for both parameters. If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if EncryptionType is SseS3, then KMSEncrypted must be false. If EncryptionType is SseKms or DsseKms, then KMSEncrypted must be true.  Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
+        /// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
         public let kmsKey: String?
         /// The default values for the file share. Optional.
         public let nfsFileShareDefaults: NFSFileShareDefaults?
@@ -6144,7 +6216,7 @@ extension StorageGateway {
         public let invalidUserList: [String]?
         /// Optional. Set to true to use Amazon S3 server-side encryption with your own KMS key (SSE-KMS), or false to use a key managed by Amazon S3 (SSE-S3). To use dual-layer encryption (DSSE-KMS), set the EncryptionType parameter instead.  We recommend using EncryptionType instead of KMSEncrypted to set the file share encryption method. You do not need to provide values for both parameters. If values for both parameters exist in the same request, then the specified encryption methods must not conflict. For example, if EncryptionType is SseS3, then KMSEncrypted must be false. If EncryptionType is SseKms or DsseKms, then KMSEncrypted must be true.  Valid Values: true | false
         public let kmsEncrypted: Bool?
-        /// Optional. The Amazon Resource Name (ARN) of a symmetric customer master key (CMK) used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric CMKs. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
+        /// Optional. The Amazon Resource Name (ARN) of a symmetric KMS key used for Amazon S3 server-side encryption. Storage Gateway does not support asymmetric KMS keys. This value must be set if KMSEncrypted is true, or if EncryptionType is SseKms or DsseKms.
         public let kmsKey: String?
         /// The notification policy of the file share. SettlingTimeInSeconds controls the number of seconds to wait after the last point in time a client wrote to a file before generating an ObjectUploaded notification. Because clients can make many small writes to files, it's best to set this parameter for as long as possible to avoid generating multiple notifications for the same file in a small time period.   SettlingTimeInSeconds has no effect on the timing of the object uploading to Amazon S3, only the timing of the notification. This setting is not meant to specify an exact time at which the notification will be sent. In some cases, the gateway might require more than the specified delay time to generate and send notifications.  The following example sets NotificationPolicy on with SettlingTimeInSeconds set to 60.  {\"Upload\": {\"SettlingTimeInSeconds\": 60}}  The following example sets NotificationPolicy off.  {}
         public let notificationPolicy: String?
@@ -6302,6 +6374,49 @@ extension StorageGateway {
     }
 
     public struct UpdateSMBFileShareVisibilityOutput: AWSDecodableShape {
+        public let gatewayARN: String?
+
+        @inlinable
+        public init(gatewayARN: String? = nil) {
+            self.gatewayARN = gatewayARN
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gatewayARN = "GatewayARN"
+        }
+    }
+
+    public struct UpdateSMBLdapsSettingsInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the gateway. Use the ListGateways operation to return a list of gateways for your account and Amazon Web Services Region.
+        public let gatewayARN: String
+        /// The CA certificates that the gateway trusts when it connects to your domain controllers over LDAPS. If you omit this parameter, the gateway keeps the bundle that it stores. Specify 1 to 10 X.509 certificates in one string of up to 32,768 characters, each as its own PEM certificate block starting on a new line. If the certificate bundle has more than 10 certificates, the request fails with LdapsCertificateInvalid. If you specify this parameter, it replaces the stored bundle. If you specify it with LDAP, the gateway validates and stores it for a later switch to LDAPS. You can't delete a stored bundle. The gateway ignores it while the transport is LDAP. Specify CA certificates, not a domain controller's own certificate, unless the domain controller uses a self-signed certificate. Don't include a private key.
+        public let ldapsCaCertificateBundle: String?
+        /// The transport that the gateway uses to communicate with your Active Directory domain controllers. This parameter has no default, so specify it in every call, including a call that only replaces the bundle. Valid values:    LDAP: The gateway uses LDAP on TCP and UDP port 389.    LDAPS: The gateway uses LDAP over TLS on TCP port 636 and validates the domain controller certificate against the CA certificates in the stored bundle and the domain controller's FQDN. A bundle must be included in the request or already stored on the gateway.
+        public let transport: LdapTransport
+
+        @inlinable
+        public init(gatewayARN: String, ldapsCaCertificateBundle: String? = nil, transport: LdapTransport) {
+            self.gatewayARN = gatewayARN
+            self.ldapsCaCertificateBundle = ldapsCaCertificateBundle
+            self.transport = transport
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.gatewayARN, name: "gatewayARN", parent: name, max: 500)
+            try self.validate(self.gatewayARN, name: "gatewayARN", parent: name, min: 50)
+            try self.validate(self.ldapsCaCertificateBundle, name: "ldapsCaCertificateBundle", parent: name, max: 32768)
+            try self.validate(self.ldapsCaCertificateBundle, name: "ldapsCaCertificateBundle", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gatewayARN = "GatewayARN"
+            case ldapsCaCertificateBundle = "LdapsCaCertificateBundle"
+            case transport = "Transport"
+        }
+    }
+
+    public struct UpdateSMBLdapsSettingsOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the gateway that you updated.
         public let gatewayARN: String?
 
         @inlinable

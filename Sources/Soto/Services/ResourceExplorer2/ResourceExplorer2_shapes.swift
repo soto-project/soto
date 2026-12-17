@@ -1368,7 +1368,7 @@ extension ResourceExplorer2 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The name of the service quota that was exceeded by the request.
         public let name: String
         /// The current value for the quota that the request tried to exceed.
@@ -1597,7 +1597,7 @@ extension ResourceExplorer2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// An array of the request fields that had validation errors.
         public let fieldList: [ValidationExceptionField]?
 

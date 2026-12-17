@@ -655,7 +655,7 @@ extension DataExchange {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier for the resource with the conflict.
         public let resourceId: String?
         /// The type of the resource with the conflict.
@@ -3476,7 +3476,7 @@ extension DataExchange {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier for the resource that couldn't be found.
         public let resourceId: String?
         /// The type of resource that couldn't be found.
@@ -4020,7 +4020,7 @@ extension DataExchange {
         public init() {}
     }
 
-    public struct ServiceLimitExceededException: AWSErrorShape {
+    public struct ServiceLimitExceededException: AWSDecodableShape {
         /// The name of the limit that was reached.
         public let limitName: LimitName?
         /// The value of the exceeded limit.
@@ -4491,7 +4491,7 @@ extension DataExchange {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The unique identifier for the resource that couldn't be found.
         public let exceptionCause: ExceptionCause?
 

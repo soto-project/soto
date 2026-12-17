@@ -1860,7 +1860,7 @@ extension MachineLearning {
         }
     }
 
-    public struct IdempotentParameterMismatchException: AWSErrorShape {
+    public struct IdempotentParameterMismatchException: AWSDecodableShape {
         public let code: Int?
 
         @inlinable
@@ -1873,7 +1873,7 @@ extension MachineLearning {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let code: Int?
 
         @inlinable
@@ -1886,7 +1886,7 @@ extension MachineLearning {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         public let code: Int?
 
         @inlinable
@@ -1899,7 +1899,7 @@ extension MachineLearning {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: Int?
 
         @inlinable
@@ -2380,7 +2380,7 @@ extension MachineLearning {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: Int?
 
         @inlinable

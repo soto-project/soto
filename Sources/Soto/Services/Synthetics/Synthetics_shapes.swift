@@ -2388,7 +2388,7 @@ extension Synthetics {
 /// Error enum for Synthetics
 public struct SyntheticsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have permission to perform this operation on this resource.
         case accessDeniedException = "AccessDeniedException"
         /// The request was not valid.

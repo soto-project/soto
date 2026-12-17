@@ -173,6 +173,7 @@ public struct InternetMonitor: AWSService {
                                 "cn-northwest-1": "internetmonitor-fips.cn-northwest-1.api.amazonwebservices.com.cn",
                                 "il-central-1": "internetmonitor-fips.il-central-1.api.aws",
                                 "mx-central-1": "internetmonitor-fips.mx-central-1.api.aws",
+                                "sa-west-1": "internetmonitor-fips.sa-west-1.api.aws",
                                 "us-east-1": "internetmonitor-fips.us-east-1.amazonaws.com",
                                 "us-east-2": "internetmonitor-fips.us-east-2.amazonaws.com",
                                 "us-gov-east-1": "internetmonitor-fips.us-gov-east-1.api.aws",

@@ -50,6 +50,22 @@ extension RTBFabric {
         @inlinable public static var availabilityZoneAffinity: Self { .init(rawValue: "AVAILABILITY_ZONE_AFFINITY") }
     }
 
+    public struct ConfigurableAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Requires ENRICH_REQUEST_EXT.
+        @inlinable public static var enrichRequestExt: Self { .init(rawValue: "ENRICH_REQUEST_EXT") }
+        /// Requires ENRICH_REQUEST_HEADERS.
+        @inlinable public static var enrichRequestHeaders: Self { .init(rawValue: "ENRICH_REQUEST_HEADERS") }
+        /// Requires FILTER.
+        @inlinable public static var filter: Self { .init(rawValue: "FILTER") }
+        /// Requires READ_REQUEST_BODY or READ_REQUEST_HEADERS.
+        @inlinable public static var observe: Self { .init(rawValue: "OBSERVE") }
+    }
+
     public struct ConnectivityType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -60,6 +76,38 @@ extension RTBFabric {
         @inlinable public static var externalInbound: Self { .init(rawValue: "EXTERNAL_INBOUND") }
         @inlinable public static var publicEgress: Self { .init(rawValue: "PUBLIC_EGRESS") }
         @inlinable public static var publicIngress: Self { .init(rawValue: "PUBLIC_INGRESS") }
+    }
+
+    public struct ErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// A security group no longer exists.
+        @inlinable public static var ec2SecurityGroupNotFound: Self { .init(rawValue: "EC2_SECURITY_GROUP_NOT_FOUND") }
+        /// A subnet has no free IP addresses.
+        @inlinable public static var ec2SubnetIpExhaustion: Self { .init(rawValue: "EC2_SUBNET_IP_EXHAUSTION") }
+        /// A subnet no longer exists.
+        @inlinable public static var ec2SubnetNotFound: Self { .init(rawValue: "EC2_SUBNET_NOT_FOUND") }
+        /// RTB Fabric was denied when it assumed an IAM role in your account.
+        @inlinable public static var iamAssumeRoleAccessDenied: Self { .init(rawValue: "IAM_ASSUME_ROLE_ACCESS_DENIED") }
+        /// An internal error in RTB Fabric.
+        @inlinable public static var internalError: Self { .init(rawValue: "INTERNAL_ERROR") }
+        /// The VPC no longer exists.
+        @inlinable public static var vpcNotFound: Self { .init(rawValue: "VPC_NOT_FOUND") }
+    }
+
+    public struct FailureMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Short-circuit with a no-bid.
+        @inlinable public static var closed: Self { .init(rawValue: "CLOSED") }
+        /// Continue the flow. The default.
+        @inlinable public static var open: Self { .init(rawValue: "OPEN") }
     }
 
     public struct FilterType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -100,6 +148,8 @@ extension RTBFabric {
 
         @inlinable public static var accepted: Self { .init(rawValue: "ACCEPTED") }
         @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DELETE_FAILED") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var isolated: Self { .init(rawValue: "ISOLATED") }
@@ -113,6 +163,42 @@ extension RTBFabric {
         @inlinable public static var requested: Self { .init(rawValue: "REQUESTED") }
     }
 
+    public struct ModulePermission: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Write data into the bid request's ext object.
+        @inlinable public static var enrichRequestExt: Self { .init(rawValue: "ENRICH_REQUEST_EXT") }
+        /// Add headers to the bid request.
+        @inlinable public static var enrichRequestHeaders: Self { .init(rawValue: "ENRICH_REQUEST_HEADERS") }
+        /// Drop the bid request and return a no-bid.
+        @inlinable public static var filter: Self { .init(rawValue: "FILTER") }
+        /// Change the bid request body.
+        @inlinable public static var mutateRequestBody: Self { .init(rawValue: "MUTATE_REQUEST_BODY") }
+        /// Read the bid request body.
+        @inlinable public static var readRequestBody: Self { .init(rawValue: "READ_REQUEST_BODY") }
+        /// Read the bid request headers.
+        @inlinable public static var readRequestHeaders: Self { .init(rawValue: "READ_REQUEST_HEADERS") }
+    }
+
+    public struct ModuleVersionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Attachable.
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        /// Terminal. Re-publish as a new version.
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        /// Being validated.
+        @inlinable public static var creating: Self { .init(rawValue: "CREATING") }
+        /// Terminal. Can't be attached.
+        @inlinable public static var deprecated: Self { .init(rawValue: "DEPRECATED") }
+    }
+
     public struct RequesterGatewayStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -120,6 +206,8 @@ extension RTBFabric {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DELETE_FAILED") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
         @inlinable public static var error: Self { .init(rawValue: "ERROR") }
         @inlinable public static var isolated: Self { .init(rawValue: "ISOLATED") }
@@ -158,6 +246,8 @@ extension RTBFabric {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DELETE_FAILED") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
         @inlinable public static var error: Self { .init(rawValue: "ERROR") }
         @inlinable public static var isolated: Self { .init(rawValue: "ISOLATED") }
@@ -175,11 +265,62 @@ extension RTBFabric {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var createFailed: Self { .init(rawValue: "CREATE_FAILED") }
         @inlinable public static var creationInProgress: Self { .init(rawValue: "CREATION_IN_PROGRESS") }
+        @inlinable public static var deleteFailed: Self { .init(rawValue: "DELETE_FAILED") }
         @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
         @inlinable public static var deletionInProgress: Self { .init(rawValue: "DELETION_IN_PROGRESS") }
         @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
         @inlinable public static var updateInProgress: Self { .init(rawValue: "UPDATE_IN_PROGRESS") }
+    }
+
+    public struct SubscriptionStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The access is current, and you can attach the module's versions.
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        /// The subscription or share ended. The module is still listed, but its versions can't be attached.
+        @inlinable public static var expired: Self { .init(rawValue: "EXPIRED") }
+    }
+
+    public struct SubscriptionType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The module is your own, or a vendor shares it with you privately.
+        @inlinable public static var `private`: Self { .init(rawValue: "PRIVATE") }
+        /// The module is an AWS built-in, available to everyone.
+        @inlinable public static var awsBuiltIn: Self { .init(rawValue: "AWS_BUILT_IN") }
+        /// The access is through an AWS Marketplace subscription.
+        @inlinable public static var marketplace: Self { .init(rawValue: "MARKETPLACE") }
+    }
+
+    public struct UpdateStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var inProgress: Self { .init(rawValue: "IN_PROGRESS") }
+        @inlinable public static var successful: Self { .init(rawValue: "SUCCESSFUL") }
+    }
+
+    public struct UpdateType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var gatewayConfigUpdate: Self { .init(rawValue: "GATEWAY_CONFIG_UPDATE") }
+        @inlinable public static var linkConfigUpdate: Self { .init(rawValue: "LINK_CONFIG_UPDATE") }
+        @inlinable public static var linkFlowUpdate: Self { .init(rawValue: "LINK_FLOW_UPDATE") }
+        @inlinable public static var routingRuleUpdate: Self { .init(rawValue: "ROUTING_RULE_UPDATE") }
     }
 
     public struct `Protocol`: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -230,6 +371,86 @@ extension RTBFabric {
         private enum CodingKeys: String, CodingKey {
             case headerTag = "headerTag"
             case noBid = "noBid"
+        }
+    }
+
+    public enum FlowPipeline: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Phases run in order; a phase's modules run concurrently on the same input. Use it when a phase's modules don't depend on each other.
+        case phased(PhasedPipeline)
+        /// Modules run in list order. Use it when each module needs the previous module's output.
+        case sequential(SequentialPipeline)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .phased:
+                let value = try container.decode(PhasedPipeline.self, forKey: .phased)
+                self = .phased(value)
+            case .sequential:
+                let value = try container.decode(SequentialPipeline.self, forKey: .sequential)
+                self = .sequential(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .phased(let value):
+                try container.encode(value, forKey: .phased)
+            case .sequential(let value):
+                try container.encode(value, forKey: .sequential)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .phased(let value):
+                try value.validate(name: "\(name).phased")
+            case .sequential(let value):
+                try value.validate(name: "\(name).sequential")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case phased = "phased"
+            case sequential = "sequential"
+        }
+    }
+
+    public enum LinkFlowParameters: AWSDecodableShape, Sendable {
+        case flows([Flow])
+        /// The requested modules.
+        case modules([ModuleConfiguration])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .flows:
+                let value = try container.decode([Flow].self, forKey: .flows)
+                self = .flows(value)
+            case .modules:
+                let value = try container.decode([ModuleConfiguration].self, forKey: .modules)
+                self = .modules(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case flows = "flows"
+            case modules = "modules"
         }
     }
 
@@ -332,6 +553,85 @@ extension RTBFabric {
         }
     }
 
+    public enum UpdateParameters: AWSDecodableShape, Sendable {
+        /// The requested link configuration.
+        case linkConfig(LinkConfigParameters)
+        /// The requested link flow.
+        case linkFlow(LinkFlowParameters)
+        /// The requested responder gateway configuration.
+        case responderGatewayConfig(ResponderGatewayConfigParameters)
+        /// The requested routing rule.
+        case routingRule(RoutingRuleParameters)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .linkConfig:
+                let value = try container.decode(LinkConfigParameters.self, forKey: .linkConfig)
+                self = .linkConfig(value)
+            case .linkFlow:
+                let value = try container.decode(LinkFlowParameters.self, forKey: .linkFlow)
+                self = .linkFlow(value)
+            case .responderGatewayConfig:
+                let value = try container.decode(ResponderGatewayConfigParameters.self, forKey: .responderGatewayConfig)
+                self = .responderGatewayConfig(value)
+            case .routingRule:
+                let value = try container.decode(RoutingRuleParameters.self, forKey: .routingRule)
+                self = .routingRule(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case linkConfig = "linkConfig"
+            case linkFlow = "linkFlow"
+            case responderGatewayConfig = "responderGatewayConfig"
+            case routingRule = "routingRule"
+        }
+    }
+
+    public enum UpdateTarget: AWSDecodableShape, Sendable {
+        /// The gateway itself.
+        case gateway
+        /// A link on the gateway.
+        case link(LinkTarget)
+        /// A routing rule on one of the gateway's links.
+        case routingRule(RoutingRuleTarget)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .gateway:
+                self = .gateway
+            case .link:
+                let value = try container.decode(LinkTarget.self, forKey: .link)
+                self = .link(value)
+            case .routingRule:
+                let value = try container.decode(RoutingRuleTarget.self, forKey: .routingRule)
+                self = .routingRule(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gateway = "gateway"
+            case link = "link"
+            case routingRule = "routingRule"
+        }
+    }
+
     // MARK: Shapes
 
     public struct AcceptLinkRequest: AWSEncodableShape {
@@ -393,6 +693,8 @@ extension RTBFabric {
         public let createdAt: Date
         /// The direction of the link.
         public let direction: LinkDirection?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
         /// The unique identifier of the gateway.
@@ -410,11 +712,12 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.direction = direction
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
             self.gatewayId = gatewayId
             self.linkId = linkId
@@ -430,6 +733,7 @@ extension RTBFabric {
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
             case direction = "direction"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
@@ -528,6 +832,66 @@ extension RTBFabric {
             case autoScalingGroupNames = "autoScalingGroupNames"
             case healthCheckConfig = "healthCheckConfig"
             case roleArn = "roleArn"
+        }
+    }
+
+    public struct AvailableModuleSummary: AWSDecodableShape {
+        /// The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.
+        public let marketplaceProductId: String?
+        /// The module's ARN.
+        public let moduleArn: String
+        /// The module's ID.
+        public let moduleId: String
+        /// A label, not unique: modules can share a name.
+        public let moduleName: String
+        /// Specifies whether your access to the module is current.
+        public let subscriptionStatus: SubscriptionStatus
+        /// The type of access that you have to the module.
+        public let subscriptionType: SubscriptionType
+
+        @inlinable
+        public init(marketplaceProductId: String? = nil, moduleArn: String, moduleId: String, moduleName: String, subscriptionStatus: SubscriptionStatus, subscriptionType: SubscriptionType) {
+            self.marketplaceProductId = marketplaceProductId
+            self.moduleArn = moduleArn
+            self.moduleId = moduleId
+            self.moduleName = moduleName
+            self.subscriptionStatus = subscriptionStatus
+            self.subscriptionType = subscriptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marketplaceProductId = "marketplaceProductId"
+            case moduleArn = "moduleArn"
+            case moduleId = "moduleId"
+            case moduleName = "moduleName"
+            case subscriptionStatus = "subscriptionStatus"
+            case subscriptionType = "subscriptionType"
+        }
+    }
+
+    public struct AvailableModuleVersionSummary: AWSDecodableShape {
+        /// The time when the version was created.
+        public let createdAt: Date
+        /// The version's ARN.
+        public let moduleVersionArn: String
+        /// ACTIVE or DEPRECATED.
+        public let status: ModuleVersionStatus
+        /// The version.
+        public let version: String
+
+        @inlinable
+        public init(createdAt: Date, moduleVersionArn: String, status: ModuleVersionStatus, version: String) {
+            self.createdAt = createdAt
+            self.moduleVersionArn = moduleVersionArn
+            self.status = status
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case moduleVersionArn = "moduleVersionArn"
+            case status = "status"
+            case version = "version"
         }
     }
 
@@ -713,6 +1077,8 @@ extension RTBFabric {
         public let customerProvidedId: String?
         /// The direction of the link.
         public let direction: LinkDirection?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
         /// The unique identifier of the gateway.
@@ -730,12 +1096,13 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, customerProvidedId: String? = nil, direction: LinkDirection? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, customerProvidedId: String? = nil, direction: LinkDirection? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.customerProvidedId = customerProvidedId
             self.direction = direction
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
             self.gatewayId = gatewayId
             self.linkId = linkId
@@ -752,6 +1119,7 @@ extension RTBFabric {
             case createdAt = "createdAt"
             case customerProvidedId = "customerProvidedId"
             case direction = "direction"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
@@ -1517,6 +1885,28 @@ extension RTBFabric {
         }
     }
 
+    public struct ErrorDetail: AWSDecodableShape {
+        /// The error code for what failed.
+        public let code: ErrorCode
+        /// A description of the failure.
+        public let message: String
+        /// The IDs of the resources involved, such as a subnet or security group.
+        public let resourceIds: [String]?
+
+        @inlinable
+        public init(code: ErrorCode, message: String, resourceIds: [String]? = nil) {
+            self.code = code
+            self.message = message
+            self.resourceIds = resourceIds
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "code"
+            case message = "message"
+            case resourceIds = "resourceIds"
+        }
+    }
+
     public struct Filter: AWSEncodableShape & AWSDecodableShape {
         /// Describes the criteria for a filter.
         public let criteria: [FilterCriterion]
@@ -1546,6 +1936,243 @@ extension RTBFabric {
         private enum CodingKeys: String, CodingKey {
             case path = "path"
             case values = "values"
+        }
+    }
+
+    public struct Flow: AWSEncodableShape & AWSDecodableShape {
+        /// The flow's name, unique within the link.
+        public let name: String
+        /// The pipeline that the flow's modules run in. In a sequential pipeline, each module sees the previous module's output. In a phased pipeline, a phase's modules see the prior phase's output, not each other's.
+        public let pipeline: FlowPipeline
+
+        @inlinable
+        public init(name: String, pipeline: FlowPipeline) {
+            self.name = name
+            self.pipeline = pipeline
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z0-9][A-Za-z0-9-]*$")
+            try self.pipeline.validate(name: "\(name).pipeline")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case pipeline = "pipeline"
+        }
+    }
+
+    public struct FlowModule: AWSEncodableShape & AWSDecodableShape {
+        /// The percentage of the flow's requests that the module runs on. The flow skips the module on the rest of the requests. The default is 100.
+        public let activationPercentage: Float?
+        /// RTB Fabric validates the value against the version's configurationSchema and rejects a value that fails with ValidationException. Omit it when the schema is empty or fully defaulted.
+        public let configurationValues: String?
+        /// Specifies what happens when the module fails – when its call fails or times out, or when an express module's dataset is stale. The default is OPEN.
+        public let failureMode: FailureMode?
+        /// The version to attach. It must be ACTIVE and available to you (see ListAvailableModuleVersions). You can keep a version that's already in the link's flows after it's deprecated, but you can't give it a higher share of traffic.
+        public let moduleVersionArn: String
+        /// The module's name, unique within the flow.
+        public let name: String
+        /// The capabilities to turn on, chosen from the version's configurableActions. If the version exposes one, it's the default. If the version exposes more than one, this field is required. If it exposes none, omit this field.
+        public let selectedActions: [ConfigurableAction]?
+
+        @inlinable
+        public init(activationPercentage: Float? = nil, configurationValues: String? = nil, failureMode: FailureMode? = nil, moduleVersionArn: String, name: String, selectedActions: [ConfigurableAction]? = nil) {
+            self.activationPercentage = activationPercentage
+            self.configurationValues = configurationValues
+            self.failureMode = failureMode
+            self.moduleVersionArn = moduleVersionArn
+            self.name = name
+            self.selectedActions = selectedActions
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.activationPercentage, name: "activationPercentage", parent: name, max: 100.0)
+            try self.validate(self.activationPercentage, name: "activationPercentage", parent: name, min: 0.0)
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, max: 10240)
+            try self.validate(self.configurationValues, name: "configurationValues", parent: name, min: 1)
+            try self.validate(self.moduleVersionArn, name: "moduleVersionArn", parent: name, max: 1011)
+            try self.validate(self.moduleVersionArn, name: "moduleVersionArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:rtbfabric:[a-z0-9-]+::modules/module-[a-zA-Z0-9]{1,25}/versions/(0|[1-9]\\d{0,9})\\.(0|[1-9]\\d{0,9})\\.(0|[1-9]\\d{0,9})$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z0-9][A-Za-z0-9-]*$")
+            try self.validate(self.selectedActions, name: "selectedActions", parent: name, max: 16)
+            try self.validate(self.selectedActions, name: "selectedActions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case activationPercentage = "activationPercentage"
+            case configurationValues = "configurationValues"
+            case failureMode = "failureMode"
+            case moduleVersionArn = "moduleVersionArn"
+            case name = "name"
+            case selectedActions = "selectedActions"
+        }
+    }
+
+    public struct FlowPhase: AWSEncodableShape & AWSDecodableShape {
+        /// At most one MUTATE_REQUEST_BODY module.
+        public let modules: [FlowModule]
+
+        @inlinable
+        public init(modules: [FlowModule]) {
+            self.modules = modules
+        }
+
+        public func validate(name: String) throws {
+            try self.modules.forEach {
+                try $0.validate(name: "\(name).modules[]")
+            }
+            try self.validate(self.modules, name: "modules", parent: name, max: 8)
+            try self.validate(self.modules, name: "modules", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modules = "modules"
+        }
+    }
+
+    public struct GetAvailableModuleRequest: AWSEncodableShape {
+        /// The module's ID.
+        public let moduleId: String
+
+        @inlinable
+        public init(moduleId: String) {
+            self.moduleId = moduleId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.moduleId, key: "moduleId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.moduleId, name: "moduleId", parent: name, pattern: "^module-[a-zA-Z0-9]{1,25}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAvailableModuleResponse: AWSDecodableShape {
+        /// The time when the module was created.
+        public let createdAt: Date
+        /// The module's description.
+        public let description: String?
+        /// The Marketplace product the module is sold under. Present only when subscriptionType is MARKETPLACE.
+        public let marketplaceProductId: String?
+        /// The module's ARN.
+        public let moduleArn: String
+        /// The module's ID.
+        public let moduleId: String
+        /// A label, not unique: modules can share a name.
+        public let moduleName: String
+        /// Specifies whether your access to the module is current.
+        public let subscriptionStatus: SubscriptionStatus
+        /// The type of access that you have to the module.
+        public let subscriptionType: SubscriptionType
+
+        @inlinable
+        public init(createdAt: Date, description: String? = nil, marketplaceProductId: String? = nil, moduleArn: String, moduleId: String, moduleName: String, subscriptionStatus: SubscriptionStatus, subscriptionType: SubscriptionType) {
+            self.createdAt = createdAt
+            self.description = description
+            self.marketplaceProductId = marketplaceProductId
+            self.moduleArn = moduleArn
+            self.moduleId = moduleId
+            self.moduleName = moduleName
+            self.subscriptionStatus = subscriptionStatus
+            self.subscriptionType = subscriptionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case description = "description"
+            case marketplaceProductId = "marketplaceProductId"
+            case moduleArn = "moduleArn"
+            case moduleId = "moduleId"
+            case moduleName = "moduleName"
+            case subscriptionStatus = "subscriptionStatus"
+            case subscriptionType = "subscriptionType"
+        }
+    }
+
+    public struct GetAvailableModuleVersionRequest: AWSEncodableShape {
+        /// The module's ID.
+        public let moduleId: String
+        /// The version.
+        public let version: String
+
+        @inlinable
+        public init(moduleId: String, version: String) {
+            self.moduleId = moduleId
+            self.version = version
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.moduleId, key: "moduleId")
+            request.encodePath(self.version, key: "version")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.moduleId, name: "moduleId", parent: name, pattern: "^module-[a-zA-Z0-9]{1,25}$")
+            try self.validate(self.version, name: "version", parent: name, max: 64)
+            try self.validate(self.version, name: "version", parent: name, pattern: "^(0|[1-9]\\d{0,9})\\.(0|[1-9]\\d{0,9})\\.(0|[1-9]\\d{0,9})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAvailableModuleVersionResponse: AWSDecodableShape {
+        /// The capabilities that you can turn on when you attach the version.
+        public let configurableActions: [ConfigurableAction]
+        /// The JSON Schema for the parameters that you can set in configurationValues when you attach the version.
+        public let configurationSchema: String?
+        /// The time when the version was created.
+        public let createdAt: Date
+        /// The module's ID.
+        public let moduleId: String
+        /// The version's ARN.
+        public let moduleVersionArn: String
+        /// The data-access grants the version holds.
+        public let permissions: [ModulePermission]
+        /// The vendor's release notes.
+        public let releaseNotes: String?
+        /// ACTIVE or DEPRECATED.
+        public let status: ModuleVersionStatus
+        /// The time when the version last changed.
+        public let updatedAt: Date
+        /// The version.
+        public let version: String
+
+        @inlinable
+        public init(configurableActions: [ConfigurableAction], configurationSchema: String? = nil, createdAt: Date, moduleId: String, moduleVersionArn: String, permissions: [ModulePermission], releaseNotes: String? = nil, status: ModuleVersionStatus, updatedAt: Date, version: String) {
+            self.configurableActions = configurableActions
+            self.configurationSchema = configurationSchema
+            self.createdAt = createdAt
+            self.moduleId = moduleId
+            self.moduleVersionArn = moduleVersionArn
+            self.permissions = permissions
+            self.releaseNotes = releaseNotes
+            self.status = status
+            self.updatedAt = updatedAt
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configurableActions = "configurableActions"
+            case configurationSchema = "configurationSchema"
+            case createdAt = "createdAt"
+            case moduleId = "moduleId"
+            case moduleVersionArn = "moduleVersionArn"
+            case permissions = "permissions"
+            case releaseNotes = "releaseNotes"
+            case status = "status"
+            case updatedAt = "updatedAt"
+            case version = "version"
         }
     }
 
@@ -1585,6 +2212,8 @@ extension RTBFabric {
         public let acmCertificateArn: String
         /// The timestamp of when the certificate was associated.
         public let associatedAt: Date?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The status of the certificate association.
@@ -1593,9 +2222,10 @@ extension RTBFabric {
         public let updatedAt: Date?
 
         @inlinable
-        public init(acmCertificateArn: String, associatedAt: Date? = nil, gatewayId: String, status: CertificateAssociationStatus, updatedAt: Date? = nil) {
+        public init(acmCertificateArn: String, associatedAt: Date? = nil, errorDetails: [ErrorDetail]? = nil, gatewayId: String, status: CertificateAssociationStatus, updatedAt: Date? = nil) {
             self.acmCertificateArn = acmCertificateArn
             self.associatedAt = associatedAt
+            self.errorDetails = errorDetails
             self.gatewayId = gatewayId
             self.status = status
             self.updatedAt = updatedAt
@@ -1604,6 +2234,7 @@ extension RTBFabric {
         private enum CodingKeys: String, CodingKey {
             case acmCertificateArn = "acmCertificateArn"
             case associatedAt = "associatedAt"
+            case errorDetails = "errorDetails"
             case gatewayId = "gatewayId"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -1650,12 +2281,18 @@ extension RTBFabric {
         public let createdAt: Date?
         /// The domain name.
         public let domainName: String
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
+        /// The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.
+        public let flows: [Flow]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The unique identifier of the link.
         public let linkId: String
+        /// The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+        public let lockToken: String?
         /// Settings for the application logs.
         public let logSettings: LinkLogSettings?
         /// The configuration of pending flow modules.
@@ -1668,14 +2305,17 @@ extension RTBFabric {
         public let updatedAt: Date?
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date? = nil, domainName: String, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date? = nil, domainName: String, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, flows: [Flow]? = nil, gatewayId: String, linkId: String, lockToken: String? = nil, logSettings: LinkLogSettings? = nil, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.domainName = domainName
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
+            self.flows = flows
             self.gatewayId = gatewayId
             self.linkId = linkId
+            self.lockToken = lockToken
             self.logSettings = logSettings
             self.pendingFlowModules = pendingFlowModules
             self.status = status
@@ -1688,9 +2328,12 @@ extension RTBFabric {
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
             case domainName = "domainName"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
+            case flows = "flows"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
+            case lockToken = "lockToken"
             case logSettings = "logSettings"
             case pendingFlowModules = "pendingFlowModules"
             case status = "status"
@@ -1739,14 +2382,20 @@ extension RTBFabric {
         public let createdAt: Date
         /// The direction of the link.
         public let direction: LinkDirection?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
+        /// The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.
+        public let flows: [Flow]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// Boolean to specify if an HTTP responder is allowed.
         public let httpResponderAllowed: Bool?
         /// The unique identifier of the link.
         public let linkId: String
+        /// The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+        public let lockToken: String?
         /// Settings for the application logs.
         public let logSettings: LinkLogSettings?
         /// The unique identifier of the peer gateway.
@@ -1763,15 +2412,18 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, httpResponderAllowed: Bool? = nil, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, tags: [String: String]? = nil, timeoutInMillis: Int64? = nil, updatedAt: Date) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, flows: [Flow]? = nil, gatewayId: String, httpResponderAllowed: Bool? = nil, linkId: String, lockToken: String? = nil, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, tags: [String: String]? = nil, timeoutInMillis: Int64? = nil, updatedAt: Date) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.direction = direction
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
+            self.flows = flows
             self.gatewayId = gatewayId
             self.httpResponderAllowed = httpResponderAllowed
             self.linkId = linkId
+            self.lockToken = lockToken
             self.logSettings = logSettings
             self.peerGatewayId = peerGatewayId
             self.pendingFlowModules = pendingFlowModules
@@ -1786,10 +2438,13 @@ extension RTBFabric {
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
             case direction = "direction"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
+            case flows = "flows"
             case gatewayId = "gatewayId"
             case httpResponderAllowed = "httpResponderAllowed"
             case linkId = "linkId"
+            case lockToken = "lockToken"
             case logSettings = "logSettings"
             case peerGatewayId = "peerGatewayId"
             case pendingFlowModules = "pendingFlowModules"
@@ -1843,6 +2498,8 @@ extension RTBFabric {
         public let conditions: RuleCondition
         /// The timestamp of when the routing rule was created.
         public let createdAt: Date
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The unique identifier of the link.
@@ -1859,9 +2516,10 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(conditions: RuleCondition, createdAt: Date, gatewayId: String, linkId: String, priority: Int, ruleId: String, status: RuleStatus, tags: [String: String]? = nil, updatedAt: Date) {
+        public init(conditions: RuleCondition, createdAt: Date, errorDetails: [ErrorDetail]? = nil, gatewayId: String, linkId: String, priority: Int, ruleId: String, status: RuleStatus, tags: [String: String]? = nil, updatedAt: Date) {
             self.conditions = conditions
             self.createdAt = createdAt
+            self.errorDetails = errorDetails
             self.gatewayId = gatewayId
             self.linkId = linkId
             self.priority = priority
@@ -1874,6 +2532,7 @@ extension RTBFabric {
         private enum CodingKeys: String, CodingKey {
             case conditions = "conditions"
             case createdAt = "createdAt"
+            case errorDetails = "errorDetails"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
             case priority = "priority"
@@ -1921,12 +2580,18 @@ extension RTBFabric {
         public let connectivityType: ConnectivityType?
         /// The timestamp of when the outbound external link was created.
         public let createdAt: Date?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
+        /// The link's active flows, in the form PutLinkFlows takes. Empty when the link has no modules, and absent when its modules were set with UpdateLinkModuleFlow.
+        public let flows: [Flow]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The unique identifier of the link.
         public let linkId: String
+        /// The link's concurrency token. Pass it to PutLinkFlows unchanged; it changes whenever the link does.
+        public let lockToken: String?
         /// Settings for the application logs.
         public let logSettings: LinkLogSettings?
         /// The configuration of pending flow modules.
@@ -1941,13 +2606,16 @@ extension RTBFabric {
         public let updatedAt: Date?
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, pendingFlowModules: [ModuleConfiguration]? = nil, publicEndpoint: String, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, flows: [Flow]? = nil, gatewayId: String, linkId: String, lockToken: String? = nil, logSettings: LinkLogSettings? = nil, pendingFlowModules: [ModuleConfiguration]? = nil, publicEndpoint: String, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
+            self.flows = flows
             self.gatewayId = gatewayId
             self.linkId = linkId
+            self.lockToken = lockToken
             self.logSettings = logSettings
             self.pendingFlowModules = pendingFlowModules
             self.publicEndpoint = publicEndpoint
@@ -1960,9 +2628,12 @@ extension RTBFabric {
             case attributes = "attributes"
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
+            case flows = "flows"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
+            case lockToken = "lockToken"
             case logSettings = "logSettings"
             case pendingFlowModules = "pendingFlowModules"
             case publicEndpoint = "publicEndpoint"
@@ -2005,6 +2676,8 @@ extension RTBFabric {
         public let description: String?
         /// The domain name of the requester gateway.
         public let domainName: String
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The unique identifiers of the security groups.
@@ -2023,11 +2696,12 @@ extension RTBFabric {
         public let vpcId: String
 
         @inlinable
-        public init(activeLinksCount: Int? = nil, createdAt: Date? = nil, description: String? = nil, domainName: String, gatewayId: String, securityGroupIds: [String], status: RequesterGatewayStatus, subnetIds: [String], tags: [String: String]? = nil, totalLinksCount: Int? = nil, updatedAt: Date? = nil, vpcId: String) {
+        public init(activeLinksCount: Int? = nil, createdAt: Date? = nil, description: String? = nil, domainName: String, errorDetails: [ErrorDetail]? = nil, gatewayId: String, securityGroupIds: [String], status: RequesterGatewayStatus, subnetIds: [String], tags: [String: String]? = nil, totalLinksCount: Int? = nil, updatedAt: Date? = nil, vpcId: String) {
             self.activeLinksCount = activeLinksCount
             self.createdAt = createdAt
             self.description = description
             self.domainName = domainName
+            self.errorDetails = errorDetails
             self.gatewayId = gatewayId
             self.securityGroupIds = securityGroupIds
             self.status = status
@@ -2043,6 +2717,7 @@ extension RTBFabric {
             case createdAt = "createdAt"
             case description = "description"
             case domainName = "domainName"
+            case errorDetails = "errorDetails"
             case gatewayId = "gatewayId"
             case securityGroupIds = "securityGroupIds"
             case status = "status"
@@ -2089,6 +2764,8 @@ extension RTBFabric {
         public let description: String?
         /// The domain name of the responder gateway.
         public let domainName: String?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The external inbound endpoint for the responder gateway.
         public let externalInboundEndpoint: String?
         /// The unique identifier of the gateway.
@@ -2123,12 +2800,13 @@ extension RTBFabric {
         public let vpcId: String
 
         @inlinable
-        public init(activeLinksCount: Int? = nil, clientRoutingPolicy: ClientRoutingPolicy? = nil, createdAt: Date? = nil, description: String? = nil, domainName: String? = nil, externalInboundEndpoint: String? = nil, gatewayId: String, gatewayType: GatewayType? = nil, linksRequestedCount: Int? = nil, listenerConfig: ListenerConfig? = nil, managedEndpointConfiguration: ManagedEndpointConfiguration? = nil, port: Int, protocol: `Protocol`, securityGroupIds: [String], status: ResponderGatewayStatus, subnetIds: [String], tags: [String: String]? = nil, totalLinksCount: Int? = nil, trustStoreConfiguration: TrustStoreConfiguration? = nil, updatedAt: Date? = nil, vpcId: String) {
+        public init(activeLinksCount: Int? = nil, clientRoutingPolicy: ClientRoutingPolicy? = nil, createdAt: Date? = nil, description: String? = nil, domainName: String? = nil, errorDetails: [ErrorDetail]? = nil, externalInboundEndpoint: String? = nil, gatewayId: String, gatewayType: GatewayType? = nil, linksRequestedCount: Int? = nil, listenerConfig: ListenerConfig? = nil, managedEndpointConfiguration: ManagedEndpointConfiguration? = nil, port: Int, protocol: `Protocol`, securityGroupIds: [String], status: ResponderGatewayStatus, subnetIds: [String], tags: [String: String]? = nil, totalLinksCount: Int? = nil, trustStoreConfiguration: TrustStoreConfiguration? = nil, updatedAt: Date? = nil, vpcId: String) {
             self.activeLinksCount = activeLinksCount
             self.clientRoutingPolicy = clientRoutingPolicy
             self.createdAt = createdAt
             self.description = description
             self.domainName = domainName
+            self.errorDetails = errorDetails
             self.externalInboundEndpoint = externalInboundEndpoint
             self.gatewayId = gatewayId
             self.gatewayType = gatewayType
@@ -2153,6 +2831,7 @@ extension RTBFabric {
             case createdAt = "createdAt"
             case description = "description"
             case domainName = "domainName"
+            case errorDetails = "errorDetails"
             case externalInboundEndpoint = "externalInboundEndpoint"
             case gatewayId = "gatewayId"
             case gatewayType = "gatewayType"
@@ -2169,6 +2848,51 @@ extension RTBFabric {
             case trustStoreConfiguration = "trustStoreConfiguration"
             case updatedAt = "updatedAt"
             case vpcId = "vpcId"
+        }
+    }
+
+    public struct GetUpdateRequest: AWSEncodableShape {
+        /// The unique identifier of the gateway.
+        public let gatewayId: String
+        /// The unique identifier of the update.
+        public let updateId: String
+
+        @inlinable
+        public init(gatewayId: String, updateId: String) {
+            self.gatewayId = gatewayId
+            self.updateId = updateId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.gatewayId, key: "gatewayId")
+            request.encodePath(self.updateId, key: "updateId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, max: 32)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, min: 8)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, pattern: "^rtb-gw-[a-z0-9-]{1,25}$")
+            try self.validate(self.updateId, name: "updateId", parent: name, max: 64)
+            try self.validate(self.updateId, name: "updateId", parent: name, min: 8)
+            try self.validate(self.updateId, name: "updateId", parent: name, pattern: "^update-[a-z0-9]{1,57}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetUpdateResponse: AWSDecodableShape {
+        /// The update.
+        public let update: Update
+
+        @inlinable
+        public init(update: Update) {
+            self.update = update
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case update = "update"
         }
     }
 
@@ -2298,6 +3022,23 @@ extension RTBFabric {
         }
     }
 
+    public struct LinkConfigParameters: AWSDecodableShape {
+        public let logSettings: LinkLogSettings?
+        /// The timeout value in milliseconds.
+        public let timeoutInMillis: Int64?
+
+        @inlinable
+        public init(logSettings: LinkLogSettings? = nil, timeoutInMillis: Int64? = nil) {
+            self.logSettings = logSettings
+            self.timeoutInMillis = timeoutInMillis
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case logSettings = "logSettings"
+            case timeoutInMillis = "timeoutInMillis"
+        }
+    }
+
     public struct LinkLogSettings: AWSEncodableShape & AWSDecodableShape {
         /// Describes the configuration of a link application log.
         public let applicationLogs: LinkApplicationLogConfiguration
@@ -2317,6 +3058,8 @@ extension RTBFabric {
         public let conditions: RuleCondition
         /// The timestamp of when the routing rule was created.
         public let createdAt: Date
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The priority of the routing rule.
         public let priority: Int
         /// The unique identifier of the routing rule.
@@ -2327,9 +3070,10 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(conditions: RuleCondition, createdAt: Date, priority: Int, ruleId: String, status: RuleStatus, updatedAt: Date) {
+        public init(conditions: RuleCondition, createdAt: Date, errorDetails: [ErrorDetail]? = nil, priority: Int, ruleId: String, status: RuleStatus, updatedAt: Date) {
             self.conditions = conditions
             self.createdAt = createdAt
+            self.errorDetails = errorDetails
             self.priority = priority
             self.ruleId = ruleId
             self.status = status
@@ -2339,10 +3083,125 @@ extension RTBFabric {
         private enum CodingKeys: String, CodingKey {
             case conditions = "conditions"
             case createdAt = "createdAt"
+            case errorDetails = "errorDetails"
             case priority = "priority"
             case ruleId = "ruleId"
             case status = "status"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct LinkTarget: AWSDecodableShape {
+        /// The unique identifier of the link.
+        public let linkId: String
+
+        @inlinable
+        public init(linkId: String) {
+            self.linkId = linkId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case linkId = "linkId"
+        }
+    }
+
+    public struct ListAvailableModuleVersionsRequest: AWSEncodableShape {
+        /// The maximum number of results for each page, from 1 to 10. The default is 10.
+        public let maxResults: Int?
+        /// The module's ID.
+        public let moduleId: String
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+        public let nextToken: String?
+        /// Lists only versions in this status. Only ACTIVE and DEPRECATED versions are listed, so another value returns an empty list.
+        public let status: ModuleVersionStatus?
+
+        @inlinable
+        public init(maxResults: Int? = nil, moduleId: String, nextToken: String? = nil, status: ModuleVersionStatus? = nil) {
+            self.maxResults = maxResults
+            self.moduleId = moduleId
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodePath(self.moduleId, key: "moduleId")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.status, key: "status")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.moduleId, name: "moduleId", parent: name, pattern: "^module-[a-zA-Z0-9]{1,25}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAvailableModuleVersionsResponse: AWSDecodableShape {
+        /// The module's ID.
+        public let moduleId: String
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+        public let nextToken: String?
+        /// The versions on this page, highest version first.
+        public let versions: [AvailableModuleVersionSummary]
+
+        @inlinable
+        public init(moduleId: String, nextToken: String? = nil, versions: [AvailableModuleVersionSummary]) {
+            self.moduleId = moduleId
+            self.nextToken = nextToken
+            self.versions = versions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case moduleId = "moduleId"
+            case nextToken = "nextToken"
+            case versions = "versions"
+        }
+    }
+
+    public struct ListAvailableModulesRequest: AWSEncodableShape {
+        /// The maximum number of results for each page, from 1 to 10. The default is 10.
+        public let maxResults: Int?
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+        public let nextToken: String?
+        /// Lists only modules that you have access to this way.
+        public let subscriptionType: SubscriptionType?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, subscriptionType: SubscriptionType? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.subscriptionType = subscriptionType
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.subscriptionType, key: "subscriptionType")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAvailableModulesResponse: AWSDecodableShape {
+        /// The modules on this page, newest first.
+        public let modules: [AvailableModuleSummary]
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours; using an expired token fails with ValidationException.
+        public let nextToken: String?
+
+        @inlinable
+        public init(modules: [AvailableModuleSummary], nextToken: String? = nil) {
+            self.modules = modules
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modules = "modules"
+            case nextToken = "nextToken"
         }
     }
 
@@ -2512,6 +3371,8 @@ extension RTBFabric {
         public let createdAt: Date
         /// The direction of the link.
         public let direction: LinkDirection?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// Describes the configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
         /// The unique identifier of the gateway.
@@ -2533,11 +3394,12 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, publicEndpoint: String? = nil, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, publicEndpoint: String? = nil, status: LinkStatus, tags: [String: String]? = nil, updatedAt: Date) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.direction = direction
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
             self.gatewayId = gatewayId
             self.linkId = linkId
@@ -2555,6 +3417,7 @@ extension RTBFabric {
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
             case direction = "direction"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
@@ -2686,6 +3549,78 @@ extension RTBFabric {
         }
     }
 
+    public struct ListUpdatesRequest: AWSEncodableShape {
+        /// The unique identifier of the gateway.
+        public let gatewayId: String
+        /// The ID of a link on this gateway, to list only that link's updates. Omit both linkId and ruleId to list the gateway's own updates.
+        public let linkId: String?
+        /// The maximum number of results to return for each call.
+        public let maxResults: Int?
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page. Keep all other arguments unchanged.
+        public let nextToken: String?
+        /// The ID of a routing rule, to list only that rule's updates. Requires linkId, because you address a rule through its link. A ruleId without linkId fails with ValidationException.
+        public let ruleId: String?
+        /// Lists only updates in this status.
+        public let status: UpdateStatus?
+        /// Lists only updates of this type.
+        public let type: UpdateType?
+
+        @inlinable
+        public init(gatewayId: String, linkId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, ruleId: String? = nil, status: UpdateStatus? = nil, type: UpdateType? = nil) {
+            self.gatewayId = gatewayId
+            self.linkId = linkId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.ruleId = ruleId
+            self.status = status
+            self.type = type
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.gatewayId, key: "gatewayId")
+            request.encodeQuery(self.linkId, key: "linkId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.ruleId, key: "ruleId")
+            request.encodeQuery(self.status, key: "status")
+            request.encodeQuery(self.type, key: "type")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, max: 32)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, min: 8)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, pattern: "^rtb-gw-[a-z0-9-]{1,25}$")
+            try self.validate(self.linkId, name: "linkId", parent: name, max: 30)
+            try self.validate(self.linkId, name: "linkId", parent: name, min: 6)
+            try self.validate(self.linkId, name: "linkId", parent: name, pattern: "^link-[a-z0-9-]{1,25}$")
+            try self.validate(self.ruleId, name: "ruleId", parent: name, max: 30)
+            try self.validate(self.ruleId, name: "ruleId", parent: name, min: 6)
+            try self.validate(self.ruleId, name: "ruleId", parent: name, pattern: "^rule-[a-z0-9-]{1,25}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListUpdatesResponse: AWSDecodableShape {
+        /// If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+        public let nextToken: String?
+        /// The updates on this page.
+        public let updates: [UpdateSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, updates: [UpdateSummary]) {
+            self.nextToken = nextToken
+            self.updates = updates
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case updates = "updates"
+        }
+    }
+
     public struct ListenerConfig: AWSEncodableShape & AWSDecodableShape {
         /// The protocol for connections from clients to the gateway
         public let protocols: [`Protocol`]
@@ -2805,6 +3740,110 @@ extension RTBFabric {
         }
     }
 
+    public struct PhasedPipeline: AWSEncodableShape & AWSDecodableShape {
+        /// At most 8 modules in total across the phases; more fails with ValidationException.
+        public let phases: [FlowPhase]
+
+        @inlinable
+        public init(phases: [FlowPhase]) {
+            self.phases = phases
+        }
+
+        public func validate(name: String) throws {
+            try self.phases.forEach {
+                try $0.validate(name: "\(name).phases[]")
+            }
+            try self.validate(self.phases, name: "phases", parent: name, max: 8)
+            try self.validate(self.phases, name: "phases", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case phases = "phases"
+        }
+    }
+
+    public struct PutLinkFlowsRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry with the same token and parameters, you get the original response without an error. If you retry with the same token but different parameters, the call fails with ValidationException. If you don't provide a token, the SDK generates one, and RTB Fabric remembers it for 8 hours. A retry returns the original updateId before lockToken is checked.
+        public let clientToken: String?
+        /// The link's flows, replacing the current ones. An empty list removes every flow.
+        public let flows: [Flow]
+        /// The unique identifier of the gateway.
+        public let gatewayId: String
+        /// The unique identifier of the link.
+        public let linkId: String
+        /// The concurrency token that you read from GetLink. If the link changed since that read, by any operation, the call fails with ConflictException.
+        public let lockToken: String
+
+        @inlinable
+        public init(clientToken: String? = PutLinkFlowsRequest.idempotencyToken(), flows: [Flow], gatewayId: String, linkId: String, lockToken: String) {
+            self.clientToken = clientToken
+            self.flows = flows
+            self.gatewayId = gatewayId
+            self.linkId = linkId
+            self.lockToken = lockToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encode(self.flows, forKey: .flows)
+            request.encodePath(self.gatewayId, key: "gatewayId")
+            request.encodePath(self.linkId, key: "linkId")
+            try container.encode(self.lockToken, forKey: .lockToken)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[!-~]+$")
+            try self.flows.forEach {
+                try $0.validate(name: "\(name).flows[]")
+            }
+            try self.validate(self.flows, name: "flows", parent: name, max: 1)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, max: 32)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, min: 8)
+            try self.validate(self.gatewayId, name: "gatewayId", parent: name, pattern: "^rtb-gw-[a-z0-9-]{1,25}$")
+            try self.validate(self.linkId, name: "linkId", parent: name, max: 30)
+            try self.validate(self.linkId, name: "linkId", parent: name, min: 6)
+            try self.validate(self.linkId, name: "linkId", parent: name, pattern: "^link-[a-z0-9-]{1,25}$")
+            try self.validate(self.lockToken, name: "lockToken", parent: name, max: 256)
+            try self.validate(self.lockToken, name: "lockToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case flows = "flows"
+            case lockToken = "lockToken"
+        }
+    }
+
+    public struct PutLinkFlowsResponse: AWSDecodableShape {
+        /// The unique identifier of the gateway.
+        public let gatewayId: String
+        /// The unique identifier of the link.
+        public let linkId: String
+        /// The link's status. A successful call returns PENDING_UPDATE, and the link serves its prior flows until the change completes.
+        public let status: LinkStatus
+        /// The ID of the update this call started.
+        public let updateId: String
+
+        @inlinable
+        public init(gatewayId: String, linkId: String, status: LinkStatus, updateId: String) {
+            self.gatewayId = gatewayId
+            self.linkId = linkId
+            self.status = status
+            self.updateId = updateId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gatewayId = "gatewayId"
+            case linkId = "linkId"
+            case status = "status"
+            case updateId = "updateId"
+        }
+    }
+
     public struct QueryStringKeyValuePair: AWSEncodableShape & AWSDecodableShape {
         /// The key of the query string parameter to match. Must contain only RFC 3986 unreserved characters.
         public let key: String
@@ -2877,6 +3916,8 @@ extension RTBFabric {
         public let createdAt: Date
         /// The direction of the link.
         public let direction: LinkDirection?
+        /// The causes of the failure, such as a deleted subnet. Present only when the resource has failed.
+        public let errorDetails: [ErrorDetail]?
         /// The configuration of flow modules.
         public let flowModules: [ModuleConfiguration]?
         /// The unique identifier of the gateway.
@@ -2894,11 +3935,12 @@ extension RTBFabric {
         public let updatedAt: Date
 
         @inlinable
-        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
+        public init(attributes: LinkAttributes? = nil, connectivityType: ConnectivityType? = nil, createdAt: Date, direction: LinkDirection? = nil, errorDetails: [ErrorDetail]? = nil, flowModules: [ModuleConfiguration]? = nil, gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, peerGatewayId: String, pendingFlowModules: [ModuleConfiguration]? = nil, status: LinkStatus, updatedAt: Date) {
             self.attributes = attributes
             self.connectivityType = connectivityType
             self.createdAt = createdAt
             self.direction = direction
+            self.errorDetails = errorDetails
             self.flowModules = flowModules
             self.gatewayId = gatewayId
             self.linkId = linkId
@@ -2914,6 +3956,7 @@ extension RTBFabric {
             case connectivityType = "connectivityType"
             case createdAt = "createdAt"
             case direction = "direction"
+            case errorDetails = "errorDetails"
             case flowModules = "flowModules"
             case gatewayId = "gatewayId"
             case linkId = "linkId"
@@ -2956,6 +3999,78 @@ extension RTBFabric {
         }
     }
 
+    public struct ResponderGatewayConfigParameters: AWSDecodableShape {
+        /// The gateway's client routing policy.
+        public let clientRoutingPolicy: ClientRoutingPolicy?
+        /// The gateway's description.
+        public let description: String?
+        /// The gateway's domain name.
+        public let domainName: String?
+        public let listenerConfig: ListenerConfig?
+        public let managedEndpointConfiguration: ManagedEndpointConfiguration?
+        /// The networking port.
+        public let port: Int
+        /// The networking protocol.
+        public let `protocol`: `Protocol`
+        public let trustStoreConfiguration: TrustStoreConfiguration?
+
+        @inlinable
+        public init(clientRoutingPolicy: ClientRoutingPolicy? = nil, description: String? = nil, domainName: String? = nil, listenerConfig: ListenerConfig? = nil, managedEndpointConfiguration: ManagedEndpointConfiguration? = nil, port: Int, protocol: `Protocol`, trustStoreConfiguration: TrustStoreConfiguration? = nil) {
+            self.clientRoutingPolicy = clientRoutingPolicy
+            self.description = description
+            self.domainName = domainName
+            self.listenerConfig = listenerConfig
+            self.managedEndpointConfiguration = managedEndpointConfiguration
+            self.port = port
+            self.`protocol` = `protocol`
+            self.trustStoreConfiguration = trustStoreConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRoutingPolicy = "clientRoutingPolicy"
+            case description = "description"
+            case domainName = "domainName"
+            case listenerConfig = "listenerConfig"
+            case managedEndpointConfiguration = "managedEndpointConfiguration"
+            case port = "port"
+            case `protocol` = "protocol"
+            case trustStoreConfiguration = "trustStoreConfiguration"
+        }
+    }
+
+    public struct RoutingRuleParameters: AWSDecodableShape {
+        public let conditions: RuleCondition
+        public let priority: Int
+
+        @inlinable
+        public init(conditions: RuleCondition, priority: Int) {
+            self.conditions = conditions
+            self.priority = priority
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case conditions = "conditions"
+            case priority = "priority"
+        }
+    }
+
+    public struct RoutingRuleTarget: AWSDecodableShape {
+        /// The unique identifier of the rule's link.
+        public let linkId: String
+        public let ruleId: String
+
+        @inlinable
+        public init(linkId: String, ruleId: String) {
+            self.linkId = linkId
+            self.ruleId = ruleId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case linkId = "linkId"
+            case ruleId = "ruleId"
+        }
+    }
+
     public struct RuleCondition: AWSEncodableShape & AWSDecodableShape {
         /// The exact host header value to match.
         public let hostHeader: String?
@@ -2987,6 +4102,28 @@ extension RTBFabric {
             case pathPrefix = "pathPrefix"
             case queryStringEquals = "queryStringEquals"
             case queryStringExists = "queryStringExists"
+        }
+    }
+
+    public struct SequentialPipeline: AWSEncodableShape & AWSDecodableShape {
+        /// In execution order.
+        public let modules: [FlowModule]
+
+        @inlinable
+        public init(modules: [FlowModule]) {
+            self.modules = modules
+        }
+
+        public func validate(name: String) throws {
+            try self.modules.forEach {
+                try $0.validate(name: "\(name).modules[]")
+            }
+            try self.validate(self.modules, name: "modules", parent: name, max: 8)
+            try self.validate(self.modules, name: "modules", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case modules = "modules"
         }
     }
 
@@ -3091,6 +4228,44 @@ extension RTBFabric {
         public init() {}
     }
 
+    public struct Update: AWSDecodableShape {
+        /// The timestamp of when the update was created.
+        public let createdAt: Date
+        /// The causes of the failure. Present only when the update has failed.
+        public let errorDetails: [ErrorDetail]?
+        /// The changes that the update requested.
+        public let parameters: UpdateParameters?
+        /// The status of the update.
+        public let status: UpdateStatus
+        /// The resource that the update targeted.
+        public let target: UpdateTarget
+        /// The type of change.
+        public let type: UpdateType
+        /// The unique identifier of the update.
+        public let updateId: String
+
+        @inlinable
+        public init(createdAt: Date, errorDetails: [ErrorDetail]? = nil, parameters: UpdateParameters? = nil, status: UpdateStatus, target: UpdateTarget, type: UpdateType, updateId: String) {
+            self.createdAt = createdAt
+            self.errorDetails = errorDetails
+            self.parameters = parameters
+            self.status = status
+            self.target = target
+            self.type = type
+            self.updateId = updateId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case errorDetails = "errorDetails"
+            case parameters = "parameters"
+            case status = "status"
+            case target = "target"
+            case type = "type"
+            case updateId = "updateId"
+        }
+    }
+
     public struct UpdateLinkModuleFlowRequest: AWSEncodableShape {
         /// Specifies a unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This lets you safely retry the request without accidentally performing the same operation a second time. Passing the same value to a later call to an operation requires that you also pass the same value for all other parameters. We recommend that you use a UUID type of value. If you don't provide this value, then Amazon Web Services generates a random one for you. If you retry the operation with the same clientToken, but with different parameters, the retry fails with an IdempotentParameterMismatch error.
         public let clientToken: String
@@ -3143,22 +4318,28 @@ extension RTBFabric {
         public let linkId: String
         /// The status of the request.
         public let status: LinkStatus
+        /// The ID of the update this call started.
+        public let updateId: String?
 
         @inlinable
-        public init(gatewayId: String, linkId: String, status: LinkStatus) {
+        public init(gatewayId: String, linkId: String, status: LinkStatus, updateId: String? = nil) {
             self.gatewayId = gatewayId
             self.linkId = linkId
             self.status = status
+            self.updateId = updateId
         }
 
         private enum CodingKeys: String, CodingKey {
             case gatewayId = "gatewayId"
             case linkId = "linkId"
             case status = "status"
+            case updateId = "updateId"
         }
     }
 
     public struct UpdateLinkRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
+        public let clientToken: String?
         /// The unique identifier of the gateway.
         public let gatewayId: String
         /// The unique identifier of the link.
@@ -3169,7 +4350,8 @@ extension RTBFabric {
         public let timeoutInMillis: Int64?
 
         @inlinable
-        public init(gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, timeoutInMillis: Int64? = nil) {
+        public init(clientToken: String? = UpdateLinkRequest.idempotencyToken(), gatewayId: String, linkId: String, logSettings: LinkLogSettings? = nil, timeoutInMillis: Int64? = nil) {
+            self.clientToken = clientToken
             self.gatewayId = gatewayId
             self.linkId = linkId
             self.logSettings = logSettings
@@ -3179,6 +4361,7 @@ extension RTBFabric {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             request.encodePath(self.gatewayId, key: "gatewayId")
             request.encodePath(self.linkId, key: "linkId")
             try container.encodeIfPresent(self.logSettings, forKey: .logSettings)
@@ -3197,6 +4380,7 @@ extension RTBFabric {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
             case logSettings = "logSettings"
             case timeoutInMillis = "timeoutInMillis"
         }
@@ -3207,20 +4391,26 @@ extension RTBFabric {
         public let linkId: String
         /// The status of the request.
         public let status: LinkStatus
+        /// The ID of the update this call started.
+        public let updateId: String?
 
         @inlinable
-        public init(linkId: String, status: LinkStatus) {
+        public init(linkId: String, status: LinkStatus, updateId: String? = nil) {
             self.linkId = linkId
             self.status = status
+            self.updateId = updateId
         }
 
         private enum CodingKeys: String, CodingKey {
             case linkId = "linkId"
             case status = "status"
+            case updateId = "updateId"
         }
     }
 
     public struct UpdateLinkRoutingRuleRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier for the request. The SDK generates one when you don't.
+        public let clientToken: String?
         /// The updated conditions for the routing rule. All specified fields must match for the rule to apply. At least one condition field must be set.
         public let conditions: RuleCondition
         /// The unique identifier of the gateway.
@@ -3233,7 +4423,8 @@ extension RTBFabric {
         public let ruleId: String
 
         @inlinable
-        public init(conditions: RuleCondition, gatewayId: String, linkId: String, priority: Int, ruleId: String) {
+        public init(clientToken: String? = UpdateLinkRoutingRuleRequest.idempotencyToken(), conditions: RuleCondition, gatewayId: String, linkId: String, priority: Int, ruleId: String) {
+            self.clientToken = clientToken
             self.conditions = conditions
             self.gatewayId = gatewayId
             self.linkId = linkId
@@ -3244,6 +4435,7 @@ extension RTBFabric {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.conditions, forKey: .conditions)
             request.encodePath(self.gatewayId, key: "gatewayId")
             request.encodePath(self.linkId, key: "linkId")
@@ -3266,6 +4458,7 @@ extension RTBFabric {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
             case conditions = "conditions"
             case priority = "priority"
         }
@@ -3278,18 +4471,22 @@ extension RTBFabric {
         public let status: RuleStatus
         /// The timestamp of when the routing rule was last updated.
         public let updatedAt: Date
+        /// The ID of the update this call started.
+        public let updateId: String?
 
         @inlinable
-        public init(ruleId: String, status: RuleStatus, updatedAt: Date) {
+        public init(ruleId: String, status: RuleStatus, updatedAt: Date, updateId: String? = nil) {
             self.ruleId = ruleId
             self.status = status
             self.updatedAt = updatedAt
+            self.updateId = updateId
         }
 
         private enum CodingKeys: String, CodingKey {
             case ruleId = "ruleId"
             case status = "status"
             case updatedAt = "updatedAt"
+            case updateId = "updateId"
         }
     }
 
@@ -3429,18 +4626,48 @@ extension RTBFabric {
         public let gatewayId: String
         /// The status of the request.
         public let status: ResponderGatewayStatus
+        /// The ID of the update this call started.
+        public let updateId: String?
 
         @inlinable
-        public init(clientRoutingPolicy: ClientRoutingPolicy? = nil, gatewayId: String, status: ResponderGatewayStatus) {
+        public init(clientRoutingPolicy: ClientRoutingPolicy? = nil, gatewayId: String, status: ResponderGatewayStatus, updateId: String? = nil) {
             self.clientRoutingPolicy = clientRoutingPolicy
             self.gatewayId = gatewayId
             self.status = status
+            self.updateId = updateId
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientRoutingPolicy = "clientRoutingPolicy"
             case gatewayId = "gatewayId"
             case status = "status"
+            case updateId = "updateId"
+        }
+    }
+
+    public struct UpdateSummary: AWSDecodableShape {
+        /// The timestamp of when the update was created.
+        public let createdAt: Date
+        /// The status of the update.
+        public let status: UpdateStatus
+        /// The type of change.
+        public let type: UpdateType
+        /// The unique identifier of the update.
+        public let updateId: String
+
+        @inlinable
+        public init(createdAt: Date, status: UpdateStatus, type: UpdateType, updateId: String) {
+            self.createdAt = createdAt
+            self.status = status
+            self.type = type
+            self.updateId = updateId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case status = "status"
+            case type = "type"
+            case updateId = "updateId"
         }
     }
 }
@@ -3450,7 +4677,7 @@ extension RTBFabric {
 /// Error enum for RTBFabric
 public struct RTBFabricErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request could not be completed because you do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request could not be completed because of a conflict in the current state of the resource.

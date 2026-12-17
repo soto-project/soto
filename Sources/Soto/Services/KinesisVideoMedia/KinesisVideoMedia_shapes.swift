@@ -139,7 +139,7 @@ extension KinesisVideoMedia {
 /// Error enum for KinesisVideoMedia
 public struct KinesisVideoMediaErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.
         case clientLimitExceededException = "ClientLimitExceededException"
         /// Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client connections.

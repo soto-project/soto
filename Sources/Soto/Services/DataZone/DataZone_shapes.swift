@@ -37,6 +37,17 @@ extension DataZone {
         @inlinable public static var none: Self { .init(rawValue: "NONE") }
     }
 
+    public struct AssetOwnershipTransferStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        @inlinable public static var inProgress: Self { .init(rawValue: "IN_PROGRESS") }
+        @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
+    }
+
     public struct AttributeEntityType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -154,12 +165,16 @@ extension DataZone {
         @inlinable public static var athena: Self { .init(rawValue: "ATHENA") }
         @inlinable public static var bigquery: Self { .init(rawValue: "BIGQUERY") }
         @inlinable public static var databricks: Self { .init(rawValue: "DATABRICKS") }
+        /// A Databricks Unity Catalog (Iceberg REST) connection type.
+        @inlinable public static var databricksicebergrestcatalog: Self { .init(rawValue: "DATABRICKSICEBERGRESTCATALOG") }
         @inlinable public static var documentdb: Self { .init(rawValue: "DOCUMENTDB") }
         @inlinable public static var dynamodb: Self { .init(rawValue: "DYNAMODB") }
         /// A Git connection type.
         @inlinable public static var git: Self { .init(rawValue: "GIT") }
         @inlinable public static var hyperpod: Self { .init(rawValue: "HYPERPOD") }
         @inlinable public static var iam: Self { .init(rawValue: "IAM") }
+        /// A generic Iceberg REST catalog connection type.
+        @inlinable public static var icebergrestcatalog: Self { .init(rawValue: "ICEBERGRESTCATALOG") }
         @inlinable public static var mlflow: Self { .init(rawValue: "MLFLOW") }
         @inlinable public static var mysql: Self { .init(rawValue: "MYSQL") }
         @inlinable public static var opensearch: Self { .init(rawValue: "OPENSEARCH") }
@@ -169,11 +184,17 @@ extension DataZone {
         @inlinable public static var s3: Self { .init(rawValue: "S3") }
         @inlinable public static var saphana: Self { .init(rawValue: "SAPHANA") }
         @inlinable public static var snowflake: Self { .init(rawValue: "SNOWFLAKE") }
+        /// A Snowflake Horizon (Iceberg REST) catalog connection type.
+        @inlinable public static var snowflakeicebergrestcatalog: Self { .init(rawValue: "SNOWFLAKEICEBERGRESTCATALOG") }
         @inlinable public static var spark: Self { .init(rawValue: "SPARK") }
         @inlinable public static var sqlserver: Self { .init(rawValue: "SQLSERVER") }
         @inlinable public static var teradata: Self { .init(rawValue: "TERADATA") }
         @inlinable public static var vertica: Self { .init(rawValue: "VERTICA") }
         @inlinable public static var vpc: Self { .init(rawValue: "VPC") }
+        /// A Workday Data Connect (Iceberg REST) catalog connection type.
+        @inlinable public static var workdayicebergrestcatalog: Self { .init(rawValue: "WORKDAYICEBERGRESTCATALOG") }
+        /// A Workday Live Data Query connection type.
+        @inlinable public static var workdayldq: Self { .init(rawValue: "WORKDAYLDQ") }
         @inlinable public static var workflowsMwaa: Self { .init(rawValue: "WORKFLOWS_MWAA") }
     }
 
@@ -307,6 +328,18 @@ extension DataZone {
         @inlinable public static var create: Self { .init(rawValue: "CREATE") }
         @inlinable public static var delete: Self { .init(rawValue: "DELETE") }
         @inlinable public static var update: Self { .init(rawValue: "UPDATE") }
+    }
+
+    public struct DesignationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// System-defined designation that cannot be modified or deleted.
+        @inlinable public static var managed: Self { .init(rawValue: "MANAGED") }
+        /// Created by a user via the CreateDesignation API.
+        @inlinable public static var userCreated: Self { .init(rawValue: "USER_CREATED") }
     }
 
     public struct DomainStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -485,8 +518,12 @@ extension DataZone {
         @inlinable public var description: String { self.rawValue }
 
         @inlinable public static var bigquery: Self { .init(rawValue: "BIGQUERY") }
+        /// A Databricks Unity Catalog (Iceberg REST) connection type.
+        @inlinable public static var databricksicebergrestcatalog: Self { .init(rawValue: "DATABRICKSICEBERGRESTCATALOG") }
         @inlinable public static var documentdb: Self { .init(rawValue: "DOCUMENTDB") }
         @inlinable public static var dynamodb: Self { .init(rawValue: "DYNAMODB") }
+        /// A generic Iceberg REST catalog connection type.
+        @inlinable public static var icebergrestcatalog: Self { .init(rawValue: "ICEBERGRESTCATALOG") }
         @inlinable public static var mysql: Self { .init(rawValue: "MYSQL") }
         @inlinable public static var opensearch: Self { .init(rawValue: "OPENSEARCH") }
         @inlinable public static var oracle: Self { .init(rawValue: "ORACLE") }
@@ -494,9 +531,15 @@ extension DataZone {
         @inlinable public static var redshift: Self { .init(rawValue: "REDSHIFT") }
         @inlinable public static var saphana: Self { .init(rawValue: "SAPHANA") }
         @inlinable public static var snowflake: Self { .init(rawValue: "SNOWFLAKE") }
+        /// A Snowflake Horizon (Iceberg REST) catalog connection type.
+        @inlinable public static var snowflakeicebergrestcatalog: Self { .init(rawValue: "SNOWFLAKEICEBERGRESTCATALOG") }
         @inlinable public static var sqlserver: Self { .init(rawValue: "SQLSERVER") }
         @inlinable public static var teradata: Self { .init(rawValue: "TERADATA") }
         @inlinable public static var vertica: Self { .init(rawValue: "VERTICA") }
+        /// A Workday Data Connect (Iceberg REST) catalog connection type.
+        @inlinable public static var workdayicebergrestcatalog: Self { .init(rawValue: "WORKDAYICEBERGRESTCATALOG") }
+        /// A Workday Live Data Query connection type.
+        @inlinable public static var workdayldq: Self { .init(rawValue: "WORKDAYLDQ") }
     }
 
     public struct GovernanceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -804,6 +847,28 @@ extension DataZone {
         @inlinable public static var task: Self { .init(rawValue: "TASK") }
     }
 
+    public struct NotifyOnState: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Notify when the notebook run fails.
+        @inlinable public static var failed: Self { .init(rawValue: "FAILED") }
+        /// Notify when the notebook run is queued.
+        @inlinable public static var queued: Self { .init(rawValue: "QUEUED") }
+        /// Notify when the notebook run is running.
+        @inlinable public static var running: Self { .init(rawValue: "RUNNING") }
+        /// Notify when the notebook run is starting.
+        @inlinable public static var starting: Self { .init(rawValue: "STARTING") }
+        /// Notify when the notebook run is stopped.
+        @inlinable public static var stopped: Self { .init(rawValue: "STOPPED") }
+        /// Notify when the notebook run is stopping.
+        @inlinable public static var stopping: Self { .init(rawValue: "STOPPING") }
+        /// Notify when the notebook run succeeds.
+        @inlinable public static var succeeded: Self { .init(rawValue: "SUCCEEDED") }
+    }
+
     public struct OAuth2GrantType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -861,6 +926,16 @@ extension DataZone {
         @inlinable public static var contributor: Self { .init(rawValue: "CONTRIBUTOR") }
         @inlinable public static var owner: Self { .init(rawValue: "OWNER") }
         @inlinable public static var projectCatalogSteward: Self { .init(rawValue: "PROJECT_CATALOG_STEWARD") }
+        @inlinable public static var userCreatedDesignation: Self { .init(rawValue: "USER_CREATED_DESIGNATION") }
+    }
+
+    public struct ProjectProfileAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disassociate: Self { .init(rawValue: "DISASSOCIATE") }
     }
 
     public struct ProjectStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1270,6 +1345,7 @@ extension DataZone {
         @inlinable public static var projectCatalogViewer: Self { .init(rawValue: "PROJECT_CATALOG_VIEWER") }
         @inlinable public static var projectContributor: Self { .init(rawValue: "PROJECT_CONTRIBUTOR") }
         @inlinable public static var projectOwner: Self { .init(rawValue: "PROJECT_OWNER") }
+        @inlinable public static var userCreatedDesignation: Self { .init(rawValue: "USER_CREATED_DESIGNATION") }
     }
 
     public struct UserProfileStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -2885,6 +2961,58 @@ extension DataZone {
         }
     }
 
+    public enum SourceLocation: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The Amazon Simple Storage Service URI of the notebook source file.
+        case s3(String)
+        /// The Amazon Simple Storage Service objects to import as the notebook's cells. One cell is created for each object, in the order in which you list them.
+        case s3Files(S3FilesLocation)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .s3:
+                let value = try container.decode(String.self, forKey: .s3)
+                self = .s3(value)
+            case .s3Files:
+                let value = try container.decode(S3FilesLocation.self, forKey: .s3Files)
+                self = .s3Files(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .s3(let value):
+                try container.encode(value, forKey: .s3)
+            case .s3Files(let value):
+                try container.encode(value, forKey: .s3Files)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .s3(let value):
+                try self.validate(value, name: "s3", parent: name, max: 1024)
+                try self.validate(value, name: "s3", parent: name, min: 1)
+                try self.validate(value, name: "s3", parent: name, pattern: "^s3://.+$")
+            case .s3Files(let value):
+                try value.validate(name: "\(name).s3Files")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "s3"
+            case s3Files = "s3Files"
+        }
+    }
+
     public enum SubscribedListingItem: AWSDecodableShape, Sendable {
         /// The asset for which the subscription grant is created.
         case assetListing(SubscribedAssetListing)
@@ -3267,6 +3395,8 @@ extension DataZone {
         public let createdBy: String
         /// Specifies the reason for accepting the subscription request.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The unique identifier of the Amazon DataZone domain where the specified subscription request was accepted.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -3291,10 +3421,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -3312,6 +3443,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -4042,6 +4174,36 @@ extension DataZone {
         }
     }
 
+    public struct AssetOwnershipTransfer: AWSDecodableShape {
+        /// The ID of the project that owned the asset when the transfer started.
+        public let sourceProjectId: String
+        /// The timestamp of when the transfer started.
+        public let startedAt: Date?
+        /// The status of the ownership transfer. Valid values:    IN_PROGRESS — The transfer is in progress. Requests that change the asset or its listing fail until the transfer completes.    SUCCEEDED — The transfer completed. The target project owns the asset, its listing, and the subscriptions to the asset.    FAILED — The transfer didn't complete, and the service rolled back its changes. The source project owns the asset.
+        public let status: AssetOwnershipTransferStatus
+        /// The ID of the project that the asset is transferred to.
+        public let targetProjectId: String
+        /// The timestamp of when the status of the transfer was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(sourceProjectId: String, startedAt: Date? = nil, status: AssetOwnershipTransferStatus, targetProjectId: String, updatedAt: Date? = nil) {
+            self.sourceProjectId = sourceProjectId
+            self.startedAt = startedAt
+            self.status = status
+            self.targetProjectId = targetProjectId
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceProjectId = "sourceProjectId"
+            case startedAt = "startedAt"
+            case status = "status"
+            case targetProjectId = "targetProjectId"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct AssetPermission: AWSEncodableShape {
         /// The asset ID as part of the asset permissions.
         public let assetId: String
@@ -4460,17 +4622,21 @@ extension DataZone {
     public struct AuthenticationConfigurationPatch: AWSEncodableShape {
         /// The basic authentication credentials of a connection.
         public let basicAuthenticationCredentials: BasicAuthenticationCredentials?
+        /// The OAuth2 properties, such as the client application, grant type, and token URL, that you want to update for a connection. Only the properties that you specify are updated; the connection keeps its existing values for the properties that you omit.
+        public let oAuth2Properties: OAuth2PropertiesPatch?
         /// The secret ARN of a connection.
         public let secretArn: String?
 
         @inlinable
-        public init(basicAuthenticationCredentials: BasicAuthenticationCredentials? = nil, secretArn: String? = nil) {
+        public init(basicAuthenticationCredentials: BasicAuthenticationCredentials? = nil, oAuth2Properties: OAuth2PropertiesPatch? = nil, secretArn: String? = nil) {
             self.basicAuthenticationCredentials = basicAuthenticationCredentials
+            self.oAuth2Properties = oAuth2Properties
             self.secretArn = secretArn
         }
 
         private enum CodingKeys: String, CodingKey {
             case basicAuthenticationCredentials = "basicAuthenticationCredentials"
+            case oAuth2Properties = "oAuth2Properties"
             case secretArn = "secretArn"
         }
     }
@@ -4798,6 +4964,8 @@ extension DataZone {
         public let createdAt: Date
         /// Specifies the Amazon DataZone user who is cancelling the subscription.
         public let createdBy: String
+        /// The default location in which grants for this subscription are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The unique identifier of the Amazon DataZone domain where the subscription is being cancelled.
         public let domainId: String
         /// The identifier of the subscription.
@@ -4818,9 +4986,10 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.id = id
             self.retainPermissions = retainPermissions
@@ -4835,6 +5004,7 @@ extension DataZone {
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case id = "id"
             case retainPermissions = "retainPermissions"
@@ -6424,6 +6594,105 @@ extension DataZone {
         }
     }
 
+    public struct CreateDesignationInput: AWSEncodableShape {
+        /// Specifies whether deletion protection is enabled for this designation. Defaults to true when omitted. When enabled, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+        public let deletionProtection: Bool?
+        /// A human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The identifier of the Amazon DataZone domain in which the designation is created.
+        public let domainIdentifier: String
+        /// The name of the designation. The name must be unique within the domain.
+        public let name: String
+        /// The Cedar permit policy that defines the actions holders of this designation are allowed to perform.
+        public let policy: String
+
+        @inlinable
+        public init(deletionProtection: Bool? = nil, description: String? = nil, domainIdentifier: String, name: String, policy: String) {
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.domainIdentifier = domainIdentifier
+            self.name = name
+            self.policy = policy
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            try container.encode(self.name, forKey: .name)
+            try container.encode(self.policy, forKey: .policy)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\w -]+$")
+            try self.validate(self.policy, name: "policy", parent: name, max: 10000)
+            try self.validate(self.policy, name: "policy", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case name = "name"
+            case policy = "policy"
+        }
+    }
+
+    public struct CreateDesignationOutput: AWSDecodableShape {
+        /// The date and time when the designation was created.
+        public let createdAt: Date?
+        /// The identifier of the Amazon DataZone user who created the designation.
+        public let createdBy: String
+        /// Specifies whether deletion protection is enabled for this designation. When true, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+        public let deletionProtection: Bool
+        /// A human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The classification of this designation. Valid values:    MANAGED — System-defined designations that cannot be modified or deleted.    USER_CREATED — Designations created through CreateDesignation.
+        public let designationType: DesignationType
+        /// The identifier of the Amazon DataZone domain in which the designation was created.
+        public let domainId: String
+        /// The unique ID of the designation.
+        public let id: String
+        /// The date and time when the designation was last updated.
+        public let lastUpdatedAt: Date?
+        /// The name of the designation. The name is unique within the domain.
+        public let name: String
+        /// The Cedar permit policy that governs the actions holders of this designation are allowed to perform.
+        public let policy: String
+
+        @inlinable
+        public init(createdAt: Date? = nil, createdBy: String, deletionProtection: Bool, description: String? = nil, designationType: DesignationType, domainId: String, id: String, lastUpdatedAt: Date? = nil, name: String, policy: String) {
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.designationType = designationType
+            self.domainId = domainId
+            self.id = id
+            self.lastUpdatedAt = lastUpdatedAt
+            self.name = name
+            self.policy = policy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case designationType = "designationType"
+            case domainId = "domainId"
+            case id = "id"
+            case lastUpdatedAt = "lastUpdatedAt"
+            case name = "name"
+            case policy = "policy"
+        }
+    }
+
     public struct CreateDomainInput: AWSEncodableShape {
         /// A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.
         public let clientToken: String?
@@ -7920,6 +8189,9 @@ extension DataZone {
             }
             try self.validate(self.glossaryTerms, name: "glossaryTerms", parent: name, max: 20)
             try self.validate(self.glossaryTerms, name: "glossaryTerms", parent: name, min: 1)
+            try self.membershipAssignments?.forEach {
+                try $0.validate(name: "\(name).membershipAssignments[]")
+            }
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[\\w -]+$")
@@ -7960,13 +8232,16 @@ extension DataZone {
         public let member: Member
         /// The ID of the project for which this project membership was created.
         public let projectIdentifier: String
+        /// The ID of the user-created designation to assign to the project member. Required when designation is USER_CREATED_DESIGNATION; must not be provided otherwise.
+        public let userCreatedDesignationId: String?
 
         @inlinable
-        public init(designation: UserDesignation, domainIdentifier: String, member: Member, projectIdentifier: String) {
+        public init(designation: UserDesignation, domainIdentifier: String, member: Member, projectIdentifier: String, userCreatedDesignationId: String? = nil) {
             self.designation = designation
             self.domainIdentifier = domainIdentifier
             self.member = member
             self.projectIdentifier = projectIdentifier
+            self.userCreatedDesignationId = userCreatedDesignationId
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -7976,16 +8251,19 @@ extension DataZone {
             request.encodePath(self.domainIdentifier, key: "domainIdentifier")
             try container.encode(self.member, forKey: .member)
             request.encodePath(self.projectIdentifier, key: "projectIdentifier")
+            try container.encodeIfPresent(self.userCreatedDesignationId, forKey: .userCreatedDesignationId)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.userCreatedDesignationId, name: "userCreatedDesignationId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case designation = "designation"
             case member = "member"
+            case userCreatedDesignationId = "userCreatedDesignationId"
         }
     }
 
@@ -8354,16 +8632,22 @@ extension DataZone {
         public let environmentIdentifier: String
         /// The entity to which the subscription is to be granted.
         public let grantedEntity: GrantedEntityInput
+        /// The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal to which the subscription grant is given.
+        public let subscribedPrincipal: SubscribedPrincipalInput?
         /// The ID of the subscription target for which the subscription grant is created.
         public let subscriptionTargetIdentifier: String?
 
         @inlinable
-        public init(assetTargetNames: [AssetTargetNameMap]? = nil, clientToken: String? = CreateSubscriptionGrantInput.idempotencyToken(), domainIdentifier: String, environmentIdentifier: String, grantedEntity: GrantedEntityInput, subscriptionTargetIdentifier: String? = nil) {
+        public init(assetTargetNames: [AssetTargetNameMap]? = nil, clientToken: String? = CreateSubscriptionGrantInput.idempotencyToken(), domainIdentifier: String, environmentIdentifier: String, grantedEntity: GrantedEntityInput, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipalInput? = nil, subscriptionTargetIdentifier: String? = nil) {
             self.assetTargetNames = assetTargetNames
             self.clientToken = clientToken
             self.domainIdentifier = domainIdentifier
             self.environmentIdentifier = environmentIdentifier
             self.grantedEntity = grantedEntity
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionTargetIdentifier = subscriptionTargetIdentifier
         }
 
@@ -8375,6 +8659,8 @@ extension DataZone {
             request.encodePath(self.domainIdentifier, key: "domainIdentifier")
             try container.encode(self.environmentIdentifier, forKey: .environmentIdentifier)
             try container.encode(self.grantedEntity, forKey: .grantedEntity)
+            try container.encodeIfPresent(self.subscribedLocation, forKey: .subscribedLocation)
+            try container.encodeIfPresent(self.subscribedPrincipal, forKey: .subscribedPrincipal)
             try container.encodeIfPresent(self.subscriptionTargetIdentifier, forKey: .subscriptionTargetIdentifier)
         }
 
@@ -8385,6 +8671,8 @@ extension DataZone {
             try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.environmentIdentifier, name: "environmentIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.grantedEntity.validate(name: "\(name).grantedEntity")
+            try self.subscribedLocation?.validate(name: "\(name).subscribedLocation")
+            try self.subscribedPrincipal?.validate(name: "\(name).subscribedPrincipal")
             try self.validate(self.subscriptionTargetIdentifier, name: "subscriptionTargetIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
 
@@ -8393,6 +8681,8 @@ extension DataZone {
             case clientToken = "clientToken"
             case environmentIdentifier = "environmentIdentifier"
             case grantedEntity = "grantedEntity"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionTargetIdentifier = "subscriptionTargetIdentifier"
         }
     }
@@ -8414,6 +8704,10 @@ extension DataZone {
         public let id: String
         /// The status of the subscription grant.
         public let status: SubscriptionGrantOverallStatus
+        /// The location in which the subscription grant is fulfilled.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal that has the subscription grant.
+        public let subscribedPrincipal: SubscribedPrincipal?
         /// The identifier of the subscription grant.
         public let subscriptionId: String?
         /// The ID of the subscription target for which the subscription grant is created.
@@ -8424,7 +8718,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -8433,6 +8727,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = nil
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -8441,7 +8737,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members subscriptionId have been deprecated")
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -8450,6 +8746,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = subscriptionId
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -8465,6 +8763,8 @@ extension DataZone {
             case grantedEntity = "grantedEntity"
             case id = "id"
             case status = "status"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionId = "subscriptionId"
             case subscriptionTargetId = "subscriptionTargetId"
             case updatedAt = "updatedAt"
@@ -8479,6 +8779,8 @@ extension DataZone {
         public let assetScopes: [AcceptedAssetScope]?
         /// A unique, case-sensitive identifier that is provided to ensure the idempotency of the request.
         public let clientToken: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The ID of the Amazon DataZone domain in which the subscription request is created.
         public let domainIdentifier: String
         /// The metadata form included in the subscription request.
@@ -8491,10 +8793,11 @@ extension DataZone {
         public let subscribedPrincipals: [SubscribedPrincipalInput]
 
         @inlinable
-        public init(assetPermissions: [AssetPermission]? = nil, assetScopes: [AcceptedAssetScope]? = nil, clientToken: String? = CreateSubscriptionRequestInput.idempotencyToken(), domainIdentifier: String, metadataForms: [FormInput]? = nil, requestReason: String, subscribedListings: [SubscribedListingInput], subscribedPrincipals: [SubscribedPrincipalInput]) {
+        public init(assetPermissions: [AssetPermission]? = nil, assetScopes: [AcceptedAssetScope]? = nil, clientToken: String? = CreateSubscriptionRequestInput.idempotencyToken(), defaultSubscribedLocation: SubscribedLocation? = nil, domainIdentifier: String, metadataForms: [FormInput]? = nil, requestReason: String, subscribedListings: [SubscribedListingInput], subscribedPrincipals: [SubscribedPrincipalInput]) {
             self.assetPermissions = assetPermissions
             self.assetScopes = assetScopes
             self.clientToken = clientToken
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainIdentifier = domainIdentifier
             self.metadataForms = metadataForms
             self.requestReason = requestReason
@@ -8508,6 +8811,7 @@ extension DataZone {
             try container.encodeIfPresent(self.assetPermissions, forKey: .assetPermissions)
             try container.encodeIfPresent(self.assetScopes, forKey: .assetScopes)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.defaultSubscribedLocation, forKey: .defaultSubscribedLocation)
             request.encodePath(self.domainIdentifier, key: "domainIdentifier")
             try container.encodeIfPresent(self.metadataForms, forKey: .metadataForms)
             try container.encode(self.requestReason, forKey: .requestReason)
@@ -8522,6 +8826,7 @@ extension DataZone {
             try self.assetScopes?.forEach {
                 try $0.validate(name: "\(name).assetScopes[]")
             }
+            try self.defaultSubscribedLocation?.validate(name: "\(name).defaultSubscribedLocation")
             try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
             try self.metadataForms?.forEach {
                 try $0.validate(name: "\(name).metadataForms[]")
@@ -8544,6 +8849,7 @@ extension DataZone {
             case assetPermissions = "assetPermissions"
             case assetScopes = "assetScopes"
             case clientToken = "clientToken"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case metadataForms = "metadataForms"
             case requestReason = "requestReason"
             case subscribedListings = "subscribedListings"
@@ -8558,6 +8864,8 @@ extension DataZone {
         public let createdBy: String
         /// The decision comment of the subscription request.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The ID of the Amazon DataZone domain in whcih the subscription request is created.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -8582,10 +8890,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -8603,6 +8912,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -9764,6 +10074,37 @@ extension DataZone {
         }
     }
 
+    public struct DeleteDesignationInput: AWSEncodableShape {
+        /// The identifier of the Amazon DataZone domain that contains the designation to delete.
+        public let domainIdentifier: String
+        /// The unique ID of the designation to delete.
+        public let identifier: String
+
+        @inlinable
+        public init(domainIdentifier: String, identifier: String) {
+            self.domainIdentifier = domainIdentifier
+            self.identifier = identifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            request.encodePath(self.identifier, key: "identifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteDesignationOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteDomainInput: AWSEncodableShape {
         /// Specifies whether to delete the domain along with all of its associated resources. When you use this parameter, Amazon DataZone deletes the domain and cleanly removes its associated resources without leaving orphaned resources behind. Amazon DataZone reports deletion progress in the deleteProgress field. Amazon DataZone reports any resources that it can't delete in the failureReasons field of the GetDomain response. You can't use this parameter together with skipDeletionCheck. If you don't specify a value, the default is false.
         public let cascadeDelete: Bool?
@@ -10386,6 +10727,10 @@ extension DataZone {
         public let id: String
         /// The status of the subscription grant that is deleted.
         public let status: SubscriptionGrantOverallStatus
+        /// The location in which the subscription grant is fulfilled.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal that has the subscription grant.
+        public let subscribedPrincipal: SubscribedPrincipal?
         /// The identifier of the subsctiption whose subscription grant is to be deleted.
         public let subscriptionId: String?
         /// The ID of the subscription target associated with the subscription grant that is deleted.
@@ -10396,7 +10741,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -10405,6 +10750,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = nil
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -10413,7 +10760,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members subscriptionId have been deprecated")
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -10422,6 +10769,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = subscriptionId
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -10437,6 +10786,8 @@ extension DataZone {
             case grantedEntity = "grantedEntity"
             case id = "id"
             case status = "status"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionId = "subscriptionId"
             case subscriptionTargetId = "subscriptionTargetId"
             case updatedAt = "updatedAt"
@@ -10600,6 +10951,52 @@ extension DataZone {
         private enum CodingKeys: String, CodingKey {
             case endTimeoutMinutes = "endTimeoutMinutes"
             case startTimeoutMinutes = "startTimeoutMinutes"
+        }
+    }
+
+    public struct DesignationSummary: AWSDecodableShape {
+        /// The date and time when the designation was created.
+        public let createdAt: Date?
+        /// The identifier of the Amazon DataZone user who created the designation.
+        public let createdBy: String
+        /// Specifies whether deletion protection is enabled for this designation. When true, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+        public let deletionProtection: Bool
+        /// A human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The classification of this designation. Valid values:    MANAGED — System-defined designation.    USER_CREATED — User-created designation.
+        public let designationType: DesignationType?
+        /// The identifier of the Amazon DataZone domain that contains the designation.
+        public let domainId: String
+        /// The unique ID of the designation.
+        public let id: String
+        /// The name of the designation. The name is unique within the domain.
+        public let name: String
+        /// The date and time when the designation was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(createdAt: Date? = nil, createdBy: String, deletionProtection: Bool, description: String? = nil, designationType: DesignationType? = nil, domainId: String, id: String, name: String, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.designationType = designationType
+            self.domainId = domainId
+            self.id = id
+            self.name = name
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case designationType = "designationType"
+            case domainId = "domainId"
+            case id = "id"
+            case name = "name"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -11196,6 +11593,8 @@ extension DataZone {
     }
 
     public struct EnvironmentConfigurationUserParameter: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the environment blueprint.
+        public let environmentBlueprintId: String?
         /// The environment configuration name.
         public let environmentConfigurationName: String?
         /// The ID of the environment.
@@ -11206,7 +11605,8 @@ extension DataZone {
         public let environmentResolvedAccount: EnvironmentResolvedAccount?
 
         @inlinable
-        public init(environmentConfigurationName: String? = nil, environmentId: String? = nil, environmentParameters: [EnvironmentParameter]? = nil, environmentResolvedAccount: EnvironmentResolvedAccount? = nil) {
+        public init(environmentBlueprintId: String? = nil, environmentConfigurationName: String? = nil, environmentId: String? = nil, environmentParameters: [EnvironmentParameter]? = nil, environmentResolvedAccount: EnvironmentResolvedAccount? = nil) {
+            self.environmentBlueprintId = environmentBlueprintId
             self.environmentConfigurationName = environmentConfigurationName
             self.environmentId = environmentId
             self.environmentParameters = environmentParameters
@@ -11214,6 +11614,7 @@ extension DataZone {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.environmentBlueprintId, name: "environmentBlueprintId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.environmentConfigurationName, name: "environmentConfigurationName", parent: name, max: 64)
             try self.validate(self.environmentConfigurationName, name: "environmentConfigurationName", parent: name, min: 1)
             try self.validate(self.environmentConfigurationName, name: "environmentConfigurationName", parent: name, pattern: "^[\\w -]+$")
@@ -11222,6 +11623,7 @@ extension DataZone {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case environmentBlueprintId = "environmentBlueprintId"
             case environmentConfigurationName = "environmentConfigurationName"
             case environmentId = "environmentId"
             case environmentParameters = "environmentParameters"
@@ -11937,6 +12339,8 @@ extension DataZone {
         public let listing: AssetListingDetails?
         /// The name of the asset.
         public let name: String
+        /// The most recent ownership transfer of the asset. The response omits this member if the asset has never had an ownership transfer.
+        public let ownershipTransfer: AssetOwnershipTransfer?
         /// The ID of the project that owns the asset.
         public let owningProjectId: String
         /// The read-only metadata forms attached to the asset.
@@ -11949,7 +12353,7 @@ extension DataZone {
         public let typeRevision: String
 
         @inlinable
-        public init(createdAt: Date? = nil, createdBy: String? = nil, description: String? = nil, domainId: String, externalIdentifier: String? = nil, firstRevisionCreatedAt: Date? = nil, firstRevisionCreatedBy: String? = nil, formsOutput: [FormOutput], glossaryTerms: [String]? = nil, governedGlossaryTerms: [String]? = nil, id: String, latestTimeSeriesDataPointFormsOutput: [TimeSeriesDataPointSummaryFormOutput]? = nil, listing: AssetListingDetails? = nil, name: String, owningProjectId: String, readOnlyFormsOutput: [FormOutput]? = nil, revision: String, typeIdentifier: String, typeRevision: String) {
+        public init(createdAt: Date? = nil, createdBy: String? = nil, description: String? = nil, domainId: String, externalIdentifier: String? = nil, firstRevisionCreatedAt: Date? = nil, firstRevisionCreatedBy: String? = nil, formsOutput: [FormOutput], glossaryTerms: [String]? = nil, governedGlossaryTerms: [String]? = nil, id: String, latestTimeSeriesDataPointFormsOutput: [TimeSeriesDataPointSummaryFormOutput]? = nil, listing: AssetListingDetails? = nil, name: String, ownershipTransfer: AssetOwnershipTransfer? = nil, owningProjectId: String, readOnlyFormsOutput: [FormOutput]? = nil, revision: String, typeIdentifier: String, typeRevision: String) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.description = description
@@ -11964,6 +12368,7 @@ extension DataZone {
             self.latestTimeSeriesDataPointFormsOutput = latestTimeSeriesDataPointFormsOutput
             self.listing = listing
             self.name = name
+            self.ownershipTransfer = ownershipTransfer
             self.owningProjectId = owningProjectId
             self.readOnlyFormsOutput = readOnlyFormsOutput
             self.revision = revision
@@ -11986,6 +12391,7 @@ extension DataZone {
             case latestTimeSeriesDataPointFormsOutput = "latestTimeSeriesDataPointFormsOutput"
             case listing = "listing"
             case name = "name"
+            case ownershipTransfer = "ownershipTransfer"
             case owningProjectId = "owningProjectId"
             case readOnlyFormsOutput = "readOnlyFormsOutput"
             case revision = "revision"
@@ -12565,6 +12971,83 @@ extension DataZone {
             case stoppedAt = "stoppedAt"
             case type = "type"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetDesignationInput: AWSEncodableShape {
+        /// The identifier of the Amazon DataZone domain that contains the designation.
+        public let domainIdentifier: String
+        /// The unique ID of the designation to retrieve.
+        public let identifier: String
+
+        @inlinable
+        public init(domainIdentifier: String, identifier: String) {
+            self.domainIdentifier = domainIdentifier
+            self.identifier = identifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            request.encodePath(self.identifier, key: "identifier")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetDesignationOutput: AWSDecodableShape {
+        /// The date and time when the designation was created.
+        public let createdAt: Date?
+        /// The identifier of the Amazon DataZone user who created the designation.
+        public let createdBy: String
+        /// Specifies whether deletion protection is enabled for this designation. When true, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+        public let deletionProtection: Bool
+        /// A human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The classification of this designation. Valid values:    MANAGED — System-defined designations that cannot be modified or deleted.    USER_CREATED — Designations created through CreateDesignation.
+        public let designationType: DesignationType
+        /// The identifier of the Amazon DataZone domain that contains the designation.
+        public let domainId: String
+        /// The unique ID of the designation.
+        public let id: String
+        /// The date and time when the designation was last updated.
+        public let lastUpdatedAt: Date?
+        /// The name of the designation. The name is unique within the domain.
+        public let name: String
+        /// The Cedar permit policy that governs the actions holders of this designation are allowed to perform.
+        public let policy: String
+
+        @inlinable
+        public init(createdAt: Date? = nil, createdBy: String, deletionProtection: Bool, description: String? = nil, designationType: DesignationType, domainId: String, id: String, lastUpdatedAt: Date? = nil, name: String, policy: String) {
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.designationType = designationType
+            self.domainId = domainId
+            self.id = id
+            self.lastUpdatedAt = lastUpdatedAt
+            self.name = name
+            self.policy = policy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case designationType = "designationType"
+            case domainId = "domainId"
+            case id = "id"
+            case lastUpdatedAt = "lastUpdatedAt"
+            case name = "name"
+            case policy = "policy"
         }
     }
 
@@ -14305,6 +14788,8 @@ extension DataZone {
         public let networkConfiguration: NetworkConfig?
         /// The identifier of the notebook.
         public let notebookId: String
+        /// The notification configuration of the notebook run, including the notebook run states that trigger notifications.
+        public let notificationConfiguration: NotificationConfig?
         /// The identifier of the project that owns the notebook run.
         public let owningProjectId: String
         /// The sensitive parameters of the notebook run.
@@ -14327,7 +14812,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(cellOrder: [CellInformation]? = nil, completedAt: Date? = nil, computeConfiguration: ComputeConfig? = nil, createdAt: Date? = nil, createdBy: String? = nil, domainId: String, environmentConfiguration: EnvironmentConfig? = nil, error: NotebookRunError? = nil, id: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookId: String, owningProjectId: String, parameters: [String: String]? = nil, scheduleId: String? = nil, startedAt: Date? = nil, status: NotebookRunStatus, storageConfiguration: StorageConfig? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil, updatedAt: Date? = nil, updatedBy: String? = nil) {
+        public init(cellOrder: [CellInformation]? = nil, completedAt: Date? = nil, computeConfiguration: ComputeConfig? = nil, createdAt: Date? = nil, createdBy: String? = nil, domainId: String, environmentConfiguration: EnvironmentConfig? = nil, error: NotebookRunError? = nil, id: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookId: String, notificationConfiguration: NotificationConfig? = nil, owningProjectId: String, parameters: [String: String]? = nil, scheduleId: String? = nil, startedAt: Date? = nil, status: NotebookRunStatus, storageConfiguration: StorageConfig? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil, updatedAt: Date? = nil, updatedBy: String? = nil) {
             self.cellOrder = cellOrder
             self.completedAt = completedAt
             self.computeConfiguration = computeConfiguration
@@ -14340,6 +14825,7 @@ extension DataZone {
             self.metadata = metadata
             self.networkConfiguration = networkConfiguration
             self.notebookId = notebookId
+            self.notificationConfiguration = notificationConfiguration
             self.owningProjectId = owningProjectId
             self.parameters = parameters
             self.scheduleId = scheduleId
@@ -14365,6 +14851,7 @@ extension DataZone {
             case metadata = "metadata"
             case networkConfiguration = "networkConfiguration"
             case notebookId = "notebookId"
+            case notificationConfiguration = "notificationConfiguration"
             case owningProjectId = "owningProjectId"
             case parameters = "parameters"
             case scheduleId = "scheduleId"
@@ -14711,6 +15198,10 @@ extension DataZone {
         public let id: String
         /// The status of the subscription grant.
         public let status: SubscriptionGrantOverallStatus
+        /// The location in which the subscription grant is fulfilled.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal that has the subscription grant.
+        public let subscribedPrincipal: SubscribedPrincipal?
         /// The identifier of the subscription.
         public let subscriptionId: String?
         /// The subscription target ID associated with the subscription grant.
@@ -14721,7 +15212,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -14730,6 +15221,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = nil
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -14738,7 +15231,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members subscriptionId have been deprecated")
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -14747,6 +15240,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = subscriptionId
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -14762,6 +15257,8 @@ extension DataZone {
             case grantedEntity = "grantedEntity"
             case id = "id"
             case status = "status"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionId = "subscriptionId"
             case subscriptionTargetId = "subscriptionTargetId"
             case updatedAt = "updatedAt"
@@ -14801,6 +15298,8 @@ extension DataZone {
         public let createdAt: Date
         /// The Amazon DataZone user who created the subscription.
         public let createdBy: String
+        /// The default location in which grants for this subscription are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The ID of the Amazon DataZone domain in which the subscription exists.
         public let domainId: String
         /// The ID of the subscription.
@@ -14821,9 +15320,10 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.id = id
             self.retainPermissions = retainPermissions
@@ -14838,6 +15338,7 @@ extension DataZone {
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case id = "id"
             case retainPermissions = "retainPermissions"
@@ -14884,6 +15385,8 @@ extension DataZone {
         public let createdBy: String
         /// The decision comment of the subscription request.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The Amazon DataZone domain of the subscription request.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -14908,10 +15411,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -14929,6 +15433,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -17224,6 +17729,58 @@ extension DataZone {
         }
     }
 
+    public struct ListDesignationsInput: AWSEncodableShape {
+        /// The identifier of the Amazon DataZone domain that contains the designations to list.
+        public let domainIdentifier: String
+        /// The maximum number of designations to return in a single call to ListDesignations. If the number of designations exceeds MaxResults, the response includes a NextToken value. Use that token in a subsequent call to ListDesignations to retrieve the next set of designations. The default value is 20.
+        public let maxResults: Int?
+        /// If the results exceed the value of MaxResults, the previous call returns a pagination token. Specify this token in a subsequent call to ListDesignations to retrieve the next set of results. If not specified, the operation returns the first page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.domainIdentifier = domainIdentifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 10)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 8192)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListDesignationsOutput: AWSDecodableShape {
+        /// The designation summaries that ListDesignations returned. Each item contains summary information about a designation in the domain.
+        public let items: [DesignationSummary]?
+        /// A pagination token that indicates that more results are available. Pass this token to a subsequent call to ListDesignations to retrieve the next page of results. If there are no more results, this value is null.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [DesignationSummary]? = nil, nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListDomainUnitsForParentInput: AWSEncodableShape {
         /// The ID of the domain in which you want to list domain units for a parent domain unit.
         public let domainIdentifier: String
@@ -18598,6 +19155,8 @@ extension DataZone {
         public let owningProjectId: String?
         /// The ID of the owning user.
         public let owningUserId: String?
+        /// The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.
+        public let requesterId: String?
         /// Specifies the way of sorting the results of this action.
         public let sortBy: SortKey?
         /// Specifies the sort order of this action.
@@ -18610,7 +19169,7 @@ extension DataZone {
         public let subscriptionTargetId: String?
 
         @inlinable
-        public init(domainIdentifier: String, environmentId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortOrder: SortOrder? = nil, subscribedListingId: String? = nil, subscriptionId: String? = nil, subscriptionTargetId: String? = nil) {
+        public init(domainIdentifier: String, environmentId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortOrder: SortOrder? = nil, subscribedListingId: String? = nil, subscriptionId: String? = nil, subscriptionTargetId: String? = nil) {
             self.domainIdentifier = domainIdentifier
             self.environmentId = environmentId
             self.maxResults = maxResults
@@ -18619,6 +19178,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = nil
             self.sortOrder = sortOrder
             self.subscribedListingId = subscribedListingId
@@ -18628,7 +19188,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members sortBy have been deprecated")
         @inlinable
-        public init(domainIdentifier: String, environmentId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, subscribedListingId: String? = nil, subscriptionId: String? = nil, subscriptionTargetId: String? = nil) {
+        public init(domainIdentifier: String, environmentId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, subscribedListingId: String? = nil, subscriptionId: String? = nil, subscriptionTargetId: String? = nil) {
             self.domainIdentifier = domainIdentifier
             self.environmentId = environmentId
             self.maxResults = maxResults
@@ -18637,6 +19197,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = sortBy
             self.sortOrder = sortOrder
             self.subscribedListingId = subscribedListingId
@@ -18655,6 +19216,7 @@ extension DataZone {
             request.encodeQuery(self.owningIamPrincipalArn, key: "owningIamPrincipalArn")
             request.encodeQuery(self.owningProjectId, key: "owningProjectId")
             request.encodeQuery(self.owningUserId, key: "owningUserId")
+            request.encodeQuery(self.requesterId, key: "requesterId")
             request.encodeQuery(self.sortBy, key: "sortBy")
             request.encodeQuery(self.sortOrder, key: "sortOrder")
             request.encodeQuery(self.subscribedListingId, key: "subscribedListingId")
@@ -18675,6 +19237,7 @@ extension DataZone {
             try self.validate(self.owningIamPrincipalArn, name: "owningIamPrincipalArn", parent: name, pattern: "^arn:aws[^:]*:iam::\\d{12}:(role|user)(/[\\w+=,.@-]*)*/[\\w+=,.@-]+$")
             try self.validate(self.owningProjectId, name: "owningProjectId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.owningUserId, name: "owningUserId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
+            try self.validate(self.requesterId, name: "requesterId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
             try self.validate(self.subscribedListingId, name: "subscribedListingId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.subscriptionId, name: "subscriptionId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.subscriptionTargetId, name: "subscriptionTargetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
@@ -18718,6 +19281,8 @@ extension DataZone {
         public let owningProjectId: String?
         /// The ID of the owning user.
         public let owningUserId: String?
+        /// The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.
+        public let requesterId: String?
         /// Specifies the way to sort the results of this action.
         public let sortBy: SortKey?
         /// Specifies the sort order for the results of this action.
@@ -18728,7 +19293,7 @@ extension DataZone {
         public let subscribedListingId: String?
 
         @inlinable
-        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortOrder: SortOrder? = nil, status: SubscriptionRequestStatus? = nil, subscribedListingId: String? = nil) {
+        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortOrder: SortOrder? = nil, status: SubscriptionRequestStatus? = nil, subscribedListingId: String? = nil) {
             self.approverProjectId = approverProjectId
             self.domainIdentifier = domainIdentifier
             self.maxResults = maxResults
@@ -18737,6 +19302,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = nil
             self.sortOrder = sortOrder
             self.status = status
@@ -18745,7 +19311,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members sortBy have been deprecated")
         @inlinable
-        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, status: SubscriptionRequestStatus? = nil, subscribedListingId: String? = nil) {
+        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, status: SubscriptionRequestStatus? = nil, subscribedListingId: String? = nil) {
             self.approverProjectId = approverProjectId
             self.domainIdentifier = domainIdentifier
             self.maxResults = maxResults
@@ -18754,6 +19320,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = sortBy
             self.sortOrder = sortOrder
             self.status = status
@@ -18771,6 +19338,7 @@ extension DataZone {
             request.encodeQuery(self.owningIamPrincipalArn, key: "owningIamPrincipalArn")
             request.encodeQuery(self.owningProjectId, key: "owningProjectId")
             request.encodeQuery(self.owningUserId, key: "owningUserId")
+            request.encodeQuery(self.requesterId, key: "requesterId")
             request.encodeQuery(self.sortBy, key: "sortBy")
             request.encodeQuery(self.sortOrder, key: "sortOrder")
             request.encodeQuery(self.status, key: "status")
@@ -18790,6 +19358,7 @@ extension DataZone {
             try self.validate(self.owningIamPrincipalArn, name: "owningIamPrincipalArn", parent: name, pattern: "^arn:aws[^:]*:iam::\\d{12}:(role|user)(/[\\w+=,.@-]*)*/[\\w+=,.@-]+$")
             try self.validate(self.owningProjectId, name: "owningProjectId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.owningUserId, name: "owningUserId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
+            try self.validate(self.requesterId, name: "requesterId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
             try self.validate(self.subscribedListingId, name: "subscribedListingId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
 
@@ -18896,6 +19465,8 @@ extension DataZone {
         public let owningProjectId: String?
         /// The ID of the owning user.
         public let owningUserId: String?
+        /// The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.
+        public let requesterId: String?
         /// Specifies the way in which the results of this action are to be sorted.
         public let sortBy: SortKey?
         /// Specifies the sort order for the results of this action.
@@ -18908,7 +19479,7 @@ extension DataZone {
         public let subscriptionRequestIdentifier: String?
 
         @inlinable
-        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortOrder: SortOrder? = nil, status: SubscriptionStatus? = nil, subscribedListingId: String? = nil, subscriptionRequestIdentifier: String? = nil) {
+        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortOrder: SortOrder? = nil, status: SubscriptionStatus? = nil, subscribedListingId: String? = nil, subscriptionRequestIdentifier: String? = nil) {
             self.approverProjectId = approverProjectId
             self.domainIdentifier = domainIdentifier
             self.maxResults = maxResults
@@ -18917,6 +19488,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = nil
             self.sortOrder = sortOrder
             self.status = status
@@ -18926,7 +19498,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members sortBy have been deprecated")
         @inlinable
-        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, status: SubscriptionStatus? = nil, subscribedListingId: String? = nil, subscriptionRequestIdentifier: String? = nil) {
+        public init(approverProjectId: String? = nil, domainIdentifier: String, maxResults: Int? = nil, nextToken: String? = nil, owningGroupId: String? = nil, owningIamPrincipalArn: String? = nil, owningProjectId: String? = nil, owningUserId: String? = nil, requesterId: String? = nil, sortBy: SortKey? = nil, sortOrder: SortOrder? = nil, status: SubscriptionStatus? = nil, subscribedListingId: String? = nil, subscriptionRequestIdentifier: String? = nil) {
             self.approverProjectId = approverProjectId
             self.domainIdentifier = domainIdentifier
             self.maxResults = maxResults
@@ -18935,6 +19507,7 @@ extension DataZone {
             self.owningIamPrincipalArn = owningIamPrincipalArn
             self.owningProjectId = owningProjectId
             self.owningUserId = owningUserId
+            self.requesterId = requesterId
             self.sortBy = sortBy
             self.sortOrder = sortOrder
             self.status = status
@@ -18953,6 +19526,7 @@ extension DataZone {
             request.encodeQuery(self.owningIamPrincipalArn, key: "owningIamPrincipalArn")
             request.encodeQuery(self.owningProjectId, key: "owningProjectId")
             request.encodeQuery(self.owningUserId, key: "owningUserId")
+            request.encodeQuery(self.requesterId, key: "requesterId")
             request.encodeQuery(self.sortBy, key: "sortBy")
             request.encodeQuery(self.sortOrder, key: "sortOrder")
             request.encodeQuery(self.status, key: "status")
@@ -18973,6 +19547,7 @@ extension DataZone {
             try self.validate(self.owningIamPrincipalArn, name: "owningIamPrincipalArn", parent: name, pattern: "^arn:aws[^:]*:iam::\\d{12}:(role|user)(/[\\w+=,.@-]*)*/[\\w+=,.@-]+$")
             try self.validate(self.owningProjectId, name: "owningProjectId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.owningUserId, name: "owningUserId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
+            try self.validate(self.requesterId, name: "requesterId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
             try self.validate(self.subscribedListingId, name: "subscribedListingId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.validate(self.subscriptionRequestIdentifier, name: "subscriptionRequestIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
@@ -19709,6 +20284,24 @@ extension DataZone {
         }
     }
 
+    public struct NotificationConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The notebook run states that trigger notifications. You can specify up to 7 states, and the ordering of the states is not significant.
+        public let notifyOn: [NotifyOnState]
+
+        @inlinable
+        public init(notifyOn: [NotifyOnState]) {
+            self.notifyOn = notifyOn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.notifyOn, name: "notifyOn", parent: name, max: 7)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case notifyOn = "notifyOn"
+        }
+    }
+
     public struct NotificationOutput: AWSDecodableShape {
         /// The action link included in the notification.
         public let actionLink: String
@@ -19831,6 +20424,32 @@ extension DataZone {
             case authorizationCodeProperties = "authorizationCodeProperties"
             case oAuth2ClientApplication = "oAuth2ClientApplication"
             case oAuth2Credentials = "oAuth2Credentials"
+            case oAuth2GrantType = "oAuth2GrantType"
+            case tokenUrl = "tokenUrl"
+            case tokenUrlParametersMap = "tokenUrlParametersMap"
+        }
+    }
+
+    public struct OAuth2PropertiesPatch: AWSEncodableShape {
+        /// The OAuth2 client application of the OAuth2 properties to update.
+        public let oAuth2ClientApplication: OAuth2ClientApplication?
+        /// The OAuth2 grant type of the OAuth2 properties to update.
+        public let oAuth2GrantType: OAuth2GrantType?
+        /// The OAuth2 token URL of the OAuth2 properties to update.
+        public let tokenUrl: String?
+        /// The OAuth2 token URL parameter map of the OAuth2 properties to update, for example the scope. If you specify an empty map, the existing parameters are kept.
+        public let tokenUrlParametersMap: [String: String]?
+
+        @inlinable
+        public init(oAuth2ClientApplication: OAuth2ClientApplication? = nil, oAuth2GrantType: OAuth2GrantType? = nil, tokenUrl: String? = nil, tokenUrlParametersMap: [String: String]? = nil) {
+            self.oAuth2ClientApplication = oAuth2ClientApplication
+            self.oAuth2GrantType = oAuth2GrantType
+            self.tokenUrl = tokenUrl
+            self.tokenUrlParametersMap = tokenUrlParametersMap
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case oAuth2ClientApplication = "oAuth2ClientApplication"
             case oAuth2GrantType = "oAuth2GrantType"
             case tokenUrl = "tokenUrl"
             case tokenUrlParametersMap = "tokenUrlParametersMap"
@@ -20254,16 +20873,20 @@ extension DataZone {
         public let designation: UserDesignation
         /// The membership details of a project member.
         public let memberDetails: MemberDetails
+        /// The ID of the user-created designation held by the project member when designation is USER_CREATED_DESIGNATION.
+        public let userCreatedDesignationId: String?
 
         @inlinable
-        public init(designation: UserDesignation, memberDetails: MemberDetails) {
+        public init(designation: UserDesignation, memberDetails: MemberDetails, userCreatedDesignationId: String? = nil) {
             self.designation = designation
             self.memberDetails = memberDetails
+            self.userCreatedDesignationId = userCreatedDesignationId
         }
 
         private enum CodingKeys: String, CodingKey {
             case designation = "designation"
             case memberDetails = "memberDetails"
+            case userCreatedDesignationId = "userCreatedDesignationId"
         }
     }
 
@@ -20272,16 +20895,24 @@ extension DataZone {
         public let designation: UserDesignation
         /// The details about a project member.
         public let member: Member
+        /// The ID of the user-created designation to assign to this member when creating the project. Required when designation is USER_CREATED_DESIGNATION; must not be provided otherwise.
+        public let userCreatedDesignationId: String?
 
         @inlinable
-        public init(designation: UserDesignation, member: Member) {
+        public init(designation: UserDesignation, member: Member, userCreatedDesignationId: String? = nil) {
             self.designation = designation
             self.member = member
+            self.userCreatedDesignationId = userCreatedDesignationId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.userCreatedDesignationId, name: "userCreatedDesignationId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case designation = "designation"
             case member = "member"
+            case userCreatedDesignationId = "userCreatedDesignationId"
         }
     }
 
@@ -20292,23 +20923,28 @@ extension DataZone {
         public let projectGrantFilter: ProjectGrantFilter?
         /// The project ID of the project policy grant principal.
         public let projectIdentifier: String?
+        /// The ID of the user-created designation granted to the project principal. Required when projectDesignation is USER_CREATED_DESIGNATION; must not be provided otherwise.
+        public let userCreatedDesignationId: String?
 
         @inlinable
-        public init(projectDesignation: ProjectDesignation, projectGrantFilter: ProjectGrantFilter? = nil, projectIdentifier: String? = nil) {
+        public init(projectDesignation: ProjectDesignation, projectGrantFilter: ProjectGrantFilter? = nil, projectIdentifier: String? = nil, userCreatedDesignationId: String? = nil) {
             self.projectDesignation = projectDesignation
             self.projectGrantFilter = projectGrantFilter
             self.projectIdentifier = projectIdentifier
+            self.userCreatedDesignationId = userCreatedDesignationId
         }
 
         public func validate(name: String) throws {
             try self.projectGrantFilter?.validate(name: "\(name).projectGrantFilter")
             try self.validate(self.projectIdentifier, name: "projectIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.userCreatedDesignationId, name: "userCreatedDesignationId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case projectDesignation = "projectDesignation"
             case projectGrantFilter = "projectGrantFilter"
             case projectIdentifier = "projectIdentifier"
+            case userCreatedDesignationId = "userCreatedDesignationId"
         }
     }
 
@@ -21174,6 +21810,8 @@ extension DataZone {
         public let createdBy: String
         /// The decision comment of the rejected subscription request.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The identifier of the Amazon DataZone domain in which the subscription request was rejected.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -21198,10 +21836,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -21219,6 +21858,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -21532,6 +22172,8 @@ extension DataZone {
         public let createdAt: Date
         /// The identifier of the user who revoked the subscription.
         public let createdBy: String
+        /// The default location in which grants for this subscription are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The identifier of the Amazon DataZone domain where you want to revoke a subscription.
         public let domainId: String
         /// The identifier of the revoked subscription.
@@ -21552,9 +22194,10 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.id = id
             self.retainPermissions = retainPermissions
@@ -21569,6 +22212,7 @@ extension DataZone {
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case id = "id"
             case retainPermissions = "retainPermissions"
@@ -21717,6 +22361,54 @@ extension DataZone {
 
         private enum CodingKeys: String, CodingKey {
             case uri = "uri"
+        }
+    }
+
+    public struct S3File: AWSEncodableShape & AWSDecodableShape {
+        /// The key of the Amazon Simple Storage Service object to import.
+        public let key: String
+
+        @inlinable
+        public init(key: String) {
+            self.key = key
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 1024)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+        }
+    }
+
+    public struct S3FilesLocation: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the Amazon Simple Storage Service bucket that contains the files to import.
+        public let bucket: String
+        /// The files to import. Cells are created in the order in which you list the files. You can specify between 1 and 100 files.
+        public let fileList: [S3File]
+
+        @inlinable
+        public init(bucket: String, fileList: [S3File]) {
+            self.bucket = bucket
+            self.fileList = fileList
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucket, name: "bucket", parent: name, max: 63)
+            try self.validate(self.bucket, name: "bucket", parent: name, min: 3)
+            try self.validate(self.bucket, name: "bucket", parent: name, pattern: "^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$")
+            try self.fileList.forEach {
+                try $0.validate(name: "\(name).fileList[]")
+            }
+            try self.validate(self.fileList, name: "fileList", parent: name, max: 100)
+            try self.validate(self.fileList, name: "fileList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "bucket"
+            case fileList = "fileList"
         }
     }
 
@@ -23107,17 +23799,20 @@ extension DataZone {
         public let name: String
         /// The identifier of the project that will own the imported notebook.
         public let owningProjectIdentifier: String
-        /// The source location of the notebook to import. This specifies the Amazon Simple Storage Service URI of the notebook file.
+        /// The source location of the notebook to import. Specify either a single Amazon Simple Storage Service URI, or a list of objects to import as the notebook's cells.
         public let sourceLocation: SourceLocation
+        /// The type of the notebook to import. If not specified, defaults to DATA.
+        public let type: NotebookType?
 
         @inlinable
-        public init(clientToken: String? = StartNotebookImportInput.idempotencyToken(), description: String? = nil, domainIdentifier: String, name: String, owningProjectIdentifier: String, sourceLocation: SourceLocation) {
+        public init(clientToken: String? = StartNotebookImportInput.idempotencyToken(), description: String? = nil, domainIdentifier: String, name: String, owningProjectIdentifier: String, sourceLocation: SourceLocation, type: NotebookType? = nil) {
             self.clientToken = clientToken
             self.description = description
             self.domainIdentifier = domainIdentifier
             self.name = name
             self.owningProjectIdentifier = owningProjectIdentifier
             self.sourceLocation = sourceLocation
+            self.type = type
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -23129,6 +23824,7 @@ extension DataZone {
             try container.encode(self.name, forKey: .name)
             try container.encode(self.owningProjectIdentifier, forKey: .owningProjectIdentifier)
             try container.encode(self.sourceLocation, forKey: .sourceLocation)
+            try container.encodeIfPresent(self.type, forKey: .type)
         }
 
         public func validate(name: String) throws {
@@ -23149,6 +23845,7 @@ extension DataZone {
             case name = "name"
             case owningProjectIdentifier = "owningProjectIdentifier"
             case sourceLocation = "sourceLocation"
+            case type = "type"
         }
     }
 
@@ -23171,9 +23868,11 @@ extension DataZone {
         public let sourceLocation: SourceLocation?
         /// The status of the notebook import.
         public let status: NotebookStatus?
+        /// The type of the imported notebook.
+        public let type: NotebookType?
 
         @inlinable
-        public init(createdAt: Date? = nil, createdBy: String? = nil, description: String? = nil, domainId: String? = nil, name: String? = nil, notebookId: String? = nil, owningProjectId: String? = nil, sourceLocation: SourceLocation? = nil, status: NotebookStatus? = nil) {
+        public init(createdAt: Date? = nil, createdBy: String? = nil, description: String? = nil, domainId: String? = nil, name: String? = nil, notebookId: String? = nil, owningProjectId: String? = nil, sourceLocation: SourceLocation? = nil, status: NotebookStatus? = nil, type: NotebookType? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.description = description
@@ -23183,6 +23882,7 @@ extension DataZone {
             self.owningProjectId = owningProjectId
             self.sourceLocation = sourceLocation
             self.status = status
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -23195,6 +23895,7 @@ extension DataZone {
             case owningProjectId = "owningProjectId"
             case sourceLocation = "sourceLocation"
             case status = "status"
+            case type = "type"
         }
     }
 
@@ -23211,6 +23912,8 @@ extension DataZone {
         public let networkConfiguration: NetworkConfig?
         /// The identifier of the notebook to run.
         public let notebookIdentifier: String
+        /// The notification configuration for the notebook run. Use this to specify the notebook run states that trigger notifications.
+        public let notificationConfiguration: NotificationConfig?
         /// The identifier of the project that owns the notebook run.
         public let owningProjectIdentifier: String
         /// The sensitive parameters for the notebook run, specified as key-value pairs. You can specify up to 50 entries, with keys up to 128 characters and values up to 1024 characters.
@@ -23223,13 +23926,14 @@ extension DataZone {
         public let triggerSource: TriggerSource?
 
         @inlinable
-        public init(clientToken: String? = StartNotebookRunInput.idempotencyToken(), computeConfiguration: ComputeConfig? = nil, domainIdentifier: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookIdentifier: String, owningProjectIdentifier: String, parameters: [String: String]? = nil, scheduleIdentifier: String? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil) {
+        public init(clientToken: String? = StartNotebookRunInput.idempotencyToken(), computeConfiguration: ComputeConfig? = nil, domainIdentifier: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookIdentifier: String, notificationConfiguration: NotificationConfig? = nil, owningProjectIdentifier: String, parameters: [String: String]? = nil, scheduleIdentifier: String? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil) {
             self.clientToken = clientToken
             self.computeConfiguration = computeConfiguration
             self.domainIdentifier = domainIdentifier
             self.metadata = metadata
             self.networkConfiguration = networkConfiguration
             self.notebookIdentifier = notebookIdentifier
+            self.notificationConfiguration = notificationConfiguration
             self.owningProjectIdentifier = owningProjectIdentifier
             self.parameters = parameters
             self.scheduleIdentifier = scheduleIdentifier
@@ -23246,6 +23950,7 @@ extension DataZone {
             try container.encodeIfPresent(self.metadata, forKey: .metadata)
             try container.encodeIfPresent(self.networkConfiguration, forKey: .networkConfiguration)
             try container.encode(self.notebookIdentifier, forKey: .notebookIdentifier)
+            try container.encodeIfPresent(self.notificationConfiguration, forKey: .notificationConfiguration)
             try container.encode(self.owningProjectIdentifier, forKey: .owningProjectIdentifier)
             try container.encodeIfPresent(self.parameters, forKey: .parameters)
             try container.encodeIfPresent(self.scheduleIdentifier, forKey: .scheduleIdentifier)
@@ -23266,6 +23971,7 @@ extension DataZone {
             try self.validate(self.metadata, name: "metadata", parent: name, max: 50)
             try self.networkConfiguration?.validate(name: "\(name).networkConfiguration")
             try self.validate(self.notebookIdentifier, name: "notebookIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+            try self.notificationConfiguration?.validate(name: "\(name).notificationConfiguration")
             try self.validate(self.owningProjectIdentifier, name: "owningProjectIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
             try self.parameters?.forEach {
                 try validate($0.key, name: "parameters.key", parent: name, max: 128)
@@ -23281,6 +23987,7 @@ extension DataZone {
             case metadata = "metadata"
             case networkConfiguration = "networkConfiguration"
             case notebookIdentifier = "notebookIdentifier"
+            case notificationConfiguration = "notificationConfiguration"
             case owningProjectIdentifier = "owningProjectIdentifier"
             case parameters = "parameters"
             case scheduleIdentifier = "scheduleIdentifier"
@@ -23314,6 +24021,8 @@ extension DataZone {
         public let networkConfiguration: NetworkConfig?
         /// The identifier of the notebook.
         public let notebookId: String
+        /// The notification configuration of the notebook run, including the notebook run states that trigger notifications.
+        public let notificationConfiguration: NotificationConfig?
         /// The identifier of the project that owns the notebook run.
         public let owningProjectId: String
         /// The sensitive parameters of the notebook run.
@@ -23336,7 +24045,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(cellOrder: [CellInformation]? = nil, completedAt: Date? = nil, computeConfiguration: ComputeConfig? = nil, createdAt: Date? = nil, createdBy: String? = nil, domainId: String, environmentConfiguration: EnvironmentConfig? = nil, error: NotebookRunError? = nil, id: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookId: String, owningProjectId: String, parameters: [String: String]? = nil, scheduleId: String? = nil, startedAt: Date? = nil, status: NotebookRunStatus, storageConfiguration: StorageConfig? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil, updatedAt: Date? = nil, updatedBy: String? = nil) {
+        public init(cellOrder: [CellInformation]? = nil, completedAt: Date? = nil, computeConfiguration: ComputeConfig? = nil, createdAt: Date? = nil, createdBy: String? = nil, domainId: String, environmentConfiguration: EnvironmentConfig? = nil, error: NotebookRunError? = nil, id: String, metadata: [String: String]? = nil, networkConfiguration: NetworkConfig? = nil, notebookId: String, notificationConfiguration: NotificationConfig? = nil, owningProjectId: String, parameters: [String: String]? = nil, scheduleId: String? = nil, startedAt: Date? = nil, status: NotebookRunStatus, storageConfiguration: StorageConfig? = nil, timeoutConfiguration: TimeoutConfig? = nil, triggerSource: TriggerSource? = nil, updatedAt: Date? = nil, updatedBy: String? = nil) {
             self.cellOrder = cellOrder
             self.completedAt = completedAt
             self.computeConfiguration = computeConfiguration
@@ -23349,6 +24058,7 @@ extension DataZone {
             self.metadata = metadata
             self.networkConfiguration = networkConfiguration
             self.notebookId = notebookId
+            self.notificationConfiguration = notificationConfiguration
             self.owningProjectId = owningProjectId
             self.parameters = parameters
             self.scheduleId = scheduleId
@@ -23374,6 +24084,7 @@ extension DataZone {
             case metadata = "metadata"
             case networkConfiguration = "networkConfiguration"
             case notebookId = "notebookId"
+            case notificationConfiguration = "notificationConfiguration"
             case owningProjectId = "owningProjectId"
             case parameters = "parameters"
             case scheduleId = "scheduleId"
@@ -23795,6 +24506,29 @@ extension DataZone {
         }
     }
 
+    public struct SubscribedLocation: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Amazon Web Services account in which the subscription grant is fulfilled.
+        public let accountId: String
+        /// The Amazon Web Services Region in which the subscription grant is fulfilled.
+        public let region: String
+
+        @inlinable
+        public init(accountId: String, region: String) {
+            self.accountId = accountId
+            self.region = region
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2}-[a-z]{4,10}-\\d$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case region = "region"
+        }
+    }
+
     public struct SubscribedProductListing: AWSDecodableShape {
         /// The data assets of the data product listing.
         public let assetListings: [AssetInDataProductListingItem]?
@@ -23918,6 +24652,10 @@ extension DataZone {
         public let id: String
         /// The status of the subscription grant.
         public let status: SubscriptionGrantOverallStatus
+        /// The location in which the subscription grant is fulfilled.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal that has the subscription grant.
+        public let subscribedPrincipal: SubscribedPrincipal?
         /// The ID of the subscription.
         public let subscriptionId: String?
         /// The identifier of the target of the subscription grant.
@@ -23928,7 +24666,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -23937,6 +24675,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = nil
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -23945,7 +24685,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members subscriptionId have been deprecated")
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -23954,6 +24694,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = subscriptionId
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -23969,6 +24711,8 @@ extension DataZone {
             case grantedEntity = "grantedEntity"
             case id = "id"
             case status = "status"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionId = "subscriptionId"
             case subscriptionTargetId = "subscriptionTargetId"
             case updatedAt = "updatedAt"
@@ -23983,6 +24727,8 @@ extension DataZone {
         public let createdBy: String
         /// The decision comment of the subscription request.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The identifier of the Amazon DataZone domain in which a subscription request exists.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -24007,10 +24753,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataFormsSummary: [MetadataFormSummary]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataFormsSummary: [MetadataFormSummary]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -24028,6 +24775,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -24047,6 +24795,8 @@ extension DataZone {
         public let createdAt: Date
         /// The Amazon DataZone user who created the subscription.
         public let createdBy: String
+        /// The default location in which grants for this subscription are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The identifier of the Amazon DataZone domain in which a subscription exists.
         public let domainId: String
         /// The identifier of the subscription.
@@ -24067,9 +24817,10 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, id: String, retainPermissions: Bool? = nil, status: SubscriptionStatus, subscribedListing: SubscribedListing, subscribedPrincipal: SubscribedPrincipal, subscriptionRequestId: String? = nil, updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.id = id
             self.retainPermissions = retainPermissions
@@ -24084,6 +24835,7 @@ extension DataZone {
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case id = "id"
             case retainPermissions = "retainPermissions"
@@ -24694,6 +25446,70 @@ extension DataZone {
         }
     }
 
+    public struct UpdateAssetOwnerInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request while its transfer is in progress, the service returns that transfer and doesn't start a new one. This field is automatically populated if not provided.
+        public let clientToken: String?
+        /// The ID of the Amazon DataZone domain that contains the asset.
+        public let domainIdentifier: String
+        /// The ID of the asset whose ownership is transferred.
+        public let identifier: String
+        /// The ID of the project that the asset is transferred to. The project must be in the same domain and must be different from the project that currently owns the asset. If the domain's administration project owns the asset, the target can be any project. Otherwise, the target must be the administration project.
+        public let targetProjectIdentifier: String
+
+        @inlinable
+        public init(clientToken: String? = UpdateAssetOwnerInput.idempotencyToken(), domainIdentifier: String, identifier: String, targetProjectIdentifier: String) {
+            self.clientToken = clientToken
+            self.domainIdentifier = domainIdentifier
+            self.identifier = identifier
+            self.targetProjectIdentifier = targetProjectIdentifier
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            request.encodePath(self.identifier, key: "identifier")
+            try container.encode(self.targetProjectIdentifier, forKey: .targetProjectIdentifier)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 128)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.targetProjectIdentifier, name: "targetProjectIdentifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case targetProjectIdentifier = "targetProjectIdentifier"
+        }
+    }
+
+    public struct UpdateAssetOwnerOutput: AWSDecodableShape {
+        /// The ID of the asset.
+        public let id: String
+        /// The state of the ownership transfer that the request started.
+        public let ownershipTransfer: AssetOwnershipTransfer
+        /// The revision of the asset that was created when the transfer started.
+        public let revision: String
+
+        @inlinable
+        public init(id: String, ownershipTransfer: AssetOwnershipTransfer, revision: String) {
+            self.id = id
+            self.ownershipTransfer = ownershipTransfer
+            self.revision = revision
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "id"
+            case ownershipTransfer = "ownershipTransfer"
+            case revision = "revision"
+        }
+    }
+
     public struct UpdateConnectionInput: AWSEncodableShape {
         /// The location where a connection is to be updated.
         public let awsLocation: AwsLocation?
@@ -24987,6 +25803,110 @@ extension DataZone {
             case status = "status"
             case type = "type"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct UpdateDesignationInput: AWSEncodableShape {
+        /// Specifies whether deletion protection is enabled for this designation. Omit to keep the existing value.
+        public let deletionProtection: Bool?
+        /// The updated human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The identifier of the Amazon DataZone domain that contains the designation to update.
+        public let domainIdentifier: String
+        /// The unique ID of the designation to update.
+        public let identifier: String
+        /// The updated name of the designation. The name must be unique within the domain.
+        public let name: String?
+        /// The updated Cedar permit policy. Omit to keep the existing policy.
+        public let policy: String?
+
+        @inlinable
+        public init(deletionProtection: Bool? = nil, description: String? = nil, domainIdentifier: String, identifier: String, name: String? = nil, policy: String? = nil) {
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.domainIdentifier = domainIdentifier
+            self.identifier = identifier
+            self.name = name
+            self.policy = policy
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.domainIdentifier, key: "domainIdentifier")
+            request.encodePath(self.identifier, key: "identifier")
+            try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.policy, forKey: .policy)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 2048)
+            try self.validate(self.domainIdentifier, name: "domainIdentifier", parent: name, pattern: "^dzd[-_][a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^[a-zA-Z0-9_-]{1,36}$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\w -]+$")
+            try self.validate(self.policy, name: "policy", parent: name, max: 10000)
+            try self.validate(self.policy, name: "policy", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case name = "name"
+            case policy = "policy"
+        }
+    }
+
+    public struct UpdateDesignationOutput: AWSDecodableShape {
+        /// The date and time when the designation was created.
+        public let createdAt: Date?
+        /// The identifier of the Amazon DataZone user who created the designation.
+        public let createdBy: String
+        /// Specifies whether deletion protection is enabled for this designation. When true, DeleteDesignation is rejected until protection is disabled through UpdateDesignation.
+        public let deletionProtection: Bool
+        /// A human-readable description of the designation and its intended use.
+        public let description: String?
+        /// The classification of this designation. Valid values:    MANAGED — System-defined designations that cannot be modified or deleted.    USER_CREATED — Designations created through CreateDesignation.
+        public let designationType: DesignationType
+        /// The identifier of the Amazon DataZone domain that contains the designation.
+        public let domainId: String
+        /// The unique ID of the designation.
+        public let id: String
+        /// The date and time when the designation was last updated.
+        public let lastUpdatedAt: Date?
+        /// The name of the designation. The name is unique within the domain.
+        public let name: String
+        /// The Cedar permit policy that governs the actions holders of this designation are allowed to perform.
+        public let policy: String
+
+        @inlinable
+        public init(createdAt: Date? = nil, createdBy: String, deletionProtection: Bool, description: String? = nil, designationType: DesignationType, domainId: String, id: String, lastUpdatedAt: Date? = nil, name: String, policy: String) {
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.designationType = designationType
+            self.domainId = domainId
+            self.id = id
+            self.lastUpdatedAt = lastUpdatedAt
+            self.name = name
+            self.policy = policy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case designationType = "designationType"
+            case domainId = "domainId"
+            case id = "id"
+            case lastUpdatedAt = "lastUpdatedAt"
+            case name = "name"
+            case policy = "policy"
         }
     }
 
@@ -26118,6 +27038,8 @@ extension DataZone {
         public let identifier: String
         /// The name to be updated as part of the UpdateProject action.
         public let name: String?
+        /// The action to perform on the project profile of the project. Specify DISASSOCIATE to disassociate the project from its project profile.
+        public let projectProfileAction: ProjectProfileAction?
         /// The project profile version to which the project should be updated. You can only specify the following string for this parameter: latest.
         public let projectProfileVersion: String?
         /// The resource tags of the project.
@@ -26126,7 +27048,7 @@ extension DataZone {
         public let userParameters: [EnvironmentConfigurationUserParameter]?
 
         @inlinable
-        public init(description: String? = nil, domainIdentifier: String, domainUnitId: String? = nil, environmentDeploymentDetails: EnvironmentDeploymentDetails? = nil, glossaryTerms: [String]? = nil, identifier: String, name: String? = nil, projectProfileVersion: String? = nil, resourceTags: [String: String]? = nil, userParameters: [EnvironmentConfigurationUserParameter]? = nil) {
+        public init(description: String? = nil, domainIdentifier: String, domainUnitId: String? = nil, environmentDeploymentDetails: EnvironmentDeploymentDetails? = nil, glossaryTerms: [String]? = nil, identifier: String, name: String? = nil, projectProfileAction: ProjectProfileAction? = nil, projectProfileVersion: String? = nil, resourceTags: [String: String]? = nil, userParameters: [EnvironmentConfigurationUserParameter]? = nil) {
             self.description = description
             self.domainIdentifier = domainIdentifier
             self.domainUnitId = domainUnitId
@@ -26134,6 +27056,7 @@ extension DataZone {
             self.glossaryTerms = glossaryTerms
             self.identifier = identifier
             self.name = name
+            self.projectProfileAction = projectProfileAction
             self.projectProfileVersion = projectProfileVersion
             self.resourceTags = resourceTags
             self.userParameters = userParameters
@@ -26149,6 +27072,7 @@ extension DataZone {
             try container.encodeIfPresent(self.glossaryTerms, forKey: .glossaryTerms)
             request.encodePath(self.identifier, key: "identifier")
             try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.projectProfileAction, forKey: .projectProfileAction)
             try container.encodeIfPresent(self.projectProfileVersion, forKey: .projectProfileVersion)
             try container.encodeIfPresent(self.resourceTags, forKey: .resourceTags)
             try container.encodeIfPresent(self.userParameters, forKey: .userParameters)
@@ -26187,6 +27111,7 @@ extension DataZone {
             case environmentDeploymentDetails = "environmentDeploymentDetails"
             case glossaryTerms = "glossaryTerms"
             case name = "name"
+            case projectProfileAction = "projectProfileAction"
             case projectProfileVersion = "projectProfileVersion"
             case resourceTags = "resourceTags"
             case userParameters = "userParameters"
@@ -26644,6 +27569,10 @@ extension DataZone {
         public let id: String
         /// The status to be updated as part of the UpdateSubscriptionGrantStatus action.
         public let status: SubscriptionGrantOverallStatus
+        /// The location in which the subscription grant is fulfilled.
+        public let subscribedLocation: SubscribedLocation?
+        /// The principal that has the subscription grant.
+        public let subscribedPrincipal: SubscribedPrincipal?
         /// The identifier of the subscription.
         public let subscriptionId: String?
         /// The identifier of the subscription target whose subscription grant status is to be updated.
@@ -26654,7 +27583,7 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -26663,6 +27592,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = nil
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -26671,7 +27602,7 @@ extension DataZone {
 
         @available(*, deprecated, message: "Members subscriptionId have been deprecated")
         @inlinable
-        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
+        public init(assets: [SubscribedAsset]? = nil, createdAt: Date, createdBy: String, domainId: String, environmentId: String? = nil, grantedEntity: GrantedEntity, id: String, status: SubscriptionGrantOverallStatus, subscribedLocation: SubscribedLocation? = nil, subscribedPrincipal: SubscribedPrincipal? = nil, subscriptionId: String? = nil, subscriptionTargetId: String, updatedAt: Date, updatedBy: String? = nil) {
             self.assets = assets
             self.createdAt = createdAt
             self.createdBy = createdBy
@@ -26680,6 +27611,8 @@ extension DataZone {
             self.grantedEntity = grantedEntity
             self.id = id
             self.status = status
+            self.subscribedLocation = subscribedLocation
+            self.subscribedPrincipal = subscribedPrincipal
             self.subscriptionId = subscriptionId
             self.subscriptionTargetId = subscriptionTargetId
             self.updatedAt = updatedAt
@@ -26695,6 +27628,8 @@ extension DataZone {
             case grantedEntity = "grantedEntity"
             case id = "id"
             case status = "status"
+            case subscribedLocation = "subscribedLocation"
+            case subscribedPrincipal = "subscribedPrincipal"
             case subscriptionId = "subscriptionId"
             case subscriptionTargetId = "subscriptionTargetId"
             case updatedAt = "updatedAt"
@@ -26744,6 +27679,8 @@ extension DataZone {
         public let createdBy: String
         /// The decision comment of the UpdateSubscriptionRequest action.
         public let decisionComment: String?
+        /// The default location in which subscription grants for this subscription request are fulfilled.
+        public let defaultSubscribedLocation: SubscribedLocation?
         /// The identifier of the Amazon DataZone domain in which a subscription request is to be updated.
         public let domainId: String
         /// The ID of the existing subscription.
@@ -26768,10 +27705,11 @@ extension DataZone {
         public let updatedBy: String?
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
+        public init(createdAt: Date, createdBy: String, decisionComment: String? = nil, defaultSubscribedLocation: SubscribedLocation? = nil, domainId: String, existingSubscriptionId: String? = nil, id: String, metadataForms: [FormOutput]? = nil, requestReason: String, reviewerId: String? = nil, status: SubscriptionRequestStatus, subscribedListings: [SubscribedListing], subscribedPrincipals: [SubscribedPrincipal], updatedAt: Date, updatedBy: String? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.decisionComment = decisionComment
+            self.defaultSubscribedLocation = defaultSubscribedLocation
             self.domainId = domainId
             self.existingSubscriptionId = existingSubscriptionId
             self.id = id
@@ -26789,6 +27727,7 @@ extension DataZone {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case decisionComment = "decisionComment"
+            case defaultSubscribedLocation = "defaultSubscribedLocation"
             case domainId = "domainId"
             case existingSubscriptionId = "existingSubscriptionId"
             case id = "id"
@@ -27505,26 +28444,6 @@ extension DataZone {
             case domainUnitTarget = "domainUnitTarget"
         }
     }
-
-    public struct SourceLocation: AWSEncodableShape & AWSDecodableShape {
-        /// The Amazon Simple Storage Service URI of the notebook source file.
-        public let s3: String?
-
-        @inlinable
-        public init(s3: String? = nil) {
-            self.s3 = s3
-        }
-
-        public func validate(name: String) throws {
-            try self.validate(self.s3, name: "s3", parent: name, max: 1024)
-            try self.validate(self.s3, name: "s3", parent: name, min: 1)
-            try self.validate(self.s3, name: "s3", parent: name, pattern: "^s3://.+$")
-        }
-
-        private enum CodingKeys: String, CodingKey {
-            case s3 = "s3"
-        }
-    }
 }
 
 // MARK: - Errors
@@ -27532,7 +28451,7 @@ extension DataZone {
 /// Error enum for DataZone
 public struct DataZoneErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// There is a conflict while performing this action.

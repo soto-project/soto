@@ -2015,7 +2015,7 @@ extension IoTThingsGraph {
 /// Error enum for IoTThingsGraph
 public struct IoTThingsGraphErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         case internalFailureException = "InternalFailureException"
         case invalidRequestException = "InvalidRequestException"
         case limitExceededException = "LimitExceededException"

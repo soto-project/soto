@@ -232,7 +232,7 @@ extension SupportAuthZ {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String
         /// The type of the resource that caused the conflict.
@@ -538,7 +538,7 @@ extension SupportAuthZ {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -823,7 +823,7 @@ extension SupportAuthZ {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
         /// The type of the resource that was not found.
@@ -841,7 +841,7 @@ extension SupportAuthZ {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code of the exceeded quota.
         public let quotaCode: String
         /// The identifier of the resource that exceeded the quota.
@@ -979,7 +979,7 @@ extension SupportAuthZ {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -1032,7 +1032,7 @@ extension SupportAuthZ {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that fail validation. Each entry identifies the field and the reason for the constraint violation.
         public let fieldList: [ValidationExceptionField]?
 

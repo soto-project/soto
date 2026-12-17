@@ -6708,7 +6708,7 @@ extension Proton {
 /// Error enum for Proton
 public struct ProtonErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// There isn't sufficient access for performing this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request couldn't be made due to a conflicting operation or resource.

@@ -283,7 +283,7 @@ extension IVSRealTime {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -525,7 +525,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -1757,7 +1757,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2699,7 +2699,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct PendingVerification: AWSErrorShape {
+    public struct PendingVerification: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2902,7 +2902,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2944,6 +2944,30 @@ extension IVSRealTime {
         private enum CodingKeys: String, CodingKey {
             case exceptionMessage = "exceptionMessage"
         }
+    }
+
+    public struct RevokeConnectionTokenRequest: AWSEncodableShape {
+        /// The ID of the connection token to revoke.
+        public let tokenId: String
+
+        @inlinable
+        public init(tokenId: String) {
+            self.tokenId = tokenId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tokenId, name: "tokenId", parent: name, max: 64)
+            try self.validate(self.tokenId, name: "tokenId", parent: name, min: 1)
+            try self.validate(self.tokenId, name: "tokenId", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tokenId = "tokenId"
+        }
+    }
+
+    public struct RevokeConnectionTokenResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct S3DestinationConfiguration: AWSEncodableShape & AWSDecodableShape {
@@ -3024,7 +3048,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -3701,7 +3725,7 @@ extension IVSRealTime {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?

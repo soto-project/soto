@@ -1358,7 +1358,7 @@ extension DAX {
 /// Error enum for DAX
 public struct DAXErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You already have a DAX cluster with the given identifier.
         case clusterAlreadyExistsFault = "ClusterAlreadyExistsFault"
         /// The requested cluster ID does not refer to an existing DAX cluster.

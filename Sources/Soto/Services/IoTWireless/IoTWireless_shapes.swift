@@ -1211,7 +1211,7 @@ extension IoTWireless {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Id of the resource in the conflicting operation.
         public let resourceId: String?
         /// Type of the resource in the conflicting operation.
@@ -1338,7 +1338,7 @@ extension IoTWireless {
         public let clientRequestToken: String?
         /// The device profile information to use to create the device profile.
         public let loRaWAN: LoRaWANDeviceProfile?
-        /// The name of the new resource.  The following special characters aren't accepted: <>^#~$
+        /// The name of the new resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         /// The Sidewalk-related information for creating the Sidewalk device profile.
         public let sidewalk: SidewalkCreateDeviceProfile?
@@ -1614,7 +1614,7 @@ extension IoTWireless {
         public let clientRequestToken: String?
         /// The service profile information to use to create the service profile.
         public let loRaWAN: LoRaWANServiceProfile?
-        /// The name of the new resource.  The following special characters aren't accepted: <>^#~$
+        /// The name of the new resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         /// The tags to attach to the new service profile. Tags are metadata that you can use to manage a resource.
         public let tags: [Tag]?
@@ -1674,7 +1674,7 @@ extension IoTWireless {
         public let destinationName: String
         /// The device configuration information to use to create the wireless device.
         public let loRaWAN: LoRaWANDevice?
-        /// The name of the new resource.  The following special characters aren't accepted: <>^#~$
+        /// The name of the new resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         /// The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.
         public let positioning: PositioningConfigStatus?
@@ -1752,7 +1752,7 @@ extension IoTWireless {
         public let description: String?
         /// The gateway configuration information to use to create the wireless gateway.
         public let loRaWAN: LoRaWANGateway
-        /// The name of the new resource.  The following special characters aren't accepted: <>^#~$
+        /// The name of the new resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         /// The tags to attach to the new wireless gateway. Tags are metadata that you can use to manage a resource.
         public let tags: [Tag]?
@@ -5556,7 +5556,7 @@ extension IoTWireless {
             try self.validate(self.macVersion, name: "macVersion", parent: name, max: 64)
             try self.validate(self.maxDutyCycle, name: "maxDutyCycle", parent: name, max: 100)
             try self.validate(self.maxDutyCycle, name: "maxDutyCycle", parent: name, min: 0)
-            try self.validate(self.maxEirp, name: "maxEirp", parent: name, max: 15)
+            try self.validate(self.maxEirp, name: "maxEirp", parent: name, max: 36)
             try self.validate(self.maxEirp, name: "maxEirp", parent: name, min: 0)
             try self.validate(self.pingSlotDr, name: "pingSlotDr", parent: name, max: 15)
             try self.validate(self.pingSlotDr, name: "pingSlotDr", parent: name, min: 0)
@@ -6845,7 +6845,7 @@ extension IoTWireless {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Id of the not found resource.
         public let resourceId: String?
         /// Type of the font found resource.
@@ -8119,7 +8119,7 @@ extension IoTWireless {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// Name of the resource that exceeds maximum number of tags allowed.
         public let resourceName: String?
 
@@ -8794,7 +8794,7 @@ extension IoTWireless {
         public let id: String
         /// The updated wireless device's configuration.
         public let loRaWAN: LoRaWANUpdateDevice?
-        /// The new name of the resource.  The following special characters aren't accepted: <>^#~$
+        /// The new name of the resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         /// The integration status of the Device Location feature for LoRaWAN and Sidewalk devices.
         public let positioning: PositioningConfigStatus?
@@ -8856,7 +8856,7 @@ extension IoTWireless {
         public let joinEuiFilters: [[String]]?
         /// The MaxEIRP value.
         public let maxEirp: Float?
-        /// The new name of the resource.  The following special characters aren't accepted: <>^#~$
+        /// The new name of the resource.  The following special characters aren't accepted: &lt;&gt;^#~$
         public let name: String?
         public let netIdFilters: [String]?
 

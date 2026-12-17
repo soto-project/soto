@@ -2316,7 +2316,7 @@ extension PaymentCryptography {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found. This field contains the specific resource identifier (such as a key ARN or alias name) that could not be located.
         public let resourceId: String?
 

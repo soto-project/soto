@@ -436,7 +436,7 @@ extension LexRuntimeService {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable

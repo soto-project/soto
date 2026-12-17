@@ -352,6 +352,15 @@ extension Drs {
         @inlinable public static var terminated: Self { .init(rawValue: "TERMINATED") }
     }
 
+    public struct MultiAzEnabledType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var multiAzEnabledVolume: Self { .init(rawValue: "MULTI_AZ_ENABLED_VOLUME") }
+    }
+
     public struct OriginEnvironment: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -579,6 +588,7 @@ extension Drs {
         @inlinable public static var gp2: Self { .init(rawValue: "GP2") }
         @inlinable public static var gp3: Self { .init(rawValue: "GP3") }
         @inlinable public static var io1: Self { .init(rawValue: "IO1") }
+        @inlinable public static var io2: Self { .init(rawValue: "IO2") }
         @inlinable public static var sc1: Self { .init(rawValue: "SC1") }
         @inlinable public static var st1: Self { .init(rawValue: "ST1") }
         @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
@@ -735,7 +745,7 @@ extension Drs {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -855,7 +865,7 @@ extension Drs {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         /// The ID of the resource.
         public let resourceId: String?
@@ -2627,7 +2637,7 @@ extension Drs {
         public init() {}
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds after which the request should be safe to retry.
         public let retryAfterSeconds: Int64?
 
@@ -4691,7 +4701,7 @@ extension Drs {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// The ID of the resource.
         public let resourceId: String?
@@ -4821,7 +4831,7 @@ extension Drs {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// Quota code.
         public let quotaCode: String?
@@ -5017,6 +5027,8 @@ extension Drs {
         public let lastLaunchResult: LastLaunchResult?
         /// The lifecycle information of this Source Server.
         public let lifeCycle: LifeCycle?
+        /// Specifies whether Multi-AZ is enabled for the source server.
+        public let multiAzEnabledType: MultiAzEnabledType?
         /// The ID of the Recovery Instance associated with this Source Server.
         public let recoveryInstanceId: String?
         /// Replication direction of the Source Server.
@@ -5037,12 +5049,13 @@ extension Drs {
         public let tags: [String: String]?
 
         @inlinable
-        public init(agentVersion: String? = nil, arn: String? = nil, dataReplicationInfo: DataReplicationInfo? = nil, lastLaunchResult: LastLaunchResult? = nil, lifeCycle: LifeCycle? = nil, recoveryInstanceId: String? = nil, replicationDirection: ReplicationDirection? = nil, reversedDirectionSourceServerArn: String? = nil, sourceCloudProperties: SourceCloudProperties? = nil, sourceNetworkID: String? = nil, sourceProperties: SourceProperties? = nil, sourceServerID: String? = nil, stagingArea: StagingArea? = nil, tags: [String: String]? = nil) {
+        public init(agentVersion: String? = nil, arn: String? = nil, dataReplicationInfo: DataReplicationInfo? = nil, lastLaunchResult: LastLaunchResult? = nil, lifeCycle: LifeCycle? = nil, multiAzEnabledType: MultiAzEnabledType? = nil, recoveryInstanceId: String? = nil, replicationDirection: ReplicationDirection? = nil, reversedDirectionSourceServerArn: String? = nil, sourceCloudProperties: SourceCloudProperties? = nil, sourceNetworkID: String? = nil, sourceProperties: SourceProperties? = nil, sourceServerID: String? = nil, stagingArea: StagingArea? = nil, tags: [String: String]? = nil) {
             self.agentVersion = agentVersion
             self.arn = arn
             self.dataReplicationInfo = dataReplicationInfo
             self.lastLaunchResult = lastLaunchResult
             self.lifeCycle = lifeCycle
+            self.multiAzEnabledType = multiAzEnabledType
             self.recoveryInstanceId = recoveryInstanceId
             self.replicationDirection = replicationDirection
             self.reversedDirectionSourceServerArn = reversedDirectionSourceServerArn
@@ -5060,6 +5073,7 @@ extension Drs {
             case dataReplicationInfo = "dataReplicationInfo"
             case lastLaunchResult = "lastLaunchResult"
             case lifeCycle = "lifeCycle"
+            case multiAzEnabledType = "multiAzEnabledType"
             case recoveryInstanceId = "recoveryInstanceId"
             case replicationDirection = "replicationDirection"
             case reversedDirectionSourceServerArn = "reversedDirectionSourceServerArn"
@@ -5603,7 +5617,7 @@ extension Drs {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Quota code.
         public let quotaCode: String?
         /// The number of seconds after which the request should be safe to retry.
@@ -5632,7 +5646,7 @@ extension Drs {
         }
     }
 
-    public struct UninitializedAccountException: AWSErrorShape {
+    public struct UninitializedAccountException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -6205,7 +6219,7 @@ extension Drs {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?

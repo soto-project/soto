@@ -152,7 +152,7 @@ extension BackupSearch {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String
         /// Type of the resource affected.
@@ -445,7 +445,7 @@ extension BackupSearch {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Retry the call after number of seconds.
         public let retryAfterSeconds: Int?
 
@@ -721,7 +721,7 @@ extension BackupSearch {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Hypothetical identifier of the resource affected.
         public let resourceId: String
         /// Hypothetical type of the resource affected.
@@ -977,7 +977,7 @@ extension BackupSearch {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// This is the code specific to the quota type.
         public let quotaCode: String
         /// Identifier of the resource.
@@ -1186,7 +1186,7 @@ extension BackupSearch {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// This is the code unique to the originating service with the quota.
         public let quotaCode: String?
         /// Retry the call after number of seconds.

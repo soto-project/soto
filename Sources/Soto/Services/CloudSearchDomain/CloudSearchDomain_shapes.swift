@@ -83,7 +83,7 @@ extension CloudSearchDomain {
         }
     }
 
-    public struct DocumentServiceException: AWSErrorShape {
+    public struct DocumentServiceException: AWSDecodableShape {
         /// The return status of a document upload request, error or success.
         public let status: String?
 

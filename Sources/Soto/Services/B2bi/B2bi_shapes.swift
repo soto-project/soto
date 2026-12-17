@@ -1863,7 +1863,7 @@ extension B2bi {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The server attempts to retry a failed command.
         public let retryAfterSeconds: Int?
 
@@ -2311,7 +2311,7 @@ extension B2bi {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota that was exceeded, which caused the exception.
         public let quotaCode: String
         /// The ID for the resource that exceeded the quota, which caused the exception.
@@ -2575,7 +2575,7 @@ extension B2bi {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The server attempts to retry a command that was throttled.
         public let retryAfterSeconds: Int?
 

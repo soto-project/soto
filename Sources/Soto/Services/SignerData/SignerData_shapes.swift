@@ -29,7 +29,7 @@ extension SignerData {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -102,7 +102,7 @@ extension SignerData {
         }
     }
 
-    public struct InternalServiceErrorException: AWSErrorShape {
+    public struct InternalServiceErrorException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -115,7 +115,7 @@ extension SignerData {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -128,7 +128,7 @@ extension SignerData {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

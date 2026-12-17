@@ -87,14 +87,17 @@ extension EKSAuth {
         public let podIdentityAssociation: PodIdentityAssociation
         /// The name of the Kubernetes service account inside the cluster to associate the IAM credentials with.
         public let subject: Subject
+        /// The ARN of the workload identity provider for the returned credentials. Returned only for associations with workload identity enabled.
+        public let workloadIdentityProviderArn: String?
 
         @inlinable
-        public init(assumedRoleUser: AssumedRoleUser, audience: String, credentials: Credentials, podIdentityAssociation: PodIdentityAssociation, subject: Subject) {
+        public init(assumedRoleUser: AssumedRoleUser, audience: String, credentials: Credentials, podIdentityAssociation: PodIdentityAssociation, subject: Subject, workloadIdentityProviderArn: String? = nil) {
             self.assumedRoleUser = assumedRoleUser
             self.audience = audience
             self.credentials = credentials
             self.podIdentityAssociation = podIdentityAssociation
             self.subject = subject
+            self.workloadIdentityProviderArn = workloadIdentityProviderArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -103,6 +106,7 @@ extension EKSAuth {
             case credentials = "credentials"
             case podIdentityAssociation = "podIdentityAssociation"
             case subject = "subject"
+            case workloadIdentityProviderArn = "workloadIdentityProviderArn"
         }
     }
 
@@ -192,7 +196,7 @@ extension EKSAuth {
 /// Error enum for EKSAuth
 public struct EKSAuthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have permissions to perform the requested operation. The IAM principal making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access management in the IAM User Guide.
         case accessDeniedException = "AccessDeniedException"
         /// The specified Kubernetes service account token is expired.

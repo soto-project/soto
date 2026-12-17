@@ -38,6 +38,47 @@ extension BedrockAgentCoreControl {
         @inlinable public static var none: Self { .init(rawValue: "NONE") }
     }
 
+    public struct AgentInsightStoreEnablementStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
+    public struct AgentInsightStoreEncryptionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var awsOwnedKmsKey: Self { .init(rawValue: "AWS_OWNED_KMS_KEY") }
+        @inlinable public static var customerManagedKms: Self { .init(rawValue: "CUSTOMER_MANAGED_KMS") }
+    }
+
+    public struct AgentInsightStoreStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        /// The Store requires customer intervention, and `failureReason` says what
+        /// failed. After a failed encryption update, another encryption update
+        /// retries it and a disable is also accepted; after a failed disable, a
+        /// disable retries it.
+        @inlinable public static var error: Self { .init(rawValue: "ERROR") }
+        /// The Store is retained but accepts no eligible output, and Insight
+        /// cleanup is complete.
+        @inlinable public static var inactive: Self { .init(rawValue: "INACTIVE") }
+        /// The Store is applying a requested change asynchronously. After an
+        /// encryption update, its existing Insights are being re-encrypted under its
+        /// key, and they stay readable.
+        @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
+    }
+
     public struct AgentManagedRuntimeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -50,6 +91,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var python312: Self { .init(rawValue: "PYTHON_3_12") }
         @inlinable public static var python313: Self { .init(rawValue: "PYTHON_3_13") }
         @inlinable public static var python314: Self { .init(rawValue: "PYTHON_3_14") }
+    }
+
+    public struct AgentRuntimeArchitecture: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var arm64: Self { .init(rawValue: "ARM64") }
+        @inlinable public static var x8664: Self { .init(rawValue: "X86_64") }
     }
 
     public struct AgentRuntimeEndpointStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -67,6 +118,20 @@ extension BedrockAgentCoreControl {
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
     }
 
+    public struct AgentRuntimeQuarantineStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The resource is quarantined and can't be invoked.
+        @inlinable public static var quarantined: Self { .init(rawValue: "QUARANTINED") }
+        /// Quarantine is being applied.
+        @inlinable public static var quarantining: Self { .init(rawValue: "QUARANTINING") }
+        /// The quarantine is being lifted.
+        @inlinable public static var unquarantining: Self { .init(rawValue: "UNQUARANTINING") }
+    }
+
     public struct AgentRuntimeStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -80,6 +145,30 @@ extension BedrockAgentCoreControl {
         @inlinable public static var ready: Self { .init(rawValue: "READY") }
         @inlinable public static var updateFailed: Self { .init(rawValue: "UPDATE_FAILED") }
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
+    }
+
+    public struct AmazonPayEnvironmentType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Production (pay-api.amazon.com).
+        @inlinable public static var live: Self { .init(rawValue: "LIVE") }
+        /// Test (pay-api.amazon.com/sandbox).
+        @inlinable public static var sandbox: Self { .init(rawValue: "SANDBOX") }
+    }
+
+    public struct AmazonPayRegionType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Europe (pay-api.amazon.eu).
+        @inlinable public static var eu: Self { .init(rawValue: "EU") }
+        /// North America (pay-api.amazon.com).
+        @inlinable public static var na: Self { .init(rawValue: "NA") }
     }
 
     public struct ApiKeyCredentialLocation: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -186,6 +275,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var capacityReservationsOnly: Self { .init(rawValue: "capacity-reservations-only") }
         @inlinable public static var none: Self { .init(rawValue: "none") }
         @inlinable public static var open: Self { .init(rawValue: "open") }
+    }
+
+    public struct CircuitBreakerMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
     }
 
     public struct ClaimMatchOperatorType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -324,6 +423,7 @@ extension BedrockAgentCoreControl {
         @inlinable public static var callerIamCredentials: Self { .init(rawValue: "CALLER_IAM_CREDENTIALS") }
         @inlinable public static var gatewayIamRole: Self { .init(rawValue: "GATEWAY_IAM_ROLE") }
         @inlinable public static var jwtPassthrough: Self { .init(rawValue: "JWT_PASSTHROUGH") }
+        @inlinable public static var jwtSvid: Self { .init(rawValue: "JWT_SVID") }
         @inlinable public static var oauth: Self { .init(rawValue: "OAUTH") }
     }
 
@@ -493,6 +593,20 @@ extension BedrockAgentCoreControl {
         @inlinable public static var thirdParty: Self { .init(rawValue: "ThirdParty") }
     }
 
+    public struct ExampleField: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        ///  The example has actor_profile. 
+        @inlinable public static var actorProfile: Self { .init(rawValue: "ACTOR_PROFILE") }
+        ///  The example has input. 
+        @inlinable public static var input: Self { .init(rawValue: "INPUT") }
+        ///  The example has turns. 
+        @inlinable public static var turns: Self { .init(rawValue: "TURNS") }
+    }
+
     public struct ExceptionLevel: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -510,6 +624,24 @@ extension BedrockAgentCoreControl {
 
         @inlinable public static var llmInferred: Self { .init(rawValue: "LLM_INFERRED") }
         @inlinable public static var strictlyConsistent: Self { .init(rawValue: "STRICTLY_CONSISTENT") }
+    }
+
+    public struct FallbackError: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// The gateway could not establish a connection to the destination (connection refused/reset,
+        /// or connection timeout) — the attempt never reached the provider. Feeds the circuit breaker.
+        @inlinable public static var connectionError: Self { .init(rawValue: "CONNECTION_ERROR") }
+        /// The destination accepted the connection but did not return the first response byte within
+        /// firstByteTimeoutMilliseconds; the attempt is abandoned before any byte reaches the client.
+        /// Feeds the circuit breaker.
+        @inlinable public static var firstByteTimeout: Self { .init(rawValue: "FIRST_BYTE_TIMEOUT") }
+        /// Gateway-side: the target could not be routed to (target missing, or it does not support the
+        /// request's API path). Deterministic — advances the chain but does NOT feed the breaker.
+        @inlinable public static var unroutable: Self { .init(rawValue: "UNROUTABLE") }
     }
 
     public struct FilterOperator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -763,6 +895,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var dynamic: Self { .init(rawValue: "DYNAMIC") }
     }
 
+    public struct MatchOperator: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var stringEquals: Self { .init(rawValue: "StringEquals") }
+        @inlinable public static var stringLike: Self { .init(rawValue: "StringLike") }
+    }
+
     public struct MemoryStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -832,6 +974,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var detailed: Self { .init(rawValue: "DETAILED") }
     }
 
+    public struct NestedVirtualization: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var disabled: Self { .init(rawValue: "DISABLED") }
+        @inlinable public static var enabled: Self { .init(rawValue: "ENABLED") }
+    }
+
     public struct NetworkMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -851,6 +1003,15 @@ extension BedrockAgentCoreControl {
         @inlinable public static var authorizationCode: Self { .init(rawValue: "AUTHORIZATION_CODE") }
         @inlinable public static var clientCredentials: Self { .init(rawValue: "CLIENT_CREDENTIALS") }
         @inlinable public static var tokenExchange: Self { .init(rawValue: "TOKEN_EXCHANGE") }
+    }
+
+    public struct OnBehalfOfClientAuthenticationMethod: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var noClient: Self { .init(rawValue: "NO_CLIENT") }
     }
 
     public struct OnBehalfOfTokenExchangeGrantTypeType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -925,6 +1086,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var mcp: Self { .init(rawValue: "MCP") }
     }
 
+    public struct PayPalEnvironmentType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var live: Self { .init(rawValue: "LIVE") }
+        @inlinable public static var sandbox: Self { .init(rawValue: "SANDBOX") }
+    }
+
     public struct PaymentConnectorProvisionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -961,7 +1132,11 @@ extension BedrockAgentCoreControl {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        @inlinable public static var amazonPay: Self { .init(rawValue: "AmazonPay") }
+        @inlinable public static var awsBilling: Self { .init(rawValue: "AwsBilling") }
         @inlinable public static var coinbaseCdp: Self { .init(rawValue: "CoinbaseCDP") }
+        @inlinable public static var paypal: Self { .init(rawValue: "PayPal") }
+        @inlinable public static var stripe: Self { .init(rawValue: "Stripe") }
         @inlinable public static var stripePrivy: Self { .init(rawValue: "StripePrivy") }
     }
 
@@ -971,8 +1146,22 @@ extension BedrockAgentCoreControl {
         @inlinable public init(rawValue: String) { self.rawValue = rawValue }
         @inlinable public var description: String { self.rawValue }
 
+        /// Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access
+        /// in Seller Central and shares merchantId, storeId, and its MWSAuthToken (or the delegated
+        /// token from the V2 authorization-token exchange). AgentCore exchanges an MWSAuthToken, signs
+        /// each API call with its own SP key (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in
+        /// the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+        @inlinable public static var amazonPay: Self { .init(rawValue: "AmazonPay") }
         /// Coinbase Developer Platform.
         @inlinable public static var coinbaseCDP: Self { .init(rawValue: "CoinbaseCDP") }
+        /// PayPal - the merchant's own PayPal REST app, called with a clientId/clientSecret the
+        /// merchant creates in the PayPal Developer Dashboard. AgentCore mints a short-lived OAuth2
+        /// access token from these credentials when you request a token.
+        /// https://developer.paypal.com/api/rest/
+        @inlinable public static var payPal: Self { .init(rawValue: "PayPal") }
+        /// Stripe - the merchant's own Stripe account, called with a restricted key the merchant
+        /// creates in the Stripe Dashboard. https://docs.stripe.com/keys/restricted-api-keys
+        @inlinable public static var stripe: Self { .init(rawValue: "Stripe") }
         /// Stripe and Privy.
         @inlinable public static var stripePrivy: Self { .init(rawValue: "StripePrivy") }
     }
@@ -1039,6 +1228,21 @@ extension BedrockAgentCoreControl {
         @inlinable public static var generating: Self { .init(rawValue: "GENERATING") }
     }
 
+    public struct PolicyInformationProviderParameterTypeName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var bool: Self { .init(rawValue: "bool") }
+        @inlinable public static var decimal: Self { .init(rawValue: "decimal") }
+        @inlinable public static var integer: Self { .init(rawValue: "integer") }
+        @inlinable public static var long: Self { .init(rawValue: "long") }
+        @inlinable public static var record: Self { .init(rawValue: "record") }
+        @inlinable public static var set: Self { .init(rawValue: "set") }
+        @inlinable public static var string: Self { .init(rawValue: "string") }
+    }
+
     public struct PolicyStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1074,6 +1278,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var stringLike: Self { .init(rawValue: "StringLike") }
     }
 
+    public struct PrivilegeMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var privileged: Self { .init(rawValue: "PRIVILEGED") }
+        @inlinable public static var standard: Self { .init(rawValue: "STANDARD") }
+    }
+
     public struct Provider: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1084,6 +1298,15 @@ extension BedrockAgentCoreControl {
         @inlinable public static var aws: Self { .init(rawValue: "AWS") }
         @inlinable public static var custom: Self { .init(rawValue: "Custom") }
         @inlinable public static var deepEval: Self { .init(rawValue: "DeepEval") }
+    }
+
+    public struct RecordExpiryAction: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var remove: Self { .init(rawValue: "REMOVE") }
     }
 
     public struct RegistryAuthorizerType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1155,6 +1378,16 @@ extension BedrockAgentCoreControl {
 
         @inlinable public static var custom: Self { .init(rawValue: "CUSTOM") }
         @inlinable public static var system: Self { .init(rawValue: "SYSTEM") }
+    }
+
+    public struct ResponseInterceptionMode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var buffered: Self { .init(rawValue: "BUFFERED") }
+        @inlinable public static var stream: Self { .init(rawValue: "STREAM") }
     }
 
     public struct RestApiMethod: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1261,6 +1494,16 @@ extension BedrockAgentCoreControl {
         @inlinable public static var ready: Self { .init(rawValue: "READY") }
         @inlinable public static var updateFailed: Self { .init(rawValue: "UPDATE_FAILED") }
         @inlinable public static var updating: Self { .init(rawValue: "UPDATING") }
+    }
+
+    public struct SvidSigningAlgorithm: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var es384: Self { .init(rawValue: "ES384") }
+        @inlinable public static var rs256: Self { .init(rawValue: "RS256") }
     }
 
     public struct SynchronizationType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1442,6 +1685,57 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public enum AllowedPort: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// A single port that is reachable through the runtime's session URL.
+        case port(Int)
+        /// An inclusive range of ports that are reachable through the runtime's session URL.
+        case portRange(PortRange)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .port:
+                let value = try container.decode(Int.self, forKey: .port)
+                self = .port(value)
+            case .portRange:
+                let value = try container.decode(PortRange.self, forKey: .portRange)
+                self = .portRange(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .port(let value):
+                try container.encode(value, forKey: .port)
+            case .portRange(let value):
+                try container.encode(value, forKey: .portRange)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .port(let value):
+                try self.validate(value, name: "port", parent: name, max: 12000)
+                try self.validate(value, name: "port", parent: name, min: 8000)
+            case .portRange(let value):
+                try value.validate(name: "\(name).portRange")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case port = "port"
+            case portRange = "portRange"
+        }
+    }
+
     public enum ApiSchemaConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// The inline payload containing the API schema definition.
         case inlinePayload(String)
@@ -1488,6 +1782,56 @@ extension BedrockAgentCoreControl {
         private enum CodingKeys: String, CodingKey {
             case inlinePayload = "inlinePayload"
             case s3 = "s3"
+        }
+    }
+
+    public enum CertificateConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The Amazon S3 location of the PEM-encoded private CA certificate.
+        case s3(S3CertificateConfiguration)
+        /// The Amazon Web Services Secrets Manager location of the PEM-encoded private CA certificate.
+        case secretsManager(SecretsManagerCertificateConfiguration)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .s3:
+                let value = try container.decode(S3CertificateConfiguration.self, forKey: .s3)
+                self = .s3(value)
+            case .secretsManager:
+                let value = try container.decode(SecretsManagerCertificateConfiguration.self, forKey: .secretsManager)
+                self = .secretsManager(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .s3(let value):
+                try container.encode(value, forKey: .s3)
+            case .secretsManager(let value):
+                try container.encode(value, forKey: .secretsManager)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .s3(let value):
+                try value.validate(name: "\(name).s3")
+            case .secretsManager(let value):
+                try value.validate(name: "\(name).secretsManager")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3 = "s3"
+            case secretsManager = "secretsManager"
         }
     }
 
@@ -1549,6 +1893,8 @@ extension BedrockAgentCoreControl {
     }
 
     public enum Condition: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// A condition that matches on the model requested in an inference request.
+        case matchModels(MatchModels)
         /// A condition that matches on the request path.
         case matchPaths(MatchPaths)
         /// A condition that matches on the identity of the caller making the request.
@@ -1564,6 +1910,9 @@ extension BedrockAgentCoreControl {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .matchModels:
+                let value = try container.decode(MatchModels.self, forKey: .matchModels)
+                self = .matchModels(value)
             case .matchPaths:
                 let value = try container.decode(MatchPaths.self, forKey: .matchPaths)
                 self = .matchPaths(value)
@@ -1576,6 +1925,8 @@ extension BedrockAgentCoreControl {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .matchModels(let value):
+                try container.encode(value, forKey: .matchModels)
             case .matchPaths(let value):
                 try container.encode(value, forKey: .matchPaths)
             case .matchPrincipals(let value):
@@ -1585,6 +1936,8 @@ extension BedrockAgentCoreControl {
 
         public func validate(name: String) throws {
             switch self {
+            case .matchModels(let value):
+                try value.validate(name: "\(name).matchModels")
             case .matchPaths(let value):
                 try value.validate(name: "\(name).matchPaths")
             case .matchPrincipals(let value):
@@ -1593,6 +1946,7 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case matchModels = "matchModels"
             case matchPaths = "matchPaths"
             case matchPrincipals = "matchPrincipals"
         }
@@ -1655,6 +2009,8 @@ extension BedrockAgentCoreControl {
         case iamCredentialProvider(IamCredentialProvider)
         /// The OAuth credential provider. This provider uses OAuth authentication to access the target endpoint.
         case oauthCredentialProvider(OAuthCredentialProvider)
+        /// The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.
+        case svidCredentialProvider(SvidCredentialProvider)
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -1675,6 +2031,9 @@ extension BedrockAgentCoreControl {
             case .oauthCredentialProvider:
                 let value = try container.decode(OAuthCredentialProvider.self, forKey: .oauthCredentialProvider)
                 self = .oauthCredentialProvider(value)
+            case .svidCredentialProvider:
+                let value = try container.decode(SvidCredentialProvider.self, forKey: .svidCredentialProvider)
+                self = .svidCredentialProvider(value)
             }
         }
 
@@ -1687,6 +2046,8 @@ extension BedrockAgentCoreControl {
                 try container.encode(value, forKey: .iamCredentialProvider)
             case .oauthCredentialProvider(let value):
                 try container.encode(value, forKey: .oauthCredentialProvider)
+            case .svidCredentialProvider(let value):
+                try container.encode(value, forKey: .svidCredentialProvider)
             }
         }
 
@@ -1696,6 +2057,8 @@ extension BedrockAgentCoreControl {
                 try value.validate(name: "\(name).apiKeyCredentialProvider")
             case .oauthCredentialProvider(let value):
                 try value.validate(name: "\(name).oauthCredentialProvider")
+            case .svidCredentialProvider(let value):
+                try value.validate(name: "\(name).svidCredentialProvider")
             default:
                 break
             }
@@ -1705,12 +2068,18 @@ extension BedrockAgentCoreControl {
             case apiKeyCredentialProvider = "apiKeyCredentialProvider"
             case iamCredentialProvider = "iamCredentialProvider"
             case oauthCredentialProvider = "oauthCredentialProvider"
+            case svidCredentialProvider = "svidCredentialProvider"
         }
     }
 
     public enum CredentialsProviderConfiguration: AWSEncodableShape & AWSDecodableShape, Sendable {
+        case amazonPay(PaymentCredentialProviderConfiguration)
+        /// The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.
+        case awsBilling(AwsBillingConnectorConfiguration)
         /// The credential provider configuration for a Coinbase CDP payment connector.
         case coinbaseCDP(PaymentCredentialProviderConfiguration)
+        case payPal(PaymentCredentialProviderConfiguration)
+        case stripe(PaymentCredentialProviderConfiguration)
         /// The credential provider configuration for a Stripe Privy payment connector.
         case stripePrivy(PaymentCredentialProviderConfiguration)
 
@@ -1724,9 +2093,21 @@ extension BedrockAgentCoreControl {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .amazonPay:
+                let value = try container.decode(PaymentCredentialProviderConfiguration.self, forKey: .amazonPay)
+                self = .amazonPay(value)
+            case .awsBilling:
+                let value = try container.decode(AwsBillingConnectorConfiguration.self, forKey: .awsBilling)
+                self = .awsBilling(value)
             case .coinbaseCDP:
                 let value = try container.decode(PaymentCredentialProviderConfiguration.self, forKey: .coinbaseCDP)
                 self = .coinbaseCDP(value)
+            case .payPal:
+                let value = try container.decode(PaymentCredentialProviderConfiguration.self, forKey: .payPal)
+                self = .payPal(value)
+            case .stripe:
+                let value = try container.decode(PaymentCredentialProviderConfiguration.self, forKey: .stripe)
+                self = .stripe(value)
             case .stripePrivy:
                 let value = try container.decode(PaymentCredentialProviderConfiguration.self, forKey: .stripePrivy)
                 self = .stripePrivy(value)
@@ -1736,8 +2117,16 @@ extension BedrockAgentCoreControl {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .amazonPay(let value):
+                try container.encode(value, forKey: .amazonPay)
+            case .awsBilling(let value):
+                try container.encode(value, forKey: .awsBilling)
             case .coinbaseCDP(let value):
                 try container.encode(value, forKey: .coinbaseCDP)
+            case .payPal(let value):
+                try container.encode(value, forKey: .payPal)
+            case .stripe(let value):
+                try container.encode(value, forKey: .stripe)
             case .stripePrivy(let value):
                 try container.encode(value, forKey: .stripePrivy)
             }
@@ -1745,15 +2134,27 @@ extension BedrockAgentCoreControl {
 
         public func validate(name: String) throws {
             switch self {
+            case .amazonPay(let value):
+                try value.validate(name: "\(name).amazonPay")
+            case .awsBilling(let value):
+                try value.validate(name: "\(name).awsBilling")
             case .coinbaseCDP(let value):
                 try value.validate(name: "\(name).coinbaseCDP")
+            case .payPal(let value):
+                try value.validate(name: "\(name).payPal")
+            case .stripe(let value):
+                try value.validate(name: "\(name).stripe")
             case .stripePrivy(let value):
                 try value.validate(name: "\(name).stripePrivy")
             }
         }
 
         private enum CodingKeys: String, CodingKey {
+            case amazonPay = "amazonPay"
+            case awsBilling = "awsBilling"
             case coinbaseCDP = "coinbaseCDP"
+            case payPal = "payPal"
+            case stripe = "stripe"
             case stripePrivy = "stripePrivy"
         }
     }
@@ -2004,6 +2405,47 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public enum DimensionRatingScale: AWSEncodableShape & AWSDecodableShape, Sendable {
+        ///  The categorical rating scale with named categories and definitions for qualitative evaluation of the dimension.
+        case categorical([CategoricalScaleDefinition])
+        ///  The numerical rating scale with defined score values and descriptions for quantitative evaluation of the dimension.
+        case numerical([NumericalScaleDefinition])
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .categorical:
+                let value = try container.decode([CategoricalScaleDefinition].self, forKey: .categorical)
+                self = .categorical(value)
+            case .numerical:
+                let value = try container.decode([NumericalScaleDefinition].self, forKey: .numerical)
+                self = .numerical(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .categorical(let value):
+                try container.encode(value, forKey: .categorical)
+            case .numerical(let value):
+                try container.encode(value, forKey: .numerical)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categorical = "categorical"
+            case numerical = "numerical"
+        }
+    }
+
     public enum EvaluatorConfig: AWSEncodableShape & AWSDecodableShape, Sendable {
         ///  Configuration for a code-based evaluator that uses a customer-managed Lambda function to programmatically assess agent performance.
         case codeBased(CodeBasedEvaluatorConfig)
@@ -2119,6 +2561,8 @@ extension BedrockAgentCoreControl {
         case capacityProviderVolume(CapacityProviderVolumeConfiguration)
         /// Configuration for an Amazon EFS access point to mount into the AgentCore Runtime.
         case efsAccessPoint(EfsAccessPointConfiguration)
+        /// Mounts an Amazon S3 bucket as a file system in the AgentCore Runtime.
+        case s3BucketMount(S3BucketMountConfiguration)
         /// Configuration for an Amazon S3 Files access point to mount into the AgentCore Runtime.
         case s3FilesAccessPoint(S3FilesAccessPointConfiguration)
         /// Configuration for session storage. Session storage provides persistent storage that is preserved across AgentCore Runtime session invocations.
@@ -2140,6 +2584,9 @@ extension BedrockAgentCoreControl {
             case .efsAccessPoint:
                 let value = try container.decode(EfsAccessPointConfiguration.self, forKey: .efsAccessPoint)
                 self = .efsAccessPoint(value)
+            case .s3BucketMount:
+                let value = try container.decode(S3BucketMountConfiguration.self, forKey: .s3BucketMount)
+                self = .s3BucketMount(value)
             case .s3FilesAccessPoint:
                 let value = try container.decode(S3FilesAccessPointConfiguration.self, forKey: .s3FilesAccessPoint)
                 self = .s3FilesAccessPoint(value)
@@ -2156,6 +2603,8 @@ extension BedrockAgentCoreControl {
                 try container.encode(value, forKey: .capacityProviderVolume)
             case .efsAccessPoint(let value):
                 try container.encode(value, forKey: .efsAccessPoint)
+            case .s3BucketMount(let value):
+                try container.encode(value, forKey: .s3BucketMount)
             case .s3FilesAccessPoint(let value):
                 try container.encode(value, forKey: .s3FilesAccessPoint)
             case .sessionStorage(let value):
@@ -2169,6 +2618,8 @@ extension BedrockAgentCoreControl {
                 try value.validate(name: "\(name).capacityProviderVolume")
             case .efsAccessPoint(let value):
                 try value.validate(name: "\(name).efsAccessPoint")
+            case .s3BucketMount(let value):
+                try value.validate(name: "\(name).s3BucketMount")
             case .s3FilesAccessPoint(let value):
                 try value.validate(name: "\(name).s3FilesAccessPoint")
             case .sessionStorage(let value):
@@ -2179,6 +2630,7 @@ extension BedrockAgentCoreControl {
         private enum CodingKeys: String, CodingKey {
             case capacityProviderVolume = "capacityProviderVolume"
             case efsAccessPoint = "efsAccessPoint"
+            case s3BucketMount = "s3BucketMount"
             case s3FilesAccessPoint = "s3FilesAccessPoint"
             case sessionStorage = "sessionStorage"
         }
@@ -2238,7 +2690,7 @@ extension BedrockAgentCoreControl {
         case awsIam
         /// No authentication.
         case none
-        /// Use OAuth credentials for outbound authentication to the gateway.
+        /// Use OAuth credentials for outbound authentication to the gateway. The AUTHORIZATION_CODE grant type is not supported for outbound authentication from a harness to an AgentCore Gateway, even when defaultReturnUrl is specified.
         case oauth(OAuthCredentialProvider)
 
         public init(from decoder: Decoder) throws {
@@ -2362,7 +2814,7 @@ extension BedrockAgentCoreControl {
     public enum HarnessHookTarget: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// An Amazon EventBridge hook target that sends the hook event without waiting for a response.
         case eventBridge(HarnessHookEventBridgeTarget)
-        /// A Lambda hook target that invokes an AWS Lambda function synchronously and waits for its response.
+        /// A Lambda hook target that invokes an Amazon Web Services Lambda function synchronously and waits for its response.
         case lambda(HarnessHookLambdaTarget)
         /// An Amazon SNS hook target that publishes the hook event without waiting for a response.
         case sns(HarnessHookSnsTarget)
@@ -2549,8 +3001,48 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public enum HarnessRemoteMcpOutboundAuth: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// Sign requests to the remote MCP server with Signature Version 4 (SigV4) using the harness execution role. If you don't specify a Region, the harness Region is used.
+        case awsIam(IamCredentialProvider)
+        /// No authentication.
+        case none
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .awsIam:
+                let value = try container.decode(IamCredentialProvider.self, forKey: .awsIam)
+                self = .awsIam(value)
+            case .none:
+                self = .none
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .awsIam(let value):
+                try container.encode(value, forKey: .awsIam)
+            case .none:
+                try container.encode([String: String](), forKey: .none)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsIam = "awsIam"
+            case none = "none"
+        }
+    }
+
     public enum HarnessSkill: AWSEncodableShape & AWSDecodableShape, Sendable {
-        /// AWS Skills baked into the harness's underlying Runtime.
+        /// Amazon Web Services Skills baked into the harness's underlying Runtime.
         case awsSkills(HarnessSkillAwsSkillsSource)
         /// A git repository containing the skill.
         case git(HarnessSkillGitSource)
@@ -3114,7 +3606,7 @@ extension BedrockAgentCoreControl {
             case .authorizationServerMetadata(let value):
                 try value.validate(name: "\(name).authorizationServerMetadata")
             case .discoveryUrl(let value):
-                try self.validate(value, name: "discoveryUrl", parent: name, pattern: "^.+/\\.well-known/(openid-configuration|oauth-authorization-server)$")
+                try self.validate(value, name: "discoveryUrl", parent: name, pattern: "^[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?$")
             }
         }
 
@@ -3278,16 +3770,28 @@ extension BedrockAgentCoreControl {
     }
 
     public enum PaymentProviderConfigurationInput: AWSEncodableShape, Sendable {
+        /// Configuration for an Amazon Pay payment credential provider.
+        case amazonPayConfiguration(AmazonPayConfigurationInput)
         /// The Coinbase CDP configuration.
         case coinbaseCdpConfiguration(CoinbaseCdpConfigurationInput)
+        /// Configuration for a PayPal payment credential provider.
+        case payPalConfiguration(PayPalConfigurationInput)
+        /// Configuration for a Stripe payment credential provider.
+        case stripeConfiguration(StripeConfigurationInput)
         /// The Stripe Privy configuration.
         case stripePrivyConfiguration(StripePrivyConfigurationInput)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .amazonPayConfiguration(let value):
+                try container.encode(value, forKey: .amazonPayConfiguration)
             case .coinbaseCdpConfiguration(let value):
                 try container.encode(value, forKey: .coinbaseCdpConfiguration)
+            case .payPalConfiguration(let value):
+                try container.encode(value, forKey: .payPalConfiguration)
+            case .stripeConfiguration(let value):
+                try container.encode(value, forKey: .stripeConfiguration)
             case .stripePrivyConfiguration(let value):
                 try container.encode(value, forKey: .stripePrivyConfiguration)
             }
@@ -3295,22 +3799,37 @@ extension BedrockAgentCoreControl {
 
         public func validate(name: String) throws {
             switch self {
+            case .amazonPayConfiguration(let value):
+                try value.validate(name: "\(name).amazonPayConfiguration")
             case .coinbaseCdpConfiguration(let value):
                 try value.validate(name: "\(name).coinbaseCdpConfiguration")
+            case .payPalConfiguration(let value):
+                try value.validate(name: "\(name).payPalConfiguration")
+            case .stripeConfiguration(let value):
+                try value.validate(name: "\(name).stripeConfiguration")
             case .stripePrivyConfiguration(let value):
                 try value.validate(name: "\(name).stripePrivyConfiguration")
             }
         }
 
         private enum CodingKeys: String, CodingKey {
+            case amazonPayConfiguration = "amazonPayConfiguration"
             case coinbaseCdpConfiguration = "coinbaseCdpConfiguration"
+            case payPalConfiguration = "payPalConfiguration"
+            case stripeConfiguration = "stripeConfiguration"
             case stripePrivyConfiguration = "stripePrivyConfiguration"
         }
     }
 
     public enum PaymentProviderConfigurationOutput: AWSDecodableShape, Sendable {
+        /// Configuration of an Amazon Pay payment credential provider.
+        case amazonPayConfiguration(AmazonPayConfigurationOutput)
         /// The Coinbase CDP configuration.
         case coinbaseCdpConfiguration(CoinbaseCdpConfigurationOutput)
+        /// Configuration of a PayPal payment credential provider.
+        case payPalConfiguration(PayPalConfigurationOutput)
+        /// Configuration of a Stripe payment credential provider.
+        case stripeConfiguration(StripeConfigurationOutput)
         /// The Stripe Privy configuration.
         case stripePrivyConfiguration(StripePrivyConfigurationOutput)
 
@@ -3324,9 +3843,18 @@ extension BedrockAgentCoreControl {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .amazonPayConfiguration:
+                let value = try container.decode(AmazonPayConfigurationOutput.self, forKey: .amazonPayConfiguration)
+                self = .amazonPayConfiguration(value)
             case .coinbaseCdpConfiguration:
                 let value = try container.decode(CoinbaseCdpConfigurationOutput.self, forKey: .coinbaseCdpConfiguration)
                 self = .coinbaseCdpConfiguration(value)
+            case .payPalConfiguration:
+                let value = try container.decode(PayPalConfigurationOutput.self, forKey: .payPalConfiguration)
+                self = .payPalConfiguration(value)
+            case .stripeConfiguration:
+                let value = try container.decode(StripeConfigurationOutput.self, forKey: .stripeConfiguration)
+                self = .stripeConfiguration(value)
             case .stripePrivyConfiguration:
                 let value = try container.decode(StripePrivyConfigurationOutput.self, forKey: .stripePrivyConfiguration)
                 self = .stripePrivyConfiguration(value)
@@ -3334,7 +3862,10 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case amazonPayConfiguration = "amazonPayConfiguration"
             case coinbaseCdpConfiguration = "coinbaseCdpConfiguration"
+            case payPalConfiguration = "payPalConfiguration"
+            case stripeConfiguration = "stripeConfiguration"
             case stripePrivyConfiguration = "stripePrivyConfiguration"
         }
     }
@@ -3399,6 +3930,56 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public enum PolicyInformationProviderCredentialProvider: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider.
+        case apiKey(PolicyInformationProviderApiKeyCredentialProvider)
+        /// The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in BedrockGuardrails provider reports this value, and you can't specify it in a request.
+        case iam(PolicyInformationProviderIamCredentials)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .apiKey:
+                let value = try container.decode(PolicyInformationProviderApiKeyCredentialProvider.self, forKey: .apiKey)
+                self = .apiKey(value)
+            case .iam:
+                let value = try container.decode(PolicyInformationProviderIamCredentials.self, forKey: .iam)
+                self = .iam(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .apiKey(let value):
+                try container.encode(value, forKey: .apiKey)
+            case .iam(let value):
+                try container.encode(value, forKey: .iam)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .apiKey(let value):
+                try value.validate(name: "\(name).apiKey")
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case apiKey = "apiKey"
+            case iam = "iam"
+        }
+    }
+
     public enum PrivateEndpoint: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Configuration for connecting to a private resource using a managed VPC Lattice resource. The gateway creates and manages the VPC Lattice resources on your behalf.
         case managedVpcResource(ManagedVpcResource)
@@ -3452,6 +4033,8 @@ extension BedrockAgentCoreControl {
     public enum RatingScale: AWSEncodableShape & AWSDecodableShape, Sendable {
         ///  The categorical rating scale with named categories and definitions for qualitative evaluation.
         case categorical([CategoricalScaleDefinition])
+        ///  A list of dimensions that lets an LLM-as-a-judge evaluator score several dimensions of the same target in a single evaluation. Each dimension has its own instruction and rating scale, and produces its own result.
+        case multiDimensional([EvaluationDimension])
         ///  The numerical rating scale with defined score values and descriptions for quantitative evaluation.
         case numerical([NumericalScaleDefinition])
 
@@ -3468,6 +4051,9 @@ extension BedrockAgentCoreControl {
             case .categorical:
                 let value = try container.decode([CategoricalScaleDefinition].self, forKey: .categorical)
                 self = .categorical(value)
+            case .multiDimensional:
+                let value = try container.decode([EvaluationDimension].self, forKey: .multiDimensional)
+                self = .multiDimensional(value)
             case .numerical:
                 let value = try container.decode([NumericalScaleDefinition].self, forKey: .numerical)
                 self = .numerical(value)
@@ -3479,14 +4065,61 @@ extension BedrockAgentCoreControl {
             switch self {
             case .categorical(let value):
                 try container.encode(value, forKey: .categorical)
+            case .multiDimensional(let value):
+                try container.encode(value, forKey: .multiDimensional)
             case .numerical(let value):
                 try container.encode(value, forKey: .numerical)
             }
         }
 
+        public func validate(name: String) throws {
+            switch self {
+            case .multiDimensional(let value):
+                try value.forEach {
+                    try $0.validate(name: "\(name).multiDimensional[]")
+                }
+                try self.validate(value, name: "multiDimensional", parent: name, max: 50)
+                try self.validate(value, name: "multiDimensional", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
             case categorical = "categorical"
+            case multiDimensional = "multiDimensional"
             case numerical = "numerical"
+        }
+    }
+
+    public enum RecordExpirySpecification: AWSEncodableShape, Sendable {
+        /// The action to apply to the existing record expiry (long-term memory time-to-live) configuration. Set to REMOVE to remove a previously configured time-to-live so that newer records no longer expire. This value is not applicable on create paths.
+        case action(RecordExpiryAction)
+        /// The duration, in days, after which memory records generated by this strategy expire. The minimum is 31 days.
+        case recordExpiryDurationDays(Int)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .action(let value):
+                try container.encode(value, forKey: .action)
+            case .recordExpiryDurationDays(let value):
+                try container.encode(value, forKey: .recordExpiryDurationDays)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .recordExpiryDurationDays(let value):
+                try self.validate(value, name: "recordExpiryDurationDays", parent: name, min: 31)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "action"
+            case recordExpiryDurationDays = "recordExpiryDurationDays"
         }
     }
 
@@ -4018,6 +4651,68 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct AgentInsightStoreEncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web Services KMS key that you use to encrypt new Agent Insights. This field is required when mode is CUSTOMER_MANAGED_KMS and cannot be specified when mode is AWS_OWNED_KMS_KEY.
+        public let kmsKeyArn: String?
+        /// Specifies the encryption mode used to protect new Agent Insights.
+        public let mode: AgentInsightStoreEncryptionMode
+
+        @inlinable
+        public init(kmsKeyArn: String? = nil, mode: AgentInsightStoreEncryptionMode) {
+            self.kmsKeyArn = kmsKeyArn
+            self.mode = mode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "kmsKeyArn"
+            case mode = "mode"
+        }
+    }
+
+    public struct AgentInsightStoreSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Agent Insight Store.
+        public let agentInsightStoreArn: String
+        /// The unique identifier of the Agent Insight Store.
+        public let agentInsightStoreId: String
+        /// The date and time when the Agent Insight Store was created.
+        public let createdAt: Date
+        /// Specifies whether the Agent Insight Store accepts new Agent Insights. The default value is enabled.
+        public let enablementStatus: AgentInsightStoreEnablementStatus
+        /// Specifies the encryption mode and key configuration that encrypts new Agent Insights and protects the data at rest.
+        public let encryptionConfiguration: AgentInsightStoreEncryptionConfiguration
+        /// The current lifecycle status of the Agent Insight Store. Valid values:  ACTIVE  The store is available.  UPDATING  The service is applying a requested change.  INACTIVE  The store does not accept new Agent Insights.  ERROR  The store requires intervention.
+        public let status: AgentInsightStoreStatus
+        /// The date and time when the Agent Insight Store was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agentInsightStoreArn: String, agentInsightStoreId: String, createdAt: Date, enablementStatus: AgentInsightStoreEnablementStatus, encryptionConfiguration: AgentInsightStoreEncryptionConfiguration, status: AgentInsightStoreStatus, updatedAt: Date) {
+            self.agentInsightStoreArn = agentInsightStoreArn
+            self.agentInsightStoreId = agentInsightStoreId
+            self.createdAt = createdAt
+            self.enablementStatus = enablementStatus
+            self.encryptionConfiguration = encryptionConfiguration
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsightStoreArn = "agentInsightStoreArn"
+            case agentInsightStoreId = "agentInsightStoreId"
+            case createdAt = "createdAt"
+            case enablementStatus = "enablementStatus"
+            case encryptionConfiguration = "encryptionConfiguration"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct AgentRuntime: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the agent runtime.
         public let agentRuntimeArn: String
@@ -4184,6 +4879,97 @@ extension BedrockAgentCoreControl {
         private enum CodingKeys: String, CodingKey {
             case hostingEnvironments = "hostingEnvironments"
             case workloadIdentities = "workloadIdentities"
+        }
+    }
+
+    public struct AmazonPayConfigurationInput: AWSEncodableShape {
+        /// The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore
+        /// uses it to pick the Amazon Pay API host and the x-amz-pay-region value.
+        public let amazonPayRegion: AmazonPayRegionType
+        /// Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with
+        /// authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.
+        public let authorizationToken: String?
+        /// Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually
+        /// exclusive with authorizationToken.
+        public let authorizationTokenConfig: SecretReference?
+        /// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        public let authorizationTokenSource: SecretSourceType?
+        /// Amazon Pay environment: LIVE or SANDBOX.
+        public let environment: AmazonPayEnvironmentType
+        /// Amazon Pay merchant ID (Seller ID) of the merchant account.
+        public let merchantId: String
+        /// Amazon Pay client store ID of the merchant's store.
+        public let storeId: String
+
+        @inlinable
+        public init(amazonPayRegion: AmazonPayRegionType, authorizationToken: String? = nil, authorizationTokenConfig: SecretReference? = nil, authorizationTokenSource: SecretSourceType? = nil, environment: AmazonPayEnvironmentType, merchantId: String, storeId: String) {
+            self.amazonPayRegion = amazonPayRegion
+            self.authorizationToken = authorizationToken
+            self.authorizationTokenConfig = authorizationTokenConfig
+            self.authorizationTokenSource = authorizationTokenSource
+            self.environment = environment
+            self.merchantId = merchantId
+            self.storeId = storeId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.authorizationToken, name: "authorizationToken", parent: name, max: 8192)
+            try self.validate(self.authorizationToken, name: "authorizationToken", parent: name, pattern: "^[A-Za-z0-9+/=._\\-]*$")
+            try self.authorizationTokenConfig?.validate(name: "\(name).authorizationTokenConfig")
+            try self.validate(self.merchantId, name: "merchantId", parent: name, max: 64)
+            try self.validate(self.merchantId, name: "merchantId", parent: name, min: 1)
+            try self.validate(self.merchantId, name: "merchantId", parent: name, pattern: "^[A-Z0-9]+$")
+            try self.validate(self.storeId, name: "storeId", parent: name, max: 128)
+            try self.validate(self.storeId, name: "storeId", parent: name, min: 1)
+            try self.validate(self.storeId, name: "storeId", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amazonPayRegion = "amazonPayRegion"
+            case authorizationToken = "authorizationToken"
+            case authorizationTokenConfig = "authorizationTokenConfig"
+            case authorizationTokenSource = "authorizationTokenSource"
+            case environment = "environment"
+            case merchantId = "merchantId"
+            case storeId = "storeId"
+        }
+    }
+
+    public struct AmazonPayConfigurationOutput: AWSDecodableShape {
+        /// The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+        public let amazonPayRegion: AmazonPayRegionType?
+        /// ARN of the secret that holds the authorization token.
+        public let authorizationTokenArn: Secret
+        /// JSON key of the authorization token inside the secret value, for an EXTERNAL secret.
+        public let authorizationTokenJsonKey: String?
+        /// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+        public let authorizationTokenSource: SecretSourceType?
+        /// Amazon Pay environment: LIVE or SANDBOX.
+        public let environment: AmazonPayEnvironmentType
+        /// Amazon Pay merchant ID (Seller ID) of the merchant account.
+        public let merchantId: String
+        /// Amazon Pay client store ID of the merchant's store.
+        public let storeId: String
+
+        @inlinable
+        public init(amazonPayRegion: AmazonPayRegionType? = nil, authorizationTokenArn: Secret, authorizationTokenJsonKey: String? = nil, authorizationTokenSource: SecretSourceType? = nil, environment: AmazonPayEnvironmentType, merchantId: String, storeId: String) {
+            self.amazonPayRegion = amazonPayRegion
+            self.authorizationTokenArn = authorizationTokenArn
+            self.authorizationTokenJsonKey = authorizationTokenJsonKey
+            self.authorizationTokenSource = authorizationTokenSource
+            self.environment = environment
+            self.merchantId = merchantId
+            self.storeId = storeId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amazonPayRegion = "amazonPayRegion"
+            case authorizationTokenArn = "authorizationTokenArn"
+            case authorizationTokenJsonKey = "authorizationTokenJsonKey"
+            case authorizationTokenSource = "authorizationTokenSource"
+            case environment = "environment"
+            case merchantId = "merchantId"
+            case storeId = "storeId"
         }
     }
 
@@ -4383,6 +5169,26 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct AwsBillingConnectorConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.
+        public let iamRoleArn: String
+
+        @inlinable
+        public init(iamRoleArn: String) {
+            self.iamRoleArn = iamRoleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.iamRoleArn, name: "iamRoleArn", parent: name, max: 2048)
+            try self.validate(self.iamRoleArn, name: "iamRoleArn", parent: name, min: 1)
+            try self.validate(self.iamRoleArn, name: "iamRoleArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case iamRoleArn = "iamRoleArn"
+        }
+    }
+
     public struct BatchPutGatewayRateLimitsRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see Ensuring idempotency.
         public let clientToken: String?
@@ -4459,9 +5265,9 @@ extension BedrockAgentCoreControl {
         public func validate(name: String) throws {
             try self.validate(self.description, name: "description", parent: name, max: 512)
             try self.dimensionKeys.forEach {
-                try validate($0, name: "dimensionKeys[]", parent: name, max: 80)
+                try validate($0, name: "dimensionKeys[]", parent: name, max: 128)
                 try validate($0, name: "dimensionKeys[]", parent: name, min: 1)
-                try validate($0, name: "dimensionKeys[]", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_])$")
+                try validate($0, name: "dimensionKeys[]", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_]|\\$\\.context\\.request\\.header\\.[a-zA-Z0-9!#$%&'+\\.\\^_`|~\\-]+|\\$\\.context\\.request\\.body\\.[a-zA-Z_][a-zA-Z0-9_\\-]*(\\.[a-zA-Z_][a-zA-Z0-9_\\-]*)*)$")
             }
             try self.validate(self.dimensionKeys, name: "dimensionKeys", parent: name, max: 10)
             try self.validate(self.dimensionKeys, name: "dimensionKeys", parent: name, min: 1)
@@ -4670,13 +5476,34 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct BuildLifecycleHooks: AWSEncodableShape & AWSDecodableShape {
+        /// The hook that warms up your agent before any sessions are created. Use this hook to load the resources that your sessions need, such as models, libraries, or caches. Your hook must complete within 120 seconds.
+        public let warmup: LifecycleHook?
+
+        @inlinable
+        public init(warmup: LifecycleHook? = nil) {
+            self.warmup = warmup
+        }
+
+        public func validate(name: String) throws {
+            try self.warmup?.validate(name: "\(name).warmup")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case warmup = "warmup"
+        }
+    }
+
     public struct CapacityProviderConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the capacity provider to use for the AgentCore Runtime.
         public let capacityProviderArn: String?
+        /// The operating system configuration of the agents that Amazon Bedrock AgentCore Runtime runs on the capacity provider.
+        public let operatingSystemConfiguration: OperatingSystemConfiguration?
 
         @inlinable
-        public init(capacityProviderArn: String? = nil) {
+        public init(capacityProviderArn: String? = nil, operatingSystemConfiguration: OperatingSystemConfiguration? = nil) {
             self.capacityProviderArn = capacityProviderArn
+            self.operatingSystemConfiguration = operatingSystemConfiguration
         }
 
         public func validate(name: String) throws {
@@ -4685,6 +5512,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case capacityProviderArn = "capacityProviderArn"
+            case operatingSystemConfiguration = "operatingSystemConfiguration"
         }
     }
 
@@ -4846,6 +5674,20 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case location = "location"
+        }
+    }
+
+    public struct CircuitBreakerConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether you want the circuit breaker turned on. To turn it off, set this value to DISABLED. The default is ENABLED.
+        public let mode: CircuitBreakerMode?
+
+        @inlinable
+        public init(mode: CircuitBreakerMode? = nil) {
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "mode"
         }
     }
 
@@ -5467,6 +6309,34 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct CpuConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The CPU architecture for the AgentCore Runtime.
+        public let architecture: AgentRuntimeArchitecture
+
+        @inlinable
+        public init(architecture: AgentRuntimeArchitecture) {
+            self.architecture = architecture
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case architecture = "architecture"
+        }
+    }
+
+    public struct CpuOptions: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether your agents can use hardware virtualization on their instances. The following values are possible:    ENABLED – Your agents can use hardware virtualization on their instances. To use this value, choose the LINUX_X86_64 operating system and instance types that support nested virtualization.    DISABLED – Your agents can't use hardware virtualization on their instances. This is the default.
+        public let nestedVirtualization: NestedVirtualization?
+
+        @inlinable
+        public init(nestedVirtualization: NestedVirtualization? = nil) {
+            self.nestedVirtualization = nestedVirtualization
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nestedVirtualization = "nestedVirtualization"
+        }
+    }
+
     public struct CreateAgentRuntimeEndpointRequest: AWSEncodableShape {
         /// The unique identifier of the AgentCore Runtime to create an endpoint for.
         public let agentRuntimeId: String
@@ -5576,59 +6446,81 @@ extension BedrockAgentCoreControl {
         public let agentRuntimeArtifact: AgentRuntimeArtifact
         /// The name of the AgentCore Runtime.
         public let agentRuntimeName: String
+        /// The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between 8000 and 12000, excluding the reserved port 8443.
+        public let allowedPorts: [AllowedPort]?
         /// The authorizer configuration for the AgentCore Runtime.
         public let authorizerConfiguration: AuthorizerConfiguration?
         /// The capacity provider configuration for the AgentCore Runtime. Use a capacity provider to run the AgentCore Runtime on the Instances compute type, which provisions Amazon Web Services managed compute in your account.
         public let capacityProviderConfiguration: CapacityProviderConfiguration?
         /// A unique, case-sensitive identifier to ensure idempotency of the request.
         public let clientToken: String?
+        /// The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.
+        public let cpuConfigurations: [CpuConfiguration]?
         /// The description of the AgentCore Runtime.
         public let description: String?
         /// Environment variables to set in the AgentCore Runtime environment.
         public let environmentVariables: [String: String]?
         /// The filesystem configurations to mount into the AgentCore Runtime. Use filesystem configurations to provide persistent storage to your AgentCore Runtime sessions.
         public let filesystemConfigurations: [FilesystemConfiguration]?
+        /// The lifecycle hooks configuration for the AgentCore Runtime. Use lifecycle hooks to run actions in the agent's container at fixed points in the runtime's lifecycle, such as warming up the agent before sessions are created.
+        public let hooksConfiguration: RuntimeHooksConfiguration?
         /// The life cycle configuration for the AgentCore Runtime.
         public let lifecycleConfiguration: LifecycleConfiguration?
         /// The network configuration for the AgentCore Runtime.
         public let networkConfiguration: NetworkConfiguration?
         /// The version of the runtime platform to use for the AgentCore Runtime.
         public let platformVersion: String?
+        /// The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.
         public let protocolConfiguration: ProtocolConfiguration?
         /// Configuration for HTTP request headers that will be passed through to the runtime.
         public let requestHeaderConfiguration: RequestHeaderConfiguration?
+        /// The resource configurations for the AgentCore Runtime, such as the minimum amount of memory to allocate to the runtime. You can specify at most one resource configuration.
+        public let resourceConfigurations: [ResourceConfiguration]?
         /// The IAM role ARN that provides permissions for the AgentCore Runtime.
         public let roleArn: String
         /// A map of tag keys and values to assign to the agent runtime. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.
         public let tags: [String: String]?
+        /// The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the iam:PassWorkloadIdentityTemplate permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(agentRuntimeArtifact: AgentRuntimeArtifact, agentRuntimeName: String, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, clientToken: String? = CreateAgentRuntimeRequest.idempotencyToken(), description: String? = nil, environmentVariables: [String: String]? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, lifecycleConfiguration: LifecycleConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, roleArn: String, tags: [String: String]? = nil) {
+        public init(agentRuntimeArtifact: AgentRuntimeArtifact, agentRuntimeName: String, allowedPorts: [AllowedPort]? = nil, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, clientToken: String? = CreateAgentRuntimeRequest.idempotencyToken(), cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, environmentVariables: [String: String]? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, hooksConfiguration: RuntimeHooksConfiguration? = nil, lifecycleConfiguration: LifecycleConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, resourceConfigurations: [ResourceConfiguration]? = nil, roleArn: String, tags: [String: String]? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.agentRuntimeArtifact = agentRuntimeArtifact
             self.agentRuntimeName = agentRuntimeName
+            self.allowedPorts = allowedPorts
             self.authorizerConfiguration = authorizerConfiguration
             self.capacityProviderConfiguration = capacityProviderConfiguration
             self.clientToken = clientToken
+            self.cpuConfigurations = cpuConfigurations
             self.description = description
             self.environmentVariables = environmentVariables
             self.filesystemConfigurations = filesystemConfigurations
+            self.hooksConfiguration = hooksConfiguration
             self.lifecycleConfiguration = lifecycleConfiguration
             self.networkConfiguration = networkConfiguration
             self.platformVersion = platformVersion
             self.protocolConfiguration = protocolConfiguration
             self.requestHeaderConfiguration = requestHeaderConfiguration
+            self.resourceConfigurations = resourceConfigurations
             self.roleArn = roleArn
             self.tags = tags
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         public func validate(name: String) throws {
             try self.agentRuntimeArtifact.validate(name: "\(name).agentRuntimeArtifact")
             try self.validate(self.agentRuntimeName, name: "agentRuntimeName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]{0,47}$")
+            try self.allowedPorts?.forEach {
+                try $0.validate(name: "\(name).allowedPorts[]")
+            }
+            try self.validate(self.allowedPorts, name: "allowedPorts", parent: name, max: 5)
+            try self.validate(self.allowedPorts, name: "allowedPorts", parent: name, min: 1)
             try self.authorizerConfiguration?.validate(name: "\(name).authorizerConfiguration")
             try self.capacityProviderConfiguration?.validate(name: "\(name).capacityProviderConfiguration")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.cpuConfigurations, name: "cpuConfigurations", parent: name, max: 1)
             try self.validate(self.description, name: "description", parent: name, max: 4096)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.environmentVariables?.forEach {
@@ -5641,11 +6533,14 @@ extension BedrockAgentCoreControl {
                 try $0.validate(name: "\(name).filesystemConfigurations[]")
             }
             try self.validate(self.filesystemConfigurations, name: "filesystemConfigurations", parent: name, max: 5)
+            try self.hooksConfiguration?.validate(name: "\(name).hooksConfiguration")
             try self.networkConfiguration?.validate(name: "\(name).networkConfiguration")
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, max: 128)
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, min: 1)
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, pattern: "^[^\\s]+$")
+            try self.protocolConfiguration?.validate(name: "\(name).protocolConfiguration")
             try self.requestHeaderConfiguration?.validate(name: "\(name).requestHeaderConfiguration")
+            try self.validate(self.resourceConfigurations, name: "resourceConfigurations", parent: name, max: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$")
@@ -5657,24 +6552,32 @@ extension BedrockAgentCoreControl {
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9\\s._:/=+@-]*$")
             }
             try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 1011)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 1)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case agentRuntimeArtifact = "agentRuntimeArtifact"
             case agentRuntimeName = "agentRuntimeName"
+            case allowedPorts = "allowedPorts"
             case authorizerConfiguration = "authorizerConfiguration"
             case capacityProviderConfiguration = "capacityProviderConfiguration"
             case clientToken = "clientToken"
+            case cpuConfigurations = "cpuConfigurations"
             case description = "description"
             case environmentVariables = "environmentVariables"
             case filesystemConfigurations = "filesystemConfigurations"
+            case hooksConfiguration = "hooksConfiguration"
             case lifecycleConfiguration = "lifecycleConfiguration"
             case networkConfiguration = "networkConfiguration"
             case platformVersion = "platformVersion"
             case protocolConfiguration = "protocolConfiguration"
             case requestHeaderConfiguration = "requestHeaderConfiguration"
+            case resourceConfigurations = "resourceConfigurations"
             case roleArn = "roleArn"
             case tags = "tags"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -5692,15 +6595,18 @@ extension BedrockAgentCoreControl {
         public let status: AgentRuntimeStatus
         /// The workload identity details for the AgentCore Runtime.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(agentRuntimeArn: String, agentRuntimeId: String, agentRuntimeVersion: String, createdAt: Date, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(agentRuntimeArn: String, agentRuntimeId: String, agentRuntimeVersion: String, createdAt: Date, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.agentRuntimeArn = agentRuntimeArn
             self.agentRuntimeId = agentRuntimeId
             self.agentRuntimeVersion = agentRuntimeVersion
             self.createdAt = createdAt
             self.status = status
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5710,6 +6616,7 @@ extension BedrockAgentCoreControl {
             case createdAt = "createdAt"
             case status = "status"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -6376,14 +7283,14 @@ extension BedrockAgentCoreControl {
         ///  Optional KMS key ARN for server-side encryption on service Amazon S3 writes.
         public let kmsKeyArn: String?
         ///  Versioned schema type governing the structure of examples. Immutable after creation.
-        public let schemaType: DatasetSchemaType
+        public let schemaType: DatasetSchemaType?
         ///  Source of initial examples. Provide either inline examples or an S3 URI pointing to a JSONL file.
-        public let source: DataSourceType
+        public let source: DataSourceType?
         ///  A map of tag keys and values to assign to the dataset.
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreateDatasetRequest.idempotencyToken(), datasetName: String, description: String? = nil, kmsKeyArn: String? = nil, schemaType: DatasetSchemaType, source: DataSourceType, tags: [String: String]? = nil) {
+        public init(clientToken: String? = CreateDatasetRequest.idempotencyToken(), datasetName: String, description: String? = nil, kmsKeyArn: String? = nil, schemaType: DatasetSchemaType? = nil, source: DataSourceType? = nil, tags: [String: String]? = nil) {
             self.clientToken = clientToken
             self.datasetName = datasetName
             self.description = description
@@ -6401,7 +7308,7 @@ extension BedrockAgentCoreControl {
             try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
             try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
             try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}$")
-            try self.source.validate(name: "\(name).source")
+            try self.source?.validate(name: "\(name).source")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -6636,9 +7543,9 @@ extension BedrockAgentCoreControl {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
             try self.validate(self.description, name: "description", parent: name, max: 512)
             try self.dimensionKeys.forEach {
-                try validate($0, name: "dimensionKeys[]", parent: name, max: 80)
+                try validate($0, name: "dimensionKeys[]", parent: name, max: 128)
                 try validate($0, name: "dimensionKeys[]", parent: name, min: 1)
-                try validate($0, name: "dimensionKeys[]", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_])$")
+                try validate($0, name: "dimensionKeys[]", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_]|\\$\\.context\\.request\\.header\\.[a-zA-Z0-9!#$%&'+\\.\\^_`|~\\-]+|\\$\\.context\\.request\\.body\\.[a-zA-Z_][a-zA-Z0-9_\\-]*(\\.[a-zA-Z_][a-zA-Z0-9_\\-]*)*)$")
             }
             try self.validate(self.dimensionKeys, name: "dimensionKeys", parent: name, max: 10)
             try self.validate(self.dimensionKeys, name: "dimensionKeys", parent: name, min: 1)
@@ -6715,6 +7622,8 @@ extension BedrockAgentCoreControl {
         public let clientToken: String?
         /// The description of the gateway.
         public let description: String?
+        /// The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.
+        public let domainOverride: DomainOverride?
         /// The level of detail in error messages returned when invoking the gateway.   If the value is DEBUG, granular exception messages are returned to help a user debug the gateway.   If the value is omitted, a generic error message is returned to the end user.
         public let exceptionLevel: ExceptionLevel?
         /// A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.
@@ -6733,13 +7642,16 @@ extension BedrockAgentCoreControl {
         public let roleArn: String
         /// A map of key-value pairs to associate with the gateway as metadata tags.
         public let tags: [String: String]?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, clientToken: String? = CreateGatewayRequest.idempotencyToken(), description: String? = nil, exceptionLevel: ExceptionLevel? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String, tags: [String: String]? = nil) {
+        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, clientToken: String? = CreateGatewayRequest.idempotencyToken(), description: String? = nil, domainOverride: DomainOverride? = nil, exceptionLevel: ExceptionLevel? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String, tags: [String: String]? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerConfiguration = authorizerConfiguration
             self.authorizerType = authorizerType
             self.clientToken = clientToken
             self.description = description
+            self.domainOverride = domainOverride
             self.exceptionLevel = exceptionLevel
             self.interceptorConfigurations = interceptorConfigurations
             self.kmsKeyArn = kmsKeyArn
@@ -6749,6 +7661,7 @@ extension BedrockAgentCoreControl {
             self.protocolType = protocolType
             self.roleArn = roleArn
             self.tags = tags
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         public func validate(name: String) throws {
@@ -6758,6 +7671,7 @@ extension BedrockAgentCoreControl {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
             try self.validate(self.description, name: "description", parent: name, max: 200)
             try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.domainOverride?.validate(name: "\(name).domainOverride")
             try self.interceptorConfigurations?.forEach {
                 try $0.validate(name: "\(name).interceptorConfigurations[]")
             }
@@ -6780,6 +7694,9 @@ extension BedrockAgentCoreControl {
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[a-zA-Z0-9\\s._:/=+@-]*$")
             }
             try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 1011)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 1)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6787,6 +7704,7 @@ extension BedrockAgentCoreControl {
             case authorizerType = "authorizerType"
             case clientToken = "clientToken"
             case description = "description"
+            case domainOverride = "domainOverride"
             case exceptionLevel = "exceptionLevel"
             case interceptorConfigurations = "interceptorConfigurations"
             case kmsKeyArn = "kmsKeyArn"
@@ -6796,6 +7714,7 @@ extension BedrockAgentCoreControl {
             case protocolType = "protocolType"
             case roleArn = "roleArn"
             case tags = "tags"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -6811,6 +7730,8 @@ extension BedrockAgentCoreControl {
         public let customTransformConfiguration: CustomTransformConfiguration?
         /// The description of the gateway.
         public let description: String?
+        /// The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.
+        public let domainOverride: DomainOverride?
         /// The level of detail in error messages returned when invoking the gateway.   If the value is DEBUG, granular exception messages are returned to help a user debug the gateway.   If the value is omitted, a generic error message is returned to the end user.
         public let exceptionLevel: ExceptionLevel?
         /// The Amazon Resource Name (ARN) of the created gateway.
@@ -6846,14 +7767,17 @@ extension BedrockAgentCoreControl {
         public let webAclArn: String?
         /// The workload identity details for the created gateway.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, domainOverride: DomainOverride? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerConfiguration = authorizerConfiguration
             self.authorizerType = authorizerType
             self.createdAt = createdAt
             self.customTransformConfiguration = customTransformConfiguration
             self.description = description
+            self.domainOverride = domainOverride
             self.exceptionLevel = exceptionLevel
             self.gatewayArn = gatewayArn
             self.gatewayId = gatewayId
@@ -6871,6 +7795,7 @@ extension BedrockAgentCoreControl {
             self.wafConfiguration = wafConfiguration
             self.webAclArn = webAclArn
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6879,6 +7804,7 @@ extension BedrockAgentCoreControl {
             case createdAt = "createdAt"
             case customTransformConfiguration = "customTransformConfiguration"
             case description = "description"
+            case domainOverride = "domainOverride"
             case exceptionLevel = "exceptionLevel"
             case gatewayArn = "gatewayArn"
             case gatewayId = "gatewayId"
@@ -6896,6 +7822,7 @@ extension BedrockAgentCoreControl {
             case wafConfiguration = "wafConfiguration"
             case webAclArn = "webAclArn"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -6946,7 +7873,7 @@ extension BedrockAgentCoreControl {
             try self.conditions?.forEach {
                 try $0.validate(name: "\(name).conditions[]")
             }
-            try self.validate(self.conditions, name: "conditions", parent: name, max: 2)
+            try self.validate(self.conditions, name: "conditions", parent: name, max: 3)
             try self.validate(self.description, name: "description", parent: name, max: 256)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.validate(self.gatewayIdentifier, name: "gatewayIdentifier", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
@@ -7011,6 +7938,8 @@ extension BedrockAgentCoreControl {
     }
 
     public struct CreateGatewayTargetRequest: AWSEncodableShape {
+        /// The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see Ensuring idempotency.
         public let clientToken: String?
         /// The credential provider configurations for the target. These configurations specify how the gateway authenticates with the target endpoint.
@@ -7029,7 +7958,8 @@ extension BedrockAgentCoreControl {
         public let targetConfiguration: TargetConfiguration
 
         @inlinable
-        public init(clientToken: String? = CreateGatewayTargetRequest.idempotencyToken(), credentialProviderConfigurations: [CredentialProviderConfiguration]? = nil, description: String? = nil, gatewayIdentifier: String, metadataConfiguration: MetadataConfiguration? = nil, name: String? = nil, privateEndpoint: PrivateEndpoint? = nil, targetConfiguration: TargetConfiguration) {
+        public init(certificateConfigurations: [CertificateConfiguration]? = nil, clientToken: String? = CreateGatewayTargetRequest.idempotencyToken(), credentialProviderConfigurations: [CredentialProviderConfiguration]? = nil, description: String? = nil, gatewayIdentifier: String, metadataConfiguration: MetadataConfiguration? = nil, name: String? = nil, privateEndpoint: PrivateEndpoint? = nil, targetConfiguration: TargetConfiguration) {
+            self.certificateConfigurations = certificateConfigurations
             self.clientToken = clientToken
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -7043,6 +7973,7 @@ extension BedrockAgentCoreControl {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.certificateConfigurations, forKey: .certificateConfigurations)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encodeIfPresent(self.credentialProviderConfigurations, forKey: .credentialProviderConfigurations)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -7054,6 +7985,11 @@ extension BedrockAgentCoreControl {
         }
 
         public func validate(name: String) throws {
+            try self.certificateConfigurations?.forEach {
+                try $0.validate(name: "\(name).certificateConfigurations[]")
+            }
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, max: 1)
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
@@ -7072,6 +8008,7 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case certificateConfigurations = "certificateConfigurations"
             case clientToken = "clientToken"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
@@ -7085,6 +8022,8 @@ extension BedrockAgentCoreControl {
     public struct CreateGatewayTargetResponse: AWSDecodableShape {
         /// OAuth2 authorization data for the created gateway target. This data is returned when a target is configured with a credential provider with authorization code grant type and requires user federation.
         public let authorizationData: AuthorizationData?
+        /// The private certificate authority (CA) configurations for the gateway target.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The timestamp when the target was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -7120,8 +8059,9 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(authorizationData: AuthorizationData? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
+        public init(authorizationData: AuthorizationData? = nil, certificateConfigurations: [CertificateConfiguration]? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
             self.authorizationData = authorizationData
+            self.certificateConfigurations = certificateConfigurations
             self.createdAt = createdAt
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -7141,6 +8081,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationData = "authorizationData"
+            case certificateConfigurations = "certificateConfigurations"
             case createdAt = "createdAt"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
@@ -7391,7 +8332,7 @@ extension BedrockAgentCoreControl {
         public let description: String?
         /// The Amazon Resource Name (ARN) of the KMS key used to encrypt the memory data.
         public let encryptionKeyArn: String?
-        /// The duration after which memory events expire. Specified as an ISO 8601 duration.
+        /// The number of days after which memory events expire, between 7 and 3650 days.
         public let eventExpiryDuration: Int
         /// Metadata keys to index for filtering. Once declared, indexed keys cannot be removed.
         public let indexedKeys: [IndexedKey]?
@@ -7442,7 +8383,6 @@ extension BedrockAgentCoreControl {
                 try $0.validate(name: "\(name).namespaceKeys[]")
             }
             try self.validate(self.namespaceKeys, name: "namespaceKeys", parent: name, max: 5)
-            try self.validate(self.namespaceKeys, name: "namespaceKeys", parent: name, min: 1)
             try self.streamDeliveryResources?.validate(name: "\(name).streamDeliveryResources")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
@@ -7695,8 +8635,8 @@ extension BedrockAgentCoreControl {
     public struct CreatePaymentConnectorRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see Ensuring idempotency.
         public let clientToken: String?
-        /// The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.
-        public let credentialProviderConfigurations: [CredentialsProviderConfiguration]
+        /// The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider. For an AwsBilling payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call iam:GetRole on it.
+        public let credentialProviderConfigurations: [CredentialsProviderConfiguration]?
         /// A description of the payment connector.
         public let description: String?
         /// The name of the payment connector.
@@ -7709,7 +8649,7 @@ extension BedrockAgentCoreControl {
         public let type: PaymentConnectorType
 
         @inlinable
-        public init(clientToken: String? = CreatePaymentConnectorRequest.idempotencyToken(), credentialProviderConfigurations: [CredentialsProviderConfiguration], description: String? = nil, name: String, paymentManagerId: String, provisionMode: PaymentConnectorProvisionMode? = nil, type: PaymentConnectorType) {
+        public init(clientToken: String? = CreatePaymentConnectorRequest.idempotencyToken(), credentialProviderConfigurations: [CredentialsProviderConfiguration]? = nil, description: String? = nil, name: String, paymentManagerId: String, provisionMode: PaymentConnectorProvisionMode? = nil, type: PaymentConnectorType) {
             self.clientToken = clientToken
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -7723,7 +8663,7 @@ extension BedrockAgentCoreControl {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
-            try container.encode(self.credentialProviderConfigurations, forKey: .credentialProviderConfigurations)
+            try container.encodeIfPresent(self.credentialProviderConfigurations, forKey: .credentialProviderConfigurations)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encode(self.name, forKey: .name)
             request.encodePath(self.paymentManagerId, key: "paymentManagerId")
@@ -7735,7 +8675,7 @@ extension BedrockAgentCoreControl {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
-            try self.credentialProviderConfigurations.forEach {
+            try self.credentialProviderConfigurations?.forEach {
                 try $0.validate(name: "\(name).credentialProviderConfigurations[]")
             }
             try self.validate(self.credentialProviderConfigurations, name: "credentialProviderConfigurations", parent: name, max: 1)
@@ -8001,15 +8941,18 @@ extension BedrockAgentCoreControl {
         public let encryptionKeyArn: String?
         /// The customer-assigned immutable name for the policy engine. This name identifies the policy engine and cannot be changed after creation.
         public let name: String
+        /// The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (when guardrails or unless guardrails). Valid provider IDs:  CheckPoint  Check Point AI Guardrails  Netskope  Netskope AI Guardrails  PromptSecurity  Prompt Security  Rubrik  Rubrik Agent Cloud  Zscaler  Zscaler AI Guard   For more information about each provider, see Supported providers. Amazon Bedrock Guardrails (BedrockGuardrails) is a built-in provider on every policy engine. You can't include it in this map.
+        public let policyInformationProviderConfiguration: [String: CreatePolicyInformationProviderConfiguration]?
         /// A map of tag keys and values to assign to an AgentCore Policy. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreatePolicyEngineRequest.idempotencyToken(), description: String? = nil, encryptionKeyArn: String? = nil, name: String, tags: [String: String]? = nil) {
+        public init(clientToken: String? = CreatePolicyEngineRequest.idempotencyToken(), description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyInformationProviderConfiguration: [String: CreatePolicyInformationProviderConfiguration]? = nil, tags: [String: String]? = nil) {
             self.clientToken = clientToken
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.tags = tags
         }
 
@@ -8025,6 +8968,14 @@ extension BedrockAgentCoreControl {
             try self.validate(self.name, name: "name", parent: name, max: 48)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+            try self.policyInformationProviderConfiguration?.forEach {
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, max: 48)
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, min: 1)
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+                try $0.value.validate(name: "\(name).policyInformationProviderConfiguration[\"\($0.key)\"]")
+            }
+            try self.validate(self.policyInformationProviderConfiguration, name: "policyInformationProviderConfiguration", parent: name, max: 7)
+            try self.validate(self.policyInformationProviderConfiguration, name: "policyInformationProviderConfiguration", parent: name, min: 1)
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -8040,6 +8991,7 @@ extension BedrockAgentCoreControl {
             case description = "description"
             case encryptionKeyArn = "encryptionKeyArn"
             case name = "name"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case tags = "tags"
         }
     }
@@ -8058,6 +9010,8 @@ extension BedrockAgentCoreControl {
         public let policyEngineArn: String
         /// The unique identifier for the created policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and is used for all subsequent policy engine operations.
         public let policyEngineId: String
+        /// The guardrail providers registered on the new policy engine, keyed by provider ID. They include the third-party providers from the request and the built-in BedrockGuardrails provider.
+        public let policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]?
         /// The current status of the policy engine. A status of ACTIVE indicates the policy engine is ready for use.
         public let status: PolicyEngineStatus
         /// Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine creation process.
@@ -8067,13 +9021,14 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
+        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]? = nil, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
             self.createdAt = createdAt
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
             self.policyEngineArn = policyEngineArn
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.status = status
             self.statusReasons = statusReasons
             self.updatedAt = updatedAt
@@ -8086,14 +9041,40 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case policyEngineArn = "policyEngineArn"
             case policyEngineId = "policyEngineId"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case status = "status"
             case statusReasons = "statusReasons"
             case updatedAt = "updatedAt"
         }
     }
 
+    public struct CreatePolicyInformationProviderConfiguration: AWSEncodableShape {
+        /// The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.
+        public let credentialProvider: PolicyInformationProviderCredentialProvider
+        /// The URL of your provider endpoint. If you omit it, CheckPoint, PromptSecurity, and Zscaler use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:  CheckPoint   https://api.lakera.ai, which is also the default.  Netskope  The API URL of your Netskope tenant, https://tenant.goskope.com/api/v2. Required.  PromptSecurity  The regional host name of your Prompt Security tenant, https://region.prompt.security. The default is https://useast.prompt.security.  Rubrik  The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as webhooks.air-prod.predibase.com. Required.  Zscaler   https://api.zseclipse.net, which is the default, or a regional host name such as https://api.us1.zseclipse.net.
+        public let url: String?
+
+        @inlinable
+        public init(credentialProvider: PolicyInformationProviderCredentialProvider, url: String? = nil) {
+            self.credentialProvider = credentialProvider
+            self.url = url
+        }
+
+        public func validate(name: String) throws {
+            try self.credentialProvider.validate(name: "\(name).credentialProvider")
+            try self.validate(self.url, name: "url", parent: name, max: 2048)
+            try self.validate(self.url, name: "url", parent: name, min: 1)
+            try self.validate(self.url, name: "url", parent: name, pattern: "^https://(?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(?:[/?#]\\S*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case credentialProvider = "credentialProvider"
+            case url = "url"
+        }
+    }
+
     public struct CreatePolicyRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier to ensure the idempotency of the request. The AWS SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy.
+        /// A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without creating a duplicate policy.
         public let clientToken: String?
         /// The Cedar or Dogwood policy statement that defines the access control rules. This contains the actual policy logic written in Cedar or Dogwood, specifying effect (permit or forbid), principals, actions, resources, and conditions for agent behavior control.
         public let definition: PolicyDefinition
@@ -8512,6 +9493,8 @@ extension BedrockAgentCoreControl {
         public let allowedScopes: [String]?
         /// The configuration that restricts which workloads in the request's identity chain are allowed to invoke the target, identified by their hosting environments and workload identities. At launch, this is supported only for AgentCore Runtime targets, and the allowed workloads are AgentCore Gateways.
         public let allowedWorkloadConfiguration: AllowedWorkloadConfiguration?
+        /// The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with privateEndpoint.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// An array of objects that define a custom claim validation name, value, and operation
         public let customClaims: [CustomClaimValidationType]?
         /// This URL is used to fetch OpenID Connect configuration or authorization server metadata for validating incoming tokens.
@@ -8521,12 +9504,13 @@ extension BedrockAgentCoreControl {
         public let privateEndpointOverrides: [PrivateEndpointOverride]?
 
         @inlinable
-        public init(advertisedScopeMapping: [String: String]? = nil, allowedAudience: [String]? = nil, allowedClients: [String]? = nil, allowedScopes: [String]? = nil, allowedWorkloadConfiguration: AllowedWorkloadConfiguration? = nil, customClaims: [CustomClaimValidationType]? = nil, discoveryUrl: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil) {
+        public init(advertisedScopeMapping: [String: String]? = nil, allowedAudience: [String]? = nil, allowedClients: [String]? = nil, allowedScopes: [String]? = nil, allowedWorkloadConfiguration: AllowedWorkloadConfiguration? = nil, certificateConfigurations: [CertificateConfiguration]? = nil, customClaims: [CustomClaimValidationType]? = nil, discoveryUrl: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil) {
             self.advertisedScopeMapping = advertisedScopeMapping
             self.allowedAudience = allowedAudience
             self.allowedClients = allowedClients
             self.allowedScopes = allowedScopes
             self.allowedWorkloadConfiguration = allowedWorkloadConfiguration
+            self.certificateConfigurations = certificateConfigurations
             self.customClaims = customClaims
             self.discoveryUrl = discoveryUrl
             self.privateEndpoint = privateEndpoint
@@ -8553,11 +9537,16 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.allowedScopes, name: "allowedScopes", parent: name, min: 1)
             try self.allowedWorkloadConfiguration?.validate(name: "\(name).allowedWorkloadConfiguration")
+            try self.certificateConfigurations?.forEach {
+                try $0.validate(name: "\(name).certificateConfigurations[]")
+            }
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, max: 1)
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, min: 1)
             try self.customClaims?.forEach {
                 try $0.validate(name: "\(name).customClaims[]")
             }
             try self.validate(self.customClaims, name: "customClaims", parent: name, min: 1)
-            try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, pattern: "^.+/\\.well-known/openid-configuration$")
+            try self.validate(self.discoveryUrl, name: "discoveryUrl", parent: name, pattern: "^[^\\s?#]+/\\.well-known/(openid-configuration|oauth-authorization-server)(/[^\\s?#]+)?$")
             try self.privateEndpoint?.validate(name: "\(name).privateEndpoint")
             try self.privateEndpointOverrides?.forEach {
                 try $0.validate(name: "\(name).privateEndpointOverrides[]")
@@ -8571,6 +9560,7 @@ extension BedrockAgentCoreControl {
             case allowedClients = "allowedClients"
             case allowedScopes = "allowedScopes"
             case allowedWorkloadConfiguration = "allowedWorkloadConfiguration"
+            case certificateConfigurations = "certificateConfigurations"
             case customClaims = "customClaims"
             case discoveryUrl = "discoveryUrl"
             case privateEndpoint = "privateEndpoint"
@@ -8591,26 +9581,30 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates associated with the custom memory strategy.
         public let namespaceTemplates: [String]?
+        /// The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set recordExpiryDurationDays to the number of days after which records expire. If not specified, records generated by this strategy do not expire.
+        public let recordExpirySpecification: RecordExpirySpecification?
 
         @inlinable
-        public init(configuration: CustomConfigurationInput? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil) {
+        public init(configuration: CustomConfigurationInput? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.configuration = configuration
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(configuration: CustomConfigurationInput? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil) {
+        public init(configuration: CustomConfigurationInput? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.configuration = configuration
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         public func validate(name: String) throws {
@@ -8633,6 +9627,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -8642,10 +9637,13 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
         }
     }
 
     public struct CustomOauth2ProviderConfigInput: AWSEncodableShape {
+        /// The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with privateEndpoint.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The client authentication method to use when authenticating with the token endpoint.
         public let clientAuthenticationMethod: ClientAuthenticationMethodType?
         /// The client ID for the custom OAuth2 provider.
@@ -8668,7 +9666,8 @@ extension BedrockAgentCoreControl {
         public let privateKeyJwtConfig: PrivateKeyJwtConfig?
 
         @inlinable
-        public init(clientAuthenticationMethod: ClientAuthenticationMethodType? = nil, clientId: String? = nil, clientSecret: String? = nil, clientSecretConfig: SecretReference? = nil, clientSecretSource: SecretSourceType? = nil, oauthDiscovery: Oauth2Discovery, onBehalfOfTokenExchangeConfig: OnBehalfOfTokenExchangeConfigType? = nil, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil, privateKeyJwtConfig: PrivateKeyJwtConfig? = nil) {
+        public init(certificateConfigurations: [CertificateConfiguration]? = nil, clientAuthenticationMethod: ClientAuthenticationMethodType? = nil, clientId: String? = nil, clientSecret: String? = nil, clientSecretConfig: SecretReference? = nil, clientSecretSource: SecretSourceType? = nil, oauthDiscovery: Oauth2Discovery, onBehalfOfTokenExchangeConfig: OnBehalfOfTokenExchangeConfigType? = nil, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil, privateKeyJwtConfig: PrivateKeyJwtConfig? = nil) {
+            self.certificateConfigurations = certificateConfigurations
             self.clientAuthenticationMethod = clientAuthenticationMethod
             self.clientId = clientId
             self.clientSecret = clientSecret
@@ -8682,6 +9681,11 @@ extension BedrockAgentCoreControl {
         }
 
         public func validate(name: String) throws {
+            try self.certificateConfigurations?.forEach {
+                try $0.validate(name: "\(name).certificateConfigurations[]")
+            }
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, max: 1)
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, min: 1)
             try self.validate(self.clientId, name: "clientId", parent: name, max: 256)
             try self.validate(self.clientSecret, name: "clientSecret", parent: name, max: 2048)
             try self.clientSecretConfig?.validate(name: "\(name).clientSecretConfig")
@@ -8696,6 +9700,7 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case certificateConfigurations = "certificateConfigurations"
             case clientAuthenticationMethod = "clientAuthenticationMethod"
             case clientId = "clientId"
             case clientSecret = "clientSecret"
@@ -8710,6 +9715,8 @@ extension BedrockAgentCoreControl {
     }
 
     public struct CustomOauth2ProviderConfigOutput: AWSDecodableShape {
+        /// The private certificate authority (CA) configurations for the identity provider. Use this to have AgentCore Identity trust a private CA when establishing TLS connections to identity provider endpoints. You can specify only one certificate authority configuration in this list. Provide the certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can use this only together with privateEndpoint.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The client authentication method used when authenticating with the token endpoint.
         public let clientAuthenticationMethod: ClientAuthenticationMethodType?
         /// The client ID for the custom OAuth2 provider.
@@ -8726,7 +9733,8 @@ extension BedrockAgentCoreControl {
         public let privateKeyJwtConfig: PrivateKeyJwtConfig?
 
         @inlinable
-        public init(clientAuthenticationMethod: ClientAuthenticationMethodType? = nil, clientId: String? = nil, oauthDiscovery: Oauth2Discovery, onBehalfOfTokenExchangeConfig: OnBehalfOfTokenExchangeConfigType? = nil, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil, privateKeyJwtConfig: PrivateKeyJwtConfig? = nil) {
+        public init(certificateConfigurations: [CertificateConfiguration]? = nil, clientAuthenticationMethod: ClientAuthenticationMethodType? = nil, clientId: String? = nil, oauthDiscovery: Oauth2Discovery, onBehalfOfTokenExchangeConfig: OnBehalfOfTokenExchangeConfigType? = nil, privateEndpoint: PrivateEndpoint? = nil, privateEndpointOverrides: [PrivateEndpointOverride]? = nil, privateKeyJwtConfig: PrivateKeyJwtConfig? = nil) {
+            self.certificateConfigurations = certificateConfigurations
             self.clientAuthenticationMethod = clientAuthenticationMethod
             self.clientId = clientId
             self.oauthDiscovery = oauthDiscovery
@@ -8737,6 +9745,7 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case certificateConfigurations = "certificateConfigurations"
             case clientAuthenticationMethod = "clientAuthenticationMethod"
             case clientId = "clientId"
             case oauthDiscovery = "oauthDiscovery"
@@ -8780,15 +9789,17 @@ extension BedrockAgentCoreControl {
         public let draftStatus: DraftStatus?
         ///  The number of examples in the dataset.
         public let exampleCount: Int64
+        ///  The number of examples that have each field, for the DRAFT. Absent when the counts are unknown.
+        public let exampleCountByField: ExampleCountByField?
         ///  The schema type of the dataset.
-        public let schemaType: DatasetSchemaType
+        public let schemaType: DatasetSchemaType?
         ///  The current status of the dataset.
         public let status: DatasetStatus
         ///  The timestamp when the dataset was last updated.
         public let updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, datasetArn: String, datasetId: String, datasetName: String, description: String? = nil, draftStatus: DraftStatus? = nil, exampleCount: Int64, schemaType: DatasetSchemaType, status: DatasetStatus, updatedAt: Date) {
+        public init(createdAt: Date, datasetArn: String, datasetId: String, datasetName: String, description: String? = nil, draftStatus: DraftStatus? = nil, exampleCount: Int64, exampleCountByField: ExampleCountByField? = nil, schemaType: DatasetSchemaType? = nil, status: DatasetStatus, updatedAt: Date) {
             self.createdAt = createdAt
             self.datasetArn = datasetArn
             self.datasetId = datasetId
@@ -8796,6 +9807,7 @@ extension BedrockAgentCoreControl {
             self.description = description
             self.draftStatus = draftStatus
             self.exampleCount = exampleCount
+            self.exampleCountByField = exampleCountByField
             self.schemaType = schemaType
             self.status = status
             self.updatedAt = updatedAt
@@ -8809,6 +9821,7 @@ extension BedrockAgentCoreControl {
             case description = "description"
             case draftStatus = "draftStatus"
             case exampleCount = "exampleCount"
+            case exampleCountByField = "exampleCountByField"
             case schemaType = "schemaType"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -8822,18 +9835,22 @@ extension BedrockAgentCoreControl {
         public let datasetVersion: String
         ///  The number of examples in this version.
         public let exampleCount: Int64
+        ///  The number of examples that have each field, for this version. Absent when the counts are unknown.
+        public let exampleCountByField: ExampleCountByField?
 
         @inlinable
-        public init(createdAt: Date, datasetVersion: String, exampleCount: Int64) {
+        public init(createdAt: Date, datasetVersion: String, exampleCount: Int64, exampleCountByField: ExampleCountByField? = nil) {
             self.createdAt = createdAt
             self.datasetVersion = datasetVersion
             self.exampleCount = exampleCount
+            self.exampleCountByField = exampleCountByField
         }
 
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case datasetVersion = "datasetVersion"
             case exampleCount = "exampleCount"
+            case exampleCountByField = "exampleCountByField"
         }
     }
 
@@ -9212,18 +10229,22 @@ extension BedrockAgentCoreControl {
     }
 
     public struct DeleteConfigurationBundleResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the deleted configuration bundle.
+        public let bundleArn: String?
         /// The unique identifier of the deleted configuration bundle.
         public let bundleId: String
         /// The status of the configuration bundle deletion operation.
         public let status: ConfigurationBundleStatus
 
         @inlinable
-        public init(bundleId: String, status: ConfigurationBundleStatus) {
+        public init(bundleArn: String? = nil, bundleId: String, status: ConfigurationBundleStatus) {
+            self.bundleArn = bundleArn
             self.bundleId = bundleId
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
+            case bundleArn = "bundleArn"
             case bundleId = "bundleId"
             case status = "status"
         }
@@ -9711,7 +10732,7 @@ extension BedrockAgentCoreControl {
     }
 
     public struct DeleteMemoryInput: AWSEncodableShape {
-        /// A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique AWS identifier.
+        /// A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.
         public let clientToken: String?
         /// The unique identifier of the memory to delete.
         public let memoryId: String
@@ -10005,6 +11026,8 @@ extension BedrockAgentCoreControl {
         public let policyEngineArn: String
         /// The unique identifier of the policy engine being deleted. This confirms which policy engine the deletion operation targets.
         public let policyEngineId: String
+        /// The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.
+        public let policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]?
         /// The status of the policy engine deletion operation. This provides status about any issues that occurred during the deletion process.
         public let status: PolicyEngineStatus
         /// Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.
@@ -10014,13 +11037,14 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
+        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]? = nil, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
             self.createdAt = createdAt
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
             self.policyEngineArn = policyEngineArn
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.status = status
             self.statusReasons = statusReasons
             self.updatedAt = updatedAt
@@ -10033,6 +11057,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case policyEngineArn = "policyEngineArn"
             case policyEngineId = "policyEngineId"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case status = "status"
             case statusReasons = "statusReasons"
             case updatedAt = "updatedAt"
@@ -10304,6 +11329,37 @@ extension BedrockAgentCoreControl {
             case agentSkills = "agentSkills"
             case custom = "custom"
             case mcp = "mcp"
+        }
+    }
+
+    public struct DomainOverride: AWSEncodableShape & AWSDecodableShape {
+        /// Additional public domain names for the gateway, up to 10. Don't repeat the default domain or list a domain more than once. A request can select one of these domains, or the default domain, with the x-amzn-bedrock-agentcore-gateway-domain header. The gateway rejects a request that selects a domain that isn't configured.
+        public let alternateDomains: [String]?
+        /// The default public domain name for the gateway. The gateway advertises this domain when a request doesn't select a specific domain.
+        public let defaultDomain: String
+
+        @inlinable
+        public init(alternateDomains: [String]? = nil, defaultDomain: String) {
+            self.alternateDomains = alternateDomains
+            self.defaultDomain = defaultDomain
+        }
+
+        public func validate(name: String) throws {
+            try self.alternateDomains?.forEach {
+                try validate($0, name: "alternateDomains[]", parent: name, max: 253)
+                try validate($0, name: "alternateDomains[]", parent: name, min: 1)
+                try validate($0, name: "alternateDomains[]", parent: name, pattern: "^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(?:\\.(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?))+$")
+            }
+            try self.validate(self.alternateDomains, name: "alternateDomains", parent: name, max: 10)
+            try self.validate(self.alternateDomains, name: "alternateDomains", parent: name, min: 1)
+            try self.validate(self.defaultDomain, name: "defaultDomain", parent: name, max: 253)
+            try self.validate(self.defaultDomain, name: "defaultDomain", parent: name, min: 1)
+            try self.validate(self.defaultDomain, name: "defaultDomain", parent: name, pattern: "^(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)(?:\\.(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?))+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case alternateDomains = "alternateDomains"
+            case defaultDomain = "default"
         }
     }
 
@@ -10607,27 +11663,31 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates for which to create episodes.
         public let namespaceTemplates: [String]?
+        /// The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set recordExpiryDurationDays to the number of days after which records expire. If not specified, records generated by this strategy do not expire.
+        public let recordExpirySpecification: RecordExpirySpecification?
         /// The configuration for the reflections created with the episodic memory strategy.
         public let reflectionConfiguration: EpisodicReflectionConfigurationInput?
 
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, reflectionConfiguration: EpisodicReflectionConfigurationInput? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil, reflectionConfiguration: EpisodicReflectionConfigurationInput? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
             self.reflectionConfiguration = reflectionConfiguration
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, reflectionConfiguration: EpisodicReflectionConfigurationInput? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil, reflectionConfiguration: EpisodicReflectionConfigurationInput? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
             self.reflectionConfiguration = reflectionConfiguration
         }
 
@@ -10650,6 +11710,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
             try self.reflectionConfiguration?.validate(name: "\(name).reflectionConfiguration")
         }
 
@@ -10659,6 +11720,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
             case reflectionConfiguration = "reflectionConfiguration"
         }
     }
@@ -10915,6 +11977,34 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct EvaluationDimension: AWSEncodableShape & AWSDecodableShape {
+        ///  The instruction to the evaluator model for this dimension, describing what the model should judge when scoring the dimension.
+        public let dimensionInstruction: String
+        ///  The name of the dimension. This name is unique within the evaluator and identifies the dimension's results.
+        public let dimensionName: String
+        ///  The rating scale for this dimension, which can be numerical or categorical. A dimension's rating scale cannot itself be multi-dimensional.
+        public let dimensionRatingScale: DimensionRatingScale
+
+        @inlinable
+        public init(dimensionInstruction: String, dimensionName: String, dimensionRatingScale: DimensionRatingScale) {
+            self.dimensionInstruction = dimensionInstruction
+            self.dimensionName = dimensionName
+            self.dimensionRatingScale = dimensionRatingScale
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dimensionInstruction, name: "dimensionInstruction", parent: name, max: 4000)
+            try self.validate(self.dimensionInstruction, name: "dimensionInstruction", parent: name, min: 1)
+            try self.validate(self.dimensionName, name: "dimensionName", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]{0,47}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dimensionInstruction = "dimensionInstruction"
+            case dimensionName = "dimensionName"
+            case dimensionRatingScale = "dimensionRatingScale"
+        }
+    }
+
     public struct EvaluatorSummary: AWSDecodableShape {
         ///  The timestamp when the evaluator was created.
         public let createdAt: Date
@@ -10970,6 +12060,165 @@ extension BedrockAgentCoreControl {
             case provider = "provider"
             case status = "status"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ExampleCountByField: AWSDecodableShape {
+        ///  The number of examples that have actor_profile.
+        public let actorProfile: Int64
+        ///  The number of examples that have input.
+        public let input: Int64
+        ///  The number of examples that have turns.
+        public let turns: Int64
+
+        @inlinable
+        public init(actorProfile: Int64, input: Int64, turns: Int64) {
+            self.actorProfile = actorProfile
+            self.input = input
+            self.turns = turns
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actorProfile = "actorProfile"
+            case input = "input"
+            case turns = "turns"
+        }
+    }
+
+    public struct ExampleCountByFieldCondition: AWSEncodableShape {
+        ///  The fields to count. An example counts if it has at least one of these fields. Required.
+        public let anyOf: [ExampleField]?
+        ///  The maximum count, inclusive.
+        public let max: Int64?
+        ///  The minimum count, inclusive.
+        public let min: Int64?
+
+        @inlinable
+        public init(anyOf: [ExampleField]? = nil, max: Int64? = nil, min: Int64? = nil) {
+            self.anyOf = anyOf
+            self.max = max
+            self.min = min
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.anyOf, name: "anyOf", parent: name, max: 3)
+            try self.validate(self.anyOf, name: "anyOf", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case anyOf = "anyOf"
+            case max = "max"
+            case min = "min"
+        }
+    }
+
+    public struct ExampleFieldCondition: AWSEncodableShape {
+        ///  Matches examples that have at least one of these fields. Required.
+        public let anyOf: [ExampleField]?
+
+        @inlinable
+        public init(anyOf: [ExampleField]? = nil) {
+            self.anyOf = anyOf
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.anyOf, name: "anyOf", parent: name, max: 3)
+            try self.validate(self.anyOf, name: "anyOf", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case anyOf = "anyOf"
+        }
+    }
+
+    public struct Fallback: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether the gateway temporarily stops sending your requests to a failing target. The circuit breaker tracks each combination of target and model separately. With the circuit breaker enabled, the gateway skips one or more targets and models that fail repeatedly, and your requests go to the next target in the chain. The gateway always tries the last remaining target in the chain. The gateway enables the circuit breaker by default.
+        public let circuitBreaker: CircuitBreakerConfiguration?
+        /// The maximum time, in milliseconds, from sending the request to the route's target until the first byte of the response body arrives. If the time expires, the gateway abandons the request and treats it as a FIRST_BYTE_TIMEOUT error. If you don't specify a value, no timeout is enforced.
+        public let firstByteTimeoutMilliseconds: Int?
+        /// The ordered list of fallback targets. The gateway tries each target in order until a response doesn't match that target's triggers, and returns that response to the caller. If every target fails, the gateway returns the last response. You can specify up to two fallback targets. Each combination of target and model, including the route's target, can appear only once.
+        public let targetFallback: [FallbackTarget]
+        /// The status codes and errors from the route's target that cause the gateway to send the request to the first fallback target. If you omit triggerOn, the gateway falls back on 5XX status codes and on the CONNECTION_ERROR, FIRST_BYTE_TIMEOUT, and UNROUTABLE errors. If you specify triggerOn, only the status codes and errors that you list trigger a fallback.
+        public let triggerOn: FallbackTriggers?
+
+        @inlinable
+        public init(circuitBreaker: CircuitBreakerConfiguration? = nil, firstByteTimeoutMilliseconds: Int? = nil, targetFallback: [FallbackTarget], triggerOn: FallbackTriggers? = nil) {
+            self.circuitBreaker = circuitBreaker
+            self.firstByteTimeoutMilliseconds = firstByteTimeoutMilliseconds
+            self.targetFallback = targetFallback
+            self.triggerOn = triggerOn
+        }
+
+        public func validate(name: String) throws {
+            try self.targetFallback.forEach {
+                try $0.validate(name: "\(name).targetFallback[]")
+            }
+            try self.triggerOn?.validate(name: "\(name).triggerOn")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case circuitBreaker = "circuitBreaker"
+            case firstByteTimeoutMilliseconds = "firstByteTimeoutMilliseconds"
+            case targetFallback = "targetFallback"
+            case triggerOn = "triggerOn"
+        }
+    }
+
+    public struct FallbackTarget: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum time, in milliseconds, from sending the request to this target until the first byte of the response body arrives. This setting isn't inherited from the route. If you don't specify a value, no timeout is enforced.
+        public let firstByteTimeoutMilliseconds: Int?
+        /// The model ID to send to this fallback target. If you don't specify a model, the gateway sends the model from the original request.
+        public let model: String?
+        /// The name of the gateway target to fall back to. The target must be an inference target.
+        public let targetName: String
+        /// The status codes and errors from this target that cause the gateway to send the request to the next fallback target. This setting isn't inherited from the route. If you omit it, the gateway uses the default triggers: 5XX status codes and the CONNECTION_ERROR, FIRST_BYTE_TIMEOUT, and UNROUTABLE errors.
+        public let triggerOn: FallbackTriggers?
+
+        @inlinable
+        public init(firstByteTimeoutMilliseconds: Int? = nil, model: String? = nil, targetName: String, triggerOn: FallbackTriggers? = nil) {
+            self.firstByteTimeoutMilliseconds = firstByteTimeoutMilliseconds
+            self.model = model
+            self.targetName = targetName
+            self.triggerOn = triggerOn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.model, name: "model", parent: name, max: 2048)
+            try self.validate(self.model, name: "model", parent: name, min: 1)
+            try self.validate(self.model, name: "model", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-._/@:]*$")
+            try self.validate(self.targetName, name: "targetName", parent: name, pattern: "^([0-9a-zA-Z][-]?){1,100}$")
+            try self.triggerOn?.validate(name: "\(name).triggerOn")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case firstByteTimeoutMilliseconds = "firstByteTimeoutMilliseconds"
+            case model = "model"
+            case targetName = "targetName"
+            case triggerOn = "triggerOn"
+        }
+    }
+
+    public struct FallbackTriggers: AWSEncodableShape & AWSDecodableShape {
+        /// The errors that trigger a fallback. You can specify the following:    CONNECTION_ERROR – The gateway couldn't connect to the target because the connection was refused, reset, or timed out. The request didn't reach the target.    FIRST_BYTE_TIMEOUT – The target accepted the connection but didn't return the first byte of the response within firstByteTimeoutMilliseconds. The gateway abandons the request before any of the response reaches you.    UNROUTABLE – The gateway couldn't route the request to the target, for example because the target doesn't exist or doesn't support the request path. These errors don't count toward the circuit breaker.
+        public let errors: [FallbackError]?
+        /// The HTTP status codes returned by the target that trigger a fallback. You can specify the following:   An exact status code – A three-digit code, such as 429.   A class of status codes – The first digit followed by XX, such as 5XX, which matches every code from 500 to 599.   Only 4XX and 5XX codes are supported. Throttling by the gateway itself doesn't trigger a fallback.
+        public let statusCodes: [String]?
+
+        @inlinable
+        public init(errors: [FallbackError]? = nil, statusCodes: [String]? = nil) {
+            self.errors = errors
+            self.statusCodes = statusCodes
+        }
+
+        public func validate(name: String) throws {
+            try self.statusCodes?.forEach {
+                try validate($0, name: "statusCodes[]", parent: name, pattern: "^[4-5]([0-9]{2}|XX)$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "errors"
+            case statusCodes = "statusCodes"
         }
     }
 
@@ -11082,12 +12331,18 @@ extension BedrockAgentCoreControl {
         public let interceptionPoints: [GatewayInterceptionPoint]
         /// The infrastructure settings of an interceptor configuration. This structure defines how the interceptor can be invoked.
         public let interceptor: InterceptorConfiguration
+        /// Specifies how the interceptor processes streamed target responses. You can set this field only on an interceptor that includes the RESPONSE interception point. Valid values include:    BUFFERED - The gateway collects the complete target response and then invokes the interceptor once. This is the default.    STREAM - The gateway sends a streamed target response to the interceptor in batches of events and returns each processed batch to the client as soon as it's ready. Non-streamed responses still use BUFFERED processing. If you specify STREAM, you must also specify responseStreamingConfiguration, and the input configuration can't exclude the response body.
+        public let responseInterceptionMode: ResponseInterceptionMode?
+        /// Specifies the batching settings for a streamed response. Specify this field only when responseInterceptionMode is STREAM. You must specify it for STREAM.
+        public let responseStreamingConfiguration: ResponseStreamingConfiguration?
 
         @inlinable
-        public init(inputConfiguration: InterceptorInputConfiguration? = nil, interceptionPoints: [GatewayInterceptionPoint], interceptor: InterceptorConfiguration) {
+        public init(inputConfiguration: InterceptorInputConfiguration? = nil, interceptionPoints: [GatewayInterceptionPoint], interceptor: InterceptorConfiguration, responseInterceptionMode: ResponseInterceptionMode? = nil, responseStreamingConfiguration: ResponseStreamingConfiguration? = nil) {
             self.inputConfiguration = inputConfiguration
             self.interceptionPoints = interceptionPoints
             self.interceptor = interceptor
+            self.responseInterceptionMode = responseInterceptionMode
+            self.responseStreamingConfiguration = responseStreamingConfiguration
         }
 
         public func validate(name: String) throws {
@@ -11095,12 +12350,15 @@ extension BedrockAgentCoreControl {
             try self.validate(self.interceptionPoints, name: "interceptionPoints", parent: name, max: 2)
             try self.validate(self.interceptionPoints, name: "interceptionPoints", parent: name, min: 1)
             try self.interceptor.validate(name: "\(name).interceptor")
+            try self.responseStreamingConfiguration?.validate(name: "\(name).responseStreamingConfiguration")
         }
 
         private enum CodingKeys: String, CodingKey {
             case inputConfiguration = "inputConfiguration"
             case interceptionPoints = "interceptionPoints"
             case interceptor = "interceptor"
+            case responseInterceptionMode = "responseInterceptionMode"
+            case responseStreamingConfiguration = "responseStreamingConfiguration"
         }
     }
 
@@ -11119,7 +12377,7 @@ extension BedrockAgentCoreControl {
         public func validate(name: String) throws {
             try self.validate(self.arn, name: "arn", parent: name, max: 170)
             try self.validate(self.arn, name: "arn", parent: name, min: 1)
-            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:policy-engine\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9_]{10}$")
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:policy-engine\\/[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9_]{10}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -11243,9 +12501,11 @@ extension BedrockAgentCoreControl {
         /// The timestamp when the gateway was last updated.
         @CustomCoding<ISO8601DateCoder>
         public var updatedAt: Date
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerType: AuthorizerType, createdAt: Date, description: String? = nil, gatewayId: String, name: String, protocolType: GatewayProtocolType? = nil, status: GatewayStatus, updatedAt: Date) {
+        public init(authorizerType: AuthorizerType, createdAt: Date, description: String? = nil, gatewayId: String, name: String, protocolType: GatewayProtocolType? = nil, status: GatewayStatus, updatedAt: Date, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerType = authorizerType
             self.createdAt = createdAt
             self.description = description
@@ -11254,6 +12514,7 @@ extension BedrockAgentCoreControl {
             self.protocolType = protocolType
             self.status = status
             self.updatedAt = updatedAt
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -11265,12 +12526,15 @@ extension BedrockAgentCoreControl {
             case protocolType = "protocolType"
             case status = "status"
             case updatedAt = "updatedAt"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
     public struct GatewayTarget: AWSDecodableShape {
         /// OAuth2 authorization data for the gateway target. This data is returned when a target is configured with a credential provider with authorization code grant type and requires user federation.
         public let authorizationData: AuthorizationData?
+        /// The private certificate authority (CA) configurations for the gateway target.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The date and time at which the target was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -11304,8 +12568,9 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(authorizationData: AuthorizationData? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
+        public init(authorizationData: AuthorizationData? = nil, certificateConfigurations: [CertificateConfiguration]? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
             self.authorizationData = authorizationData
+            self.certificateConfigurations = certificateConfigurations
             self.createdAt = createdAt
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -11325,6 +12590,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationData = "authorizationData"
+            case certificateConfigurations = "certificateConfigurations"
             case createdAt = "createdAt"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
@@ -11339,6 +12605,72 @@ extension BedrockAgentCoreControl {
             case statusReasons = "statusReasons"
             case targetConfiguration = "targetConfiguration"
             case targetId = "targetId"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct GetAgentInsightStoreRequest: AWSEncodableShape {
+        /// Specifies the unique identifier of the Agent Insight Store to retrieve.
+        public let agentInsightStoreId: String
+
+        @inlinable
+        public init(agentInsightStoreId: String) {
+            self.agentInsightStoreId = agentInsightStoreId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentInsightStoreId, key: "agentInsightStoreId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, max: 64)
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, min: 1)
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, pattern: "^[a-z0-9-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentInsightStoreResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Agent Insight Store.
+        public let agentInsightStoreArn: String
+        /// The unique identifier of the Agent Insight Store.
+        public let agentInsightStoreId: String
+        /// The date and time when the Agent Insight Store was created.
+        public let createdAt: Date
+        /// Specifies whether the Agent Insight Store accepts new Agent Insights. The default value is enabled.
+        public let enablementStatus: AgentInsightStoreEnablementStatus
+        /// Specifies the encryption mode and key configuration that encrypts new Agent Insights and protects the data at rest.
+        public let encryptionConfiguration: AgentInsightStoreEncryptionConfiguration
+        /// Describes the failure that prevented the Agent Insight Store from reaching its requested lifecycle status.
+        public let failureReason: String?
+        /// The current lifecycle status of the Agent Insight Store. Valid values:  ACTIVE  The store is available.  UPDATING  The service is applying a requested change.  INACTIVE  The store does not accept new Agent Insights.  ERROR  The store requires intervention.
+        public let status: AgentInsightStoreStatus
+        /// The date and time when the Agent Insight Store was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agentInsightStoreArn: String, agentInsightStoreId: String, createdAt: Date, enablementStatus: AgentInsightStoreEnablementStatus, encryptionConfiguration: AgentInsightStoreEncryptionConfiguration, failureReason: String? = nil, status: AgentInsightStoreStatus, updatedAt: Date) {
+            self.agentInsightStoreArn = agentInsightStoreArn
+            self.agentInsightStoreId = agentInsightStoreId
+            self.createdAt = createdAt
+            self.enablementStatus = enablementStatus
+            self.encryptionConfiguration = encryptionConfiguration
+            self.failureReason = failureReason
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsightStoreArn = "agentInsightStoreArn"
+            case agentInsightStoreId = "agentInsightStoreId"
+            case createdAt = "createdAt"
+            case enablementStatus = "enablementStatus"
+            case encryptionConfiguration = "encryptionConfiguration"
+            case failureReason = "failureReason"
+            case status = "status"
             case updatedAt = "updatedAt"
         }
     }
@@ -11391,13 +12723,15 @@ extension BedrockAgentCoreControl {
         public let liveVersion: String?
         /// The name of the AgentCore Runtime endpoint.
         public let name: String
+        /// The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.
+        public let quarantineStatus: AgentRuntimeQuarantineStatus?
         /// The current status of the AgentCore Runtime endpoint.
         public let status: AgentRuntimeEndpointStatus
         /// The target version of the AgentCore Runtime for the endpoint.
         public let targetVersion: String?
 
         @inlinable
-        public init(agentRuntimeArn: String, agentRuntimeEndpointArn: String, createdAt: Date, description: String? = nil, failureReason: String? = nil, id: String, lastUpdatedAt: Date, liveVersion: String? = nil, name: String, status: AgentRuntimeEndpointStatus, targetVersion: String? = nil) {
+        public init(agentRuntimeArn: String, agentRuntimeEndpointArn: String, createdAt: Date, description: String? = nil, failureReason: String? = nil, id: String, lastUpdatedAt: Date, liveVersion: String? = nil, name: String, quarantineStatus: AgentRuntimeQuarantineStatus? = nil, status: AgentRuntimeEndpointStatus, targetVersion: String? = nil) {
             self.agentRuntimeArn = agentRuntimeArn
             self.agentRuntimeEndpointArn = agentRuntimeEndpointArn
             self.createdAt = createdAt
@@ -11407,6 +12741,7 @@ extension BedrockAgentCoreControl {
             self.lastUpdatedAt = lastUpdatedAt
             self.liveVersion = liveVersion
             self.name = name
+            self.quarantineStatus = quarantineStatus
             self.status = status
             self.targetVersion = targetVersion
         }
@@ -11421,6 +12756,7 @@ extension BedrockAgentCoreControl {
             case lastUpdatedAt = "lastUpdatedAt"
             case liveVersion = "liveVersion"
             case name = "name"
+            case quarantineStatus = "quarantineStatus"
             case status = "status"
             case targetVersion = "targetVersion"
         }
@@ -11466,10 +12802,14 @@ extension BedrockAgentCoreControl {
         public let agentRuntimeName: String
         /// The version of the AgentCore Runtime.
         public let agentRuntimeVersion: String
+        /// The additional ports on the AgentCore Runtime that are reachable through the runtime's session URL.
+        public let allowedPorts: [AllowedPort]?
         /// The authorizer configuration for the AgentCore Runtime.
         public let authorizerConfiguration: AuthorizerConfiguration?
         /// The capacity provider configuration for the AgentCore Runtime.
         public let capacityProviderConfiguration: CapacityProviderConfiguration?
+        /// The CPU configurations for the AgentCore Runtime.
+        public let cpuConfigurations: [CpuConfiguration]?
         /// The timestamp when the AgentCore Runtime was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -11481,6 +12821,8 @@ extension BedrockAgentCoreControl {
         public let failureReason: String?
         /// The filesystem configurations mounted into the AgentCore Runtime.
         public let filesystemConfigurations: [FilesystemConfiguration]?
+        /// The lifecycle hooks configuration for the AgentCore Runtime.
+        public let hooksConfiguration: RuntimeHooksConfiguration?
         /// The timestamp when the AgentCore Runtime was last updated.
         @CustomCoding<ISO8601DateCoder>
         public var lastUpdatedAt: Date
@@ -11492,40 +12834,53 @@ extension BedrockAgentCoreControl {
         public let networkConfiguration: NetworkConfiguration?
         /// The version of the runtime platform used by the AgentCore Runtime.
         public let platformVersion: String?
+        /// The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.
         public let protocolConfiguration: ProtocolConfiguration?
+        /// The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.
+        public let quarantineStatus: AgentRuntimeQuarantineStatus?
         /// Configuration for HTTP request headers that will be passed through to the runtime.
         public let requestHeaderConfiguration: RequestHeaderConfiguration?
+        /// The resource configurations for the AgentCore Runtime.
+        public let resourceConfigurations: [ResourceConfiguration]?
         /// The IAM role ARN that provides permissions for the AgentCore Runtime.
         public let roleArn: String
         /// The current status of the AgentCore Runtime.
         public let status: AgentRuntimeStatus
         /// The workload identity details for the AgentCore Runtime.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so workloadIdentityDetails isn't returned for it.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(agentRuntimeArn: String, agentRuntimeArtifact: AgentRuntimeArtifact? = nil, agentRuntimeId: String, agentRuntimeName: String, agentRuntimeVersion: String, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, createdAt: Date, description: String? = nil, environmentVariables: [String: String]? = nil, failureReason: String? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, lastUpdatedAt: Date, lifecycleConfiguration: LifecycleConfiguration, metadataConfiguration: RuntimeMetadataConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, roleArn: String, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(agentRuntimeArn: String, agentRuntimeArtifact: AgentRuntimeArtifact? = nil, agentRuntimeId: String, agentRuntimeName: String, agentRuntimeVersion: String, allowedPorts: [AllowedPort]? = nil, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, environmentVariables: [String: String]? = nil, failureReason: String? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, hooksConfiguration: RuntimeHooksConfiguration? = nil, lastUpdatedAt: Date, lifecycleConfiguration: LifecycleConfiguration, metadataConfiguration: RuntimeMetadataConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, quarantineStatus: AgentRuntimeQuarantineStatus? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, resourceConfigurations: [ResourceConfiguration]? = nil, roleArn: String, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.agentRuntimeArn = agentRuntimeArn
             self.agentRuntimeArtifact = agentRuntimeArtifact
             self.agentRuntimeId = agentRuntimeId
             self.agentRuntimeName = agentRuntimeName
             self.agentRuntimeVersion = agentRuntimeVersion
+            self.allowedPorts = allowedPorts
             self.authorizerConfiguration = authorizerConfiguration
             self.capacityProviderConfiguration = capacityProviderConfiguration
+            self.cpuConfigurations = cpuConfigurations
             self.createdAt = createdAt
             self.description = description
             self.environmentVariables = environmentVariables
             self.failureReason = failureReason
             self.filesystemConfigurations = filesystemConfigurations
+            self.hooksConfiguration = hooksConfiguration
             self.lastUpdatedAt = lastUpdatedAt
             self.lifecycleConfiguration = lifecycleConfiguration
             self.metadataConfiguration = metadataConfiguration
             self.networkConfiguration = networkConfiguration
             self.platformVersion = platformVersion
             self.protocolConfiguration = protocolConfiguration
+            self.quarantineStatus = quarantineStatus
             self.requestHeaderConfiguration = requestHeaderConfiguration
+            self.resourceConfigurations = resourceConfigurations
             self.roleArn = roleArn
             self.status = status
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -11534,23 +12889,29 @@ extension BedrockAgentCoreControl {
             case agentRuntimeId = "agentRuntimeId"
             case agentRuntimeName = "agentRuntimeName"
             case agentRuntimeVersion = "agentRuntimeVersion"
+            case allowedPorts = "allowedPorts"
             case authorizerConfiguration = "authorizerConfiguration"
             case capacityProviderConfiguration = "capacityProviderConfiguration"
+            case cpuConfigurations = "cpuConfigurations"
             case createdAt = "createdAt"
             case description = "description"
             case environmentVariables = "environmentVariables"
             case failureReason = "failureReason"
             case filesystemConfigurations = "filesystemConfigurations"
+            case hooksConfiguration = "hooksConfiguration"
             case lastUpdatedAt = "lastUpdatedAt"
             case lifecycleConfiguration = "lifecycleConfiguration"
             case metadataConfiguration = "metadataConfiguration"
             case networkConfiguration = "networkConfiguration"
             case platformVersion = "platformVersion"
             case protocolConfiguration = "protocolConfiguration"
+            case quarantineStatus = "quarantineStatus"
             case requestHeaderConfiguration = "requestHeaderConfiguration"
+            case resourceConfigurations = "resourceConfigurations"
             case roleArn = "roleArn"
             case status = "status"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -12220,12 +13581,14 @@ extension BedrockAgentCoreControl {
         public let draftStatus: DraftStatus?
         ///  The number of examples in the DRAFT.
         public let exampleCount: Int64
+        ///  The number of examples that have each field, for the resolved version. Absent when the counts are unknown.
+        public let exampleCountByField: ExampleCountByField?
         ///  Populated when status is CREATE_FAILED, UPDATE_FAILED, or DELETE_FAILED. Describes the reason for the failure.
         public let failureReason: String?
         ///  KMS key ARN used for server-side encryption on service Amazon S3 writes, if configured.
         public let kmsKeyArn: String?
         ///  The schema type declared at create time. Immutable after creation.
-        public let schemaType: DatasetSchemaType
+        public let schemaType: DatasetSchemaType?
         ///  The current status of the dataset.
         public let status: DatasetStatus
         ///  The tags associated with the dataset.
@@ -12234,7 +13597,7 @@ extension BedrockAgentCoreControl {
         public let updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, datasetArn: String, datasetId: String, datasetName: String, datasetVersion: String, description: String? = nil, downloadUrl: String? = nil, downloadUrlExpiresAt: Date? = nil, draftStatus: DraftStatus? = nil, exampleCount: Int64, failureReason: String? = nil, kmsKeyArn: String? = nil, schemaType: DatasetSchemaType, status: DatasetStatus, tags: [String: String]? = nil, updatedAt: Date) {
+        public init(createdAt: Date, datasetArn: String, datasetId: String, datasetName: String, datasetVersion: String, description: String? = nil, downloadUrl: String? = nil, downloadUrlExpiresAt: Date? = nil, draftStatus: DraftStatus? = nil, exampleCount: Int64, exampleCountByField: ExampleCountByField? = nil, failureReason: String? = nil, kmsKeyArn: String? = nil, schemaType: DatasetSchemaType? = nil, status: DatasetStatus, tags: [String: String]? = nil, updatedAt: Date) {
             self.createdAt = createdAt
             self.datasetArn = datasetArn
             self.datasetId = datasetId
@@ -12245,6 +13608,7 @@ extension BedrockAgentCoreControl {
             self.downloadUrlExpiresAt = downloadUrlExpiresAt
             self.draftStatus = draftStatus
             self.exampleCount = exampleCount
+            self.exampleCountByField = exampleCountByField
             self.failureReason = failureReason
             self.kmsKeyArn = kmsKeyArn
             self.schemaType = schemaType
@@ -12264,6 +13628,7 @@ extension BedrockAgentCoreControl {
             case downloadUrlExpiresAt = "downloadUrlExpiresAt"
             case draftStatus = "draftStatus"
             case exampleCount = "exampleCount"
+            case exampleCountByField = "exampleCountByField"
             case failureReason = "failureReason"
             case kmsKeyArn = "kmsKeyArn"
             case schemaType = "schemaType"
@@ -12470,6 +13835,8 @@ extension BedrockAgentCoreControl {
         public let customTransformConfiguration: CustomTransformConfiguration?
         /// The description of the gateway.
         public let description: String?
+        /// The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.
+        public let domainOverride: DomainOverride?
         /// The level of detail in error messages returned when invoking the gateway.   If the value is DEBUG, granular exception messages are returned to help a user debug the gateway.   If the value is omitted, a generic error message is returned to the end user.
         public let exceptionLevel: ExceptionLevel?
         /// The Amazon Resource Name (ARN) of the gateway.
@@ -12504,14 +13871,17 @@ extension BedrockAgentCoreControl {
         public let webAclArn: String?
         /// The workload identity details for the gateway.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, domainOverride: DomainOverride? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerConfiguration = authorizerConfiguration
             self.authorizerType = authorizerType
             self.createdAt = createdAt
             self.customTransformConfiguration = customTransformConfiguration
             self.description = description
+            self.domainOverride = domainOverride
             self.exceptionLevel = exceptionLevel
             self.gatewayArn = gatewayArn
             self.gatewayId = gatewayId
@@ -12529,6 +13899,7 @@ extension BedrockAgentCoreControl {
             self.wafConfiguration = wafConfiguration
             self.webAclArn = webAclArn
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -12537,6 +13908,7 @@ extension BedrockAgentCoreControl {
             case createdAt = "createdAt"
             case customTransformConfiguration = "customTransformConfiguration"
             case description = "description"
+            case domainOverride = "domainOverride"
             case exceptionLevel = "exceptionLevel"
             case gatewayArn = "gatewayArn"
             case gatewayId = "gatewayId"
@@ -12554,6 +13926,7 @@ extension BedrockAgentCoreControl {
             case wafConfiguration = "wafConfiguration"
             case webAclArn = "webAclArn"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -12668,6 +14041,8 @@ extension BedrockAgentCoreControl {
     public struct GetGatewayTargetResponse: AWSDecodableShape {
         /// OAuth2 authorization data for the gateway target. This data is returned when a target is configured with a credential provider with authorization code grant type and requires user federation.
         public let authorizationData: AuthorizationData?
+        /// The private certificate authority (CA) configurations for the gateway target.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The timestamp when the gateway target was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -12702,8 +14077,9 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(authorizationData: AuthorizationData? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
+        public init(authorizationData: AuthorizationData? = nil, certificateConfigurations: [CertificateConfiguration]? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
             self.authorizationData = authorizationData
+            self.certificateConfigurations = certificateConfigurations
             self.createdAt = createdAt
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -12723,6 +14099,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationData = "authorizationData"
+            case certificateConfigurations = "certificateConfigurations"
             case createdAt = "createdAt"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
@@ -13310,6 +14687,8 @@ extension BedrockAgentCoreControl {
         public let policyEngineArn: String
         /// The unique identifier of the retrieved policy engine. This matches the policy engine ID provided in the request and serves as the system identifier.
         public let policyEngineId: String
+        /// The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in BedrockGuardrails provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.
+        public let policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]?
         /// The current status of the policy engine.
         public let status: PolicyEngineStatus
         /// Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine.
@@ -13319,13 +14698,14 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
+        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]? = nil, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
             self.createdAt = createdAt
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
             self.policyEngineArn = policyEngineArn
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.status = status
             self.statusReasons = statusReasons
             self.updatedAt = updatedAt
@@ -13338,6 +14718,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case policyEngineArn = "policyEngineArn"
             case policyEngineId = "policyEngineId"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case status = "status"
             case statusReasons = "statusReasons"
             case updatedAt = "updatedAt"
@@ -14419,6 +15800,7 @@ extension BedrockAgentCoreControl {
         public let agentRuntimeName: String
         /// The filesystem configurations for the runtime environment.
         public let filesystemConfigurations: [FilesystemConfiguration]?
+        /// The lifecycle configuration for the harness's runtime environment. For a harness, idleRuntimeSessionTimeout and maxLifetime each accept a value between 60 and 28800 seconds (8 hours), and idleRuntimeSessionTimeout must be less than or equal to maxLifetime.
         public let lifecycleConfiguration: LifecycleConfiguration
         public let networkConfiguration: NetworkConfiguration
 
@@ -14445,6 +15827,7 @@ extension BedrockAgentCoreControl {
     public struct HarnessAgentCoreRuntimeEnvironmentRequest: AWSEncodableShape {
         /// The filesystem configurations for the runtime environment.
         public let filesystemConfigurations: [FilesystemConfiguration]?
+        /// The lifecycle configuration for the harness's runtime environment. For a harness, idleRuntimeSessionTimeout and maxLifetime each accept a value between 60 and 28800 seconds (8 hours), and idleRuntimeSessionTimeout must be less than or equal to maxLifetime. Values above 28800 seconds are rejected with a ValidationException.
         public let lifecycleConfiguration: LifecycleConfiguration?
         public let networkConfiguration: NetworkConfiguration?
 
@@ -14814,7 +16197,7 @@ extension BedrockAgentCoreControl {
     public struct HarnessManagedMemoryConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The ARN of the managed AgentCore Memory resource. Read-only on Get, ignored on Create/Update input.
         public let arn: String?
-        /// Customer-managed KMS key. Defaults to AWS-owned key. Not updatable after creation.
+        /// Customer-managed KMS key. Defaults to Amazon Web Services-owned key. Not updatable after creation.
         public let encryptionKeyArn: String?
         /// Event retention in days. Defaults to 30.
         public let eventExpiryDuration: Int?
@@ -14902,12 +16285,15 @@ extension BedrockAgentCoreControl {
     public struct HarnessRemoteMcpConfig: AWSEncodableShape & AWSDecodableShape {
         /// Custom headers to include when connecting to the remote MCP server.
         public let headers: [String: String]?
+        /// How the harness authenticates to this MCP server. Defaults to no authentication.
+        public let outboundAuth: HarnessRemoteMcpOutboundAuth?
         /// URL of the MCP endpoint.
         public let url: String
 
         @inlinable
-        public init(headers: [String: String]? = nil, url: String) {
+        public init(headers: [String: String]? = nil, outboundAuth: HarnessRemoteMcpOutboundAuth? = nil, url: String) {
             self.headers = headers
+            self.outboundAuth = outboundAuth
             self.url = url
         }
 
@@ -14924,6 +16310,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case headers = "headers"
+            case outboundAuth = "outboundAuth"
             case url = "url"
         }
     }
@@ -15273,6 +16660,32 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct HttpPostLifecycleHookAction: AWSEncodableShape & AWSDecodableShape {
+        /// The path in the agent's container that AgentCore Runtime sends the POST request to.
+        public let path: String
+        /// The port in the agent's container that AgentCore Runtime sends the POST request to. If you don't specify a port, the default is the runtime's server port: the port in the protocol configuration if one is set, otherwise the protocol's default port.
+        public let port: Int?
+
+        @inlinable
+        public init(path: String, port: Int? = nil) {
+            self.path = path
+            self.port = port
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.path, name: "path", parent: name, max: 32)
+            try self.validate(self.path, name: "path", parent: name, min: 1)
+            try self.validate(self.path, name: "path", parent: name, pattern: "^/[A-Za-z0-9._~/-]*$")
+            try self.validate(self.port, name: "port", parent: name, max: 12000)
+            try self.validate(self.port, name: "port", parent: name, min: 8000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case path = "path"
+            case port = "port"
+        }
+    }
+
     public struct IamCredentialProvider: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Web Services Region used for SigV4 signing. If not specified, defaults to the gateway's Region.
         public let region: String?
@@ -15492,10 +16905,10 @@ extension BedrockAgentCoreControl {
             try self.validate(self.models, name: "models", parent: name, min: 1)
             try self.validate(self.path, name: "path", parent: name, max: 256)
             try self.validate(self.path, name: "path", parent: name, min: 1)
-            try self.validate(self.path, name: "path", parent: name, pattern: "^/[a-zA-Z0-9\\-\\._/]+$")
+            try self.validate(self.path, name: "path", parent: name, pattern: "^/[a-zA-Z0-9\\-\\._/{}]+$")
             try self.validate(self.providerPath, name: "providerPath", parent: name, max: 256)
             try self.validate(self.providerPath, name: "providerPath", parent: name, min: 1)
-            try self.validate(self.providerPath, name: "providerPath", parent: name, pattern: "^/[a-zA-Z0-9\\-\\._/]+$")
+            try self.validate(self.providerPath, name: "providerPath", parent: name, pattern: "^/[a-zA-Z0-9\\-\\._/{}]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -15821,6 +17234,8 @@ extension BedrockAgentCoreControl {
     public struct LaunchParameters: AWSEncodableShape & AWSDecodableShape {
         /// The Capacity Reservation targeting option for the instances.
         public let capacityReservationSpecification: CapacityReservationSpecification?
+        /// The central processing unit (CPU) options for the instances that the capacity provider launches.
+        public let cpuOptions: CpuOptions?
         /// The block device mappings for instance store (ephemeral) volumes. You can specify up to five mappings.
         public let ephemeralVolumes: [EphemeralBlockDeviceMapping]?
         /// The Amazon Resource Name (ARN) of the IAM instance profile to associate with launched instances. If provided, this overrides the default instance profile.
@@ -15839,8 +17254,9 @@ extension BedrockAgentCoreControl {
         public let sshKeyName: String?
 
         @inlinable
-        public init(capacityReservationSpecification: CapacityReservationSpecification? = nil, ephemeralVolumes: [EphemeralBlockDeviceMapping]? = nil, instanceProfileArn: String? = nil, instanceRequirements: InstanceRequirements, licenseSpecifications: [LicenseSpecification]? = nil, monitoring: Monitoring? = nil, operatingSystem: OperatingSystem, propagatedTags: [String: String]? = nil, sshKeyName: String? = nil) {
+        public init(capacityReservationSpecification: CapacityReservationSpecification? = nil, cpuOptions: CpuOptions? = nil, ephemeralVolumes: [EphemeralBlockDeviceMapping]? = nil, instanceProfileArn: String? = nil, instanceRequirements: InstanceRequirements, licenseSpecifications: [LicenseSpecification]? = nil, monitoring: Monitoring? = nil, operatingSystem: OperatingSystem, propagatedTags: [String: String]? = nil, sshKeyName: String? = nil) {
             self.capacityReservationSpecification = capacityReservationSpecification
+            self.cpuOptions = cpuOptions
             self.ephemeralVolumes = ephemeralVolumes
             self.instanceProfileArn = instanceProfileArn
             self.instanceRequirements = instanceRequirements
@@ -15878,6 +17294,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case capacityReservationSpecification = "capacityReservationSpecification"
+            case cpuOptions = "cpuOptions"
             case ephemeralVolumes = "ephemeralVolumes"
             case instanceProfileArn = "instanceProfileArn"
             case instanceRequirements = "instanceRequirements"
@@ -15927,6 +17344,24 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct LifecycleHook: AWSEncodableShape & AWSDecodableShape {
+        /// The action that AgentCore Runtime runs for the hook. Specify exactly one action.
+        public let action: LifecycleHookAction
+
+        @inlinable
+        public init(action: LifecycleHookAction) {
+            self.action = action
+        }
+
+        public func validate(name: String) throws {
+            try self.action.validate(name: "\(name).action")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "action"
+        }
+    }
+
     public struct LimitEntry: AWSEncodableShape & AWSDecodableShape {
         /// The connection rate limit configuration. Specifies the maximum number of concurrent connections allowed.
         public let connections: [RateConfig]?
@@ -15949,9 +17384,9 @@ extension BedrockAgentCoreControl {
             try self.validate(self.connections, name: "connections", parent: name, max: 1)
             try self.validate(self.connections, name: "connections", parent: name, min: 1)
             try self.dimensions.forEach {
-                try validate($0.key, name: "dimensions.key", parent: name, max: 80)
+                try validate($0.key, name: "dimensions.key", parent: name, max: 128)
                 try validate($0.key, name: "dimensions.key", parent: name, min: 1)
-                try validate($0.key, name: "dimensions.key", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_])$")
+                try validate($0.key, name: "dimensions.key", parent: name, pattern: "^(targetName|toolName|qualifiedModelId|\\$\\.context\\.iam\\.principal|\\$\\.context\\.iam\\.sourceIdentity|\\$\\.context\\.jwt\\.[a-zA-Z_][a-zA-Z0-9_\\-\\.]{0,61}[a-zA-Z0-9_]|\\$\\.context\\.request\\.header\\.[a-zA-Z0-9!#$%&'+\\.\\^_`|~\\-]+|\\$\\.context\\.request\\.body\\.[a-zA-Z_][a-zA-Z0-9_\\-]*(\\.[a-zA-Z_][a-zA-Z0-9_\\-]*)*)$")
                 try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "dimensions[\"\($0.key)\"]", parent: name, min: 1)
             }
@@ -16018,6 +17453,60 @@ extension BedrockAgentCoreControl {
         private enum CodingKeys: String, CodingKey {
             case clientId = "clientId"
             case oauthDiscovery = "oauthDiscovery"
+        }
+    }
+
+    public struct LinuxOperatingSystemConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The privilege mode of the agents. If you omit this field, the agents run in STANDARD privilege mode. The following values are possible:    STANDARD – The agent runs without elevated privileges. This is the default.    PRIVILEGED – The agent runs with elevated privileges on its instance. Use this mode for agents that build container images, run containers, or install system packages. A session that runs a PRIVILEGED agent runs only that agent.
+        public let privilegeMode: PrivilegeMode?
+
+        @inlinable
+        public init(privilegeMode: PrivilegeMode? = nil) {
+            self.privilegeMode = privilegeMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case privilegeMode = "privilegeMode"
+        }
+    }
+
+    public struct ListAgentInsightStoresRequest: AWSEncodableShape {
+        /// The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
+        public let maxResults: Int?
+        /// If the total number of results is greater than the maxResults value provided in the request, enter the token returned in the nextToken field in the response in this field to return the next batch of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAgentInsightStoresResponse: AWSDecodableShape {
+        /// The Agent Insight Store summaries.
+        public let agentInsightStores: [AgentInsightStoreSummary]
+        /// If the total number of results is greater than the maxResults value provided in the request, use this token when making another request in the nextToken field to return the next batch of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(agentInsightStores: [AgentInsightStoreSummary], nextToken: String? = nil) {
+            self.agentInsightStores = agentInsightStores
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsightStores = "agentInsightStores"
+            case nextToken = "nextToken"
         }
     }
 
@@ -16609,39 +18098,78 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct ListDatasetExamplesFilter: AWSEncodableShape {
+        ///  Returns only examples that meet at least one of these conditions. Examples last written before example field filtering was available never match.
+        public let exampleFields: [ExampleFieldCondition]?
+        ///  Returns only examples created by this dataset generation. Specify one ID.
+        public let generationIds: [String]?
+
+        @inlinable
+        public init(exampleFields: [ExampleFieldCondition]? = nil, generationIds: [String]? = nil) {
+            self.exampleFields = exampleFields
+            self.generationIds = generationIds
+        }
+
+        public func validate(name: String) throws {
+            try self.exampleFields?.forEach {
+                try $0.validate(name: "\(name).exampleFields[]")
+            }
+            try self.validate(self.exampleFields, name: "exampleFields", parent: name, max: 3)
+            try self.validate(self.exampleFields, name: "exampleFields", parent: name, min: 1)
+            try self.generationIds?.forEach {
+                try validate($0, name: "generationIds[]", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9-_]{0,99}-[a-zA-Z0-9]{10}$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exampleFields = "exampleFields"
+            case generationIds = "generationIds"
+        }
+    }
+
     public struct ListDatasetExamplesRequest: AWSEncodableShape {
         ///  The unique identifier of the dataset.
         public let datasetId: String
-        ///  Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent. Only used on the first request; for subsequent pages, the version is extracted from the pagination token.
+        ///  Version to paginate: "DRAFT" or a version number. Defaults to DRAFT if absent on the first request. With a pagination token, the version comes from the token: you can omit this member, and a value that differs from the token's version is rejected with a ValidationException.
         public let datasetVersion: String?
+        ///  A filter to apply to the examples.
+        public let filter: ListDatasetExamplesFilter?
         ///  Maximum number of examples to return per page.
         public let maxResults: Int?
         ///  The token for the next page of results.
         public let nextToken: String?
 
         @inlinable
-        public init(datasetId: String, datasetVersion: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(datasetId: String, datasetVersion: String? = nil, filter: ListDatasetExamplesFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.datasetId = datasetId
             self.datasetVersion = datasetVersion
+            self.filter = filter
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
+            var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
-            request.encodeQuery(self.datasetVersion, key: "datasetVersion")
-            request.encodeQuery(self.maxResults, key: "maxResults")
-            request.encodeQuery(self.nextToken, key: "nextToken")
+            try container.encodeIfPresent(self.datasetVersion, forKey: .datasetVersion)
+            try container.encodeIfPresent(self.filter, forKey: .filter)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
             try self.validate(self.datasetVersion, name: "datasetVersion", parent: name, pattern: "^(DRAFT|[0-9]+)$")
+            try self.filter?.validate(name: "\(name).filter")
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case datasetVersion = "datasetVersion"
+            case filter = "filter"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
     }
 
     public struct ListDatasetExamplesResponse: AWSDecodableShape {
@@ -16674,34 +18202,65 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct ListDatasetVersionsFilter: AWSEncodableShape {
+        ///  Returns only versions whose example counts meet at least one of these conditions.
+        public let exampleCountByField: [ExampleCountByFieldCondition]?
+
+        @inlinable
+        public init(exampleCountByField: [ExampleCountByFieldCondition]? = nil) {
+            self.exampleCountByField = exampleCountByField
+        }
+
+        public func validate(name: String) throws {
+            try self.exampleCountByField?.forEach {
+                try $0.validate(name: "\(name).exampleCountByField[]")
+            }
+            try self.validate(self.exampleCountByField, name: "exampleCountByField", parent: name, max: 3)
+            try self.validate(self.exampleCountByField, name: "exampleCountByField", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exampleCountByField = "exampleCountByField"
+        }
+    }
+
     public struct ListDatasetVersionsRequest: AWSEncodableShape {
         ///  The unique identifier of the dataset.
         public let datasetId: String
+        ///  A filter to apply to the dataset versions.
+        public let filter: ListDatasetVersionsFilter?
         ///  The maximum number of versions to return per page.
         public let maxResults: Int?
         ///  The token for the next page of results.
         public let nextToken: String?
 
         @inlinable
-        public init(datasetId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(datasetId: String, filter: ListDatasetVersionsFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.datasetId = datasetId
+            self.filter = filter
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
+            var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.datasetId, key: "datasetId")
-            request.encodeQuery(self.maxResults, key: "maxResults")
-            request.encodeQuery(self.nextToken, key: "nextToken")
+            try container.encodeIfPresent(self.filter, forKey: .filter)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.datasetId, name: "datasetId", parent: name, pattern: "^[a-zA-Z0-9_-]{1,110}$")
+            try self.filter?.validate(name: "\(name).filter")
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "filter"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
     }
 
     public struct ListDatasetVersionsResponse: AWSDecodableShape {
@@ -16722,26 +18281,52 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct ListDatasetsFilter: AWSEncodableShape {
+        ///  Returns only datasets whose DRAFT example counts meet at least one of these conditions.
+        public let exampleCountByField: [ExampleCountByFieldCondition]?
+
+        @inlinable
+        public init(exampleCountByField: [ExampleCountByFieldCondition]? = nil) {
+            self.exampleCountByField = exampleCountByField
+        }
+
+        public func validate(name: String) throws {
+            try self.exampleCountByField?.forEach {
+                try $0.validate(name: "\(name).exampleCountByField[]")
+            }
+            try self.validate(self.exampleCountByField, name: "exampleCountByField", parent: name, max: 3)
+            try self.validate(self.exampleCountByField, name: "exampleCountByField", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case exampleCountByField = "exampleCountByField"
+        }
+    }
+
     public struct ListDatasetsRequest: AWSEncodableShape {
+        ///  A filter to apply to the datasets.
+        public let filter: ListDatasetsFilter?
         ///  The maximum number of datasets to return per page.
         public let maxResults: Int?
         ///  The token for the next page of results.
         public let nextToken: String?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(filter: ListDatasetsFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filter = filter
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
 
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.awsRequestContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodeQuery(self.maxResults, key: "maxResults")
-            request.encodeQuery(self.nextToken, key: "nextToken")
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "filter"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
     }
 
     public struct ListDatasetsResponse: AWSDecodableShape {
@@ -18021,6 +19606,7 @@ extension BedrockAgentCoreControl {
 
         public func validate(name: String) throws {
             try self.modelConfig.validate(name: "\(name).modelConfig")
+            try self.ratingScale.validate(name: "\(name).ratingScale")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -18061,7 +19647,7 @@ extension BedrockAgentCoreControl {
     }
 
     public struct MCPGatewayConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// Specifies whether pagination is disabled for the Model Context Protocol (MCP) tools/list operation. When set to true, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to false or omitted, the gateway returns tools in paginated responses.
+        /// Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) tools/list operation. When set to true, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to false or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see UpdateGateway.
         public let disableMcpListToolsPagination: Bool?
         /// The instructions for using the Model Context Protocol gateway. These instructions provide guidance on how to interact with the gateway.
         public let instructions: String?
@@ -18173,6 +19759,50 @@ extension BedrockAgentCoreControl {
             case subnetIds = "subnetIds"
             case tags = "tags"
             case vpcIdentifier = "vpcIdentifier"
+        }
+    }
+
+    public struct MatchModelEntry: AWSEncodableShape & AWSDecodableShape {
+        /// The operator to use when comparing the requested model to the value:    StringEquals – Requires an exact match.    StringLike – Supports wildcard patterns using * and ?. This is the default.
+        public let `operator`: MatchOperator?
+        /// The model ID or pattern to match. With the StringLike operator, you can use * and ? as wildcards, for example anthropic.claude-*.
+        public let value: String
+
+        @inlinable
+        public init(operator: MatchOperator? = nil, value: String) {
+            self.`operator` = `operator`
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 2048)
+            try self.validate(self.value, name: "value", parent: name, min: 1)
+            try self.validate(self.value, name: "value", parent: name, pattern: "^[a-zA-Z0-9\\-\\._\\*\\?@:]+(/[a-zA-Z0-9\\-\\._\\*\\?@:]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case `operator` = "operator"
+            case value = "value"
+        }
+    }
+
+    public struct MatchModels: AWSEncodableShape & AWSDecodableShape {
+        /// A list of model entries. The condition is met if the requested model matches any of the entries.
+        public let anyOf: [MatchModelEntry]
+
+        @inlinable
+        public init(anyOf: [MatchModelEntry]) {
+            self.anyOf = anyOf
+        }
+
+        public func validate(name: String) throws {
+            try self.anyOf.forEach {
+                try $0.validate(name: "\(name).anyOf[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case anyOf = "anyOf"
         }
     }
 
@@ -18408,6 +20038,8 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates associated with the memory strategy.
         public let namespaceTemplates: [String]
+        /// The effective record expiry (long-term memory time-to-live), in days, for memory records generated by this strategy. New records expire this many days after they are created. If not set, records generated by this strategy do not expire.
+        public let recordExpiryDurationDays: Int?
         /// The current status of the memory strategy.
         public let status: MemoryStrategyStatus?
         /// The unique identifier of the memory strategy.
@@ -18418,7 +20050,7 @@ extension BedrockAgentCoreControl {
         public let updatedAt: Date?
 
         @inlinable
-        public init(configuration: StrategyConfiguration? = nil, createdAt: Date? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String], status: MemoryStrategyStatus? = nil, strategyId: String, type: MemoryStrategyType, updatedAt: Date? = nil) {
+        public init(configuration: StrategyConfiguration? = nil, createdAt: Date? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String], recordExpiryDurationDays: Int? = nil, status: MemoryStrategyStatus? = nil, strategyId: String, type: MemoryStrategyType, updatedAt: Date? = nil) {
             self.configuration = configuration
             self.createdAt = createdAt
             self.description = description
@@ -18426,6 +20058,7 @@ extension BedrockAgentCoreControl {
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpiryDurationDays = recordExpiryDurationDays
             self.status = status
             self.strategyId = strategyId
             self.type = type
@@ -18434,7 +20067,7 @@ extension BedrockAgentCoreControl {
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(configuration: StrategyConfiguration? = nil, createdAt: Date? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String], status: MemoryStrategyStatus? = nil, strategyId: String, type: MemoryStrategyType, updatedAt: Date? = nil) {
+        public init(configuration: StrategyConfiguration? = nil, createdAt: Date? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String], recordExpiryDurationDays: Int? = nil, status: MemoryStrategyStatus? = nil, strategyId: String, type: MemoryStrategyType, updatedAt: Date? = nil) {
             self.configuration = configuration
             self.createdAt = createdAt
             self.description = description
@@ -18442,6 +20075,7 @@ extension BedrockAgentCoreControl {
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpiryDurationDays = recordExpiryDurationDays
             self.status = status
             self.strategyId = strategyId
             self.type = type
@@ -18456,6 +20090,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpiryDurationDays = "recordExpiryDurationDays"
             case status = "status"
             case strategyId = "strategyId"
             case type = "type"
@@ -18668,9 +20303,9 @@ extension BedrockAgentCoreControl {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.model, name: "model", parent: name, max: 256)
+            try self.validate(self.model, name: "model", parent: name, max: 2048)
             try self.validate(self.model, name: "model", parent: name, min: 1)
-            try self.validate(self.model, name: "model", parent: name, pattern: "^[a-zA-Z0-9\\-\\._\\*\\?@]+(/[a-zA-Z0-9\\-\\._\\*\\?@]+)*$")
+            try self.validate(self.model, name: "model", parent: name, pattern: "^[a-zA-Z0-9\\-\\._\\*\\?@:]+(/[a-zA-Z0-9\\-\\._\\*\\?@:]+)*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -18758,26 +20393,30 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The updated namespaceTemplates for the memory strategy.
         public let namespaceTemplates: [String]?
+        /// Updates or removes the record expiry (long-term memory time-to-live) for this strategy. Set recordExpiryDurationDays to configure or update the number of days after which records expire, or set action to REMOVE to remove a previously configured time-to-live so that newer records no longer expire. The change applies only to records created after the update.
+        public let recordExpirySpecification: RecordExpirySpecification?
 
         @inlinable
-        public init(configuration: ModifyStrategyConfiguration? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, memoryStrategyId: String, namespaceTemplates: [String]? = nil) {
+        public init(configuration: ModifyStrategyConfiguration? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, memoryStrategyId: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.configuration = configuration
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.memoryStrategyId = memoryStrategyId
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(configuration: ModifyStrategyConfiguration? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, memoryStrategyId: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil) {
+        public init(configuration: ModifyStrategyConfiguration? = nil, description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, memoryStrategyId: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.configuration = configuration
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.memoryStrategyId = memoryStrategyId
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         public func validate(name: String) throws {
@@ -18799,6 +20438,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -18808,6 +20448,7 @@ extension BedrockAgentCoreControl {
             case memoryStrategyId = "memoryStrategyId"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
         }
     }
 
@@ -19124,15 +20765,32 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct OnBehalfOfAuthenticationConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The client authentication method to use during the on-behalf-of token exchange. The NO_CLIENT option omits the clientId and clientSecret during the on-behalf-of token exchange with the identity provider.
+        public let clientAuthenticationMethod: OnBehalfOfClientAuthenticationMethod
+
+        @inlinable
+        public init(clientAuthenticationMethod: OnBehalfOfClientAuthenticationMethod) {
+            self.clientAuthenticationMethod = clientAuthenticationMethod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientAuthenticationMethod = "clientAuthenticationMethod"
+        }
+    }
+
     public struct OnBehalfOfTokenExchangeConfigType: AWSEncodableShape & AWSDecodableShape {
         /// The grant type for the on-behalf-of token exchange.
         public let grantType: OnBehalfOfTokenExchangeGrantTypeType
+        /// Specify the client authentication configuration to use for the on-behalf-of token exchange. With this configuration, you override the provider level client authentication method for the on-behalf-of exchange with the identity provider. If you don't specify this configuration, we use the provider level client authentication method.
+        public let onBehalfOfAuthenticationConfig: OnBehalfOfAuthenticationConfig?
         /// Configuration specific to the TOKEN_EXCHANGE grant type (RFC 8693).
         public let tokenExchangeGrantTypeConfig: TokenExchangeGrantTypeConfigType?
 
         @inlinable
-        public init(grantType: OnBehalfOfTokenExchangeGrantTypeType, tokenExchangeGrantTypeConfig: TokenExchangeGrantTypeConfigType? = nil) {
+        public init(grantType: OnBehalfOfTokenExchangeGrantTypeType, onBehalfOfAuthenticationConfig: OnBehalfOfAuthenticationConfig? = nil, tokenExchangeGrantTypeConfig: TokenExchangeGrantTypeConfigType? = nil) {
             self.grantType = grantType
+            self.onBehalfOfAuthenticationConfig = onBehalfOfAuthenticationConfig
             self.tokenExchangeGrantTypeConfig = tokenExchangeGrantTypeConfig
         }
 
@@ -19142,6 +20800,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case grantType = "grantType"
+            case onBehalfOfAuthenticationConfig = "onBehalfOfAuthenticationConfig"
             case tokenExchangeGrantTypeConfig = "tokenExchangeGrantTypeConfig"
         }
     }
@@ -19293,6 +20952,78 @@ extension BedrockAgentCoreControl {
             case staticQueryParameterConflictResolution = "staticQueryParameterConflictResolution"
             case staticQueryParameters = "staticQueryParameters"
             case stickinessConfiguration = "stickinessConfiguration"
+        }
+    }
+
+    public struct PayPalConfigurationInput: AWSEncodableShape {
+        /// PayPal REST app client ID.
+        public let clientId: String
+        /// Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually
+        /// exclusive with clientSecretConfig.
+        public let clientSecret: String?
+        /// Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually
+        /// exclusive with clientSecret.
+        public let clientSecretConfig: SecretReference?
+        /// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        public let clientSecretSource: SecretSourceType?
+        /// PayPal environment: LIVE or SANDBOX.
+        public let environment: PayPalEnvironmentType
+
+        @inlinable
+        public init(clientId: String, clientSecret: String? = nil, clientSecretConfig: SecretReference? = nil, clientSecretSource: SecretSourceType? = nil, environment: PayPalEnvironmentType) {
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.clientSecretConfig = clientSecretConfig
+            self.clientSecretSource = clientSecretSource
+            self.environment = environment
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 128)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.clientId, name: "clientId", parent: name, pattern: "^[A-Za-z0-9_-]+$")
+            try self.validate(self.clientSecret, name: "clientSecret", parent: name, max: 512)
+            try self.validate(self.clientSecret, name: "clientSecret", parent: name, pattern: "^[A-Za-z0-9+/=\\-_]*$")
+            try self.clientSecretConfig?.validate(name: "\(name).clientSecretConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "clientId"
+            case clientSecret = "clientSecret"
+            case clientSecretConfig = "clientSecretConfig"
+            case clientSecretSource = "clientSecretSource"
+            case environment = "environment"
+        }
+    }
+
+    public struct PayPalConfigurationOutput: AWSDecodableShape {
+        /// PayPal REST app client ID.
+        public let clientId: String
+        /// ARN of the secret that holds the client secret.
+        public let clientSecretArn: Secret
+        /// The key within the Secrets Manager secret's JSON payload that holds the client secret.
+        /// Present only when the secret stores the value under a named key rather than as the whole payload.
+        public let clientSecretJsonKey: String?
+        /// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        public let clientSecretSource: SecretSourceType?
+        /// PayPal environment: LIVE or SANDBOX.
+        public let environment: PayPalEnvironmentType
+
+        @inlinable
+        public init(clientId: String, clientSecretArn: Secret, clientSecretJsonKey: String? = nil, clientSecretSource: SecretSourceType? = nil, environment: PayPalEnvironmentType) {
+            self.clientId = clientId
+            self.clientSecretArn = clientSecretArn
+            self.clientSecretJsonKey = clientSecretJsonKey
+            self.clientSecretSource = clientSecretSource
+            self.environment = environment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "clientId"
+            case clientSecretArn = "clientSecretArn"
+            case clientSecretJsonKey = "clientSecretJsonKey"
+            case clientSecretSource = "clientSecretSource"
+            case environment = "environment"
         }
     }
 
@@ -19523,6 +21254,8 @@ extension BedrockAgentCoreControl {
         public let policyEngineArn: String
         /// The unique identifier for the policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and serves as the primary key for policy engine operations.
         public let policyEngineId: String
+        /// The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in BedrockGuardrails provider.
+        public let policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]?
         /// The current status of the policy engine.
         public let status: PolicyEngineStatus
         /// Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.
@@ -19532,13 +21265,14 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
+        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]? = nil, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
             self.createdAt = createdAt
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
             self.policyEngineArn = policyEngineArn
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.status = status
             self.statusReasons = statusReasons
             self.updatedAt = updatedAt
@@ -19551,6 +21285,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case policyEngineArn = "policyEngineArn"
             case policyEngineId = "policyEngineId"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case status = "status"
             case statusReasons = "statusReasons"
             case updatedAt = "updatedAt"
@@ -19749,6 +21484,124 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct PolicyInformationProviderApiKeyCredentialProvider: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:([^:]*):([^:]*):([^:]*):([0-9]{12})?:(.+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+        }
+    }
+
+    public struct PolicyInformationProviderCapability: AWSDecodableShape {
+        /// The types of the arguments that the check takes, in order. For example, CheckPoint::Custom takes a profile name as a string, followed by the content to assess as a set.
+        public let argumentTypes: [PolicyInformationProviderParameterType]
+        /// The methods that you can call on the result of the check, keyed by method name. For example, CheckPoint::Custom offers allowed, and checks with categories offer aggregations such as maxConfidenceScore and count.
+        public let availableMethods: [String: PolicyInformationProviderMethod]?
+        /// The type of the result that the check returns.
+        public let outputType: PolicyInformationProviderParameterType
+
+        @inlinable
+        public init(argumentTypes: [PolicyInformationProviderParameterType], availableMethods: [String: PolicyInformationProviderMethod]? = nil, outputType: PolicyInformationProviderParameterType) {
+            self.argumentTypes = argumentTypes
+            self.availableMethods = availableMethods
+            self.outputType = outputType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case argumentTypes = "argumentTypes"
+            case availableMethods = "availableMethods"
+            case outputType = "outputType"
+        }
+    }
+
+    public struct PolicyInformationProviderConfiguration: AWSDecodableShape {
+        /// The credential provider that the policy engine uses to call the provider. It is one of the following:   For a third-party provider, the API key credential provider that stores your provider API key.   For the built-in BedrockGuardrails provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider.
+        public let credentialProvider: PolicyInformationProviderCredentialProvider
+        /// The checks that the provider offers, keyed by check name, such as CheckPoint::PromptAttack. Policies call these checks in a guardrails condition block.
+        public let providerCapabilities: [String: PolicyInformationProviderCapability]
+        /// The provider settings, keyed by setting name, including windowSize. You can't change these settings.
+        public let settings: [String: AWSDocument]
+        /// The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL.
+        public let url: String
+
+        @inlinable
+        public init(credentialProvider: PolicyInformationProviderCredentialProvider, providerCapabilities: [String: PolicyInformationProviderCapability], settings: [String: AWSDocument], url: String) {
+            self.credentialProvider = credentialProvider
+            self.providerCapabilities = providerCapabilities
+            self.settings = settings
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case credentialProvider = "credentialProvider"
+            case providerCapabilities = "providerCapabilities"
+            case settings = "settings"
+            case url = "url"
+        }
+    }
+
+    public struct PolicyInformationProviderIamCredentials: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct PolicyInformationProviderMethod: AWSDecodableShape {
+        /// The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments.
+        public let argumentTypes: [PolicyInformationProviderParameterType]
+        /// The type of the value that the method is called on.
+        public let inputType: PolicyInformationProviderParameterType
+        /// The type of the value that the method returns.
+        public let outputType: PolicyInformationProviderParameterType
+
+        @inlinable
+        public init(argumentTypes: [PolicyInformationProviderParameterType], inputType: PolicyInformationProviderParameterType, outputType: PolicyInformationProviderParameterType) {
+            self.argumentTypes = argumentTypes
+            self.inputType = inputType
+            self.outputType = outputType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case argumentTypes = "argumentTypes"
+            case inputType = "inputType"
+            case outputType = "outputType"
+        }
+    }
+
+    public final class PolicyInformationProviderParameterType: AWSDecodableShape {
+        /// The fields and their types, keyed by field name, when parameterType is record.
+        public let fields: [String: PolicyInformationProviderParameterType]?
+        /// The type of the elements, when parameterType is set.
+        public let items: PolicyInformationProviderParameterType?
+        /// The kind of value. Valid values:  string  A string.  integer  An integer.  long  A long integer.  bool  A Boolean value.  decimal  A decimal number.  set  A set of values of the type in items.  record  A record with the fields in fields.
+        public let parameterType: PolicyInformationProviderParameterTypeName
+        /// The names of the fields that are always present, when parameterType is record.
+        public let required: [String]?
+
+        @inlinable
+        public init(fields: [String: PolicyInformationProviderParameterType]? = nil, items: PolicyInformationProviderParameterType? = nil, parameterType: PolicyInformationProviderParameterTypeName, required: [String]? = nil) {
+            self.fields = fields
+            self.items = items
+            self.parameterType = parameterType
+            self.required = required
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fields = "fields"
+            case items = "items"
+            case parameterType = "paramType"
+            case required = "required"
+        }
+    }
+
     public struct PolicyStatement: AWSEncodableShape & AWSDecodableShape {
         /// The body of the AgentCore Cedar or Dogwood policy statement. Contains the policy logic, which can be a Cedar policy, a temporal policy, or a guardrails definition.
         public let statement: String
@@ -19809,6 +21662,31 @@ extension BedrockAgentCoreControl {
             case policyId = "policyId"
             case status = "status"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct PortRange: AWSEncodableShape & AWSDecodableShape {
+        /// The first port in the inclusive range.
+        public let from: Int
+        /// The last port in the inclusive range.
+        public let to: Int
+
+        @inlinable
+        public init(from: Int, to: Int) {
+            self.from = from
+            self.to = to
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.from, name: "from", parent: name, max: 12000)
+            try self.validate(self.from, name: "from", parent: name, min: 8000)
+            try self.validate(self.to, name: "to", parent: name, max: 12000)
+            try self.validate(self.to, name: "to", parent: name, min: 8000)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case from = "from"
+            case to = "to"
         }
     }
 
@@ -19885,15 +21763,31 @@ extension BedrockAgentCoreControl {
     }
 
     public struct ProtocolConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The path on which the agent server accepts requests. The path must begin with /. When this field is omitted, the default is /invocations for HTTP and AGUI, /mcp for MCP, and / for A2A.
+        public let path: String?
+        /// The port on which the agent server listens. The port must be between 8000 and 12000, excluding the reserved port 8443. When this field is omitted, the default is 8080 for HTTP and AGUI, 8000 for MCP, and 9000 for A2A.
+        public let port: Int?
         /// The server protocol for the agent runtime. This field specifies which protocol the agent runtime uses to communicate with clients.
         public let serverProtocol: ServerProtocol
 
         @inlinable
-        public init(serverProtocol: ServerProtocol) {
+        public init(path: String? = nil, port: Int? = nil, serverProtocol: ServerProtocol) {
+            self.path = path
+            self.port = port
             self.serverProtocol = serverProtocol
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.path, name: "path", parent: name, max: 2048)
+            try self.validate(self.path, name: "path", parent: name, min: 1)
+            try self.validate(self.path, name: "path", parent: name, pattern: "^/[A-Za-z0-9\\-._~/%]*$")
+            try self.validate(self.port, name: "port", parent: name, max: 12000)
+            try self.validate(self.port, name: "port", parent: name, min: 8000)
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case path = "path"
+            case port = "port"
             case serverProtocol = "serverProtocol"
         }
     }
@@ -20199,6 +22093,81 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct ResetTokenVaultKeyMaterialRequest: AWSEncodableShape {
+        /// The unique identifier of the token vault to reset. To reset your account's default token vault, specify default.
+        public let tokenVaultId: String
+
+        @inlinable
+        public init(tokenVaultId: String) {
+            self.tokenVaultId = tokenVaultId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tokenVaultId, name: "tokenVaultId", parent: name, max: 64)
+            try self.validate(self.tokenVaultId, name: "tokenVaultId", parent: name, min: 1)
+            try self.validate(self.tokenVaultId, name: "tokenVaultId", parent: name, pattern: "^[a-zA-Z0-9\\-_]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tokenVaultId = "tokenVaultId"
+        }
+    }
+
+    public struct ResetTokenVaultKeyMaterialResponse: AWSDecodableShape {
+        /// The KMS configuration for the token vault after the reset. The token vault uses an Amazon Web Services managed key.
+        public let kmsConfiguration: KmsConfiguration
+        /// The timestamp when the token vault was last modified.
+        public let lastModifiedDate: Date
+        /// The ID of the token vault.
+        public let tokenVaultId: String
+
+        @inlinable
+        public init(kmsConfiguration: KmsConfiguration, lastModifiedDate: Date, tokenVaultId: String) {
+            self.kmsConfiguration = kmsConfiguration
+            self.lastModifiedDate = lastModifiedDate
+            self.tokenVaultId = tokenVaultId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsConfiguration = "kmsConfiguration"
+            case lastModifiedDate = "lastModifiedDate"
+            case tokenVaultId = "tokenVaultId"
+        }
+    }
+
+    public struct ResourceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The minimum amount of memory, in mebibytes, to allocate to the AgentCore Runtime.
+        public let minimumMemoryInMiB: Int
+
+        @inlinable
+        public init(minimumMemoryInMiB: Int) {
+            self.minimumMemoryInMiB = minimumMemoryInMiB
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case minimumMemoryInMiB = "minimumMemoryInMiB"
+        }
+    }
+
+    public struct ResponseStreamingConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies the maximum number of response events that the gateway sends to the interceptor in one invocation. The interceptor's output for the first batch determines the status code and headers of the response. The gateway ignores the status code and headers that the interceptor returns for later batches.
+        public let maxEventsPerInvocation: Int?
+
+        @inlinable
+        public init(maxEventsPerInvocation: Int? = nil) {
+            self.maxEventsPerInvocation = maxEventsPerInvocation
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxEventsPerInvocation, name: "maxEventsPerInvocation", parent: name, max: 8192)
+            try self.validate(self.maxEventsPerInvocation, name: "maxEventsPerInvocation", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxEventsPerInvocation = "maxEventsPerInvocation"
+        }
+    }
+
     public struct RootVolumeConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Specifies whether to encrypt the volume. Encrypted volumes can be attached only to instances that support Amazon EBS encryption. If you create a volume from a snapshot, you cannot specify an encryption value.
         public let encrypted: Bool?
@@ -20345,6 +22314,24 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct RuntimeHooksConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The hooks that run when you create or update the AgentCore Runtime, before any sessions are created.
+        public let build: BuildLifecycleHooks?
+
+        @inlinable
+        public init(build: BuildLifecycleHooks? = nil) {
+            self.build = build
+        }
+
+        public func validate(name: String) throws {
+            try self.build?.validate(name: "\(name).build")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case build = "build"
+        }
+    }
+
     public struct RuntimeMetadataConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// Enables MMDSv2 (microVM Metadata Service Version 2) requirement for the agent runtime. When set to true, the runtime microVM will only accept MMDSv2 requests.
         public let requireMMDSV2: Bool
@@ -20384,6 +22371,65 @@ extension BedrockAgentCoreControl {
             case arn = "arn"
             case qualifier = "qualifier"
             case schema = "schema"
+        }
+    }
+
+    public struct S3BucketMountConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the S3 bucket to mount. You can specify a general purpose bucket or a directory bucket.
+        public let bucket: String
+        /// The mount path for the S3 bucket inside the AgentCore Runtime. The path must be under /mnt with exactly one subdirectory level (for example, /mnt/data).
+        public let mountPath: String
+        /// The key prefix to mount. Only objects under this prefix are visible at the mount path. To give each session its own prefix, include {runtimeSessionId} (for example, data/{runtimeSessionId}/). If you omit the prefix, the whole bucket is mounted.
+        public let prefix: String?
+        /// The Amazon Web Services account ID that must own the bucket. If you omit it, the bucket must be owned by the account that owns the AgentCore Runtime.
+        public let s3BucketOwner: String?
+        /// The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket must be in the same Region as the AgentCore Runtime.
+        public let s3BucketRegion: String?
+
+        @inlinable
+        public init(bucket: String, mountPath: String, prefix: String? = nil, s3BucketOwner: String? = nil, s3BucketRegion: String? = nil) {
+            self.bucket = bucket
+            self.mountPath = mountPath
+            self.prefix = prefix
+            self.s3BucketOwner = s3BucketOwner
+            self.s3BucketRegion = s3BucketRegion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.mountPath, name: "mountPath", parent: name, max: 200)
+            try self.validate(self.mountPath, name: "mountPath", parent: name, min: 6)
+            try self.validate(self.mountPath, name: "mountPath", parent: name, pattern: "^/mnt/[a-zA-Z0-9._-]+/?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucket = "bucket"
+            case mountPath = "mountPath"
+            case prefix = "prefix"
+            case s3BucketOwner = "s3BucketOwner"
+            case s3BucketRegion = "s3BucketRegion"
+        }
+    }
+
+    public struct S3CertificateConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The account ID of the Amazon S3 bucket owner. This ID is used for cross-account access to the bucket.
+        public let bucketOwnerAccountId: String?
+        /// The URI of the Amazon S3 object that contains the PEM-encoded certificate.
+        public let uri: String
+
+        @inlinable
+        public init(bucketOwnerAccountId: String? = nil, uri: String) {
+            self.bucketOwnerAccountId = bucketOwnerAccountId
+            self.uri = uri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucketOwnerAccountId, name: "bucketOwnerAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.uri, name: "uri", parent: name, pattern: "^s3://.{1,2043}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucketOwnerAccountId = "bucketOwnerAccountId"
+            case uri = "uri"
         }
     }
 
@@ -20647,6 +22693,24 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct SecretsManagerCertificateConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that contains the PEM-encoded certificate.
+        public let secretArn: String
+
+        @inlinable
+        public init(secretArn: String) {
+            self.secretArn = secretArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.secretArn, name: "secretArn", parent: name, pattern: "^arn:aws(-[^:]+)?:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case secretArn = "secretArn"
+        }
+    }
+
     public struct SecretsManagerLocation: AWSEncodableShape & AWSDecodableShape {
         /// The ARN of the Amazon Web Services Secrets Manager secret containing the certificate.
         public let secretArn: String
@@ -20760,24 +22824,28 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates associated with the semantic memory strategy.
         public let namespaceTemplates: [String]?
+        /// The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set recordExpiryDurationDays to the number of days after which records expire. If not specified, records generated by this strategy do not expire.
+        public let recordExpirySpecification: RecordExpirySpecification?
 
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         public func validate(name: String) throws {
@@ -20799,6 +22867,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -20807,6 +22876,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
         }
     }
 
@@ -21095,7 +23165,7 @@ extension BedrockAgentCoreControl {
     }
 
     public struct StartPolicyGenerationRequest: AWSEncodableShape {
-        /// A unique, case-sensitive identifier to ensure the idempotency of the request. The AWS SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without starting a duplicate generation.
+        /// A unique, case-sensitive identifier to ensure the idempotency of the request. The Amazon Web Services SDK automatically generates this token, so you don't need to provide it in most cases. If you retry a request with the same client token, the service returns the same response without starting a duplicate generation.
         public let clientToken: String?
         /// The natural language description of the desired policy behavior. This content is processed by AI to generate corresponding Dogwood policy statements that match the described intent.
         public let content: Content
@@ -21222,19 +23292,31 @@ extension BedrockAgentCoreControl {
     }
 
     public struct StaticRoute: AWSEncodableShape & AWSDecodableShape {
+        /// The fallback configuration for this route. Supported only for inference targets.
+        public let fallback: Fallback?
+        /// The model ID to send to the target. Supported only for inference targets. If you don't specify a model, the gateway sends the model from the original request.
+        public let model: String?
         /// The name of the target to route requests to.
         public let targetName: String
 
         @inlinable
-        public init(targetName: String) {
+        public init(fallback: Fallback? = nil, model: String? = nil, targetName: String) {
+            self.fallback = fallback
+            self.model = model
             self.targetName = targetName
         }
 
         public func validate(name: String) throws {
+            try self.fallback?.validate(name: "\(name).fallback")
+            try self.validate(self.model, name: "model", parent: name, max: 2048)
+            try self.validate(self.model, name: "model", parent: name, min: 1)
+            try self.validate(self.model, name: "model", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-._/@:]*$")
             try self.validate(self.targetName, name: "targetName", parent: name, pattern: "^([0-9a-zA-Z][-]?){1,100}$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case fallback = "fallback"
+            case model = "model"
             case targetName = "targetName"
         }
     }
@@ -21386,6 +23468,86 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case allowedValues = "allowedValues"
+        }
+    }
+
+    public struct StripeConfigurationInput: AWSEncodableShape {
+        /// Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it
+        /// is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode
+        /// must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+        public let publishableKey: String?
+        /// The restricted key value, supplied inline. Use this when AgentCore should own the secret
+        /// (MANAGED): the service stores the value in a service-linked Secrets Manager secret.
+        /// Mutually exclusive with restrictedKeyConfig.
+        public let restrictedKey: String?
+        /// Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over
+        /// restrictedKey: the value never travels through this API, so it stays out of the CloudTrail
+        /// request body and out of shell history. Mutually exclusive with restrictedKey.
+        public let restrictedKeyConfig: SecretReference?
+        /// Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant.
+        /// Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP
+        /// and StripePrivy.
+        public let restrictedKeySource: SecretSourceType?
+
+        @inlinable
+        public init(publishableKey: String? = nil, restrictedKey: String? = nil, restrictedKeyConfig: SecretReference? = nil, restrictedKeySource: SecretSourceType? = nil) {
+            self.publishableKey = publishableKey
+            self.restrictedKey = restrictedKey
+            self.restrictedKeyConfig = restrictedKeyConfig
+            self.restrictedKeySource = restrictedKeySource
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.publishableKey, name: "publishableKey", parent: name, max: 512)
+            try self.validate(self.publishableKey, name: "publishableKey", parent: name, min: 1)
+            try self.validate(self.publishableKey, name: "publishableKey", parent: name, pattern: "^pk_(live|test)_[A-Za-z0-9]+$")
+            try self.validate(self.restrictedKey, name: "restrictedKey", parent: name, max: 512)
+            try self.validate(self.restrictedKey, name: "restrictedKey", parent: name, pattern: "^[a-zA-Z0-9_]*$")
+            try self.restrictedKeyConfig?.validate(name: "\(name).restrictedKeyConfig")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case publishableKey = "publishableKey"
+            case restrictedKey = "restrictedKey"
+            case restrictedKeyConfig = "restrictedKeyConfig"
+            case restrictedKeySource = "restrictedKeySource"
+        }
+    }
+
+    public struct StripeConfigurationOutput: AWSDecodableShape {
+        /// The Stripe account the restricted key belongs to.
+        /// Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service
+        /// does not make. Treat it as server-written and immutable — no request member sets it, and an
+        /// update carries the stored value forward untouched. The check that a rotated key still belongs
+        /// to the same Stripe account is NOT implemented, so do not rely on this field as a control.
+        public let connectedAccountId: String?
+        /// Stripe publishable key stored on the provider record. Present only when the merchant supplied
+        /// one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.
+        public let publishableKey: String?
+        /// Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at
+        /// the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).
+        public let restrictedKeyArn: Secret
+        /// The key within the Secrets Manager secret's JSON payload that holds the restricted key.
+        /// Present only when the secret stores the value under a named key rather than as the whole payload.
+        public let restrictedKeyJsonKey: String?
+        /// Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+        public let restrictedKeySource: SecretSourceType?
+
+        @inlinable
+        public init(connectedAccountId: String? = nil, publishableKey: String? = nil, restrictedKeyArn: Secret, restrictedKeyJsonKey: String? = nil, restrictedKeySource: SecretSourceType? = nil) {
+            self.connectedAccountId = connectedAccountId
+            self.publishableKey = publishableKey
+            self.restrictedKeyArn = restrictedKeyArn
+            self.restrictedKeyJsonKey = restrictedKeyJsonKey
+            self.restrictedKeySource = restrictedKeySource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectedAccountId = "connectedAccountId"
+            case publishableKey = "publishableKey"
+            case restrictedKeyArn = "restrictedKeyArn"
+            case restrictedKeyJsonKey = "restrictedKeyJsonKey"
+            case restrictedKeySource = "restrictedKeySource"
         }
     }
 
@@ -21548,7 +23710,7 @@ extension BedrockAgentCoreControl {
         }
     }
 
-    public struct SubscriptionRequiredException: AWSErrorShape {
+    public struct SubscriptionRequiredException: AWSDecodableShape {
         /// The product requiring subscription
         public let productName: String?
         /// URL to the Marketplace listing for subscription
@@ -21595,24 +23757,28 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates associated with the summary memory strategy.
         public let namespaceTemplates: [String]?
+        /// The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set recordExpiryDurationDays to the number of days after which records expire. If not specified, records generated by this strategy do not expire.
+        public let recordExpirySpecification: RecordExpirySpecification?
 
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         public func validate(name: String) throws {
@@ -21634,6 +23800,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -21642,6 +23809,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
         }
     }
 
@@ -21683,6 +23851,33 @@ extension BedrockAgentCoreControl {
         private enum CodingKeys: String, CodingKey {
             case appendToPrompt = "appendToPrompt"
             case modelId = "modelId"
+        }
+    }
+
+    public struct SvidCredentialProvider: AWSEncodableShape & AWSDecodableShape {
+        /// The intended recipient of the web identity token. This value populates the aud claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.
+        public let audiences: [String]?
+        /// The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:    RS256 - RSA with SHA-256    ES384 - ECDSA using the P-384 curve with SHA-384
+        public let signingAlgorithm: SvidSigningAlgorithm?
+
+        @inlinable
+        public init(audiences: [String]? = nil, signingAlgorithm: SvidSigningAlgorithm? = nil) {
+            self.audiences = audiences
+            self.signingAlgorithm = signingAlgorithm
+        }
+
+        public func validate(name: String) throws {
+            try self.audiences?.forEach {
+                try validate($0, name: "audiences[]", parent: name, max: 1000)
+                try validate($0, name: "audiences[]", parent: name, min: 1)
+            }
+            try self.validate(self.audiences, name: "audiences", parent: name, max: 1)
+            try self.validate(self.audiences, name: "audiences", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case audiences = "audiences"
+            case signingAlgorithm = "signingAlgorithm"
         }
     }
 
@@ -21866,8 +24061,12 @@ extension BedrockAgentCoreControl {
     public struct TargetTrafficSplitEntry: AWSEncodableShape & AWSDecodableShape {
         /// The description of this traffic split variant.
         public let description: String?
+        /// The fallback configuration for this variant. Supported only for inference targets.
+        public let fallback: Fallback?
         /// Key-value metadata associated with this traffic split variant.
         public let metadata: [String: String]?
+        /// The model ID to send to the target for this variant. Supported only for inference targets. If you don't specify a model, the gateway sends the model from the original request.
+        public let model: String?
         /// The name of this traffic split variant.
         public let name: String
         /// The name of the target to route traffic to.
@@ -21876,15 +24075,18 @@ extension BedrockAgentCoreControl {
         public let weight: Int
 
         @inlinable
-        public init(description: String? = nil, metadata: [String: String]? = nil, name: String, targetName: String, weight: Int) {
+        public init(description: String? = nil, fallback: Fallback? = nil, metadata: [String: String]? = nil, model: String? = nil, name: String, targetName: String, weight: Int) {
             self.description = description
+            self.fallback = fallback
             self.metadata = metadata
+            self.model = model
             self.name = name
             self.targetName = targetName
             self.weight = weight
         }
 
         public func validate(name: String) throws {
+            try self.fallback?.validate(name: "\(name).fallback")
             try self.metadata?.forEach {
                 try validate($0.key, name: "metadata.key", parent: name, max: 128)
                 try validate($0.key, name: "metadata.key", parent: name, min: 1)
@@ -21892,12 +24094,17 @@ extension BedrockAgentCoreControl {
                 try validate($0.value, name: "metadata[\"\($0.key)\"]", parent: name, min: 1)
             }
             try self.validate(self.metadata, name: "metadata", parent: name, max: 25)
+            try self.validate(self.model, name: "model", parent: name, max: 2048)
+            try self.validate(self.model, name: "model", parent: name, min: 1)
+            try self.validate(self.model, name: "model", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9\\-._/@:]*$")
             try self.validate(self.targetName, name: "targetName", parent: name, pattern: "^([0-9a-zA-Z][-]?){1,100}$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case description = "description"
+            case fallback = "fallback"
             case metadata = "metadata"
+            case model = "model"
             case name = "name"
             case targetName = "targetName"
             case weight = "weight"
@@ -22115,6 +24322,84 @@ extension BedrockAgentCoreControl {
         public init() {}
     }
 
+    public struct UpdateAgentInsightStoreRequest: AWSEncodableShape {
+        /// Specifies the unique identifier of the Agent Insight Store to update.
+        public let agentInsightStoreId: String
+        /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see Ensuring idempotency.
+        public let clientToken: String?
+        /// Specifies whether the Agent Insight Store accepts new Agent Insights. If you don't specify this parameter, the store's current enablement setting remains unchanged.
+        public let enablementStatus: AgentInsightStoreEnablementStatus?
+        /// Specifies the encryption mode and key configuration to use for new Agent Insights. If you don't specify this parameter, the store's current encryption configuration remains unchanged.
+        public let encryptionConfiguration: AgentInsightStoreEncryptionConfiguration?
+
+        @inlinable
+        public init(agentInsightStoreId: String, clientToken: String? = UpdateAgentInsightStoreRequest.idempotencyToken(), enablementStatus: AgentInsightStoreEnablementStatus? = nil, encryptionConfiguration: AgentInsightStoreEncryptionConfiguration? = nil) {
+            self.agentInsightStoreId = agentInsightStoreId
+            self.clientToken = clientToken
+            self.enablementStatus = enablementStatus
+            self.encryptionConfiguration = encryptionConfiguration
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.agentInsightStoreId, key: "agentInsightStoreId")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.enablementStatus, forKey: .enablementStatus)
+            try container.encodeIfPresent(self.encryptionConfiguration, forKey: .encryptionConfiguration)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, max: 64)
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, min: 1)
+            try self.validate(self.agentInsightStoreId, name: "agentInsightStoreId", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case enablementStatus = "enablementStatus"
+            case encryptionConfiguration = "encryptionConfiguration"
+        }
+    }
+
+    public struct UpdateAgentInsightStoreResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the updated Agent Insight Store.
+        public let agentInsightStoreArn: String
+        /// The unique identifier of the updated Agent Insight Store.
+        public let agentInsightStoreId: String
+        /// Specifies whether the Agent Insight Store accepts new Agent Insights after the update request.
+        public let enablementStatus: AgentInsightStoreEnablementStatus
+        /// Describes the failure that prevented the Agent Insight Store from reaching its requested lifecycle status.
+        public let failureReason: String?
+        /// The lifecycle status of the Agent Insight Store after the update request. Valid values:  ACTIVE  The store is available.  UPDATING  The service is applying a requested change.  INACTIVE  The store does not accept new Agent Insights.  ERROR  The store requires intervention.
+        public let status: AgentInsightStoreStatus
+        /// The date and time when the Agent Insight Store was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(agentInsightStoreArn: String, agentInsightStoreId: String, enablementStatus: AgentInsightStoreEnablementStatus, failureReason: String? = nil, status: AgentInsightStoreStatus, updatedAt: Date) {
+            self.agentInsightStoreArn = agentInsightStoreArn
+            self.agentInsightStoreId = agentInsightStoreId
+            self.enablementStatus = enablementStatus
+            self.failureReason = failureReason
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentInsightStoreArn = "agentInsightStoreArn"
+            case agentInsightStoreId = "agentInsightStoreId"
+            case enablementStatus = "enablementStatus"
+            case failureReason = "failureReason"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct UpdateAgentRuntimeEndpointRequest: AWSEncodableShape {
         /// The unique identifier of the AgentCore Runtime associated with the endpoint.
         public let agentRuntimeId: String
@@ -22211,18 +24496,24 @@ extension BedrockAgentCoreControl {
         public let agentRuntimeArtifact: AgentRuntimeArtifact
         /// The unique identifier of the AgentCore Runtime to update.
         public let agentRuntimeId: String
+        /// The updated additional ports on the AgentCore Runtime that are reachable through the runtime's session URL. Specify one to five non-overlapping entries, each containing either a single port or an inclusive port range. Ports must be between 8000 and 12000, excluding the reserved port 8443.
+        public let allowedPorts: [AllowedPort]?
         /// The updated authorizer configuration for the AgentCore Runtime.
         public let authorizerConfiguration: AuthorizerConfiguration?
         /// The updated capacity provider configuration for the AgentCore Runtime.
         public let capacityProviderConfiguration: CapacityProviderConfiguration?
         /// A unique, case-sensitive identifier to ensure idempotency of the request.
         public let clientToken: String?
+        /// The CPU configurations for the AgentCore Runtime. Immutable after creation. Supported only with Runtime platform version V2.
+        public let cpuConfigurations: [CpuConfiguration]?
         /// The updated description of the AgentCore Runtime.
         public let description: String?
         /// Updated environment variables to set in the AgentCore Runtime environment.
         public let environmentVariables: [String: String]?
         /// The updated filesystem configurations to mount into the AgentCore Runtime.
         public let filesystemConfigurations: [FilesystemConfiguration]?
+        /// The updated lifecycle hooks configuration for the AgentCore Runtime.
+        public let hooksConfiguration: RuntimeHooksConfiguration?
         /// The updated life cycle configuration for the AgentCore Runtime.
         public let lifecycleConfiguration: LifecycleConfiguration?
         /// The updated configuration for microVM Metadata Service (MMDS) settings for the AgentCore Runtime.
@@ -22231,29 +24522,39 @@ extension BedrockAgentCoreControl {
         public let networkConfiguration: NetworkConfiguration?
         /// The updated version of the runtime platform to use for the AgentCore Runtime.
         public let platformVersion: String?
+        /// The updated protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.
         public let protocolConfiguration: ProtocolConfiguration?
         /// The updated configuration for HTTP request headers that will be passed through to the runtime.
         public let requestHeaderConfiguration: RequestHeaderConfiguration?
+        /// The updated resource configurations for the AgentCore Runtime. You can specify at most one resource configuration.
+        public let resourceConfigurations: [ResourceConfiguration]?
         /// The updated IAM role ARN that provides permissions for the AgentCore Runtime.
         public let roleArn: String
+        /// The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the iam:PassWorkloadIdentityTemplate permission to pass it.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(agentRuntimeArtifact: AgentRuntimeArtifact, agentRuntimeId: String, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, clientToken: String? = UpdateAgentRuntimeRequest.idempotencyToken(), description: String? = nil, environmentVariables: [String: String]? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, lifecycleConfiguration: LifecycleConfiguration? = nil, metadataConfiguration: RuntimeMetadataConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, roleArn: String) {
+        public init(agentRuntimeArtifact: AgentRuntimeArtifact, agentRuntimeId: String, allowedPorts: [AllowedPort]? = nil, authorizerConfiguration: AuthorizerConfiguration? = nil, capacityProviderConfiguration: CapacityProviderConfiguration? = nil, clientToken: String? = UpdateAgentRuntimeRequest.idempotencyToken(), cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, environmentVariables: [String: String]? = nil, filesystemConfigurations: [FilesystemConfiguration]? = nil, hooksConfiguration: RuntimeHooksConfiguration? = nil, lifecycleConfiguration: LifecycleConfiguration? = nil, metadataConfiguration: RuntimeMetadataConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, platformVersion: String? = nil, protocolConfiguration: ProtocolConfiguration? = nil, requestHeaderConfiguration: RequestHeaderConfiguration? = nil, resourceConfigurations: [ResourceConfiguration]? = nil, roleArn: String, workloadIdentityTemplateArn: String? = nil) {
             self.agentRuntimeArtifact = agentRuntimeArtifact
             self.agentRuntimeId = agentRuntimeId
+            self.allowedPorts = allowedPorts
             self.authorizerConfiguration = authorizerConfiguration
             self.capacityProviderConfiguration = capacityProviderConfiguration
             self.clientToken = clientToken
+            self.cpuConfigurations = cpuConfigurations
             self.description = description
             self.environmentVariables = environmentVariables
             self.filesystemConfigurations = filesystemConfigurations
+            self.hooksConfiguration = hooksConfiguration
             self.lifecycleConfiguration = lifecycleConfiguration
             self.metadataConfiguration = metadataConfiguration
             self.networkConfiguration = networkConfiguration
             self.platformVersion = platformVersion
             self.protocolConfiguration = protocolConfiguration
             self.requestHeaderConfiguration = requestHeaderConfiguration
+            self.resourceConfigurations = resourceConfigurations
             self.roleArn = roleArn
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -22261,29 +24562,40 @@ extension BedrockAgentCoreControl {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(self.agentRuntimeArtifact, forKey: .agentRuntimeArtifact)
             request.encodePath(self.agentRuntimeId, key: "agentRuntimeId")
+            try container.encodeIfPresent(self.allowedPorts, forKey: .allowedPorts)
             try container.encodeIfPresent(self.authorizerConfiguration, forKey: .authorizerConfiguration)
             try container.encodeIfPresent(self.capacityProviderConfiguration, forKey: .capacityProviderConfiguration)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.cpuConfigurations, forKey: .cpuConfigurations)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.environmentVariables, forKey: .environmentVariables)
             try container.encodeIfPresent(self.filesystemConfigurations, forKey: .filesystemConfigurations)
+            try container.encodeIfPresent(self.hooksConfiguration, forKey: .hooksConfiguration)
             try container.encodeIfPresent(self.lifecycleConfiguration, forKey: .lifecycleConfiguration)
             try container.encodeIfPresent(self.metadataConfiguration, forKey: .metadataConfiguration)
             try container.encodeIfPresent(self.networkConfiguration, forKey: .networkConfiguration)
             try container.encodeIfPresent(self.platformVersion, forKey: .platformVersion)
             try container.encodeIfPresent(self.protocolConfiguration, forKey: .protocolConfiguration)
             try container.encodeIfPresent(self.requestHeaderConfiguration, forKey: .requestHeaderConfiguration)
+            try container.encodeIfPresent(self.resourceConfigurations, forKey: .resourceConfigurations)
             try container.encode(self.roleArn, forKey: .roleArn)
+            try container.encodeIfPresent(self.workloadIdentityTemplateArn, forKey: .workloadIdentityTemplateArn)
         }
 
         public func validate(name: String) throws {
             try self.agentRuntimeArtifact.validate(name: "\(name).agentRuntimeArtifact")
             try self.validate(self.agentRuntimeId, name: "agentRuntimeId", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]{0,99}-[a-zA-Z0-9]{10}$")
+            try self.allowedPorts?.forEach {
+                try $0.validate(name: "\(name).allowedPorts[]")
+            }
+            try self.validate(self.allowedPorts, name: "allowedPorts", parent: name, max: 5)
+            try self.validate(self.allowedPorts, name: "allowedPorts", parent: name, min: 1)
             try self.authorizerConfiguration?.validate(name: "\(name).authorizerConfiguration")
             try self.capacityProviderConfiguration?.validate(name: "\(name).capacityProviderConfiguration")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 33)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}$")
+            try self.validate(self.cpuConfigurations, name: "cpuConfigurations", parent: name, max: 1)
             try self.validate(self.description, name: "description", parent: name, max: 4096)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.environmentVariables?.forEach {
@@ -22296,31 +24608,42 @@ extension BedrockAgentCoreControl {
                 try $0.validate(name: "\(name).filesystemConfigurations[]")
             }
             try self.validate(self.filesystemConfigurations, name: "filesystemConfigurations", parent: name, max: 5)
+            try self.hooksConfiguration?.validate(name: "\(name).hooksConfiguration")
             try self.networkConfiguration?.validate(name: "\(name).networkConfiguration")
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, max: 128)
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, min: 1)
             try self.validate(self.platformVersion, name: "platformVersion", parent: name, pattern: "^[^\\s]+$")
+            try self.protocolConfiguration?.validate(name: "\(name).protocolConfiguration")
             try self.requestHeaderConfiguration?.validate(name: "\(name).requestHeaderConfiguration")
+            try self.validate(self.resourceConfigurations, name: "resourceConfigurations", parent: name, max: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$")
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 1011)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 1)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case agentRuntimeArtifact = "agentRuntimeArtifact"
+            case allowedPorts = "allowedPorts"
             case authorizerConfiguration = "authorizerConfiguration"
             case capacityProviderConfiguration = "capacityProviderConfiguration"
             case clientToken = "clientToken"
+            case cpuConfigurations = "cpuConfigurations"
             case description = "description"
             case environmentVariables = "environmentVariables"
             case filesystemConfigurations = "filesystemConfigurations"
+            case hooksConfiguration = "hooksConfiguration"
             case lifecycleConfiguration = "lifecycleConfiguration"
             case metadataConfiguration = "metadataConfiguration"
             case networkConfiguration = "networkConfiguration"
             case platformVersion = "platformVersion"
             case protocolConfiguration = "protocolConfiguration"
             case requestHeaderConfiguration = "requestHeaderConfiguration"
+            case resourceConfigurations = "resourceConfigurations"
             case roleArn = "roleArn"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -22341,9 +24664,11 @@ extension BedrockAgentCoreControl {
         public let status: AgentRuntimeStatus
         /// The workload identity details for the updated AgentCore Runtime.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(agentRuntimeArn: String, agentRuntimeId: String, agentRuntimeVersion: String, createdAt: Date, lastUpdatedAt: Date, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(agentRuntimeArn: String, agentRuntimeId: String, agentRuntimeVersion: String, createdAt: Date, lastUpdatedAt: Date, status: AgentRuntimeStatus, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.agentRuntimeArn = agentRuntimeArn
             self.agentRuntimeId = agentRuntimeId
             self.agentRuntimeVersion = agentRuntimeVersion
@@ -22351,6 +24676,7 @@ extension BedrockAgentCoreControl {
             self.lastUpdatedAt = lastUpdatedAt
             self.status = status
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -22361,6 +24687,7 @@ extension BedrockAgentCoreControl {
             case lastUpdatedAt = "lastUpdatedAt"
             case status = "status"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -22521,7 +24848,7 @@ extension BedrockAgentCoreControl {
         /// A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see Ensuring idempotency.
         public let clientToken: String?
         /// A commit message describing the changes in this version.
-        public let commitMessage: String?
+        public let commitMessage: String
         /// The updated component configurations. Creates a new version of the bundle.
         public let components: [String: ComponentConfiguration]?
         /// The source that created this version, including the source name and optional ARN.
@@ -22534,7 +24861,7 @@ extension BedrockAgentCoreControl {
         public let parentVersionIds: [String]
 
         @inlinable
-        public init(branchName: String? = nil, bundleId: String, bundleName: String? = nil, clientToken: String? = UpdateConfigurationBundleRequest.idempotencyToken(), commitMessage: String? = nil, components: [String: ComponentConfiguration]? = nil, createdBy: VersionCreatedBySource? = nil, description: String? = nil, kmsKeyArn: String? = nil, parentVersionIds: [String]) {
+        public init(branchName: String? = nil, bundleId: String, bundleName: String? = nil, clientToken: String? = UpdateConfigurationBundleRequest.idempotencyToken(), commitMessage: String, components: [String: ComponentConfiguration]? = nil, createdBy: VersionCreatedBySource? = nil, description: String? = nil, kmsKeyArn: String? = nil, parentVersionIds: [String]) {
             self.branchName = branchName
             self.bundleId = bundleId
             self.bundleName = bundleName
@@ -22554,7 +24881,7 @@ extension BedrockAgentCoreControl {
             request.encodePath(self.bundleId, key: "bundleId")
             try container.encodeIfPresent(self.bundleName, forKey: .bundleName)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
-            try container.encodeIfPresent(self.commitMessage, forKey: .commitMessage)
+            try container.encode(self.commitMessage, forKey: .commitMessage)
             try container.encodeIfPresent(self.components, forKey: .components)
             try container.encodeIfPresent(self.createdBy, forKey: .createdBy)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -23025,6 +25352,8 @@ extension BedrockAgentCoreControl {
         public let customTransformConfiguration: CustomTransformConfiguration?
         /// The updated description for the gateway.
         public let description: String?
+        /// The updated public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.
+        public let domainOverride: DomainOverride?
         /// The level of detail in error messages returned when invoking the gateway.   If the value is DEBUG, granular exception messages are returned to help a user debug the gateway.   If the value is omitted, a generic error message is returned to the end user.
         public let exceptionLevel: ExceptionLevel?
         /// The identifier of the gateway to update.
@@ -23044,13 +25373,16 @@ extension BedrockAgentCoreControl {
         public let roleArn: String
         /// The updated Amazon Web Services WAF configuration for the gateway.
         public let wafConfiguration: WafConfiguration?
+        /// The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayIdentifier: String, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String, wafConfiguration: WafConfiguration? = nil) {
+        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, domainOverride: DomainOverride? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayIdentifier: String, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String, wafConfiguration: WafConfiguration? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerConfiguration = authorizerConfiguration
             self.authorizerType = authorizerType
             self.customTransformConfiguration = customTransformConfiguration
             self.description = description
+            self.domainOverride = domainOverride
             self.exceptionLevel = exceptionLevel
             self.gatewayIdentifier = gatewayIdentifier
             self.interceptorConfigurations = interceptorConfigurations
@@ -23061,6 +25393,7 @@ extension BedrockAgentCoreControl {
             self.protocolType = protocolType
             self.roleArn = roleArn
             self.wafConfiguration = wafConfiguration
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -23070,6 +25403,7 @@ extension BedrockAgentCoreControl {
             try container.encode(self.authorizerType, forKey: .authorizerType)
             try container.encodeIfPresent(self.customTransformConfiguration, forKey: .customTransformConfiguration)
             try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.domainOverride, forKey: .domainOverride)
             try container.encodeIfPresent(self.exceptionLevel, forKey: .exceptionLevel)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
             try container.encodeIfPresent(self.interceptorConfigurations, forKey: .interceptorConfigurations)
@@ -23080,6 +25414,7 @@ extension BedrockAgentCoreControl {
             try container.encodeIfPresent(self.protocolType, forKey: .protocolType)
             try container.encode(self.roleArn, forKey: .roleArn)
             try container.encodeIfPresent(self.wafConfiguration, forKey: .wafConfiguration)
+            try container.encodeIfPresent(self.workloadIdentityTemplateArn, forKey: .workloadIdentityTemplateArn)
         }
 
         public func validate(name: String) throws {
@@ -23087,6 +25422,7 @@ extension BedrockAgentCoreControl {
             try self.customTransformConfiguration?.validate(name: "\(name).customTransformConfiguration")
             try self.validate(self.description, name: "description", parent: name, max: 200)
             try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.domainOverride?.validate(name: "\(name).domainOverride")
             try self.validate(self.gatewayIdentifier, name: "gatewayIdentifier", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
             try self.interceptorConfigurations?.forEach {
                 try $0.validate(name: "\(name).interceptorConfigurations[]")
@@ -23102,6 +25438,9 @@ extension BedrockAgentCoreControl {
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+$")
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, max: 1011)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, min: 1)
+            try self.validate(self.workloadIdentityTemplateArn, name: "workloadIdentityTemplateArn", parent: name, pattern: "^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -23109,6 +25448,7 @@ extension BedrockAgentCoreControl {
             case authorizerType = "authorizerType"
             case customTransformConfiguration = "customTransformConfiguration"
             case description = "description"
+            case domainOverride = "domainOverride"
             case exceptionLevel = "exceptionLevel"
             case interceptorConfigurations = "interceptorConfigurations"
             case kmsKeyArn = "kmsKeyArn"
@@ -23118,6 +25458,7 @@ extension BedrockAgentCoreControl {
             case protocolType = "protocolType"
             case roleArn = "roleArn"
             case wafConfiguration = "wafConfiguration"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -23133,6 +25474,8 @@ extension BedrockAgentCoreControl {
         public let customTransformConfiguration: CustomTransformConfiguration?
         /// The updated description of the gateway.
         public let description: String?
+        /// The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header.
+        public let domainOverride: DomainOverride?
         /// The level of detail in error messages returned when invoking the gateway.   If the value is DEBUG, granular exception messages are returned to help a user debug the gateway.   If the value is omitted, a generic error message is returned to the end user.
         public let exceptionLevel: ExceptionLevel?
         /// The Amazon Resource Name (ARN) of the updated gateway.
@@ -23167,14 +25510,17 @@ extension BedrockAgentCoreControl {
         public let webAclArn: String?
         /// The workload identity details for the updated gateway.
         public let workloadIdentityDetails: WorkloadIdentityDetails?
+        /// The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+        public let workloadIdentityTemplateArn: String?
 
         @inlinable
-        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil) {
+        public init(authorizerConfiguration: AuthorizerConfiguration? = nil, authorizerType: AuthorizerType, createdAt: Date, customTransformConfiguration: CustomTransformConfiguration? = nil, description: String? = nil, domainOverride: DomainOverride? = nil, exceptionLevel: ExceptionLevel? = nil, gatewayArn: String, gatewayId: String, gatewayUrl: String? = nil, interceptorConfigurations: [GatewayInterceptorConfiguration]? = nil, kmsKeyArn: String? = nil, name: String, policyEngineConfiguration: GatewayPolicyEngineConfiguration? = nil, protocolConfiguration: GatewayProtocolConfiguration? = nil, protocolType: GatewayProtocolType? = nil, roleArn: String? = nil, status: GatewayStatus, statusReasons: [String]? = nil, updatedAt: Date, wafConfiguration: WafConfiguration? = nil, webAclArn: String? = nil, workloadIdentityDetails: WorkloadIdentityDetails? = nil, workloadIdentityTemplateArn: String? = nil) {
             self.authorizerConfiguration = authorizerConfiguration
             self.authorizerType = authorizerType
             self.createdAt = createdAt
             self.customTransformConfiguration = customTransformConfiguration
             self.description = description
+            self.domainOverride = domainOverride
             self.exceptionLevel = exceptionLevel
             self.gatewayArn = gatewayArn
             self.gatewayId = gatewayId
@@ -23192,6 +25538,7 @@ extension BedrockAgentCoreControl {
             self.wafConfiguration = wafConfiguration
             self.webAclArn = webAclArn
             self.workloadIdentityDetails = workloadIdentityDetails
+            self.workloadIdentityTemplateArn = workloadIdentityTemplateArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -23200,6 +25547,7 @@ extension BedrockAgentCoreControl {
             case createdAt = "createdAt"
             case customTransformConfiguration = "customTransformConfiguration"
             case description = "description"
+            case domainOverride = "domainOverride"
             case exceptionLevel = "exceptionLevel"
             case gatewayArn = "gatewayArn"
             case gatewayId = "gatewayId"
@@ -23217,6 +25565,7 @@ extension BedrockAgentCoreControl {
             case wafConfiguration = "wafConfiguration"
             case webAclArn = "webAclArn"
             case workloadIdentityDetails = "workloadIdentityDetails"
+            case workloadIdentityTemplateArn = "workloadIdentityTemplateArn"
         }
     }
 
@@ -23264,7 +25613,7 @@ extension BedrockAgentCoreControl {
             try self.conditions?.forEach {
                 try $0.validate(name: "\(name).conditions[]")
             }
-            try self.validate(self.conditions, name: "conditions", parent: name, max: 2)
+            try self.validate(self.conditions, name: "conditions", parent: name, max: 3)
             try self.validate(self.description, name: "description", parent: name, max: 256)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.validate(self.gatewayIdentifier, name: "gatewayIdentifier", parent: name, pattern: "^([0-9a-z][-]?){1,100}-[0-9a-z]{10}$")
@@ -23336,6 +25685,8 @@ extension BedrockAgentCoreControl {
     }
 
     public struct UpdateGatewayTargetRequest: AWSEncodableShape {
+        /// The private certificate authority (CA) configurations for the gateway target. Use this to have the gateway trust a private CA when it establishes TLS connections to the target endpoint. Provide each certificate by reference to an Amazon S3 object or an Amazon Web Services Secrets Manager secret. You can specify only one certificate authority configuration in this list. To remove a previously configured certificate authority, omit this field on update.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The updated credential provider configurations for the gateway target.
         public let credentialProviderConfigurations: [CredentialProviderConfiguration]?
         /// The updated description for the gateway target.
@@ -23353,7 +25704,8 @@ extension BedrockAgentCoreControl {
         public let targetId: String
 
         @inlinable
-        public init(credentialProviderConfigurations: [CredentialProviderConfiguration]? = nil, description: String? = nil, gatewayIdentifier: String, metadataConfiguration: MetadataConfiguration? = nil, name: String? = nil, privateEndpoint: PrivateEndpoint? = nil, targetConfiguration: TargetConfiguration, targetId: String) {
+        public init(certificateConfigurations: [CertificateConfiguration]? = nil, credentialProviderConfigurations: [CredentialProviderConfiguration]? = nil, description: String? = nil, gatewayIdentifier: String, metadataConfiguration: MetadataConfiguration? = nil, name: String? = nil, privateEndpoint: PrivateEndpoint? = nil, targetConfiguration: TargetConfiguration, targetId: String) {
+            self.certificateConfigurations = certificateConfigurations
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
             self.gatewayIdentifier = gatewayIdentifier
@@ -23367,6 +25719,7 @@ extension BedrockAgentCoreControl {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.certificateConfigurations, forKey: .certificateConfigurations)
             try container.encodeIfPresent(self.credentialProviderConfigurations, forKey: .credentialProviderConfigurations)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.gatewayIdentifier, key: "gatewayIdentifier")
@@ -23378,6 +25731,11 @@ extension BedrockAgentCoreControl {
         }
 
         public func validate(name: String) throws {
+            try self.certificateConfigurations?.forEach {
+                try $0.validate(name: "\(name).certificateConfigurations[]")
+            }
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, max: 1)
+            try self.validate(self.certificateConfigurations, name: "certificateConfigurations", parent: name, min: 1)
             try self.credentialProviderConfigurations?.forEach {
                 try $0.validate(name: "\(name).credentialProviderConfigurations[]")
             }
@@ -23394,6 +25752,7 @@ extension BedrockAgentCoreControl {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case certificateConfigurations = "certificateConfigurations"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
             case metadataConfiguration = "metadataConfiguration"
@@ -23406,6 +25765,8 @@ extension BedrockAgentCoreControl {
     public struct UpdateGatewayTargetResponse: AWSDecodableShape {
         /// OAuth2 authorization data for the updated gateway target. This data is returned when a target is configured with a credential provider with authorization code grant type and requires user federation.
         public let authorizationData: AuthorizationData?
+        /// The private certificate authority (CA) configurations for the gateway target.
+        public let certificateConfigurations: [CertificateConfiguration]?
         /// The timestamp when the gateway target was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -23440,8 +25801,9 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(authorizationData: AuthorizationData? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
+        public init(authorizationData: AuthorizationData? = nil, certificateConfigurations: [CertificateConfiguration]? = nil, createdAt: Date, credentialProviderConfigurations: [CredentialProviderConfiguration], description: String? = nil, gatewayArn: String, lastSynchronizedAt: Date? = nil, metadataConfiguration: MetadataConfiguration? = nil, name: String, privateEndpoint: PrivateEndpoint? = nil, privateEndpointManagedResources: [ManagedResourceDetails]? = nil, protocolType: TargetProtocolType? = nil, status: TargetStatus, statusReasons: [String]? = nil, targetConfiguration: TargetConfiguration, targetId: String, updatedAt: Date) {
             self.authorizationData = authorizationData
+            self.certificateConfigurations = certificateConfigurations
             self.createdAt = createdAt
             self.credentialProviderConfigurations = credentialProviderConfigurations
             self.description = description
@@ -23461,6 +25823,7 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case authorizationData = "authorizationData"
+            case certificateConfigurations = "certificateConfigurations"
             case createdAt = "createdAt"
             case credentialProviderConfigurations = "credentialProviderConfigurations"
             case description = "description"
@@ -23703,11 +26066,11 @@ extension BedrockAgentCoreControl {
     public struct UpdateMemoryInput: AWSEncodableShape {
         /// Additional metadata keys to index. Previously indexed keys cannot be removed.
         public let addIndexedKeys: [IndexedKey]?
-        /// A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique AWS identifier.
+        /// A client token is used for keeping track of idempotent requests. It can contain a session id which can be around 250 chars, combined with a unique Amazon Web Services identifier.
         public let clientToken: String?
         /// The updated description of the AgentCore Memory resource.
         public let description: String?
-        /// The number of days after which memory events will expire, between 7 and 365 days.
+        /// The number of days after which memory events expire, between 7 and 3650 days.
         public let eventExpiryDuration: Int?
         /// The ARN of the IAM role that provides permissions for the AgentCore Memory resource.
         public let memoryExecutionRoleArn: String?
@@ -23764,7 +26127,6 @@ extension BedrockAgentCoreControl {
                 try $0.validate(name: "\(name).namespaceKeys[]")
             }
             try self.validate(self.namespaceKeys, name: "namespaceKeys", parent: name, max: 5)
-            try self.validate(self.namespaceKeys, name: "namespaceKeys", parent: name, min: 1)
             try self.streamDeliveryResources?.validate(name: "\(name).streamDeliveryResources")
         }
 
@@ -24291,11 +26653,14 @@ extension BedrockAgentCoreControl {
         public let description: UpdatedDescription?
         /// The unique identifier of the policy engine to be updated.
         public let policyEngineId: String
+        /// Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:   To register the provider or change its configuration, set the providerConfiguration field of the entry.   To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.   Valid provider IDs are CheckPoint, Netskope, PromptSecurity, Rubrik, and Zscaler. You can't include the built-in BedrockGuardrails provider in this map.
+        public let policyInformationProviderConfiguration: [String: UpdatedPolicyInformationProviderConfiguration]?
 
         @inlinable
-        public init(description: UpdatedDescription? = nil, policyEngineId: String) {
+        public init(description: UpdatedDescription? = nil, policyEngineId: String, policyInformationProviderConfiguration: [String: UpdatedPolicyInformationProviderConfiguration]? = nil) {
             self.description = description
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -24303,6 +26668,7 @@ extension BedrockAgentCoreControl {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.policyEngineId, key: "policyEngineId")
+            try container.encodeIfPresent(self.policyInformationProviderConfiguration, forKey: .policyInformationProviderConfiguration)
         }
 
         public func validate(name: String) throws {
@@ -24310,10 +26676,19 @@ extension BedrockAgentCoreControl {
             try self.validate(self.policyEngineId, name: "policyEngineId", parent: name, max: 59)
             try self.validate(self.policyEngineId, name: "policyEngineId", parent: name, min: 12)
             try self.validate(self.policyEngineId, name: "policyEngineId", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}$")
+            try self.policyInformationProviderConfiguration?.forEach {
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, max: 48)
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, min: 1)
+                try validate($0.key, name: "policyInformationProviderConfiguration.key", parent: name, pattern: "^[A-Za-z][A-Za-z0-9_]*$")
+                try $0.value.validate(name: "\(name).policyInformationProviderConfiguration[\"\($0.key)\"]")
+            }
+            try self.validate(self.policyInformationProviderConfiguration, name: "policyInformationProviderConfiguration", parent: name, max: 7)
+            try self.validate(self.policyInformationProviderConfiguration, name: "policyInformationProviderConfiguration", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case description = "description"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
         }
     }
 
@@ -24331,6 +26706,8 @@ extension BedrockAgentCoreControl {
         public let policyEngineArn: String
         /// The unique identifier of the updated policy engine.
         public let policyEngineId: String
+        /// The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in BedrockGuardrails provider.
+        public let policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]?
         /// The current status of the updated policy engine.
         public let status: PolicyEngineStatus
         /// Additional information about the update status.
@@ -24340,13 +26717,14 @@ extension BedrockAgentCoreControl {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
+        public init(createdAt: Date, description: String? = nil, encryptionKeyArn: String? = nil, name: String, policyEngineArn: String, policyEngineId: String, policyInformationProviderConfiguration: [String: PolicyInformationProviderConfiguration]? = nil, status: PolicyEngineStatus, statusReasons: [String], updatedAt: Date) {
             self.createdAt = createdAt
             self.description = description
             self.encryptionKeyArn = encryptionKeyArn
             self.name = name
             self.policyEngineArn = policyEngineArn
             self.policyEngineId = policyEngineId
+            self.policyInformationProviderConfiguration = policyInformationProviderConfiguration
             self.status = status
             self.statusReasons = statusReasons
             self.updatedAt = updatedAt
@@ -24359,9 +26737,33 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case policyEngineArn = "policyEngineArn"
             case policyEngineId = "policyEngineId"
+            case policyInformationProviderConfiguration = "policyInformationProviderConfiguration"
             case status = "status"
             case statusReasons = "statusReasons"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct UpdatePolicyInformationProviderConfiguration: AWSEncodableShape {
+        /// The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.
+        public let credentialProvider: PolicyInformationProviderCredentialProvider?
+        /// The provider URL to set. For a provider with a default URL (CheckPoint, PromptSecurity, or Zscaler), send an empty object to return to the default URL.
+        public let url: UpdatedPolicyInformationProviderUrl?
+
+        @inlinable
+        public init(credentialProvider: PolicyInformationProviderCredentialProvider? = nil, url: UpdatedPolicyInformationProviderUrl? = nil) {
+            self.credentialProvider = credentialProvider
+            self.url = url
+        }
+
+        public func validate(name: String) throws {
+            try self.credentialProvider?.validate(name: "\(name).credentialProvider")
+            try self.url?.validate(name: "\(name).url")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case credentialProvider = "credentialProvider"
+            case url = "url"
         }
     }
 
@@ -25122,6 +27524,44 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct UpdatedPolicyInformationProviderConfiguration: AWSEncodableShape {
+        /// The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine.
+        public let providerConfiguration: UpdatePolicyInformationProviderConfiguration?
+
+        @inlinable
+        public init(providerConfiguration: UpdatePolicyInformationProviderConfiguration? = nil) {
+            self.providerConfiguration = providerConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.providerConfiguration?.validate(name: "\(name).providerConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case providerConfiguration = "providerConfiguration"
+        }
+    }
+
+    public struct UpdatedPolicyInformationProviderUrl: AWSEncodableShape {
+        /// The URL of your provider endpoint. For a provider with a default URL (CheckPoint, PromptSecurity, or Zscaler), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:  CheckPoint   api.lakera.ai   Netskope  A subdomain of goskope.com   PromptSecurity  A subdomain of prompt.security   Rubrik  A Rubrik Agent Cloud webhook host name, such as webhooks.air-prod.predibase.com   Zscaler   api.zseclipse.net or a regional host name such as api.us1.zseclipse.net
+        public let optionalValue: String?
+
+        @inlinable
+        public init(optionalValue: String? = nil) {
+            self.optionalValue = optionalValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.optionalValue, name: "optionalValue", parent: name, max: 2048)
+            try self.validate(self.optionalValue, name: "optionalValue", parent: name, min: 1)
+            try self.validate(self.optionalValue, name: "optionalValue", parent: name, pattern: "^https://(?:[A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(?:[/?#]\\S*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case optionalValue = "optionalValue"
+        }
+    }
+
     public struct UpdatedServerDefinition: AWSEncodableShape {
         /// The updated server definition value.
         public let optionalValue: ServerDefinition?
@@ -25273,24 +27713,28 @@ extension BedrockAgentCoreControl {
         public let namespaces: [String]?
         /// The namespaceTemplates associated with the user preference memory strategy.
         public let namespaceTemplates: [String]?
+        /// The record expiry (long-term memory time-to-live) configuration for memory records generated by this strategy. Set recordExpiryDurationDays to the number of days after which records expire. If not specified, records generated by this strategy do not expire.
+        public let recordExpirySpecification: RecordExpirySpecification?
 
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = nil
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         @available(*, deprecated, message: "Members namespaces have been deprecated")
         @inlinable
-        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil) {
+        public init(description: String? = nil, memoryRecordSchema: MemoryRecordSchema? = nil, name: String, namespaces: [String]? = nil, namespaceTemplates: [String]? = nil, recordExpirySpecification: RecordExpirySpecification? = nil) {
             self.description = description
             self.memoryRecordSchema = memoryRecordSchema
             self.name = name
             self.namespaces = namespaces
             self.namespaceTemplates = namespaceTemplates
+            self.recordExpirySpecification = recordExpirySpecification
         }
 
         public func validate(name: String) throws {
@@ -25312,6 +27756,7 @@ extension BedrockAgentCoreControl {
             }
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, max: 1)
             try self.validate(self.namespaceTemplates, name: "namespaceTemplates", parent: name, min: 1)
+            try self.recordExpirySpecification?.validate(name: "\(name).recordExpirySpecification")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -25320,6 +27765,7 @@ extension BedrockAgentCoreControl {
             case name = "name"
             case namespaces = "namespaces"
             case namespaceTemplates = "namespaceTemplates"
+            case recordExpirySpecification = "recordExpirySpecification"
         }
     }
 
@@ -25392,7 +27838,7 @@ extension BedrockAgentCoreControl {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fieldList: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason
 
@@ -26038,6 +28484,24 @@ extension BedrockAgentCoreControl {
         }
     }
 
+    public struct LifecycleHookAction: AWSEncodableShape & AWSDecodableShape {
+        /// Sends an HTTP POST request to your agent's container on the specified port and path to run the hook. The hook succeeds if your container returns a 2xx response. The hook fails if your container returns any other response or doesn't respond before the hook times out.
+        public let httpPost: HttpPostLifecycleHookAction?
+
+        @inlinable
+        public init(httpPost: HttpPostLifecycleHookAction? = nil) {
+            self.httpPost = httpPost
+        }
+
+        public func validate(name: String) throws {
+            try self.httpPost?.validate(name: "\(name).httpPost")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case httpPost = "httpPost"
+        }
+    }
+
     public struct MatchPrincipalEntry: AWSEncodableShape & AWSDecodableShape {
         /// An IAM principal to match against, specified by ARN.
         public let iamPrincipal: IamPrincipal?
@@ -26089,6 +28553,20 @@ extension BedrockAgentCoreControl {
 
         private enum CodingKeys: String, CodingKey {
             case customExtractionConfiguration = "customExtractionConfiguration"
+        }
+    }
+
+    public struct OperatingSystemConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The operating system configuration of agents that run on Linux instances.
+        public let linux: LinuxOperatingSystemConfiguration?
+
+        @inlinable
+        public init(linux: LinuxOperatingSystemConfiguration? = nil) {
+            self.linux = linux
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case linux = "linux"
         }
     }
 

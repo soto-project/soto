@@ -91,7 +91,7 @@ extension IoTJobsDataPlane {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// A conflict occurred while performing the API request on the resource ID.
         public let resourceId: String?
 
@@ -423,7 +423,7 @@ extension IoTJobsDataPlane {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The payload associated with the exception.
         public let payload: AWSBase64Data?
 

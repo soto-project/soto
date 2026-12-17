@@ -196,6 +196,102 @@ public struct SageMaker: AWSService {
         return try await self.addAssociation(input, logger: logger)
     }
 
+    /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate. The candidate configuration (CandidateConfig) identifies the candidate. SageMaker derives the CandidateId from the configuration, so the same configuration always produces the same CandidateId on a leaderboard. The display name and labels aren't part of the identity. If a candidate with the same configuration already exists on the leaderboard, AddCandidate updates it as follows:   Adds the evaluation metrics in the request to the candidate's existing metrics.   Replaces the candidate's labels if you specify Labels. If you don't specify Labels, the existing labels are kept.   Keeps the existing display name. DisplayName takes effect only when the candidate is created.
+    @Sendable
+    @inlinable
+    public func addCandidate(_ input: AddCandidateRequest, logger: Logger = .current) async throws -> AddCandidateResponse {
+        try await self.client.execute(
+            operation: "AddCandidate", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate. The candidate configuration (CandidateConfig) identifies the candidate. SageMaker derives the CandidateId from the configuration, so the same configuration always produces the same CandidateId on a leaderboard. The display name and labels aren't part of the identity. If a candidate with the same configuration already exists on the leaderboard, AddCandidate updates it as follows:   Adds the evaluation metrics in the request to the candidate's existing metrics.   Replaces the candidate's labels if you specify Labels. If you don't specify Labels, the existing labels are kept.   Keeps the existing display name. DisplayName takes effect only when the candidate is created.
+    ///
+    /// Parameters:
+    ///   - candidateConfig: The configuration that identifies the candidate. Candidates with the same configuration have the same CandidateId.
+    ///   - clientToken: A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+    ///   - displayName: A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.
+    ///   - evaluationResults: The evaluation metrics to add to the candidate, grouped by evaluation criterion.
+    ///   - labels: Key-value pairs that describe the candidate. Labels aren't part of the candidate's identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don't specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: _ . : / = + - @.
+    ///   - leaderboardArn: The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func addCandidate(
+        candidateConfig: LeaderboardCandidateConfig? = nil,
+        clientToken: String? = AddCandidateRequest.idempotencyToken(),
+        displayName: String? = nil,
+        evaluationResults: [LeaderboardEvaluationResult]? = nil,
+        labels: [String: String]? = nil,
+        leaderboardArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> AddCandidateResponse {
+        let input = AddCandidateRequest(
+            candidateConfig: candidateConfig, 
+            clientToken: clientToken, 
+            displayName: displayName, 
+            evaluationResults: evaluationResults, 
+            labels: labels, 
+            leaderboardArn: leaderboardArn
+        )
+        return try await self.addCandidate(input, logger: logger)
+    }
+
+    /// Adds an in-cluster inference gateway to a global inference gateway. This operation is
+    /// asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To check its status,
+    /// call `ListInferenceGateways`. If the in-cluster inference gateway is already in the global
+    /// inference gateway, the operation succeeds and returns its current status.
+    /// An in-cluster inference gateway can belong to only one global inference gateway. If it already
+    /// belongs to another global inference gateway, the operation fails with `ResourceInUse`. The
+    /// operation fails with `ConflictException` while another operation is in progress on the global
+    /// inference gateway, or if the global inference gateway failed to create.
+    @Sendable
+    @inlinable
+    public func addInferenceGateway(_ input: AddInferenceGatewayRequest, logger: Logger = .current) async throws -> AddInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "AddInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds an in-cluster inference gateway to a global inference gateway. This operation is
+    /// asynchronous: the in-cluster inference gateway starts in the `ADDING` status. To check its status,
+    /// call `ListInferenceGateways`. If the in-cluster inference gateway is already in the global
+    /// inference gateway, the operation succeeds and returns its current status.
+    /// An in-cluster inference gateway can belong to only one global inference gateway. If it already
+    /// belongs to another global inference gateway, the operation fails with `ResourceInUse`. The
+    /// operation fails with `ConflictException` while another operation is in progress on the global
+    /// inference gateway, or if the global inference gateway failed to create.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway. The cluster must be in the same account and partition as the global inference gateway. It can be in a different Region, but not in an opt-in Region.
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+    ///   - name: The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+    ///   - namespace: The Kubernetes namespace of the in-cluster inference gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func addInferenceGateway(
+        clusterArn: String? = nil,
+        identifier: String? = nil,
+        name: String? = nil,
+        namespace: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> AddInferenceGatewayResponse {
+        let input = AddInferenceGatewayRequest(
+            clusterArn: clusterArn, 
+            identifier: identifier, 
+            name: name, 
+            namespace: namespace
+        )
+        return try await self.addInferenceGateway(input, logger: logger)
+    }
+
     /// Adds or overwrites one or more tags for the specified SageMaker resource. You can add tags to notebook instances, training jobs, hyperparameter tuning jobs, batch transform jobs, models, labeling jobs, work teams, endpoint configurations, and endpoints. Each tag consists of a key and an optional value. Tag keys must be unique per resource. For more information about tags, see For more information, see Amazon Web Services Tagging Strategies.  Tags that you add to a hyperparameter tuning job by calling this API are also added to any training jobs that the hyperparameter tuning job launches after you call this API, but not to training jobs that the hyperparameter tuning job launched before you called this API. To make sure that the tags associated with a hyperparameter tuning job are also added to all training jobs that the hyperparameter tuning job launches, add the tags when you first create the tuning job by specifying them in the Tags parameter of CreateHyperParameterTuningJob    Tags that you add to a SageMaker Domain or User Profile by calling this API are also added to any Apps that the Domain or User Profile launches after you call this API, but not to Apps that the Domain or User Profile launched before you called this API. To make sure that the tags associated with a Domain or User Profile are also added to all Apps that the Domain or User Profile launches, add the tags when you first create the Domain or User Profile by specifying them in the Tags parameter of CreateDomain or CreateUserProfile.
     @Sendable
     @inlinable
@@ -1052,6 +1148,50 @@ public struct SageMaker: AWSService {
         return try await self.createCluster(input, logger: logger)
     }
 
+    /// Installs an extension, such as sagemaker-observability, on a SageMaker HyperPod cluster orchestrated by Slurm. The cluster must have NodeProvisioningMode set to Continuous and can have only one extension with a given name. To track the installation, call DescribeClusterExtension.
+    @Sendable
+    @inlinable
+    public func createClusterExtension(_ input: CreateClusterExtensionRequest, logger: Logger = .current) async throws -> CreateClusterExtensionResponse {
+        try await self.client.execute(
+            operation: "CreateClusterExtension", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Installs an extension, such as sagemaker-observability, on a SageMaker HyperPod cluster orchestrated by Slurm. The cluster must have NodeProvisioningMode set to Continuous and can have only one extension with a given name. To track the installation, call DescribeClusterExtension.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide so that the operation completes no more than one time. This token is valid for 8 hours. If you retry the request with the same client token and the same parameters within this time, the API returns the Amazon Resource Name (ARN) of the extension that the original request created, without creating a duplicate. If you use the same client token with different parameters, the request fails.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which to install the extension. The cluster must use Slurm as the orchestrator and have NodeProvisioningMode set to Continuous.
+    ///   - configurationValues: The configuration settings for the extension, as a JSON object serialized as a string, for example {"metricsProvider":{"nodeMetrics":{"level":"ADVANCED"}}}. Each extension version defines which settings it accepts. SageMaker HyperPod validates the settings against that definition, and rejects the request if a setting is unknown or has an invalid value. Settings that you omit use the extension's default values. If you omit ConfigurationValues, all settings use their default values.
+    ///   - extensionName: The name of the extension to install, for example sagemaker-observability.
+    ///   - extensionVersion: The version of the extension to install, in MAJOR.MINOR.PATCH format, for example 1.0.0. If you don't specify a version, SageMaker HyperPod installs the latest available version of the extension.
+    ///   - tags: Custom tags for managing the extension as an Amazon Web Services resource. You can add tags to your extension in the same way you add them in other Amazon Web Services services that support tagging. To learn more about tagging Amazon Web Services resources in general, see Tagging Amazon Web Services Resources User Guide. To use this operation to add tags when you create an extension, you must have the sagemaker:AddTags permission.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createClusterExtension(
+        clientToken: String? = nil,
+        clusterArn: String? = nil,
+        configurationValues: String? = nil,
+        extensionName: String? = nil,
+        extensionVersion: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateClusterExtensionResponse {
+        let input = CreateClusterExtensionRequest(
+            clientToken: clientToken, 
+            clusterArn: clusterArn, 
+            configurationValues: configurationValues, 
+            extensionName: extensionName, 
+            extensionVersion: extensionVersion, 
+            tags: tags
+        )
+        return try await self.createClusterExtension(input, logger: logger)
+    }
+
     /// Create cluster policy configuration. This policy is used for task prioritization and fair-share allocation of idle compute. This helps prioritize critical workloads and distributes idle compute across entities.
     @Sendable
     @inlinable
@@ -1070,7 +1210,7 @@ public struct SageMaker: AWSService {
     /// Parameters:
     ///   - clusterArn: ARN of the cluster.
     ///   - description: Description of the cluster policy.
-    ///   - name: Name for the cluster policy.
+    ///   - name: The name for the cluster policy. The name must be unique within the SageMaker AI HyperPod cluster specified by ClusterArn. You can use the same name in other clusters within a Region or across Regions.
     ///   - schedulerConfig: Configuration about the monitoring schedule.
     ///   - tags: Tags of the cluster policy.
     ///   - logger: Logger use during operation
@@ -1199,7 +1339,7 @@ public struct SageMaker: AWSService {
     ///   - computeQuotaConfig: Configuration of the compute allocation definition. This includes the resource sharing option, and the setting to preempt low priority tasks.
     ///   - computeQuotaTarget: The target entity to allocate compute resources to.
     ///   - description: Description of the compute allocation definition.
-    ///   - name: Name to the compute allocation definition.
+    ///   - name: The name of the compute allocation definition. The name must be unique within the SageMaker AI HyperPod cluster specified by ClusterArn. You can use the same name in other clusters within a Region or across Regions.
     ///   - tags: Tags of the compute allocation definition.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1612,6 +1752,7 @@ public struct SageMaker: AWSService {
     ///
     /// Parameters:
     ///   - asyncInferenceConfig: Specifies configuration for how an endpoint performs asynchronous inference. This is a required field in order for your Endpoint to be invoked using InvokeEndpointAsync.
+    ///   - crossRegionTrafficConfig: The cross-Region traffic cap for the endpoint. The cap limits the requests per second that the endpoint accepts from inference routers in other Amazon Web Services Regions. If you don't specify it, these requests aren't limited. You can't specify it with serverless variants or with AsyncInferenceConfig. For information about the cross-Region traffic cap, see Limit requests from other Regions.
     ///   - dataCaptureConfig: 
     ///   - enableNetworkIsolation: Sets whether all model containers deployed to the endpoint are isolated. If they are, no inbound or outbound network calls can be made to or from the model containers.
     ///   - endpointConfigName: The name of the endpoint configuration. You specify this name in a CreateEndpoint request.
@@ -1622,11 +1763,13 @@ public struct SageMaker: AWSService {
     ///   - productionVariants: An array of ProductionVariant objects, one for each model that you want to host at this endpoint.
     ///   - shadowProductionVariants: An array of ProductionVariant objects, one for each model that you want to host at this endpoint in shadow mode with production traffic replicated from the model specified on ProductionVariants. If you use this field, you can only specify one variant for ProductionVariants and one variant for ShadowProductionVariants.
     ///   - tags: An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by purpose, owner, or environment. For more information, see Tagging Amazon Web Services Resources.
+    ///   - tracingConfig: The configuration for tracing the inference requests that the endpoint receives.
     ///   - vpcConfig: 
     ///   - logger: Logger use during operation
     @inlinable
     public func createEndpointConfig(
         asyncInferenceConfig: AsyncInferenceConfig? = nil,
+        crossRegionTrafficConfig: CrossRegionTrafficConfig? = nil,
         dataCaptureConfig: DataCaptureConfig? = nil,
         enableNetworkIsolation: Bool? = nil,
         endpointConfigName: String? = nil,
@@ -1637,11 +1780,13 @@ public struct SageMaker: AWSService {
         productionVariants: [ProductionVariant]? = nil,
         shadowProductionVariants: [ProductionVariant]? = nil,
         tags: [Tag]? = nil,
+        tracingConfig: TracingConfig? = nil,
         vpcConfig: VpcConfig? = nil,
         logger: Logger = .current        
     ) async throws -> CreateEndpointConfigOutput {
         let input = CreateEndpointConfigInput(
             asyncInferenceConfig: asyncInferenceConfig, 
+            crossRegionTrafficConfig: crossRegionTrafficConfig, 
             dataCaptureConfig: dataCaptureConfig, 
             enableNetworkIsolation: enableNetworkIsolation, 
             endpointConfigName: endpointConfigName, 
@@ -1652,6 +1797,7 @@ public struct SageMaker: AWSService {
             productionVariants: productionVariants, 
             shadowProductionVariants: shadowProductionVariants, 
             tags: tags, 
+            tracingConfig: tracingConfig, 
             vpcConfig: vpcConfig
         )
         return try await self.createEndpointConfig(input, logger: logger)
@@ -1796,6 +1942,58 @@ public struct SageMaker: AWSService {
             tags: tags
         )
         return try await self.createFlowDefinition(input, logger: logger)
+    }
+
+    /// Creates a global inference gateway. This operation is asynchronous: the global inference gateway
+    /// starts in the `CREATING` status. To check its status, call `DescribeGlobalInferenceGateway` until
+    /// the status is `ACTIVE` or `FAILED`. The operation fails with `ResourceInUse` if the name is already
+    /// in use, or if one of the in-cluster inference gateways in `Gateways` already belongs to another
+    /// global inference gateway.
+    @Sendable
+    @inlinable
+    public func createGlobalInferenceGateway(_ input: CreateGlobalInferenceGatewayRequest, logger: Logger = .current) async throws -> CreateGlobalInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "CreateGlobalInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a global inference gateway. This operation is asynchronous: the global inference gateway
+    /// starts in the `CREATING` status. To check its status, call `DescribeGlobalInferenceGateway` until
+    /// the status is `ACTIVE` or `FAILED`. The operation fails with `ResourceInUse` if the name is already
+    /// in use, or if one of the in-cluster inference gateways in `Gateways` already belongs to another
+    /// global inference gateway.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. An idempotent operation completes no more than one time. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+    ///   - executionRoleArn: The Amazon Resource Name (ARN) of the IAM role that the global inference gateway assumes to access your SageMaker HyperPod clusters. The role must be in your account and partition, and you must have iam:PassRole permission for it. You can't change the role after you create the global inference gateway.
+    ///   - gateways: The 1 to 10 in-cluster inference gateways to add to the global inference gateway. A global
+    ///   - name: The name of the global inference gateway. The name must be unique in your account in the current Region, and is case-sensitive. The name can't be exactly 12 lowercase letters or digits, because the global inference gateway ID uses that format.
+    ///   - routing: The routing configuration of the global inference gateway. If you omit it, the global inference
+    ///   - tags: Custom tags for managing the global inference gateway as an Amazon Web Services resource. You can add tags to your global inference gateway in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide. The global inference gateway doesn't return tags in its responses. To read the tags, use ListTags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createGlobalInferenceGateway(
+        clientToken: String? = CreateGlobalInferenceGatewayRequest.idempotencyToken(),
+        executionRoleArn: String? = nil,
+        gateways: [GlobalInferenceGatewayMember]? = nil,
+        name: String? = nil,
+        routing: GlobalInferenceGatewayRouting? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateGlobalInferenceGatewayResponse {
+        let input = CreateGlobalInferenceGatewayRequest(
+            clientToken: clientToken, 
+            executionRoleArn: executionRoleArn, 
+            gateways: gateways, 
+            name: name, 
+            routing: routing, 
+            tags: tags
+        )
+        return try await self.createGlobalInferenceGateway(input, logger: logger)
     }
 
     /// Create a hub.
@@ -2268,7 +2466,45 @@ public struct SageMaker: AWSService {
         return try await self.createInferenceRecommendationsJob(input, logger: logger)
     }
 
-    /// Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf. Use the AgentRFT category to fine-tune a model using multi-turn reinforcement learning with reward signals. Use the AgentRFTEvaluation category to evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset and computing metrics such as pass@k and mean reward. Before creating a job, call ListJobSchemaVersions and DescribeJobSchemaVersion to retrieve the configuration schema for your job category. The JobConfigDocument must conform to the schema specified by JobConfigSchemaVersion. The following operations are related to CreateJob:    DescribeJob     ListJobs     StopJob     DeleteJob     ListJobSchemaVersions     DescribeJobSchemaVersion
+    /// Creates an inference router. An inference router is a Regional SageMaker AI resource that sends each inference request to one of the endpoints or inference components that you list for a routing target. These destinations can be in any Amazon Web Services account, and in any Amazon Web Services Region in the same partition as the router. The router's status is Creating until it's ready to use. SageMaker AI checks that each endpoint is a real-time or asynchronous endpoint, as the routing target requires, and rejects one of the wrong type. It checks endpoints in other accounts with your credentials, so the endpoint policy must allow sagemaker:DescribeEndpoint. SageMaker AI accepts an endpoint that it can't check, for example one that doesn't exist. Requests to it fail if it's the wrong type or doesn't exist. To see the status of each destination, call DescribeInferenceRouter and see the RoutingStatus of each destination. To invoke the router, use InvokeInferenceRouter or InvokeInferenceRouterAsync. For information about inference routers, see Route requests across Regions with inference routers.
+    @Sendable
+    @inlinable
+    public func createInferenceRouter(_ input: CreateInferenceRouterInput, logger: Logger = .current) async throws -> CreateInferenceRouterOutput {
+        try await self.client.execute(
+            operation: "CreateInferenceRouter", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an inference router. An inference router is a Regional SageMaker AI resource that sends each inference request to one of the endpoints or inference components that you list for a routing target. These destinations can be in any Amazon Web Services account, and in any Amazon Web Services Region in the same partition as the router. The router's status is Creating until it's ready to use. SageMaker AI checks that each endpoint is a real-time or asynchronous endpoint, as the routing target requires, and rejects one of the wrong type. It checks endpoints in other accounts with your credentials, so the endpoint policy must allow sagemaker:DescribeEndpoint. SageMaker AI accepts an endpoint that it can't check, for example one that doesn't exist. Requests to it fail if it's the wrong type or doesn't exist. To see the status of each destination, call DescribeInferenceRouter and see the RoutingStatus of each destination. To invoke the router, use InvokeInferenceRouter or InvokeInferenceRouterAsync. For information about inference routers, see Route requests across Regions with inference routers.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you reuse a client token, use the same request parameters. Otherwise, the request fails.
+    ///   - inferenceRouterName: The name of the inference router. The name must be unique within your account in the current Amazon Web Services Region. The name is case sensitive.
+    ///   - routingTargets: The routing targets of the inference router. Each routing target is a model that callers name when they invoke the router, and the destinations that serve it.
+    ///   - tags: A list of key-value pairs to apply to the inference router. For information about tagging, see Tagging Amazon Web Services resources in the Amazon Web Services General Reference.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createInferenceRouter(
+        clientToken: String? = CreateInferenceRouterInput.idempotencyToken(),
+        inferenceRouterName: String? = nil,
+        routingTargets: [RoutingTarget]? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateInferenceRouterOutput {
+        let input = CreateInferenceRouterInput(
+            clientToken: clientToken, 
+            inferenceRouterName: inferenceRouterName, 
+            routingTargets: routingTargets, 
+            tags: tags
+        )
+        return try await self.createInferenceRouter(input, logger: logger)
+    }
+
+    /// Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf. Specify one of the following job categories, which determines the type of workload that the job runs:  AgentRFT  Fine-tune a model using multi-turn reinforcement learning with reward signals.  AgentRFTEvaluation  Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.  DataQualityEvaluation  Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.  DataTransformation  Transform datasets into the format you need, for example for model customization.  GapAnalysis  Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.  GenAIEvaluation  Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.  SyntheticDataGeneration  Generate synthetic training and testing datasets from your context data and specifications.   Before creating a job, call ListJobSchemaVersions and DescribeJobSchemaVersion to retrieve the configuration schema for your job category. The JobConfigDocument must conform to the schema specified by JobConfigSchemaVersion. The following operations are related to CreateJob:    DescribeJob     ListJobs     StopJob     DeleteJob     ListJobSchemaVersions     DescribeJobSchemaVersion
     @Sendable
     @inlinable
     public func createJob(_ input: CreateJobRequest, logger: Logger = .current) async throws -> CreateJobResponse {
@@ -2281,7 +2517,7 @@ public struct SageMaker: AWSService {
             logger: logger
         )
     }
-    /// Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf. Use the AgentRFT category to fine-tune a model using multi-turn reinforcement learning with reward signals. Use the AgentRFTEvaluation category to evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset and computing metrics such as pass@k and mean reward. Before creating a job, call ListJobSchemaVersions and DescribeJobSchemaVersion to retrieve the configuration schema for your job category. The JobConfigDocument must conform to the schema specified by JobConfigSchemaVersion. The following operations are related to CreateJob:    DescribeJob     ListJobs     StopJob     DeleteJob     ListJobSchemaVersions     DescribeJobSchemaVersion
+    /// Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf. Specify one of the following job categories, which determines the type of workload that the job runs:  AgentRFT  Fine-tune a model using multi-turn reinforcement learning with reward signals.  AgentRFTEvaluation  Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.  DataQualityEvaluation  Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.  DataTransformation  Transform datasets into the format you need, for example for model customization.  GapAnalysis  Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.  GenAIEvaluation  Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.  SyntheticDataGeneration  Generate synthetic training and testing datasets from your context data and specifications.   Before creating a job, call ListJobSchemaVersions and DescribeJobSchemaVersion to retrieve the configuration schema for your job category. The JobConfigDocument must conform to the schema specified by JobConfigSchemaVersion. The following operations are related to CreateJob:    DescribeJob     ListJobs     StopJob     DeleteJob     ListJobSchemaVersions     DescribeJobSchemaVersion
     ///
     /// Parameters:
     ///   - jobCategory: The category of the job. The category determines the type of workload that the job runs.
@@ -2368,6 +2604,50 @@ public struct SageMaker: AWSService {
         return try await self.createLabelingJob(input, logger: logger)
     }
 
+    /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with AddCandidate. The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, CreateLeaderboard returns a ResourceAlreadyExists error.
+    @Sendable
+    @inlinable
+    public func createLeaderboard(_ input: CreateLeaderboardRequest, logger: Logger = .current) async throws -> CreateLeaderboardResponse {
+        try await self.client.execute(
+            operation: "CreateLeaderboard", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with AddCandidate. The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, CreateLeaderboard returns a ResourceAlreadyExists error.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.
+    ///   - description: A description of the leaderboard.
+    ///   - name: The name of the leaderboard. The name must be unique in your account in the current Region.
+    ///   - requiredMetrics: The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in GetLeaderboard. AddCandidate doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.
+    ///   - tags: Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see Tagging your Amazon Web Services resources in the Tagging Amazon Web Services Resources User Guide.
+    ///   - type: The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createLeaderboard(
+        clientToken: String? = CreateLeaderboardRequest.idempotencyToken(),
+        description: String? = nil,
+        name: String? = nil,
+        requiredMetrics: [LeaderboardRequiredMetric]? = nil,
+        tags: [Tag]? = nil,
+        type: LeaderboardType? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateLeaderboardResponse {
+        let input = CreateLeaderboardRequest(
+            clientToken: clientToken, 
+            description: description, 
+            name: name, 
+            requiredMetrics: requiredMetrics, 
+            tags: tags, 
+            type: type
+        )
+        return try await self.createLeaderboard(input, logger: logger)
+    }
+
     /// Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
     @Sendable
     @inlinable
@@ -2384,6 +2664,7 @@ public struct SageMaker: AWSService {
     /// Creates an MLflow Tracking Server using a general purpose Amazon S3 bucket as the artifact store.
     ///
     /// Parameters:
+    ///   - accessControlConfiguration: Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set Status to ENABLED and specify an AdminPrincipalArn. If you don't specify this parameter, the app doesn't use FGAC.
     ///   - accountDefaultStatus: Indicates whether this MLflow app is the default for the entire account.
     ///   - artifactStoreUri: The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
     ///   - defaultDomainIdList: List of SageMaker domain IDs for which this MLflow App is used as the default.
@@ -2396,6 +2677,7 @@ public struct SageMaker: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createMlflowApp(
+        accessControlConfiguration: AccessControlConfiguration? = nil,
         accountDefaultStatus: AccountDefaultStatus? = nil,
         artifactStoreUri: String? = nil,
         defaultDomainIdList: [String]? = nil,
@@ -2408,6 +2690,7 @@ public struct SageMaker: AWSService {
         logger: Logger = .current        
     ) async throws -> CreateMlflowAppResponse {
         let input = CreateMlflowAppRequest(
+            accessControlConfiguration: accessControlConfiguration, 
             accountDefaultStatus: accountDefaultStatus, 
             artifactStoreUri: artifactStoreUri, 
             defaultDomainIdList: defaultDomainIdList, 
@@ -2716,6 +2999,53 @@ public struct SageMaker: AWSService {
             tags: tags
         )
         return try await self.createModelExplainabilityJobDefinition(input, logger: logger)
+    }
+
+    /// Creates a model monitor configuration. The operation runs synchronously and is idempotent. If you retry the request with the same ClientToken, you get the result of the original request.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func createModelMonitorConfig(_ input: CreateModelMonitorConfigRequest, logger: Logger = .current) async throws -> CreateModelMonitorConfigResponse {
+        try await self.client.execute(
+            operation: "CreateModelMonitorConfig", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a model monitor configuration. The operation runs synchronously and is idempotent. If you retry the request with the same ClientToken, you get the result of the original request.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+    ///   - evaluationConfig: The evaluation monitoring settings. Specify EvaluationConfig.
+    ///   - modelMonitorConfigName: The name of the model monitor configuration.
+    ///   - monitoringSource: The source that the model monitor configuration monitors.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.
+    ///   - scheduleConfig: The schedule on which the model monitor configuration runs.
+    ///   - tags: A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see Tagging Amazon Web Services resources in the Amazon Web Services General Reference.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createModelMonitorConfig(
+        clientToken: String? = CreateModelMonitorConfigRequest.idempotencyToken(),
+        evaluationConfig: EvaluationConfig? = nil,
+        modelMonitorConfigName: String? = nil,
+        monitoringSource: MonitoringSource? = nil,
+        roleArn: String? = nil,
+        scheduleConfig: ModelMonitorScheduleConfig? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateModelMonitorConfigResponse {
+        let input = CreateModelMonitorConfigRequest(
+            clientToken: clientToken, 
+            evaluationConfig: evaluationConfig, 
+            modelMonitorConfigName: modelMonitorConfigName, 
+            monitoringSource: monitoringSource, 
+            roleArn: roleArn, 
+            scheduleConfig: scheduleConfig, 
+            tags: tags
+        )
+        return try await self.createModelMonitorConfig(input, logger: logger)
     }
 
     /// Creates a model package that you can use to create SageMaker models or list on Amazon Web Services Marketplace, or a versioned model that is part of a model group. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker. To create a model package by specifying a Docker container that contains your inference code and the Amazon S3 location of your model artifacts, provide values for InferenceSpecification. To create a model from an algorithm resource that you created or subscribed to in Amazon Web Services Marketplace, provide a value for SourceAlgorithmSpecification.  There are two types of model packages:   Versioned - a model that is part of a model group in the model registry.   Unversioned - a model package that is not part of a model group.
@@ -3248,6 +3578,7 @@ public struct SageMaker: AWSService {
     ///   - pipelineDescription: A description of the pipeline.
     ///   - pipelineDisplayName: The display name of the pipeline.
     ///   - pipelineName: The name of the pipeline.
+    ///   - pipelineVersionAliases: The aliases to assign to the first version of the pipeline. You can use an alias instead of a pipeline version ID to start an execution, describe the pipeline, or list its executions. Each alias can contain 1-128 letters, numbers, periods (.), hyphens (-), and underscores (_), and can't consist of numbers only. An alias must be unique within the pipeline, and a version can have up to 10 aliases.
     ///   - roleArn: The Amazon Resource Name (ARN) of the role used by the pipeline to access and create resources.
     ///   - tags: A list of tags to apply to the created pipeline.
     ///   - logger: Logger use during operation
@@ -3260,6 +3591,7 @@ public struct SageMaker: AWSService {
         pipelineDescription: String? = nil,
         pipelineDisplayName: String? = nil,
         pipelineName: String? = nil,
+        pipelineVersionAliases: [String]? = nil,
         roleArn: String? = nil,
         tags: [Tag]? = nil,
         logger: Logger = .current        
@@ -3272,6 +3604,7 @@ public struct SageMaker: AWSService {
             pipelineDescription: pipelineDescription, 
             pipelineDisplayName: pipelineDisplayName, 
             pipelineName: pipelineName, 
+            pipelineVersionAliases: pipelineVersionAliases, 
             roleArn: roleArn, 
             tags: tags
         )
@@ -3483,7 +3816,7 @@ public struct SageMaker: AWSService {
         return try await self.createProcessingJob(input, logger: logger)
     }
 
-    /// Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+    /// Creates a machine learning (ML) project. You can create the following types of projects:    CLASSIC - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a CLASSIC project, specify ServiceCatalogProvisioningDetails or TemplateProviders.    STANDARD - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a STANDARD project, specify ProjectConfig.    STANDARD projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.
     @Sendable
     @inlinable
     public func createProject(_ input: CreateProjectInput, logger: Logger = .current) async throws -> CreateProjectOutput {
@@ -3496,9 +3829,10 @@ public struct SageMaker: AWSService {
             logger: logger
         )
     }
-    /// Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+    /// Creates a machine learning (ML) project. You can create the following types of projects:    CLASSIC - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a CLASSIC project, specify ServiceCatalogProvisioningDetails or TemplateProviders.    STANDARD - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a STANDARD project, specify ProjectConfig.    STANDARD projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.
     ///
     /// Parameters:
+    ///   - projectConfig: The configuration for a STANDARD project. Specify this to create a STANDARD project. You can't specify ProjectConfig together with ServiceCatalogProvisioningDetails or TemplateProviders.
     ///   - projectDescription: A description for the project.
     ///   - projectName: The name of the project.
     ///   - serviceCatalogProvisioningDetails: The product ID and provisioning artifact ID to provision a service catalog. The provisioning artifact ID will default to the latest provisioning artifact ID of the product, if you don't provide the provisioning artifact ID. For more information, see What is Amazon Web Services Service Catalog.
@@ -3507,6 +3841,7 @@ public struct SageMaker: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createProject(
+        projectConfig: ProjectConfig? = nil,
         projectDescription: String? = nil,
         projectName: String? = nil,
         serviceCatalogProvisioningDetails: ServiceCatalogProvisioningDetails? = nil,
@@ -3515,6 +3850,7 @@ public struct SageMaker: AWSService {
         logger: Logger = .current        
     ) async throws -> CreateProjectOutput {
         let input = CreateProjectInput(
+            projectConfig: projectConfig, 
             projectDescription: projectDescription, 
             projectName: projectName, 
             serviceCatalogProvisioningDetails: serviceCatalogProvisioningDetails, 
@@ -3719,7 +4055,7 @@ public struct SageMaker: AWSService {
         return try await self.createTrainingJob(input, logger: logger)
     }
 
-    /// Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary .
+    /// Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures. After you create a plan, you can associate it with more target resources by using UpdateTrainingPlan, so that several types of workloads can use one plan's capacity.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary .
     @Sendable
     @inlinable
     public func createTrainingPlan(_ input: CreateTrainingPlanRequest, logger: Logger = .current) async throws -> CreateTrainingPlanResponse {
@@ -3732,7 +4068,7 @@ public struct SageMaker: AWSService {
             logger: logger
         )
     }
-    /// Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary .
+    /// Creates a new training plan in SageMaker to reserve compute capacity. Amazon SageMaker Training Plan is a capability within SageMaker that allows customers to reserve and manage GPU capacity for large-scale AI model training. It provides a way to secure predictable access to computational resources within specific timelines and budgets, without the need to manage underlying infrastructure.   How it works  Plans can be created for specific resources such as SageMaker Training Jobs or SageMaker HyperPod clusters, automatically provisioning resources, setting up infrastructure, executing workloads, and handling infrastructure failures. After you create a plan, you can associate it with more target resources by using UpdateTrainingPlan, so that several types of workloads can use one plan's capacity.  Plan creation workflow    Users search for available plan offerings based on their requirements (e.g., instance type, count, start time, duration) using the  SearchTrainingPlanOfferings  API operation.   They create a plan that best matches their needs using the ID of the plan offering they want to use.    After successful upfront payment, the plan's status becomes Scheduled.    The plan can be used to:   Queue training jobs.   Allocate to an instance group of a SageMaker HyperPod cluster.      When the plan start date arrives, it becomes Active. Based on available reserved capacity:   Training jobs are launched.   Instance groups are provisioned.      Plan composition  A plan can consist of one or more Reserved Capacities, each defined by a specific instance type, quantity, Availability Zone, duration, and start and end times. For more information about Reserved Capacity, see  ReservedCapacitySummary .
     ///
     /// Parameters:
     ///   - spareInstanceCountPerUltraServer: Number of spare instances to reserve per UltraServer for enhanced resiliency. Default is 1.
@@ -3755,6 +4091,56 @@ public struct SageMaker: AWSService {
             trainingPlanOfferingId: trainingPlanOfferingId
         )
         return try await self.createTrainingPlan(input, logger: logger)
+    }
+
+    /// Creates a training session in Amazon SageMaker. A training session provisions compute resources for fine-tuning a foundation model using Low-Rank Adaptation (LoRA). After the session is created, you can submit training operations and sample inference requests through the Amazon SageMaker Training Session Runtime API. The following operations are related to CreateTrainingSession:    DescribeTrainingSession     ListTrainingSessions     StopTrainingSession     DeleteTrainingSession
+    @Sendable
+    @inlinable
+    public func createTrainingSession(_ input: CreateTrainingSessionRequest, logger: Logger = .current) async throws -> CreateTrainingSessionResponse {
+        try await self.client.execute(
+            operation: "CreateTrainingSession", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a training session in Amazon SageMaker. A training session provisions compute resources for fine-tuning a foundation model using Low-Rank Adaptation (LoRA). After the session is created, you can submit training operations and sample inference requests through the Amazon SageMaker Training Session Runtime API. The following operations are related to CreateTrainingSession:    DescribeTrainingSession     ListTrainingSessions     StopTrainingSession     DeleteTrainingSession
+    ///
+    /// Parameters:
+    ///   - loraConfig: The Low-Rank Adaptation (LoRA) configuration for the training session, including the rank and alpha parameters.
+    ///   - modelConfig: The configuration for the base model, including the model ARN and end-user license agreement (EULA) acceptance.
+    ///   - modelPackageGroupArn: The Amazon Resource Name (ARN) of the model package group where checkpoints and fine-tuned model artifacts are published.
+    ///   - outputConfig: The output configuration for the training session, including the S3 location and optional encryption settings.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the IAM role that Amazon SageMaker assumes to access resources on your behalf. The role must have permissions to access the output S3 path and model package group.
+    ///   - tags: An array of key-value pairs to apply to the training session as tags. For more information, see Tagging Amazon Web Services Resources.
+    ///   - trainingSessionName: The name of the training session.
+    ///   - vpcConfig: The Virtual Private Cloud (VPC) configuration for the training session. Specify subnets and security groups to run the training session in your VPC.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createTrainingSession(
+        loraConfig: LoraConfig? = nil,
+        modelConfig: TrainingSessionModelConfig? = nil,
+        modelPackageGroupArn: String? = nil,
+        outputConfig: TrainingSessionOutputConfig? = nil,
+        roleArn: String? = nil,
+        tags: [Tag]? = nil,
+        trainingSessionName: String? = nil,
+        vpcConfig: VpcConfig? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateTrainingSessionResponse {
+        let input = CreateTrainingSessionRequest(
+            loraConfig: loraConfig, 
+            modelConfig: modelConfig, 
+            modelPackageGroupArn: modelPackageGroupArn, 
+            outputConfig: outputConfig, 
+            roleArn: roleArn, 
+            tags: tags, 
+            trainingSessionName: trainingSessionName, 
+            vpcConfig: vpcConfig
+        )
+        return try await self.createTrainingSession(input, logger: logger)
     }
 
     /// Starts a transform job. A transform job uses a trained model to get inferences on a dataset and saves these results to an Amazon S3 location that you specify. To perform batch transformations, you create a transform job and use the data that you have readily available. In the request body, you provide the following:    TransformJobName - Identifies the transform job. The name must be unique within an Amazon Web Services Region in an Amazon Web Services account.    ModelName - Identifies the model to use. ModelName must be the name of an existing Amazon SageMaker model in the same Amazon Web Services Region and Amazon Web Services account. For information on creating a model, see CreateModel.    TransformInput - Describes the dataset to be transformed and the Amazon S3 location where it is stored.    TransformOutput - Identifies the Amazon S3 location where you want Amazon SageMaker to save the results from the transform job.    TransformResources - Identifies the ML compute instances and AMI image versions for the transform job.   For more information about how batch transformation works, see Batch Transform.
@@ -4339,6 +4725,38 @@ public struct SageMaker: AWSService {
         return try await self.deleteAssociation(input, logger: logger)
     }
 
+    /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+    @Sendable
+    @inlinable
+    public func deleteCandidate(_ input: DeleteCandidateRequest, logger: Logger = .current) async throws -> DeleteCandidateResponse {
+        try await self.client.execute(
+            operation: "DeleteCandidate", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a candidate and all of its evaluation metrics from a leaderboard.
+    ///
+    /// Parameters:
+    ///   - candidateId: The ID of the candidate to delete.
+    ///   - leaderboardArn: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteCandidate(
+        candidateId: String? = nil,
+        leaderboardArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteCandidateResponse {
+        let input = DeleteCandidateRequest(
+            candidateId: candidateId, 
+            leaderboardArn: leaderboardArn
+        )
+        return try await self.deleteCandidate(input, logger: logger)
+    }
+
     /// Delete a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
@@ -4366,6 +4784,38 @@ public struct SageMaker: AWSService {
             clusterName: clusterName
         )
         return try await self.deleteCluster(input, logger: logger)
+    }
+
+    /// Deletes an extension from a SageMaker HyperPod cluster. SageMaker HyperPod removes the extension's software from every node in the cluster. While SageMaker HyperPod removes the extension, its status is Deleting. After SageMaker HyperPod removes the extension from all nodes, it no longer appears in ListClusterExtensions, and DescribeClusterExtension returns a ResourceNotFound error. Deleting an extension doesn't delete data that the extension sent to other Amazon Web Services services, such as metrics in Amazon CloudWatch or Amazon Managed Service for Prometheus.
+    @Sendable
+    @inlinable
+    public func deleteClusterExtension(_ input: DeleteClusterExtensionRequest, logger: Logger = .current) async throws -> DeleteClusterExtensionResponse {
+        try await self.client.execute(
+            operation: "DeleteClusterExtension", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an extension from a SageMaker HyperPod cluster. SageMaker HyperPod removes the extension's software from every node in the cluster. While SageMaker HyperPod removes the extension, its status is Deleting. After SageMaker HyperPod removes the extension from all nodes, it no longer appears in ListClusterExtensions, and DescribeClusterExtension returns a ResourceNotFound error. Deleting an extension doesn't delete data that the extension sent to other Amazon Web Services services, such as metrics in Amazon CloudWatch or Amazon Managed Service for Prometheus.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+    ///   - extensionArn: The Amazon Resource Name (ARN) of the extension to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteClusterExtension(
+        clusterArn: String? = nil,
+        extensionArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteClusterExtensionResponse {
+        let input = DeleteClusterExtensionRequest(
+            clusterArn: clusterArn, 
+            extensionArn: extensionArn
+        )
+        return try await self.deleteClusterExtension(input, logger: logger)
     }
 
     /// Deletes the cluster policy of the cluster.
@@ -4722,6 +5172,35 @@ public struct SageMaker: AWSService {
         return try await self.deleteEndpointConfig(input, logger: logger)
     }
 
+    /// Deletes the resource-based policy that is attached to an endpoint. After you delete the policy, other accounts can no longer send requests to the endpoint through an inference router. The endpoint continues to serve requests from your account. If the endpoint doesn't have a policy, the operation succeeds. The change typically takes effect within 30 seconds, and can take up to 5 minutes. To revoke access for one account only, use PutEndpointPolicy to replace the policy with one that doesn't include that account.
+    @Sendable
+    @inlinable
+    public func deleteEndpointPolicy(_ input: DeleteEndpointPolicyRequest, logger: Logger = .current) async throws -> DeleteEndpointPolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteEndpointPolicy", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the resource-based policy that is attached to an endpoint. After you delete the policy, other accounts can no longer send requests to the endpoint through an inference router. The endpoint continues to serve requests from your account. If the endpoint doesn't have a policy, the operation succeeds. The change typically takes effect within 30 seconds, and can take up to 5 minutes. To revoke access for one account only, use PutEndpointPolicy to replace the policy with one that doesn't include that account.
+    ///
+    /// Parameters:
+    ///   - endpointName: The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteEndpointPolicy(
+        endpointName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteEndpointPolicyResponse {
+        let input = DeleteEndpointPolicyRequest(
+            endpointName: endpointName
+        )
+        return try await self.deleteEndpointPolicy(input, logger: logger)
+    }
+
     /// Deletes an SageMaker experiment. All trials associated with the experiment must be deleted first. Use the ListTrials API to get a list of the trials associated with the experiment.
     @Sendable
     @inlinable
@@ -4807,6 +5286,45 @@ public struct SageMaker: AWSService {
             flowDefinitionName: flowDefinitionName
         )
         return try await self.deleteFlowDefinition(input, logger: logger)
+    }
+
+    /// Delete a global inference gateway and its member inference gateways, which are then free to join
+    /// another global inference gateway. Asynchronous: the global inference gateway is DELETING while its
+    /// managed endpoint resources are torn down; poll DescribeGlobalInferenceGateway until it returns
+    /// ResourceNotFound. Does not touch the customer's clusters. Idempotent: a Delete whose Identifier
+    /// matches no global inference gateway succeeds and echoes what the Identifier says (Arn and Id for an
+    /// ARN or Id, Name for a name).
+    @Sendable
+    @inlinable
+    public func deleteGlobalInferenceGateway(_ input: DeleteGlobalInferenceGatewayRequest, logger: Logger = .current) async throws -> DeleteGlobalInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "DeleteGlobalInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Delete a global inference gateway and its member inference gateways, which are then free to join
+    /// another global inference gateway. Asynchronous: the global inference gateway is DELETING while its
+    /// managed endpoint resources are torn down; poll DescribeGlobalInferenceGateway until it returns
+    /// ResourceNotFound. Does not touch the customer's clusters. Idempotent: a Delete whose Identifier
+    /// matches no global inference gateway succeeds and echoes what the Identifier says (Arn and Id for an
+    /// ARN or Id, Name for a name).
+    ///
+    /// Parameters:
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteGlobalInferenceGateway(
+        identifier: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteGlobalInferenceGatewayResponse {
+        let input = DeleteGlobalInferenceGatewayRequest(
+            identifier: identifier
+        )
+        return try await self.deleteGlobalInferenceGateway(input, logger: logger)
     }
 
     /// Delete a hub.
@@ -5091,6 +5609,35 @@ public struct SageMaker: AWSService {
         return try await self.deleteInferenceExperiment(input, logger: logger)
     }
 
+    /// Deletes an inference router. The endpoints and inference components that the router sends requests to aren't deleted. If the router is being created, updated, or deleted, you get a ConflictException.
+    @Sendable
+    @inlinable
+    public func deleteInferenceRouter(_ input: DeleteInferenceRouterInput, logger: Logger = .current) async throws {
+        try await self.client.execute(
+            operation: "DeleteInferenceRouter", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an inference router. The endpoints and inference components that the router sends requests to aren't deleted. If the router is being created, updated, or deleted, you get a ConflictException.
+    ///
+    /// Parameters:
+    ///   - inferenceRouterName: The name of the inference router to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteInferenceRouter(
+        inferenceRouterName: String? = nil,
+        logger: Logger = .current        
+    ) async throws {
+        let input = DeleteInferenceRouterInput(
+            inferenceRouterName: inferenceRouterName
+        )
+        return try await self.deleteInferenceRouter(input, logger: logger)
+    }
+
     /// Deletes a job. This operation is idempotent. If the job is currently running, you must stop it before deleting it by calling StopJob. The following operations are related to DeleteJob:    CreateJob     StopJob     DescribeJob
     @Sendable
     @inlinable
@@ -5121,6 +5668,35 @@ public struct SageMaker: AWSService {
             jobName: jobName
         )
         return try await self.deleteJob(input, logger: logger)
+    }
+
+    /// Deletes a leaderboard and its tags. You can't delete a leaderboard that has candidates. Delete its candidates first with DeleteCandidate. If the leaderboard still has candidates, DeleteLeaderboard returns a ConflictException error.
+    @Sendable
+    @inlinable
+    public func deleteLeaderboard(_ input: DeleteLeaderboardRequest, logger: Logger = .current) async throws -> DeleteLeaderboardResponse {
+        try await self.client.execute(
+            operation: "DeleteLeaderboard", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a leaderboard and its tags. You can't delete a leaderboard that has candidates. Delete its candidates first with DeleteCandidate. If the leaderboard still has candidates, DeleteLeaderboard returns a ConflictException error.
+    ///
+    /// Parameters:
+    ///   - arn: The Amazon Resource Name (ARN) of the leaderboard to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteLeaderboard(
+        arn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteLeaderboardResponse {
+        let input = DeleteLeaderboardRequest(
+            arn: arn
+        )
+        return try await self.deleteLeaderboard(input, logger: logger)
     }
 
     /// Deletes an MLflow App.
@@ -5295,6 +5871,35 @@ public struct SageMaker: AWSService {
             jobDefinitionName: jobDefinitionName
         )
         return try await self.deleteModelExplainabilityJobDefinition(input, logger: logger)
+    }
+
+    /// Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to Deleting, and SageMaker AI removes the configuration when deletion completes. The response is empty.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func deleteModelMonitorConfig(_ input: DeleteModelMonitorConfigRequest, logger: Logger = .current) async throws -> DeleteModelMonitorConfigResponse {
+        try await self.client.execute(
+            operation: "DeleteModelMonitorConfig", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to Deleting, and SageMaker AI removes the configuration when deletion completes. The response is empty.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteModelMonitorConfig(
+        modelMonitorConfigNameOrArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteModelMonitorConfigResponse {
+        let input = DeleteModelMonitorConfigRequest(
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn
+        )
+        return try await self.deleteModelMonitorConfig(input, logger: logger)
     }
 
     /// Deletes a model package. A model package is used to create SageMaker models or list on Amazon Web Services Marketplace. Buyers can subscribe to model packages listed on Amazon Web Services Marketplace to create models in SageMaker.
@@ -5771,6 +6376,35 @@ public struct SageMaker: AWSService {
             trainingJobName: trainingJobName
         )
         return try await self.deleteTrainingJob(input, logger: logger)
+    }
+
+    /// Deletes a training session. You must stop a running session before deleting it. Use the StopTrainingSession operation to stop the session first. The following operations are related to DeleteTrainingSession:    CreateTrainingSession     DescribeTrainingSession     StopTrainingSession
+    @Sendable
+    @inlinable
+    public func deleteTrainingSession(_ input: DeleteTrainingSessionRequest, logger: Logger = .current) async throws -> DeleteTrainingSessionResponse {
+        try await self.client.execute(
+            operation: "DeleteTrainingSession", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a training session. You must stop a running session before deleting it. Use the StopTrainingSession operation to stop the session first. The following operations are related to DeleteTrainingSession:    CreateTrainingSession     DescribeTrainingSession     StopTrainingSession
+    ///
+    /// Parameters:
+    ///   - trainingSessionName: The name of the training session to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteTrainingSession(
+        trainingSessionName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DeleteTrainingSessionResponse {
+        let input = DeleteTrainingSessionRequest(
+            trainingSessionName: trainingSessionName
+        )
+        return try await self.deleteTrainingSession(input, logger: logger)
     }
 
     /// Deletes the specified trial. All trial components that make up the trial must be deleted first. Use the DescribeTrialComponent API to get the list of trial components.
@@ -6255,6 +6889,35 @@ public struct SageMaker: AWSService {
         return try await self.describeAutoMLJobV2(input, logger: logger)
     }
 
+    /// Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, and start and end times.
+    @Sendable
+    @inlinable
+    public func describeCapacityReservation(_ input: DescribeCapacityReservationRequest, logger: Logger = .current) async throws -> DescribeCapacityReservationResponse {
+        try await self.client.execute(
+            operation: "DescribeCapacityReservation", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns details about a SageMaker Capacity Reservation, such as its instance type, instance count, Availability Zone, and start and end times.
+    ///
+    /// Parameters:
+    ///   - smCapacityReservationArn: The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeCapacityReservation(
+        smCapacityReservationArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeCapacityReservationResponse {
+        let input = DescribeCapacityReservationRequest(
+            smCapacityReservationArn: smCapacityReservationArn
+        )
+        return try await self.describeCapacityReservation(input, logger: logger)
+    }
+
     /// Retrieves information of a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
@@ -6316,6 +6979,38 @@ public struct SageMaker: AWSService {
         return try await self.describeClusterEvent(input, logger: logger)
     }
 
+    /// Retrieves information about an extension installed on a SageMaker HyperPod cluster. The information includes the extension's version, configuration, and status, and a summary of how many cluster nodes are running the current version and configuration of the extension. If the extension has problems on some nodes, the response also lists the problems and how many nodes each one affects.
+    @Sendable
+    @inlinable
+    public func describeClusterExtension(_ input: DescribeClusterExtensionRequest, logger: Logger = .current) async throws -> DescribeClusterExtensionResponse {
+        try await self.client.execute(
+            operation: "DescribeClusterExtension", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves information about an extension installed on a SageMaker HyperPod cluster. The information includes the extension's version, configuration, and status, and a summary of how many cluster nodes are running the current version and configuration of the extension. If the extension has problems on some nodes, the response also lists the problems and how many nodes each one affects.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+    ///   - extensionArn: The Amazon Resource Name (ARN) of the extension to describe. CreateClusterExtension returns this ARN, and ListClusterExtensions lists it. If you delete an extension and create it again, the new extension has a new ARN.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeClusterExtension(
+        clusterArn: String? = nil,
+        extensionArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeClusterExtensionResponse {
+        let input = DescribeClusterExtensionRequest(
+            clusterArn: clusterArn, 
+            extensionArn: extensionArn
+        )
+        return try await self.describeClusterExtension(input, logger: logger)
+    }
+
     /// Retrieves information of a node (also called a instance interchangeably) of a SageMaker HyperPod cluster.
     @Sendable
     @inlinable
@@ -6349,6 +7044,38 @@ public struct SageMaker: AWSService {
             nodeLogicalId: nodeLogicalId
         )
         return try await self.describeClusterNode(input, logger: logger)
+    }
+
+    /// Retrieves detailed information about a specific operation for a given HyperPod cluster, such as a scaling operation or a deep health check. Use the OperationId returned by the ListClusterOperations operation to identify the operation to describe.
+    @Sendable
+    @inlinable
+    public func describeClusterOperation(_ input: DescribeClusterOperationRequest, logger: Logger = .current) async throws -> DescribeClusterOperationResponse {
+        try await self.client.execute(
+            operation: "DescribeClusterOperation", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves detailed information about a specific operation for a given HyperPod cluster, such as a scaling operation or a deep health check. Use the OperationId returned by the ListClusterOperations operation to identify the operation to describe.
+    ///
+    /// Parameters:
+    ///   - clusterName: The name or Amazon Resource Name (ARN) of the HyperPod cluster associated with the operation.
+    ///   - operationId: The unique identifier (UUID) of the operation to describe. This ID can be obtained from the ListClusterOperations operation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeClusterOperation(
+        clusterName: String? = nil,
+        operationId: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeClusterOperationResponse {
+        let input = DescribeClusterOperationRequest(
+            clusterName: clusterName, 
+            operationId: operationId
+        )
+        return try await self.describeClusterOperation(input, logger: logger)
     }
 
     /// Description of the cluster policy. This policy is used for task prioritization and fair-share allocation. This helps prioritize critical workloads and distributes idle compute across entities.
@@ -6868,6 +7595,35 @@ public struct SageMaker: AWSService {
         return try await self.describeFlowDefinition(input, logger: logger)
     }
 
+    /// Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. To list the in-cluster inference gateways of the global inference gateway, use ListInferenceGateways. To read the tags of the global inference gateway, use ListTags.
+    @Sendable
+    @inlinable
+    public func describeGlobalInferenceGateway(_ input: DescribeGlobalInferenceGatewayRequest, logger: Logger = .current) async throws -> DescribeGlobalInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "DescribeGlobalInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves information about a global inference gateway, including its status, endpoints, and routing configuration. To list the in-cluster inference gateways of the global inference gateway, use ListInferenceGateways. To read the tags of the global inference gateway, use ListTags.
+    ///
+    /// Parameters:
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeGlobalInferenceGateway(
+        identifier: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeGlobalInferenceGatewayResponse {
+        let input = DescribeGlobalInferenceGatewayRequest(
+            identifier: identifier
+        )
+        return try await self.describeGlobalInferenceGateway(input, logger: logger)
+    }
+
     /// Describes a hub.
     @Sendable
     @inlinable
@@ -7142,6 +7898,35 @@ public struct SageMaker: AWSService {
             jobName: jobName
         )
         return try await self.describeInferenceRecommendationsJob(input, logger: logger)
+    }
+
+    /// Returns information about an inference router, including the routing status of each destination. SageMaker AI checks each destination with your permissions when you call this operation, so callers with different permissions can see a different RoutingStatus. To get the router's tags, use ListTags.
+    @Sendable
+    @inlinable
+    public func describeInferenceRouter(_ input: DescribeInferenceRouterInput, logger: Logger = .current) async throws -> DescribeInferenceRouterOutput {
+        try await self.client.execute(
+            operation: "DescribeInferenceRouter", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an inference router, including the routing status of each destination. SageMaker AI checks each destination with your permissions when you call this operation, so callers with different permissions can see a different RoutingStatus. To get the router's tags, use ListTags.
+    ///
+    /// Parameters:
+    ///   - inferenceRouterName: The name of the inference router to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeInferenceRouter(
+        inferenceRouterName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeInferenceRouterOutput {
+        let input = DescribeInferenceRouterInput(
+            inferenceRouterName: inferenceRouterName
+        )
+        return try await self.describeInferenceRouter(input, logger: logger)
     }
 
     /// Returns detailed information about a job, including its current status, secondary status, configuration, and timestamps. Use SecondaryStatus for granular progress tracking and SecondaryStatusTransitions to see the full history of status changes with timestamps. The following operations are related to DescribeJob:    CreateJob     ListJobs     StopJob     DeleteJob
@@ -7730,16 +8515,19 @@ public struct SageMaker: AWSService {
     ///
     /// Parameters:
     ///   - pipelineName: The name or Amazon Resource Name (ARN) of the pipeline to describe.
-    ///   - pipelineVersionId: The ID of the pipeline version to describe.
+    ///   - pipelineVersionAlias: The alias of the pipeline version to describe. You can't specify this with PipelineVersionId. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error. If you specify neither, SageMaker describes the latest version of the pipeline.
+    ///   - pipelineVersionId: The ID of the pipeline version to describe. You can't specify this with PipelineVersionAlias.
     ///   - logger: Logger use during operation
     @inlinable
     public func describePipeline(
         pipelineName: String? = nil,
+        pipelineVersionAlias: String? = nil,
         pipelineVersionId: Int64? = nil,
         logger: Logger = .current        
     ) async throws -> DescribePipelineResponse {
         let input = DescribePipelineRequest(
             pipelineName: pipelineName, 
+            pipelineVersionAlias: pipelineVersionAlias, 
             pipelineVersionId: pipelineVersionId
         )
         return try await self.describePipeline(input, logger: logger)
@@ -7888,6 +8676,41 @@ public struct SageMaker: AWSService {
             reservedCapacityArn: reservedCapacityArn
         )
         return try await self.describeReservedCapacity(input, logger: logger)
+    }
+
+    /// Returns the resources in your account that are associated with a SageMaker Capacity Reservation and the status of each association. Resources include SageMaker AI HyperPod clusters and SageMaker AI endpoints.
+    @Sendable
+    @inlinable
+    public func describeResourceAssociations(_ input: DescribeResourceAssociationsRequest, logger: Logger = .current) async throws -> DescribeResourceAssociationsResponse {
+        try await self.client.execute(
+            operation: "DescribeResourceAssociations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the resources in your account that are associated with a SageMaker Capacity Reservation and the status of each association. Resources include SageMaker AI HyperPod clusters and SageMaker AI endpoints.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - nextToken: If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+    ///   - smCapacityReservationArn: The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeResourceAssociations(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        smCapacityReservationArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeResourceAssociationsResponse {
+        let input = DescribeResourceAssociationsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            smCapacityReservationArn: smCapacityReservationArn
+        )
+        return try await self.describeResourceAssociations(input, logger: logger)
     }
 
     /// Describes the space.
@@ -8071,6 +8894,35 @@ public struct SageMaker: AWSService {
             trainingPlanArn: trainingPlanArn
         )
         return try await self.describeTrainingPlanExtensionHistory(input, logger: logger)
+    }
+
+    /// Retrieves detailed information about a training session, including its current status, model configuration, Low-Rank Adaptation (LoRA) parameters, and timestamps. The following operations are related to DescribeTrainingSession:    CreateTrainingSession     ListTrainingSessions     StopTrainingSession     DeleteTrainingSession
+    @Sendable
+    @inlinable
+    public func describeTrainingSession(_ input: DescribeTrainingSessionRequest, logger: Logger = .current) async throws -> DescribeTrainingSessionResponse {
+        try await self.client.execute(
+            operation: "DescribeTrainingSession", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves detailed information about a training session, including its current status, model configuration, Low-Rank Adaptation (LoRA) parameters, and timestamps. The following operations are related to DescribeTrainingSession:    CreateTrainingSession     ListTrainingSessions     StopTrainingSession     DeleteTrainingSession
+    ///
+    /// Parameters:
+    ///   - trainingSessionName: The name of the training session to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeTrainingSession(
+        trainingSessionName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> DescribeTrainingSessionResponse {
+        let input = DescribeTrainingSessionRequest(
+            trainingSessionName: trainingSessionName
+        )
+        return try await self.describeTrainingSession(input, logger: logger)
     }
 
     /// Returns information about a transform job.
@@ -8372,6 +9224,73 @@ public struct SageMaker: AWSService {
         return try await self.extendTrainingPlan(input, logger: logger)
     }
 
+    /// Returns information about a candidate on a leaderboard, including all of its evaluation metrics.
+    @Sendable
+    @inlinable
+    public func getCandidate(_ input: GetCandidateRequest, logger: Logger = .current) async throws -> GetCandidateResponse {
+        try await self.client.execute(
+            operation: "GetCandidate", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a candidate on a leaderboard, including all of its evaluation metrics.
+    ///
+    /// Parameters:
+    ///   - candidateId: The ID of the candidate.
+    ///   - leaderboardArn: The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCandidate(
+        candidateId: String? = nil,
+        leaderboardArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetCandidateResponse {
+        let input = GetCandidateRequest(
+            candidateId: candidateId, 
+            leaderboardArn: leaderboardArn
+        )
+        return try await self.getCandidate(input, logger: logger)
+    }
+
+    /// Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them. SageMaker AI refreshes the usage counts periodically. The LastRefreshTime value shows when the counts were last refreshed.
+    @Sendable
+    @inlinable
+    public func getCapacityReservationUsage(_ input: GetCapacityReservationUsageRequest, logger: Logger = .current) async throws -> GetCapacityReservationUsageResponse {
+        try await self.client.execute(
+            operation: "GetCapacityReservationUsage", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the number of instances in use from a SageMaker Capacity Reservation, for each account that uses them. SageMaker AI refreshes the usage counts periodically. The LastRefreshTime value shows when the counts were last refreshed.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - nextToken: If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+    ///   - smCapacityReservationArn: The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCapacityReservationUsage(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        smCapacityReservationArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetCapacityReservationUsageResponse {
+        let input = GetCapacityReservationUsageRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            smCapacityReservationArn: smCapacityReservationArn
+        )
+        return try await self.getCapacityReservationUsage(input, logger: logger)
+    }
+
     /// Describes a fleet.
     @Sendable
     @inlinable
@@ -8401,6 +9320,64 @@ public struct SageMaker: AWSService {
         return try await self.getDeviceFleetReport(input, logger: logger)
     }
 
+    /// Returns the resource-based policy that is attached to an endpoint. If the endpoint doesn't have a policy, you get a ValidationException.
+    @Sendable
+    @inlinable
+    public func getEndpointPolicy(_ input: GetEndpointPolicyRequest, logger: Logger = .current) async throws -> GetEndpointPolicyResponse {
+        try await self.client.execute(
+            operation: "GetEndpointPolicy", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the resource-based policy that is attached to an endpoint. If the endpoint doesn't have a policy, you get a ValidationException.
+    ///
+    /// Parameters:
+    ///   - endpointName: The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getEndpointPolicy(
+        endpointName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetEndpointPolicyResponse {
+        let input = GetEndpointPolicyRequest(
+            endpointName: endpointName
+        )
+        return try await self.getEndpointPolicy(input, logger: logger)
+    }
+
+    /// Returns information about a leaderboard.
+    @Sendable
+    @inlinable
+    public func getLeaderboard(_ input: GetLeaderboardRequest, logger: Logger = .current) async throws -> GetLeaderboardResponse {
+        try await self.client.execute(
+            operation: "GetLeaderboard", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a leaderboard.
+    ///
+    /// Parameters:
+    ///   - arn: The Amazon Resource Name (ARN) of the leaderboard.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getLeaderboard(
+        arn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetLeaderboardResponse {
+        let input = GetLeaderboardRequest(
+            arn: arn
+        )
+        return try await self.getLeaderboard(input, logger: logger)
+    }
+
     /// The resource policy for the lineage group.
     @Sendable
     @inlinable
@@ -8428,6 +9405,67 @@ public struct SageMaker: AWSService {
             lineageGroupName: lineageGroupName
         )
         return try await self.getLineageGroupPolicy(input, logger: logger)
+    }
+
+    /// Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func getModelMonitorConfig(_ input: GetModelMonitorConfigRequest, logger: Logger = .current) async throws -> GetModelMonitorConfigResponse {
+        try await self.client.execute(
+            operation: "GetModelMonitorConfig", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getModelMonitorConfig(
+        modelMonitorConfigNameOrArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetModelMonitorConfigResponse {
+        let input = GetModelMonitorConfigRequest(
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn
+        )
+        return try await self.getModelMonitorConfig(input, logger: logger)
+    }
+
+    /// Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func getModelMonitorExecution(_ input: GetModelMonitorExecutionRequest, logger: Logger = .current) async throws -> GetModelMonitorExecutionResponse {
+        try await self.client.execute(
+            operation: "GetModelMonitorExecution", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - scheduledAt: The date and time that the execution was scheduled to run.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getModelMonitorExecution(
+        modelMonitorConfigNameOrArn: String? = nil,
+        scheduledAt: Date? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetModelMonitorExecutionResponse {
+        let input = GetModelMonitorExecutionRequest(
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn, 
+            scheduledAt: scheduledAt
+        )
+        return try await self.getModelMonitorExecution(input, logger: logger)
     }
 
     /// Gets a resource policy that manages access for a model group. For information about resource policies, see Identity-based policies and resource-based policies in the Amazon Web Services Identity and Access Management User Guide..
@@ -9157,6 +10195,53 @@ public struct SageMaker: AWSService {
         return try await self.listAutoMLJobs(input, logger: logger)
     }
 
+    /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric. For each evaluation criterion, ListCandidates returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use GetCandidate. Changes that you make with AddCandidate or DeleteCandidate can take a short time to appear in ListCandidates results.
+    @Sendable
+    @inlinable
+    public func listCandidates(_ input: ListCandidatesRequest, logger: Logger = .current) async throws -> ListCandidatesResponse {
+        try await self.client.execute(
+            operation: "ListCandidates", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric. For each evaluation criterion, ListCandidates returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use GetCandidate. Changes that you make with AddCandidate or DeleteCandidate can take a short time to appear in ListCandidates results.
+    ///
+    /// Parameters:
+    ///   - filters: Filters that return only the candidates that match all of the filter values that you specify.
+    ///   - leaderboardArn: The Amazon Resource Name (ARN) of the leaderboard.
+    ///   - maxResults: The maximum number of candidates to return in the response. The default is 20.
+    ///   - nextToken: If the result of the previous ListCandidates request was truncated, the response includes a NextToken. To retrieve the next set of candidates, use the token in the next request. Use the same Filters, SortBy, SortMetric, and SortOrder as in the previous request. Otherwise, ListCandidates returns a ValidationException error.
+    ///   - sortBy: The field to sort the candidates by. If you specify METRIC, you must also specify SortMetric. If you don't specify SortBy, the candidates are sorted by CandidateId.
+    ///   - sortMetric: The metric to sort the candidates by. Required when SortBy is METRIC. The response includes only the candidates whose most recent evaluation run reports this metric.
+    ///   - sortOrder: The sort order. The default is DESCENDING.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCandidates(
+        filters: LeaderboardCandidateFilters? = nil,
+        leaderboardArn: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sortBy: LeaderboardSortBy? = nil,
+        sortMetric: LeaderboardSortMetric? = nil,
+        sortOrder: LeaderboardSortOrder? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListCandidatesResponse {
+        let input = ListCandidatesRequest(
+            filters: filters, 
+            leaderboardArn: leaderboardArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sortBy: sortBy, 
+            sortMetric: sortMetric, 
+            sortOrder: sortOrder
+        )
+        return try await self.listCandidates(input, logger: logger)
+    }
+
     /// List the candidates created for the job.
     @Sendable
     @inlinable
@@ -9204,6 +10289,41 @@ public struct SageMaker: AWSService {
         return try await self.listCandidatesForAutoMLJob(input, logger: logger)
     }
 
+    /// Lists the SageMaker Capacity Reservations in your account. An empty list is a valid response.
+    @Sendable
+    @inlinable
+    public func listCapacityReservations(_ input: ListCapacityReservationsRequest, logger: Logger = .current) async throws -> ListCapacityReservationsResponse {
+        try await self.client.execute(
+            operation: "ListCapacityReservations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the SageMaker Capacity Reservations in your account. An empty list is a valid response.
+    ///
+    /// Parameters:
+    ///   - filters: A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response includes all reservations in your account.
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - nextToken: If the previous response was truncated, the response includes a NextToken value. To retrieve the next set of results, use that token in your next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCapacityReservations(
+        filters: [CapacityReservationFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListCapacityReservationsResponse {
+        let input = ListCapacityReservationsRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listCapacityReservations(input, logger: logger)
+    }
+
     /// Retrieves a list of event summaries for a specified HyperPod cluster. The operation supports filtering, sorting, and pagination of results. This functionality is only supported when the NodeProvisioningMode is set to Continuous.
     @Sendable
     @inlinable
@@ -9227,6 +10347,7 @@ public struct SageMaker: AWSService {
     ///   - maxResults: The maximum number of events to return in the response. Valid range is 1 to 100.
     ///   - nextToken: A token to retrieve the next set of results. This token is obtained from the output of a previous ListClusterEvents call.
     ///   - nodeId: The EC2 instance ID to filter events. If specified, only events related to this instance are returned.
+    ///   - operationId: The unique identifier (UUID) of a cluster operation for which to filter events. If specified, only events associated with this operation are returned. This ID can be obtained from the ListClusterOperations operation.
     ///   - resourceType: The type of resource for which to filter events. Valid values are Cluster, InstanceGroup, or Instance.
     ///   - sortBy: The field to use for sorting the event list. Currently, the only supported value is EventTime.
     ///   - sortOrder: The order in which to sort the results. Valid values are Ascending or Descending (the default is Descending).
@@ -9240,6 +10361,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         nodeId: String? = nil,
+        operationId: String? = nil,
         resourceType: ClusterEventResourceType? = nil,
         sortBy: EventSortBy? = nil,
         sortOrder: SortOrder? = nil,
@@ -9253,11 +10375,88 @@ public struct SageMaker: AWSService {
             maxResults: maxResults, 
             nextToken: nextToken, 
             nodeId: nodeId, 
+            operationId: operationId, 
             resourceType: resourceType, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
         return try await self.listClusterEvents(input, logger: logger)
+    }
+
+    /// Lists the versions of an extension that you can install on a SageMaker HyperPod cluster, from the highest version to the lowest. Use a version from this list as the ExtensionVersion in CreateClusterExtension or UpdateClusterExtension. The list contains only versions that you can install. Versions that SageMaker HyperPod no longer offers for new installations don't appear. If SageMaker HyperPod doesn't offer an extension with the name that you specify, the response contains an empty list.
+    @Sendable
+    @inlinable
+    public func listClusterExtensionVersions(_ input: ListClusterExtensionVersionsRequest, logger: Logger = .current) async throws -> ListClusterExtensionVersionsResponse {
+        try await self.client.execute(
+            operation: "ListClusterExtensionVersions", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the versions of an extension that you can install on a SageMaker HyperPod cluster, from the highest version to the lowest. Use a version from this list as the ExtensionVersion in CreateClusterExtension or UpdateClusterExtension. The list contains only versions that you can install. Versions that SageMaker HyperPod no longer offers for new installations don't appear. If SageMaker HyperPod doesn't offer an extension with the name that you specify, the response contains an empty list.
+    ///
+    /// Parameters:
+    ///   - extensionName: The name of the extension whose versions you want to list, for example sagemaker-observability.
+    ///   - maxResults: The maximum number of versions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 versions.
+    ///   - nextToken: If the result of the previous ListClusterExtensionVersions request was truncated, the response includes a NextToken. To retrieve the next set of versions, use the token in the next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listClusterExtensionVersions(
+        extensionName: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListClusterExtensionVersionsResponse {
+        let input = ListClusterExtensionVersionsRequest(
+            extensionName: extensionName, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listClusterExtensionVersions(input, logger: logger)
+    }
+
+    /// Lists the extensions installed on a SageMaker HyperPod cluster.
+    @Sendable
+    @inlinable
+    public func listClusterExtensions(_ input: ListClusterExtensionsRequest, logger: Logger = .current) async throws -> ListClusterExtensionsResponse {
+        try await self.client.execute(
+            operation: "ListClusterExtensions", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the extensions installed on a SageMaker HyperPod cluster.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster whose extensions you want to list.
+    ///   - creationTimeAfter: A filter that returns extensions created at or after the specified time. Timestamps are formatted according to the ISO 8601 standard.
+    ///   - creationTimeBefore: A filter that returns extensions created at or before the specified time. The acceptable formats are the same as the timestamp formats for CreationTimeAfter.
+    ///   - maxResults: The maximum number of extensions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 extensions.
+    ///   - nextToken: If the result of the previous ListClusterExtensions request was truncated, the response includes a NextToken. To retrieve the next set of extensions, use the token in the next request. When you use the CreationTimeAfter or CreationTimeBefore filters, a response can contain fewer extensions than MaxResults, or none, and still include a NextToken. Continue until the response doesn't include a NextToken.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listClusterExtensions(
+        clusterArn: String? = nil,
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListClusterExtensionsResponse {
+        let input = ListClusterExtensionsRequest(
+            clusterArn: clusterArn, 
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listClusterExtensions(input, logger: logger)
     }
 
     /// Retrieves the list of instances (also called nodes interchangeably) in a SageMaker HyperPod cluster.
@@ -9311,6 +10510,59 @@ public struct SageMaker: AWSService {
             sortOrder: sortOrder
         )
         return try await self.listClusterNodes(input, logger: logger)
+    }
+
+    /// Retrieves a list of operation summaries for a specified HyperPod cluster, such as scaling operations and deep health checks. The operation supports filtering, sorting, and pagination of results.
+    @Sendable
+    @inlinable
+    public func listClusterOperations(_ input: ListClusterOperationsRequest, logger: Logger = .current) async throws -> ListClusterOperationsResponse {
+        try await self.client.execute(
+            operation: "ListClusterOperations", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a list of operation summaries for a specified HyperPod cluster, such as scaling operations and deep health checks. The operation supports filtering, sorting, and pagination of results.
+    ///
+    /// Parameters:
+    ///   - clusterName: The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list operations.
+    ///   - creationTimeAfter: The start of the time range for filtering operations. Only operations created after this time are included in the results.
+    ///   - creationTimeBefore: The end of the time range for filtering operations. Only operations created before this time are included in the results.
+    ///   - maxResults: The maximum number of operations to return in the response. Valid range is 1 to 100.
+    ///   - nextToken: A token to retrieve the next set of results. This token is obtained from the output of a previous ListClusterOperations call.
+    ///   - sortBy: The field to use for sorting the operation list. Currently, the only supported value is CreationTime.
+    ///   - sortOrder: The order in which to sort the results. Valid values are Ascending or Descending (the default is Descending).
+    ///   - status: The operation status to filter by. If specified, only operations with this status are returned. Valid values are InProgress, Superseded, or Done.
+    ///   - type: The operation type to filter by. If specified, only operations of this type are returned. Valid values are Scaling or DeepHealthCheck.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listClusterOperations(
+        clusterName: String? = nil,
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sortBy: ClusterOperationSortBy? = nil,
+        sortOrder: SortOrder? = nil,
+        status: ClusterOperationStatus? = nil,
+        type: ClusterOperationType? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListClusterOperationsResponse {
+        let input = ListClusterOperationsRequest(
+            clusterName: clusterName, 
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder, 
+            status: status, 
+            type: type
+        )
+        return try await self.listClusterOperations(input, logger: logger)
     }
 
     /// List the cluster policy configurations.
@@ -10160,6 +11412,41 @@ public struct SageMaker: AWSService {
         return try await self.listFlowDefinitions(input, logger: logger)
     }
 
+    /// Lists summaries of the global inference gateways in your account. You can filter the results by status.
+    @Sendable
+    @inlinable
+    public func listGlobalInferenceGateways(_ input: ListGlobalInferenceGatewaysRequest, logger: Logger = .current) async throws -> ListGlobalInferenceGatewaysResponse {
+        try await self.client.execute(
+            operation: "ListGlobalInferenceGateways", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists summaries of the global inference gateways in your account. You can filter the results by status.
+    ///
+    /// Parameters:
+    ///   - filters: The filters to apply to the results. You can filter by `Status`. Multiple filters are combined
+    ///   - maxResults: The maximum number of global inference gateways to return in the response.
+    ///   - nextToken: If the result of the previous ListGlobalInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of global inference gateways, use the token in the next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listGlobalInferenceGateways(
+        filters: [GlobalInferenceGatewayFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListGlobalInferenceGatewaysResponse {
+        let input = ListGlobalInferenceGatewaysRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listGlobalInferenceGateways(input, logger: logger)
+    }
+
     /// List hub content versions.
     @Sendable
     @inlinable
@@ -10652,6 +11939,50 @@ public struct SageMaker: AWSService {
         return try await self.listInferenceExperiments(input, logger: logger)
     }
 
+    /// Lists the in-cluster inference gateways in a global inference gateway, in the order that they were
+    /// added. Each summary includes the status of the in-cluster inference gateway and, if the status is
+    /// `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway` doesn't return the in-cluster
+    /// inference gateways; use this operation to list them.
+    @Sendable
+    @inlinable
+    public func listInferenceGateways(_ input: ListInferenceGatewaysRequest, logger: Logger = .current) async throws -> ListInferenceGatewaysResponse {
+        try await self.client.execute(
+            operation: "ListInferenceGateways", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the in-cluster inference gateways in a global inference gateway, in the order that they were
+    /// added. Each summary includes the status of the in-cluster inference gateway and, if the status is
+    /// `FAILED`, the reason for the failure. `DescribeGlobalInferenceGateway` doesn't return the in-cluster
+    /// inference gateways; use this operation to list them.
+    ///
+    /// Parameters:
+    ///   - filters: The filters to apply to the results. You can filter by `Status` and `ClusterArn`. Multiple
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+    ///   - maxResults: The maximum number of in-cluster inference gateways to return in the response.
+    ///   - nextToken: If the result of the previous ListInferenceGateways request was truncated, the response includes a NextToken. To retrieve the next set of in-cluster inference gateways, use the token in the next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInferenceGateways(
+        filters: [GlobalInferenceGatewayMemberFilter]? = nil,
+        identifier: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListInferenceGatewaysResponse {
+        let input = ListInferenceGatewaysRequest(
+            filters: filters, 
+            identifier: identifier, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listInferenceGateways(input, logger: logger)
+    }
+
     /// Returns a list of the subtasks for an Inference Recommender job. The supported subtasks are benchmarks, which evaluate the performance of your model on different instance types.
     @Sendable
     @inlinable
@@ -10753,6 +12084,38 @@ public struct SageMaker: AWSService {
             statusEquals: statusEquals
         )
         return try await self.listInferenceRecommendationsJobs(input, logger: logger)
+    }
+
+    /// Lists the inference routers in your account in the current Amazon Web Services Region. A router that you just created might not appear in the list right away.
+    @Sendable
+    @inlinable
+    public func listInferenceRouters(_ input: ListInferenceRoutersInput, logger: Logger = .current) async throws -> ListInferenceRoutersOutput {
+        try await self.client.execute(
+            operation: "ListInferenceRouters", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the inference routers in your account in the current Amazon Web Services Region. A router that you just created might not appear in the list right away.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of inference routers to return in the response.
+    ///   - nextToken: If the previous response was truncated, you receive this token. To get the next set of inference routers, use it in your next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listInferenceRouters(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListInferenceRoutersOutput {
+        let input = ListInferenceRoutersInput(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listInferenceRouters(input, logger: logger)
     }
 
     /// Lists available configuration schema versions for a specified job category. Use the schema versions with DescribeJobSchemaVersion to retrieve the full schema document. The following operations are related to ListJobSchemaVersions:    DescribeJobSchemaVersion     CreateJob
@@ -10953,6 +12316,38 @@ public struct SageMaker: AWSService {
             workteamArn: workteamArn
         )
         return try await self.listLabelingJobsForWorkteam(input, logger: logger)
+    }
+
+    /// Lists the leaderboards in the caller's account and Region.
+    @Sendable
+    @inlinable
+    public func listLeaderboards(_ input: ListLeaderboardsRequest, logger: Logger = .current) async throws -> ListLeaderboardsResponse {
+        try await self.client.execute(
+            operation: "ListLeaderboards", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the leaderboards in the caller's account and Region.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of leaderboards to return in the response. The default is 20.
+    ///   - nextToken: If the result of the previous ListLeaderboards request was truncated, the response includes a NextToken. To retrieve the next set of leaderboards, use the token in the next request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listLeaderboards(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListLeaderboardsResponse {
+        let input = ListLeaderboardsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listLeaderboards(input, logger: logger)
     }
 
     /// A list of lineage groups shared with your Amazon Web Services account. For more information, see  Cross-Account Lineage Tracking  in the Amazon SageMaker Developer Guide.
@@ -11394,6 +12789,88 @@ public struct SageMaker: AWSService {
             searchExpression: searchExpression
         )
         return try await self.listModelMetadata(input, logger: logger)
+    }
+
+    /// Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use NextToken. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func listModelMonitorConfigs(_ input: ListModelMonitorConfigsRequest, logger: Logger = .current) async throws -> ListModelMonitorConfigsResponse {
+        try await self.client.execute(
+            operation: "ListModelMonitorConfigs", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use NextToken. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in the response.
+    ///   - nextToken: If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+    ///   - targetName: The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on TargetType.
+    ///   - targetType: The type of the target whose model monitor configurations you want to list.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listModelMonitorConfigs(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        targetName: String? = nil,
+        targetType: ModelMonitorTargetType? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListModelMonitorConfigsResponse {
+        let input = ListModelMonitorConfigsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            targetName: targetName, 
+            targetType: targetType
+        )
+        return try await self.listModelMonitorConfigs(input, logger: logger)
+    }
+
+    /// Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use NextToken.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func listModelMonitorExecutions(_ input: ListModelMonitorExecutionsRequest, logger: Logger = .current) async throws -> ListModelMonitorExecutionsResponse {
+        try await self.client.execute(
+            operation: "ListModelMonitorExecutions", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use NextToken.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in the response.
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - nextToken: If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.
+    ///   - scheduledAfter: A filter that returns only executions that were scheduled to run after the specified time.
+    ///   - scheduledBefore: A filter that returns only executions that were scheduled to run before the specified time.
+    ///   - statusEquals: A filter that returns only executions with the specified status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listModelMonitorExecutions(
+        maxResults: Int? = nil,
+        modelMonitorConfigNameOrArn: String? = nil,
+        nextToken: String? = nil,
+        scheduledAfter: Date? = nil,
+        scheduledBefore: Date? = nil,
+        statusEquals: ModelMonitorExecutionStatus? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListModelMonitorExecutionsResponse {
+        let input = ListModelMonitorExecutionsRequest(
+            maxResults: maxResults, 
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn, 
+            nextToken: nextToken, 
+            scheduledAfter: scheduledAfter, 
+            scheduledBefore: scheduledBefore, 
+            statusEquals: statusEquals
+        )
+        return try await self.listModelMonitorExecutions(input, logger: logger)
     }
 
     /// Gets a list of the model groups in your Amazon Web Services account.
@@ -12091,6 +13568,7 @@ public struct SageMaker: AWSService {
     ///   - maxResults: The maximum number of pipeline executions to return in the response.
     ///   - nextToken: If the result of the previous ListPipelineExecutions request was truncated, the response includes a NextToken. To retrieve the next set of pipeline executions, use the token in the next request.
     ///   - pipelineName: The name or Amazon Resource Name (ARN) of the pipeline.
+    ///   - pipelineVersionAlias: The alias of a pipeline version. The response includes only the executions of the version that has this alias when you make the request. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error.
     ///   - sortBy: The field by which to sort results. The default is CreatedTime.
     ///   - sortOrder: The sort order for results.
     ///   - logger: Logger use during operation
@@ -12101,6 +13579,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineName: String? = nil,
+        pipelineVersionAlias: String? = nil,
         sortBy: SortPipelineExecutionsBy? = nil,
         sortOrder: SortOrder? = nil,
         logger: Logger = .current        
@@ -12111,6 +13590,7 @@ public struct SageMaker: AWSService {
             maxResults: maxResults, 
             nextToken: nextToken, 
             pipelineName: pipelineName, 
+            pipelineVersionAlias: pipelineVersionAlias, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
@@ -12214,6 +13694,7 @@ public struct SageMaker: AWSService {
     /// Parameters:
     ///   - createdAfter: A filter that returns the pipelines that were created after a specified time.
     ///   - createdBefore: A filter that returns the pipelines that were created before a specified time.
+    ///   - managedBy: Filters the pipelines by who manages them. Specify AWS to return pipelines that Amazon Web Services manages, or CUSTOMER to return pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.
     ///   - maxResults: The maximum number of pipelines to return in the response.
     ///   - nextToken: If the result of the previous ListPipelines request was truncated, the response includes a NextToken. To retrieve the next set of pipelines, use the token in the next request.
     ///   - pipelineNamePrefix: The prefix of the pipeline name.
@@ -12224,6 +13705,7 @@ public struct SageMaker: AWSService {
     public func listPipelines(
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
+        managedBy: PipelineManagedBy? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         pipelineNamePrefix: String? = nil,
@@ -12234,6 +13716,7 @@ public struct SageMaker: AWSService {
         let input = ListPipelinesRequest(
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
+            managedBy: managedBy, 
             maxResults: maxResults, 
             nextToken: nextToken, 
             pipelineNamePrefix: pipelineNamePrefix, 
@@ -12320,6 +13803,7 @@ public struct SageMaker: AWSService {
     ///   - maxResults: The maximum number of projects to return in the response.
     ///   - nameContains: A filter that returns the projects whose name contains a specified string.
     ///   - nextToken: If the result of the previous ListProjects request was truncated, the response includes a NextToken. To retrieve the next set of projects, use the token in the next request.
+    ///   - projectType: A filter that returns only projects of the specified type. A CLASSIC filter also returns projects that have no project type.
     ///   - sortBy: The field by which to sort results. The default is CreationTime.
     ///   - sortOrder: The sort order for results. The default is Ascending.
     ///   - logger: Logger use during operation
@@ -12330,6 +13814,7 @@ public struct SageMaker: AWSService {
         maxResults: Int? = nil,
         nameContains: String? = nil,
         nextToken: String? = nil,
+        projectType: ProjectType? = nil,
         sortBy: ProjectSortBy? = nil,
         sortOrder: ProjectSortOrder? = nil,
         logger: Logger = .current        
@@ -12340,6 +13825,7 @@ public struct SageMaker: AWSService {
             maxResults: maxResults, 
             nameContains: nameContains, 
             nextToken: nextToken, 
+            projectType: projectType, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
@@ -12757,6 +14243,50 @@ public struct SageMaker: AWSService {
         return try await self.listTrainingPlans(input, logger: logger)
     }
 
+    /// Lists training sessions in your account. You can filter results by creation time, name, and status. The operation paginates results. To retrieve additional results, use the NextToken parameter. The following operations are related to ListTrainingSessions:    CreateTrainingSession     DescribeTrainingSession
+    @Sendable
+    @inlinable
+    public func listTrainingSessions(_ input: ListTrainingSessionsRequest, logger: Logger = .current) async throws -> ListTrainingSessionsResponse {
+        try await self.client.execute(
+            operation: "ListTrainingSessions", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists training sessions in your account. You can filter results by creation time, name, and status. The operation paginates results. To retrieve additional results, use the NextToken parameter. The following operations are related to ListTrainingSessions:    CreateTrainingSession     DescribeTrainingSession
+    ///
+    /// Parameters:
+    ///   - creationTimeAfter: A filter that returns only training sessions created after the specified time.
+    ///   - creationTimeBefore: A filter that returns only training sessions created before the specified time.
+    ///   - maxResults: The maximum number of training sessions to return in the response.
+    ///   - nameContains: A string in the training session name to filter results. Only sessions whose name contains the specified string are returned.
+    ///   - nextToken: If the response was truncated, use the token returned in the previous response to retrieve the next page of results.
+    ///   - statusEquals: A filter that returns only training sessions with the specified status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTrainingSessions(
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        nameContains: String? = nil,
+        nextToken: String? = nil,
+        statusEquals: TrainingSessionStatus? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListTrainingSessionsResponse {
+        let input = ListTrainingSessionsRequest(
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults, 
+            nameContains: nameContains, 
+            nextToken: nextToken, 
+            statusEquals: statusEquals
+        )
+        return try await self.listTrainingSessions(input, logger: logger)
+    }
+
     /// Lists transform jobs.
     @Sendable
     @inlinable
@@ -13077,6 +14607,88 @@ public struct SageMaker: AWSService {
         return try await self.listWorkteams(input, logger: logger)
     }
 
+    /// Moves running nodes from one instance group to another instance group. The target instance group can be in the same HyperPod cluster or in a different HyperPod cluster in the same account and Region. The underlying instances aren't terminated. Each node keeps its instance ID, its NodeLogicalId, its network interfaces and IP addresses, and its capacity. The node then joins the target instance group with the target's configuration and lifecycle scripts.  The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS volume, which deletes any data stored on them. Back up any data that you need before you move the node.  Specify the nodes to move with exactly one of NodeIds, NodeLogicalIds, or InstanceCount. The operation is asynchronous and returns after it accepts the nodes for the move. While a node moves, its status is DetachInProgress and then AttachInProgress. The node appears in the source cluster while it detaches. After HyperPod hands the node off to the target instance group, the node appears in the target cluster. To track the node, call DescribeClusterNode or ListClusterNodes on the source or target cluster.  Both clusters must be InService, use Amazon EKS orchestration, and use Continuous as the NodeProvisioningMode. The source and target instance groups must also use compatible configurations.
+    @Sendable
+    @inlinable
+    public func moveClusterNodes(_ input: MoveClusterNodesRequest, logger: Logger = .current) async throws -> MoveClusterNodesResponse {
+        try await self.client.execute(
+            operation: "MoveClusterNodes", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Moves running nodes from one instance group to another instance group. The target instance group can be in the same HyperPod cluster or in a different HyperPod cluster in the same account and Region. The underlying instances aren't terminated. Each node keeps its instance ID, its NodeLogicalId, its network interfaces and IP addresses, and its capacity. The node then joins the target instance group with the target's configuration and lifecycle scripts.  The move replaces the node's root Amazon Elastic Block Store (Amazon EBS) volume and secondary EBS volume, which deletes any data stored on them. Back up any data that you need before you move the node.  Specify the nodes to move with exactly one of NodeIds, NodeLogicalIds, or InstanceCount. The operation is asynchronous and returns after it accepts the nodes for the move. While a node moves, its status is DetachInProgress and then AttachInProgress. The node appears in the source cluster while it detaches. After HyperPod hands the node off to the target instance group, the node appears in the target cluster. To track the node, call DescribeClusterNode or ListClusterNodes on the source or target cluster.  Both clusters must be InService, use Amazon EKS orchestration, and use Continuous as the NodeProvisioningMode. The source and target instance groups must also use compatible configurations.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry the request with the same client token and the same parameters within 8 hours, the service returns the original response. It doesn't start a new move. If you reuse a client token with different parameters, the request fails.
+    ///   - instanceCount: The number of nodes to move, from 1 to 50. HyperPod selects the nodes from the source instance group. If fewer than this number of nodes are eligible to move, the request fails and no nodes are moved. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+    ///   - nodeIds: A list of instance IDs of the nodes to move. You can specify up to 50 instance IDs. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+    ///   - nodeLogicalIds: A list of NodeLogicalIds of the nodes to move. You can specify up to 50 NodeLogicalIds. Each node is evaluated separately, so some nodes can be moved while others fail. The request fails if moving the eligible nodes would reduce the source instance group below its minimum instance count. Specify exactly one of NodeIds, NodeLogicalIds, or InstanceCount.
+    ///   - sourceClusterArn: The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved from.
+    ///   - sourceInstanceGroupName: The name of the instance group in the source cluster that the nodes are moved from.
+    ///   - targetClusterArn: The Amazon Resource Name (ARN) of the HyperPod cluster that the nodes are moved to. The target cluster must be in the same account and Region as the source cluster, and can be the same cluster as the source.
+    ///   - targetInstanceGroupName: The name of the instance group in the target cluster that the nodes are moved to. If the target cluster is the same as the source cluster, the target instance group must be different from the source instance group.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func moveClusterNodes(
+        clientToken: String? = nil,
+        instanceCount: Int? = nil,
+        nodeIds: [String]? = nil,
+        nodeLogicalIds: [String]? = nil,
+        sourceClusterArn: String? = nil,
+        sourceInstanceGroupName: String? = nil,
+        targetClusterArn: String? = nil,
+        targetInstanceGroupName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> MoveClusterNodesResponse {
+        let input = MoveClusterNodesRequest(
+            clientToken: clientToken, 
+            instanceCount: instanceCount, 
+            nodeIds: nodeIds, 
+            nodeLogicalIds: nodeLogicalIds, 
+            sourceClusterArn: sourceClusterArn, 
+            sourceInstanceGroupName: sourceInstanceGroupName, 
+            targetClusterArn: targetClusterArn, 
+            targetInstanceGroupName: targetInstanceGroupName
+        )
+        return try await self.moveClusterNodes(input, logger: logger)
+    }
+
+    /// Attaches a resource-based policy to an endpoint. With an endpoint policy, you can allow other Amazon Web Services accounts to send requests to your endpoint, or to inference components on it, through an inference router. The policy that you specify replaces the endpoint's existing policy, if it has one. You can't attach a policy to an endpoint whose status is Deleting or Failed. SageMaker AI rejects a policy that doesn't follow the endpoint policy rules. For information about the policy rules, see Use destinations in other accounts. Policy changes typically take effect within 30 seconds, and can take up to 5 minutes. If you delete the endpoint, its policy is also deleted, and a new endpoint with the same name has no policy.
+    @Sendable
+    @inlinable
+    public func putEndpointPolicy(_ input: PutEndpointPolicyRequest, logger: Logger = .current) async throws -> PutEndpointPolicyResponse {
+        try await self.client.execute(
+            operation: "PutEndpointPolicy", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Attaches a resource-based policy to an endpoint. With an endpoint policy, you can allow other Amazon Web Services accounts to send requests to your endpoint, or to inference components on it, through an inference router. The policy that you specify replaces the endpoint's existing policy, if it has one. You can't attach a policy to an endpoint whose status is Deleting or Failed. SageMaker AI rejects a policy that doesn't follow the endpoint policy rules. For information about the policy rules, see Use destinations in other accounts. Policy changes typically take effect within 30 seconds, and can take up to 5 minutes. If you delete the endpoint, its policy is also deleted, and a new endpoint with the same name has no policy.
+    ///
+    /// Parameters:
+    ///   - endpointName: The name of the endpoint. The endpoint must be in your account and in the current Amazon Web Services Region.
+    ///   - resourcePolicy: The endpoint policy, as a JSON policy document. The policy can contain only ASCII characters. For information about the policy rules, see Use destinations in other accounts.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putEndpointPolicy(
+        endpointName: String? = nil,
+        resourcePolicy: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> PutEndpointPolicyResponse {
+        let input = PutEndpointPolicyRequest(
+            endpointName: endpointName, 
+            resourcePolicy: resourcePolicy
+        )
+        return try await self.putEndpointPolicy(input, logger: logger)
+    }
+
     /// Adds a resouce policy to control access to a model group. For information about resoure policies, see Identity-based policies and resource-based policies in the Amazon Web Services Identity and Access Management User Guide..
     @Sendable
     @inlinable
@@ -13128,6 +14740,7 @@ public struct SageMaker: AWSService {
     ///   - direction: Associations between lineage entities have a direction. This parameter determines the direction from the StartArn(s) that the query traverses.
     ///   - filters: A set of filtering parameters that allow you to specify which entities should be returned.   Properties - Key-value pairs to match on the lineage entities' properties.   LineageTypes - A set of lineage entity types to match on. For example: TrialComponent, Artifact, or Context.   CreatedBefore - Filter entities created before this date.   ModifiedBefore - Filter entities modified before this date.   ModifiedAfter - Filter entities modified after this date.
     ///   - includeEdges:  Setting this value to True retrieves not only the entities of interest but also the Associations and lineage entities on the path. Set to False to only return lineage entities that match your query.
+    ///   - includeSource: Set to True to include the Source of each lineage entity in the response. The default is False.
     ///   - maxDepth: The maximum depth in lineage relationships from the StartArns that are traversed. Depth is a measure of the number of Associations from the StartArn entity to the matched results.
     ///   - maxResults: Limits the number of vertices in the results. Use the NextToken in a response to to retrieve the next page of results.
     ///   - nextToken: Limits the number of vertices in the request. Use the NextToken in a response to to retrieve the next page of results.
@@ -13138,6 +14751,7 @@ public struct SageMaker: AWSService {
         direction: Direction? = nil,
         filters: QueryFilters? = nil,
         includeEdges: Bool? = nil,
+        includeSource: Bool? = nil,
         maxDepth: Int? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
@@ -13148,6 +14762,7 @@ public struct SageMaker: AWSService {
             direction: direction, 
             filters: filters, 
             includeEdges: includeEdges, 
+            includeSource: includeSource, 
             maxDepth: maxDepth, 
             maxResults: maxResults, 
             nextToken: nextToken, 
@@ -13189,6 +14804,58 @@ public struct SageMaker: AWSService {
             tags: tags
         )
         return try await self.registerDevices(input, logger: logger)
+    }
+
+    /// Removes an in-cluster inference gateway from a global inference gateway. This operation is
+    /// asynchronous: the in-cluster inference gateway moves to the `REMOVING` status, and then no longer
+    /// appears in `ListInferenceGateways`. If the in-cluster inference gateway isn't in the global
+    /// inference gateway, the operation succeeds and returns no status. The operation returns
+    /// `ResourceNotFound` only if the global inference gateway doesn't exist.
+    /// The operation fails with `ConflictException` while another operation is in progress on the global
+    /// inference gateway. It fails with `ValidationException` if the in-cluster inference gateway is the
+    /// last one, because a global inference gateway must have at least one.
+    @Sendable
+    @inlinable
+    public func removeInferenceGateway(_ input: RemoveInferenceGatewayRequest, logger: Logger = .current) async throws -> RemoveInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "RemoveInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes an in-cluster inference gateway from a global inference gateway. This operation is
+    /// asynchronous: the in-cluster inference gateway moves to the `REMOVING` status, and then no longer
+    /// appears in `ListInferenceGateways`. If the in-cluster inference gateway isn't in the global
+    /// inference gateway, the operation succeeds and returns no status. The operation returns
+    /// `ResourceNotFound` only if the global inference gateway doesn't exist.
+    /// The operation fails with `ConflictException` while another operation is in progress on the global
+    /// inference gateway. It fails with `ValidationException` if the in-cluster inference gateway is the
+    /// last one, because a global inference gateway must have at least one.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster that runs the in-cluster inference gateway.
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+    ///   - name: The name of the InferenceGatewayConfig resource that defines the in-cluster inference gateway.
+    ///   - namespace: The Kubernetes namespace of the in-cluster inference gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func removeInferenceGateway(
+        clusterArn: String? = nil,
+        identifier: String? = nil,
+        name: String? = nil,
+        namespace: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> RemoveInferenceGatewayResponse {
+        let input = RemoveInferenceGatewayRequest(
+            clusterArn: clusterArn, 
+            identifier: identifier, 
+            name: name, 
+            namespace: namespace
+        )
+        return try await self.removeInferenceGateway(input, logger: logger)
     }
 
     /// Renders the UI template so that you can preview the worker's experience.
@@ -13335,7 +15002,7 @@ public struct SageMaker: AWSService {
     ///   - instanceCount: The number of instances you want to reserve in the training plan offerings. This allows you to specify the quantity of compute resources needed for your SageMaker training jobs or SageMaker HyperPod clusters, helping you find reserved capacity offerings that match your requirements.
     ///   - instanceType: The type of instance you want to search for in the available training plan offerings. This field allows you to filter the search results based on the specific compute resources you require for your SageMaker training jobs or SageMaker HyperPod clusters. When searching for training plan offerings, specifying the instance type helps you find Reserved Instances that match your computational needs.
     ///   - startTimeAfter: A filter to search for training plan offerings with a start time after a specified date.
-    ///   - targetResources: The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. Training plans are specific to their target resource.   A training plan designed for SageMaker training jobs can only be used to schedule and run training jobs.   A training plan for HyperPod clusters can be used exclusively to provide compute resources to a cluster's instance group.   A training plan for SageMaker endpoints can be used exclusively to provide compute resources to SageMaker endpoints for model deployment.   A training plan for Studio apps can be used to launch JupyterLab and Code Editor apps on reserved training plan capacity.
+    ///   - targetResources: The target resources (e.g., SageMaker Training Jobs, SageMaker HyperPod, SageMaker Endpoints, Studio apps) to search for in the offerings. You buy a training plan for one target resource. After you buy it, you can associate the plan with other target resources by using UpdateTrainingPlan.   SageMaker training jobs use the capacity to schedule and run training jobs.   HyperPod clusters use the capacity to provide compute resources to a cluster's instance group.   SageMaker endpoints use the capacity to provide compute resources for model deployment.   Studio apps use the capacity to launch JupyterLab and Code Editor apps.   SageMaker searches for offerings for the first target resource in the list. Each offering's EligibleResources lists the target resources that you can associate with a plan bought from that offering.
     ///   - trainingPlanArn: The Amazon Resource Name (ARN); of an existing training plan to search for extension offerings. When specified, the API returns extension offerings that can be used to extend the specified training plan.
     ///   - ultraServerCount: The number of UltraServers to search for.
     ///   - ultraServerType: The type of UltraServer to search for, such as ml.u-p6e-gb200x72.
@@ -13640,7 +15307,9 @@ public struct SageMaker: AWSService {
     ///   - pipelineExecutionDisplayName: The display name of the pipeline execution.
     ///   - pipelineName: The name or Amazon Resource Name (ARN) of the pipeline.
     ///   - pipelineParameters: Contains a list of pipeline parameters. This list can be empty.
-    ///   - pipelineVersionId: The ID of the pipeline version to start execution from.
+    ///   - pipelineVersionAlias: The alias of the pipeline version to start the execution from. You can't specify this with PipelineVersionId. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error.
+    ///   - pipelineVersionId: The ID of the pipeline version to start execution from. You can't specify this with PipelineVersionAlias.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the IAM role that the execution uses. You must specify this parameter when you start an execution of a pipeline that Amazon Web Services manages. You can't specify it for a pipeline that you create, because its executions use the pipeline's role.
     ///   - selectiveExecutionConfig: The selective execution configuration applied to the pipeline run.
     ///   - logger: Logger use during operation
     @inlinable
@@ -13652,7 +15321,9 @@ public struct SageMaker: AWSService {
         pipelineExecutionDisplayName: String? = nil,
         pipelineName: String? = nil,
         pipelineParameters: [Parameter]? = nil,
+        pipelineVersionAlias: String? = nil,
         pipelineVersionId: Int64? = nil,
+        roleArn: String? = nil,
         selectiveExecutionConfig: SelectiveExecutionConfig? = nil,
         logger: Logger = .current        
     ) async throws -> StartPipelineExecutionResponse {
@@ -13664,7 +15335,9 @@ public struct SageMaker: AWSService {
             pipelineExecutionDisplayName: pipelineExecutionDisplayName, 
             pipelineName: pipelineName, 
             pipelineParameters: pipelineParameters, 
+            pipelineVersionAlias: pipelineVersionAlias, 
             pipelineVersionId: pipelineVersionId, 
+            roleArn: roleArn, 
             selectiveExecutionConfig: selectiveExecutionConfig
         )
         return try await self.startPipelineExecution(input, logger: logger)
@@ -14242,6 +15915,35 @@ public struct SageMaker: AWSService {
         return try await self.stopTrainingJob(input, logger: logger)
     }
 
+    /// Stops a running training session and sets the session status to Stopping. After the session stops, the status changes to Stopped. To delete a stopped session, use the DeleteTrainingSession operation. The following operations are related to StopTrainingSession:    CreateTrainingSession     DescribeTrainingSession     DeleteTrainingSession
+    @Sendable
+    @inlinable
+    public func stopTrainingSession(_ input: StopTrainingSessionRequest, logger: Logger = .current) async throws -> StopTrainingSessionResponse {
+        try await self.client.execute(
+            operation: "StopTrainingSession", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops a running training session and sets the session status to Stopping. After the session stops, the status changes to Stopped. To delete a stopped session, use the DeleteTrainingSession operation. The following operations are related to StopTrainingSession:    CreateTrainingSession     DescribeTrainingSession     DeleteTrainingSession
+    ///
+    /// Parameters:
+    ///   - trainingSessionName: The name of the training session to stop.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopTrainingSession(
+        trainingSessionName: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> StopTrainingSessionResponse {
+        let input = StopTrainingSessionRequest(
+            trainingSessionName: trainingSessionName
+        )
+        return try await self.stopTrainingSession(input, logger: logger)
+    }
+
     /// Stops a batch transform job. When Amazon SageMaker receives a StopTransformJob request, the status of the job changes to Stopping. After Amazon SageMaker stops the job, the status is set to Stopped. When you stop a batch transform job before it is completed, Amazon SageMaker doesn't store the job's output in Amazon S3.
     @Sendable
     @inlinable
@@ -14445,6 +16147,47 @@ public struct SageMaker: AWSService {
             tieredStorageConfig: tieredStorageConfig
         )
         return try await self.updateCluster(input, logger: logger)
+    }
+
+    /// Updates the configuration or the version of an extension installed on a SageMaker HyperPod cluster. SageMaker HyperPod applies the change to every node in the cluster. You can change the configuration, the version, or both in one request.    Configuration: You can change settings by sending ConfigurationValues. Settings that you include are changed. Settings that you omit keep their current values. A setting with the value null is removed and returns to its default value.    Version: You can update to a later version. You can't update to an earlier version. To use an earlier version, delete the extension and create it again with that version.   To retry the operation on nodes where it failed, fix the cause that DescribeClusterExtension reports in Health, and then send an UpdateClusterExtension request that doesn't change the version or the configuration. You can't update an extension while it is being deleted.
+    @Sendable
+    @inlinable
+    public func updateClusterExtension(_ input: UpdateClusterExtensionRequest, logger: Logger = .current) async throws -> UpdateClusterExtensionResponse {
+        try await self.client.execute(
+            operation: "UpdateClusterExtension", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration or the version of an extension installed on a SageMaker HyperPod cluster. SageMaker HyperPod applies the change to every node in the cluster. You can change the configuration, the version, or both in one request.    Configuration: You can change settings by sending ConfigurationValues. Settings that you include are changed. Settings that you omit keep their current values. A setting with the value null is removed and returns to its default value.    Version: You can update to a later version. You can't update to an earlier version. To use an earlier version, delete the extension and create it again with that version.   To retry the operation on nodes where it failed, fix the cause that DescribeClusterExtension reports in Health, and then send an UpdateClusterExtension request that doesn't change the version or the configuration. You can't update an extension while it is being deleted.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide so that the request is idempotent. If you send the same update more than once, SageMaker HyperPod applies it once and doesn't return an error.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster on which the extension is installed.
+    ///   - configurationValues: The configuration changes to apply, as a JSON object serialized as a string. Settings that you include are changed, settings that you omit are unchanged, and a setting with the value null returns to its default value. The resulting configuration must be valid for the target extension version. If you omit ConfigurationValues, the configuration is unchanged.
+    ///   - extensionArn: The Amazon Resource Name (ARN) of the extension to update.
+    ///   - extensionVersion: The version to update the extension to, in MAJOR.MINOR.PATCH format. The version must be later than the extension's current version. If you omit this parameter, the extension keeps its current version.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateClusterExtension(
+        clientToken: String? = nil,
+        clusterArn: String? = nil,
+        configurationValues: String? = nil,
+        extensionArn: String? = nil,
+        extensionVersion: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateClusterExtensionResponse {
+        let input = UpdateClusterExtensionRequest(
+            clientToken: clientToken, 
+            clusterArn: clusterArn, 
+            configurationValues: configurationValues, 
+            extensionArn: extensionArn, 
+            extensionVersion: extensionVersion
+        )
+        return try await self.updateClusterExtension(input, logger: logger)
     }
 
     /// Update the cluster policy configuration.
@@ -14956,6 +16699,44 @@ public struct SageMaker: AWSService {
         return try await self.updateFeatureMetadata(input, logger: logger)
     }
 
+    /// Updates the routing configuration of a global inference gateway. To add or remove in-cluster
+    /// inference gateways, use `AddInferenceGateway` and `RemoveInferenceGateway`. This operation is
+    /// asynchronous: the global inference gateway moves to the `UPDATING` status. The operation fails with
+    /// `ConflictException` while another operation is in progress on the global inference gateway.
+    @Sendable
+    @inlinable
+    public func updateGlobalInferenceGateway(_ input: UpdateGlobalInferenceGatewayRequest, logger: Logger = .current) async throws -> UpdateGlobalInferenceGatewayResponse {
+        try await self.client.execute(
+            operation: "UpdateGlobalInferenceGateway", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the routing configuration of a global inference gateway. To add or remove in-cluster
+    /// inference gateways, use `AddInferenceGateway` and `RemoveInferenceGateway`. This operation is
+    /// asynchronous: the global inference gateway moves to the `UPDATING` status. The operation fails with
+    /// `ConflictException` while another operation is in progress on the global inference gateway.
+    ///
+    /// Parameters:
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway to update.
+    ///   - routing: The new routing configuration of the global inference gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateGlobalInferenceGateway(
+        identifier: String? = nil,
+        routing: GlobalInferenceGatewayRouting? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateGlobalInferenceGatewayResponse {
+        let input = UpdateGlobalInferenceGatewayRequest(
+            identifier: identifier, 
+            routing: routing
+        )
+        return try await self.updateGlobalInferenceGateway(input, logger: logger)
+    }
+
     /// Update a hub.
     @Sendable
     @inlinable
@@ -15305,6 +17086,38 @@ public struct SageMaker: AWSService {
         return try await self.updateInferenceExperiment(input, logger: logger)
     }
 
+    /// Updates the routing targets of an inference router. The routing targets that you specify replace all of the router's existing routing targets. To change one routing target, call DescribeInferenceRouter, edit the routing targets, and send all of them. The update is applied in full or not at all, and each request uses either the previous configuration or the new one. Updates typically take effect within about 2 minutes. If the router is being created, updated, or deleted, or another request changes it at the same time, you get a ConflictException. Describe the router, and then send your update again.
+    @Sendable
+    @inlinable
+    public func updateInferenceRouter(_ input: UpdateInferenceRouterInput, logger: Logger = .current) async throws -> UpdateInferenceRouterOutput {
+        try await self.client.execute(
+            operation: "UpdateInferenceRouter", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the routing targets of an inference router. The routing targets that you specify replace all of the router's existing routing targets. To change one routing target, call DescribeInferenceRouter, edit the routing targets, and send all of them. The update is applied in full or not at all, and each request uses either the previous configuration or the new one. Updates typically take effect within about 2 minutes. If the router is being created, updated, or deleted, or another request changes it at the same time, you get a ConflictException. Describe the router, and then send your update again.
+    ///
+    /// Parameters:
+    ///   - inferenceRouterName: The name of the inference router to update.
+    ///   - routingTargets: The complete list of routing targets for the inference router. To remove the last routing target, delete the router.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateInferenceRouter(
+        inferenceRouterName: String? = nil,
+        routingTargets: [RoutingTarget]? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateInferenceRouterOutput {
+        let input = UpdateInferenceRouterInput(
+            inferenceRouterName: inferenceRouterName, 
+            routingTargets: routingTargets
+        )
+        return try await self.updateInferenceRouter(input, logger: logger)
+    }
+
     /// Updates an MLflow App.
     @Sendable
     @inlinable
@@ -15321,6 +17134,7 @@ public struct SageMaker: AWSService {
     /// Updates an MLflow App.
     ///
     /// Parameters:
+    ///   - accessControlConfiguration: Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.
     ///   - accountDefaultStatus: Indicates whether this this MLflow App is the default for the account.
     ///   - arn: The ARN of the MLflow App to update.
     ///   - artifactStoreUri: The new S3 URI for the general purpose bucket to use as the artifact store for the MLflow App.
@@ -15331,6 +17145,7 @@ public struct SageMaker: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateMlflowApp(
+        accessControlConfiguration: AccessControlConfiguration? = nil,
         accountDefaultStatus: AccountDefaultStatus? = nil,
         arn: String? = nil,
         artifactStoreUri: String? = nil,
@@ -15341,6 +17156,7 @@ public struct SageMaker: AWSService {
         logger: Logger = .current        
     ) async throws -> UpdateMlflowAppResponse {
         let input = UpdateMlflowAppRequest(
+            accessControlConfiguration: accessControlConfiguration, 
             accountDefaultStatus: accountDefaultStatus, 
             arn: arn, 
             artifactStoreUri: artifactStoreUri, 
@@ -15432,6 +17248,50 @@ public struct SageMaker: AWSService {
             modelCardStatus: modelCardStatus
         )
         return try await self.updateModelCard(input, logger: logger)
+    }
+
+    /// Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a ConflictException. The operation runs synchronously and is idempotent. If you retry the request with the same ClientToken, you get the result of the original request.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    @Sendable
+    @inlinable
+    public func updateModelMonitorConfig(_ input: UpdateModelMonitorConfigRequest, logger: Logger = .current) async throws -> UpdateModelMonitorConfigResponse {
+        try await self.client.execute(
+            operation: "UpdateModelMonitorConfig", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a ConflictException. The operation runs synchronously and is idempotent. If you retry the request with the same ClientToken, you get the result of the original request.  This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.
+    ///   - enabled: Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.    true - Resume the configuration. The status becomes Active, and the configuration runs on its schedule.    false - Pause the configuration. The status becomes Inactive. The configuration keeps its schedule but doesn't run.   If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is Active or Inactive. Otherwise, you get a ConflictException.
+    ///   - evaluationConfig: The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - roleArn: The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.
+    ///   - scheduleConfig: The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateModelMonitorConfig(
+        clientToken: String? = UpdateModelMonitorConfigRequest.idempotencyToken(),
+        enabled: Bool? = nil,
+        evaluationConfig: EvaluationConfig? = nil,
+        modelMonitorConfigNameOrArn: String? = nil,
+        roleArn: String? = nil,
+        scheduleConfig: ModelMonitorScheduleConfig? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateModelMonitorConfigResponse {
+        let input = UpdateModelMonitorConfigRequest(
+            clientToken: clientToken, 
+            enabled: enabled, 
+            evaluationConfig: evaluationConfig, 
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn, 
+            roleArn: roleArn, 
+            scheduleConfig: scheduleConfig
+        )
+        return try await self.updateModelMonitorConfig(input, logger: logger)
     }
 
     /// Updates a versioned model.
@@ -15756,6 +17616,7 @@ public struct SageMaker: AWSService {
     ///   - pipelineDescription: The description of the pipeline.
     ///   - pipelineDisplayName: The display name of the pipeline.
     ///   - pipelineName: The name of the pipeline to update.
+    ///   - pipelineVersionAliases: The aliases to assign to the new pipeline version that this update creates. You can specify aliases only when the update changes the pipeline definition. To change the aliases of an existing version, use UpdatePipelineVersion. An alias must be unique within the pipeline. To move an alias from an existing version to the new version, first remove the alias from the existing version with UpdatePipelineVersion.
     ///   - roleArn: The Amazon Resource Name (ARN) that the pipeline uses to execute.
     ///   - logger: Logger use during operation
     @inlinable
@@ -15766,6 +17627,7 @@ public struct SageMaker: AWSService {
         pipelineDescription: String? = nil,
         pipelineDisplayName: String? = nil,
         pipelineName: String? = nil,
+        pipelineVersionAliases: [String]? = nil,
         roleArn: String? = nil,
         logger: Logger = .current        
     ) async throws -> UpdatePipelineResponse {
@@ -15776,6 +17638,7 @@ public struct SageMaker: AWSService {
             pipelineDescription: pipelineDescription, 
             pipelineDisplayName: pipelineDisplayName, 
             pipelineName: pipelineName, 
+            pipelineVersionAliases: pipelineVersionAliases, 
             roleArn: roleArn
         )
         return try await self.updatePipeline(input, logger: logger)
@@ -15836,6 +17699,7 @@ public struct SageMaker: AWSService {
     ///
     /// Parameters:
     ///   - pipelineArn: The Amazon Resource Name (ARN) of the pipeline.
+    ///   - pipelineVersionAliasOperations: The aliases to add to or remove from the pipeline version.
     ///   - pipelineVersionDescription: The description of the pipeline version.
     ///   - pipelineVersionDisplayName: The display name of the pipeline version.
     ///   - pipelineVersionId: The pipeline version ID to update.
@@ -15843,6 +17707,7 @@ public struct SageMaker: AWSService {
     @inlinable
     public func updatePipelineVersion(
         pipelineArn: String? = nil,
+        pipelineVersionAliasOperations: AliasOperations? = nil,
         pipelineVersionDescription: String? = nil,
         pipelineVersionDisplayName: String? = nil,
         pipelineVersionId: Int64? = nil,
@@ -15850,6 +17715,7 @@ public struct SageMaker: AWSService {
     ) async throws -> UpdatePipelineVersionResponse {
         let input = UpdatePipelineVersionRequest(
             pipelineArn: pipelineArn, 
+            pipelineVersionAliasOperations: pipelineVersionAliasOperations, 
             pipelineVersionDescription: pipelineVersionDescription, 
             pipelineVersionDisplayName: pipelineVersionDisplayName, 
             pipelineVersionId: pipelineVersionId
@@ -15975,6 +17841,38 @@ public struct SageMaker: AWSService {
             trainingJobName: trainingJobName
         )
         return try await self.updateTrainingJob(input, logger: logger)
+    }
+
+    /// Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource. When you add a target resource, the status of its association is Pending until the target resource can use the plan's capacity, and then Active. If the association fails, its status is Failed. To try again, call UpdateTrainingPlan with the same list. To check the status, call DescribeTrainingPlan and look at ResourceAssociations. To find which target resources a training plan offering supports, see EligibleResources in the response of SearchTrainingPlanOfferings. The following rules apply:   Only the account that owns the training plan can update it.   The plan's status must be Scheduled (bought, and waiting for its start time) or Active (its capacity is available now).   You can't remove the target resource that the plan was bought for.   You can't change the target resources of an UltraServer plan.
+    @Sendable
+    @inlinable
+    public func updateTrainingPlan(_ input: UpdateTrainingPlanRequest, logger: Logger = .current) async throws -> UpdateTrainingPlanResponse {
+        try await self.client.execute(
+            operation: "UpdateTrainingPlan", 
+            path: "/", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Use this operation to update a training plan. You can update the target resources that the plan is associated with: add a target resource so that more than one type of workload can use the plan's capacity, or remove one. Specify the complete list of target resources that you want the plan to have. Your list must differ from the plan's current list by exactly one target resource. When you add a target resource, the status of its association is Pending until the target resource can use the plan's capacity, and then Active. If the association fails, its status is Failed. To try again, call UpdateTrainingPlan with the same list. To check the status, call DescribeTrainingPlan and look at ResourceAssociations. To find which target resources a training plan offering supports, see EligibleResources in the response of SearchTrainingPlanOfferings. The following rules apply:   Only the account that owns the training plan can update it.   The plan's status must be Scheduled (bought, and waiting for its start time) or Active (its capacity is available now).   You can't remove the target resource that the plan was bought for.   You can't change the target resources of an UltraServer plan.
+    ///
+    /// Parameters:
+    ///   - targetResources: The complete list of target resources that you want the training plan to have. Include the plan's current target resources and add or remove exactly one target resource.
+    ///   - trainingPlanArn: The Amazon Resource Name (ARN); of the training plan to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateTrainingPlan(
+        targetResources: [SageMakerResourceName]? = nil,
+        trainingPlanArn: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> UpdateTrainingPlanResponse {
+        let input = UpdateTrainingPlanRequest(
+            targetResources: targetResources, 
+            trainingPlanArn: trainingPlanArn
+        )
+        return try await self.updateTrainingPlan(input, logger: logger)
     }
 
     /// Updates the display name of a trial.
@@ -16248,6 +18146,43 @@ extension SageMaker {
         return self.createHubContentPresignedUrlsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeResourceAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeResourceAssociationsPaginator(
+        _ input: DescribeResourceAssociationsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<DescribeResourceAssociationsRequest, DescribeResourceAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.describeResourceAssociations,
+            inputKey: \DescribeResourceAssociationsRequest.nextToken,
+            outputKey: \DescribeResourceAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeResourceAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - smCapacityReservationArn: The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeResourceAssociationsPaginator(
+        maxResults: Int? = nil,
+        smCapacityReservationArn: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<DescribeResourceAssociationsRequest, DescribeResourceAssociationsResponse> {
+        let input = DescribeResourceAssociationsRequest(
+            maxResults: maxResults, 
+            smCapacityReservationArn: smCapacityReservationArn
+        )
+        return self.describeResourceAssociationsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeTrainingPlanExtensionHistory(_:logger:)``.
     ///
     /// - Parameters:
@@ -16283,6 +18218,43 @@ extension SageMaker {
             trainingPlanArn: trainingPlanArn
         )
         return self.describeTrainingPlanExtensionHistoryPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getCapacityReservationUsage(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getCapacityReservationUsagePaginator(
+        _ input: GetCapacityReservationUsageRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<GetCapacityReservationUsageRequest, GetCapacityReservationUsageResponse> {
+        return .init(
+            input: input,
+            command: self.getCapacityReservationUsage,
+            inputKey: \GetCapacityReservationUsageRequest.nextToken,
+            outputKey: \GetCapacityReservationUsageResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getCapacityReservationUsage(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - smCapacityReservationArn: The Amazon Resource Name (ARN) of the SageMaker Capacity Reservation. The ARN has the format arn:aws:sagemaker:region:account-id:sm-capacity-reservation/smcr-id.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getCapacityReservationUsagePaginator(
+        maxResults: Int? = nil,
+        smCapacityReservationArn: String? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<GetCapacityReservationUsageRequest, GetCapacityReservationUsageResponse> {
+        let input = GetCapacityReservationUsageRequest(
+            maxResults: maxResults, 
+            smCapacityReservationArn: smCapacityReservationArn
+        )
+        return self.getCapacityReservationUsagePaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listAIBenchmarkJobs(_:logger:)``.
@@ -16857,6 +18829,55 @@ extension SageMaker {
         return self.listAutoMLJobsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listCandidates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCandidatesPaginator(
+        _ input: ListCandidatesRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListCandidatesRequest, ListCandidatesResponse> {
+        return .init(
+            input: input,
+            command: self.listCandidates,
+            inputKey: \ListCandidatesRequest.nextToken,
+            outputKey: \ListCandidatesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCandidates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Filters that return only the candidates that match all of the filter values that you specify.
+    ///   - leaderboardArn: The Amazon Resource Name (ARN) of the leaderboard.
+    ///   - maxResults: The maximum number of candidates to return in the response. The default is 20.
+    ///   - sortBy: The field to sort the candidates by. If you specify METRIC, you must also specify SortMetric. If you don't specify SortBy, the candidates are sorted by CandidateId.
+    ///   - sortMetric: The metric to sort the candidates by. Required when SortBy is METRIC. The response includes only the candidates whose most recent evaluation run reports this metric.
+    ///   - sortOrder: The sort order. The default is DESCENDING.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCandidatesPaginator(
+        filters: LeaderboardCandidateFilters? = nil,
+        leaderboardArn: String? = nil,
+        maxResults: Int? = nil,
+        sortBy: LeaderboardSortBy? = nil,
+        sortMetric: LeaderboardSortMetric? = nil,
+        sortOrder: LeaderboardSortOrder? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListCandidatesRequest, ListCandidatesResponse> {
+        let input = ListCandidatesRequest(
+            filters: filters, 
+            leaderboardArn: leaderboardArn, 
+            maxResults: maxResults, 
+            sortBy: sortBy, 
+            sortMetric: sortMetric, 
+            sortOrder: sortOrder
+        )
+        return self.listCandidatesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listCandidatesForAutoMLJob(_:logger:)``.
     ///
     /// - Parameters:
@@ -16906,6 +18927,43 @@ extension SageMaker {
         return self.listCandidatesForAutoMLJobPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listCapacityReservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCapacityReservationsPaginator(
+        _ input: ListCapacityReservationsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListCapacityReservationsRequest, ListCapacityReservationsResponse> {
+        return .init(
+            input: input,
+            command: self.listCapacityReservations,
+            inputKey: \ListCapacityReservationsRequest.nextToken,
+            outputKey: \ListCapacityReservationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCapacityReservations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: A filter that returns only the reservations that match it. You can specify one filter. If you don't specify a filter, the response includes all reservations in your account.
+    ///   - maxResults: The maximum number of results to return in the response. If more results are available, the response includes a NextToken value.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCapacityReservationsPaginator(
+        filters: [CapacityReservationFilter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListCapacityReservationsRequest, ListCapacityReservationsResponse> {
+        let input = ListCapacityReservationsRequest(
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listCapacityReservationsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listClusterEvents(_:logger:)``.
     ///
     /// - Parameters:
@@ -16933,6 +18991,7 @@ extension SageMaker {
     ///   - instanceGroupName: The name of the instance group to filter events. If specified, only events related to this instance group are returned.
     ///   - maxResults: The maximum number of events to return in the response. Valid range is 1 to 100.
     ///   - nodeId: The EC2 instance ID to filter events. If specified, only events related to this instance are returned.
+    ///   - operationId: The unique identifier (UUID) of a cluster operation for which to filter events. If specified, only events associated with this operation are returned. This ID can be obtained from the ListClusterOperations operation.
     ///   - resourceType: The type of resource for which to filter events. Valid values are Cluster, InstanceGroup, or Instance.
     ///   - sortBy: The field to use for sorting the event list. Currently, the only supported value is EventTime.
     ///   - sortOrder: The order in which to sort the results. Valid values are Ascending or Descending (the default is Descending).
@@ -16945,6 +19004,7 @@ extension SageMaker {
         instanceGroupName: String? = nil,
         maxResults: Int? = nil,
         nodeId: String? = nil,
+        operationId: String? = nil,
         resourceType: ClusterEventResourceType? = nil,
         sortBy: EventSortBy? = nil,
         sortOrder: SortOrder? = nil,
@@ -16957,11 +19017,92 @@ extension SageMaker {
             instanceGroupName: instanceGroupName, 
             maxResults: maxResults, 
             nodeId: nodeId, 
+            operationId: operationId, 
             resourceType: resourceType, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
         return self.listClusterEventsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listClusterExtensionVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterExtensionVersionsPaginator(
+        _ input: ListClusterExtensionVersionsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListClusterExtensionVersionsRequest, ListClusterExtensionVersionsResponse> {
+        return .init(
+            input: input,
+            command: self.listClusterExtensionVersions,
+            inputKey: \ListClusterExtensionVersionsRequest.nextToken,
+            outputKey: \ListClusterExtensionVersionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listClusterExtensionVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - extensionName: The name of the extension whose versions you want to list, for example sagemaker-observability.
+    ///   - maxResults: The maximum number of versions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 versions.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterExtensionVersionsPaginator(
+        extensionName: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListClusterExtensionVersionsRequest, ListClusterExtensionVersionsResponse> {
+        let input = ListClusterExtensionVersionsRequest(
+            extensionName: extensionName, 
+            maxResults: maxResults
+        )
+        return self.listClusterExtensionVersionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listClusterExtensions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterExtensionsPaginator(
+        _ input: ListClusterExtensionsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListClusterExtensionsRequest, ListClusterExtensionsResponse> {
+        return .init(
+            input: input,
+            command: self.listClusterExtensions,
+            inputKey: \ListClusterExtensionsRequest.nextToken,
+            outputKey: \ListClusterExtensionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listClusterExtensions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the SageMaker HyperPod cluster whose extensions you want to list.
+    ///   - creationTimeAfter: A filter that returns extensions created at or after the specified time. Timestamps are formatted according to the ISO 8601 standard.
+    ///   - creationTimeBefore: A filter that returns extensions created at or before the specified time. The acceptable formats are the same as the timestamp formats for CreationTimeAfter.
+    ///   - maxResults: The maximum number of extensions to return in the response. If you don't specify a value, SageMaker HyperPod returns up to 100 extensions.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterExtensionsPaginator(
+        clusterArn: String? = nil,
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListClusterExtensionsRequest, ListClusterExtensionsResponse> {
+        let input = ListClusterExtensionsRequest(
+            clusterArn: clusterArn, 
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults
+        )
+        return self.listClusterExtensionsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listClusterNodes(_:logger:)``.
@@ -17017,6 +19158,61 @@ extension SageMaker {
             sortOrder: sortOrder
         )
         return self.listClusterNodesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listClusterOperations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterOperationsPaginator(
+        _ input: ListClusterOperationsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListClusterOperationsRequest, ListClusterOperationsResponse> {
+        return .init(
+            input: input,
+            command: self.listClusterOperations,
+            inputKey: \ListClusterOperationsRequest.nextToken,
+            outputKey: \ListClusterOperationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listClusterOperations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - clusterName: The name or Amazon Resource Name (ARN) of the HyperPod cluster for which to list operations.
+    ///   - creationTimeAfter: The start of the time range for filtering operations. Only operations created after this time are included in the results.
+    ///   - creationTimeBefore: The end of the time range for filtering operations. Only operations created before this time are included in the results.
+    ///   - maxResults: The maximum number of operations to return in the response. Valid range is 1 to 100.
+    ///   - sortBy: The field to use for sorting the operation list. Currently, the only supported value is CreationTime.
+    ///   - sortOrder: The order in which to sort the results. Valid values are Ascending or Descending (the default is Descending).
+    ///   - status: The operation status to filter by. If specified, only operations with this status are returned. Valid values are InProgress, Superseded, or Done.
+    ///   - type: The operation type to filter by. If specified, only operations of this type are returned. Valid values are Scaling or DeepHealthCheck.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listClusterOperationsPaginator(
+        clusterName: String? = nil,
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        sortBy: ClusterOperationSortBy? = nil,
+        sortOrder: SortOrder? = nil,
+        status: ClusterOperationStatus? = nil,
+        type: ClusterOperationType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListClusterOperationsRequest, ListClusterOperationsResponse> {
+        let input = ListClusterOperationsRequest(
+            clusterName: clusterName, 
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults, 
+            sortBy: sortBy, 
+            sortOrder: sortOrder, 
+            status: status, 
+            type: type
+        )
+        return self.listClusterOperationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listClusterSchedulerConfigs(_:logger:)``.
@@ -17900,6 +20096,43 @@ extension SageMaker {
         return self.listFlowDefinitionsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listGlobalInferenceGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listGlobalInferenceGatewaysPaginator(
+        _ input: ListGlobalInferenceGatewaysRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListGlobalInferenceGatewaysRequest, ListGlobalInferenceGatewaysResponse> {
+        return .init(
+            input: input,
+            command: self.listGlobalInferenceGateways,
+            inputKey: \ListGlobalInferenceGatewaysRequest.nextToken,
+            outputKey: \ListGlobalInferenceGatewaysResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listGlobalInferenceGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters to apply to the results. You can filter by `Status`. Multiple filters are combined
+    ///   - maxResults: The maximum number of global inference gateways to return in the response.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listGlobalInferenceGatewaysPaginator(
+        filters: [GlobalInferenceGatewayFilter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListGlobalInferenceGatewaysRequest, ListGlobalInferenceGatewaysResponse> {
+        let input = ListGlobalInferenceGatewaysRequest(
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listGlobalInferenceGatewaysPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listHumanTaskUis(_:logger:)``.
     ///
     /// - Parameters:
@@ -18236,6 +20469,46 @@ extension SageMaker {
         return self.listInferenceExperimentsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listInferenceGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInferenceGatewaysPaginator(
+        _ input: ListInferenceGatewaysRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListInferenceGatewaysRequest, ListInferenceGatewaysResponse> {
+        return .init(
+            input: input,
+            command: self.listInferenceGateways,
+            inputKey: \ListInferenceGatewaysRequest.nextToken,
+            outputKey: \ListInferenceGatewaysResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInferenceGateways(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters to apply to the results. You can filter by `Status` and `ClusterArn`. Multiple
+    ///   - identifier: The name, Amazon Resource Name (ARN), or ID of the global inference gateway.
+    ///   - maxResults: The maximum number of in-cluster inference gateways to return in the response.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInferenceGatewaysPaginator(
+        filters: [GlobalInferenceGatewayMemberFilter]? = nil,
+        identifier: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListInferenceGatewaysRequest, ListInferenceGatewaysResponse> {
+        let input = ListInferenceGatewaysRequest(
+            filters: filters, 
+            identifier: identifier, 
+            maxResults: maxResults
+        )
+        return self.listInferenceGatewaysPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listInferenceRecommendationsJobSteps(_:logger:)``.
     ///
     /// - Parameters:
@@ -18341,6 +20614,40 @@ extension SageMaker {
             statusEquals: statusEquals
         )
         return self.listInferenceRecommendationsJobsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listInferenceRouters(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInferenceRoutersPaginator(
+        _ input: ListInferenceRoutersInput,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListInferenceRoutersInput, ListInferenceRoutersOutput> {
+        return .init(
+            input: input,
+            command: self.listInferenceRouters,
+            inputKey: \ListInferenceRoutersInput.nextToken,
+            outputKey: \ListInferenceRoutersOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listInferenceRouters(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of inference routers to return in the response.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listInferenceRoutersPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListInferenceRoutersInput, ListInferenceRoutersOutput> {
+        let input = ListInferenceRoutersInput(
+            maxResults: maxResults
+        )
+        return self.listInferenceRoutersPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listJobSchemaVersions(_:logger:)``.
@@ -18549,6 +20856,40 @@ extension SageMaker {
             workteamArn: workteamArn
         )
         return self.listLabelingJobsForWorkteamPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listLeaderboards(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listLeaderboardsPaginator(
+        _ input: ListLeaderboardsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListLeaderboardsRequest, ListLeaderboardsResponse> {
+        return .init(
+            input: input,
+            command: self.listLeaderboards,
+            inputKey: \ListLeaderboardsRequest.nextToken,
+            outputKey: \ListLeaderboardsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listLeaderboards(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of leaderboards to return in the response. The default is 20.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listLeaderboardsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListLeaderboardsRequest, ListLeaderboardsResponse> {
+        let input = ListLeaderboardsRequest(
+            maxResults: maxResults
+        )
+        return self.listLeaderboardsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listLineageGroups(_:logger:)``.
@@ -19008,6 +21349,92 @@ extension SageMaker {
             searchExpression: searchExpression
         )
         return self.listModelMetadataPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listModelMonitorConfigs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listModelMonitorConfigsPaginator(
+        _ input: ListModelMonitorConfigsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListModelMonitorConfigsRequest, ListModelMonitorConfigsResponse> {
+        return .init(
+            input: input,
+            command: self.listModelMonitorConfigs,
+            inputKey: \ListModelMonitorConfigsRequest.nextToken,
+            outputKey: \ListModelMonitorConfigsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listModelMonitorConfigs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in the response.
+    ///   - targetName: The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on TargetType.
+    ///   - targetType: The type of the target whose model monitor configurations you want to list.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listModelMonitorConfigsPaginator(
+        maxResults: Int? = nil,
+        targetName: String? = nil,
+        targetType: ModelMonitorTargetType? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListModelMonitorConfigsRequest, ListModelMonitorConfigsResponse> {
+        let input = ListModelMonitorConfigsRequest(
+            maxResults: maxResults, 
+            targetName: targetName, 
+            targetType: targetType
+        )
+        return self.listModelMonitorConfigsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listModelMonitorExecutions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listModelMonitorExecutionsPaginator(
+        _ input: ListModelMonitorExecutionsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListModelMonitorExecutionsRequest, ListModelMonitorExecutionsResponse> {
+        return .init(
+            input: input,
+            command: self.listModelMonitorExecutions,
+            inputKey: \ListModelMonitorExecutionsRequest.nextToken,
+            outputKey: \ListModelMonitorExecutionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listModelMonitorExecutions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in the response.
+    ///   - modelMonitorConfigNameOrArn: The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:   The name of the model monitor configuration.   The Amazon Resource Name (ARN) of the model monitor configuration.
+    ///   - scheduledAfter: A filter that returns only executions that were scheduled to run after the specified time.
+    ///   - scheduledBefore: A filter that returns only executions that were scheduled to run before the specified time.
+    ///   - statusEquals: A filter that returns only executions with the specified status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listModelMonitorExecutionsPaginator(
+        maxResults: Int? = nil,
+        modelMonitorConfigNameOrArn: String? = nil,
+        scheduledAfter: Date? = nil,
+        scheduledBefore: Date? = nil,
+        statusEquals: ModelMonitorExecutionStatus? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListModelMonitorExecutionsRequest, ListModelMonitorExecutionsResponse> {
+        let input = ListModelMonitorExecutionsRequest(
+            maxResults: maxResults, 
+            modelMonitorConfigNameOrArn: modelMonitorConfigNameOrArn, 
+            scheduledAfter: scheduledAfter, 
+            scheduledBefore: scheduledBefore, 
+            statusEquals: statusEquals
+        )
+        return self.listModelMonitorExecutionsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listModelPackageGroups(_:logger:)``.
@@ -19735,6 +22162,7 @@ extension SageMaker {
     ///   - createdBefore: A filter that returns the pipeline executions that were created before a specified time.
     ///   - maxResults: The maximum number of pipeline executions to return in the response.
     ///   - pipelineName: The name or Amazon Resource Name (ARN) of the pipeline.
+    ///   - pipelineVersionAlias: The alias of a pipeline version. The response includes only the executions of the version that has this alias when you make the request. If no version of the pipeline has this alias, the request fails with a ResourceNotFound error.
     ///   - sortBy: The field by which to sort results. The default is CreatedTime.
     ///   - sortOrder: The sort order for results.
     ///   - logger: Logger used for logging
@@ -19744,6 +22172,7 @@ extension SageMaker {
         createdBefore: Date? = nil,
         maxResults: Int? = nil,
         pipelineName: String? = nil,
+        pipelineVersionAlias: String? = nil,
         sortBy: SortPipelineExecutionsBy? = nil,
         sortOrder: SortOrder? = nil,
         logger: Logger = .current        
@@ -19753,6 +22182,7 @@ extension SageMaker {
             createdBefore: createdBefore, 
             maxResults: maxResults, 
             pipelineName: pipelineName, 
+            pipelineVersionAlias: pipelineVersionAlias, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
@@ -19865,6 +22295,7 @@ extension SageMaker {
     /// - Parameters:
     ///   - createdAfter: A filter that returns the pipelines that were created after a specified time.
     ///   - createdBefore: A filter that returns the pipelines that were created before a specified time.
+    ///   - managedBy: Filters the pipelines by who manages them. Specify AWS to return pipelines that Amazon Web Services manages, or CUSTOMER to return pipelines that you created. If you don't specify a value, the response includes only pipelines that you created.
     ///   - maxResults: The maximum number of pipelines to return in the response.
     ///   - pipelineNamePrefix: The prefix of the pipeline name.
     ///   - sortBy: The field by which to sort results. The default is CreatedTime.
@@ -19874,6 +22305,7 @@ extension SageMaker {
     public func listPipelinesPaginator(
         createdAfter: Date? = nil,
         createdBefore: Date? = nil,
+        managedBy: PipelineManagedBy? = nil,
         maxResults: Int? = nil,
         pipelineNamePrefix: String? = nil,
         sortBy: SortPipelinesBy? = nil,
@@ -19883,6 +22315,7 @@ extension SageMaker {
         let input = ListPipelinesRequest(
             createdAfter: createdAfter, 
             createdBefore: createdBefore, 
+            managedBy: managedBy, 
             maxResults: maxResults, 
             pipelineNamePrefix: pipelineNamePrefix, 
             sortBy: sortBy, 
@@ -19974,6 +22407,7 @@ extension SageMaker {
     ///   - creationTimeBefore: A filter that returns the projects that were created before a specified time.
     ///   - maxResults: The maximum number of projects to return in the response.
     ///   - nameContains: A filter that returns the projects whose name contains a specified string.
+    ///   - projectType: A filter that returns only projects of the specified type. A CLASSIC filter also returns projects that have no project type.
     ///   - sortBy: The field by which to sort results. The default is CreationTime.
     ///   - sortOrder: The sort order for results. The default is Ascending.
     ///   - logger: Logger used for logging
@@ -19983,6 +22417,7 @@ extension SageMaker {
         creationTimeBefore: Date? = nil,
         maxResults: Int? = nil,
         nameContains: String? = nil,
+        projectType: ProjectType? = nil,
         sortBy: ProjectSortBy? = nil,
         sortOrder: ProjectSortOrder? = nil,
         logger: Logger = .current        
@@ -19992,6 +22427,7 @@ extension SageMaker {
             creationTimeBefore: creationTimeBefore, 
             maxResults: maxResults, 
             nameContains: nameContains, 
+            projectType: projectType, 
             sortBy: sortBy, 
             sortOrder: sortOrder
         )
@@ -20427,6 +22863,52 @@ extension SageMaker {
         return self.listTrainingPlansPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listTrainingSessions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTrainingSessionsPaginator(
+        _ input: ListTrainingSessionsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListTrainingSessionsRequest, ListTrainingSessionsResponse> {
+        return .init(
+            input: input,
+            command: self.listTrainingSessions,
+            inputKey: \ListTrainingSessionsRequest.nextToken,
+            outputKey: \ListTrainingSessionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTrainingSessions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - creationTimeAfter: A filter that returns only training sessions created after the specified time.
+    ///   - creationTimeBefore: A filter that returns only training sessions created before the specified time.
+    ///   - maxResults: The maximum number of training sessions to return in the response.
+    ///   - nameContains: A string in the training session name to filter results. Only sessions whose name contains the specified string are returned.
+    ///   - statusEquals: A filter that returns only training sessions with the specified status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTrainingSessionsPaginator(
+        creationTimeAfter: Date? = nil,
+        creationTimeBefore: Date? = nil,
+        maxResults: Int? = nil,
+        nameContains: String? = nil,
+        statusEquals: TrainingSessionStatus? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListTrainingSessionsRequest, ListTrainingSessionsResponse> {
+        let input = ListTrainingSessionsRequest(
+            creationTimeAfter: creationTimeAfter, 
+            creationTimeBefore: creationTimeBefore, 
+            maxResults: maxResults, 
+            nameContains: nameContains, 
+            statusEquals: statusEquals
+        )
+        return self.listTrainingSessionsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTransformJobs(_:logger:)``.
     ///
     /// - Parameters:
@@ -20785,6 +23267,7 @@ extension SageMaker {
     ///   - direction: Associations between lineage entities have a direction. This parameter determines the direction from the StartArn(s) that the query traverses.
     ///   - filters: A set of filtering parameters that allow you to specify which entities should be returned.   Properties - Key-value pairs to match on the lineage entities' properties.   LineageTypes - A set of lineage entity types to match on. For example: TrialComponent, Artifact, or Context.   CreatedBefore - Filter entities created before this date.   ModifiedBefore - Filter entities modified before this date.   ModifiedAfter - Filter entities modified after this date.
     ///   - includeEdges:  Setting this value to True retrieves not only the entities of interest but also the Associations and lineage entities on the path. Set to False to only return lineage entities that match your query.
+    ///   - includeSource: Set to True to include the Source of each lineage entity in the response. The default is False.
     ///   - maxDepth: The maximum depth in lineage relationships from the StartArns that are traversed. Depth is a measure of the number of Associations from the StartArn entity to the matched results.
     ///   - maxResults: Limits the number of vertices in the results. Use the NextToken in a response to to retrieve the next page of results.
     ///   - startArns: A list of resource Amazon Resource Name (ARN) that represent the starting point for your lineage query.
@@ -20794,6 +23277,7 @@ extension SageMaker {
         direction: Direction? = nil,
         filters: QueryFilters? = nil,
         includeEdges: Bool? = nil,
+        includeSource: Bool? = nil,
         maxDepth: Int? = nil,
         maxResults: Int? = nil,
         startArns: [String]? = nil,
@@ -20803,6 +23287,7 @@ extension SageMaker {
             direction: direction, 
             filters: filters, 
             includeEdges: includeEdges, 
+            includeSource: includeSource, 
             maxDepth: maxDepth, 
             maxResults: maxResults, 
             startArns: startArns
@@ -20878,6 +23363,17 @@ extension SageMaker.CreateHubContentPresignedUrlsRequest: AWSPaginateToken {
     }
 }
 
+extension SageMaker.DescribeResourceAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.DescribeResourceAssociationsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            smCapacityReservationArn: self.smCapacityReservationArn
+        )
+    }
+}
+
 extension SageMaker.DescribeTrainingPlanExtensionHistoryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.DescribeTrainingPlanExtensionHistoryRequest {
@@ -20885,6 +23381,17 @@ extension SageMaker.DescribeTrainingPlanExtensionHistoryRequest: AWSPaginateToke
             maxResults: self.maxResults,
             nextToken: token,
             trainingPlanArn: self.trainingPlanArn
+        )
+    }
+}
+
+extension SageMaker.GetCapacityReservationUsageRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.GetCapacityReservationUsageRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            smCapacityReservationArn: self.smCapacityReservationArn
         )
     }
 }
@@ -21080,6 +23587,32 @@ extension SageMaker.ListCandidatesForAutoMLJobRequest: AWSPaginateToken {
     }
 }
 
+extension SageMaker.ListCandidatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListCandidatesRequest {
+        return .init(
+            filters: self.filters,
+            leaderboardArn: self.leaderboardArn,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sortBy: self.sortBy,
+            sortMetric: self.sortMetric,
+            sortOrder: self.sortOrder
+        )
+    }
+}
+
+extension SageMaker.ListCapacityReservationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListCapacityReservationsRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension SageMaker.ListClusterEventsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterEventsRequest {
@@ -21091,9 +23624,34 @@ extension SageMaker.ListClusterEventsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             nodeId: self.nodeId,
+            operationId: self.operationId,
             resourceType: self.resourceType,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder
+        )
+    }
+}
+
+extension SageMaker.ListClusterExtensionVersionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterExtensionVersionsRequest {
+        return .init(
+            extensionName: self.extensionName,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension SageMaker.ListClusterExtensionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterExtensionsRequest {
+        return .init(
+            clusterArn: self.clusterArn,
+            creationTimeAfter: self.creationTimeAfter,
+            creationTimeBefore: self.creationTimeBefore,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -21111,6 +23669,23 @@ extension SageMaker.ListClusterNodesRequest: AWSPaginateToken {
             nextToken: token,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder
+        )
+    }
+}
+
+extension SageMaker.ListClusterOperationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListClusterOperationsRequest {
+        return .init(
+            clusterName: self.clusterName,
+            creationTimeAfter: self.creationTimeAfter,
+            creationTimeBefore: self.creationTimeBefore,
+            maxResults: self.maxResults,
+            nextToken: token,
+            sortBy: self.sortBy,
+            sortOrder: self.sortOrder,
+            status: self.status,
+            type: self.type
         )
     }
 }
@@ -21386,6 +23961,17 @@ extension SageMaker.ListFlowDefinitionsRequest: AWSPaginateToken {
     }
 }
 
+extension SageMaker.ListGlobalInferenceGatewaysRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListGlobalInferenceGatewaysRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension SageMaker.ListHumanTaskUisRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListHumanTaskUisRequest {
@@ -21490,6 +24076,18 @@ extension SageMaker.ListInferenceExperimentsRequest: AWSPaginateToken {
     }
 }
 
+extension SageMaker.ListInferenceGatewaysRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceGatewaysRequest {
+        return .init(
+            filters: self.filters,
+            identifier: self.identifier,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension SageMaker.ListInferenceRecommendationsJobStepsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceRecommendationsJobStepsRequest {
@@ -21519,6 +24117,16 @@ extension SageMaker.ListInferenceRecommendationsJobsRequest: AWSPaginateToken {
             sortBy: self.sortBy,
             sortOrder: self.sortOrder,
             statusEquals: self.statusEquals
+        )
+    }
+}
+
+extension SageMaker.ListInferenceRoutersInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListInferenceRoutersInput {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -21583,6 +24191,16 @@ extension SageMaker.ListLabelingJobsRequest: AWSPaginateToken {
             sortBy: self.sortBy,
             sortOrder: self.sortOrder,
             statusEquals: self.statusEquals
+        )
+    }
+}
+
+extension SageMaker.ListLeaderboardsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListLeaderboardsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -21724,6 +24342,32 @@ extension SageMaker.ListModelMetadataRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             searchExpression: self.searchExpression
+        )
+    }
+}
+
+extension SageMaker.ListModelMonitorConfigsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListModelMonitorConfigsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            targetName: self.targetName,
+            targetType: self.targetType
+        )
+    }
+}
+
+extension SageMaker.ListModelMonitorExecutionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListModelMonitorExecutionsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            modelMonitorConfigNameOrArn: self.modelMonitorConfigNameOrArn,
+            nextToken: token,
+            scheduledAfter: self.scheduledAfter,
+            scheduledBefore: self.scheduledBefore,
+            statusEquals: self.statusEquals
         )
     }
 }
@@ -21953,6 +24597,7 @@ extension SageMaker.ListPipelineExecutionsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             pipelineName: self.pipelineName,
+            pipelineVersionAlias: self.pipelineVersionAlias,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder
         )
@@ -21990,6 +24635,7 @@ extension SageMaker.ListPipelinesRequest: AWSPaginateToken {
         return .init(
             createdAfter: self.createdAfter,
             createdBefore: self.createdBefore,
+            managedBy: self.managedBy,
             maxResults: self.maxResults,
             nextToken: token,
             pipelineNamePrefix: self.pipelineNamePrefix,
@@ -22026,6 +24672,7 @@ extension SageMaker.ListProjectsInput: AWSPaginateToken {
             maxResults: self.maxResults,
             nameContains: self.nameContains,
             nextToken: token,
+            projectType: self.projectType,
             sortBy: self.sortBy,
             sortOrder: self.sortOrder
         )
@@ -22163,6 +24810,20 @@ extension SageMaker.ListTrainingPlansRequest: AWSPaginateToken {
     }
 }
 
+extension SageMaker.ListTrainingSessionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SageMaker.ListTrainingSessionsRequest {
+        return .init(
+            creationTimeAfter: self.creationTimeAfter,
+            creationTimeBefore: self.creationTimeBefore,
+            maxResults: self.maxResults,
+            nameContains: self.nameContains,
+            nextToken: token,
+            statusEquals: self.statusEquals
+        )
+    }
+}
+
 extension SageMaker.ListTransformJobsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SageMaker.ListTransformJobsRequest {
@@ -22272,6 +24933,7 @@ extension SageMaker.QueryLineageRequest: AWSPaginateToken {
             direction: self.direction,
             filters: self.filters,
             includeEdges: self.includeEdges,
+            includeSource: self.includeSource,
             maxDepth: self.maxDepth,
             maxResults: self.maxResults,
             nextToken: token,
@@ -22429,7 +25091,7 @@ extension SageMaker {
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageRequest, _>(
             acceptors: [
-                .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFoundException")),
+                .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFound")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("imageStatus", expected: "DELETE_FAILED")),
                 .init(state: .failure, matcher: AWSErrorCodeMatcher("ValidationException")),
             ],
@@ -22552,7 +25214,7 @@ extension SageMaker {
     ) async throws {
         let waiter = AWSClient.Waiter<DescribeImageVersionRequest, _>(
             acceptors: [
-                .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFoundException")),
+                .init(state: .success, matcher: AWSErrorCodeMatcher("ResourceNotFound")),
                 .init(state: .failure, matcher: try! JMESPathMatcher("imageVersionStatus", expected: "DELETE_FAILED")),
                 .init(state: .failure, matcher: AWSErrorCodeMatcher("ValidationException")),
             ],

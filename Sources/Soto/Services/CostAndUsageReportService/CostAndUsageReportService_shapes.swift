@@ -488,7 +488,7 @@ extension CostAndUsageReportService {
 /// Error enum for CostAndUsageReportService
 public struct CostAndUsageReportServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// A report with the specified name already exists in the account. Specify a different report name.
         case duplicateReportNameException = "DuplicateReportNameException"
         /// An error on the server occurred during the processing of your request. Try again later.

@@ -156,13 +156,13 @@ extension GlobalAccelerator {
         /// The date and time that the accelerator was created.
         public let createdTime: Date?
         /// The Domain Name System (DNS) name that Global Accelerator creates that points to an accelerator's static IPv4 addresses. The naming convention for the DNS name for an accelerator is the following: A lowercase letter a,
-        /// 			followed by a 16-bit random hex string, followed by .awsglobalaccelerator.com. For example:
+        /// 			followed by a 16-character random hexadecimal string, followed by .awsglobalaccelerator.com. For example:
         /// 			a1234567890abcdef.awsglobalaccelerator.com. If you have a dual-stack accelerator, you also have a second DNS name, DualStackDnsName, that points to both  			the A record and the AAAA record for all four static addresses for the accelerator: two IPv4 addresses and two IPv6 addresses. For more information about the default DNS name, see
         /// 			Support for DNS addressing in Global Accelerator in the Global Accelerator Developer Guide.
         public let dnsName: String?
         /// The Domain Name System (DNS) name that Global Accelerator creates that points to a dual-stack accelerator's four static IP addresses:
         /// 			two IPv4 addresses and two IPv6 addresses. The naming convention for the dual-stack DNS name is the following: A lowercase letter a,
-        /// 			followed by a 16-bit random hex string, followed by .dualstack.awsglobalaccelerator.com. For example:
+        /// 			followed by a 16-character random hexadecimal string, followed by .dualstack.awsglobalaccelerator.com. For example:
         /// 			a1234567890abcdef.dualstack.awsglobalaccelerator.com. Note: Global Accelerator also assigns a default DNS name, DnsName, to your accelerator that points just to the static IPv4 addresses.  For more information, see
         /// 			Support for DNS addressing in Global Accelerator in the Global Accelerator Developer Guide.
         public let dualStackDnsName: String?
@@ -545,8 +545,10 @@ extension GlobalAccelerator {
         /// 	    	When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns
         /// 	    	you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges
         /// 	    	to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is
-        /// 			because Global Accelerator assigns each address range to a different network zone, for high availability. You can specify one or two addresses, separated by a space. Do not include the /32 suffix. Note that you can't update IP addresses for an existing accelerator. To change them, you must create a new
-        /// 			accelerator with the new addresses. For more information, see Bring
+        /// 			because Global Accelerator assigns each address range to a different network zone, for high availability. You can specify one or two addresses, separated by a space. Do not include the /32 suffix. If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to
+        /// 			use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later.
+        /// 			For more information, see Update
+        /// 			an accelerator to change your IP addresses in the Global Accelerator Developer Guide. For more information, see Bring
         /// 		    your own IP addresses (BYOIP) in the Global Accelerator Developer Guide.
         public let ipAddresses: [String]?
         /// The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.
@@ -680,8 +682,10 @@ extension GlobalAccelerator {
         /// 			When you create an accelerator, you can assign one IPv4 address from your range to it. Global Accelerator assigns
         /// 			you a second static IPv4 address from an Amazon IP address range. If you bring two IPv4 address ranges
         /// 			to Amazon Web Services, you can assign one IPv4 address from each range to your accelerator. This restriction is
-        /// 			because Global Accelerator assigns each address range to a different network zone, for high availability. You can specify one or two addresses, separated by a space. Do not include the /32 suffix. Note that you can't update IP addresses for an existing accelerator. To change them, you must create a new
-        /// 			accelerator with the new addresses. For more information, see Bring
+        /// 			because Global Accelerator assigns each address range to a different network zone, for high availability. You can specify one or two addresses, separated by a space. Do not include the /32 suffix. If you create an accelerator with only IP addresses provided by Global Accelerator, you can't update it later to
+        /// 			use BYOIP addresses. If you create an accelerator with at least one BYOIP address, you can update its IP addresses later.
+        /// 			For more information, see Update
+        /// 			an accelerator to change your IP addresses in the Global Accelerator Developer Guide. For more information, see Bring
         /// 			your own IP addresses (BYOIP) in the Global Accelerator Developer Guide.
         public let ipAddresses: [String]?
         /// The IP address type that an accelerator supports. For a custom routing accelerator, the value must be IPV4.
@@ -1043,7 +1047,7 @@ extension GlobalAccelerator {
         /// The date and time that the accelerator was created.
         public let createdTime: Date?
         /// The Domain Name System (DNS) name that Global Accelerator creates that points to an accelerator's static IPv4 addresses.  The naming convention for the DNS name is the following: A lowercase letter a,
-        /// 			followed by a 16-bit random hex string, followed by .awsglobalaccelerator.com. For example:
+        /// 			followed by a 16-character random hexadecimal string, followed by .awsglobalaccelerator.com. For example:
         /// 			a1234567890abcdef.awsglobalaccelerator.com. If you have a dual-stack accelerator, you also have a second DNS name, DualStackDnsName, that points to both the A record
         /// 			and the AAAA record for all four static addresses for the accelerator: two IPv4 addresses and two IPv6 addresses. For more information about the default DNS name, see
         /// 			Support for DNS addressing in Global Accelerator in the Global Accelerator Developer Guide.
@@ -1098,8 +1102,7 @@ extension GlobalAccelerator {
         /// 			bucket.
         public let flowLogsS3Bucket: String?
         /// The prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if
-        /// 			FlowLogsEnabled is true. If you don’t specify a prefix, the flow logs are stored in the
-        /// 			root of the bucket. If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following: DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id
+        /// 			FlowLogsEnabled is true. If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following: DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id
         public let flowLogsS3Prefix: String?
 
         @inlinable
@@ -1806,10 +1809,12 @@ extension GlobalAccelerator {
         /// 			that can be added to accelerators and principals that have permission to add the endpoints.
         public let attachmentArn: String?
         /// Indicates whether client IP address preservation is enabled for an endpoint.
-        /// 			The value is true or false. The default value is true for Application Load Balancer endpoints.  If the value is set to true, the client's IP address is preserved in the X-Forwarded-For request header as
-        /// 			traffic travels to applications on the endpoint fronted by the accelerator. Client IP address preservation is supported, in specific Amazon Web Services Regions, for endpoints that are Application Load
-        /// 			Balancers, Amazon EC2 instances, and Network Load Balancers with security groups. IMPORTANT: You cannot use client IP address preservation
-        /// 			with Network Load Balancers with TLS listeners. For more information, see
+        /// 			The value is true or false. The default value is true for Application Load Balancer endpoints.  If the value is set to true, the client's IP address is preserved in packets that arrive at the endpoint.
+        /// 			For Amazon EC2 instance and Network Load Balancer endpoints, the client IP address is the source address in the IP header of the packet.
+        /// 			For Application Load Balancer endpoints, because the Application Load Balancer terminates the incoming TCP connection, the client IP address is available
+        /// 			in the X-Forwarded-For request header. Client IP address preservation is supported in all Amazon Web Services Regions where Global Accelerator is supported,
+        /// 			for endpoints that are Application Load Balancers, Amazon EC2 instances, and Network Load Balancers with security groups.
+        /// 			This includes Network Load Balancers that have TLS listeners. For more information, see
         /// 			Preserve client IP addresses in Global Accelerator in the Global Accelerator Developer Guide.
         public let clientIPPreservationEnabled: Bool?
         /// An ID for the endpoint. If the endpoint is a Network Load Balancer or Application Load Balancer, this is the Amazon
@@ -1849,10 +1854,12 @@ extension GlobalAccelerator {
 
     public struct EndpointDescription: AWSDecodableShape {
         /// Indicates whether client IP address preservation is enabled for an endpoint.
-        /// 			The value is true or false. The default value is true for Application Load Balancers endpoints.  If the value is set to true, the client's IP address is preserved in the X-Forwarded-For request header as
-        /// 			traffic travels to applications on the endpoint fronted by the accelerator. Client IP address preservation is supported, in specific Amazon Web Services Regions, for endpoints that are Application Load
-        /// 			Balancers, Amazon EC2 instances, and Network Load Balancers with security groups. IMPORTANT: You cannot use client IP address preservation
-        /// 			with Network Load Balancers with TLS listeners. For more information, see
+        /// 			The value is true or false. The default value is true for Application Load Balancers endpoints.  If the value is set to true, the client's IP address is preserved in packets that arrive at the endpoint.
+        /// 			For Amazon EC2 instance and Network Load Balancer endpoints, the client IP address is the source address in the IP header of the packet.
+        /// 			For Application Load Balancer endpoints, because the Application Load Balancer terminates the incoming TCP connection, the client IP address is available
+        /// 			in the X-Forwarded-For request header. Client IP address preservation is supported in all Amazon Web Services Regions where Global Accelerator is supported,
+        /// 			for endpoints that are Application Load Balancers, Amazon EC2 instances, and Network Load Balancers with security groups.
+        /// 			This includes Network Load Balancers that have TLS listeners. For more information, see
         /// 			Preserve client IP addresses in Global Accelerator in the Global Accelerator Developer Guide.
         public let clientIPPreservationEnabled: Bool?
         /// An ID for the endpoint. If the endpoint is a Network Load Balancer or Application Load Balancer, this is the Amazon
@@ -1948,8 +1955,10 @@ extension GlobalAccelerator {
     }
 
     public struct EndpointIdentifier: AWSEncodableShape {
-        /// Indicates whether client IP address preservation is enabled for an endpoint. The value is true or false.  If the value is set to true, the client's IP address is preserved in the X-Forwarded-For request header as
-        /// 			traffic travels to applications on the endpoint fronted by the accelerator.
+        /// Indicates whether client IP address preservation is enabled for an endpoint. The value is true or false.  If the value is set to true, the client's IP address is preserved in packets that arrive at the endpoint.
+        /// 			For Amazon EC2 instance and Network Load Balancer endpoints, the client IP address is the source address in the IP header of the packet.
+        /// 			For Application Load Balancer endpoints, because the Application Load Balancer terminates the incoming TCP connection, the client IP address is available
+        /// 			in the X-Forwarded-For request header.
         public let clientIPPreservationEnabled: Bool?
         /// An ID for the endpoint. If the endpoint is a Network Load Balancer or Application Load Balancer, this is the Amazon
         /// 			Resource Name (ARN) of the resource. If the endpoint is an Elastic IP address, this is the Elastic IP address
@@ -1972,7 +1981,28 @@ extension GlobalAccelerator {
         }
     }
 
+    public struct IpAddressDetail: AWSDecodableShape {
+        /// The static IP address.
+        public let ipAddress: String?
+        /// The network zone that the specified IP address is located on.
+        public let networkZone: String?
+
+        @inlinable
+        public init(ipAddress: String? = nil, networkZone: String? = nil) {
+            self.ipAddress = ipAddress
+            self.networkZone = networkZone
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case ipAddress = "IpAddress"
+            case networkZone = "NetworkZone"
+        }
+    }
+
     public struct IpSet: AWSDecodableShape {
+        /// The array of IP addresses in the IP address set, with detailed information about the IP addresses.
+        /// 		An IP address set can have a maximum of two IP addresses.
+        public let ipAddressDetails: [IpAddressDetail]?
         /// The array of IP addresses in the IP address set. An IP address set can have a maximum of two IP addresses.
         public let ipAddresses: [String]?
         /// The types of IP addresses included in this IP set.
@@ -1981,7 +2011,8 @@ extension GlobalAccelerator {
         public let ipFamily: String?
 
         @inlinable
-        public init(ipAddresses: [String]? = nil, ipAddressFamily: IpAddressFamily? = nil) {
+        public init(ipAddressDetails: [IpAddressDetail]? = nil, ipAddresses: [String]? = nil, ipAddressFamily: IpAddressFamily? = nil) {
+            self.ipAddressDetails = ipAddressDetails
             self.ipAddresses = ipAddresses
             self.ipAddressFamily = ipAddressFamily
             self.ipFamily = nil
@@ -1989,13 +2020,15 @@ extension GlobalAccelerator {
 
         @available(*, deprecated, message: "Members ipFamily have been deprecated")
         @inlinable
-        public init(ipAddresses: [String]? = nil, ipAddressFamily: IpAddressFamily? = nil, ipFamily: String? = nil) {
+        public init(ipAddressDetails: [IpAddressDetail]? = nil, ipAddresses: [String]? = nil, ipAddressFamily: IpAddressFamily? = nil, ipFamily: String? = nil) {
+            self.ipAddressDetails = ipAddressDetails
             self.ipAddresses = ipAddresses
             self.ipAddressFamily = ipAddressFamily
             self.ipFamily = ipFamily
         }
 
         private enum CodingKeys: String, CodingKey {
+            case ipAddressDetails = "IpAddressDetails"
             case ipAddresses = "IpAddresses"
             case ipAddressFamily = "IpAddressFamily"
             case ipFamily = "IpFamily"
@@ -2610,7 +2643,7 @@ extension GlobalAccelerator {
         public let destinationTrafficState: CustomRoutingDestinationTrafficState?
         /// The Amazon Resource Name (ARN) of the endpoint group.
         public let endpointGroupArn: String?
-        /// The IP address of the VPC subnet (the subnet ID).
+        /// The ID of the virtual private cloud (VPC) subnet.
         public let endpointId: String?
         /// The protocols supported by the endpoint group.
         public let protocols: [CustomRoutingProtocol]?
@@ -2784,7 +2817,7 @@ extension GlobalAccelerator {
     }
 
     public struct Resource: AWSEncodableShape & AWSDecodableShape {
-        /// An IP address range, in CIDR format, that is specified as resource. The address must
+        /// An IP address range, in CIDR format, that is specified as a resource. The address must
         /// 			be provisioned and advertised in Global Accelerator by following the bring your own IP address (BYOIP) process
         /// 			for Global Accelerator For more information, see
         /// 			Bring your own IP addresses (BYOIP) in
@@ -2977,7 +3010,10 @@ extension GlobalAccelerator {
         public let acceleratorArn: String
         /// Indicates whether an accelerator is enabled. The value is true or false. The default value is true.  If the value is set to true, the accelerator cannot be deleted. If set to false, the accelerator can be deleted.
         public let enabled: Bool?
-        /// The IP addresses for an accelerator.
+        /// The IP addresses for an accelerator. Specify one or two IPv4 addresses. Do not include the /32 suffix. You can update IP addresses only for an accelerator that you created with at least one BYOIP address. You can't
+        /// 			update an accelerator that has only IP addresses provided by Global Accelerator to use BYOIP addresses. Instead, create
+        /// 			a new accelerator with your BYOIP addresses. For more information, see Update
+        /// 			an accelerator to change your IP addresses in the Global Accelerator Developer Guide.
         public let ipAddresses: [String]?
         /// The IP address type that an accelerator supports. For a standard accelerator, the value can be IPV4 or DUAL_STACK.
         public let ipAddressType: IpAddressType?
@@ -3112,8 +3148,7 @@ extension GlobalAccelerator {
         /// 		bucket.
         public let flowLogsS3Bucket: String?
         /// Update the prefix for the location in the Amazon S3 bucket for the flow logs. Attribute is required if
-        /// 		FlowLogsEnabled is true.  If you don’t specify a prefix, the flow logs are stored in the
-        /// 		root of the bucket. If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following: DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id
+        /// 		FlowLogsEnabled is true.  If you specify slash (/) for the S3 bucket prefix, the log file bucket folder structure will include a double slash (//), like the following: DOC-EXAMPLE-BUCKET//AWSLogs/aws_account_id
         public let flowLogsS3Prefix: String?
 
         @inlinable
@@ -3439,7 +3474,7 @@ extension GlobalAccelerator {
 /// Error enum for GlobalAccelerator
 public struct GlobalAcceleratorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The accelerator that you specified could not be disabled.
         case acceleratorNotDisabledException = "AcceleratorNotDisabledException"
         /// The accelerator that you specified doesn't exist.
@@ -3458,7 +3493,7 @@ public struct GlobalAcceleratorErrorType: AWSErrorType, Decodable {
         case byoipCidrNotFoundException = "ByoipCidrNotFoundException"
         /// You can't use both of those options.
         case conflictException = "ConflictException"
-        /// The endpoint that you specified doesn't exist.
+        /// The endpoint that you specified already exists.
         case endpointAlreadyExistsException = "EndpointAlreadyExistsException"
         /// The endpoint group that you specified already exists.
         case endpointGroupAlreadyExistsException = "EndpointGroupAlreadyExistsException"

@@ -801,7 +801,7 @@ extension SSMQuickSetup {
 /// Error enum for SSMQuickSetup
 public struct SSMQuickSetupErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The requester has insufficient permissions to perform the operation.
         case accessDeniedException = "AccessDeniedException"
         /// Another request is being processed. Wait a few minutes and try again.

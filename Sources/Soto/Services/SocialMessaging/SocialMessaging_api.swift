@@ -423,6 +423,35 @@ public struct SocialMessaging: AWSService {
         return try await self.deleteWhatsAppMessageTemplate(input, logger: logger)
     }
 
+    /// Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    @Sendable
+    @inlinable
+    public func deleteWhatsAppUsername(_ input: DeleteWhatsAppUsernameInput, logger: Logger = .current) async throws -> DeleteWhatsAppUsernameOutput {
+        try await self.client.execute(
+            operation: "DeleteWhatsAppUsername", 
+            path: "/v1/whatsapp/username", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the business username of a WhatsApp business phone number. Other businesses can then claim the username. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    ///
+    /// Parameters:
+    ///   - originationPhoneNumberId: The unique identifier of the phone number whose username to delete. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteWhatsAppUsername(
+        originationPhoneNumberId: String,
+        logger: Logger = .current        
+    ) async throws -> DeleteWhatsAppUsernameOutput {
+        let input = DeleteWhatsAppUsernameInput(
+            originationPhoneNumberId: originationPhoneNumberId
+        )
+        return try await self.deleteWhatsAppUsername(input, logger: logger)
+    }
+
     /// Deprecates a published WhatsApp Flow, marking it as no longer recommended for use. The Flow must be in PUBLISHED status. This is an irreversible operation.
     @Sendable
     @inlinable
@@ -959,6 +988,35 @@ public struct SocialMessaging: AWSService {
         return try await self.listWhatsAppTemplateLibrary(input, logger: logger)
     }
 
+    /// Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call UpdateWhatsAppUsername. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    @Sendable
+    @inlinable
+    public func listWhatsAppUsernameSuggestions(_ input: ListWhatsAppUsernameSuggestionsInput, logger: Logger = .current) async throws -> ListWhatsAppUsernameSuggestionsOutput {
+        try await self.client.execute(
+            operation: "ListWhatsAppUsernameSuggestions", 
+            path: "/v1/whatsapp/username/suggestions", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the usernames that Meta has reserved for the business portfolio of a WhatsApp business phone number. A reserved username is more likely to be approved. To adopt one, call UpdateWhatsAppUsername. If a Facebook Page or Instagram account already uses a suggested username, you must link your phone number to that account first. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    ///
+    /// Parameters:
+    ///   - originationPhoneNumberId: The unique identifier of the phone number to list username suggestions for. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listWhatsAppUsernameSuggestions(
+        originationPhoneNumberId: String,
+        logger: Logger = .current        
+    ) async throws -> ListWhatsAppUsernameSuggestionsOutput {
+        let input = ListWhatsAppUsernameSuggestionsInput(
+            originationPhoneNumberId: originationPhoneNumberId
+        )
+        return try await self.listWhatsAppUsernameSuggestions(input, logger: logger)
+    }
+
     /// Upload a media file to the WhatsApp service. Only the specified originationPhoneNumberId has the permissions to send the media file when using SendWhatsAppMessage. You must use either sourceS3File or sourceS3PresignedUrl for the source. If both or neither are specified then an InvalidParameterException is returned.
     @Sendable
     @inlinable
@@ -1421,6 +1479,41 @@ public struct SocialMessaging: AWSService {
             templateName: templateName
         )
         return try await self.updateWhatsAppMessageTemplate(input, logger: logger)
+    }
+
+    /// Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    @Sendable
+    @inlinable
+    public func updateWhatsAppUsername(_ input: UpdateWhatsAppUsernameInput, logger: Logger = .current) async throws -> UpdateWhatsAppUsernameOutput {
+        try await self.client.execute(
+            operation: "UpdateWhatsAppUsername", 
+            path: "/v1/whatsapp/username", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adopts or changes the business username of a WhatsApp business phone number. A phone number can have only one username, and usernames are unique across WhatsApp. If your Amazon Web Services account hasn't accepted the WhatsApp username agreement, this operation returns AccessDeniedException. Accept the agreement, and then retry the request.
+    ///
+    /// Parameters:
+    ///   - originationPhoneNumberId: The unique identifier of the phone number to set the username for. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+    ///   - transferAction: What to do when another phone number in the same business portfolio already uses the username. Valid values are none and force_transfer. With none, the default, the request fails. With force_transfer, the username moves from the other phone number to this one.
+    ///   - username: The username to adopt. A username is 3 to 35 characters long and can contain only lowercase letters (a-z), digits (0-9), periods (.), and underscores (_). It must contain at least one letter, can't start or end with a period or contain two consecutive periods, can't start with www, and can't end with a domain suffix such as .com. Usernames are compared without regard to case. Meta can reject a username that meets these rules. If a Facebook Page or Instagram account already uses the username, you must link your phone number to that account first.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateWhatsAppUsername(
+        originationPhoneNumberId: String,
+        transferAction: String? = nil,
+        username: String,
+        logger: Logger = .current        
+    ) async throws -> UpdateWhatsAppUsernameOutput {
+        let input = UpdateWhatsAppUsernameInput(
+            originationPhoneNumberId: originationPhoneNumberId, 
+            transferAction: transferAction, 
+            username: username
+        )
+        return try await self.updateWhatsAppUsername(input, logger: logger)
     }
 }
 

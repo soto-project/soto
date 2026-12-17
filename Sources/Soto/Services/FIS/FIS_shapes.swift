@@ -3236,7 +3236,7 @@ extension FIS {
 /// Error enum for FIS
 public struct FISErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request could not be processed because of a conflict.
         case conflictException = "ConflictException"
         /// The specified resource cannot be found.

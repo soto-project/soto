@@ -938,7 +938,7 @@ extension AccountAccess {
 /// Error enum for AccountAccess
 public struct AccountAccessErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The resource you are trying to create already exists. To retrieve the existing resource, use the corresponding Get operation.

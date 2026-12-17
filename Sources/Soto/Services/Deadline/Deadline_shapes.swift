@@ -36,6 +36,7 @@ extension Deadline {
         @inlinable public static var a10g: Self { .init(rawValue: "a10g") }
         @inlinable public static var l4: Self { .init(rawValue: "l4") }
         @inlinable public static var l40s: Self { .init(rawValue: "l40s") }
+        @inlinable public static var rtxPro4500: Self { .init(rawValue: "rtx-pro-4500") }
         @inlinable public static var rtxProServer6000: Self { .init(rawValue: "rtx-pro-server-6000") }
         @inlinable public static var t4: Self { .init(rawValue: "t4") }
     }
@@ -343,6 +344,15 @@ extension Deadline {
         @inlinable public static var shared: Self { .init(rawValue: "SHARED") }
     }
 
+    public struct FleetSoftwareAddOnName: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var docker: Self { .init(rawValue: "docker") }
+    }
+
     public struct FleetStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -454,6 +464,18 @@ extension Deadline {
         @inlinable public static var manager: Self { .init(rawValue: "MANAGER") }
         @inlinable public static var owner: Self { .init(rawValue: "OWNER") }
         @inlinable public static var viewer: Self { .init(rawValue: "VIEWER") }
+    }
+
+    public struct MembershipResourceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var farm: Self { .init(rawValue: "FARM") }
+        @inlinable public static var fleet: Self { .init(rawValue: "FLEET") }
+        @inlinable public static var job: Self { .init(rawValue: "JOB") }
+        @inlinable public static var queue: Self { .init(rawValue: "QUEUE") }
     }
 
     public struct PathFormat: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -1077,14 +1099,30 @@ extension Deadline {
     }
 
     public enum JobParameter: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// A boolean value represented as a string. Accepted values are true, false, yes, no, on, off, 1, and 0, case-insensitive.
+        case bool(String)
+        /// A list of boolean values, each represented as a string.
+        case boolList([String])
         /// A double precision IEEE-754 floating point number represented as a string.
         case float(String)
+        /// A list of double precision IEEE-754 floating point numbers, each represented as a string.
+        case floatList([String])
         /// A signed integer represented as a string.
         case int(String)
+        /// A list of signed integers, each represented as a string.
+        case intList([String])
+        /// A list of lists of signed integers, each represented as a string.
+        case intListList([[String]])
         /// A file system path represented as a string.
         case path(String)
+        /// A list of file system paths, each represented as a string.
+        case pathList([String])
+        /// An Open Job Description range expression represented as a string, such as 1-10:2.
+        case rangeExpr(String)
         /// A UTF-8 string.
         case string(String)
+        /// A list of UTF-8 strings.
+        case stringList([String])
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -1096,57 +1134,191 @@ extension Deadline {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .bool:
+                let value = try container.decode(String.self, forKey: .bool)
+                self = .bool(value)
+            case .boolList:
+                let value = try container.decode([String].self, forKey: .boolList)
+                self = .boolList(value)
             case .float:
                 let value = try container.decode(String.self, forKey: .float)
                 self = .float(value)
+            case .floatList:
+                let value = try container.decode([String].self, forKey: .floatList)
+                self = .floatList(value)
             case .int:
                 let value = try container.decode(String.self, forKey: .int)
                 self = .int(value)
+            case .intList:
+                let value = try container.decode([String].self, forKey: .intList)
+                self = .intList(value)
+            case .intListList:
+                let value = try container.decode([[String]].self, forKey: .intListList)
+                self = .intListList(value)
             case .path:
                 let value = try container.decode(String.self, forKey: .path)
                 self = .path(value)
+            case .pathList:
+                let value = try container.decode([String].self, forKey: .pathList)
+                self = .pathList(value)
+            case .rangeExpr:
+                let value = try container.decode(String.self, forKey: .rangeExpr)
+                self = .rangeExpr(value)
             case .string:
                 let value = try container.decode(String.self, forKey: .string)
                 self = .string(value)
+            case .stringList:
+                let value = try container.decode([String].self, forKey: .stringList)
+                self = .stringList(value)
             }
         }
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .bool(let value):
+                try container.encode(value, forKey: .bool)
+            case .boolList(let value):
+                try container.encode(value, forKey: .boolList)
             case .float(let value):
                 try container.encode(value, forKey: .float)
+            case .floatList(let value):
+                try container.encode(value, forKey: .floatList)
             case .int(let value):
                 try container.encode(value, forKey: .int)
+            case .intList(let value):
+                try container.encode(value, forKey: .intList)
+            case .intListList(let value):
+                try container.encode(value, forKey: .intListList)
             case .path(let value):
                 try container.encode(value, forKey: .path)
+            case .pathList(let value):
+                try container.encode(value, forKey: .pathList)
+            case .rangeExpr(let value):
+                try container.encode(value, forKey: .rangeExpr)
             case .string(let value):
                 try container.encode(value, forKey: .string)
+            case .stringList(let value):
+                try container.encode(value, forKey: .stringList)
             }
         }
 
         public func validate(name: String) throws {
             switch self {
+            case .bool(let value):
+                try self.validate(value, name: "bool", parent: name, max: 5)
+                try self.validate(value, name: "bool", parent: name, min: 1)
+                try self.validate(value, name: "bool", parent: name, pattern: "^([Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee]|[Yy][Ee][Ss]|[Nn][Oo]|[Oo][Nn]|[Oo][Ff][Ff]|[01])$")
+            case .boolList(let value):
+                try value.forEach {
+                    try validate($0, name: "boolList[]", parent: name, max: 5)
+                    try validate($0, name: "boolList[]", parent: name, min: 1)
+                    try validate($0, name: "boolList[]", parent: name, pattern: "^([Tt][Rr][Uu][Ee]|[Ff][Aa][Ll][Ss][Ee]|[Yy][Ee][Ss]|[Nn][Oo]|[Oo][Nn]|[Oo][Ff][Ff]|[01])$")
+                }
+                try self.validate(value, name: "boolList", parent: name, max: 512)
             case .float(let value):
                 try self.validate(value, name: "float", parent: name, max: 26)
                 try self.validate(value, name: "float", parent: name, min: 1)
                 try self.validate(value, name: "float", parent: name, pattern: "^[-]?(0|[1-9][0-9]*)([.][0-9]+)?([eE][+-]?[0-9]+)?$")
+            case .floatList(let value):
+                try value.forEach {
+                    try validate($0, name: "floatList[]", parent: name, max: 26)
+                    try validate($0, name: "floatList[]", parent: name, min: 1)
+                    try validate($0, name: "floatList[]", parent: name, pattern: "^[-]?(0|[1-9][0-9]*)([.][0-9]+)?([eE][+-]?[0-9]+)?$")
+                }
+                try self.validate(value, name: "floatList", parent: name, max: 512)
             case .int(let value):
                 try self.validate(value, name: "int", parent: name, max: 20)
                 try self.validate(value, name: "int", parent: name, min: 1)
                 try self.validate(value, name: "int", parent: name, pattern: "^[-]?(0|[1-9][0-9]*)$")
+            case .intList(let value):
+                try value.forEach {
+                    try validate($0, name: "intList[]", parent: name, max: 20)
+                    try validate($0, name: "intList[]", parent: name, min: 1)
+                    try validate($0, name: "intList[]", parent: name, pattern: "^[-]?(0|[1-9][0-9]*)$")
+                }
+                try self.validate(value, name: "intList", parent: name, max: 512)
+            case .intListList(let value):
+                try value.forEach {
+                    try validate($0, name: "intListList[]", parent: name, max: 64)
+                }
+                try self.validate(value, name: "intListList", parent: name, max: 512)
             case .path(let value):
                 try self.validate(value, name: "path", parent: name, max: 1024)
+            case .pathList(let value):
+                try value.forEach {
+                    try validate($0, name: "pathList[]", parent: name, max: 1024)
+                }
+                try self.validate(value, name: "pathList", parent: name, max: 64)
+            case .rangeExpr(let value):
+                try self.validate(value, name: "rangeExpr", parent: name, max: 1024)
+                try self.validate(value, name: "rangeExpr", parent: name, min: 1)
             case .string(let value):
                 try self.validate(value, name: "string", parent: name, max: 1024)
+            case .stringList(let value):
+                try value.forEach {
+                    try validate($0, name: "stringList[]", parent: name, max: 1024)
+                }
+                try self.validate(value, name: "stringList", parent: name, max: 64)
             }
         }
 
         private enum CodingKeys: String, CodingKey {
+            case bool = "bool"
+            case boolList = "boolList"
             case float = "float"
+            case floatList = "floatList"
             case int = "int"
+            case intList = "intList"
+            case intListList = "intListList"
             case path = "path"
+            case pathList = "pathList"
+            case rangeExpr = "rangeExpr"
             case string = "string"
+            case stringList = "stringList"
+        }
+    }
+
+    public enum MembershipSummary: AWSDecodableShape, Sendable {
+        /// A membership on a farm.
+        case farm(FarmMember)
+        /// A membership on a fleet.
+        case fleet(FleetMember)
+        /// A membership on a job.
+        case job(JobMember)
+        /// A membership on a queue.
+        case queue(QueueMember)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .farm:
+                let value = try container.decode(FarmMember.self, forKey: .farm)
+                self = .farm(value)
+            case .fleet:
+                let value = try container.decode(FleetMember.self, forKey: .fleet)
+                self = .fleet(value)
+            case .job:
+                let value = try container.decode(JobMember.self, forKey: .job)
+                self = .job(value)
+            case .queue:
+                let value = try container.decode(QueueMember.self, forKey: .queue)
+                self = .queue(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case farm = "farm"
+            case fleet = "fleet"
+            case job = "job"
+            case queue = "queue"
         }
     }
 
@@ -1521,9 +1693,9 @@ extension Deadline {
     }
 
     public struct AcceleratorSelection: AWSEncodableShape & AWSDecodableShape {
-        /// The name of the chip used by the GPU accelerator. The available GPU accelerators are:    t4 - NVIDIA T4 Tensor Core GPU (16 GiB memory)    a10g - NVIDIA A10G Tensor Core GPU (24 GiB memory)    l4 - NVIDIA L4 Tensor Core GPU (24 GiB memory)    l40s - NVIDIA L40S Tensor Core GPU (48 GiB memory)    rtx-pro-server-6000 - NVIDIA RTX PRO Server 6000 GPU (96 GiB memory)
+        /// The name of the chip used by the GPU accelerator. The available GPU accelerators are:    t4 - NVIDIA T4 Tensor Core GPU (16 GiB memory)    a10g - NVIDIA A10G Tensor Core GPU (24 GiB memory)    l4 - NVIDIA L4 Tensor Core GPU (24 GiB memory)    l40s - NVIDIA L40S Tensor Core GPU (48 GiB memory)    rtx-pro-server-6000 - NVIDIA RTX PRO Server 6000 GPU (96 GiB memory)    rtx-pro-4500 - NVIDIA RTX PRO 4500 GPU (32 GiB memory)
         public let name: AcceleratorName
-        /// Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet.  You can choose from the following runtimes:    latest - Use the latest runtime available for the chip. If you specify latest and a new version of the runtime is released, the new version of the runtime is used.    grid:r580 - NVIDIA vGPU software 19     grid:r570 - NVIDIA vGPU software 18     grid:r535 - NVIDIA vGPU software 16    If you don't specify a runtime, Amazon Web Services Deadline Cloud uses latest as the default. However, if you have multiple accelerators and specify latest for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.  Not all runtimes are compatible with all accelerator types:    t4 and a10g: Support all runtimes (grid:r580, grid:r570, grid:r535)    l4 and l40s: Only support grid:r570 and newer    rtx-pro-server-6000: Only supports grid:r580    All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.   When you specify latest, it resolves to grid:r580 for all currently supported accelerators.
+        /// Specifies the runtime driver to use for the GPU accelerator. You must use the same runtime for all GPUs in a fleet.  You can choose from the following runtimes:    latest - Use the latest runtime available for the chip. If you specify latest and a new version of the runtime is released, the new version of the runtime is used.    grid:r595 - NVIDIA vGPU software 20     grid:r580 - NVIDIA vGPU software 19    If you don't specify a runtime, Amazon Web Services Deadline Cloud uses latest as the default. However, if you have multiple accelerators and specify latest for some and leave others blank, Amazon Web Services Deadline Cloud raises an exception.  All accelerator types support grid:r595 and grid:r580. All accelerators in a fleet must use the same runtime version. You cannot mix different runtime versions within a single fleet.   When you specify latest, it resolves to grid:r595 for all currently supported accelerators.
         public let runtime: String?
 
         @inlinable
@@ -1568,7 +1740,7 @@ extension Deadline {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
 
@@ -1633,15 +1805,18 @@ extension Deadline {
         public let jobId: String
         /// The log configuration for the worker's assigned session.
         public let logConfiguration: LogConfiguration
+        /// Key-value hints that the service provides to guide how the session runs. This value is used by the worker agent.
+        public let metadata: [String: String]?
         /// The queue ID of the assigned session.
         public let queueId: String
         /// The session actions to apply to the assigned session.
         public let sessionActions: [AssignedSessionAction]
 
         @inlinable
-        public init(jobId: String, logConfiguration: LogConfiguration, queueId: String, sessionActions: [AssignedSessionAction]) {
+        public init(jobId: String, logConfiguration: LogConfiguration, metadata: [String: String]? = nil, queueId: String, sessionActions: [AssignedSessionAction]) {
             self.jobId = jobId
             self.logConfiguration = logConfiguration
+            self.metadata = metadata
             self.queueId = queueId
             self.sessionActions = sessionActions
         }
@@ -1649,6 +1824,7 @@ extension Deadline {
         private enum CodingKeys: String, CodingKey {
             case jobId = "jobId"
             case logConfiguration = "logConfiguration"
+            case metadata = "metadata"
             case queueId = "queueId"
             case sessionActions = "sessionActions"
         }
@@ -2370,7 +2546,7 @@ extension Deadline {
         public let createdBy: String
         /// The description of the job.
         public let description: String?
-        /// The date and time the resource ended running.
+        /// The date and time the resource ended running. Returned only when the job has finished.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var endedAt: Date?
         /// The farm ID of the job.
@@ -2397,7 +2573,7 @@ extension Deadline {
         public let queueId: String
         /// The job ID for the source job.
         public let sourceJobId: String?
-        /// The date and time the resource started running.
+        /// The date and time the resource started running. Requeuing the job doesn't change this value.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var startedAt: Date?
         /// The storage profile ID associated with the job.
@@ -2410,7 +2586,7 @@ extension Deadline {
         public let taskRunStatus: TaskRunStatus?
         /// The number of tasks for each run status for the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]?
-        /// The date and time the resource was updated.
+        /// The date and time the resource was updated. Task status changes don't update this value.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var updatedAt: Date?
         /// The user or system that updated this resource.
@@ -3502,7 +3678,7 @@ extension Deadline {
             try self.validate(self.maxRetriesPerTask, name: "maxRetriesPerTask", parent: name, min: 0)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, max: 2147483647)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, min: -1)
-            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, max: 512)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.priority, name: "priority", parent: name, max: 100)
             try self.validate(self.priority, name: "priority", parent: name, min: 0)
@@ -3765,7 +3941,7 @@ extension Deadline {
         public let description: String?
         /// The display name of the budget summary to update.  This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.
         public let displayName: String
-        /// The status of the budget.    ACTIVE–The budget is being evaluated.    INACTIVE–The budget is inactive. This can include Expired, Canceled, or deleted Deleted statuses.
+        /// The status of the budget.    ACTIVE - The budget is being evaluated.    INACTIVE - The budget is inactive. This can include Expired, Canceled, or deleted Deleted statuses.
         public let status: BudgetStatus
         /// The date and time the resource was updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -3823,7 +3999,7 @@ extension Deadline {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// A description of the error.
@@ -4085,7 +4261,8 @@ extension Deadline {
         public let farmId: String
         /// Provides a script that runs as a worker is starting up that you can use to provide additional configuration for workers in your fleet.
         public let hostConfiguration: HostConfiguration?
-        /// The maximum number of workers for the fleet. Deadline Cloud limits the number of workers to less than or equal to the fleet's maximum worker count. The service maintains eventual consistency for the worker count. If you make multiple rapid calls to CreateWorker before the field updates, you might exceed your fleet's maximum worker count. For example, if your maxWorkerCount is 10 and you currently have 9 workers, making two quick CreateWorker calls might successfully create 2 workers instead of 1, resulting in 11 total workers.
+        /// The maximum number of workers for the fleet.
+        /// Deadline Cloud limits the number of workers to less than or equal to the fleet's maximum worker count. The service maintains eventual consistency for the worker count. If you make multiple rapid calls to CreateWorker before the field updates, you might exceed your fleet's maximum worker count. For example, if your maxWorkerCount is 10 and you currently have 9 workers, making two quick CreateWorker calls might successfully create 2 workers instead of 1, resulting in 11 total workers.
         public let maxWorkerCount: Int
         /// The minimum number of workers for the fleet.
         public let minWorkerCount: Int?
@@ -4178,7 +4355,9 @@ extension Deadline {
         public let maxFailedTasksCount: Int?
         /// The maximum number of retries for each task.
         public let maxRetriesPerTask: Int?
-        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers. You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers. If you don't specify the maxWorkerCount, Deadline Cloud won't throttle the number of workers used to process the job.
+        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers.
+        /// You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers.
+        /// If you don't specify the maxWorkerCount, Deadline Cloud won't throttle the number of workers used to process the job.
         public let maxWorkerCount: Int?
         /// A custom name to override the job name derived from the job template.
         public let nameOverride: String?
@@ -4256,11 +4435,12 @@ extension Deadline {
             try self.validate(self.maxRetriesPerTask, name: "maxRetriesPerTask", parent: name, min: 0)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, max: 2147483647)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, min: -1)
-            try self.validate(self.nameOverride, name: "nameOverride", parent: name, max: 128)
+            try self.validate(self.nameOverride, name: "nameOverride", parent: name, max: 512)
             try self.validate(self.nameOverride, name: "nameOverride", parent: name, min: 1)
             try self.parameters?.forEach {
                 try $0.value.validate(name: "\(name).parameters[\"\($0.key)\"]")
             }
+            try self.validate(self.parameters, name: "parameters", parent: name, max: 200)
             try self.validate(self.priority, name: "priority", parent: name, max: 100)
             try self.validate(self.priority, name: "priority", parent: name, min: 0)
             try self.validate(self.queueId, name: "queueId", parent: name, pattern: "^queue-[0-9a-f]{32}$")
@@ -4690,7 +4870,8 @@ extension Deadline {
         public let requiredFileSystemLocationNames: [String]?
         /// The IAM role ARN that workers will use while running jobs for this queue.
         public let roleArn: String?
-        /// The scheduling configuration for the queue. This configuration determines how workers are assigned to jobs in the queue. If not specified, the queue defaults to the priorityFifo scheduling configuration.
+        /// The scheduling configuration for the queue. This configuration determines how workers are assigned to jobs in the queue.
+        /// If not specified, the queue defaults to the priorityFifo scheduling configuration.
         public let schedulingConfiguration: SchedulingConfiguration?
         /// Each tag consists of a tag key and a tag value. Tag keys and values are both required, but tag values can be empty strings.
         public let tags: [String: String]?
@@ -5037,7 +5218,7 @@ extension Deadline {
         public var dateTime: Date
         /// The name of the date-time field to filter on.
         public let name: String
-        /// The type of comparison to use to filter the results.
+        /// The type of comparison to use to filter the results. `NOT_EQUAL`, `ANY_EQUALS`, and `ALL_NOT_EQUALS` aren't supported.
         public let `operator`: ComparisonOperator
 
         @inlinable
@@ -5714,24 +5895,32 @@ extension Deadline {
     public struct EnvironmentDetailsEntity: AWSDecodableShape {
         /// The environment ID.
         public let environmentId: String
+        /// The Open Job Description extensions that the environment uses. This value is used by the worker agent.
+        public let extensions: [String]?
         /// The job ID.
         public let jobId: String
+        /// The resolved symbol table for the environment's expressions, serialized as JSON. This value is used by the worker agent.
+        public let resolvedSymbolTable: String?
         /// The schema version in the environment.
         public let schemaVersion: String
         /// The template used for the environment.
         public let template: AWSDocument
 
         @inlinable
-        public init(environmentId: String, jobId: String, schemaVersion: String, template: AWSDocument) {
+        public init(environmentId: String, extensions: [String]? = nil, jobId: String, resolvedSymbolTable: String? = nil, schemaVersion: String, template: AWSDocument) {
             self.environmentId = environmentId
+            self.extensions = extensions
             self.jobId = jobId
+            self.resolvedSymbolTable = resolvedSymbolTable
             self.schemaVersion = schemaVersion
             self.template = template
         }
 
         private enum CodingKeys: String, CodingKey {
             case environmentId = "environmentId"
+            case extensions = "extensions"
             case jobId = "jobId"
+            case resolvedSymbolTable = "resolvedSymbolTable"
             case schemaVersion = "schemaVersion"
             case template = "template"
         }
@@ -6092,6 +6281,20 @@ extension Deadline {
         }
     }
 
+    public struct FleetSoftwareAddOn: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the software add-on. The supported value is docker.
+        public let name: FleetSoftwareAddOnName
+
+        @inlinable
+        public init(name: FleetSoftwareAddOnName) {
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+        }
+    }
+
     public struct FleetSummary: AWSDecodableShape {
         /// The Auto Scaling status of a fleet.
         public let autoScalingStatus: AutoScalingStatus?
@@ -6212,7 +6415,7 @@ extension Deadline {
         public var queueStoppedAt: Date?
         /// The budget schedule.
         public let schedule: BudgetSchedule
-        /// The status of the budget.    ACTIVE–Get a budget being evaluated.    INACTIVE–Get an inactive budget. This can include expired, canceled, or deleted statuses.
+        /// The status of the budget.    ACTIVE - Get a budget being evaluated.    INACTIVE - Get an inactive budget. This can include expired, canceled, or deleted statuses.
         public let status: BudgetStatus
         /// The date and time the resource was updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -6487,7 +6690,7 @@ extension Deadline {
         public let createdBy: String
         /// The description of the job.  This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.
         public let description: String?
-        /// The date and time the resource ended running.
+        /// The date and time the resource ended running. Returned only when the job has finished.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var endedAt: Date?
         /// The job ID.
@@ -6500,7 +6703,8 @@ extension Deadline {
         public let maxFailedTasksCount: Int?
         /// The maximum number of retries per failed tasks.
         public let maxRetriesPerTask: Int?
-        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers. If you don't set the maxWorkerCount when you create a job, this value is not returned in the response.
+        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers.
+        /// If you don't set the maxWorkerCount when you create a job, this value is not returned in the response.
         public let maxWorkerCount: Int?
         /// The name of the job.
         public let name: String
@@ -6510,7 +6714,7 @@ extension Deadline {
         public let priority: Int
         /// The job ID for the source job.
         public let sourceJobId: String?
-        /// The date and time the resource started running.
+        /// The date and time the resource started running. Requeuing the job doesn't change this value.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var startedAt: Date?
         /// The storage profile ID associated with the job.
@@ -6523,7 +6727,7 @@ extension Deadline {
         public let taskRunStatus: TaskRunStatus?
         /// The number of tasks running on the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]?
-        /// The date and time the resource was updated.
+        /// The date and time the resource was updated. Task status changes don't update this value.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var updatedAt: Date?
         /// The user or system that updated this resource.
@@ -6688,7 +6892,8 @@ extension Deadline {
         public let farmId: String
         /// The unique identifier of the limit.
         public let limitId: String
-        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. The maxValue must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
+        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.
+        /// The maxValue must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
         public let maxCount: Int
         /// The Unix timestamp of the date and time that the limit was last updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -7125,7 +7330,7 @@ extension Deadline {
         public let roleArn: String?
         /// The scheduling configuration for the queue. This configuration determines how workers are assigned to jobs in the queue.
         public let schedulingConfiguration: SchedulingConfiguration?
-        /// The status of the queue.    ACTIVE–The queue is active.    SCHEDULING–The queue is scheduling.    SCHEDULING_BLOCKED–The queue scheduling is blocked. See the provided reason.
+        /// The status of the queue.    ACTIVE - The queue is active.    SCHEDULING - The queue is scheduling.    SCHEDULING_BLOCKED - The queue scheduling is blocked. See the provided reason.
         public let status: QueueStatus
         /// The date and time the resource was updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -7414,7 +7619,8 @@ extension Deadline {
         public let nextToken: String?
         /// The statistics for the specified fleets or queues.
         public let statistics: [Statistics]?
-        /// The status of the aggregated results. An aggregation may fail or time out if the results are too large. If this happens, you can call the StartSessionsStatisticsAggregation operation after you reduce the aggregation time frame, reduce the number of queues or fleets in the aggregation, or increase the period length. If you call the StartSessionsStatisticsAggregation  operation when the status is IN_PROGRESS, you will receive a ThrottlingException.
+        /// The status of the aggregated results. An aggregation may fail or time out if the results are too large. If this happens, you can call the StartSessionsStatisticsAggregation operation after you reduce the aggregation time frame, reduce the number of queues or fleets in the aggregation, or increase the period length.
+        /// If you call the StartSessionsStatisticsAggregation  operation when the status is IN_PROGRESS, you will receive a ThrottlingException.
         public let status: SessionsStatisticsAggregationStatus
         /// A message that describes the status.
         public let statusMessage: String?
@@ -8050,7 +8256,7 @@ extension Deadline {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The number of seconds a client should wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -8179,6 +8385,8 @@ extension Deadline {
     }
 
     public struct JobDetailsEntity: AWSDecodableShape {
+        /// The Open Job Description extensions that the job template uses. This value is used by the worker agent.
+        public let extensions: [String]?
         /// The job attachment settings.
         public let jobAttachmentSettings: JobDetailsJobAttachmentSettings?
         /// The job ID.
@@ -8197,7 +8405,8 @@ extension Deadline {
         public let schemaVersion: String
 
         @inlinable
-        public init(jobAttachmentSettings: JobDetailsJobAttachmentSettings? = nil, jobId: String, jobRunAsUser: JobRunAsUser? = nil, logGroupName: String, parameters: [String: JobParameter]? = nil, pathMappingRules: [PathMappingRule]? = nil, queueRoleArn: String? = nil, schemaVersion: String) {
+        public init(extensions: [String]? = nil, jobAttachmentSettings: JobDetailsJobAttachmentSettings? = nil, jobId: String, jobRunAsUser: JobRunAsUser? = nil, logGroupName: String, parameters: [String: JobParameter]? = nil, pathMappingRules: [PathMappingRule]? = nil, queueRoleArn: String? = nil, schemaVersion: String) {
+            self.extensions = extensions
             self.jobAttachmentSettings = jobAttachmentSettings
             self.jobId = jobId
             self.jobRunAsUser = jobRunAsUser
@@ -8209,6 +8418,7 @@ extension Deadline {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case extensions = "extensions"
             case jobAttachmentSettings = "jobAttachmentSettings"
             case jobId = "jobId"
             case jobRunAsUser = "jobRunAsUser"
@@ -8359,7 +8569,9 @@ extension Deadline {
         public let maxFailedTasksCount: Int?
         /// The maximum number of retries for a job.
         public let maxRetriesPerTask: Int?
-        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers. You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers. If you don't specify the maxWorkerCount, the default is -1.
+        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers.
+        /// You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers.
+        /// If you don't specify the maxWorkerCount, the default is -1.
         public let maxWorkerCount: Int?
         /// The job name.
         public let name: String?
@@ -8376,7 +8588,7 @@ extension Deadline {
         public let targetTaskRunStatus: JobTargetTaskRunStatus?
         /// The total number of times tasks from the job failed and were retried.
         public let taskFailureRetryCount: Int?
-        /// The task run status for the job.    PENDING–pending and waiting for resources.    READY–ready to be processed.    ASSIGNED–assigned and will run next on a worker.    SCHEDULED–scheduled to be run on a worker.    INTERRUPTING–being interrupted.    RUNNING–running on a worker.    SUSPENDED–the task is suspended.    CANCELED–the task has been canceled.    FAILED–the task has failed.    SUCCEEDED–the task has succeeded.
+        /// The task run status for the job.    PENDING - pending and waiting for resources.    READY - ready to be processed.    ASSIGNED - assigned and will run next on a worker.    SCHEDULED - scheduled to be run on a worker.    INTERRUPTING - being interrupted.    RUNNING - running on a worker.    SUSPENDED - the task is suspended.    CANCELED - the task has been canceled.    FAILED - the task has failed.    SUCCEEDED - the task has succeeded.
         public let taskRunStatus: TaskRunStatus?
         /// The number of tasks running on the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]?
@@ -8455,7 +8667,9 @@ extension Deadline {
         public let maxFailedTasksCount: Int?
         /// The maximum number of retries for a job.
         public let maxRetriesPerTask: Int?
-        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers. You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers. If you don't specify the maxWorkerCount, the default is -1.
+        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers.
+        /// You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers.
+        /// If you don't specify the maxWorkerCount, the default is -1.
         public let maxWorkerCount: Int?
         /// The job name.
         public let name: String
@@ -8470,7 +8684,7 @@ extension Deadline {
         public let targetTaskRunStatus: JobTargetTaskRunStatus?
         /// The total number of times tasks from the job failed and were retried.
         public let taskFailureRetryCount: Int?
-        /// The task run status for the job.    PENDING–pending and waiting for resources.    READY–ready to be processed.    ASSIGNED–assigned and will run next on a worker.    SCHEDULED–scheduled to be run on a worker.    INTERRUPTING–being interrupted.    RUNNING–running on a worker.    SUSPENDED–the task is suspended.    CANCELED–the task has been canceled.    FAILED–the task has failed.    SUCCEEDED–the task has succeeded.
+        /// The task run status for the job.    PENDING - pending and waiting for resources.    READY - ready to be processed.    ASSIGNED - assigned and will run next on a worker.    SCHEDULED - scheduled to be run on a worker.    INTERRUPTING - being interrupted.    RUNNING - running on a worker.    SUSPENDED - the task is suspended.    CANCELED - the task has been canceled.    FAILED - the task has failed.    SUCCEEDED - the task has succeeded.
         public let taskRunStatus: TaskRunStatus?
         /// The number of tasks running on the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]?
@@ -8568,7 +8782,8 @@ extension Deadline {
         public let farmId: String
         /// The unique identifier of the limit.
         public let limitId: String
-        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. The maxValue must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
+        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.
+        /// The maxValue must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
         public let maxCount: Int
         /// The Unix timestamp of the date and time that the limit was last updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -9215,6 +9430,79 @@ extension Deadline {
         }
     }
 
+    public struct ListMembershipsRequest: AWSEncodableShape {
+        /// The Region of the IAM Identity Center instance. If not provided, the service defaults to the Amazon Web Services Region in which you make the request.
+        public let identityCenterRegion: String?
+        /// The identity store ID that contains the principal. This parameter is required for callers that do not use a monitor session.
+        public let identityStoreId: String?
+        /// The maximum number of results to return. Use this parameter with NextToken to get results as a set of sequential pages.
+        public let maxResults: Int?
+        /// The token for the next set of results, or null to start from the beginning.
+        public let nextToken: String?
+        /// The ID of the IAM Identity Center principal whose Deadline Cloud resource memberships you want to list.
+        public let principalId: String
+        /// The resource types to include when listing the principal's memberships. If not specified, memberships for all supported resource types are returned.
+        public let resourceTypes: [MembershipResourceType]?
+
+        @inlinable
+        public init(identityCenterRegion: String? = nil, identityStoreId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, principalId: String, resourceTypes: [MembershipResourceType]? = nil) {
+            self.identityCenterRegion = identityCenterRegion
+            self.identityStoreId = identityStoreId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.principalId = principalId
+            self.resourceTypes = resourceTypes
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.identityCenterRegion, key: "identityCenterRegion")
+            request.encodeQuery(self.identityStoreId, key: "identityStoreId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.principalId, key: "principalId")
+            request.encodeQuery(self.resourceTypes, key: "resourceTypes")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identityCenterRegion, name: "identityCenterRegion", parent: name, max: 25)
+            try self.validate(self.identityCenterRegion, name: "identityCenterRegion", parent: name, min: 1)
+            try self.validate(self.identityCenterRegion, name: "identityCenterRegion", parent: name, pattern: "^[a-z0-9-]+$")
+            try self.validate(self.identityStoreId, name: "identityStoreId", parent: name, max: 36)
+            try self.validate(self.identityStoreId, name: "identityStoreId", parent: name, min: 1)
+            try self.validate(self.identityStoreId, name: "identityStoreId", parent: name, pattern: "^d-[0-9a-f]{10}$|^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.principalId, name: "principalId", parent: name, max: 47)
+            try self.validate(self.principalId, name: "principalId", parent: name, min: 1)
+            try self.validate(self.principalId, name: "principalId", parent: name, pattern: "^([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}$")
+            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, max: 4)
+            try self.validate(self.resourceTypes, name: "resourceTypes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListMembershipsResponse: AWSDecodableShape {
+        /// The memberships associated with the specified principal.
+        public let memberships: [MembershipSummary]
+        /// If Deadline Cloud returns nextToken, then there are more results available. The value of nextToken is a unique pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep all other arguments unchanged. If no results remain, then nextToken is set to null. Each pagination token expires after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 ValidationException error.
+        public let nextToken: String?
+
+        @inlinable
+        public init(memberships: [MembershipSummary], nextToken: String? = nil) {
+            self.memberships = memberships
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case memberships = "memberships"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListMeteredProductsRequest: AWSEncodableShape {
         /// The license endpoint ID to include on the list of metered products.
         public let licenseEndpointId: String
@@ -9555,7 +9843,7 @@ extension Deadline {
         public let nextToken: String?
         /// The principal IDs to include in the list of queues.
         public let principalId: String?
-        /// The status of the queues listed.    ACTIVE–The queues are active.    SCHEDULING–The queues are scheduling.    SCHEDULING_BLOCKED–The queue scheduling is blocked for these queues.
+        /// The status of the queues listed.    ACTIVE - The queues are active.    SCHEDULING - The queues are scheduling.    SCHEDULING_BLOCKED - The queue scheduling is blocked for these queues.
         public let status: QueueStatus?
 
         @inlinable
@@ -10573,7 +10861,7 @@ extension Deadline {
     public struct PersistentVolumeConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The IOPS per persistent volume. The default is 3000.
         public let iops: Int?
-        /// The number of hours a persistent volume can remain unused before it is deleted. The default is 168 (7 days).
+        /// The number of hours a persistent volume can remain unused before it is deleted. The default is 12.
         public let lastUsedTtlHours: Int?
         /// The file system path where the persistent volume is mounted on the worker instance.
         public let mountPath: String
@@ -10717,7 +11005,7 @@ extension Deadline {
         public let fleetId: String
         /// The queue ID.
         public let queueId: String
-        /// The status of task scheduling in the queue-fleet association.    ACTIVE–Association is active.    STOP_SCHEDULING_AND_COMPLETE_TASKS–Association has stopped scheduling new tasks and is completing current tasks.    STOP_SCHEDULING_AND_CANCEL_TASKS–Association has stopped scheduling new tasks and is canceling current tasks.    STOPPED–Association has been stopped.
+        /// The status of task scheduling in the queue-fleet association.    ACTIVE - Association is active.    STOP_SCHEDULING_AND_COMPLETE_TASKS - Association has stopped scheduling new tasks and is completing current tasks.    STOP_SCHEDULING_AND_CANCEL_TASKS - Association has stopped scheduling new tasks and is canceling current tasks.    STOPPED - Association has been stopped.
         public let status: QueueFleetAssociationStatus
         /// The date and time the resource was updated.
         @OptionalCustomCoding<ISO8601DateCoder>
@@ -10873,7 +11161,7 @@ extension Deadline {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// The identifier of the resource that couldn't be found.
@@ -11395,7 +11683,7 @@ extension Deadline {
     public struct ServiceManagedEc2InstanceCapabilities: AWSEncodableShape & AWSDecodableShape {
         /// Describes the GPU accelerator capabilities required for worker host instances in this fleet.
         public let acceleratorCapabilities: AcceleratorCapabilities?
-        /// The allowable Amazon EC2 instance types.
+        /// The allowable Amazon EC2 instance types.  If you specify allowedInstanceTypes, you can't specify excludedInstanceTypes.
         public let allowedInstanceTypes: [String]?
         /// The CPU architecture type.
         public let cpuArchitectureType: CpuArchitectureType
@@ -11403,7 +11691,7 @@ extension Deadline {
         public let customAmounts: [FleetAmountCapability]?
         /// The custom capability attributes to require for instances in this fleet.
         public let customAttributes: [FleetAttributeCapability]?
-        /// The instance types to exclude from the fleet.
+        /// The instance types to exclude from the fleet.  If you specify excludedInstanceTypes, you can't specify allowedInstanceTypes.
         public let excludedInstanceTypes: [String]?
         /// The memory, as MiB, for the Amazon EC2 instance type.
         public let memoryMiB: MemoryMiBRange
@@ -11411,11 +11699,13 @@ extension Deadline {
         public let osFamily: ServiceManagedFleetOperatingSystemFamily
         /// The root EBS volume.
         public let rootEbsVolume: Ec2EbsVolume?
+        /// The software add-ons that the service installs on worker hosts when they launch.
+        public let softwareAddOns: [FleetSoftwareAddOn]?
         /// The amount of vCPU to require for instances in this fleet.
         public let vCpuCount: VCpuCountRange
 
         @inlinable
-        public init(acceleratorCapabilities: AcceleratorCapabilities? = nil, allowedInstanceTypes: [String]? = nil, cpuArchitectureType: CpuArchitectureType, customAmounts: [FleetAmountCapability]? = nil, customAttributes: [FleetAttributeCapability]? = nil, excludedInstanceTypes: [String]? = nil, memoryMiB: MemoryMiBRange, osFamily: ServiceManagedFleetOperatingSystemFamily, rootEbsVolume: Ec2EbsVolume? = nil, vCpuCount: VCpuCountRange) {
+        public init(acceleratorCapabilities: AcceleratorCapabilities? = nil, allowedInstanceTypes: [String]? = nil, cpuArchitectureType: CpuArchitectureType, customAmounts: [FleetAmountCapability]? = nil, customAttributes: [FleetAttributeCapability]? = nil, excludedInstanceTypes: [String]? = nil, memoryMiB: MemoryMiBRange, osFamily: ServiceManagedFleetOperatingSystemFamily, rootEbsVolume: Ec2EbsVolume? = nil, softwareAddOns: [FleetSoftwareAddOn]? = nil, vCpuCount: VCpuCountRange) {
             self.acceleratorCapabilities = acceleratorCapabilities
             self.allowedInstanceTypes = allowedInstanceTypes
             self.cpuArchitectureType = cpuArchitectureType
@@ -11425,6 +11715,7 @@ extension Deadline {
             self.memoryMiB = memoryMiB
             self.osFamily = osFamily
             self.rootEbsVolume = rootEbsVolume
+            self.softwareAddOns = softwareAddOns
             self.vCpuCount = vCpuCount
         }
 
@@ -11454,6 +11745,7 @@ extension Deadline {
             try self.validate(self.excludedInstanceTypes, name: "excludedInstanceTypes", parent: name, min: 1)
             try self.memoryMiB.validate(name: "\(name).memoryMiB")
             try self.rootEbsVolume?.validate(name: "\(name).rootEbsVolume")
+            try self.validate(self.softwareAddOns, name: "softwareAddOns", parent: name, max: 10)
             try self.vCpuCount.validate(name: "\(name).vCpuCount")
         }
 
@@ -11467,6 +11759,7 @@ extension Deadline {
             case memoryMiB = "memoryMiB"
             case osFamily = "osFamily"
             case rootEbsVolume = "rootEbsVolume"
+            case softwareAddOns = "softwareAddOns"
             case vCpuCount = "vCpuCount"
         }
     }
@@ -11485,7 +11778,7 @@ extension Deadline {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// Identifies the quota that has been exceeded.
@@ -11630,7 +11923,7 @@ extension Deadline {
         public var startTime: Date
         /// One to four statistics to return.
         public let statistics: [UsageStatistic]
-        /// The timezone to use for the statistics. Use UTC notation such as "UTC+8."
+        /// The time zone to use for the statistics. Use UTC notation such as "UTC+8."
         public let timezone: String?
 
         @inlinable
@@ -11872,8 +12165,12 @@ extension Deadline {
     public struct StepDetailsEntity: AWSDecodableShape {
         /// The dependencies for a step.
         public let dependencies: [String]
+        /// The Open Job Description extensions that the step uses. This value is used by the worker agent.
+        public let extensions: [String]?
         /// The job ID.
         public let jobId: String
+        /// The resolved symbol table for the step's expressions, serialized as JSON. This value is used by the worker agent.
+        public let resolvedSymbolTable: String?
         /// The schema version for a step template.
         public let schemaVersion: String
         /// The step ID.
@@ -11882,9 +12179,11 @@ extension Deadline {
         public let template: AWSDocument
 
         @inlinable
-        public init(dependencies: [String], jobId: String, schemaVersion: String, stepId: String, template: AWSDocument) {
+        public init(dependencies: [String], extensions: [String]? = nil, jobId: String, resolvedSymbolTable: String? = nil, schemaVersion: String, stepId: String, template: AWSDocument) {
             self.dependencies = dependencies
+            self.extensions = extensions
             self.jobId = jobId
+            self.resolvedSymbolTable = resolvedSymbolTable
             self.schemaVersion = schemaVersion
             self.stepId = stepId
             self.template = template
@@ -11892,7 +12191,9 @@ extension Deadline {
 
         private enum CodingKeys: String, CodingKey {
             case dependencies = "dependencies"
+            case extensions = "extensions"
             case jobId = "jobId"
+            case resolvedSymbolTable = "resolvedSymbolTable"
             case schemaVersion = "schemaVersion"
             case stepId = "stepId"
             case template = "template"
@@ -12040,7 +12341,7 @@ extension Deadline {
         public let targetTaskRunStatus: StepTargetTaskRunStatus?
         /// The total number of times tasks from the step failed and were retried.
         public let taskFailureRetryCount: Int?
-        /// The task run status for the job.    PENDING–pending and waiting for resources.    READY–ready to be processed.    ASSIGNED–assigned and will run next on a worker.    SCHEDULED–scheduled to be run on a worker.    INTERRUPTING–being interrupted.    RUNNING–running on a worker.    SUSPENDED–the task is suspended.    CANCELED–the task has been canceled.    FAILED–the task has failed.    SUCCEEDED–the task has succeeded.
+        /// The task run status for the job.    PENDING - pending and waiting for resources.    READY - ready to be processed.    ASSIGNED - assigned and will run next on a worker.    SCHEDULED - scheduled to be run on a worker.    INTERRUPTING - being interrupted.    RUNNING - running on a worker.    SUSPENDED - the task is suspended.    CANCELED - the task has been canceled.    FAILED - the task has failed.    SUCCEEDED - the task has succeeded.
         public let taskRunStatus: TaskRunStatus?
         /// The number of tasks running on the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]?
@@ -12118,7 +12419,7 @@ extension Deadline {
         public let targetTaskRunStatus: StepTargetTaskRunStatus?
         /// The total number of times tasks from the step failed and were retried.
         public let taskFailureRetryCount: Int?
-        /// The task run status for the job.    PENDING–pending and waiting for resources.    READY–ready to process.    ASSIGNED–assigned and will run next on a worker.    SCHEDULED–scheduled to run on a worker.    INTERRUPTING–being interrupted.    RUNNING–running on a worker.    SUSPENDED–the task is suspended.    CANCELED–the task has been canceled.    FAILED–the task has failed.    SUCCEEDED–the task has succeeded.
+        /// The task run status for the job.    PENDING - pending and waiting for resources.    READY - ready to process.    ASSIGNED - assigned and will run next on a worker.    SCHEDULED - scheduled to run on a worker.    INTERRUPTING - being interrupted.    RUNNING - running on a worker.    SUSPENDED - the task is suspended.    CANCELED - the task has been canceled.    FAILED - the task has failed.    SUCCEEDED - the task has succeeded.
         public let taskRunStatus: TaskRunStatus
         /// The number of tasks running on the job.
         public let taskRunStatusCounts: [TaskRunStatus: Int]
@@ -12191,7 +12492,7 @@ extension Deadline {
     public struct StringFilterExpression: AWSEncodableShape {
         /// The field name to search.
         public let name: String
-        /// The type of comparison to use for this search.
+        /// The type of comparison to use for this search. Only `EQUAL` and `NOT_EQUAL` are supported.
         public let `operator`: ComparisonOperator
         /// The string to search for.
         public let value: String
@@ -12218,7 +12519,7 @@ extension Deadline {
     public struct StringListFilterExpression: AWSEncodableShape {
         /// The field name to search.
         public let name: String
-        /// The type of comparison to use for this search.
+        /// The type of comparison to use for this search. Only `ANY_EQUALS` and `ALL_NOT_EQUALS` are supported.
         public let `operator`: ComparisonOperator
         /// The list of string values to search for.
         public let values: [String]
@@ -12509,7 +12810,7 @@ extension Deadline {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// Identifies the quota that is being throttled.
@@ -12588,7 +12889,7 @@ extension Deadline {
         public let farmId: String
         /// The schedule to update.
         public let schedule: BudgetSchedule?
-        /// Updates the status of the budget.    ACTIVE–The budget is being evaluated.    INACTIVE–The budget is inactive. This can include Expired, Canceled, or deleted Deleted statuses.
+        /// Updates the status of the budget.    ACTIVE - The budget is being evaluated.    INACTIVE - The budget is inactive. This can include Expired, Canceled, or deleted Deleted statuses.
         public let status: BudgetStatus?
 
         @inlinable
@@ -12704,7 +13005,7 @@ extension Deadline {
     public struct UpdateFleetRequest: AWSEncodableShape {
         /// The unique token which the server uses to recognize retries of the same request.
         public let clientToken: String?
-        /// The fleet configuration to update.
+        /// The fleet configuration to update. The new configuration replaces the existing one, so include every setting you want to keep. Settings that you omit revert to their defaults.
         public let configuration: FleetConfiguration?
         /// The description of the fleet to update.  This field can store any content. Escape or encode this content before displaying it on a webpage or any other system that might interpret the content of this field.
         public let description: String?
@@ -12716,7 +13017,8 @@ extension Deadline {
         public let fleetId: String
         /// Provides a script that runs as a worker is starting up that you can use to provide additional configuration for workers in your fleet.
         public let hostConfiguration: HostConfiguration?
-        /// The maximum number of workers in the fleet. Deadline Cloud limits the number of workers to less than or equal to the fleet's maximum worker count. The service maintains eventual consistency for the worker count. If you make multiple rapid calls to CreateWorker before the field updates, you might exceed your fleet's maximum worker count. For example, if your maxWorkerCount is 10 and you currently have 9 workers, making two quick CreateWorker calls might successfully create 2 workers instead of 1, resulting in 11 total workers.
+        /// The maximum number of workers in the fleet.
+        /// Deadline Cloud limits the number of workers to less than or equal to the fleet's maximum worker count. The service maintains eventual consistency for the worker count. If you make multiple rapid calls to CreateWorker before the field updates, you might exceed your fleet's maximum worker count. For example, if your maxWorkerCount is 10 and you currently have 9 workers, making two quick CreateWorker calls might successfully create 2 workers instead of 1, resulting in 11 total workers.
         public let maxWorkerCount: Int?
         /// The minimum number of workers in the fleet.
         public let minWorkerCount: Int?
@@ -12799,7 +13101,10 @@ extension Deadline {
         public let maxFailedTasksCount: Int?
         /// The maximum number of retries for a job.
         public let maxRetriesPerTask: Int?
-        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers. You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers. If you don't specify the maxWorkerCount, the default is -1. The maximum number of workers that can process tasks in the job.
+        /// The maximum number of worker hosts that can concurrently process a job. When the maxWorkerCount is reached, no more workers will be assigned to process the job, even if the fleets assigned to the job's queue has available workers.
+        /// You can't set the maxWorkerCount to 0. If you set it to -1, there is no maximum number of workers.
+        /// If you don't specify the maxWorkerCount, the default is -1.
+        /// The maximum number of workers that can process tasks in the job.
         public let maxWorkerCount: Int?
         /// The updated job name.
         public let name: String?
@@ -12855,7 +13160,7 @@ extension Deadline {
             try self.validate(self.maxRetriesPerTask, name: "maxRetriesPerTask", parent: name, min: 0)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, max: 2147483647)
             try self.validate(self.maxWorkerCount, name: "maxWorkerCount", parent: name, min: -1)
-            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, max: 512)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.priority, name: "priority", parent: name, max: 100)
             try self.validate(self.priority, name: "priority", parent: name, min: 0)
@@ -12887,7 +13192,9 @@ extension Deadline {
         public let farmId: String
         /// The unique identifier of the limit to update.
         public let limitId: String
-        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available. If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number. The maxCount must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
+        /// The maximum number of resources constrained by this limit. When all of the resources are in use, steps that require the limit won't be scheduled until the resource is available.
+        /// If more than the new maximum number is currently in use, running jobs finish but no new jobs are started until the number of resources in use is below the new maximum number.
+        /// The maxCount must not be 0. If the value is -1, there is no restriction on the number of resources that can be acquired for this limit.
         public let maxCount: Int?
 
         @inlinable
@@ -13188,7 +13495,9 @@ extension Deadline {
         public let requiredFileSystemLocationNamesToRemove: [String]?
         /// The IAM role ARN that's used to run jobs from this queue.
         public let roleArn: String?
-        /// The scheduling configuration for the queue. This configuration determines how workers are assigned to jobs in the queue. When updating the scheduling configuration, the entire configuration is replaced. In-progress tasks run to completion before the new scheduling configuration takes effect.
+        /// The scheduling configuration for the queue. This configuration determines how workers are assigned to jobs in the queue.
+        /// When updating the scheduling configuration, the entire configuration is replaced.
+        /// In-progress tasks run to completion before the new scheduling configuration takes effect.
         public let schedulingConfiguration: SchedulingConfiguration?
 
         @inlinable
@@ -13741,7 +14050,7 @@ extension Deadline {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// A list of fields that failed validation.

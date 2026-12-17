@@ -689,7 +689,7 @@ extension BedrockDataAutomationRuntime {
 /// Error enum for BedrockDataAutomationRuntime
 public struct BedrockDataAutomationRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// This exception will be thrown when customer does not have access to API.
         case accessDeniedException = "AccessDeniedException"
         /// This exception is for any internal un-expected service errors.

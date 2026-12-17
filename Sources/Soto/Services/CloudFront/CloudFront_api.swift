@@ -85,6 +85,10 @@ public struct CloudFront: AWSService {
                                     .init(endpoint: "https://cloudfront.cn-northwest-1.amazonaws.com.cn", region: .cnnorthwest1),
                                     .init(endpoint: "https://cloudfront-fips.cn-northwest-1.amazonaws.com.cn", region: .cnnorthwest1, fips: true),
                                 ],
+                                .awseusc: [
+                                    .init(endpoint: "https://cloudfront.amazonaws.eu", region: .euscdeeast1),
+                                    .init(endpoint: "https://cloudfront.global.api.amazonwebservices.eu", region: .euscdeeast1, dualStack: true),
+                                ],
                         ]
                     )
                 ),
@@ -431,6 +435,7 @@ public struct CloudFront: AWSService {
     ///   - ipv6Enabled: Enable IPv6 for the connection group. The default is true. For more information, see Enable IPv6 in the Amazon CloudFront Developer Guide.
     ///   - name: The name of the connection group. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the connection group.
     ///   - tags: 
+    ///   - viewerFallback: The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
     ///   - logger: Logger use during operation
     @inlinable
     public func createConnectionGroup(
@@ -439,6 +444,7 @@ public struct CloudFront: AWSService {
         ipv6Enabled: Bool? = nil,
         name: String,
         tags: Tags? = nil,
+        viewerFallback: ViewerFallback? = nil,
         logger: Logger = .current        
     ) async throws -> CreateConnectionGroupResult {
         let input = CreateConnectionGroupRequest(
@@ -446,7 +452,8 @@ public struct CloudFront: AWSService {
             enabled: enabled, 
             ipv6Enabled: ipv6Enabled, 
             name: name, 
-            tags: tags
+            tags: tags, 
+            viewerFallback: viewerFallback
         )
         return try await self.createConnectionGroup(input, logger: logger)
     }
@@ -532,6 +539,7 @@ public struct CloudFront: AWSService {
     ///   - enabled: Indicates whether the distribution tenant should be enabled when created. If the distribution tenant is disabled, the distribution tenant won't serve traffic.
     ///   - managedCertificateRequest: The configuration for the CloudFront managed ACM certificate request.
     ///   - name: The name of the distribution tenant. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the distribution tenant.
+    ///   - onDomainTakeover: Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.
     ///   - parameters: A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.
     ///   - tags: 
     ///   - logger: Logger use during operation
@@ -544,6 +552,7 @@ public struct CloudFront: AWSService {
         enabled: Bool? = nil,
         managedCertificateRequest: ManagedCertificateRequest? = nil,
         name: String,
+        onDomainTakeover: OnDomainTakeover? = nil,
         parameters: [Parameter]? = nil,
         tags: Tags? = nil,
         logger: Logger = .current        
@@ -556,6 +565,7 @@ public struct CloudFront: AWSService {
             enabled: enabled, 
             managedCertificateRequest: managedCertificateRequest, 
             name: name, 
+            onDomainTakeover: onDomainTakeover, 
             parameters: parameters, 
             tags: tags
         )
@@ -4900,6 +4910,7 @@ public struct CloudFront: AWSService {
     ///   - id: The ID of the connection group.
     ///   - ifMatch: The value of the ETag header that you received when retrieving the connection group that you're updating.
     ///   - ipv6Enabled: Enable IPv6 for the connection group. For more information, see Enable IPv6 in the Amazon CloudFront Developer Guide.
+    ///   - viewerFallback: The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
     ///   - logger: Logger use during operation
     @inlinable
     public func updateConnectionGroup(
@@ -4908,6 +4919,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         ipv6Enabled: Bool? = nil,
+        viewerFallback: ViewerFallback? = nil,
         logger: Logger = .current        
     ) async throws -> UpdateConnectionGroupResult {
         let input = UpdateConnectionGroupRequest(
@@ -4915,7 +4927,8 @@ public struct CloudFront: AWSService {
             enabled: enabled, 
             id: id, 
             ifMatch: ifMatch, 
-            ipv6Enabled: ipv6Enabled
+            ipv6Enabled: ipv6Enabled, 
+            viewerFallback: viewerFallback
         )
         return try await self.updateConnectionGroup(input, logger: logger)
     }
@@ -5014,6 +5027,7 @@ public struct CloudFront: AWSService {
     ///   - id: The ID of the distribution tenant.
     ///   - ifMatch: The value of the ETag header that you received when retrieving the distribution tenant to update. This value is returned in the response of the GetDistributionTenant API operation.
     ///   - managedCertificateRequest: An object that contains the CloudFront managed ACM certificate request.
+    ///   - onDomainTakeover: Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.
     ///   - parameters: A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.
     ///   - logger: Logger use during operation
     @inlinable
@@ -5026,6 +5040,7 @@ public struct CloudFront: AWSService {
         id: String,
         ifMatch: String,
         managedCertificateRequest: ManagedCertificateRequest? = nil,
+        onDomainTakeover: OnDomainTakeover? = nil,
         parameters: [Parameter]? = nil,
         logger: Logger = .current        
     ) async throws -> UpdateDistributionTenantResult {
@@ -5038,6 +5053,7 @@ public struct CloudFront: AWSService {
             id: id, 
             ifMatch: ifMatch, 
             managedCertificateRequest: managedCertificateRequest, 
+            onDomainTakeover: onDomainTakeover, 
             parameters: parameters
         )
         return try await self.updateDistributionTenant(input, logger: logger)

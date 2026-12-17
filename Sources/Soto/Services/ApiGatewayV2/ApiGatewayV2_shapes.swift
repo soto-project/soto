@@ -5486,7 +5486,7 @@ extension ApiGatewayV2 {
         public init() {}
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The resource type.
         public let resourceType: String?
 
@@ -6494,7 +6494,7 @@ extension ApiGatewayV2 {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The limit type.
         public let limitType: String?
 

@@ -1638,7 +1638,7 @@ extension OSIS {
 /// Error enum for OSIS
 public struct OSISErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have permissions to access the resource.
         case accessDeniedException = "AccessDeniedException"
         /// The client attempted to remove a resource that is currently in use.

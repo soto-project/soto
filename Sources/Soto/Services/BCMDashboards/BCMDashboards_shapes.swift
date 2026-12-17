@@ -1721,7 +1721,7 @@ extension BCMDashboards {
 /// Error enum for BCMDashboards
 public struct BCMDashboardsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient permissions to perform this action. Verify your IAM permissions and any resource policies.
         case accessDeniedException = "AccessDeniedException"
         /// The request could not be completed due to a conflict with the current state of the resource. For example, attempting to create a resource that already exists or is being created.

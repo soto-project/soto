@@ -1725,7 +1725,7 @@ extension LexRuntimeV2 {
 /// Error enum for LexRuntimeV2
 public struct LexRuntimeV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         case accessDeniedException = "AccessDeniedException"
         case badGatewayException = "BadGatewayException"
         case conflictException = "ConflictException"

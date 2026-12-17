@@ -602,7 +602,7 @@ extension IoTSecureTunneling {
 /// Error enum for IoTSecureTunneling
 public struct IoTSecureTunnelingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Thrown when a tunnel limit is exceeded.
         case limitExceededException = "LimitExceededException"
         /// Thrown when an operation is attempted on a resource that does not exist.

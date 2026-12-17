@@ -116,7 +116,7 @@ extension Rbin {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ConflictExceptionReason?
 
@@ -547,7 +547,7 @@ extension Rbin {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ResourceNotFoundExceptionReason?
 
@@ -637,7 +637,7 @@ extension Rbin {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ServiceQuotaExceededExceptionReason?
 
@@ -960,7 +960,7 @@ extension Rbin {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ValidationExceptionReason?
 

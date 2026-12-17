@@ -214,7 +214,7 @@ extension MQ {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.
@@ -463,7 +463,7 @@ extension MQ {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.
@@ -1419,7 +1419,7 @@ extension MQ {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.
@@ -1437,7 +1437,7 @@ extension MQ {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.
@@ -1847,7 +1847,7 @@ extension MQ {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.
@@ -2039,7 +2039,7 @@ extension MQ {
         }
     }
 
-    public struct UnauthorizedException: AWSErrorShape {
+    public struct UnauthorizedException: AWSDecodableShape {
         /// The attribute which caused the error.
         public let errorAttribute: String?
         /// The list of resource share errors.

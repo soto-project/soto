@@ -1555,7 +1555,7 @@ extension ServiceCatalogAppRegistry {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The originating service code.
         public let serviceCode: String?
 

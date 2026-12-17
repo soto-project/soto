@@ -1538,7 +1538,7 @@ extension TrustedAdvisor {
 /// Error enum for TrustedAdvisor
 public struct TrustedAdvisorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Exception that access has been denied due to insufficient access
         case accessDeniedException = "AccessDeniedException"
         /// Exception that the request was denied due to conflictions in state

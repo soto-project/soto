@@ -802,7 +802,7 @@ extension KinesisVideoArchivedMedia {
 /// Error enum for KinesisVideoArchivedMedia
 public struct KinesisVideoArchivedMediaErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Kinesis Video Streams has throttled the request because you have exceeded a limit. Try making the call later. For information about limits, see Kinesis Video Streams Limits.
         case clientLimitExceededException = "ClientLimitExceededException"
         /// A specified parameter exceeds its restrictions, is not supported, or can't be used.

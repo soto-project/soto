@@ -759,7 +759,7 @@ extension BCMDataExports {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
         /// The type of the resource that was not found.
@@ -869,7 +869,7 @@ extension BCMDataExports {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code that was exceeded.
         public let quotaCode: String
         /// The identifier of the resource that exceeded quota.
@@ -975,7 +975,7 @@ extension BCMDataExports {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code that exceeded the throttling limit.
         public let quotaCode: String?
         /// The service code that exceeded the throttling limit. It will always be “AWSBillingAndCostManagementDataExports”.
@@ -1065,7 +1065,7 @@ extension BCMDataExports {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that are invalid.
         public let fields: [ValidationExceptionField]?
         /// The reason for the validation exception.

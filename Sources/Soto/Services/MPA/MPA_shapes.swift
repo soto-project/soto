@@ -1982,7 +1982,7 @@ extension MPA {
         public init() {}
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// Name of the resource for the TooManyTagsException error.
         public let resourceName: String?
 

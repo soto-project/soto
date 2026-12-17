@@ -479,6 +479,34 @@ extension SocialMessaging {
         public init() {}
     }
 
+    public struct DeleteWhatsAppUsernameInput: AWSEncodableShape {
+        /// The unique identifier of the phone number whose username to delete. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+        public let originationPhoneNumberId: String
+
+        @inlinable
+        public init(originationPhoneNumberId: String) {
+            self.originationPhoneNumberId = originationPhoneNumberId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.originationPhoneNumberId, key: "originationPhoneNumberId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, max: 115)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, min: 1)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, pattern: "(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$)")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteWhatsAppUsernameOutput: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeprecateWhatsAppFlowInput: AWSEncodableShape {
         /// The unique identifier of the Flow to deprecate.
         public let flowId: String
@@ -1090,6 +1118,10 @@ extension SocialMessaging {
         public let arn: String
         /// The Meta Conversions API dataset ID associated with this WhatsApp Business Account. This value is a numeric string of 10 to 20 digits. This field is not present when no dataset has been created for this account.
         public let datasetId: String?
+        /// The Direct Send enforcement status for the WhatsApp Business Account. Enforcement applies when an account repeatedly sends messages in a category that does not match the content. This field is not present when no enforcement is active.
+        public let directSendEnforcementStatus: String?
+        /// The time when the current Direct Send enforcement is expected to lift. This field is not present for permanent enforcement or when no enforcement is active.
+        public let directSendEnforcementStatusExpiresAt: Date?
         /// The event destinations for the linked WhatsApp Business Account.
         public let eventDestinations: [WhatsAppBusinessAccountEventDestination]
         /// The ID of the linked WhatsApp Business Account, formatted as waba-01234567890123456789012345678901.
@@ -1108,9 +1140,11 @@ extension SocialMessaging {
         public let wabaName: String
 
         @inlinable
-        public init(arn: String, datasetId: String? = nil, eventDestinations: [WhatsAppBusinessAccountEventDestination], id: String, linkDate: Date, marketingMessagesOnboardingStatus: String? = nil, phoneNumbers: [WhatsAppPhoneNumberSummary], registrationStatus: RegistrationStatus, wabaId: String, wabaName: String) {
+        public init(arn: String, datasetId: String? = nil, directSendEnforcementStatus: String? = nil, directSendEnforcementStatusExpiresAt: Date? = nil, eventDestinations: [WhatsAppBusinessAccountEventDestination], id: String, linkDate: Date, marketingMessagesOnboardingStatus: String? = nil, phoneNumbers: [WhatsAppPhoneNumberSummary], registrationStatus: RegistrationStatus, wabaId: String, wabaName: String) {
             self.arn = arn
             self.datasetId = datasetId
+            self.directSendEnforcementStatus = directSendEnforcementStatus
+            self.directSendEnforcementStatusExpiresAt = directSendEnforcementStatusExpiresAt
             self.eventDestinations = eventDestinations
             self.id = id
             self.linkDate = linkDate
@@ -1124,6 +1158,8 @@ extension SocialMessaging {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case datasetId = "datasetId"
+            case directSendEnforcementStatus = "directSendEnforcementStatus"
+            case directSendEnforcementStatusExpiresAt = "directSendEnforcementStatusExpiresAt"
             case eventDestinations = "eventDestinations"
             case id = "id"
             case linkDate = "linkDate"
@@ -1166,6 +1202,10 @@ extension SocialMessaging {
         public let arn: String
         /// The Meta Conversions API dataset ID associated with this WhatsApp Business Account. This value is a numeric string of 10 to 20 digits. This field is not present when no dataset has been created for this account.
         public let datasetId: String?
+        /// The Direct Send enforcement status for the WhatsApp Business Account. Enforcement applies when an account repeatedly sends messages in a category that does not match the content. This field is not present when no enforcement is active.
+        public let directSendEnforcementStatus: String?
+        /// The time when the current Direct Send enforcement is expected to lift. This field is not present for permanent enforcement or when no enforcement is active.
+        public let directSendEnforcementStatusExpiresAt: Date?
         /// The event destinations for the linked WhatsApp Business Account.
         public let eventDestinations: [WhatsAppBusinessAccountEventDestination]
         /// The ID of the linked WhatsApp Business Account, formatted as waba-01234567890123456789012345678901.
@@ -1182,9 +1222,11 @@ extension SocialMessaging {
         public let wabaName: String
 
         @inlinable
-        public init(arn: String, datasetId: String? = nil, eventDestinations: [WhatsAppBusinessAccountEventDestination], id: String, linkDate: Date, marketingMessagesOnboardingStatus: String? = nil, registrationStatus: RegistrationStatus, wabaId: String, wabaName: String) {
+        public init(arn: String, datasetId: String? = nil, directSendEnforcementStatus: String? = nil, directSendEnforcementStatusExpiresAt: Date? = nil, eventDestinations: [WhatsAppBusinessAccountEventDestination], id: String, linkDate: Date, marketingMessagesOnboardingStatus: String? = nil, registrationStatus: RegistrationStatus, wabaId: String, wabaName: String) {
             self.arn = arn
             self.datasetId = datasetId
+            self.directSendEnforcementStatus = directSendEnforcementStatus
+            self.directSendEnforcementStatusExpiresAt = directSendEnforcementStatusExpiresAt
             self.eventDestinations = eventDestinations
             self.id = id
             self.linkDate = linkDate
@@ -1197,6 +1239,8 @@ extension SocialMessaging {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case datasetId = "datasetId"
+            case directSendEnforcementStatus = "directSendEnforcementStatus"
+            case directSendEnforcementStatusExpiresAt = "directSendEnforcementStatusExpiresAt"
             case eventDestinations = "eventDestinations"
             case id = "id"
             case linkDate = "linkDate"
@@ -1524,6 +1568,44 @@ extension SocialMessaging {
         private enum CodingKeys: String, CodingKey {
             case metaLibraryTemplates = "metaLibraryTemplates"
             case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListWhatsAppUsernameSuggestionsInput: AWSEncodableShape {
+        /// The unique identifier of the phone number to list username suggestions for. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+        public let originationPhoneNumberId: String
+
+        @inlinable
+        public init(originationPhoneNumberId: String) {
+            self.originationPhoneNumberId = originationPhoneNumberId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.originationPhoneNumberId, key: "originationPhoneNumberId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, max: 115)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, min: 1)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, pattern: "(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$)")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListWhatsAppUsernameSuggestionsOutput: AWSDecodableShape {
+        /// The usernames that Meta reserved for the business portfolio. The list is empty when there are none.
+        public let metaUsernameSuggestions: [String]
+
+        @inlinable
+        public init(metaUsernameSuggestions: [String]) {
+            self.metaUsernameSuggestions = metaUsernameSuggestions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metaUsernameSuggestions = "metaUsernameSuggestions"
         }
     }
 
@@ -2160,6 +2242,8 @@ extension SocialMessaging {
     }
 
     public struct TemplateSummary: AWSDecodableShape {
+        /// The category that the template content actually belongs to, when it differs from the template's current category. This field is present only when the template has been flagged as miscategorized.
+        public let correctCategory: String?
         /// The numeric ID assigned to the template by Meta.
         public let metaTemplateId: String?
         /// The category of the template (for example, UTILITY or MARKETING).
@@ -2170,25 +2254,31 @@ extension SocialMessaging {
         public let templateName: String?
         /// The quality score assigned to the template by Meta.
         public let templateQualityScore: String?
+        /// The source of the template. A value of AUTO_GENERATED indicates that the template was created automatically from a message that you sent. This field is not present for templates that you created manually.
+        public let templateSource: String?
         /// The current status of the template (for example, APPROVED, PENDING, or REJECTED).
         public let templateStatus: String?
 
         @inlinable
-        public init(metaTemplateId: String? = nil, templateCategory: String? = nil, templateLanguage: String? = nil, templateName: String? = nil, templateQualityScore: String? = nil, templateStatus: String? = nil) {
+        public init(correctCategory: String? = nil, metaTemplateId: String? = nil, templateCategory: String? = nil, templateLanguage: String? = nil, templateName: String? = nil, templateQualityScore: String? = nil, templateSource: String? = nil, templateStatus: String? = nil) {
+            self.correctCategory = correctCategory
             self.metaTemplateId = metaTemplateId
             self.templateCategory = templateCategory
             self.templateLanguage = templateLanguage
             self.templateName = templateName
             self.templateQualityScore = templateQualityScore
+            self.templateSource = templateSource
             self.templateStatus = templateStatus
         }
 
         private enum CodingKeys: String, CodingKey {
+            case correctCategory = "correctCategory"
             case metaTemplateId = "metaTemplateId"
             case templateCategory = "templateCategory"
             case templateLanguage = "templateLanguage"
             case templateName = "templateName"
             case templateQualityScore = "templateQualityScore"
+            case templateSource = "templateSource"
             case templateStatus = "templateStatus"
         }
     }
@@ -2440,6 +2530,53 @@ extension SocialMessaging {
 
     public struct UpdateWhatsAppMessageTemplateOutput: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct UpdateWhatsAppUsernameInput: AWSEncodableShape {
+        /// The unique identifier of the phone number to set the username for. The phone number identifiers are formatted as phone-number-id-01234567890123456789012345678901. Use GetLinkedWhatsAppBusinessAccount to find a phone number's ID.
+        public let originationPhoneNumberId: String
+        /// What to do when another phone number in the same business portfolio already uses the username. Valid values are none and force_transfer. With none, the default, the request fails. With force_transfer, the username moves from the other phone number to this one.
+        public let transferAction: String?
+        /// The username to adopt. A username is 3 to 35 characters long and can contain only lowercase letters (a-z), digits (0-9), periods (.), and underscores (_). It must contain at least one letter, can't start or end with a period or contain two consecutive periods, can't start with www, and can't end with a domain suffix such as .com. Usernames are compared without regard to case. Meta can reject a username that meets these rules. If a Facebook Page or Instagram account already uses the username, you must link your phone number to that account first.
+        public let username: String
+
+        @inlinable
+        public init(originationPhoneNumberId: String, transferAction: String? = nil, username: String) {
+            self.originationPhoneNumberId = originationPhoneNumberId
+            self.transferAction = transferAction
+            self.username = username
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, max: 115)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, min: 1)
+            try self.validate(self.originationPhoneNumberId, name: "originationPhoneNumberId", parent: name, pattern: "(^phone-number-id-.*$)|(^arn:.*:phone-number-id/[0-9a-zA-Z]+$)")
+            try self.validate(self.transferAction, name: "transferAction", parent: name, max: 50)
+            try self.validate(self.transferAction, name: "transferAction", parent: name, min: 1)
+            try self.validate(self.username, name: "username", parent: name, max: 35)
+            try self.validate(self.username, name: "username", parent: name, min: 3)
+            try self.validate(self.username, name: "username", parent: name, pattern: "^[a-zA-Z0-9._]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case originationPhoneNumberId = "originationPhoneNumberId"
+            case transferAction = "transferAction"
+            case username = "username"
+        }
+    }
+
+    public struct UpdateWhatsAppUsernameOutput: AWSDecodableShape {
+        /// The status of the username. Valid values are approved, when WhatsApp users can see the username, and reserved, when the username is held for the phone number but not yet visible.
+        public let status: String?
+
+        @inlinable
+        public init(status: String? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+        }
     }
 
     public struct WabaPhoneNumberSetupFinalization: AWSEncodableShape {
@@ -2712,9 +2849,13 @@ extension SocialMessaging {
         public let phoneNumberId: String
         /// The quality rating of the phone number.
         public let qualityRating: String
+        /// The business username of the phone number. Omitted when the phone number has no username.
+        public let username: String?
+        /// The status of the phone number's username: approved or reserved. Omitted when the phone number has no username.
+        public let usernameStatus: String?
 
         @inlinable
-        public init(arn: String, dataLocalizationRegion: String? = nil, displayPhoneNumber: String, displayPhoneNumberName: String, metaPhoneNumberId: String, phoneNumber: String, phoneNumberId: String, qualityRating: String) {
+        public init(arn: String, dataLocalizationRegion: String? = nil, displayPhoneNumber: String, displayPhoneNumberName: String, metaPhoneNumberId: String, phoneNumber: String, phoneNumberId: String, qualityRating: String, username: String? = nil, usernameStatus: String? = nil) {
             self.arn = arn
             self.dataLocalizationRegion = dataLocalizationRegion
             self.displayPhoneNumber = displayPhoneNumber
@@ -2723,6 +2864,8 @@ extension SocialMessaging {
             self.phoneNumber = phoneNumber
             self.phoneNumberId = phoneNumberId
             self.qualityRating = qualityRating
+            self.username = username
+            self.usernameStatus = usernameStatus
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2734,6 +2877,8 @@ extension SocialMessaging {
             case phoneNumber = "phoneNumber"
             case phoneNumberId = "phoneNumberId"
             case qualityRating = "qualityRating"
+            case username = "username"
+            case usernameStatus = "usernameStatus"
         }
     }
 
@@ -2898,7 +3043,7 @@ extension SocialMessaging {
 /// Error enum for SocialMessaging
 public struct SocialMessagingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedByMetaException = "AccessDeniedByMetaException"
         /// You do not have sufficient access to perform this action.

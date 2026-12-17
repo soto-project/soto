@@ -333,6 +333,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - clientToken: 
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.
     ///   - kmsKeyId: 
     ///   - name: 
     ///   - permissionModel: The permission model for the service.
@@ -347,6 +348,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateServiceRequest.idempotencyToken(),
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         kmsKeyId: String? = nil,
         name: String,
         permissionModel: PermissionModel,
@@ -361,6 +363,7 @@ public struct Resiliencehubv2: AWSService {
             clientToken: clientToken, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             kmsKeyId: kmsKeyId, 
             name: name, 
             permissionModel: permissionModel, 
@@ -982,6 +985,54 @@ public struct Resiliencehubv2: AWSService {
             policyArn: policyArn
         )
         return try await self.getPolicy(input, logger: logger)
+    }
+
+    /// Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.
+    @Sendable
+    @inlinable
+    public func getResilienceScore(_ input: GetResilienceScoreRequest, logger: Logger = .current) async throws -> GetResilienceScoreResponse {
+        try await self.client.execute(
+            operation: "GetResilienceScore", 
+            path: "/v2/get-resilience-score", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.
+    ///
+    /// Parameters:
+    ///   - scoreThresholds: The score thresholds of a proposed scoring configuration to preview.
+    ///   - serviceArn: The ARN of the service to retrieve the score for.
+    ///   - signals: The signal settings of a proposed scoring configuration to preview.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getResilienceScore(
+        scoreThresholds: ScoreThresholds? = nil,
+        serviceArn: String,
+        signals: ScoringSignals? = nil,
+        logger: Logger = .current        
+    ) async throws -> GetResilienceScoreResponse {
+        let input = GetResilienceScoreRequest(
+            scoreThresholds: scoreThresholds, 
+            serviceArn: serviceArn, 
+            signals: signals
+        )
+        return try await self.getResilienceScore(input, logger: logger)
+    }
+
+    /// Retrieves the active resilience scoring configuration for your account.
+    @Sendable
+    @inlinable
+    public func getScoringConfiguration(logger: Logger = .current) async throws -> GetScoringConfigurationResponse {
+        try await self.client.execute(
+            operation: "GetScoringConfiguration", 
+            path: "/v2/get-scoring-configuration", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
     }
 
     /// Retrieves a service by ARN.
@@ -1759,6 +1810,47 @@ public struct Resiliencehubv2: AWSService {
         return try await self.listServiceFunctions(input, logger: logger)
     }
 
+    /// Lists score events for a service.
+    @Sendable
+    @inlinable
+    public func listServiceScoreEvents(_ input: ListServiceScoreEventsRequest, logger: Logger = .current) async throws -> ListServiceScoreEventsResponse {
+        try await self.client.execute(
+            operation: "ListServiceScoreEvents", 
+            path: "/v2/list-service-score-events", 
+            httpMethod: .get, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists score events for a service.
+    ///
+    /// Parameters:
+    ///   - endTime: The end time for filtering events.
+    ///   - maxResults: The maximum number of events to return, from 1 to 100. The default is 100.
+    ///   - nextToken: The token for the next page of results.
+    ///   - serviceArn: The ARN of the service to list score events for.
+    ///   - startTime: The start time for filtering events.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listServiceScoreEvents(
+        endTime: Date? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        serviceArn: String,
+        startTime: Date? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListServiceScoreEventsResponse {
+        let input = ListServiceScoreEventsRequest(
+            endTime: endTime, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            serviceArn: serviceArn, 
+            startTime: startTime
+        )
+        return try await self.listServiceScoreEvents(input, logger: logger)
+    }
+
     /// Lists topology edges for a service.
     @Sendable
     @inlinable
@@ -2198,14 +2290,33 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
     @Sendable
     @inlinable
-    public func listTestTemplates(logger: Logger = .current) async throws -> ListTestTemplatesResponse {
+    public func listTestTemplates(_ input: ListTestTemplatesRequest, logger: Logger = .current) async throws -> ListTestTemplatesResponse {
         try await self.client.execute(
             operation: "ListTestTemplates", 
             path: "/v2/list-test-templates", 
             httpMethod: .get, 
             serviceConfig: self.config, 
+            input: input, 
             logger: logger
         )
+    }
+    /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
+    ///
+    /// Parameters:
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTestTemplates(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListTestTemplatesResponse {
+        let input = ListTestTemplatesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listTestTemplates(input, logger: logger)
     }
 
     /// Lists the tests configured for a service.
@@ -2276,6 +2387,44 @@ public struct Resiliencehubv2: AWSService {
             systemArn: systemArn
         )
         return try await self.listUserJourneys(input, logger: logger)
+    }
+
+    /// Sets the resilience scoring configuration for your account.
+    @Sendable
+    @inlinable
+    public func putScoringConfiguration(_ input: PutScoringConfigurationRequest, logger: Logger = .current) async throws -> PutScoringConfigurationResponse {
+        try await self.client.execute(
+            operation: "PutScoringConfiguration", 
+            path: "/v2/put-scoring-configuration", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the resilience scoring configuration for your account.
+    ///
+    /// Parameters:
+    ///   - scope: The scope of the scoring configuration.
+    ///   - scoreThresholds: The score thresholds that define the score bands.
+    ///   - signals: The settings of the signals that contribute to the resilience score.
+    ///   - status: The enablement status of scoring for your account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putScoringConfiguration(
+        scope: ScoringConfigurationScope,
+        scoreThresholds: ScoreThresholds? = nil,
+        signals: ScoringSignals? = nil,
+        status: EnablementStatus,
+        logger: Logger = .current        
+    ) async throws -> PutScoringConfigurationResponse {
+        let input = PutScoringConfigurationRequest(
+            scope: scope, 
+            scoreThresholds: scoreThresholds, 
+            signals: signals, 
+            status: status
+        )
+        return try await self.putScoringConfiguration(input, logger: logger)
     }
 
     /// Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written.
@@ -2682,6 +2831,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - associatedSystems: The updated systems to associate with the service.
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.
     ///   - permissionModel: The updated permission model for the service.
     ///   - policyArn: 
     ///   - regions: The updated AWS Regions where the service operates.
@@ -2693,6 +2843,7 @@ public struct Resiliencehubv2: AWSService {
         associatedSystems: [AssociatedSystem]? = nil,
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         permissionModel: PermissionModel? = nil,
         policyArn: String? = nil,
         regions: [String]? = nil,
@@ -2704,6 +2855,7 @@ public struct Resiliencehubv2: AWSService {
             associatedSystems: associatedSystems, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             permissionModel: permissionModel, 
             policyArn: policyArn, 
             regions: regions, 
@@ -3410,6 +3562,49 @@ extension Resiliencehubv2 {
         return self.listServiceFunctionsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listServiceScoreEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listServiceScoreEventsPaginator(
+        _ input: ListServiceScoreEventsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListServiceScoreEventsRequest, ListServiceScoreEventsResponse> {
+        return .init(
+            input: input,
+            command: self.listServiceScoreEvents,
+            inputKey: \ListServiceScoreEventsRequest.nextToken,
+            outputKey: \ListServiceScoreEventsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listServiceScoreEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - endTime: The end time for filtering events.
+    ///   - maxResults: The maximum number of events to return, from 1 to 100. The default is 100.
+    ///   - serviceArn: The ARN of the service to list score events for.
+    ///   - startTime: The start time for filtering events.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listServiceScoreEventsPaginator(
+        endTime: Date? = nil,
+        maxResults: Int? = nil,
+        serviceArn: String,
+        startTime: Date? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListServiceScoreEventsRequest, ListServiceScoreEventsResponse> {
+        let input = ListServiceScoreEventsRequest(
+            endTime: endTime, 
+            maxResults: maxResults, 
+            serviceArn: serviceArn, 
+            startTime: startTime
+        )
+        return self.listServiceScoreEventsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listServiceTopologyEdges(_:logger:)``.
     ///
     /// - Parameters:
@@ -3837,6 +4032,40 @@ extension Resiliencehubv2 {
         return self.listTestSourcesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        _ input: ListTestTemplatesRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        return .init(
+            input: input,
+            command: self.listTestTemplates,
+            inputKey: \ListTestTemplatesRequest.nextToken,
+            outputKey: \ListTestTemplatesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: 
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        let input = ListTestTemplatesRequest(
+            maxResults: maxResults
+        )
+        return self.listTestTemplatesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTests(_:logger:)``.
     ///
     /// - Parameters:
@@ -4070,6 +4299,19 @@ extension Resiliencehubv2.ListServiceFunctionsRequest: AWSPaginateToken {
     }
 }
 
+extension Resiliencehubv2.ListServiceScoreEventsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceScoreEventsRequest {
+        return .init(
+            endTime: self.endTime,
+            maxResults: self.maxResults,
+            nextToken: token,
+            serviceArn: self.serviceArn,
+            startTime: self.startTime
+        )
+    }
+}
+
 extension Resiliencehubv2.ListServiceTopologyEdgesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceTopologyEdgesRequest {
@@ -4195,6 +4437,16 @@ extension Resiliencehubv2.ListTestSourcesRequest: AWSPaginateToken {
             serviceArn: self.serviceArn,
             testId: self.testId,
             type: self.type
+        )
+    }
+}
+
+extension Resiliencehubv2.ListTestTemplatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestTemplatesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

@@ -51,7 +51,7 @@ extension Route53RecoveryCluster {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource in use
         public let resourceId: String
         /// Type of the resource in use
@@ -111,7 +111,7 @@ extension Route53RecoveryCluster {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let retryAfterSeconds: Int?
 
         @inlinable
@@ -177,7 +177,7 @@ extension Route53RecoveryCluster {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Hypothetical resource identifier that was not found
         public let resourceId: String
         /// Hypothetical resource type that was not found
@@ -231,7 +231,7 @@ extension Route53RecoveryCluster {
         }
     }
 
-    public struct ServiceLimitExceededException: AWSErrorShape {
+    public struct ServiceLimitExceededException: AWSDecodableShape {
         /// The code of the limit that was exceeded.
         public let limitCode: String
         /// The resource identifier of the limit that was exceeded.
@@ -257,7 +257,7 @@ extension Route53RecoveryCluster {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let retryAfterSeconds: Int?
 
         @inlinable
@@ -373,7 +373,7 @@ extension Route53RecoveryCluster {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fields: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason?
 

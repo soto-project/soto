@@ -742,14 +742,18 @@ extension ControlTower {
     public struct EnabledBaselineDriftTypes: AWSDecodableShape {
         /// At least one account within the target OU does not match the baseline configuration defined on that OU. An account is in inheritance drift when it does not match the configuration of a parent OU, possibly a new parent OU, if the account is moved.
         public let inheritance: EnabledBaselineInheritanceDrift?
+        /// Source drift occurs when an enabled baseline no longer matches the landing zone's configuration.
+        public let source: EnabledBaselineSourceDrift?
 
         @inlinable
-        public init(inheritance: EnabledBaselineInheritanceDrift? = nil) {
+        public init(inheritance: EnabledBaselineInheritanceDrift? = nil, source: EnabledBaselineSourceDrift? = nil) {
             self.inheritance = inheritance
+            self.source = source
         }
 
         private enum CodingKeys: String, CodingKey {
             case inheritance = "inheritance"
+            case source = "source"
         }
     }
 
@@ -760,16 +764,19 @@ extension ControlTower {
         public let inheritanceDriftStatuses: [EnabledBaselineDriftStatus]?
         /// An optional filter that sets up a list of parentIdentifiers to filter the results of the ListEnabledBaseline output.
         public let parentIdentifiers: [String]?
+        /// A list of EnabledBaselineDriftStatus items for enabled baselines.
+        public let sourceDriftStatuses: [EnabledBaselineDriftStatus]?
         /// A list of EnablementStatus items.
         public let statuses: [EnablementStatus]?
         /// Identifiers for the targets of the Baseline filter operation.
         public let targetIdentifiers: [String]?
 
         @inlinable
-        public init(baselineIdentifiers: [String]? = nil, inheritanceDriftStatuses: [EnabledBaselineDriftStatus]? = nil, parentIdentifiers: [String]? = nil, statuses: [EnablementStatus]? = nil, targetIdentifiers: [String]? = nil) {
+        public init(baselineIdentifiers: [String]? = nil, inheritanceDriftStatuses: [EnabledBaselineDriftStatus]? = nil, parentIdentifiers: [String]? = nil, sourceDriftStatuses: [EnabledBaselineDriftStatus]? = nil, statuses: [EnablementStatus]? = nil, targetIdentifiers: [String]? = nil) {
             self.baselineIdentifiers = baselineIdentifiers
             self.inheritanceDriftStatuses = inheritanceDriftStatuses
             self.parentIdentifiers = parentIdentifiers
+            self.sourceDriftStatuses = sourceDriftStatuses
             self.statuses = statuses
             self.targetIdentifiers = targetIdentifiers
         }
@@ -791,6 +798,8 @@ extension ControlTower {
             }
             try self.validate(self.parentIdentifiers, name: "parentIdentifiers", parent: name, max: 5)
             try self.validate(self.parentIdentifiers, name: "parentIdentifiers", parent: name, min: 1)
+            try self.validate(self.sourceDriftStatuses, name: "sourceDriftStatuses", parent: name, max: 1)
+            try self.validate(self.sourceDriftStatuses, name: "sourceDriftStatuses", parent: name, min: 1)
             try self.validate(self.statuses, name: "statuses", parent: name, max: 1)
             try self.validate(self.statuses, name: "statuses", parent: name, min: 1)
             try self.targetIdentifiers?.forEach {
@@ -806,6 +815,7 @@ extension ControlTower {
             case baselineIdentifiers = "baselineIdentifiers"
             case inheritanceDriftStatuses = "inheritanceDriftStatuses"
             case parentIdentifiers = "parentIdentifiers"
+            case sourceDriftStatuses = "sourceDriftStatuses"
             case statuses = "statuses"
             case targetIdentifiers = "targetIdentifiers"
         }
@@ -858,6 +868,20 @@ extension ControlTower {
         private enum CodingKeys: String, CodingKey {
             case key = "key"
             case value = "value"
+        }
+    }
+
+    public struct EnabledBaselineSourceDrift: AWSDecodableShape {
+        /// The source drift status for the enabled baseline.
+        public let status: EnabledBaselineDriftStatus?
+
+        @inlinable
+        public init(status: EnabledBaselineDriftStatus? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
         }
     }
 
@@ -1991,7 +2015,7 @@ extension ControlTower {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The number of seconds the caller should wait before retrying.

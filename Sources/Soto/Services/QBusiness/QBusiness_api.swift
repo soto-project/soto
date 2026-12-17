@@ -147,6 +147,7 @@ public struct QBusiness: AWSService {
                                 "me-south-1": "qbusiness-fips.me-south-1.api.aws",
                                 "mx-central-1": "qbusiness-fips.mx-central-1.api.aws",
                                 "sa-east-1": "qbusiness-fips.sa-east-1.api.aws",
+                                "sa-west-1": "qbusiness-fips.sa-west-1.api.aws",
                                 "us-east-1": "qbusiness-fips.us-east-1.api.aws",
                                 "us-east-2": "qbusiness-fips.us-east-2.api.aws",
                                 "us-gov-east-1": "qbusiness-fips.us-gov-east-1.api.aws",

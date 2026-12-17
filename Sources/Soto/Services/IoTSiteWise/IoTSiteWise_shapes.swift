@@ -52,6 +52,17 @@ extension IoTSiteWise {
         @inlinable public static var deleting: Self { .init(rawValue: "DELETING") }
     }
 
+    public struct ArtifactsPersistenceStatus: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var available: Self { .init(rawValue: "AVAILABLE") }
+        @inlinable public static var deleted: Self { .init(rawValue: "DELETED") }
+        @inlinable public static var deleting: Self { .init(rawValue: "DELETING") }
+    }
+
     public struct AssetErrorCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -1298,6 +1309,25 @@ extension IoTSiteWise {
             case name = "name"
             case status = "status"
             case workspaceName = "workspaceName"
+        }
+    }
+
+    public struct ArtifactsPersistenceConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The number of hours to retain artifacts from a failed pipeline execution. Specify 0 to delete artifacts when the execution fails.
+        public let failedExecutionRetentionInHours: Int
+
+        @inlinable
+        public init(failedExecutionRetentionInHours: Int) {
+            self.failedExecutionRetentionInHours = failedExecutionRetentionInHours
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.failedExecutionRetentionInHours, name: "failedExecutionRetentionInHours", parent: name, max: 168)
+            try self.validate(self.failedExecutionRetentionInHours, name: "failedExecutionRetentionInHours", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failedExecutionRetentionInHours = "failedExecutionRetentionInHours"
         }
     }
 
@@ -4032,6 +4062,9 @@ extension IoTSiteWise {
     }
 
     public struct ComputeNodeExecutionDetails: AWSDecodableShape {
+        /// The attempt number for this compute node execution. The first attempt is 1,
+        /// and the value increases each time the compute node is re-driven.
+        public let attemptNumber: Int?
         /// The name of the compute node.
         public let computeNodeName: String
         /// A list of compute node names that this node depends on.
@@ -4057,7 +4090,8 @@ extension IoTSiteWise {
         public let taskVersion: String
 
         @inlinable
-        public init(computeNodeName: String, dependsOn: [String], endTime: Date? = nil, executionEnvironmentVariables: [String: String]? = nil, executionMounts: [Mount]? = nil, startTime: Date? = nil, status: ComputeNodeExecutionStatus, taskArn: String, taskName: String, taskVersion: String) {
+        public init(attemptNumber: Int? = nil, computeNodeName: String, dependsOn: [String], endTime: Date? = nil, executionEnvironmentVariables: [String: String]? = nil, executionMounts: [Mount]? = nil, startTime: Date? = nil, status: ComputeNodeExecutionStatus, taskArn: String, taskName: String, taskVersion: String) {
+            self.attemptNumber = attemptNumber
             self.computeNodeName = computeNodeName
             self.dependsOn = dependsOn
             self.endTime = endTime
@@ -4071,6 +4105,7 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case attemptNumber = "attemptNumber"
             case computeNodeName = "computeNodeName"
             case dependsOn = "dependsOn"
             case endTime = "endTime"
@@ -4160,7 +4195,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct ConflictingOperationException: AWSErrorShape {
+    public struct ConflictingOperationException: AWSDecodableShape {
         /// The ARN of the resource that conflicts with this operation.
         public let resourceArn: String
         /// The ID of the resource that conflicts with this operation.
@@ -4233,7 +4268,6 @@ extension IoTSiteWise {
             try self.validate(self.taskExecutionRole, name: "taskExecutionRole", parent: name, max: 2048)
             try self.validate(self.taskExecutionRole, name: "taskExecutionRole", parent: name, min: 20)
             try self.validate(self.taskExecutionRole, name: "taskExecutionRole", parent: name, pattern: "^arn:aws(-cn|-us-gov)?:iam::\\d{12}:role/[\\w+=,.@/-]+$")
-            try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, max: 86400)
             try self.validate(self.timeoutSeconds, name: "timeoutSeconds", parent: name, min: 60)
         }
 
@@ -5001,15 +5035,19 @@ extension IoTSiteWise {
         public let errorReportLocation: ExportErrorReportLocation
         /// The processing input source.
         public let input: ProcessingInput
+        /// An optional name for the export job. When omitted, one will be created based on type of job
+        /// and start time.
+        public let jobName: String?
         /// The name of the workspace in which to create the dataset export job.
         public let workspaceName: String
 
         @inlinable
-        public init(clientToken: String? = CreateDatasetExportJobRequest.idempotencyToken(), destinationS3Uri: String, errorReportLocation: ExportErrorReportLocation, input: ProcessingInput, workspaceName: String) {
+        public init(clientToken: String? = CreateDatasetExportJobRequest.idempotencyToken(), destinationS3Uri: String, errorReportLocation: ExportErrorReportLocation, input: ProcessingInput, jobName: String? = nil, workspaceName: String) {
             self.clientToken = clientToken
             self.destinationS3Uri = destinationS3Uri
             self.errorReportLocation = errorReportLocation
             self.input = input
+            self.jobName = jobName
             self.workspaceName = workspaceName
         }
 
@@ -5020,6 +5058,7 @@ extension IoTSiteWise {
             try container.encode(self.destinationS3Uri, forKey: .destinationS3Uri)
             try container.encode(self.errorReportLocation, forKey: .errorReportLocation)
             try container.encode(self.input, forKey: .input)
+            try container.encodeIfPresent(self.jobName, forKey: .jobName)
             request.encodePath(self.workspaceName, key: "workspaceName")
         }
 
@@ -5032,6 +5071,9 @@ extension IoTSiteWise {
             try self.validate(self.destinationS3Uri, name: "destinationS3Uri", parent: name, pattern: "^s3://[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]/.+$")
             try self.errorReportLocation.validate(name: "\(name).errorReportLocation")
             try self.input.validate(name: "\(name).input")
+            try self.validate(self.jobName, name: "jobName", parent: name, max: 256)
+            try self.validate(self.jobName, name: "jobName", parent: name, min: 1)
+            try self.validate(self.jobName, name: "jobName", parent: name, pattern: "^[^\\x00-\\x1f\\x7f]+$")
             try self.validate(self.workspaceName, name: "workspaceName", parent: name, max: 64)
             try self.validate(self.workspaceName, name: "workspaceName", parent: name, min: 1)
             try self.validate(self.workspaceName, name: "workspaceName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
@@ -5042,6 +5084,7 @@ extension IoTSiteWise {
             case destinationS3Uri = "destinationS3Uri"
             case errorReportLocation = "errorReportLocation"
             case input = "input"
+            case jobName = "jobName"
         }
     }
 
@@ -5296,6 +5339,8 @@ extension IoTSiteWise {
     }
 
     public struct CreatePipelineRequest: AWSEncodableShape {
+        /// Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.
+        public let artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         /// If you retry a request that completed successfully using the same client token, the server returns the
         /// cached result from the original successful request without performing the operation again.
@@ -5314,7 +5359,8 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(clientToken: String? = CreatePipelineRequest.idempotencyToken(), computations: [ComputeNode], description: String? = nil, environmentVariables: [String: String]? = nil, pipelineName: String, tags: [String: String]? = nil, workspaceName: String) {
+        public init(artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil, clientToken: String? = CreatePipelineRequest.idempotencyToken(), computations: [ComputeNode], description: String? = nil, environmentVariables: [String: String]? = nil, pipelineName: String, tags: [String: String]? = nil, workspaceName: String) {
+            self.artifactsPersistenceConfiguration = artifactsPersistenceConfiguration
             self.clientToken = clientToken
             self.computations = computations
             self.description = description
@@ -5327,6 +5373,7 @@ extension IoTSiteWise {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.artifactsPersistenceConfiguration, forKey: .artifactsPersistenceConfiguration)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
             try container.encode(self.computations, forKey: .computations)
             try container.encodeIfPresent(self.description, forKey: .description)
@@ -5337,6 +5384,7 @@ extension IoTSiteWise {
         }
 
         public func validate(name: String) throws {
+            try self.artifactsPersistenceConfiguration?.validate(name: "\(name).artifactsPersistenceConfiguration")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 36)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^\\S{36,64}$")
@@ -5370,6 +5418,7 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactsPersistenceConfiguration = "artifactsPersistenceConfiguration"
             case clientToken = "clientToken"
             case computations = "computations"
             case description = "description"
@@ -6688,6 +6737,58 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeletePipelineExecutionArtifactsRequest: AWSEncodableShape {
+        /// The unique identifier of the failed pipeline execution whose retained artifacts to delete.
+        public let pipelineExecutionId: String
+        /// The name of the pipeline.
+        public let pipelineName: String
+        /// The name of the workspace.
+        public let workspaceName: String
+
+        @inlinable
+        public init(pipelineExecutionId: String, pipelineName: String, workspaceName: String) {
+            self.pipelineExecutionId = pipelineExecutionId
+            self.pipelineName = pipelineName
+            self.workspaceName = workspaceName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.pipelineExecutionId, key: "pipelineExecutionId")
+            request.encodePath(self.pipelineName, key: "pipelineName")
+            request.encodePath(self.workspaceName, key: "workspaceName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, max: 36)
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, min: 36)
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, pattern: "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 64)
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, max: 64)
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, min: 1)
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeletePipelineExecutionArtifactsResponse: AWSDecodableShape {
+        /// The deletion status of the pipeline execution's retained artifacts. Can only be DELETING or DELETED.
+        public let artifactsPersistenceStatus: ArtifactsPersistenceStatus
+
+        @inlinable
+        public init(artifactsPersistenceStatus: ArtifactsPersistenceStatus) {
+            self.artifactsPersistenceStatus = artifactsPersistenceStatus
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case artifactsPersistenceStatus = "artifactsPersistenceStatus"
+        }
     }
 
     public struct DeletePipelineRequest: AWSEncodableShape {
@@ -8010,6 +8111,8 @@ extension IoTSiteWise {
         public let input: ProcessingInput
         /// The unique identifier for the dataset export job.
         public let jobId: String
+        /// The name of the dataset export job.
+        public let jobName: String?
         /// The timestamp when the job started processing.
         public let startedAt: Date
         /// The current status of the dataset export job.
@@ -8018,12 +8121,13 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(completedAt: Date? = nil, destinationS3Uri: String, errorReportLocation: ExportErrorReportLocation, input: ProcessingInput, jobId: String, startedAt: Date, status: DatasetExportJobStatus, workspaceName: String) {
+        public init(completedAt: Date? = nil, destinationS3Uri: String, errorReportLocation: ExportErrorReportLocation, input: ProcessingInput, jobId: String, jobName: String? = nil, startedAt: Date, status: DatasetExportJobStatus, workspaceName: String) {
             self.completedAt = completedAt
             self.destinationS3Uri = destinationS3Uri
             self.errorReportLocation = errorReportLocation
             self.input = input
             self.jobId = jobId
+            self.jobName = jobName
             self.startedAt = startedAt
             self.status = status
             self.workspaceName = workspaceName
@@ -8035,6 +8139,7 @@ extension IoTSiteWise {
             case errorReportLocation = "errorReportLocation"
             case input = "input"
             case jobId = "jobId"
+            case jobName = "jobName"
             case startedAt = "startedAt"
             case status = "status"
             case workspaceName = "workspaceName"
@@ -8546,6 +8651,16 @@ extension IoTSiteWise {
     }
 
     public struct DescribePipelineExecutionResponse: AWSDecodableShape {
+        /// The effective artifacts persistence configuration captured when this execution was started.
+        /// This value is unaffected by subsequent updates to the pipeline.
+        public let artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration?
+        /// The timestamp when the pipeline execution's retained artifacts expire.
+        /// This field is present after an expiration time has been assigned to the execution.
+        public let artifactsPersistenceExpiresAt: Date?
+        /// The current status of the pipeline execution's retained artifacts. Use this value
+        /// to monitor deletion after calling DeletePipelineExecutionArtifacts. This field is absent
+        /// for executions that do not participate in retained-artifact lifecycle management.
+        public let artifactsPersistenceStatus: ArtifactsPersistenceStatus?
         /// A list of compute node execution details within this pipeline execution.
         public let computeNodeExecutionDetails: [ComputeNodeExecutionDetails]
         /// The time the pipeline execution completed, in Unix epoch time.
@@ -8572,7 +8687,10 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(computeNodeExecutionDetails: [ComputeNodeExecutionDetails], endTime: Date? = nil, executionPriority: Int? = nil, nextToken: String? = nil, pipelineExecutionId: String, pipelineName: String, pipelineVersion: String, requestEnvironmentVariables: ExecutionEnvironmentVariables, requestMountOverrides: MountOverrides? = nil, startTime: Date? = nil, status: PipelineExecutionStatus, workspaceName: String) {
+        public init(artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil, artifactsPersistenceExpiresAt: Date? = nil, artifactsPersistenceStatus: ArtifactsPersistenceStatus? = nil, computeNodeExecutionDetails: [ComputeNodeExecutionDetails], endTime: Date? = nil, executionPriority: Int? = nil, nextToken: String? = nil, pipelineExecutionId: String, pipelineName: String, pipelineVersion: String, requestEnvironmentVariables: ExecutionEnvironmentVariables, requestMountOverrides: MountOverrides? = nil, startTime: Date? = nil, status: PipelineExecutionStatus, workspaceName: String) {
+            self.artifactsPersistenceConfiguration = artifactsPersistenceConfiguration
+            self.artifactsPersistenceExpiresAt = artifactsPersistenceExpiresAt
+            self.artifactsPersistenceStatus = artifactsPersistenceStatus
             self.computeNodeExecutionDetails = computeNodeExecutionDetails
             self.endTime = endTime
             self.executionPriority = executionPriority
@@ -8588,6 +8706,9 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactsPersistenceConfiguration = "artifactsPersistenceConfiguration"
+            case artifactsPersistenceExpiresAt = "artifactsPersistenceExpiresAt"
+            case artifactsPersistenceStatus = "artifactsPersistenceStatus"
             case computeNodeExecutionDetails = "computeNodeExecutionDetails"
             case endTime = "endTime"
             case executionPriority = "executionPriority"
@@ -8642,6 +8763,8 @@ extension IoTSiteWise {
     }
 
     public struct DescribePipelineResponse: AWSDecodableShape {
+        /// The configured retention period for artifacts from failed executions. This field is omitted if the configuration was not set on the pipeline.
+        public let artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration?
         /// The list of compute nodes that form the pipeline DAG.
         public let computations: [ComputeNode]
         /// The time the pipeline was created, in Unix epoch time.
@@ -8664,7 +8787,8 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(computations: [ComputeNode], createdAt: Date, description: String? = nil, environmentVariables: [String: String]? = nil, pipelineArn: String, pipelineName: String, status: ResourceStatus, updatedAt: Date, version: String, workspaceName: String) {
+        public init(artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil, computations: [ComputeNode], createdAt: Date, description: String? = nil, environmentVariables: [String: String]? = nil, pipelineArn: String, pipelineName: String, status: ResourceStatus, updatedAt: Date, version: String, workspaceName: String) {
+            self.artifactsPersistenceConfiguration = artifactsPersistenceConfiguration
             self.computations = computations
             self.createdAt = createdAt
             self.description = description
@@ -8678,6 +8802,7 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactsPersistenceConfiguration = "artifactsPersistenceConfiguration"
             case computations = "computations"
             case createdAt = "createdAt"
             case description = "description"
@@ -9875,16 +10000,19 @@ extension IoTSiteWise {
         public let destinationS3Uri: String
         /// The unique identifier for the dataset export job.
         public let jobId: String
+        /// The name of the dataset export job.
+        public let jobName: String?
         /// The timestamp when the job started processing.
         public let startedAt: Date
         /// The current status of the dataset export job.
         public let status: DatasetExportJobStatus
 
         @inlinable
-        public init(completedAt: Date? = nil, destinationS3Uri: String, jobId: String, startedAt: Date, status: DatasetExportJobStatus) {
+        public init(completedAt: Date? = nil, destinationS3Uri: String, jobId: String, jobName: String? = nil, startedAt: Date, status: DatasetExportJobStatus) {
             self.completedAt = completedAt
             self.destinationS3Uri = destinationS3Uri
             self.jobId = jobId
+            self.jobName = jobName
             self.startedAt = startedAt
             self.status = status
         }
@@ -9893,6 +10021,7 @@ extension IoTSiteWise {
             case completedAt = "completedAt"
             case destinationS3Uri = "destinationS3Uri"
             case jobId = "jobId"
+            case jobName = "jobName"
             case startedAt = "startedAt"
             case status = "status"
         }
@@ -13849,7 +13978,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct PreconditionFailedException: AWSErrorShape {
+    public struct PreconditionFailedException: AWSDecodableShape {
         /// The ARN of the resource on which precondition failed with this operation.
         public let resourceArn: String
         /// The ID of the resource on which precondition failed with this operation.
@@ -14403,6 +14532,85 @@ extension IoTSiteWise {
         }
     }
 
+    public struct RedrivePipelineExecutionRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        /// If you retry a request that completed successfully using the same client token, the server returns the
+        /// cached result from the original successful request without performing the operation again.
+        public let clientToken: String?
+        /// The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.
+        public let computeNodeNames: [String]?
+        /// The unique identifier of the pipeline execution to re-drive.
+        public let pipelineExecutionId: String
+        /// The name of the pipeline.
+        public let pipelineName: String
+        /// The name of the workspace.
+        public let workspaceName: String
+
+        @inlinable
+        public init(clientToken: String? = RedrivePipelineExecutionRequest.idempotencyToken(), computeNodeNames: [String]? = nil, pipelineExecutionId: String, pipelineName: String, workspaceName: String) {
+            self.clientToken = clientToken
+            self.computeNodeNames = computeNodeNames
+            self.pipelineExecutionId = pipelineExecutionId
+            self.pipelineName = pipelineName
+            self.workspaceName = workspaceName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.awsRequestContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.computeNodeNames, forKey: .computeNodeNames)
+            request.encodePath(self.pipelineExecutionId, key: "pipelineExecutionId")
+            request.encodePath(self.pipelineName, key: "pipelineName")
+            request.encodePath(self.workspaceName, key: "workspaceName")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 36)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^\\S{36,64}$")
+            try self.computeNodeNames?.forEach {
+                try validate($0, name: "computeNodeNames[]", parent: name, max: 64)
+                try validate($0, name: "computeNodeNames[]", parent: name, min: 1)
+                try validate($0, name: "computeNodeNames[]", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            }
+            try self.validate(self.computeNodeNames, name: "computeNodeNames", parent: name, max: 50)
+            try self.validate(self.computeNodeNames, name: "computeNodeNames", parent: name, min: 1)
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, max: 36)
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, min: 36)
+            try self.validate(self.pipelineExecutionId, name: "pipelineExecutionId", parent: name, pattern: "^(?!00000000-0000-0000-0000-000000000000)[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, max: 64)
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, min: 1)
+            try self.validate(self.pipelineName, name: "pipelineName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, max: 64)
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, min: 1)
+            try self.validate(self.workspaceName, name: "workspaceName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case computeNodeNames = "computeNodeNames"
+        }
+    }
+
+    public struct RedrivePipelineExecutionResponse: AWSDecodableShape {
+        /// The names of the compute nodes accepted for re-drive: the compute nodes that were FAILED at the time of the call.
+        public let computeNodeNames: [String]
+        /// The unique identifier of the pipeline execution that was re-driven.
+        public let pipelineExecutionId: String
+
+        @inlinable
+        public init(computeNodeNames: [String], pipelineExecutionId: String) {
+            self.computeNodeNames = computeNodeNames
+            self.pipelineExecutionId = pipelineExecutionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case computeNodeNames = "computeNodeNames"
+            case pipelineExecutionId = "pipelineExecutionId"
+        }
+    }
+
     public struct Reference: AWSDecodableShape {
         /// Contains the dataset reference information.
         public let dataset: DataSetReference?
@@ -14460,7 +14668,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         /// The ARN of the resource that already exists.
         public let resourceArn: String
         /// The ID of the resource that already exists.
@@ -14788,6 +14996,9 @@ extension IoTSiteWise {
         /// If you retry a request that completed successfully using the same client token, the server returns the
         /// cached result from the original successful request without performing the operation again.
         public let clientToken: String?
+        /// Overrides the pipeline's artifacts persistence configuration for this execution. When omitted,
+        /// the execution uses the configuration defined on the pipeline.
+        public let executionArtifactsPersistenceConfigurationOverrides: ArtifactsPersistenceConfiguration?
         /// Runtime environment variable overrides for the execution. Includes global variables
         /// that apply to all compute nodes and computeNodes for per-node overrides. These take the highest
         /// priority in the environment variable hierarchy.
@@ -14805,8 +15016,9 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(clientToken: String? = StartPipelineExecutionRequest.idempotencyToken(), executionEnvironmentVariableOverrides: ExecutionEnvironmentVariables? = nil, executionMountOverrides: MountOverrides? = nil, executionPriority: Int? = nil, pipelineName: String, workspaceName: String) {
+        public init(clientToken: String? = StartPipelineExecutionRequest.idempotencyToken(), executionArtifactsPersistenceConfigurationOverrides: ArtifactsPersistenceConfiguration? = nil, executionEnvironmentVariableOverrides: ExecutionEnvironmentVariables? = nil, executionMountOverrides: MountOverrides? = nil, executionPriority: Int? = nil, pipelineName: String, workspaceName: String) {
             self.clientToken = clientToken
+            self.executionArtifactsPersistenceConfigurationOverrides = executionArtifactsPersistenceConfigurationOverrides
             self.executionEnvironmentVariableOverrides = executionEnvironmentVariableOverrides
             self.executionMountOverrides = executionMountOverrides
             self.executionPriority = executionPriority
@@ -14818,6 +15030,7 @@ extension IoTSiteWise {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.executionArtifactsPersistenceConfigurationOverrides, forKey: .executionArtifactsPersistenceConfigurationOverrides)
             try container.encodeIfPresent(self.executionEnvironmentVariableOverrides, forKey: .executionEnvironmentVariableOverrides)
             try container.encodeIfPresent(self.executionMountOverrides, forKey: .executionMountOverrides)
             try container.encodeIfPresent(self.executionPriority, forKey: .executionPriority)
@@ -14829,6 +15042,7 @@ extension IoTSiteWise {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 36)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^\\S{36,64}$")
+            try self.executionArtifactsPersistenceConfigurationOverrides?.validate(name: "\(name).executionArtifactsPersistenceConfigurationOverrides")
             try self.executionEnvironmentVariableOverrides?.validate(name: "\(name).executionEnvironmentVariableOverrides")
             try self.executionMountOverrides?.validate(name: "\(name).executionMountOverrides")
             try self.validate(self.executionPriority, name: "executionPriority", parent: name, max: 2)
@@ -14843,6 +15057,7 @@ extension IoTSiteWise {
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
+            case executionArtifactsPersistenceConfigurationOverrides = "executionArtifactsPersistenceConfigurationOverrides"
             case executionEnvironmentVariableOverrides = "executionEnvironmentVariableOverrides"
             case executionMountOverrides = "executionMountOverrides"
             case executionPriority = "executionPriority"
@@ -15247,7 +15462,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource with too many tags.
         public let resourceName: String?
 
@@ -16147,6 +16362,8 @@ extension IoTSiteWise {
     }
 
     public struct UpdatePipelineRequest: AWSEncodableShape {
+        /// Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.
+        public let artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration?
         /// Updated list of compute nodes forming the pipeline DAG.
         public let computations: [ComputeNode]?
         /// A new description for the pipeline.
@@ -16159,7 +16376,8 @@ extension IoTSiteWise {
         public let workspaceName: String
 
         @inlinable
-        public init(computations: [ComputeNode]? = nil, description: String? = nil, environmentVariables: [String: String]? = nil, pipelineName: String, workspaceName: String) {
+        public init(artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil, computations: [ComputeNode]? = nil, description: String? = nil, environmentVariables: [String: String]? = nil, pipelineName: String, workspaceName: String) {
+            self.artifactsPersistenceConfiguration = artifactsPersistenceConfiguration
             self.computations = computations
             self.description = description
             self.environmentVariables = environmentVariables
@@ -16170,6 +16388,7 @@ extension IoTSiteWise {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.awsRequestContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.artifactsPersistenceConfiguration, forKey: .artifactsPersistenceConfiguration)
             try container.encodeIfPresent(self.computations, forKey: .computations)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.environmentVariables, forKey: .environmentVariables)
@@ -16178,6 +16397,7 @@ extension IoTSiteWise {
         }
 
         public func validate(name: String) throws {
+            try self.artifactsPersistenceConfiguration?.validate(name: "\(name).artifactsPersistenceConfiguration")
             try self.computations?.forEach {
                 try $0.validate(name: "\(name).computations[]")
             }
@@ -16201,6 +16421,7 @@ extension IoTSiteWise {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifactsPersistenceConfiguration = "artifactsPersistenceConfiguration"
             case computations = "computations"
             case description = "description"
             case environmentVariables = "environmentVariables"

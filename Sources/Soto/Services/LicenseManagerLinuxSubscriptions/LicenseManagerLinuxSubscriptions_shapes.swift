@@ -765,7 +765,7 @@ extension LicenseManagerLinuxSubscriptions {
 /// Error enum for LicenseManagerLinuxSubscriptions
 public struct LicenseManagerLinuxSubscriptionsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An exception occurred with the service.
         case internalServerException = "InternalServerException"
         /// Unable to find the requested Amazon Web Services resource.

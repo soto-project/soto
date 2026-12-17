@@ -1432,7 +1432,7 @@ extension Keyspaces {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier in the format of Amazon Resource Name (ARN) for the resource couldn't be found.
         public let resourceArn: String?
 

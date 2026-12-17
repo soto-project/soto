@@ -1449,7 +1449,7 @@ extension PI {
 /// Error enum for PI
 public struct PIErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request failed due to an unknown error.
         case internalServiceError = "InternalServiceError"
         /// One of the arguments provided is invalid for this request.

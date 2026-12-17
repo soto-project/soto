@@ -136,6 +136,7 @@ public struct CodeConnections: AWSService {
     /// Parameters:
     ///   - connectionName: The name of the connection to be created.
     ///   - hostArn: The Amazon Resource Name (ARN) of the host associated with the connection to be created.
+    ///   - providerEndpoint: The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when ProviderType is GitHubEnterpriseCloudDataResidency. Leave this parameter empty for all other provider types.
     ///   - providerType: The name of the external provider where your third-party code repository is configured.
     ///   - tags: The key-value pair to use when tagging the resource.
     ///   - logger: Logger use during operation
@@ -143,6 +144,7 @@ public struct CodeConnections: AWSService {
     public func createConnection(
         connectionName: String,
         hostArn: String? = nil,
+        providerEndpoint: String? = nil,
         providerType: ProviderType? = nil,
         tags: [Tag]? = nil,
         logger: Logger = .current        
@@ -150,6 +152,7 @@ public struct CodeConnections: AWSService {
         let input = CreateConnectionInput(
             connectionName: connectionName, 
             hostArn: hostArn, 
+            providerEndpoint: providerEndpoint, 
             providerType: providerType, 
             tags: tags
         )

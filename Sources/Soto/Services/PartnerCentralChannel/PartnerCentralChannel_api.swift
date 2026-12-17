@@ -150,6 +150,44 @@ public struct PartnerCentralChannel: AWSService {
         return try await self.acceptChannelHandshake(input, logger: logger)
     }
 
+    /// Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.
+    @Sendable
+    @inlinable
+    public func cancelChannelContract(_ input: CancelChannelContractRequest, logger: Logger = .current) async throws -> CancelChannelContractResponse {
+        try await self.client.execute(
+            operation: "CancelChannelContract", 
+            path: "/CancelChannelContract", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a pending channel contract created within the last 30 days. A request for a channel contract that isn't PENDING, including one that is already CANCELED, fails with a ValidationException.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog identifier for the channel contract.
+    ///   - clientToken: A unique, case-sensitive identifier to ensure idempotency of the request.
+    ///   - identifier: The unique identifier of the channel contract to cancel.
+    ///   - reason: The reason for canceling the channel contract. Later requests don't change or remove it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelChannelContract(
+        catalog: String,
+        clientToken: String? = CancelChannelContractRequest.idempotencyToken(),
+        identifier: String,
+        reason: String? = nil,
+        logger: Logger = .current        
+    ) async throws -> CancelChannelContractResponse {
+        let input = CancelChannelContractRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            identifier: identifier, 
+            reason: reason
+        )
+        return try await self.cancelChannelContract(input, logger: logger)
+    }
+
     /// Cancels a pending channel handshake request.
     @Sendable
     @inlinable
@@ -180,6 +218,47 @@ public struct PartnerCentralChannel: AWSService {
             identifier: identifier
         )
         return try await self.cancelChannelHandshake(input, logger: logger)
+    }
+
+    /// Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.
+    @Sendable
+    @inlinable
+    public func createChannelContract(_ input: CreateChannelContractRequest, logger: Logger = .current) async throws -> CreateChannelContractResponse {
+        try await self.client.execute(
+            operation: "CreateChannelContract", 
+            path: "/CreateChannelContract", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new channel contract and sends it to the signatory for signature. In the Sandbox catalog, the channel contract is accepted automatically.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog identifier for the channel contract.
+    ///   - clientToken: A unique, case-sensitive identifier to ensure idempotency of the request.
+    ///   - contractType: The type of channel contract to create (for example, managed services attestation).
+    ///   - payload: The payload containing specific details for the contract type.
+    ///   - tags: Key-value pairs to associate with the channel contract.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createChannelContract(
+        catalog: String,
+        clientToken: String? = CreateChannelContractRequest.idempotencyToken(),
+        contractType: ChannelContractType,
+        payload: ChannelContractPayload,
+        tags: [Tag]? = nil,
+        logger: Logger = .current        
+    ) async throws -> CreateChannelContractResponse {
+        let input = CreateChannelContractRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            contractType: contractType, 
+            payload: payload, 
+            tags: tags
+        )
+        return try await self.createChannelContract(input, logger: logger)
     }
 
     /// Creates a new channel handshake request to establish a partnership with another AWS account.
@@ -248,6 +327,7 @@ public struct PartnerCentralChannel: AWSService {
     ///   - displayName: A human-readable name for the program management account.
     ///   - program: The program type for the management account.
     ///   - tags: Key-value pairs to associate with the program management account.
+    ///   - type: The type of the program management account (for example, resale billing transfer, managed services), required for the managed services provider program.
     ///   - logger: Logger use during operation
     @inlinable
     public func createProgramManagementAccount(
@@ -257,6 +337,7 @@ public struct PartnerCentralChannel: AWSService {
         displayName: String,
         program: Program,
         tags: [Tag]? = nil,
+        type: ProgramManagementAccountType? = nil,
         logger: Logger = .current        
     ) async throws -> CreateProgramManagementAccountResponse {
         let input = CreateProgramManagementAccountRequest(
@@ -265,7 +346,8 @@ public struct PartnerCentralChannel: AWSService {
             clientToken: clientToken, 
             displayName: displayName, 
             program: program, 
-            tags: tags
+            tags: tags, 
+            type: type
         )
         return try await self.createProgramManagementAccount(input, logger: logger)
     }
@@ -286,20 +368,23 @@ public struct PartnerCentralChannel: AWSService {
     /// Creates a new partner relationship between accounts.
     ///
     /// Parameters:
+    ///   - accountScope: The account scope for a managed services relationship (for example, entire organization, specific member accounts). Applies only to managed services relationships.
     ///   - associatedAccountId: The AWS account ID to associate in this relationship.
     ///   - associationType: The type of association for the relationship (e.g., reseller, distributor).
     ///   - catalog: The catalog identifier for the relationship.
     ///   - clientToken: A unique, case-sensitive identifier to ensure idempotency of the request.
     ///   - displayName: A human-readable name for the relationship.
     ///   - programManagementAccountIdentifier: The identifier of the program management account for this relationship.
-    ///   - requestedSupportPlan: The support plan requested for this relationship.
-    ///   - resaleAccountModel: The resale account model for the relationship.
+    ///   - requestedSupportPlan: The support plan requested for this relationship. Applies only to billing transfer relationships.
+    ///   - resaleAccountModel: The resale account model for the relationship. Applies only to billing transfer relationships.
     ///   - sector: The business sector for the relationship.
+    ///   - startDate: The start date of the managed services relationship. Applies only to managed services relationships.
     ///   - tags: Key-value pairs to associate with the relationship.
     ///   - logger: Logger use during operation
     @inlinable
     public func createRelationship(
-        associatedAccountId: String,
+        accountScope: AccountScope? = nil,
+        associatedAccountId: String? = nil,
         associationType: AssociationType,
         catalog: String,
         clientToken: String? = CreateRelationshipRequest.idempotencyToken(),
@@ -308,10 +393,12 @@ public struct PartnerCentralChannel: AWSService {
         requestedSupportPlan: SupportPlan? = nil,
         resaleAccountModel: ResaleAccountModel? = nil,
         sector: Sector,
+        startDate: Date? = nil,
         tags: [Tag]? = nil,
         logger: Logger = .current        
     ) async throws -> CreateRelationshipResponse {
         let input = CreateRelationshipRequest(
+            accountScope: accountScope, 
             associatedAccountId: associatedAccountId, 
             associationType: associationType, 
             catalog: catalog, 
@@ -321,6 +408,7 @@ public struct PartnerCentralChannel: AWSService {
             requestedSupportPlan: requestedSupportPlan, 
             resaleAccountModel: resaleAccountModel, 
             sector: sector, 
+            startDate: startDate, 
             tags: tags
         )
         return try await self.createRelationship(input, logger: logger)
@@ -399,6 +487,38 @@ public struct PartnerCentralChannel: AWSService {
         return try await self.deleteRelationship(input, logger: logger)
     }
 
+    /// Retrieves details of a specific channel contract.
+    @Sendable
+    @inlinable
+    public func getChannelContract(_ input: GetChannelContractRequest, logger: Logger = .current) async throws -> GetChannelContractResponse {
+        try await self.client.execute(
+            operation: "GetChannelContract", 
+            path: "/GetChannelContract", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves details of a specific channel contract.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog identifier for the channel contract.
+    ///   - identifier: The unique identifier of the channel contract to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getChannelContract(
+        catalog: String,
+        identifier: String,
+        logger: Logger = .current        
+    ) async throws -> GetChannelContractResponse {
+        let input = GetChannelContractRequest(
+            catalog: catalog, 
+            identifier: identifier
+        )
+        return try await self.getChannelContract(input, logger: logger)
+    }
+
     /// Retrieves details of a specific partner relationship.
     @Sendable
     @inlinable
@@ -432,6 +552,53 @@ public struct PartnerCentralChannel: AWSService {
             programManagementAccountIdentifier: programManagementAccountIdentifier
         )
         return try await self.getRelationship(input, logger: logger)
+    }
+
+    /// Lists channel contracts based on specified criteria.
+    @Sendable
+    @inlinable
+    public func listChannelContracts(_ input: ListChannelContractsRequest, logger: Logger = .current) async throws -> ListChannelContractsResponse {
+        try await self.client.execute(
+            operation: "ListChannelContracts", 
+            path: "/ListChannelContracts", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists channel contracts based on specified criteria.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog identifier to filter channel contracts.
+    ///   - contractType: Filter results by contract type.
+    ///   - contractTypeFilters: Type-specific filters for channel contracts.
+    ///   - contractTypeSort: Type-specific sorting options for channel contracts.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - nextToken: Token for retrieving the next page of results.
+    ///   - statuses: Filter results by channel contract status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listChannelContracts(
+        catalog: String,
+        contractType: ChannelContractType,
+        contractTypeFilters: ListChannelContractsTypeFilters? = nil,
+        contractTypeSort: ListChannelContractsTypeSort? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        statuses: [ChannelContractStatus]? = nil,
+        logger: Logger = .current        
+    ) async throws -> ListChannelContractsResponse {
+        let input = ListChannelContractsRequest(
+            catalog: catalog, 
+            contractType: contractType, 
+            contractTypeFilters: contractTypeFilters, 
+            contractTypeSort: contractTypeSort, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            statuses: statuses
+        )
+        return try await self.listChannelContracts(input, logger: logger)
     }
 
     /// Lists channel handshakes based on specified criteria.
@@ -511,6 +678,7 @@ public struct PartnerCentralChannel: AWSService {
     ///   - programs: Filter by program types.
     ///   - sort: Sorting options for the results.
     ///   - statuses: Filter by program management account statuses.
+    ///   - type: Filter by program management account type.
     ///   - logger: Logger use during operation
     @inlinable
     public func listProgramManagementAccounts(
@@ -522,6 +690,7 @@ public struct PartnerCentralChannel: AWSService {
         programs: [Program]? = nil,
         sort: ListProgramManagementAccountsSortBase? = nil,
         statuses: [ProgramManagementAccountStatus]? = nil,
+        type: ProgramManagementAccountType? = nil,
         logger: Logger = .current        
     ) async throws -> ListProgramManagementAccountsResponse {
         let input = ListProgramManagementAccountsRequest(
@@ -532,7 +701,8 @@ public struct PartnerCentralChannel: AWSService {
             nextToken: nextToken, 
             programs: programs, 
             sort: sort, 
-            statuses: statuses
+            statuses: statuses, 
+            type: type
         )
         return try await self.listProgramManagementAccounts(input, logger: logger)
     }
@@ -770,7 +940,7 @@ public struct PartnerCentralChannel: AWSService {
     ///   - displayName: The new display name for the relationship.
     ///   - identifier: The unique identifier of the relationship to update.
     ///   - programManagementAccountIdentifier: The identifier of the program management account associated with the relationship.
-    ///   - requestedSupportPlan: The updated support plan for the relationship.
+    ///   - requestedSupportPlan: The updated support plan for the relationship. Applies only to billing transfer relationships.
     ///   - revision: The current revision number of the relationship.
     ///   - logger: Logger use during operation
     @inlinable
@@ -808,6 +978,55 @@ extension PartnerCentralChannel {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension PartnerCentralChannel {
+    /// Return PaginatorSequence for operation ``listChannelContracts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listChannelContractsPaginator(
+        _ input: ListChannelContractsRequest,
+        logger: Logger = .current
+    ) -> AWSClient.PaginatorSequence<ListChannelContractsRequest, ListChannelContractsResponse> {
+        return .init(
+            input: input,
+            command: self.listChannelContracts,
+            inputKey: \ListChannelContractsRequest.nextToken,
+            outputKey: \ListChannelContractsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listChannelContracts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog identifier to filter channel contracts.
+    ///   - contractType: Filter results by contract type.
+    ///   - contractTypeFilters: Type-specific filters for channel contracts.
+    ///   - contractTypeSort: Type-specific sorting options for channel contracts.
+    ///   - maxResults: The maximum number of results to return in a single call.
+    ///   - statuses: Filter results by channel contract status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listChannelContractsPaginator(
+        catalog: String,
+        contractType: ChannelContractType,
+        contractTypeFilters: ListChannelContractsTypeFilters? = nil,
+        contractTypeSort: ListChannelContractsTypeSort? = nil,
+        maxResults: Int? = nil,
+        statuses: [ChannelContractStatus]? = nil,
+        logger: Logger = .current        
+    ) -> AWSClient.PaginatorSequence<ListChannelContractsRequest, ListChannelContractsResponse> {
+        let input = ListChannelContractsRequest(
+            catalog: catalog, 
+            contractType: contractType, 
+            contractTypeFilters: contractTypeFilters, 
+            contractTypeSort: contractTypeSort, 
+            maxResults: maxResults, 
+            statuses: statuses
+        )
+        return self.listChannelContractsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listChannelHandshakes(_:logger:)``.
     ///
     /// - Parameters:
@@ -891,6 +1110,7 @@ extension PartnerCentralChannel {
     ///   - programs: Filter by program types.
     ///   - sort: Sorting options for the results.
     ///   - statuses: Filter by program management account statuses.
+    ///   - type: Filter by program management account type.
     ///   - logger: Logger used for logging
     @inlinable
     public func listProgramManagementAccountsPaginator(
@@ -901,6 +1121,7 @@ extension PartnerCentralChannel {
         programs: [Program]? = nil,
         sort: ListProgramManagementAccountsSortBase? = nil,
         statuses: [ProgramManagementAccountStatus]? = nil,
+        type: ProgramManagementAccountType? = nil,
         logger: Logger = .current        
     ) -> AWSClient.PaginatorSequence<ListProgramManagementAccountsRequest, ListProgramManagementAccountsResponse> {
         let input = ListProgramManagementAccountsRequest(
@@ -910,7 +1131,8 @@ extension PartnerCentralChannel {
             maxResults: maxResults, 
             programs: programs, 
             sort: sort, 
-            statuses: statuses
+            statuses: statuses, 
+            type: type
         )
         return self.listProgramManagementAccountsPaginator(input, logger: logger)
     }
@@ -968,6 +1190,21 @@ extension PartnerCentralChannel {
     }
 }
 
+extension PartnerCentralChannel.ListChannelContractsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> PartnerCentralChannel.ListChannelContractsRequest {
+        return .init(
+            catalog: self.catalog,
+            contractType: self.contractType,
+            contractTypeFilters: self.contractTypeFilters,
+            contractTypeSort: self.contractTypeSort,
+            maxResults: self.maxResults,
+            nextToken: token,
+            statuses: self.statuses
+        )
+    }
+}
+
 extension PartnerCentralChannel.ListChannelHandshakesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> PartnerCentralChannel.ListChannelHandshakesRequest {
@@ -996,7 +1233,8 @@ extension PartnerCentralChannel.ListProgramManagementAccountsRequest: AWSPaginat
             nextToken: token,
             programs: self.programs,
             sort: self.sort,
-            statuses: self.statuses
+            statuses: self.statuses,
+            type: self.type
         )
     }
 }

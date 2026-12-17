@@ -1015,7 +1015,7 @@ extension Outposts {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource causing the conflict.
         public let resourceId: String?
         /// The type of the resource causing the conflict.

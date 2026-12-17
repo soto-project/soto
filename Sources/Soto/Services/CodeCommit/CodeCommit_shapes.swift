@@ -1351,11 +1351,11 @@ extension CodeCommit {
     }
 
     public struct CreateRepositoryInput: AWSEncodableShape {
-        /// The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for kmsKeyID, see  KeyId in the Decrypt API description in  the Key Management Service API Reference. If no key is specified, the default aws/codecommit Amazon Web Services managed key is used.
+        /// The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for kmsKeyID, see  KeyId in the Decrypt API description in  the  Key Management Service API Reference. If no key is specified, the default aws/codecommit Amazon Web Services managed key is used.
         public let kmsKeyId: String?
         /// A comment or description about the new repository.  The description field for a repository accepts all HTML characters and all valid Unicode characters. Applications that do not HTML-encode the description and display it in a webpage can expose users to potentially malicious code. Make sure that you HTML-encode the description field in any application that uses this API to display the repository description on a webpage.
         public let repositoryDescription: String?
-        /// The name of the new repository to be created.  The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. For more information about the limits on repository names, see Quotas in the CodeCommit User Guide. The suffix .git is prohibited.
+        /// The name of the new repository to be created.  The repository name must be unique across the calling Amazon Web Services account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and cannot include certain characters. For more information about the limits on repository names, see Quotas in the  CodeCommit User Guide. The suffix .git is prohibited.
         public let repositoryName: String
         /// One or more tag key-value pairs to use when tagging this repository.
         public let tags: [String: String]?
@@ -4534,7 +4534,7 @@ extension CodeCommit {
     public struct PutCommentReactionInput: AWSEncodableShape {
         /// The ID of the comment to which you want to add or update a reaction.
         public let commentId: String
-        /// The emoji reaction you want to add or update. To remove a reaction, provide a value of blank or null. You can also provide the value of none. For information about emoji reaction values supported in CodeCommit, see the CodeCommit User Guide.
+        /// The emoji reaction you want to add or update. To remove a reaction, provide a value of blank or null. You can also provide the value of none. For information about emoji reaction values supported in CodeCommit, see the  CodeCommit User Guide.
         public let reactionValue: String
 
         @inlinable
@@ -5482,7 +5482,7 @@ extension CodeCommit {
     }
 
     public struct UpdateRepositoryEncryptionKeyInput: AWSEncodableShape {
-        /// The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for keyID, see  KeyId in the Decrypt API description in  the Key Management Service API Reference.
+        /// The ID of the encryption key. You can view the ID of an encryption key in the KMS console, or use the KMS APIs to programmatically retrieve a key ID. For more information about acceptable values for keyID, see  KeyId in the Decrypt API description in  the  Key Management Service API Reference.
         public let kmsKeyId: String
         /// The name of the repository for which you want to update the KMS encryption key used to encrypt and decrypt the repository.
         public let repositoryName: String
@@ -5583,7 +5583,7 @@ extension CodeCommit {
 /// Error enum for CodeCommit
 public struct CodeCommitErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified Amazon Resource Name (ARN) does not exist in the Amazon Web Services account.
         case actorDoesNotExistException = "ActorDoesNotExistException"
         /// The content for the approval rule is empty. You must provide some content for an approval rule. The content cannot be null.
@@ -5693,7 +5693,7 @@ public struct CodeCommitErrorType: AWSErrorType, Decodable {
         case fileNameConflictsWithDirectoryNameException = "FileNameConflictsWithDirectoryNameException"
         /// The commit cannot be created because a specified file path points to a submodule. Verify that the destination files have valid file paths that do not point to a submodule.
         case filePathConflictsWithSubmodulePathException = "FilePathConflictsWithSubmodulePathException"
-        /// The specified file exceeds the file size limit for CodeCommit. For more information about limits in CodeCommit, see Quotas in the CodeCommit User Guide.
+        /// The specified file exceeds the file size limit for CodeCommit. For more information about limits in CodeCommit, see Quotas in the  CodeCommit User Guide.
         case fileTooLargeException = "FileTooLargeException"
         /// The commit cannot be created because at least one of the overall changes in the commit results in a  folder whose contents exceed the limit of 6 MB. Either reduce the number and size of your changes, or split the changes across multiple folders.
         case folderContentSizeLimitExceededException = "FolderContentSizeLimitExceededException"
@@ -5709,9 +5709,9 @@ public struct CodeCommitErrorType: AWSErrorType, Decodable {
         case invalidApprovalRuleNameException = "InvalidApprovalRuleNameException"
         /// The content of the approval rule template is not valid.
         case invalidApprovalRuleTemplateContentException = "InvalidApprovalRuleTemplateContentException"
-        /// The description for the approval rule template is not valid because it exceeds the maximum characters allowed for a description. For more information about limits in CodeCommit,  see Quotas in the CodeCommit User Guide.
+        /// The description for the approval rule template is not valid because it exceeds the maximum characters allowed for a description. For more information about limits in CodeCommit,  see Quotas in the  CodeCommit User Guide.
         case invalidApprovalRuleTemplateDescriptionException = "InvalidApprovalRuleTemplateDescriptionException"
-        /// The name of the approval rule template is not valid. Template names must be between 1 and 100 valid characters in length. For more information about limits in CodeCommit, see Quotas in the CodeCommit User Guide.
+        /// The name of the approval rule template is not valid. Template names must be between 1 and 100 valid characters in length. For more information about limits in CodeCommit, see Quotas in the  CodeCommit User Guide.
         case invalidApprovalRuleTemplateNameException = "InvalidApprovalRuleTemplateNameException"
         /// The state for the approval is not valid. Valid values include APPROVE and REVOKE.
         case invalidApprovalStateException = "InvalidApprovalStateException"
@@ -5777,7 +5777,7 @@ public struct CodeCommitErrorType: AWSErrorType, Decodable {
         case invalidPullRequestStatusUpdateException = "InvalidPullRequestStatusUpdateException"
         /// The Amazon Resource Name (ARN) of the user or identity is not valid.
         case invalidReactionUserArnException = "InvalidReactionUserArnException"
-        /// The value of the reaction is not valid. For more information, see the CodeCommit User Guide.
+        /// The value of the reaction is not valid. For more information, see the  CodeCommit User Guide.
         case invalidReactionValueException = "InvalidReactionValueException"
         /// The specified reference name format is not valid. Reference names must conform to the Git references format (for example, refs/heads/main). For more information, see Git Internals - Git References or consult your Git documentation.
         case invalidReferenceNameException = "InvalidReferenceNameException"
@@ -5803,7 +5803,7 @@ public struct CodeCommitErrorType: AWSErrorType, Decodable {
         case invalidRepositoryTriggerNameException = "InvalidRepositoryTriggerNameException"
         /// The Amazon Web Services Region for the trigger target does not match the Amazon Web Services Region for the repository. Triggers must be created in the same Amazon Web Services Region as the target for the trigger.
         case invalidRepositoryTriggerRegionException = "InvalidRepositoryTriggerRegionException"
-        /// The value for the resource ARN is not valid. For more information about resources in CodeCommit, see  CodeCommit Resources and Operations in the CodeCommit User Guide.
+        /// The value for the resource ARN is not valid. For more information about resources in CodeCommit, see   CodeCommit Resources and Operations in the CodeCommit User Guide.
         case invalidResourceArnException = "InvalidResourceArnException"
         /// The revision ID is not valid. Use GetPullRequest to determine the value.
         case invalidRevisionIdException = "InvalidRevisionIdException"
@@ -5929,7 +5929,7 @@ public struct CodeCommitErrorType: AWSErrorType, Decodable {
         case repositoryTriggerNameRequiredException = "RepositoryTriggerNameRequiredException"
         /// The list of triggers for the repository is required, but was not specified.
         case repositoryTriggersListRequiredException = "RepositoryTriggersListRequiredException"
-        /// A valid Amazon Resource Name (ARN) for an CodeCommit resource is required. For a list of valid resources in CodeCommit, see  CodeCommit Resources and Operations in the CodeCommit User Guide.
+        /// A valid Amazon Resource Name (ARN) for an CodeCommit resource is required. For a list of valid resources in CodeCommit, see   CodeCommit Resources and Operations in the CodeCommit User Guide.
         case resourceArnRequiredException = "ResourceArnRequiredException"
         /// The commit cannot be created because one of the changes specifies copying or moving a .gitkeep file.
         case restrictedSourceFileException = "RestrictedSourceFileException"

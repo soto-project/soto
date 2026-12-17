@@ -4412,7 +4412,7 @@ extension CloudWatchEvents {
 /// Error enum for CloudWatchEvents
 public struct CloudWatchEventsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// There is concurrent modification on a rule, target, archive, or replay.
         case concurrentModificationException = "ConcurrentModificationException"
         /// An error occurred because a replay can be canceled only when the state is Running or Starting.

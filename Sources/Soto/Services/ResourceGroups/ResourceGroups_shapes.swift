@@ -1934,7 +1934,7 @@ extension ResourceGroups {
 /// Error enum for ResourceGroups
 public struct ResourceGroupsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request includes one or more parameters that violate validation rules.
         case badRequestException = "BadRequestException"
         /// The caller isn't authorized to make the request. Check permissions.

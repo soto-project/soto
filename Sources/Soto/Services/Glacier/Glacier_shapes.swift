@@ -1165,7 +1165,7 @@ extension Glacier {
         }
     }
 
-    public struct InsufficientCapacityException: AWSErrorShape {
+    public struct InsufficientCapacityException: AWSDecodableShape {
         public let code: String?
         public let type: String?
 
@@ -1181,7 +1181,7 @@ extension Glacier {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// 400 Bad Request
         public let code: String?
         /// Client
@@ -1305,7 +1305,7 @@ extension Glacier {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         /// 400 Bad Request
         public let code: String?
         /// Client
@@ -1611,7 +1611,7 @@ extension Glacier {
         }
     }
 
-    public struct MissingParameterValueException: AWSErrorShape {
+    public struct MissingParameterValueException: AWSDecodableShape {
         /// 400 Bad Request
         public let code: String?
         /// Client.
@@ -1629,7 +1629,7 @@ extension Glacier {
         }
     }
 
-    public struct NoLongerSupportedException: AWSErrorShape {
+    public struct NoLongerSupportedException: AWSDecodableShape {
         /// 400 Bad Request
         public let code: String?
         /// Client
@@ -1693,7 +1693,7 @@ extension Glacier {
         }
     }
 
-    public struct PolicyEnforcedException: AWSErrorShape {
+    public struct PolicyEnforcedException: AWSDecodableShape {
         /// PolicyEnforcedException
         public let code: String?
         /// Client
@@ -1796,7 +1796,7 @@ extension Glacier {
         }
     }
 
-    public struct RequestTimeoutException: AWSErrorShape {
+    public struct RequestTimeoutException: AWSDecodableShape {
         /// 408 Request Timeout
         public let code: String?
         /// Client
@@ -1814,7 +1814,7 @@ extension Glacier {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// 404 Not Found
         public let code: String?
         /// Client
@@ -1900,7 +1900,7 @@ extension Glacier {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// 500 Internal Server Error
         public let code: String?
         /// Server

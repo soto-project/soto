@@ -164,7 +164,7 @@ extension AppFabric {
     }
 
     public enum Destination: AWSEncodableShape & AWSDecodableShape, Sendable {
-        /// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+        /// Contains information about an Amazon Data Firehose delivery stream.
         case firehoseStream(FirehoseStream)
         /// Contains information about an Amazon S3 bucket.
         case s3Bucket(S3Bucket)
@@ -457,7 +457,7 @@ extension AppFabric {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The resource ID.
         public let resourceId: String
         /// The resource type.
@@ -938,7 +938,7 @@ extension AppFabric {
     }
 
     public struct FirehoseStream: AWSEncodableShape & AWSDecodableShape {
-        /// The name of the Amazon Kinesis Data Firehose delivery stream.
+        /// The name of the Amazon Data Firehose delivery stream.
         public let streamName: String
 
         @inlinable
@@ -1264,7 +1264,7 @@ extension AppFabric {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The period of time after which you should retry your request.
         public let retryAfterSeconds: Int?
 
@@ -1556,7 +1556,7 @@ extension AppFabric {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resource ID.
         public let resourceId: String
         /// The resource type.
@@ -1599,7 +1599,7 @@ extension AppFabric {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code for the quota exceeded.
         public let quotaCode: String
         /// The resource ID.
@@ -1840,7 +1840,7 @@ extension AppFabric {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code for the quota exceeded.
         public let quotaCode: String?
         /// The period of time after which you should retry your request.
@@ -2107,7 +2107,7 @@ extension AppFabric {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field list.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the exception.

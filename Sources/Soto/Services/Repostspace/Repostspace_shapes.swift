@@ -415,7 +415,7 @@ extension Repostspace {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -816,7 +816,7 @@ extension Repostspace {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -986,7 +986,7 @@ extension Repostspace {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -1046,7 +1046,7 @@ extension Repostspace {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code to identify the quota.
         public let quotaCode: String
         /// The id of the resource.
@@ -1230,7 +1230,7 @@ extension Repostspace {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code to identify the quota.
         public let quotaCode: String?
         ///  Advice to clients on when the call can be safely retried.
@@ -1389,7 +1389,7 @@ extension Repostspace {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field that caused the error, if applicable.
         public let fieldList: [ValidationExceptionField]?
         /// The reason why the request failed validation.

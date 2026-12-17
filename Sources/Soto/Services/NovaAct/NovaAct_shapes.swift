@@ -267,7 +267,7 @@ extension NovaAct {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String
         /// The type of resource that caused the conflict.
@@ -747,7 +747,7 @@ extension NovaAct {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The reason for the internal server error.
         public let reason: InternalServerExceptionReason?
         /// The number of seconds to wait before retrying the request.
@@ -1195,7 +1195,7 @@ extension NovaAct {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that wasn't found.
         public let resourceId: String
         /// The type of resource that wasn't found.
@@ -1213,7 +1213,7 @@ extension NovaAct {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code for the specific quota that was exceeded.
         public let quotaCode: String
         /// The identifier of the resource that exceeded the quota.
@@ -1253,7 +1253,7 @@ extension NovaAct {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code related to the throttling.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the throttled request.
@@ -1423,7 +1423,7 @@ extension NovaAct {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation failure.

@@ -63,7 +63,7 @@ extension InspectorScan {
 
     // MARK: Shapes
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The reason for the validation failure.
         public let reason: InternalServerExceptionReason
         /// The number of seconds to wait before retrying the request.
@@ -119,7 +119,7 @@ extension InspectorScan {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -136,7 +136,7 @@ extension InspectorScan {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation.
         public let fields: [ValidationExceptionField]?
         /// The reason for the validation failure.

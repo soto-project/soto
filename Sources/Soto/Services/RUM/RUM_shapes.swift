@@ -510,7 +510,7 @@ extension RUM {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The name of the resource that is associated with the error.
         public let resourceName: String
         /// The type of the resource that is associated with the error.
@@ -931,7 +931,7 @@ extension RUM {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The value of a parameter in the request caused an error.
         public let retryAfterSeconds: Int?
 
@@ -1290,16 +1290,19 @@ extension RUM {
         public let id: String
         /// An array of structures that contain the telemetry event data.
         public let rumEvents: [RumEvent]
+        /// A JSON serialization of attributes that apply to every event in this batch, such as the browser, device, and operating system of the end user. CloudWatch RUM merges these attributes into each event in the batch, so you send them once for the batch instead of once for each event. If an attribute appears both here and in an individual event's metadata, CloudWatch RUM uses the value in the event's metadata.
+        public let sessionMetadata: String?
         /// A structure that contains information about the user session that this batch of events was collected from.
         public let userDetails: UserDetails
 
         @inlinable
-        public init(alias: String? = nil, appMonitorDetails: AppMonitorDetails, batchId: String, id: String, rumEvents: [RumEvent], userDetails: UserDetails) {
+        public init(alias: String? = nil, appMonitorDetails: AppMonitorDetails, batchId: String, id: String, rumEvents: [RumEvent], sessionMetadata: String? = nil, userDetails: UserDetails) {
             self.alias = alias
             self.appMonitorDetails = appMonitorDetails
             self.batchId = batchId
             self.id = id
             self.rumEvents = rumEvents
+            self.sessionMetadata = sessionMetadata
             self.userDetails = userDetails
         }
 
@@ -1311,6 +1314,7 @@ extension RUM {
             try container.encode(self.batchId, forKey: .batchId)
             request.encodePath(self.id, key: "Id")
             try container.encode(self.rumEvents, forKey: .rumEvents)
+            try container.encodeIfPresent(self.sessionMetadata, forKey: .sessionMetadata)
             try container.encode(self.userDetails, forKey: .userDetails)
         }
 
@@ -1327,6 +1331,7 @@ extension RUM {
             case appMonitorDetails = "AppMonitorDetails"
             case batchId = "BatchId"
             case rumEvents = "RumEvents"
+            case sessionMetadata = "SessionMetadata"
             case userDetails = "UserDetails"
         }
     }
@@ -1400,7 +1405,7 @@ extension RUM {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the resource that is associated with the error.
         public let resourceName: String
         /// The type of the resource that is associated with the error.
@@ -1486,7 +1491,7 @@ extension RUM {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The value of a parameter in the request caused an error.

@@ -5353,7 +5353,7 @@ extension EventBridge {
 /// Error enum for EventBridge
 public struct EventBridgeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have the necessary permissions for this action.
         case accessDeniedException = "AccessDeniedException"
         /// There is concurrent modification on a rule, target, archive, or replay.

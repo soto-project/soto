@@ -1175,6 +1175,7 @@ public struct IoTSiteWise: AWSService {
     ///   - destinationS3Uri: The S3 URI where output clips will be written.
     ///   - errorReportLocation: The location where the error report will be written on failure.
     ///   - input: The processing input source.
+    ///   - jobName: An optional name for the export job. When omitted, one will be created based on type of job
     ///   - workspaceName: The name of the workspace in which to create the dataset export job.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1183,6 +1184,7 @@ public struct IoTSiteWise: AWSService {
         destinationS3Uri: String,
         errorReportLocation: ExportErrorReportLocation,
         input: ProcessingInput,
+        jobName: String? = nil,
         workspaceName: String,
         logger: Logger = .current        
     ) async throws -> CreateDatasetExportJobResponse {
@@ -1191,6 +1193,7 @@ public struct IoTSiteWise: AWSService {
             destinationS3Uri: destinationS3Uri, 
             errorReportLocation: errorReportLocation, 
             input: input, 
+            jobName: jobName, 
             workspaceName: workspaceName
         )
         return try await self.createDatasetExportJob(input, logger: logger)
@@ -1342,6 +1345,7 @@ public struct IoTSiteWise: AWSService {
     /// compute nodes, and override them at the individual compute node level.
     ///
     /// Parameters:
+    ///   - artifactsPersistenceConfiguration: Configures how long artifacts from failed executions of this pipeline are retained. If omitted, failed execution artifacts are not retained.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
     ///   - computations: The list of compute nodes that form the pipeline DAG. Each compute node references a task and can declare dependencies on other nodes.
     ///   - description: A description of the pipeline.
@@ -1352,6 +1356,7 @@ public struct IoTSiteWise: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createPipeline(
+        artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil,
         clientToken: String? = CreatePipelineRequest.idempotencyToken(),
         computations: [ComputeNode],
         description: String? = nil,
@@ -1362,6 +1367,7 @@ public struct IoTSiteWise: AWSService {
         logger: Logger = .current        
     ) async throws -> CreatePipelineResponse {
         let input = CreatePipelineRequest(
+            artifactsPersistenceConfiguration: artifactsPersistenceConfiguration, 
             clientToken: clientToken, 
             computations: computations, 
             description: description, 
@@ -1966,6 +1972,54 @@ public struct IoTSiteWise: AWSService {
             workspaceName: workspaceName
         )
         return try await self.deletePipeline(input, logger: logger)
+    }
+
+    /// Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends,
+    /// including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but
+    /// it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns
+    /// DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This
+    /// operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns
+    /// success with the current status. Calling it on an execution that is not FAILED returns a conflict
+    /// error. Use DescribePipelineExecution to check the deletion status.
+    @Sendable
+    @inlinable
+    public func deletePipelineExecutionArtifacts(_ input: DeletePipelineExecutionArtifactsRequest, logger: Logger = .current) async throws -> DeletePipelineExecutionArtifactsResponse {
+        try await self.client.execute(
+            operation: "DeletePipelineExecutionArtifacts", 
+            path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts", 
+            httpMethod: .delete, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "data.", 
+            logger: logger
+        )
+    }
+    /// Deletes the retained artifacts of a FAILED pipeline execution before their retention period ends,
+    /// including the shared storage that its compute nodes used. The pipeline execution remains FAILED, but
+    /// it can no longer be re-driven once deletion begins. This operation is asynchronous: it returns
+    /// DELETING while the retained artifacts are being deleted and DELETED once they are deleted. This
+    /// operation is idempotent: calling it when retained artifacts are already DELETING or DELETED returns
+    /// success with the current status. Calling it on an execution that is not FAILED returns a conflict
+    /// error. Use DescribePipelineExecution to check the deletion status.
+    ///
+    /// Parameters:
+    ///   - pipelineExecutionId: The unique identifier of the failed pipeline execution whose retained artifacts to delete.
+    ///   - pipelineName: The name of the pipeline.
+    ///   - workspaceName: The name of the workspace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePipelineExecutionArtifacts(
+        pipelineExecutionId: String,
+        pipelineName: String,
+        workspaceName: String,
+        logger: Logger = .current        
+    ) async throws -> DeletePipelineExecutionArtifactsResponse {
+        let input = DeletePipelineExecutionArtifactsRequest(
+            pipelineExecutionId: pipelineExecutionId, 
+            pipelineName: pipelineName, 
+            workspaceName: workspaceName
+        )
+        return try await self.deletePipelineExecutionArtifacts(input, logger: logger)
     }
 
     /// Deletes a portal from IoT SiteWise Monitor.
@@ -2891,7 +2945,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves detailed information about a specific pipeline execution, including the
     /// overall execution status and the status of each individual compute node. Use this
     /// operation to monitor execution progress and inspect per-node results, environment
-    /// variables, and error details.
+    /// variables, error details, and the lifecycle of retained execution artifacts.
     @Sendable
     @inlinable
     public func describePipelineExecution(_ input: DescribePipelineExecutionRequest, logger: Logger = .current) async throws -> DescribePipelineExecutionResponse {
@@ -2908,7 +2962,7 @@ public struct IoTSiteWise: AWSService {
     /// Retrieves detailed information about a specific pipeline execution, including the
     /// overall execution status and the status of each individual compute node. Use this
     /// operation to monitor execution progress and inspect per-node results, environment
-    /// variables, and error details.
+    /// variables, error details, and the lifecycle of retained execution artifacts.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of compute nodes to return per request. This is an upper bound; the actual number of results may be less. Default: 50.
@@ -5326,6 +5380,72 @@ public struct IoTSiteWise: AWSService {
         return try await self.putStorageConfiguration(input, logger: logger)
     }
 
+    /// Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline
+    /// execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked
+    /// by a failure run after their parents succeed. The execution keeps its inputs.
+    /// When computeNodeNames is omitted, every compute node that is FAILED at the time of the call
+    /// is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both
+    /// cases the pipeline execution can be FAILED or RUNNING.
+    /// A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or
+    /// been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a
+    /// conflict error. Calling it on a FAILED execution whose retained artifacts have expired,
+    /// are being deleted or have been deleted returns a conflict error. Calling it when no compute node is
+    /// FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run),
+    /// returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the
+    /// execution status.
+    @Sendable
+    @inlinable
+    public func redrivePipelineExecution(_ input: RedrivePipelineExecutionRequest, logger: Logger = .current) async throws -> RedrivePipelineExecutionResponse {
+        try await self.client.execute(
+            operation: "RedrivePipelineExecution", 
+            path: "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive", 
+            httpMethod: .post, 
+            serviceConfig: self.config, 
+            input: input, 
+            hostPrefix: "data.", 
+            logger: logger
+        )
+    }
+    /// Re-runs the failed compute nodes of a pipeline execution in place, on the same pipeline
+    /// execution. Compute nodes that succeeded are not re-run, and compute nodes that were blocked
+    /// by a failure run after their parents succeed. The execution keeps its inputs.
+    /// When computeNodeNames is omitted, every compute node that is FAILED at the time of the call
+    /// is re-run. When computeNodeNames is provided, only the named compute nodes are re-run. In both
+    /// cases the pipeline execution can be FAILED or RUNNING.
+    /// A FAILED pipeline execution can be re-driven only while its retained artifacts have not expired or
+    /// been deleted. Calling it on an execution in any state other than FAILED or RUNNING returns a
+    /// conflict error. Calling it on a FAILED execution whose retained artifacts have expired,
+    /// are being deleted or have been deleted returns a conflict error. Calling it when no compute node is
+    /// FAILED, or when a named compute node is not FAILED (for example, because it is already being re-run),
+    /// returns a conflict error. This operation is asynchronous; use DescribePipelineExecution to see the
+    /// execution status.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - computeNodeNames: The names of the failed compute nodes to re-run. When omitted, every compute node that is FAILED at the time of the call is re-run.
+    ///   - pipelineExecutionId: The unique identifier of the pipeline execution to re-drive.
+    ///   - pipelineName: The name of the pipeline.
+    ///   - workspaceName: The name of the workspace.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func redrivePipelineExecution(
+        clientToken: String? = RedrivePipelineExecutionRequest.idempotencyToken(),
+        computeNodeNames: [String]? = nil,
+        pipelineExecutionId: String,
+        pipelineName: String,
+        workspaceName: String,
+        logger: Logger = .current        
+    ) async throws -> RedrivePipelineExecutionResponse {
+        let input = RedrivePipelineExecutionRequest(
+            clientToken: clientToken, 
+            computeNodeNames: computeNodeNames, 
+            pipelineExecutionId: pipelineExecutionId, 
+            pipelineName: pipelineName, 
+            workspaceName: workspaceName
+        )
+        return try await self.redrivePipelineExecution(input, logger: logger)
+    }
+
     /// Starts execution of a pipeline in the specified workspace. Each compute node runs
     /// according to the DAG dependency order defined in the pipeline. Nodes without
     /// dependencies start immediately, while dependent nodes wait for all upstream nodes
@@ -5354,6 +5474,7 @@ public struct IoTSiteWise: AWSService {
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - executionArtifactsPersistenceConfigurationOverrides: Overrides the pipeline's artifacts persistence configuration for this execution. When omitted,
     ///   - executionEnvironmentVariableOverrides: Runtime environment variable overrides for the execution. Includes global variables
     ///   - executionMountOverrides: Runtime mount overrides for the execution. Overrides are merged by mount name into
     ///   - executionPriority: Scheduling priority for the execution. Lower values indicate higher priority. Defaults to 2 when not specified.
@@ -5363,6 +5484,7 @@ public struct IoTSiteWise: AWSService {
     @inlinable
     public func startPipelineExecution(
         clientToken: String? = StartPipelineExecutionRequest.idempotencyToken(),
+        executionArtifactsPersistenceConfigurationOverrides: ArtifactsPersistenceConfiguration? = nil,
         executionEnvironmentVariableOverrides: ExecutionEnvironmentVariables? = nil,
         executionMountOverrides: MountOverrides? = nil,
         executionPriority: Int? = nil,
@@ -5372,6 +5494,7 @@ public struct IoTSiteWise: AWSService {
     ) async throws -> StartPipelineExecutionResponse {
         let input = StartPipelineExecutionRequest(
             clientToken: clientToken, 
+            executionArtifactsPersistenceConfigurationOverrides: executionArtifactsPersistenceConfigurationOverrides, 
             executionEnvironmentVariableOverrides: executionEnvironmentVariableOverrides, 
             executionMountOverrides: executionMountOverrides, 
             executionPriority: executionPriority, 
@@ -6016,6 +6139,7 @@ public struct IoTSiteWise: AWSService {
     /// list of compute nodes independently.
     ///
     /// Parameters:
+    ///   - artifactsPersistenceConfiguration: Updated configuration for retaining artifacts from failed executions. If omitted, the existing configuration is preserved.
     ///   - computations: Updated list of compute nodes forming the pipeline DAG.
     ///   - description: A new description for the pipeline.
     ///   - environmentVariables: Updated environment variables shared across all compute nodes.
@@ -6024,6 +6148,7 @@ public struct IoTSiteWise: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updatePipeline(
+        artifactsPersistenceConfiguration: ArtifactsPersistenceConfiguration? = nil,
         computations: [ComputeNode]? = nil,
         description: String? = nil,
         environmentVariables: [String: String]? = nil,
@@ -6032,6 +6157,7 @@ public struct IoTSiteWise: AWSService {
         logger: Logger = .current        
     ) async throws -> UpdatePipelineResponse {
         let input = UpdatePipelineRequest(
+            artifactsPersistenceConfiguration: artifactsPersistenceConfiguration, 
             computations: computations, 
             description: description, 
             environmentVariables: environmentVariables, 

@@ -662,7 +662,7 @@ extension CloudControl {
 /// Error enum for CloudControl
 public struct CloudControlErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The resource with the name requested already exists.
         case alreadyExistsException = "AlreadyExistsException"
         /// The specified client token has already been used in another resource request. It's best practice for client tokens to be unique for each resource operation request. However, client token expire after 36 hours.

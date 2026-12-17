@@ -1462,7 +1462,7 @@ extension Resiliencehub {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that the exception applies to.
         public let resourceId: String?
         /// The type of the resource that the exception applies to.
@@ -5286,7 +5286,7 @@ extension Resiliencehub {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that the exception applies to.
         public let resourceId: String?
         /// The type of the resource that the exception applies to.
@@ -5697,7 +5697,7 @@ extension Resiliencehub {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the operation.
         public let retryAfterSeconds: Int?
 

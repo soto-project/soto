@@ -183,7 +183,7 @@ extension Ivschat {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let resourceId: String
         public let resourceType: ResourceType
 
@@ -936,7 +936,7 @@ extension Ivschat {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resourceId: String
         public let resourceType: ResourceType
 
@@ -1060,7 +1060,7 @@ extension Ivschat {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let limit: Int
         public let resourceId: String
         public let resourceType: ResourceType
@@ -1119,7 +1119,7 @@ extension Ivschat {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let limit: Int
         public let resourceId: String
         public let resourceType: ResourceType
@@ -1355,7 +1355,7 @@ extension Ivschat {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fieldList: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason
 

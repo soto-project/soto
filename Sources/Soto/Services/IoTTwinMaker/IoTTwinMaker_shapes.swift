@@ -5354,7 +5354,7 @@ extension IoTTwinMaker {
 /// Error enum for IoTTwinMaker
 public struct IoTTwinMakerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access is denied.
         case accessDeniedException = "AccessDeniedException"
         /// A conflict occurred.

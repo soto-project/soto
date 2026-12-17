@@ -2120,7 +2120,7 @@ extension AmplifyBackend {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The type of resource that is not found.
         public let resourceType: String?
 
@@ -2296,7 +2296,7 @@ extension AmplifyBackend {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The type of limit that was exceeded.
         public let limitType: String?
 

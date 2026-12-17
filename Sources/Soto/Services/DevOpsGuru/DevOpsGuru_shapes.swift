@@ -759,7 +759,7 @@ extension DevOpsGuru {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The ID of the Amazon Web Services resource in which a conflict occurred.
         public let resourceId: String
         ///  The type of the Amazon Web Services resource in which a conflict occurred.
@@ -1675,7 +1675,7 @@ extension DevOpsGuru {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         ///  The number of seconds after which the action that caused the internal server
         /// 			exception can be retried.
         public let retryAfterSeconds: Int?
@@ -3659,7 +3659,7 @@ extension DevOpsGuru {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The ID of the Amazon Web Services resource that could not be found.
         public let resourceId: String
         ///  The type of the Amazon Web Services resource that could not be found.
@@ -4208,7 +4208,7 @@ extension DevOpsGuru {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         ///  The code of the quota that was exceeded, causing the throttling exception.
         public let quotaCode: String?
         ///  The number of seconds after which the action that caused the throttling exception can
@@ -4446,7 +4446,7 @@ extension DevOpsGuru {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fields: [ValidationExceptionField]?
         ///  The reason the validation exception was thrown.
         public let reason: ValidationExceptionReason?

@@ -330,7 +330,7 @@ extension ChimeSDKVoice {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -493,7 +493,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -632,7 +632,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1658,7 +1658,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -2512,7 +2512,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct GoneException: AWSErrorShape {
+    public struct GoneException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3133,7 +3133,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3990,7 +3990,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -4132,7 +4132,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ServiceFailureException: AWSErrorShape {
+    public struct ServiceFailureException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -4145,7 +4145,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -4756,7 +4756,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct ThrottledClientException: AWSErrorShape {
+    public struct ThrottledClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -4769,7 +4769,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct UnauthorizedClientException: AWSErrorShape {
+    public struct UnauthorizedClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -4782,7 +4782,7 @@ extension ChimeSDKVoice {
         }
     }
 
-    public struct UnprocessableEntityException: AWSErrorShape {
+    public struct UnprocessableEntityException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable

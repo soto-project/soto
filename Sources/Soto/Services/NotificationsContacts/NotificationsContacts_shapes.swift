@@ -82,7 +82,7 @@ extension NotificationsContacts {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The resource ID that prompted the conflict error.
         public let resourceId: String
         /// The resource type that prompted the conflict error.
@@ -324,7 +324,7 @@ extension NotificationsContacts {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that wasn't found.
         public let resourceId: String
         /// The type of resource that wasn't found.
@@ -368,7 +368,7 @@ extension NotificationsContacts {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code for the service quota in Service Quotas.
         public let quotaCode: String
         /// The ID of the resource that exceeds the service quota.
@@ -431,7 +431,7 @@ extension NotificationsContacts {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Identifies the quota that is being throttled.
         public let quotaCode: String?
         /// The number of seconds a client should wait before retrying the request.
@@ -493,7 +493,7 @@ extension NotificationsContacts {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of input fields that are invalid.
         public let fieldList: [ValidationExceptionField]?
         /// The reason why your input is considered invalid.

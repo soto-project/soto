@@ -261,7 +261,7 @@ extension SSO {
 /// Error enum for SSO
 public struct SSOErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Indicates that a problem occurred with the input to the request. For example, a required parameter might be missing or out of range.
         case invalidRequestException = "InvalidRequestException"
         /// The specified resource doesn't exist.

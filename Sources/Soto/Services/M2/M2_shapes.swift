@@ -747,7 +747,7 @@ extension M2 {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the conflicting resource.
         public let resourceId: String?
         /// The type of the conflicting resource.
@@ -2332,7 +2332,7 @@ extension M2 {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -3256,7 +3256,7 @@ extension M2 {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the missing resource.
         public let resourceId: String?
         /// The type of the missing resource.
@@ -3346,7 +3346,7 @@ extension M2 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The identifier of the exceeded quota.
         public let quotaCode: String?
         /// The ID of the resource that is exceeding the quota limit.
@@ -3531,7 +3531,7 @@ extension M2 {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The identifier of the throttled request.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the request.
@@ -3719,7 +3719,7 @@ extension M2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that failed service validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason why it failed service validation.

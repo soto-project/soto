@@ -448,7 +448,7 @@ extension DirectoryService {
 
     // MARK: Shapes
 
-    public struct ADAssessmentLimitExceededException: AWSErrorShape {
+    public struct ADAssessmentLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -493,7 +493,7 @@ extension DirectoryService {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -839,7 +839,7 @@ extension DirectoryService {
         }
     }
 
-    public struct AuthenticationFailedException: AWSErrorShape {
+    public struct AuthenticationFailedException: AWSDecodableShape {
         /// The identifier of the request that caused the exception.
         public let requestId: String?
 
@@ -922,7 +922,7 @@ extension DirectoryService {
         }
     }
 
-    public struct CertificateAlreadyExistsException: AWSErrorShape {
+    public struct CertificateAlreadyExistsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -935,7 +935,7 @@ extension DirectoryService {
         }
     }
 
-    public struct CertificateDoesNotExistException: AWSErrorShape {
+    public struct CertificateDoesNotExistException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -948,7 +948,7 @@ extension DirectoryService {
         }
     }
 
-    public struct CertificateInUseException: AWSErrorShape {
+    public struct CertificateInUseException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -991,7 +991,7 @@ extension DirectoryService {
         }
     }
 
-    public struct CertificateLimitExceededException: AWSErrorShape {
+    public struct CertificateLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -1046,7 +1046,7 @@ extension DirectoryService {
         }
     }
 
-    public struct ClientException: AWSErrorShape {
+    public struct ClientException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2652,7 +2652,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryAlreadyInRegionException: AWSErrorShape {
+    public struct DirectoryAlreadyInRegionException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2665,7 +2665,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryAlreadySharedException: AWSErrorShape {
+    public struct DirectoryAlreadySharedException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2887,7 +2887,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryDoesNotExistException: AWSErrorShape {
+    public struct DirectoryDoesNotExistException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2900,7 +2900,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryInDesiredStateException: AWSErrorShape {
+    public struct DirectoryInDesiredStateException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2913,7 +2913,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryLimitExceededException: AWSErrorShape {
+    public struct DirectoryLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2972,7 +2972,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryNotSharedException: AWSErrorShape {
+    public struct DirectoryNotSharedException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -2999,7 +2999,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DirectoryUnavailableException: AWSErrorShape {
+    public struct DirectoryUnavailableException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3063,7 +3063,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DisableAlreadyInProgressException: AWSErrorShape {
+    public struct DisableAlreadyInProgressException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3282,7 +3282,7 @@ extension DirectoryService {
         }
     }
 
-    public struct DomainControllerLimitExceededException: AWSErrorShape {
+    public struct DomainControllerLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3295,7 +3295,7 @@ extension DirectoryService {
         }
     }
 
-    public struct EnableAlreadyInProgressException: AWSErrorShape {
+    public struct EnableAlreadyInProgressException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3470,7 +3470,7 @@ extension DirectoryService {
         public init() {}
     }
 
-    public struct EntityAlreadyExistsException: AWSErrorShape {
+    public struct EntityAlreadyExistsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3483,7 +3483,7 @@ extension DirectoryService {
         }
     }
 
-    public struct EntityDoesNotExistException: AWSErrorShape {
+    public struct EntityDoesNotExistException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3717,7 +3717,7 @@ extension DirectoryService {
         }
     }
 
-    public struct IncompatibleSettingsException: AWSErrorShape {
+    public struct IncompatibleSettingsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3730,7 +3730,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InsufficientPermissionsException: AWSErrorShape {
+    public struct InsufficientPermissionsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3743,7 +3743,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidCertificateException: AWSErrorShape {
+    public struct InvalidCertificateException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3756,7 +3756,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidClientAuthStatusException: AWSErrorShape {
+    public struct InvalidClientAuthStatusException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3769,7 +3769,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidLDAPSStatusException: AWSErrorShape {
+    public struct InvalidLDAPSStatusException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3782,7 +3782,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidNextTokenException: AWSErrorShape {
+    public struct InvalidNextTokenException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3795,7 +3795,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3808,7 +3808,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidPasswordException: AWSErrorShape {
+    public struct InvalidPasswordException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3821,7 +3821,7 @@ extension DirectoryService {
         }
     }
 
-    public struct InvalidTargetException: AWSErrorShape {
+    public struct InvalidTargetException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -3901,7 +3901,7 @@ extension DirectoryService {
         }
     }
 
-    public struct IpRouteLimitExceededException: AWSErrorShape {
+    public struct IpRouteLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -4254,7 +4254,7 @@ extension DirectoryService {
         }
     }
 
-    public struct NoAvailableCertificateException: AWSErrorShape {
+    public struct NoAvailableCertificateException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -4281,7 +4281,7 @@ extension DirectoryService {
         }
     }
 
-    public struct OrganizationsException: AWSErrorShape {
+    public struct OrganizationsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -4449,7 +4449,7 @@ extension DirectoryService {
         }
     }
 
-    public struct RegionLimitExceededException: AWSErrorShape {
+    public struct RegionLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -4772,7 +4772,7 @@ extension DirectoryService {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -4912,7 +4912,7 @@ extension DirectoryService {
         }
     }
 
-    public struct ShareLimitExceededException: AWSErrorShape {
+    public struct ShareLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -5028,7 +5028,7 @@ extension DirectoryService {
         }
     }
 
-    public struct SnapshotLimitExceededException: AWSErrorShape {
+    public struct SnapshotLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -5174,7 +5174,7 @@ extension DirectoryService {
         }
     }
 
-    public struct TagLimitExceededException: AWSErrorShape {
+    public struct TagLimitExceededException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -5301,7 +5301,7 @@ extension DirectoryService {
         }
     }
 
-    public struct UnsupportedOperationException: AWSErrorShape {
+    public struct UnsupportedOperationException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -5314,7 +5314,7 @@ extension DirectoryService {
         }
     }
 
-    public struct UnsupportedSettingsException: AWSErrorShape {
+    public struct UnsupportedSettingsException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -5646,7 +5646,7 @@ extension DirectoryService {
         }
     }
 
-    public struct UserDoesNotExistException: AWSErrorShape {
+    public struct UserDoesNotExistException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable

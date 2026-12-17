@@ -1266,7 +1266,7 @@ extension Support {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// A list of one or more reasons that the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 

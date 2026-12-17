@@ -4673,7 +4673,7 @@ extension Comprehend {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let detail: InvalidRequestDetail?
         public let reason: InvalidRequestReason?
 

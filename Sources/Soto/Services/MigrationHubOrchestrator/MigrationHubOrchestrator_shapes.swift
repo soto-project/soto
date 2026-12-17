@@ -3006,7 +3006,7 @@ extension MigrationHubOrchestrator {
 /// Error enum for MigrationHubOrchestrator
 public struct MigrationHubOrchestratorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// This exception is thrown when an attempt to update or delete a resource would cause an inconsistent state.

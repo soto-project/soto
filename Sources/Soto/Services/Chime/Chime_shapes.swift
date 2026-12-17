@@ -244,7 +244,7 @@ extension Chime {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -411,7 +411,7 @@ extension Chime {
         public init() {}
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -741,7 +741,7 @@ extension Chime {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1317,7 +1317,7 @@ extension Chime {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -2343,7 +2343,7 @@ extension Chime {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -2826,7 +2826,7 @@ extension Chime {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3057,7 +3057,7 @@ extension Chime {
         }
     }
 
-    public struct ServiceFailureException: AWSErrorShape {
+    public struct ServiceFailureException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3070,7 +3070,7 @@ extension Chime {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3123,7 +3123,7 @@ extension Chime {
         }
     }
 
-    public struct ThrottledClientException: AWSErrorShape {
+    public struct ThrottledClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3136,7 +3136,7 @@ extension Chime {
         }
     }
 
-    public struct UnauthorizedClientException: AWSErrorShape {
+    public struct UnauthorizedClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -3149,7 +3149,7 @@ extension Chime {
         }
     }
 
-    public struct UnprocessableEntityException: AWSErrorShape {
+    public struct UnprocessableEntityException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable

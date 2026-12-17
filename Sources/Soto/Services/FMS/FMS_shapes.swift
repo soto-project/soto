@@ -4651,7 +4651,7 @@ extension FMS {
 /// Error enum for FMS
 public struct FMSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The operation failed because of a system problem, even though the request was valid. Retry your request.
         case internalErrorException = "InternalErrorException"
         /// The parameters of the request were invalid.

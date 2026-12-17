@@ -794,7 +794,7 @@ extension ServiceDiscovery {
         }
     }
 
-    public struct DuplicateRequest: AWSErrorShape {
+    public struct DuplicateRequest: AWSDecodableShape {
         /// The ID of the operation that's already in progress.
         public let duplicateOperationId: String?
 
@@ -1482,7 +1482,7 @@ extension ServiceDiscovery {
         }
     }
 
-    public struct NamespaceAlreadyExists: AWSErrorShape {
+    public struct NamespaceAlreadyExists: AWSDecodableShape {
         /// The CreatorRequestId that was used to create the namespace.
         public let creatorRequestId: String?
         /// The ID of the existing namespace.
@@ -2033,7 +2033,7 @@ extension ServiceDiscovery {
         }
     }
 
-    public struct ServiceAlreadyExists: AWSErrorShape {
+    public struct ServiceAlreadyExists: AWSDecodableShape {
         /// The CreatorRequestId that was used to create the service.
         public let creatorRequestId: String?
         /// The ARN of the existing service.
@@ -2247,7 +2247,7 @@ extension ServiceDiscovery {
         public init() {}
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource.
         public let resourceName: String?
 

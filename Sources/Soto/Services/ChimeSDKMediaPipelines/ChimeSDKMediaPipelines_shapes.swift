@@ -840,7 +840,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -1035,7 +1035,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -1655,7 +1655,7 @@ extension ChimeSDKMediaPipelines {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -3134,7 +3134,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -3278,7 +3278,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -3425,7 +3425,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct ServiceFailureException: AWSErrorShape {
+    public struct ServiceFailureException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -3442,7 +3442,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -3864,7 +3864,7 @@ extension ChimeSDKMediaPipelines {
         public init() {}
     }
 
-    public struct ThrottledClientException: AWSErrorShape {
+    public struct ThrottledClientException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -3913,7 +3913,7 @@ extension ChimeSDKMediaPipelines {
         }
     }
 
-    public struct UnauthorizedClientException: AWSErrorShape {
+    public struct UnauthorizedClientException: AWSDecodableShape {
         public let code: ErrorCode?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?

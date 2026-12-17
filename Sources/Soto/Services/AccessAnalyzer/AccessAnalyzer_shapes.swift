@@ -1490,7 +1490,7 @@ extension AccessAnalyzer {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The resource type.
@@ -2944,7 +2944,7 @@ extension AccessAnalyzer {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The seconds to wait to retry.
         public let retryAfterSeconds: Int?
 
@@ -3691,7 +3691,7 @@ extension AccessAnalyzer {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -3890,7 +3890,7 @@ extension AccessAnalyzer {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The resource ID.
         public let resourceId: String
         /// The resource type.
@@ -4104,7 +4104,7 @@ extension AccessAnalyzer {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The seconds to wait to retry.
         public let retryAfterSeconds: Int?
 
@@ -4591,7 +4591,7 @@ extension AccessAnalyzer {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that didn't validate.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the exception.

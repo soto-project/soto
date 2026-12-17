@@ -335,7 +335,7 @@ extension DocDBElastic {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource where there was an access conflict.
         public let resourceId: String
         /// The type of the resource where there was an access conflict.
@@ -916,7 +916,7 @@ extension DocDBElastic {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that could not be located.
         public let resourceId: String
         /// The type of the resource that could not be found.
@@ -1152,7 +1152,7 @@ extension DocDBElastic {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the operation.
         public let retryAfterSeconds: Int?
 
@@ -1294,7 +1294,7 @@ extension DocDBElastic {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of the fields in which the validation exception occurred.
         public let fieldList: [ValidationExceptionField]?
         /// The reason why the validation exception occurred (one of unknownOperation, cannotParse, fieldValidationFailed, or other).

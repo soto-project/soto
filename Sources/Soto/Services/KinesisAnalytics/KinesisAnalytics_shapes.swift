@@ -2214,7 +2214,7 @@ extension KinesisAnalytics {
         public init() {}
     }
 
-    public struct UnableToDetectSchemaException: AWSErrorShape {
+    public struct UnableToDetectSchemaException: AWSDecodableShape {
         public let processedInputRecords: [String]?
         public let rawInputRecords: [String]?
 

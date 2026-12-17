@@ -45,6 +45,28 @@ extension MWAAServerless {
 
     }
 
+    public struct IdentityContextStatusValue: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var active: Self { .init(rawValue: "ACTIVE") }
+        @inlinable public static var expired: Self { .init(rawValue: "EXPIRED") }
+    }
+
+    public struct OnBehalfOfIdentity: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        /// Specifies that scheduled runs use only the execution role of the workflow. This is the default value.
+        @inlinable public static var executionRole: Self { .init(rawValue: "EXECUTION_ROLE") }
+        /// Specifies that scheduled runs use the execution role of the workflow, with the identity context from the request that created the workflow version attached. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. To set this value, sign the request with credentials that include identity context.
+        @inlinable public static var originIdentity: Self { .init(rawValue: "ORIGIN_IDENTITY") }
+    }
+
     public struct RunType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
         public var rawValue: String
 
@@ -117,7 +139,7 @@ extension MWAAServerless {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -135,6 +157,59 @@ extension MWAAServerless {
         }
     }
 
+    public struct CreateAirflowUiUrlRequest: AWSEncodableShape {
+        /// Specifies the number of seconds that the launch URL stays valid. This value limits only the time to open the URL, not the length of the UI session. The default is 300.
+        public let expiresInSeconds: Int?
+        /// Specifies the number of seconds that the UI session lasts, starting from when you call this operation. The default is 43200 (12 hours).
+        public let sessionDurationInSeconds: Int?
+
+        @inlinable
+        public init(expiresInSeconds: Int? = nil, sessionDurationInSeconds: Int? = nil) {
+            self.expiresInSeconds = expiresInSeconds
+            self.sessionDurationInSeconds = sessionDurationInSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.expiresInSeconds, name: "expiresInSeconds", parent: name, max: 300)
+            try self.validate(self.expiresInSeconds, name: "expiresInSeconds", parent: name, min: 5)
+            try self.validate(self.sessionDurationInSeconds, name: "sessionDurationInSeconds", parent: name, max: 43200)
+            try self.validate(self.sessionDurationInSeconds, name: "sessionDurationInSeconds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiresInSeconds = "ExpiresInSeconds"
+            case sessionDurationInSeconds = "SessionDurationInSeconds"
+        }
+    }
+
+    public struct CreateAirflowUiUrlResponse: AWSDecodableShape {
+        /// The launch URL that opens the Airflow UI. Open it in a browser before UrlExpiresAt. The UI session uses the permissions of the identity that called this operation.
+        public let authorizedUrl: String
+        /// The UI session ends at this time. The value is in ISO 8601 date-time format. After this time, create a new URL to open the UI again.
+        @CustomCoding<ISO8601DateCoder>
+        public var sessionExpiresAt: Date
+        /// The URL starts a UI session that has this identifier.
+        public let sessionId: String
+        /// The launch URL stops being valid at this time. The value is in ISO 8601 date-time format.
+        @CustomCoding<ISO8601DateCoder>
+        public var urlExpiresAt: Date
+
+        @inlinable
+        public init(authorizedUrl: String, sessionExpiresAt: Date, sessionId: String, urlExpiresAt: Date) {
+            self.authorizedUrl = authorizedUrl
+            self.sessionExpiresAt = sessionExpiresAt
+            self.sessionId = sessionId
+            self.urlExpiresAt = urlExpiresAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case authorizedUrl = "AuthorizedUrl"
+            case sessionExpiresAt = "SessionExpiresAt"
+            case sessionId = "SessionId"
+            case urlExpiresAt = "UrlExpiresAt"
+        }
+    }
+
     public struct CreateWorkflowRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. This token prevents duplicate workflow creation requests.
         public let clientToken: String?
@@ -148,12 +223,16 @@ extension MWAAServerless {
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for this workflow. This determines the feature set, supported operators, and execution environment capabilities available to your workflow. Amazon Managed Workflows for Apache Airflow Serverless maintains backward compatibility across versions while introducing new features and improvements. Currently supports version 1 with plans for additional versions as the service evolves.
         public let engineVersion: EngineVersion?
+        /// The environment variables to set for tasks in the workflow. If you don't specify this parameter, the workflow has no environment variables.
+        public let environment: Environment?
         /// The configuration for workflow logging. Specifies the CloudWatch log group where workflow execution logs are stored. Amazon Managed Workflows for Apache Airflow Serverless automatically exports worker logs and task-level information to the specified log group in your account using remote logging functionality. This provides comprehensive observability for debugging and monitoring workflow execution across the distributed, serverless environment.
         public let loggingConfiguration: LoggingConfiguration?
         /// The name of the workflow. You must use unique workflow names within your Amazon Web Services account. The service generates a unique identifier that is appended to ensure temporal uniqueness across the account lifecycle.
         public let name: String
         /// Network configuration for the workflow execution environment, including VPC security groups and subnets for secure network access. When specified, Amazon Managed Workflows for Apache Airflow Serverless deploys ECS worker tasks in your customer VPC to provide secure connectivity to your resources. If not specified, tasks run in the service's default worker VPC with network isolation from other customers. This configuration enables secure access to VPC-only resources like RDS databases or private endpoints.
         public let networkConfiguration: NetworkConfiguration?
+        /// Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:    EXECUTION_ROLE – If you specify this value, scheduled runs use only the execution role that you specify in RoleArn. This is the default value.    ORIGIN_IDENTITY – If you specify this value, scheduled runs use the execution role that you specify in RoleArn, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.   If you don't specify this parameter, scheduled runs use EXECUTION_ROLE.
+        public let onBehalfOf: OnBehalfOfIdentity?
         /// The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when executing the workflow. This role must have the necessary permissions to access the required Amazon Web Services services and resources that your workflow tasks will interact with. The role is used for task execution in the isolated, multi-tenant environment and should follow the principle of least privilege. Amazon Managed Workflows for Apache Airflow Serverless validates role access during workflow creation but runtime permission checks are performed by the target services.
         public let roleArn: String
         /// A map of tags to assign to the workflow resource. Tags are key-value pairs that are used for resource organization and cost allocation.
@@ -162,16 +241,18 @@ extension MWAAServerless {
         public let triggerMode: String?
 
         @inlinable
-        public init(clientToken: String? = CreateWorkflowRequest.idempotencyToken(), code: Code? = nil, definitionS3Location: DefinitionS3Location, description: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, engineVersion: EngineVersion? = nil, loggingConfiguration: LoggingConfiguration? = nil, name: String, networkConfiguration: NetworkConfiguration? = nil, roleArn: String, tags: [String: String]? = nil, triggerMode: String? = nil) {
+        public init(clientToken: String? = CreateWorkflowRequest.idempotencyToken(), code: Code? = nil, definitionS3Location: DefinitionS3Location, description: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, engineVersion: EngineVersion? = nil, environment: Environment? = nil, loggingConfiguration: LoggingConfiguration? = nil, name: String, networkConfiguration: NetworkConfiguration? = nil, onBehalfOf: OnBehalfOfIdentity? = nil, roleArn: String, tags: [String: String]? = nil, triggerMode: String? = nil) {
             self.clientToken = clientToken
             self.code = code
             self.definitionS3Location = definitionS3Location
             self.description = description
             self.encryptionConfiguration = encryptionConfiguration
             self.engineVersion = engineVersion
+            self.environment = environment
             self.loggingConfiguration = loggingConfiguration
             self.name = name
             self.networkConfiguration = networkConfiguration
+            self.onBehalfOf = onBehalfOf
             self.roleArn = roleArn
             self.tags = tags
             self.triggerMode = triggerMode
@@ -184,6 +265,7 @@ extension MWAAServerless {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.validate(self.description, name: "description", parent: name, pattern: "^.+$")
+            try self.environment?.validate(name: "\(name).environment")
             try self.validate(self.name, name: "name", parent: name, max: 255)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9]+[a-zA-Z0-9\\.\\-_]*$")
@@ -211,9 +293,11 @@ extension MWAAServerless {
             case description = "Description"
             case encryptionConfiguration = "EncryptionConfiguration"
             case engineVersion = "EngineVersion"
+            case environment = "Environment"
             case loggingConfiguration = "LoggingConfiguration"
             case name = "Name"
             case networkConfiguration = "NetworkConfiguration"
+            case onBehalfOf = "OnBehalfOf"
             case roleArn = "RoleArn"
             case tags = "Tags"
             case triggerMode = "TriggerMode"
@@ -264,7 +348,7 @@ extension MWAAServerless {
         public let bucket: String
         /// The key (name) of the workflow definition file within the S3 bucket.
         public let objectKey: String
-        /// Optional. The version ID of the workflow definition file in Amazon S3. If not specified, the latest version is used.
+        /// Optional. The version ID of the workflow definition file in Amazon S3. If you don't specify a version, we use the latest version.
         public let versionId: String?
 
         @inlinable
@@ -303,7 +387,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, max: 32)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, min: 32)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, pattern: "^[a-z0-9]{32}$")
@@ -348,6 +432,30 @@ extension MWAAServerless {
         }
     }
 
+    public struct Environment: AWSEncodableShape & AWSDecodableShape {
+        /// A map of environment variable names to values. Your workflow tasks use these variables while they run. You can specify up to 50 environment variables. Each name must be between 1 and 128 characters, start with a letter, and contain only letters, numbers, and underscores. Each value can be up to 255 characters. Names that start with AWS_ or AIRFLOW__ are reserved. You can use the following Apache Airflow secrets backend settings, which are exceptions:    AIRFLOW__WORKERS__SECRETS_BACKEND – The secrets backend class that workers use.    AIRFLOW__WORKERS__SECRETS_BACKEND_KWARGS – The keyword arguments for the secrets backend, as a JSON string.    AIRFLOW__WORKERS__SECRETS_BACKEND_KWARG__* – Names with this prefix, for additional secrets backend configuration.   If you set EncryptionConfiguration to use a customer managed AWS KMS key, we encrypt the environment variables with that key. Otherwise, we store them with default encryption at rest.
+        public let variables: [String: String]?
+
+        @inlinable
+        public init(variables: [String: String]? = nil) {
+            self.variables = variables
+        }
+
+        public func validate(name: String) throws {
+            try self.variables?.forEach {
+                try validate($0.key, name: "variables.key", parent: name, max: 128)
+                try validate($0.key, name: "variables.key", parent: name, min: 1)
+                try validate($0.key, name: "variables.key", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]*$")
+                try validate($0.value, name: "variables[\"\($0.key)\"]", parent: name, max: 255)
+            }
+            try self.validate(self.variables, name: "variables", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case variables = "Variables"
+        }
+    }
+
     public struct GetTaskInstanceRequest: AWSEncodableShape {
         /// The unique identifier of the workflow run that contains the task instance.
         public let runId: String
@@ -380,7 +488,7 @@ extension MWAAServerless {
             try self.validate(self.taskInstanceId, name: "taskInstanceId", parent: name, pattern: "^[a-zA-Z0-9]+[a-zA-Z0-9\\.\\-_]*$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -481,7 +589,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, max: 32)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, min: 32)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, pattern: "^[a-z0-9]{32}$")
@@ -507,6 +615,10 @@ extension MWAAServerless {
         public let encryptionConfiguration: EncryptionConfiguration?
         /// The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that this workflow uses.
         public let engineVersion: EngineVersion?
+        /// The environment variables that tasks in the workflow use during execution.
+        public let environment: Environment?
+        /// The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has OnBehalfOf set to ORIGIN_IDENTITY.
+        public let identityContextStatus: IdentityContextStatus?
         /// The logging configuration for the workflow.
         public let loggingConfiguration: LoggingConfiguration?
         /// The timestamp when the workflow was last modified, in ISO 8601 date-time format.
@@ -516,9 +628,11 @@ extension MWAAServerless {
         public let name: String?
         /// The network configuration for the workflow execution environment.
         public let networkConfiguration: NetworkConfiguration?
+        /// Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has OnBehalfOf set to ORIGIN_IDENTITY.
+        public let onBehalfOf: OnBehalfOfDetails?
         /// The Amazon Resource Name (ARN) of the IAM role used for workflow execution.
         public let roleArn: String?
-        /// The schedule configuration for the workflow, including cron expressions for automated execution. Amazon Managed Workflows for Apache Airflow Serverless uses EventBridge Scheduler for cost-effective, timezone-aware scheduling. When a workflow includes schedule information in its YAML definition, the service automatically configures the appropriate triggers for automated execution. Only one version of a workflow can have an active schedule at any given time.
+        /// The schedule configuration for the workflow. Only one version of a workflow can have an active schedule at any given time.
         public let scheduleConfiguration: ScheduleConfiguration?
         /// The trigger mode for the workflow execution.
         public let triggerMode: String?
@@ -532,7 +646,7 @@ extension MWAAServerless {
         public let workflowVersion: String?
 
         @inlinable
-        public init(code: Code? = nil, codeSnapshottedAt: Date? = nil, createdAt: Date? = nil, definitionS3Location: DefinitionS3Location? = nil, description: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, engineVersion: EngineVersion? = nil, loggingConfiguration: LoggingConfiguration? = nil, modifiedAt: Date? = nil, name: String? = nil, networkConfiguration: NetworkConfiguration? = nil, roleArn: String? = nil, scheduleConfiguration: ScheduleConfiguration? = nil, triggerMode: String? = nil, workflowArn: String, workflowDefinition: String? = nil, workflowStatus: WorkflowStatus? = nil, workflowVersion: String? = nil) {
+        public init(code: Code? = nil, codeSnapshottedAt: Date? = nil, createdAt: Date? = nil, definitionS3Location: DefinitionS3Location? = nil, description: String? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, engineVersion: EngineVersion? = nil, environment: Environment? = nil, identityContextStatus: IdentityContextStatus? = nil, loggingConfiguration: LoggingConfiguration? = nil, modifiedAt: Date? = nil, name: String? = nil, networkConfiguration: NetworkConfiguration? = nil, onBehalfOf: OnBehalfOfDetails? = nil, roleArn: String? = nil, scheduleConfiguration: ScheduleConfiguration? = nil, triggerMode: String? = nil, workflowArn: String, workflowDefinition: String? = nil, workflowStatus: WorkflowStatus? = nil, workflowVersion: String? = nil) {
             self.code = code
             self.codeSnapshottedAt = codeSnapshottedAt
             self.createdAt = createdAt
@@ -540,10 +654,13 @@ extension MWAAServerless {
             self.description = description
             self.encryptionConfiguration = encryptionConfiguration
             self.engineVersion = engineVersion
+            self.environment = environment
+            self.identityContextStatus = identityContextStatus
             self.loggingConfiguration = loggingConfiguration
             self.modifiedAt = modifiedAt
             self.name = name
             self.networkConfiguration = networkConfiguration
+            self.onBehalfOf = onBehalfOf
             self.roleArn = roleArn
             self.scheduleConfiguration = scheduleConfiguration
             self.triggerMode = triggerMode
@@ -561,10 +678,13 @@ extension MWAAServerless {
             case description = "Description"
             case encryptionConfiguration = "EncryptionConfiguration"
             case engineVersion = "EngineVersion"
+            case environment = "Environment"
+            case identityContextStatus = "IdentityContextStatus"
             case loggingConfiguration = "LoggingConfiguration"
             case modifiedAt = "ModifiedAt"
             case name = "Name"
             case networkConfiguration = "NetworkConfiguration"
+            case onBehalfOf = "OnBehalfOf"
             case roleArn = "RoleArn"
             case scheduleConfiguration = "ScheduleConfiguration"
             case triggerMode = "TriggerMode"
@@ -600,13 +720,15 @@ extension MWAAServerless {
             try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9]+[a-zA-Z0-9\\.\\-_]*$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
     }
 
     public struct GetWorkflowRunResponse: AWSDecodableShape {
+        /// Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has OnBehalfOf set to ORIGIN_IDENTITY. A run that you start with credentials that include identity context can also return this field, whatever the OnBehalfOf value of the workflow is.
+        public let onBehalfOf: OnBehalfOfDetails?
         /// Parameters that were overridden for this specific workflow run.
         public let overrideParameters: [String: AWSDocument]?
         /// Detailed information about the workflow run execution, including timing, status, and task instances.
@@ -621,7 +743,8 @@ extension MWAAServerless {
         public let workflowVersion: String?
 
         @inlinable
-        public init(overrideParameters: [String: AWSDocument]? = nil, runDetail: WorkflowRunDetail? = nil, runId: String? = nil, runType: RunType? = nil, workflowArn: String? = nil, workflowVersion: String? = nil) {
+        public init(onBehalfOf: OnBehalfOfDetails? = nil, overrideParameters: [String: AWSDocument]? = nil, runDetail: WorkflowRunDetail? = nil, runId: String? = nil, runType: RunType? = nil, workflowArn: String? = nil, workflowVersion: String? = nil) {
+            self.onBehalfOf = onBehalfOf
             self.overrideParameters = overrideParameters
             self.runDetail = runDetail
             self.runId = runId
@@ -631,6 +754,7 @@ extension MWAAServerless {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case onBehalfOf = "OnBehalfOf"
             case overrideParameters = "OverrideParameters"
             case runDetail = "RunDetail"
             case runId = "RunId"
@@ -640,7 +764,30 @@ extension MWAAServerless {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct IdentityContextStatus: AWSDecodableShape {
+        /// This value is the latest time that scheduled runs can carry the identity context, in ISO 8601 date-time format. Amazon Managed Workflows for Apache Airflow Serverless can't renew the identity context past this time. For IAM Identity Center users, the background session duration that you configure sets this limit. To extend it, update the workflow with OnBehalfOf set to ORIGIN_IDENTITY again.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var expiresAt: Date?
+        /// This message explains why Status is EXPIRED, for example because the identity context reached its maximum lifetime or was revoked. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when Status is EXPIRED.
+        public let reason: String?
+        /// The identity context has one of the following statuses:    ACTIVE – Scheduled runs can carry the identity context.    EXPIRED – Scheduled runs can't carry the identity context, and they fail until you update the workflow with OnBehalfOf set to ORIGIN_IDENTITY again. Sign the update request with credentials that include the identity context that you want scheduled runs to carry.
+        public let status: IdentityContextStatusValue?
+
+        @inlinable
+        public init(expiresAt: Date? = nil, reason: String? = nil, status: IdentityContextStatusValue? = nil) {
+            self.expiresAt = expiresAt
+            self.reason = reason
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiresAt = "ExpiresAt"
+            case reason = "Reason"
+            case status = "Status"
+        }
+    }
+
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the operation.
         public let retryAfterSeconds: Int?
 
@@ -675,7 +822,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -728,7 +875,7 @@ extension MWAAServerless {
             try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9]+[a-zA-Z0-9\\.\\-_]*$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -782,7 +929,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, max: 2048)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, min: 1)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, pattern: "^.+$")
@@ -835,7 +982,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -944,7 +1091,21 @@ extension MWAAServerless {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct OnBehalfOfDetails: AWSDecodableShape {
+        /// The display identifier from the identity context that the workflow or workflow run carries, such as an email address or user ID.
+        public let subject: String?
+
+        @inlinable
+        public init(subject: String? = nil) {
+            self.subject = subject
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case subject = "Subject"
+        }
+    }
+
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -996,7 +1157,7 @@ extension MWAAServerless {
         public let bucket: String
         /// The key of the code artifact within the Amazon S3 bucket.
         public let objectKey: String
-        /// The version ID of the object in Amazon S3. If not specified, the latest version is used.
+        /// Specifies the version ID of the object in Amazon S3. If you don't specify a version, we use the latest version.
         public let versionId: String?
 
         @inlinable
@@ -1014,7 +1175,7 @@ extension MWAAServerless {
     }
 
     public struct ScheduleConfiguration: AWSDecodableShape {
-        /// A cron expression that defines when the workflow is automatically executed. Uses standard cron syntax.
+        /// The schedule expression that determines when the workflow runs, as specified in the schedule parameter of the workflow's YAML definition. You can specify one of the following types of schedule expressions:   Apache Airflow cron expression – Five fields, such as 0 12 1 * *.   Apache Airflow schedule preset – @hourly, @daily, @weekly, @monthly, @yearly, or @annually.   EventBridge Scheduler rate expression – For example, rate(5 minutes). Supported units are minutes, hours, and days.   EventBridge Scheduler cron expression – Six fields, such as cron(0 12 * * ? *).   In a cron expression, specify either a day-of-month or a day-of-week, not both.
         public let cronExpression: String?
 
         @inlinable
@@ -1027,7 +1188,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota.
         public let quotaCode: String
         /// The unique identifier of the resource.
@@ -1060,7 +1221,7 @@ extension MWAAServerless {
         public let overrideParameters: [String: AWSDocument]?
         /// The Amazon Resource Name (ARN) of the workflow you want to run.
         public let workflowArn: String
-        /// Optional. The specific version of the workflow to execute. If not specified, the latest version is used.
+        /// Optional. The specific version of the workflow to execute. If you don't specify a version, we use the latest version.
         public let workflowVersion: String?
 
         @inlinable
@@ -1086,7 +1247,7 @@ extension MWAAServerless {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, max: 2048)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, min: 1)
             try self.validate(self.workflowVersion, name: "workflowVersion", parent: name, pattern: "^.+$")
@@ -1147,7 +1308,7 @@ extension MWAAServerless {
             try self.validate(self.runId, name: "runId", parent: name, pattern: "^[a-zA-Z0-9]+[a-zA-Z0-9\\.\\-_]*$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1201,7 +1362,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1259,7 +1420,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the quota.
         public let quotaCode: String
         /// The number of seconds to wait before retrying the operation.
@@ -1310,7 +1471,7 @@ extension MWAAServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1011)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 1)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
@@ -1336,10 +1497,14 @@ extension MWAAServerless {
         public let description: String?
         /// The version of the Amazon Managed Workflows for Apache Airflow Serverless engine that you want to use for the updated workflow.
         public let engineVersion: EngineVersion?
+        /// The environment variables to set for tasks in the workflow.  The variables that you specify replace all existing environment variables for the workflow. If you don't specify this parameter, the workflow has no environment variables. To keep existing environment variables, include them in the request.
+        public let environment: Environment?
         /// Updated logging configuration for the workflow.
         public let loggingConfiguration: LoggingConfiguration?
         /// Updated network configuration for the workflow execution environment.
         public let networkConfiguration: NetworkConfiguration?
+        /// Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that Amazon Web Services propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:    EXECUTION_ROLE – If you specify this value, scheduled runs use only the execution role that you specify in RoleArn.    ORIGIN_IDENTITY – If you specify this value, scheduled runs use the execution role that you specify in RoleArn, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.    If you don't specify this parameter, the new workflow version uses EXECUTION_ROLE, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify ORIGIN_IDENTITY again. Scheduled runs of the new version then carry the identity context from your update request.
+        public let onBehalfOf: OnBehalfOfIdentity?
         /// The Amazon Resource Name (ARN) of the IAM role that Amazon Managed Workflows for Apache Airflow Serverless assumes when it executes the updated workflow.
         public let roleArn: String
         /// The trigger mode for the workflow execution.
@@ -1348,13 +1513,15 @@ extension MWAAServerless {
         public let workflowArn: String
 
         @inlinable
-        public init(code: Code? = nil, definitionS3Location: DefinitionS3Location, description: String? = nil, engineVersion: EngineVersion? = nil, loggingConfiguration: LoggingConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, roleArn: String, triggerMode: String? = nil, workflowArn: String) {
+        public init(code: Code? = nil, definitionS3Location: DefinitionS3Location, description: String? = nil, engineVersion: EngineVersion? = nil, environment: Environment? = nil, loggingConfiguration: LoggingConfiguration? = nil, networkConfiguration: NetworkConfiguration? = nil, onBehalfOf: OnBehalfOfIdentity? = nil, roleArn: String, triggerMode: String? = nil, workflowArn: String) {
             self.code = code
             self.definitionS3Location = definitionS3Location
             self.description = description
             self.engineVersion = engineVersion
+            self.environment = environment
             self.loggingConfiguration = loggingConfiguration
             self.networkConfiguration = networkConfiguration
+            self.onBehalfOf = onBehalfOf
             self.roleArn = roleArn
             self.triggerMode = triggerMode
             self.workflowArn = workflowArn
@@ -1367,8 +1534,10 @@ extension MWAAServerless {
             try container.encode(self.definitionS3Location, forKey: .definitionS3Location)
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.engineVersion, forKey: .engineVersion)
+            try container.encodeIfPresent(self.environment, forKey: .environment)
             try container.encodeIfPresent(self.loggingConfiguration, forKey: .loggingConfiguration)
             try container.encodeIfPresent(self.networkConfiguration, forKey: .networkConfiguration)
+            try container.encodeIfPresent(self.onBehalfOf, forKey: .onBehalfOf)
             try container.encode(self.roleArn, forKey: .roleArn)
             try container.encodeIfPresent(self.triggerMode, forKey: .triggerMode)
             request.encodePath(self.workflowArn, key: "WorkflowArn")
@@ -1378,6 +1547,7 @@ extension MWAAServerless {
             try self.validate(self.description, name: "description", parent: name, max: 1024)
             try self.validate(self.description, name: "description", parent: name, min: 1)
             try self.validate(self.description, name: "description", parent: name, pattern: "^.+$")
+            try self.environment?.validate(name: "\(name).environment")
             try self.networkConfiguration?.validate(name: "\(name).networkConfiguration")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 1)
@@ -1387,7 +1557,7 @@ extension MWAAServerless {
             try self.validate(self.triggerMode, name: "triggerMode", parent: name, pattern: "^.*$")
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, max: 2048)
             try self.validate(self.workflowArn, name: "workflowArn", parent: name, min: 1)
-            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-[a-z]+-[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
+            try self.validate(self.workflowArn, name: "workflowArn", parent: name, pattern: "^arn:aws(?:-(?:cn|us-gov|iso|iso-b|iso-e|iso-f))?:airflow-serverless:([a-z]{2}-(?:[a-z]+-)+[0-9]{1}):([0-9]{12}):workflow/([a-zA-Z0-9][a-zA-Z0-9\\.\\-_]{0,254}-[a-zA-Z0-9]{10})$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1395,8 +1565,10 @@ extension MWAAServerless {
             case definitionS3Location = "DefinitionS3Location"
             case description = "Description"
             case engineVersion = "EngineVersion"
+            case environment = "Environment"
             case loggingConfiguration = "LoggingConfiguration"
             case networkConfiguration = "NetworkConfiguration"
+            case onBehalfOf = "OnBehalfOf"
             case roleArn = "RoleArn"
             case triggerMode = "TriggerMode"
         }
@@ -1429,7 +1601,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the request failed validation.

@@ -78,7 +78,7 @@ extension KinesisVideoWebRTCStorage {
 /// Error enum for KinesisVideoWebRTCStorage
 public struct KinesisVideoWebRTCStorageErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have required permissions to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         ///  Kinesis Video Streams has throttled the request because you have exceeded the limit of allowed client calls. Try making the call later.

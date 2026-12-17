@@ -2514,7 +2514,7 @@ extension TranscribeStreaming {
 /// Error enum for TranscribeStreaming
 public struct TranscribeStreamingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// One or more arguments to the StartStreamTranscription,  StartMedicalStreamTranscription, or StartCallAnalyticsStreamTranscription  operation was not valid. For example, MediaEncoding or LanguageCode  used unsupported values. Check the specified parameters and try your request again.
         case badRequestException = "BadRequestException"
         /// A new stream started with the same session ID. The current stream has been terminated.

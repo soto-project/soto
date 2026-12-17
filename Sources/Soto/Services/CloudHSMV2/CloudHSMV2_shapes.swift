@@ -81,6 +81,7 @@ extension CloudHSMV2 {
         @inlinable public static var initializeInProgress: Self { .init(rawValue: "INITIALIZE_IN_PROGRESS") }
         @inlinable public static var initialized: Self { .init(rawValue: "INITIALIZED") }
         @inlinable public static var modifyInProgress: Self { .init(rawValue: "MODIFY_IN_PROGRESS") }
+        @inlinable public static var pendingRollback: Self { .init(rawValue: "PENDING_ROLLBACK") }
         @inlinable public static var rollbackInProgress: Self { .init(rawValue: "ROLLBACK_IN_PROGRESS") }
         @inlinable public static var uninitialized: Self { .init(rawValue: "UNINITIALIZED") }
         @inlinable public static var updateInProgress: Self { .init(rawValue: "UPDATE_IN_PROGRESS") }
@@ -1179,7 +1180,7 @@ extension CloudHSMV2 {
 /// Error enum for CloudHSMV2
 public struct CloudHSMV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request was rejected because the requester does not have permission to perform the requested operation.
         case cloudHsmAccessDeniedException = "CloudHsmAccessDeniedException"
         /// The request was rejected because of an CloudHSM internal failure. The request can be retried.

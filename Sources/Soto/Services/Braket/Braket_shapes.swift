@@ -64,7 +64,19 @@ extension Braket {
 
         @inlinable public static var offline: Self { .init(rawValue: "OFFLINE") }
         @inlinable public static var online: Self { .init(rawValue: "ONLINE") }
+        @inlinable public static var paused: Self { .init(rawValue: "PAUSED") }
         @inlinable public static var retired: Self { .init(rawValue: "RETIRED") }
+    }
+
+    public struct DeviceStatusReasonCode: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
+        public var rawValue: String
+
+        @inlinable public init(rawValue: String) { self.rawValue = rawValue }
+        @inlinable public var description: String { self.rawValue }
+
+        @inlinable public static var maintenance: Self { .init(rawValue: "MAINTENANCE") }
+        @inlinable public static var outsideAvailabilityWindow: Self { .init(rawValue: "OUTSIDE_AVAILABILITY_WINDOW") }
+        @inlinable public static var reservation: Self { .init(rawValue: "RESERVATION") }
     }
 
     public struct DeviceType: RawRepresentable, Hashable, Codable, Sendable, CustomStringConvertible, CodingKeyRepresentable {
@@ -149,13 +161,6 @@ extension Braket {
         @inlinable public static var mlM54Xlarge: Self { .init(rawValue: "ml.m5.4xlarge") }
         @inlinable public static var mlM5Large: Self { .init(rawValue: "ml.m5.large") }
         @inlinable public static var mlM5Xlarge: Self { .init(rawValue: "ml.m5.xlarge") }
-        @inlinable public static var mlP216Xlarge: Self { .init(rawValue: "ml.p2.16xlarge") }
-        @inlinable public static var mlP28Xlarge: Self { .init(rawValue: "ml.p2.8xlarge") }
-        @inlinable public static var mlP2Xlarge: Self { .init(rawValue: "ml.p2.xlarge") }
-        @inlinable public static var mlP316Xlarge: Self { .init(rawValue: "ml.p3.16xlarge") }
-        @inlinable public static var mlP32Xlarge: Self { .init(rawValue: "ml.p3.2xlarge") }
-        @inlinable public static var mlP38Xlarge: Self { .init(rawValue: "ml.p3.8xlarge") }
-        @inlinable public static var mlP3Dn24Xlarge: Self { .init(rawValue: "ml.p3dn.24xlarge") }
         @inlinable public static var mlP4D24Xlarge: Self { .init(rawValue: "ml.p4d.24xlarge") }
         @inlinable public static var mlT32Xlarge: Self { .init(rawValue: "ml.t3.2xlarge") }
         @inlinable public static var mlT3Large: Self { .init(rawValue: "ml.t3.large") }
@@ -577,7 +582,7 @@ extension Braket {
         public let jobToken: String?
         /// The S3 bucket to store quantum task result files in.
         public let outputS3Bucket: String
-        /// The key prefix for the location in the S3 bucket to store quantum task results in.
+        /// The key prefix for the location in the S3 bucket to store quantum task results in. For example, results/. Must not contain path traversal sequences such as ../ or ./. The following characters are not valid in the key prefix:   Braces ({ or })   Brackets ([ or ])   Less than or greater than sign (&lt; or &gt;)   Backslash (\)   Vertical bar or pipe (|)   Caret or circumflex (^)   Tilde (~)   Grave accent or backtick (`)   Percent character (%)   Pound sign (#)   Quotation mark (")   Non-printable ASCII characters (128–255 decimal characters)
         public let outputS3KeyPrefix: String
         /// The number of shots to use for the quantum task.
         public let shots: Int64
@@ -777,6 +782,32 @@ extension Braket {
         }
     }
 
+    public struct DeviceStatusReason: AWSDecodableShape {
+        /// The estimated time at which the current status reason will end.
+        public let estimatedEndAt: Date?
+        /// The reason code for the current status of the device.
+        public let reason: DeviceStatusReasonCode
+        /// The time at which the device status reason started.
+        public let startedAt: Date?
+        /// The time of the most recent update to the device status reason.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(estimatedEndAt: Date? = nil, reason: DeviceStatusReasonCode, startedAt: Date? = nil, updatedAt: Date) {
+            self.estimatedEndAt = estimatedEndAt
+            self.reason = reason
+            self.startedAt = startedAt
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case estimatedEndAt = "estimatedEndAt"
+            case reason = "reason"
+            case startedAt = "startedAt"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct DeviceSummary: AWSDecodableShape {
         /// The ARN of the device.
         public let deviceArn: String
@@ -841,18 +872,21 @@ extension Braket {
         public let deviceQueueInfo: [DeviceQueueInfo]?
         /// The status of the device.
         public let deviceStatus: DeviceStatus
+        /// The reason for the current status of the device, including status reason codes and timestamps.
+        public let deviceStatusReason: DeviceStatusReason?
         /// The type of the device.
         public let deviceType: DeviceType
         /// The name of the partner company for the device.
         public let providerName: String
 
         @inlinable
-        public init(deviceArn: String, deviceCapabilities: String, deviceName: String, deviceQueueInfo: [DeviceQueueInfo]? = nil, deviceStatus: DeviceStatus, deviceType: DeviceType, providerName: String) {
+        public init(deviceArn: String, deviceCapabilities: String, deviceName: String, deviceQueueInfo: [DeviceQueueInfo]? = nil, deviceStatus: DeviceStatus, deviceStatusReason: DeviceStatusReason? = nil, deviceType: DeviceType, providerName: String) {
             self.deviceArn = deviceArn
             self.deviceCapabilities = deviceCapabilities
             self.deviceName = deviceName
             self.deviceQueueInfo = deviceQueueInfo
             self.deviceStatus = deviceStatus
+            self.deviceStatusReason = deviceStatusReason
             self.deviceType = deviceType
             self.providerName = providerName
         }
@@ -863,6 +897,7 @@ extension Braket {
             case deviceName = "deviceName"
             case deviceQueueInfo = "deviceQueueInfo"
             case deviceStatus = "deviceStatus"
+            case deviceStatusReason = "deviceStatusReason"
             case deviceType = "deviceType"
             case providerName = "providerName"
         }
@@ -1538,11 +1573,11 @@ extension Braket {
     }
 
     public struct SearchJobsFilter: AWSEncodableShape {
-        /// The name of the hybrid job parameter to filter based on. Filter name can be either jobArn or createdAt.
+        /// The name of the hybrid job parameter to filter based on. Supported filter names:  jobArn — Filter by the job ARN. Supports the EQUAL operator only. Cannot be combined with other filters.  jobName — Filter by the job name. Supports the EQUAL operator for exact match, or the CONTAINS operator for substring match. For example, use CONTAINS with a value of my-experiment to find all jobs whose name includes "my-experiment".  deviceArn — Filter by the target device. Supports the EQUAL operator only. The value can be a device ARN (for example, arn:aws:braket:us-east-1::device/qpu/ionq/Aria-1) or a local simulator identifier (for example, local:braket/default).  createdAt — Filter by the job creation time. Supports the EQUAL, GT, GTE, LT, LTE, and BETWEEN operators. Values must be in RFC 3339 date-time format.
         public let name: String
-        /// An operator to use for the filter.
+        /// An operator to use for the filter. The supported operators depend on the filter name. See the name parameter for details.
         public let `operator`: SearchJobsFilterOperator
-        /// The values used to filter hybrid jobs based on the filter name and operator.
+        /// The values used to filter hybrid jobs based on the filter name and operator. Each filter accepts an array of values. Most filters accept a single value, except createdAt with the BETWEEN operator, which requires exactly two values.
         public let values: [String]
 
         @inlinable
@@ -1692,7 +1727,7 @@ extension Braket {
     }
 
     public struct SearchSpendingLimitsFilter: AWSEncodableShape {
-        /// The name of the field to filter on. Currently only supports deviceArn.
+        /// The name of the field to filter on. Currently supports deviceArn and spendingLimitArn.
         public let name: String
         /// The comparison operator to use when filtering.
         public let `operator`: SearchSpendingLimitsFilterOperator
@@ -1931,7 +1966,7 @@ extension Braket {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The validation failures in the program set submitted in the request.
         public let programSetValidationFailures: [ProgramSetValidationFailure]?
         /// The reason for validation failure.

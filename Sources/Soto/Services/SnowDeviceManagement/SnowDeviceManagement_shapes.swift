@@ -1166,7 +1166,7 @@ extension SnowDeviceManagement {
 /// Error enum for SnowDeviceManagement
 public struct SnowDeviceManagementErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// An unexpected error occurred while processing the request.

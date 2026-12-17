@@ -4340,7 +4340,7 @@ extension AuditManager {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The unique identifier for the resource.
         public let resourceId: String
         ///  The type of resource that's affected by the error.
@@ -5264,7 +5264,7 @@ extension AuditManager {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  The fields that caused the error, if applicable.
         public let fields: [ValidationExceptionField]?
         ///  The reason the request failed validation.

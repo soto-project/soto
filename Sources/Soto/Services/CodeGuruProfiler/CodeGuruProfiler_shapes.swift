@@ -1781,7 +1781,7 @@ extension CodeGuruProfiler {
 /// Error enum for CodeGuruProfiler
 public struct CodeGuruProfilerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The requested operation would cause a conflict with the current state  of a service resource associated with the request. Resolve the conflict  before retrying this request.
         case conflictException = "ConflictException"
         /// The server encountered an internal error and is unable to complete the request.
