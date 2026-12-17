@@ -5198,7 +5198,7 @@ extension Kendra {
         }
     }
 
-    public struct FeaturedResultsConflictException: AWSErrorShape {
+    public struct FeaturedResultsConflictException: AWSDecodableShape {
         /// A list of the conflicting queries, including the query text, the name for  the featured results set, and the identifier of the featured results set.
         public let conflictingItems: [ConflictingItem]?
 

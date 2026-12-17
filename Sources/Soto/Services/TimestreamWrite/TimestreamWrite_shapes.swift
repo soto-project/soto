@@ -1299,7 +1299,7 @@ extension TimestreamWrite {
         }
     }
 
-    public struct RejectedRecordsException: AWSErrorShape {
+    public struct RejectedRecordsException: AWSDecodableShape {
         ///
         public let rejectedRecords: [RejectedRecord]?
 

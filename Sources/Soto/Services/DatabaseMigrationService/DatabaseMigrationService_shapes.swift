@@ -9035,7 +9035,7 @@ extension DatabaseMigrationService {
         }
     }
 
-    public struct ResourceAlreadyExistsFault: AWSErrorShape {
+    public struct ResourceAlreadyExistsFault: AWSDecodableShape {
         public let resourceArn: String?
 
         @inlinable

@@ -2824,7 +2824,7 @@ extension ECR {
         }
     }
 
-    public struct InvalidLayerPartException: AWSErrorShape {
+    public struct InvalidLayerPartException: AWSDecodableShape {
         /// The last valid byte received from the layer part upload that is associated with the exception.
         public let lastValidByteReceived: Int64?
         /// The registry ID associated with the exception.
@@ -2850,7 +2850,7 @@ extension ECR {
         }
     }
 
-    public struct KmsException: AWSErrorShape {
+    public struct KmsException: AWSDecodableShape {
         /// The error code returned by KMS.
         public let kmsError: String?
 

@@ -1344,7 +1344,7 @@ extension ApplicationAutoScaling {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the Application Auto Scaling resource. This value is an Amazon Resource Name (ARN).
         public let resourceName: String?
 
@@ -1870,7 +1870,7 @@ extension ApplicationAutoScaling {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the Application Auto Scaling resource. This value is an Amazon Resource Name (ARN).
         public let resourceName: String?
 

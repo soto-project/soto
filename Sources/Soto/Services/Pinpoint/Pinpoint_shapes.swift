@@ -1448,7 +1448,7 @@ extension Pinpoint {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -2130,7 +2130,7 @@ extension Pinpoint {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -4738,7 +4738,7 @@ extension Pinpoint {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -7412,7 +7412,7 @@ extension Pinpoint {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -8368,7 +8368,7 @@ extension Pinpoint {
         }
     }
 
-    public struct MethodNotAllowedException: AWSErrorShape {
+    public struct MethodNotAllowedException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -8440,7 +8440,7 @@ extension Pinpoint {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -8604,7 +8604,7 @@ extension Pinpoint {
         }
     }
 
-    public struct PayloadTooLargeException: AWSErrorShape {
+    public struct PayloadTooLargeException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 
@@ -10304,7 +10304,7 @@ extension Pinpoint {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The unique identifier for the request or response.
         public let requestID: String?
 

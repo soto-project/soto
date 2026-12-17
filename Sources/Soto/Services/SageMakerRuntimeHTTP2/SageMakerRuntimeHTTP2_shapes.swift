@@ -129,7 +129,7 @@ extension SageMakerRuntimeHTTP2 {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ModelError: AWSErrorShape {
+    public struct ModelError: AWSDecodableShape {
         /// CloudWatch log stream ARN.
         public let logStreamArn: String?
         /// Original error message from the model.

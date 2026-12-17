@@ -745,7 +745,7 @@ extension Drs {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -865,7 +865,7 @@ extension Drs {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         /// The ID of the resource.
         public let resourceId: String?
@@ -2637,7 +2637,7 @@ extension Drs {
         public init() {}
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds after which the request should be safe to retry.
         public let retryAfterSeconds: Int64?
 
@@ -4701,7 +4701,7 @@ extension Drs {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// The ID of the resource.
         public let resourceId: String?
@@ -4831,7 +4831,7 @@ extension Drs {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// Quota code.
         public let quotaCode: String?
@@ -5617,7 +5617,7 @@ extension Drs {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Quota code.
         public let quotaCode: String?
         /// The number of seconds after which the request should be safe to retry.
@@ -5646,7 +5646,7 @@ extension Drs {
         }
     }
 
-    public struct UninitializedAccountException: AWSErrorShape {
+    public struct UninitializedAccountException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -6219,7 +6219,7 @@ extension Drs {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?

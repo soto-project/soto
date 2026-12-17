@@ -3542,7 +3542,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    public struct BadGatewayException: AWSErrorShape {
+    public struct BadGatewayException: AWSDecodableShape {
         /// The name of the dependency that caused the issue, such as Amazon Bedrock, Lambda, or STS.
         public let resourceName: String?
 
@@ -4284,7 +4284,7 @@ extension BedrockAgentRuntime {
         public init() {}
     }
 
-    public struct DependencyFailedException: AWSErrorShape {
+    public struct DependencyFailedException: AWSDecodableShape {
         /// The name of the dependency that caused the issue, such as Amazon Bedrock, Lambda, or STS.
         public let resourceName: String?
 
@@ -6538,7 +6538,7 @@ extension BedrockAgentRuntime {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The reason for the exception. If the reason is BEDROCK_MODEL_INVOCATION_SERVICE_UNAVAILABLE, the model invocation service is unavailable. Retry your request.
         public let reason: String?
 

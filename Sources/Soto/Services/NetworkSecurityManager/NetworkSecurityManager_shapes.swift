@@ -1003,7 +1003,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that is in conflict with the request.
         public let resourceId: String?
         /// The type of the resource that is in conflict with the request.
@@ -4202,7 +4202,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that could not be found.
         public let resourceId: String?
         /// The type of the resource that could not be found.
@@ -4477,7 +4477,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code that identifies the service quota that was exceeded.
         public let quotaCode: String?
         /// The ID of the resource associated with the quota that was exceeded.
@@ -4503,7 +4503,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -4632,7 +4632,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -5335,7 +5335,7 @@ extension NetworkSecurityManager {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of request fields that failed validation, if any.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that the request failed validation.

@@ -1132,7 +1132,7 @@ extension SavingsPlans {
 /// Error enum for SavingsPlans
 public struct SavingsPlansErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An unexpected error occurred.
         case internalServerException = "InternalServerException"
         /// The specified resource was not found.

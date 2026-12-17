@@ -1909,7 +1909,7 @@ extension CleanRooms {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// A reason code for the exception.
         public let reason: AccessDeniedExceptionReason?
 
@@ -4444,7 +4444,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// A reason code for the exception.
         public let reason: ConflictExceptionReason?
         /// The ID of the conflicting resource.
@@ -11602,7 +11602,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The Id of the missing resource.
         public let resourceId: String
         /// The type of the missing resource.
@@ -11851,7 +11851,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The name of the quota.
         public let quotaName: String
         /// The value of the quota.
@@ -13222,7 +13222,7 @@ extension CleanRooms {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Validation errors for specific input parameters.
         public let fieldList: [ValidationExceptionField]?
         /// A reason code for the exception.

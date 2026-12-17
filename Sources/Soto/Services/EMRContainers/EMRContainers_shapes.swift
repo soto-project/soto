@@ -2919,7 +2919,7 @@ extension EMRContainers {
 /// Error enum for EMRContainers
 public struct EMRContainersErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request exceeded the Amazon EKS API operation limits.
         case eksRequestThrottledException = "EKSRequestThrottledException"
         /// This is an internal server exception.

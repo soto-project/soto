@@ -671,7 +671,7 @@ extension ACMPCA {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource involved in the conflict.
         public let resourceId: String
 

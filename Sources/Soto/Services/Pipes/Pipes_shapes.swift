@@ -652,7 +652,7 @@ extension Pipes {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that caused the exception.
         public let resourceId: String
         /// The type of resource that caused the exception.
@@ -1282,7 +1282,7 @@ extension Pipes {
         }
     }
 
-    public struct InternalException: AWSErrorShape {
+    public struct InternalException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the action that caused the exception.
         public let retryAfterSeconds: Int?
 
@@ -2756,7 +2756,7 @@ extension Pipes {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The identifier of the quota that caused the exception.
         public let quotaCode: String
         /// The ID of the resource that caused the exception.
@@ -2992,7 +2992,7 @@ extension Pipes {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The identifier of the quota that caused the exception.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the action that caused the exception.
@@ -3503,7 +3503,7 @@ extension Pipes {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields for which validation failed and the corresponding failure messages.
         public let fieldList: [ValidationExceptionField]?
 

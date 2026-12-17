@@ -254,7 +254,7 @@ extension Greengrass {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// Details about the error.
         public let errorDetails: [ErrorDetail]?
 
@@ -3537,7 +3537,7 @@ extension Greengrass {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// Details about the error.
         public let errorDetails: [ErrorDetail]?
 

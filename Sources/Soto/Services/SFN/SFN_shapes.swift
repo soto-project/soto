@@ -1890,7 +1890,7 @@ extension SFN {
         }
     }
 
-    public struct KmsInvalidStateException: AWSErrorShape {
+    public struct KmsInvalidStateException: AWSDecodableShape {
         /// Current status of the KMS; key. For example: DISABLED, PENDING_DELETION, PENDING_IMPORT, UNAVAILABLE, CREATING.
         public let kmsKeyState: KmsKeyState?
 
@@ -2746,7 +2746,7 @@ extension SFN {
         }
     }
 
-    public struct ResourceNotFound: AWSErrorShape {
+    public struct ResourceNotFound: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -3594,7 +3594,7 @@ extension SFN {
         }
     }
 
-    public struct TooManyTags: AWSErrorShape {
+    public struct TooManyTags: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -3895,7 +3895,7 @@ extension SFN {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The input does not satisfy the constraints specified by an Amazon Web Services service.
         public let reason: ValidationExceptionReason?
 

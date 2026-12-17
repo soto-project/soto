@@ -443,7 +443,7 @@ extension Route53Profiles {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         ///  The parameter field name for the invalid parameter exception.
         public let fieldName: String?
 
@@ -457,7 +457,7 @@ extension Route53Profiles {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         ///  The resource type that caused the limits to be exceeded.
         public let resourceType: String?
 
@@ -851,7 +851,7 @@ extension Route53Profiles {
         }
     }
 
-    public struct ResourceExistsException: AWSErrorShape {
+    public struct ResourceExistsException: AWSDecodableShape {
         ///  The resource type that caused the resource exists exception.
         public let resourceType: String?
 
@@ -865,7 +865,7 @@ extension Route53Profiles {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The resource type that caused the resource not found exception.
         public let resourceType: String?
 

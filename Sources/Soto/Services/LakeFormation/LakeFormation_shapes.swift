@@ -2048,7 +2048,7 @@ extension LakeFormation {
         }
     }
 
-    public struct FederationSourceException: AWSErrorShape {
+    public struct FederationSourceException: AWSDecodableShape {
         /// The error code that the federation source returned, such as AccessDeniedException or ThrottlingException.
         public let federationSourceErrorCode: FederationSourceErrorCode?
 

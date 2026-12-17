@@ -4634,7 +4634,7 @@ extension Transfer {
         }
     }
 
-    public struct ResourceExistsException: AWSErrorShape {
+    public struct ResourceExistsException: AWSDecodableShape {
         public let resource: String
         public let resourceType: String
 
@@ -4650,7 +4650,7 @@ extension Transfer {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resource: String
         public let resourceType: String
 
@@ -5379,7 +5379,7 @@ extension Transfer {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable

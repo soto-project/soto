@@ -1133,7 +1133,7 @@ extension STS {
         }
     }
 
-    public struct InvalidAttestationDocumentException: AWSErrorShape {
+    public struct InvalidAttestationDocumentException: AWSDecodableShape {
         /// Why Amazon Web Services STS can't use the attestation document. The value is one of the following:    providerNotFound – Amazon Web Services STS has no attestation rules for the calling service, so the calling service can't attest workloads.    cannotParse – The document is empty or isn't a single JSON object.    tooLarge – The document is longer than 2,048 characters. This reason is also returned when the context assertion built from the document is too large to pass to AssumeRole.    invalidKey – A key isn't in a valid format.    unexpectedAttestation – The document contains a key that the calling service can't attest.    invalidValue – The document has no keys, or a value is empty, isn't of the type that the key expects, or contains characters that aren't allowed.    duplicateKey – Two keys are the same when you ignore case. This reason is also returned when the document repeats a key that the workload identity template uses.    unresolvedTemplateVariable – The workload identity template uses an attested value that the document doesn't contain.
         public let reason: InvalidAttestationDocumentReason
 
@@ -1147,7 +1147,7 @@ extension STS {
         }
     }
 
-    public struct InvalidWorkloadIdentityConfigurationException: AWSErrorShape {
+    public struct InvalidWorkloadIdentityConfigurationException: AWSDecodableShape {
         /// Why Amazon Web Services STS can't issue the context. The value is one of the following:    unrenderableTemplate – Amazon Web Services STS can't build a valid workload identifier. For example, the template uses a condition key that isn't available for the request or that has more than one value, a value isn't a valid path segment, or the domain of the workload identity provider isn't a valid trust domain.    identifierTooLarge – The workload identifier is longer than 256 characters.    caseOnlyDuplicateTagKeys – The template has tag keys that differ only in case.    unsupportedTagKeyCharacters – A tag key on the template contains a character that Amazon Web Services STS doesn't support.
         public let reason: InvalidWorkloadIdentityConfigurationReason
 
@@ -1308,7 +1308,7 @@ extension STS {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that wasn't found, as you specified it in the request.
         public let resourceId: String?
         /// The type of the resource that wasn't found.

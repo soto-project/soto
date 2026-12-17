@@ -3271,7 +3271,7 @@ extension ApplicationSignals {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Can't find the resource id.
         public let resourceId: String
         /// The resource type is not valid.

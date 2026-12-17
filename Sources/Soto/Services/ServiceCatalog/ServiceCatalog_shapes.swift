@@ -7019,7 +7019,7 @@ extension ServiceCatalog {
 /// Error enum for ServiceCatalog
 public struct ServiceCatalogErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified resource is a duplicate.
         case duplicateResourceException = "DuplicateResourceException"
         /// One or more parameters provided to the operation are not valid.

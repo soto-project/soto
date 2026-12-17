@@ -67,7 +67,7 @@ extension MarketplaceDeployment {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier for the resource associated with the error.
         public let resourceId: String
 
@@ -625,7 +625,7 @@ extension MarketplaceDeployment {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field name associated with the error.
         public let fieldName: String
 

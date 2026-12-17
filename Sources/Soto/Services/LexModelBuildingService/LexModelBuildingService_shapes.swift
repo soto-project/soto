@@ -2652,7 +2652,7 @@ extension LexModelBuildingService {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable
@@ -3590,7 +3590,7 @@ extension LexModelBuildingService {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         public let exampleReference: ResourceReference?
         public let referenceType: ReferenceType?
 

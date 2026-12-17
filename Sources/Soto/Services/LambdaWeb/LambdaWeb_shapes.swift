@@ -203,7 +203,7 @@ extension LambdaWeb {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource in conflict.
         public let resourceId: String?
         /// The type of the resource in conflict.
@@ -1570,7 +1570,7 @@ extension LambdaWeb {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that was not found.
@@ -1757,7 +1757,7 @@ extension LambdaWeb {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code of the exceeded quota.
         public let quotaCode: String?
         /// The identifier of the resource that exceeded the quota.
@@ -1847,7 +1847,7 @@ extension LambdaWeb {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code that was exceeded, if applicable.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the request.

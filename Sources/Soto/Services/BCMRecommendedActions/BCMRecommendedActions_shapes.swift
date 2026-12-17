@@ -261,7 +261,7 @@ extension BCMRecommendedActions {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Lists each problematic field and why it failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// Provides a single, overarching explanation for the validation failure.

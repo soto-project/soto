@@ -4300,7 +4300,7 @@ extension Route53 {
         }
     }
 
-    public struct InvalidChangeBatch: AWSErrorShape {
+    public struct InvalidChangeBatch: AWSDecodableShape {
         public struct _messagesEncoding: ArrayCoderProperties { public static let member = "Message" }
 
         @OptionalCustomCoding<ArrayCoder<_messagesEncoding, String>>
@@ -4316,7 +4316,7 @@ extension Route53 {
         }
     }
 
-    public struct InvalidResourceRecordSetProtectionBatch: AWSErrorShape {
+    public struct InvalidResourceRecordSetProtectionBatch: AWSDecodableShape {
         public struct _ErrorsEncoding: ArrayCoderProperties { public static let member = "ProtectionError" }
 
         /// The entries that failed, with the reason that each one failed.
@@ -6319,7 +6319,7 @@ extension Route53 {
         }
     }
 
-    public struct ProtectionAlreadyExists: AWSErrorShape {
+    public struct ProtectionAlreadyExists: AWSDecodableShape {
         public struct _ErrorsEncoding: ArrayCoderProperties { public static let member = "ProtectionError" }
 
         /// The entries that already have a protection.

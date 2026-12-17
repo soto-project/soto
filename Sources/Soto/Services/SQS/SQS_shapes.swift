@@ -1139,7 +1139,7 @@ extension SQS {
 /// Error enum for SQS
 public struct SQSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Two or more batch entries in the request have the same Id.
         case batchEntryIdsNotDistinct = "BatchEntryIdsNotDistinct"
         /// The length of all the messages put together is more than the limit.

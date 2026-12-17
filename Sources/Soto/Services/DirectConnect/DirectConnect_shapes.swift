@@ -4518,7 +4518,7 @@ extension DirectConnect {
 /// Error enum for DirectConnect
 public struct DirectConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// One or more parameters are not valid.
         case directConnectClientException = "DirectConnectClientException"
         /// A server-side error occurred.

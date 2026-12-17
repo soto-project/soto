@@ -3282,7 +3282,7 @@ extension CodeCatalyst {
 /// Error enum for CodeCatalyst
 public struct CodeCatalystErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request was denied because you don't have sufficient access to perform this action. Verify that you are a member of a role that allows this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request was denied because the requested operation would cause a conflict with the current state of a service resource associated with the request.  Another user might have updated the resource. Reload, make sure you have the latest data, and then try again.

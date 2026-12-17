@@ -2601,7 +2601,7 @@ extension KafkaConnect {
 /// Error enum for KafkaConnect
 public struct KafkaConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// HTTP Status Code 400: Bad request due to incorrect input. Correct your request and then retry it.
         case badRequestException = "BadRequestException"
         /// HTTP Status Code 409: Conflict. A resource with this name already exists. Retry your request with another name.

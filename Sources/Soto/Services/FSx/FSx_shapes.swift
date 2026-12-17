@@ -1112,7 +1112,7 @@ extension FSx {
         }
     }
 
-    public struct ActiveDirectoryError: AWSErrorShape {
+    public struct ActiveDirectoryError: AWSDecodableShape {
         /// The directory ID of the directory that an error pertains to.
         public let activeDirectoryId: String?
         /// The type of Active Directory error.
@@ -1412,7 +1412,7 @@ extension FSx {
         }
     }
 
-    public struct BackupBeingCopied: AWSErrorShape {
+    public struct BackupBeingCopied: AWSDecodableShape {
         public let backupId: String?
 
         @inlinable
@@ -1439,7 +1439,7 @@ extension FSx {
         }
     }
 
-    public struct BackupRestoring: AWSErrorShape {
+    public struct BackupRestoring: AWSDecodableShape {
         /// The ID of a file system being restored from the backup.
         public let fileSystemId: String?
 
@@ -6423,7 +6423,7 @@ extension FSx {
         }
     }
 
-    public struct IncompatibleParameterError: AWSErrorShape {
+    public struct IncompatibleParameterError: AWSDecodableShape {
         /// A parameter that is incompatible with the earlier request.
         public let parameter: String?
 
@@ -6437,7 +6437,7 @@ extension FSx {
         }
     }
 
-    public struct InvalidNetworkSettings: AWSErrorShape {
+    public struct InvalidNetworkSettings: AWSDecodableShape {
         /// The route table ID is either invalid or not part of the VPC specified.
         public let invalidRouteTableId: String?
         /// The security group ID is either invalid or not part of the VPC specified.
@@ -6715,7 +6715,7 @@ extension FSx {
         }
     }
 
-    public struct NotServiceResourceError: AWSErrorShape {
+    public struct NotServiceResourceError: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the non-Amazon FSx resource.
         public let resourceARN: String?
 
@@ -7415,7 +7415,7 @@ extension FSx {
         }
     }
 
-    public struct ResourceDoesNotSupportTagging: AWSErrorShape {
+    public struct ResourceDoesNotSupportTagging: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the resource that doesn't support tagging.
         public let resourceARN: String?
 
@@ -7429,7 +7429,7 @@ extension FSx {
         }
     }
 
-    public struct ResourceNotFound: AWSErrorShape {
+    public struct ResourceNotFound: AWSDecodableShape {
         /// The resource ARN of the resource that can't be found.
         public let resourceARN: String?
 
@@ -7860,7 +7860,7 @@ extension FSx {
         }
     }
 
-    public struct ServiceLimitExceeded: AWSErrorShape {
+    public struct ServiceLimitExceeded: AWSDecodableShape {
         /// Enumeration of the service limit that was exceeded.
         public let limit: ServiceLimit?
 
@@ -8492,7 +8492,7 @@ extension FSx {
         }
     }
 
-    public struct SourceBackupUnavailable: AWSErrorShape {
+    public struct SourceBackupUnavailable: AWSDecodableShape {
         public let backupId: String?
 
         @inlinable

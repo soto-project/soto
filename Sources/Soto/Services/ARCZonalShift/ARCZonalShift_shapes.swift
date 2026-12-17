@@ -301,7 +301,7 @@ extension ARCZonalShift {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The reason for the conflict exception.
         public let reason: ConflictExceptionReason
         /// The zonal shift ID associated with the conflict exception.
@@ -1095,7 +1095,7 @@ extension ARCZonalShift {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the validation exception.
         public let reason: ValidationExceptionReason
 

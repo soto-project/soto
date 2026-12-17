@@ -3107,7 +3107,7 @@ extension DataSync {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let datasyncErrorCode: String?
 
         @inlinable

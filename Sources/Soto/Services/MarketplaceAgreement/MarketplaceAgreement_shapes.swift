@@ -1084,7 +1084,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the access denied exception.
         public let reason: AccessDeniedExceptionReason?
         /// The unique identifier for the error.
@@ -2412,7 +2412,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier for the error.
         public let requestId: String?
         /// The unique identifier of the resource involved in the conflict.
@@ -3555,7 +3555,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The unique identifier for the error.
         public let requestId: String?
 
@@ -4820,7 +4820,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier for the error.
         public let requestId: String?
         /// The unique identifier for the resource.
@@ -5121,7 +5121,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota that was exceeded.
         public let quotaCode: String?
         /// The unique identifier for the error.
@@ -5285,7 +5285,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The unique identifier for the error.
         public let requestId: String?
 
@@ -5365,7 +5365,7 @@ extension MarketplaceAgreement {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields associated with the error.
         public let fields: [ValidationExceptionField]?
         /// The reason associated with the error.

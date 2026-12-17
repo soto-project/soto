@@ -3619,7 +3619,7 @@ extension ConnectCases {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -4265,7 +4265,7 @@ extension ConnectCases {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Unique identifier of the resource affected.
         public let resourceId: String
         /// Type of the resource affected.

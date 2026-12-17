@@ -773,7 +773,7 @@ extension ConnectParticipant {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource.
         public let resourceId: String?
         /// The type of Connect Customer resource.

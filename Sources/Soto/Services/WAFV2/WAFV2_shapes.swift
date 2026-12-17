@@ -9142,7 +9142,7 @@ extension WAFV2 {
         }
     }
 
-    public struct WAFFeatureNotIncludedInPricingPlanException: AWSErrorShape {
+    public struct WAFFeatureNotIncludedInPricingPlanException: AWSDecodableShape {
         /// The names of the disallowed WAF features.
         public let disallowedFeatures: [DisallowedFeature]?
 
@@ -9156,7 +9156,7 @@ extension WAFV2 {
         }
     }
 
-    public struct WAFInvalidParameterException: AWSErrorShape {
+    public struct WAFInvalidParameterException: AWSDecodableShape {
         /// The settings where the invalid parameter was found.
         public let field: ParameterExceptionField?
         /// The invalid parameter that resulted in the exception.
@@ -9178,7 +9178,7 @@ extension WAFV2 {
         }
     }
 
-    public struct WAFLimitsExceededException: AWSErrorShape {
+    public struct WAFLimitsExceededException: AWSDecodableShape {
         /// Source type for the exception.
         public let sourceType: String?
 

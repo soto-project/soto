@@ -8534,7 +8534,7 @@ extension Assurance {
 /// Error enum for Assurance
 public struct AssuranceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action. This error occurs when the request is unauthenticated, or is authenticated but lacks permission to invoke the operation.
         case accessDeniedException = "AccessDeniedException"
         /// A conflict occurred (for example, resource already exists).

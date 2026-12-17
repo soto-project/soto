@@ -1153,7 +1153,7 @@ extension TimestreamQuery {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ARN of the scheduled query.
         public let scheduledQueryArn: String?
 

@@ -4195,7 +4195,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct ConflictingOperationException: AWSErrorShape {
+    public struct ConflictingOperationException: AWSDecodableShape {
         /// The ARN of the resource that conflicts with this operation.
         public let resourceArn: String
         /// The ID of the resource that conflicts with this operation.
@@ -13978,7 +13978,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct PreconditionFailedException: AWSErrorShape {
+    public struct PreconditionFailedException: AWSDecodableShape {
         /// The ARN of the resource on which precondition failed with this operation.
         public let resourceArn: String
         /// The ID of the resource on which precondition failed with this operation.
@@ -14668,7 +14668,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         /// The ARN of the resource that already exists.
         public let resourceArn: String
         /// The ID of the resource that already exists.
@@ -15462,7 +15462,7 @@ extension IoTSiteWise {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource with too many tags.
         public let resourceName: String?
 

@@ -8398,7 +8398,7 @@ extension NetworkFirewall {
 /// Error enum for NetworkFirewall
 public struct NetworkFirewallErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Amazon Web Services doesn't currently have enough available capacity to fulfill your request. Try your request later.
         case insufficientCapacityException = "InsufficientCapacityException"
         /// Your request is valid, but Network Firewall couldn't perform the operation because of a system problem. Retry your request.

@@ -174,7 +174,7 @@ extension Startups {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The recommended number of seconds to wait before retrying
         public let retryAfterSeconds: Int?
 
@@ -292,7 +292,7 @@ extension Startups {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The recommended number of seconds to wait before retrying
         public let retryAfterSeconds: Int?
 

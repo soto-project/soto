@@ -684,7 +684,7 @@ extension ObservabilityAdmin {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         ///  The name of the exception.
         public let amznErrorType: String?
 
@@ -1585,7 +1585,7 @@ extension ObservabilityAdmin {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The identifier of the resource which is in conflict with the requested operation.
         public let resourceId: String?
         ///  The type of the resource which is in conflict with the requested operation.
@@ -3006,7 +3006,7 @@ extension ObservabilityAdmin {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         ///  The name of the exception.
         public let amznErrorType: String?
         /// The number of seconds to wait before retrying the request.
@@ -3948,7 +3948,7 @@ extension ObservabilityAdmin {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The identifier of the resource which could not be found.
         public let resourceId: String?
         ///  The type of the resource which could not be found.
@@ -3966,7 +3966,7 @@ extension ObservabilityAdmin {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The name of the exception.
         public let amznErrorType: String?
         ///  The code for the exceeded service quota.
@@ -5159,7 +5159,7 @@ extension ObservabilityAdmin {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  The errors in the input which caused the exception.
         public let errors: [ValidationError]?
 

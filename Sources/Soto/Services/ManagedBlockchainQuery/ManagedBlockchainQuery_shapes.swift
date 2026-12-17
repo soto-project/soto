@@ -573,7 +573,7 @@ extension ManagedBlockchainQuery {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Specifies the retryAfterSeconds value.
         public let retryAfterSeconds: Int?
 
@@ -940,7 +940,7 @@ extension ManagedBlockchainQuery {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resourceId of the resource that caused the exception.
         public let resourceId: String
         /// The resourceType of the resource that caused the exception.
@@ -958,7 +958,7 @@ extension ManagedBlockchainQuery {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The container for the quotaCode.
         public let quotaCode: String
         /// The resourceId of the resource that caused the exception.
@@ -984,7 +984,7 @@ extension ManagedBlockchainQuery {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The container for the quotaCode.
         public let quotaCode: String
         /// The container of the retryAfterSeconds value.
@@ -1306,7 +1306,7 @@ extension ManagedBlockchainQuery {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The container for the fieldList of the exception.
         public let fieldList: [ValidationExceptionField]?
         /// The container for the reason for the exception

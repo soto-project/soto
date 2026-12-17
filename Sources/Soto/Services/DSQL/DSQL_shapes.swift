@@ -222,7 +222,7 @@ extension DSQL {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Resource Id
         public let resourceId: String?
         /// Resource Type
@@ -904,7 +904,7 @@ extension DSQL {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Retry after seconds.
         public let retryAfterSeconds: Int?
 
@@ -1257,7 +1257,7 @@ extension DSQL {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resource ID could not be found.
         public let resourceId: String
         /// The resource type could not be found.
@@ -1275,7 +1275,7 @@ extension DSQL {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The service exceeds a quota.
         public let quotaCode: String
         /// The resource ID exceeds a quota.
@@ -1387,7 +1387,7 @@ extension DSQL {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The request exceeds a request rate quota.
         public let quotaCode: String?
         /// The request exceeds a request rate quota. Retry after seconds.
@@ -1557,7 +1557,7 @@ extension DSQL {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that didn't validate.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation exception.

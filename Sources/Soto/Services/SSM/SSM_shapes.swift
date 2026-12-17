@@ -9786,7 +9786,7 @@ extension SSM {
         }
     }
 
-    public struct InvalidItemContentException: AWSErrorShape {
+    public struct InvalidItemContentException: AWSDecodableShape {
         public let typeName: String?
 
         @inlinable
@@ -10120,7 +10120,7 @@ extension SSM {
         }
     }
 
-    public struct ItemContentMismatchException: AWSErrorShape {
+    public struct ItemContentMismatchException: AWSDecodableShape {
         public let typeName: String?
 
         @inlinable
@@ -10133,7 +10133,7 @@ extension SSM {
         }
     }
 
-    public struct ItemSizeLimitExceededException: AWSErrorShape {
+    public struct ItemSizeLimitExceededException: AWSDecodableShape {
         public let typeName: String?
 
         @inlinable
@@ -12261,7 +12261,7 @@ extension SSM {
         }
     }
 
-    public struct OpsItemAlreadyExistsException: AWSErrorShape {
+    public struct OpsItemAlreadyExistsException: AWSDecodableShape {
         public let opsItemId: String?
 
         @inlinable
@@ -12400,7 +12400,7 @@ extension SSM {
         }
     }
 
-    public struct OpsItemInvalidParameterException: AWSErrorShape {
+    public struct OpsItemInvalidParameterException: AWSDecodableShape {
         public let parameterNames: [String]?
 
         @inlinable
@@ -12413,7 +12413,7 @@ extension SSM {
         }
     }
 
-    public struct OpsItemLimitExceededException: AWSErrorShape {
+    public struct OpsItemLimitExceededException: AWSDecodableShape {
         public let limit: Int?
         public let limitType: String?
         public let resourceTypes: [String]?
@@ -12446,7 +12446,7 @@ extension SSM {
         }
     }
 
-    public struct OpsItemRelatedItemAlreadyExistsException: AWSErrorShape {
+    public struct OpsItemRelatedItemAlreadyExistsException: AWSDecodableShape {
         public let opsItemId: String?
         public let resourceUri: String?
 
@@ -14113,7 +14113,7 @@ extension SSM {
         }
     }
 
-    public struct ResourceDataSyncAlreadyExistsException: AWSErrorShape {
+    public struct ResourceDataSyncAlreadyExistsException: AWSDecodableShape {
         public let syncName: String?
 
         @inlinable
@@ -14223,7 +14223,7 @@ extension SSM {
         }
     }
 
-    public struct ResourceDataSyncNotFoundException: AWSErrorShape {
+    public struct ResourceDataSyncNotFoundException: AWSDecodableShape {
         public let syncName: String?
         public let syncType: String?
 
@@ -14380,7 +14380,7 @@ extension SSM {
         }
     }
 
-    public struct ResourcePolicyInvalidParameterException: AWSErrorShape {
+    public struct ResourcePolicyInvalidParameterException: AWSDecodableShape {
         public let parameterNames: [String]?
 
         @inlinable
@@ -14393,7 +14393,7 @@ extension SSM {
         }
     }
 
-    public struct ResourcePolicyLimitExceededException: AWSErrorShape {
+    public struct ResourcePolicyLimitExceededException: AWSDecodableShape {
         public let limit: Int?
         public let limitType: String?
 
@@ -14804,7 +14804,7 @@ extension SSM {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String
         /// The unique ID of the resource referenced in the failed request.
@@ -15779,7 +15779,7 @@ extension SSM {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String?
         /// The code for the Amazon Web Services service that owns the quota.
@@ -15848,7 +15848,7 @@ extension SSM {
         }
     }
 
-    public struct UnsupportedInventoryItemContextException: AWSErrorShape {
+    public struct UnsupportedInventoryItemContextException: AWSDecodableShape {
         public let typeName: String?
 
         @inlinable
@@ -17124,7 +17124,7 @@ extension SSM {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason code for the invalid request.
         public let reasonCode: String?
 

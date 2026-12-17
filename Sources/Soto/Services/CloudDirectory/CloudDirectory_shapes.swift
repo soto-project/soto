@@ -1980,7 +1980,7 @@ extension CloudDirectory {
         }
     }
 
-    public struct BatchWriteException: AWSErrorShape {
+    public struct BatchWriteException: AWSDecodableShape {
         public let index: Int?
         public let type: BatchWriteExceptionType?
 

@@ -300,7 +300,7 @@ extension PricingPlanManager {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that has a conflicting state.
         public let resourceId: String
 
@@ -515,7 +515,7 @@ extension PricingPlanManager {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
 
@@ -727,7 +727,7 @@ extension PricingPlanManager {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The identifier of the resource that failed validation.
         public let resourceId: String?
 

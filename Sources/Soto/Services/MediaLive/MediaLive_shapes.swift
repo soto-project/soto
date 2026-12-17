@@ -19716,7 +19716,7 @@ extension MediaLive {
         }
     }
 
-    public struct UnprocessableEntityException: AWSErrorShape {
+    public struct UnprocessableEntityException: AWSDecodableShape {
         /// A collection of validation error responses.
         public let validationErrors: [ValidationError]?
 

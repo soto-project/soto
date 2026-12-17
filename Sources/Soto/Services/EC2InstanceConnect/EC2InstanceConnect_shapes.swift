@@ -143,7 +143,7 @@ extension EC2InstanceConnect {
 /// Error enum for EC2InstanceConnect
 public struct EC2InstanceConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Either your AWS credentials are not valid or you do not have access to the EC2 instance.
         case authException = "AuthException"
         /// The specified instance was not found.

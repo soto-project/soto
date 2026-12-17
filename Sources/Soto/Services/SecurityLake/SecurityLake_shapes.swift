@@ -266,7 +266,7 @@ extension SecurityLake {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The resource name.
         public let resourceName: String?
         /// The resource type.
@@ -1635,7 +1635,7 @@ extension SecurityLake {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the resource that could not be found.
         public let resourceName: String?
         /// The type of the resource that could not be found.
@@ -1789,7 +1789,7 @@ extension SecurityLake {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// That the rate of requests to Security Lake is exceeding the request quotas for your Amazon Web Services account.
         public let quotaCode: String?
         /// Retry the request after the specified time.

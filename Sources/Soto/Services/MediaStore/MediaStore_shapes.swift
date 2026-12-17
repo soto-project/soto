@@ -885,7 +885,7 @@ extension MediaStore {
 /// Error enum for MediaStore
 public struct MediaStoreErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The container that you specified in the request already exists or is being updated.
         case containerInUseException = "ContainerInUseException"
         /// The container that you specified in the request does not exist.

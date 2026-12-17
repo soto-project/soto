@@ -196,7 +196,7 @@ extension EKSAuth {
 /// Error enum for EKSAuth
 public struct EKSAuthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have permissions to perform the requested operation. The IAM principal making the request must have at least one IAM permissions policy attached that grants the required permissions. For more information, see Access management in the IAM User Guide.
         case accessDeniedException = "AccessDeniedException"
         /// The specified Kubernetes service account token is expired.

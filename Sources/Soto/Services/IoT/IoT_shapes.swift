@@ -3780,7 +3780,7 @@ extension IoT {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// A resource with the same name already exists.
         public let resourceId: String?
 
@@ -17600,7 +17600,7 @@ extension IoT {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         /// The ARN of the resource that caused the exception.
         public let resourceArn: String?
         /// The ID of the resource that caused the exception.

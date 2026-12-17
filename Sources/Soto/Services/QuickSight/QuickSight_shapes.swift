@@ -5147,7 +5147,7 @@ extension QuickSight {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -14632,7 +14632,7 @@ extension QuickSight {
         }
     }
 
-    public struct ConcurrentUpdatingException: AWSErrorShape {
+    public struct ConcurrentUpdatingException: AWSDecodableShape {
         public let requestId: String?
 
         @inlinable
@@ -14833,7 +14833,7 @@ extension QuickSight {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -19841,7 +19841,7 @@ extension QuickSight {
         }
     }
 
-    public struct CustomerManagedKeyUnavailableException: AWSErrorShape {
+    public struct CustomerManagedKeyUnavailableException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this operation.
         public let requestId: String?
 
@@ -31227,7 +31227,7 @@ extension QuickSight {
         }
     }
 
-    public struct DomainNotWhitelistedException: AWSErrorShape {
+    public struct DomainNotWhitelistedException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -37473,7 +37473,7 @@ extension QuickSight {
         }
     }
 
-    public struct IdentityTypeNotSupportedException: AWSErrorShape {
+    public struct IdentityTypeNotSupportedException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38420,7 +38420,7 @@ extension QuickSight {
         }
     }
 
-    public struct InternalFailureException: AWSErrorShape {
+    public struct InternalFailureException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38434,7 +38434,7 @@ extension QuickSight {
         }
     }
 
-    public struct InvalidDataSetParameterValueException: AWSErrorShape {
+    public struct InvalidDataSetParameterValueException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38448,7 +38448,7 @@ extension QuickSight {
         }
     }
 
-    public struct InvalidNextTokenException: AWSErrorShape {
+    public struct InvalidNextTokenException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38462,7 +38462,7 @@ extension QuickSight {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38476,7 +38476,7 @@ extension QuickSight {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -38490,7 +38490,7 @@ extension QuickSight {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -39697,7 +39697,7 @@ extension QuickSight {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
         /// Limit exceeded.
@@ -47708,7 +47708,7 @@ extension QuickSight {
         }
     }
 
-    public struct PreconditionNotMetException: AWSErrorShape {
+    public struct PreconditionNotMetException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -48296,7 +48296,7 @@ extension QuickSight {
         }
     }
 
-    public struct QuickSightUserNotFoundException: AWSErrorShape {
+    public struct QuickSightUserNotFoundException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -49848,7 +49848,7 @@ extension QuickSight {
         }
     }
 
-    public struct ResourceExistsException: AWSErrorShape {
+    public struct ResourceExistsException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
         /// The resource type for this request.
@@ -49866,7 +49866,7 @@ extension QuickSight {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
         /// The resource type for this request.
@@ -49909,7 +49909,7 @@ extension QuickSight {
         }
     }
 
-    public struct ResourceUnavailableException: AWSErrorShape {
+    public struct ResourceUnavailableException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
         /// The resource type for this request.
@@ -52471,7 +52471,7 @@ extension QuickSight {
         }
     }
 
-    public struct SessionLifetimeInMinutesInvalidException: AWSErrorShape {
+    public struct SessionLifetimeInMinutesInvalidException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -56719,7 +56719,7 @@ extension QuickSight {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -59514,7 +59514,7 @@ extension QuickSight {
         }
     }
 
-    public struct UnsupportedPricingPlanException: AWSErrorShape {
+    public struct UnsupportedPricingPlanException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -59528,7 +59528,7 @@ extension QuickSight {
         }
     }
 
-    public struct UnsupportedUserEditionException: AWSErrorShape {
+    public struct UnsupportedUserEditionException: AWSDecodableShape {
         /// The Amazon Web Services request ID for this request.
         public let requestId: String?
 
@@ -65903,7 +65903,7 @@ extension QuickSight {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of the request fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The Amazon Web Services request ID for this request.

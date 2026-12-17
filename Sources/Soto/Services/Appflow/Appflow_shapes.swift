@@ -6265,7 +6265,7 @@ extension Appflow {
 /// Error enum for Appflow
 public struct AppflowErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// AppFlow/Requester has invalid or missing permissions.
         case accessDeniedException = "AccessDeniedException"
         ///  There was a conflict when processing the request (for example, a flow with the given name already exists within the account. Check for conflicting resource names and try again.

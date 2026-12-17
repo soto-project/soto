@@ -847,7 +847,7 @@ extension NetworkManager {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on Message. These are the same codes that a network scope and a network scope principal carry in StateReason, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
         public let reasonCode: ErrorReasonCode?
 
@@ -1416,7 +1416,7 @@ extension NetworkManager {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The resource type.
@@ -2264,7 +2264,7 @@ extension NetworkManager {
         }
     }
 
-    public struct CoreNetworkPolicyException: AWSErrorShape {
+    public struct CoreNetworkPolicyException: AWSDecodableShape {
         /// Describes a core network policy exception.
         public let errors: [CoreNetworkPolicyError]?
 
@@ -6878,7 +6878,7 @@ extension NetworkManager {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Indicates when to retry the request.
         public let retryAfterSeconds: Int?
 
@@ -9363,7 +9363,7 @@ extension NetworkManager {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The specified resource could not be found.
         public let context: [String: String]?
         /// The ID of the resource.
@@ -9693,7 +9693,7 @@ extension NetworkManager {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The limit code.
         public let limitCode: String
         /// The ID of the resource.
@@ -10259,7 +10259,7 @@ extension NetworkManager {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Indicates when to retry the request.
         public let retryAfterSeconds: Int?
 
@@ -11214,7 +11214,7 @@ extension NetworkManager {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that caused the error, if applicable.
         public let fields: [ValidationExceptionField]?
         /// The reason for the error.

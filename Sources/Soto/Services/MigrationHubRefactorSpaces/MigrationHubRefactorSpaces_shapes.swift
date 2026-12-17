@@ -367,7 +367,7 @@ extension MigrationHubRefactorSpaces {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The type of resource.
@@ -2184,7 +2184,7 @@ extension MigrationHubRefactorSpaces {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource.
         public let resourceId: String
         /// The type of resource.
@@ -2284,7 +2284,7 @@ extension MigrationHubRefactorSpaces {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service quota requirement to identify originating quota. Reached throttling quota exception.
         public let quotaCode: String?
         /// The ID of the resource.
@@ -2420,7 +2420,7 @@ extension MigrationHubRefactorSpaces {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Service quota requirement to identify originating quota. Reached throttling quota exception.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying.

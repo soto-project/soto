@@ -2153,7 +2153,7 @@ extension SecurityHub {
         public init() {}
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -23460,7 +23460,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -28243,7 +28243,7 @@ extension SecurityHub {
         }
     }
 
-    public struct InternalException: AWSErrorShape {
+    public struct InternalException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -28256,7 +28256,7 @@ extension SecurityHub {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -28269,7 +28269,7 @@ extension SecurityHub {
         }
     }
 
-    public struct InvalidAccessException: AWSErrorShape {
+    public struct InvalidAccessException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -28282,7 +28282,7 @@ extension SecurityHub {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -28536,7 +28536,7 @@ extension SecurityHub {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -30196,7 +30196,7 @@ extension SecurityHub {
         }
     }
 
-    public struct OrganizationNotFoundException: AWSErrorShape {
+    public struct OrganizationNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -30209,7 +30209,7 @@ extension SecurityHub {
         }
     }
 
-    public struct OrganizationalUnitNotFoundException: AWSErrorShape {
+    public struct OrganizationalUnitNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -31339,7 +31339,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourceConflictException: AWSErrorShape {
+    public struct ResourceConflictException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -31926,7 +31926,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -31953,7 +31953,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -33502,7 +33502,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -34732,7 +34732,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -35654,7 +35654,7 @@ extension SecurityHub {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

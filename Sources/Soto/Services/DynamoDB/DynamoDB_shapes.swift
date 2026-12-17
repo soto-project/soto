@@ -1693,7 +1693,7 @@ extension DynamoDB {
         }
     }
 
-    public struct ConditionalCheckFailedException: AWSErrorShape {
+    public struct ConditionalCheckFailedException: AWSDecodableShape {
         /// Item which caused the ConditionalCheckFailedException.
         public let item: [String: AttributeValue]?
 
@@ -5089,7 +5089,7 @@ extension DynamoDB {
         }
     }
 
-    public struct ProvisionedThroughputExceededException: AWSErrorShape {
+    public struct ProvisionedThroughputExceededException: AWSDecodableShape {
         /// A list of ThrottlingReason that provide detailed diagnostic information about why the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 
@@ -5910,7 +5910,7 @@ extension DynamoDB {
         }
     }
 
-    public struct RequestLimitExceeded: AWSErrorShape {
+    public struct RequestLimitExceeded: AWSDecodableShape {
         /// A list of ThrottlingReason that provide detailed diagnostic information about why the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 
@@ -6916,7 +6916,7 @@ extension DynamoDB {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// A list of ThrottlingReason that provide detailed diagnostic information about why the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 
@@ -7104,7 +7104,7 @@ extension DynamoDB {
         }
     }
 
-    public struct TransactionCanceledException: AWSErrorShape {
+    public struct TransactionCanceledException: AWSDecodableShape {
         /// A list of cancellation reasons.
         public let cancellationReasons: [CancellationReason]?
 

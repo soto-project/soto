@@ -1164,7 +1164,7 @@ extension LambdaCore {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1422,7 +1422,7 @@ extension LambdaCore {
         }
     }
 
-    public struct NetworkConnectorLimitExceededException: AWSErrorShape {
+    public struct NetworkConnectorLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1594,7 +1594,7 @@ extension LambdaCore {
         }
     }
 
-    public struct ResourceConflictException: AWSErrorShape {
+    public struct ResourceConflictException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1608,7 +1608,7 @@ extension LambdaCore {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1878,7 +1878,7 @@ extension LambdaCore {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1892,7 +1892,7 @@ extension LambdaCore {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1906,7 +1906,7 @@ extension LambdaCore {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The reason for the throttling.
         public let reason: ThrottleReason?
         /// The number of seconds to wait before retrying the request.

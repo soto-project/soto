@@ -423,7 +423,7 @@ extension Grafana {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that is associated with the error.
         public let resourceId: String
         /// The type of the resource that is associated with the error.
@@ -1080,7 +1080,7 @@ extension Grafana {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// How long to wait before you retry this operation.
         public let retryAfterSeconds: Int?
 
@@ -1440,7 +1440,7 @@ extension Grafana {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that is associated with the error.
         public let resourceId: String
         /// The type of the resource that is associated with the error.
@@ -1623,7 +1623,7 @@ extension Grafana {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String
         /// The ID of the resource that is associated with the error.
@@ -1686,7 +1686,7 @@ extension Grafana {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The value of a parameter in the request caused an error.
@@ -2076,7 +2076,7 @@ extension Grafana {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that might be associated with the error.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that the operation failed.

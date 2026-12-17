@@ -1649,7 +1649,7 @@ extension WellArchitected {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let resourceId: String?
         public let resourceType: String?
 
@@ -7796,7 +7796,7 @@ extension WellArchitected {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resourceId: String?
         public let resourceType: String?
 
@@ -8202,7 +8202,7 @@ extension WellArchitected {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let quotaCode: String?
         public let resourceId: String?
         public let resourceType: String?
@@ -8488,7 +8488,7 @@ extension WellArchitected {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let quotaCode: String?
         public let serviceCode: String?
 
@@ -9891,7 +9891,7 @@ extension WellArchitected {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fields: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason?
 

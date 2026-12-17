@@ -3779,7 +3779,7 @@ extension StorageGateway {
         }
     }
 
-    public struct InternalServerError: AWSErrorShape {
+    public struct InternalServerError: AWSDecodableShape {
         /// A StorageGatewayError that provides more information about the cause of the error.
         public let error: StorageGatewayError?
 
@@ -3793,7 +3793,7 @@ extension StorageGateway {
         }
     }
 
-    public struct InvalidGatewayRequestException: AWSErrorShape {
+    public struct InvalidGatewayRequestException: AWSDecodableShape {
         /// A StorageGatewayError that provides more detail about the cause of the error.
         public let error: StorageGatewayError?
 
@@ -5085,7 +5085,7 @@ extension StorageGateway {
         }
     }
 
-    public struct ServiceUnavailableError: AWSErrorShape {
+    public struct ServiceUnavailableError: AWSDecodableShape {
         /// A StorageGatewayError that provides more information about the cause of the error.
         public let error: StorageGatewayError?
 

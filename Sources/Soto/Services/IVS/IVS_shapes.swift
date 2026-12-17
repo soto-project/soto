@@ -191,7 +191,7 @@ extension IVS {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -703,7 +703,7 @@ extension IVS {
         }
     }
 
-    public struct ChannelNotBroadcasting: AWSErrorShape {
+    public struct ChannelNotBroadcasting: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -805,7 +805,7 @@ extension IVS {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -1921,7 +1921,7 @@ extension IVS {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2479,7 +2479,7 @@ extension IVS {
         }
     }
 
-    public struct PendingVerification: AWSErrorShape {
+    public struct PendingVerification: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2777,7 +2777,7 @@ extension IVS {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2841,7 +2841,7 @@ extension IVS {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -2885,7 +2885,7 @@ extension IVS {
         }
     }
 
-    public struct ServiceUnavailable: AWSErrorShape {
+    public struct ServiceUnavailable: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -3245,7 +3245,7 @@ extension IVS {
         }
     }
 
-    public struct StreamUnavailable: AWSErrorShape {
+    public struct StreamUnavailable: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -3331,7 +3331,7 @@ extension IVS {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?
@@ -3705,7 +3705,7 @@ extension IVS {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let accessControlAllowOrigin: String?
         public let accessControlExposeHeaders: String?
         public let cacheControl: String?

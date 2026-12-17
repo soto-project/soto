@@ -1196,7 +1196,7 @@ extension WorkDocs {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct DeactivatingLastSystemUserException: AWSErrorShape {
+    public struct DeactivatingLastSystemUserException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2317,7 +2317,7 @@ extension WorkDocs {
         }
     }
 
-    public struct EntityNotExistsException: AWSErrorShape {
+    public struct EntityNotExistsException: AWSDecodableShape {
         /// The IDs of the non-existent resources.
         public let entityIds: [String]?
 
@@ -3511,7 +3511,7 @@ extension WorkDocs {
         }
     }
 
-    public struct UnauthorizedOperationException: AWSErrorShape {
+    public struct UnauthorizedOperationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

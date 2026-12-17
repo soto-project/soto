@@ -2932,7 +2932,7 @@ extension EMRServerless {
 /// Error enum for EMRServerless
 public struct EMRServerlessErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request could not be processed because of conflict in the current state of the resource.
         case conflictException = "ConflictException"
         /// Request processing failed because of an error or failure with the service.

@@ -1337,7 +1337,7 @@ extension LicenseManagerUserSubscriptions {
 /// Error enum for LicenseManagerUserSubscriptions
 public struct LicenseManagerUserSubscriptionsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request couldn't be completed because it conflicted with the current state of the resource.

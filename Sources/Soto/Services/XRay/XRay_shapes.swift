@@ -2298,7 +2298,7 @@ extension XRay {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -3178,7 +3178,7 @@ extension XRay {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable

@@ -22283,7 +22283,7 @@ extension Connect {
         }
     }
 
-    public struct InvalidContactFlowException: AWSErrorShape {
+    public struct InvalidContactFlowException: AWSDecodableShape {
         /// The problems with the flow. Please fix before trying again.
         public let problems: [ProblemDetail]?
 
@@ -22297,7 +22297,7 @@ extension Connect {
         }
     }
 
-    public struct InvalidContactFlowModuleException: AWSErrorShape {
+    public struct InvalidContactFlowModuleException: AWSDecodableShape {
         public let problems: [ProblemDetail]?
 
         @inlinable
@@ -22310,7 +22310,7 @@ extension Connect {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let reason: InvalidRequestExceptionReason?
 
         @inlinable
@@ -22323,7 +22323,7 @@ extension Connect {
         }
     }
 
-    public struct InvalidTestCaseException: AWSErrorShape {
+    public struct InvalidTestCaseException: AWSDecodableShape {
         /// The problems with the test. Please fix before trying again.
         public let problems: [ProblemDetail]?
 
@@ -29071,7 +29071,7 @@ extension Connect {
         }
     }
 
-    public struct PropertyValidationException: AWSErrorShape {
+    public struct PropertyValidationException: AWSDecodableShape {
         public let propertyList: [PropertyValidationExceptionProperty]?
 
         @inlinable
@@ -30458,7 +30458,7 @@ extension Connect {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         /// The identifier for the resource.
         public let resourceId: String?
         /// The type of resource.
@@ -33992,7 +33992,7 @@ extension Connect {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let reason: ServiceQuotaExceededExceptionReason?
 
         @inlinable

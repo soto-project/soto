@@ -221,7 +221,7 @@ extension Neptunedata {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -243,7 +243,7 @@ extension Neptunedata {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -265,7 +265,7 @@ extension Neptunedata {
         }
     }
 
-    public struct BulkLoadIdNotFoundException: AWSErrorShape {
+    public struct BulkLoadIdNotFoundException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -551,7 +551,7 @@ extension Neptunedata {
         }
     }
 
-    public struct CancelledByMaintenanceException: AWSErrorShape {
+    public struct CancelledByMaintenanceException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -573,7 +573,7 @@ extension Neptunedata {
         }
     }
 
-    public struct CancelledByUserException: AWSErrorShape {
+    public struct CancelledByUserException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -595,7 +595,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ClientTimeoutException: AWSErrorShape {
+    public struct ClientTimeoutException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -617,7 +617,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ConcurrentModificationException: AWSErrorShape {
+    public struct ConcurrentModificationException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -639,7 +639,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ConstraintViolationException: AWSErrorShape {
+    public struct ConstraintViolationException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -1159,7 +1159,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ExpiredStreamException: AWSErrorShape {
+    public struct ExpiredStreamException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -1181,7 +1181,7 @@ extension Neptunedata {
         }
     }
 
-    public struct FailureByQueryException: AWSErrorShape {
+    public struct FailureByQueryException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2014,7 +2014,7 @@ extension Neptunedata {
         }
     }
 
-    public struct IllegalArgumentException: AWSErrorShape {
+    public struct IllegalArgumentException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2036,7 +2036,7 @@ extension Neptunedata {
         }
     }
 
-    public struct InternalFailureException: AWSErrorShape {
+    public struct InternalFailureException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2058,7 +2058,7 @@ extension Neptunedata {
         }
     }
 
-    public struct InvalidArgumentException: AWSErrorShape {
+    public struct InvalidArgumentException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2080,7 +2080,7 @@ extension Neptunedata {
         }
     }
 
-    public struct InvalidNumericDataException: AWSErrorShape {
+    public struct InvalidNumericDataException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2102,7 +2102,7 @@ extension Neptunedata {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2422,7 +2422,7 @@ extension Neptunedata {
         }
     }
 
-    public struct LoadUrlAccessDeniedException: AWSErrorShape {
+    public struct LoadUrlAccessDeniedException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2458,7 +2458,7 @@ extension Neptunedata {
         }
     }
 
-    public struct MLResourceNotFoundException: AWSErrorShape {
+    public struct MLResourceNotFoundException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2480,7 +2480,7 @@ extension Neptunedata {
         }
     }
 
-    public struct MalformedQueryException: AWSErrorShape {
+    public struct MalformedQueryException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2566,7 +2566,7 @@ extension Neptunedata {
         }
     }
 
-    public struct MemoryLimitExceededException: AWSErrorShape {
+    public struct MemoryLimitExceededException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2588,7 +2588,7 @@ extension Neptunedata {
         }
     }
 
-    public struct MethodNotAllowedException: AWSErrorShape {
+    public struct MethodNotAllowedException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2610,7 +2610,7 @@ extension Neptunedata {
         }
     }
 
-    public struct MissingParameterException: AWSErrorShape {
+    public struct MissingParameterException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2706,7 +2706,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ParsingException: AWSErrorShape {
+    public struct ParsingException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2728,7 +2728,7 @@ extension Neptunedata {
         }
     }
 
-    public struct PreconditionsFailedException: AWSErrorShape {
+    public struct PreconditionsFailedException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -2990,7 +2990,7 @@ extension Neptunedata {
         }
     }
 
-    public struct QueryLimitExceededException: AWSErrorShape {
+    public struct QueryLimitExceededException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3012,7 +3012,7 @@ extension Neptunedata {
         }
     }
 
-    public struct QueryLimitException: AWSErrorShape {
+    public struct QueryLimitException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3034,7 +3034,7 @@ extension Neptunedata {
         }
     }
 
-    public struct QueryTooLargeException: AWSErrorShape {
+    public struct QueryTooLargeException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3116,7 +3116,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ReadOnlyViolationException: AWSErrorShape {
+    public struct ReadOnlyViolationException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3152,7 +3152,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3174,7 +3174,7 @@ extension Neptunedata {
         }
     }
 
-    public struct S3Exception: AWSErrorShape {
+    public struct S3Exception: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3196,7 +3196,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ServerShutdownException: AWSErrorShape {
+    public struct ServerShutdownException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3726,7 +3726,7 @@ extension Neptunedata {
         }
     }
 
-    public struct StatisticsNotAvailableException: AWSErrorShape {
+    public struct StatisticsNotAvailableException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3788,7 +3788,7 @@ extension Neptunedata {
         }
     }
 
-    public struct StreamRecordsNotFoundException: AWSErrorShape {
+    public struct StreamRecordsNotFoundException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3828,7 +3828,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3850,7 +3850,7 @@ extension Neptunedata {
         }
     }
 
-    public struct TimeLimitExceededException: AWSErrorShape {
+    public struct TimeLimitExceededException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3872,7 +3872,7 @@ extension Neptunedata {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3912,7 +3912,7 @@ extension Neptunedata {
         }
     }
 
-    public struct UnsupportedOperationException: AWSErrorShape {
+    public struct UnsupportedOperationException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.
@@ -3934,7 +3934,7 @@ extension Neptunedata {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The HTTP status code returned with the exception.
         public let code: String
         /// A detailed message describing the problem.

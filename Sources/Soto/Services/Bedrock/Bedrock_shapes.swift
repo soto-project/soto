@@ -15010,7 +15010,7 @@ extension Bedrock {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource with too many tags.
         public let resourceName: String?
 

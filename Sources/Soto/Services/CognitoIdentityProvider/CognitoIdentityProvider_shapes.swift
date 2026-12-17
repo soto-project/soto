@@ -6945,7 +6945,7 @@ extension CognitoIdentityProvider {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// The reason code of the exception.
         public let reasonCode: String?
 

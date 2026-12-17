@@ -10664,7 +10664,7 @@ extension OpenSearch {
         }
     }
 
-    public struct SlotNotAvailableException: AWSErrorShape {
+    public struct SlotNotAvailableException: AWSDecodableShape {
         /// Alternate time slots during which OpenSearch Service has available capacity to schedule a domain action.
         public let slotSuggestions: [Int64]?
 

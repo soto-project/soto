@@ -4677,7 +4677,7 @@ extension RTBFabric {
 /// Error enum for RTBFabric
 public struct RTBFabricErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request could not be completed because you do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request could not be completed because of a conflict in the current state of the resource.

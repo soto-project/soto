@@ -1950,7 +1950,7 @@ extension GroundStation {
         }
     }
 
-    public struct DependencyException: AWSErrorShape {
+    public struct DependencyException: AWSDecodableShape {
         /// Name of the parameter that caused the exception.
         public let parameterName: String?
 
@@ -3170,7 +3170,7 @@ extension GroundStation {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// Name of the invalid parameter.
         public let parameterName: String?
 
@@ -4084,7 +4084,7 @@ extension GroundStation {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         /// Name of the parameter that exceeded the resource limit.
         public let parameterName: String?
 
@@ -4239,7 +4239,7 @@ extension GroundStation {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Parameter name that caused the exception
         public let parameterName: String?
 

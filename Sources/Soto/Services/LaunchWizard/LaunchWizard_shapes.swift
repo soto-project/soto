@@ -1298,7 +1298,7 @@ extension LaunchWizard {
 /// Error enum for LaunchWizard
 public struct LaunchWizardErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An internal error has occurred. Retry your request, but if the problem persists, contact us with details by posting a question on re:Post.
         case internalServerException = "InternalServerException"
         /// You have exceeded an Launch Wizard resource limit. For example, you might have too many deployments in progress.

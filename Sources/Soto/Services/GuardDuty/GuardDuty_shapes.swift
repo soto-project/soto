@@ -1607,7 +1607,7 @@ extension GuardDuty {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -2524,7 +2524,7 @@ extension GuardDuty {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -2873,7 +2873,7 @@ extension GuardDuty {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -8322,7 +8322,7 @@ extension GuardDuty {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -13277,7 +13277,7 @@ extension GuardDuty {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 

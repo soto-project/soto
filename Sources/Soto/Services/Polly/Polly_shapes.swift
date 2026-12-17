@@ -463,7 +463,7 @@ extension Polly {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that the request conflicts with.
         public let resourceId: String
         /// The type of the resource that the request conflicts with.
@@ -1101,7 +1101,7 @@ extension Polly {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that wasn't found.
         public let resourceId: String
         /// The type of the resource that wasn't found.
@@ -1123,7 +1123,7 @@ extension Polly {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code identifying the specific quota.
         public let quotaCode: QuotaCode
         /// The service code identifying the originating service.
@@ -1514,7 +1514,7 @@ extension Polly {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// A list of reasons explaining why the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 
@@ -1579,7 +1579,7 @@ extension Polly {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that caused the validation error.
         public let fields: [ValidationExceptionField]?
         /// The reason the request failed validation. If Amazon Polly can't use the Amazon Web Services KMS key that you specified in CreateVoice, fields names CustomerManagedEncryption.KmsKeyArn and the reason is one of the following:  kmsKeyNotFound  No key with the specified ARN exists.  kmsKeyUnusable  The key is disabled, scheduled for deletion, or missing its key material, or it isn't a symmetric encryption key.

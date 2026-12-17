@@ -2712,7 +2712,7 @@ extension PaymentCryptographyData {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resource that is missing.
         public let resourceId: String?
 
@@ -3127,7 +3127,7 @@ extension PaymentCryptographyData {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The request was denied due to an invalid request error.
         public let fieldList: [ValidationExceptionField]?
 
@@ -3159,7 +3159,7 @@ extension PaymentCryptographyData {
         }
     }
 
-    public struct VerificationFailedException: AWSErrorShape {
+    public struct VerificationFailedException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: VerificationFailedReason
 

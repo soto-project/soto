@@ -479,7 +479,7 @@ extension CloudFrontKeyValueStore {
 /// Error enum for CloudFrontKeyValueStore
 public struct CloudFrontKeyValueStoreErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access denied.
         case accessDeniedException = "AccessDeniedException"
         /// Resource is not in expected state.

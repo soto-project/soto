@@ -505,7 +505,7 @@ extension PartnerCentralChannel {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the access denial.
         public let reason: String?
 
@@ -884,7 +884,7 @@ extension PartnerCentralChannel {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String
         /// The type of the resource that caused the conflict.
@@ -2402,7 +2402,7 @@ extension PartnerCentralChannel {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that was not found.
@@ -2511,7 +2511,7 @@ extension PartnerCentralChannel {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code identifying the specific quota that would be exceeded.
         public let quotaCode: String
         /// The identifier of the resource that would exceed the quota.
@@ -2697,7 +2697,7 @@ extension PartnerCentralChannel {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code associated with the throttling error.
         public let quotaCode: String?
         /// The service code associated with the throttling error.
@@ -2922,7 +2922,7 @@ extension PartnerCentralChannel {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation failure.

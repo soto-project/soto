@@ -6602,7 +6602,7 @@ extension AutoScaling {
 /// Error enum for AutoScaling
 public struct AutoScalingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request failed because an active instance refresh or rollback for the specified Auto Scaling group was not found.
         case activeInstanceRefreshNotFoundFault = "ActiveInstanceRefreshNotFound"
         /// You already have an Auto Scaling group or launch configuration with this name.

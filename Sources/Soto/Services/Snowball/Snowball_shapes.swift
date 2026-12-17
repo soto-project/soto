@@ -504,7 +504,7 @@ extension Snowball {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// You get this resource when you call CreateReturnShippingLabel more than once when other requests are not completed. .
         public let conflictResource: String?
 
@@ -1341,7 +1341,7 @@ extension Snowball {
         }
     }
 
-    public struct InvalidResourceException: AWSErrorShape {
+    public struct InvalidResourceException: AWSDecodableShape {
         /// The provided resource value is invalid.
         public let resourceType: String?
 

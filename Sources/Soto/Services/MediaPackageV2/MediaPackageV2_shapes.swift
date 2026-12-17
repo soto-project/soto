@@ -751,7 +751,7 @@ extension MediaPackageV2 {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The type of ConflictException.
         public let conflictExceptionType: ConflictExceptionType?
 
@@ -3771,7 +3771,7 @@ extension MediaPackageV2 {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The specified resource type wasn't found.
         public let resourceTypeNotFound: ResourceTypeNotFound?
 
@@ -4436,7 +4436,7 @@ extension MediaPackageV2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The type of ValidationException.
         public let validationExceptionType: ValidationExceptionType?
 

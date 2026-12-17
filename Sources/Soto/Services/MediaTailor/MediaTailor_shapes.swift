@@ -5589,7 +5589,7 @@ extension MediaTailor {
 /// Error enum for MediaTailor
 public struct MediaTailorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// A request contains unexpected data.
         case badRequestException = "BadRequestException"
     }

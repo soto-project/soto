@@ -2256,7 +2256,7 @@ extension DevOpsAgent {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// A machine-readable reason code that explains why the request conflicted with the current state of the resource. For example, CHAT_ARCHIVED indicates that the request acted on a chat that is archived. This field is absent when no specific reason applies.
         public let reason: ConflictExceptionReason?
 
@@ -4338,7 +4338,7 @@ extension DevOpsAgent {
         }
     }
 
-    public struct IdentityCenterServiceException: AWSErrorShape {
+    public struct IdentityCenterServiceException: AWSDecodableShape {
         /// The Idc error code
         public let underlyingErrorCode: String?
 
@@ -9091,7 +9091,7 @@ extension DevOpsAgent {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of specific failures encountered while validating the input. A member can appear in this list more than once if it failed to satisfy multiple constraints.
         public let fieldList: [ValidationExceptionField]?
 

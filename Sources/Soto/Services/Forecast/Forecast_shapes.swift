@@ -5276,7 +5276,7 @@ extension Forecast {
 /// Error enum for Forecast
 public struct ForecastErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// We can't process the request because it includes an invalid value or a value that exceeds the valid range.
         case invalidInputException = "InvalidInputException"
         /// The token is not valid. Tokens expire after 24 hours.

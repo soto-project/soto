@@ -5542,7 +5542,7 @@ extension CleanRoomsML {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The name of the service quota limit that was exceeded
         public let quotaName: String?
         /// The current limit on the service quota that was exceeded

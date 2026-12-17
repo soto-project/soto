@@ -4996,7 +4996,7 @@ extension AgentRegistryControl {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of input fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the request failed validation.

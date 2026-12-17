@@ -50,7 +50,7 @@ extension SSOOIDC {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// Single error code. For this exception the value will be access_denied.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -72,7 +72,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct AuthorizationPendingException: AWSErrorShape {
+    public struct AuthorizationPendingException: AWSDecodableShape {
         /// Single error code. For this exception the value will be authorization_pending.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -276,7 +276,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct ExpiredTokenException: AWSErrorShape {
+    public struct ExpiredTokenException: AWSDecodableShape {
         /// Single error code. For this exception the value will be expired_token.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -294,7 +294,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Single error code. For this exception the value will be server_error.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -312,7 +312,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidClientException: AWSErrorShape {
+    public struct InvalidClientException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_client.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -330,7 +330,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidClientMetadataException: AWSErrorShape {
+    public struct InvalidClientMetadataException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_client_metadata.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -348,7 +348,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidGrantException: AWSErrorShape {
+    public struct InvalidGrantException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_grant.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -366,7 +366,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidRedirectUriException: AWSErrorShape {
+    public struct InvalidRedirectUriException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_redirect_uri.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -384,7 +384,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_request.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -406,7 +406,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidRequestRegionException: AWSErrorShape {
+    public struct InvalidRequestRegionException: AWSDecodableShape {
         /// Indicates the IAM Identity Center endpoint which the requester may call with this token.
         public let endpoint: String?
         /// Single error code. For this exception the value will be invalid_request.
@@ -432,7 +432,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct InvalidScopeException: AWSErrorShape {
+    public struct InvalidScopeException: AWSDecodableShape {
         /// Single error code. For this exception the value will be invalid_scope.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -522,7 +522,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct SlowDownException: AWSErrorShape {
+    public struct SlowDownException: AWSDecodableShape {
         /// Single error code. For this exception the value will be slow_down.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -596,7 +596,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct UnauthorizedClientException: AWSErrorShape {
+    public struct UnauthorizedClientException: AWSDecodableShape {
         /// Single error code. For this exception the value will be unauthorized_client.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.
@@ -614,7 +614,7 @@ extension SSOOIDC {
         }
     }
 
-    public struct UnsupportedGrantTypeException: AWSErrorShape {
+    public struct UnsupportedGrantTypeException: AWSDecodableShape {
         /// Single error code. For this exception the value will be unsupported_grant_type.
         public let error: String?
         /// Human-readable text providing additional information, used to assist the client developer in understanding the error that occurred.

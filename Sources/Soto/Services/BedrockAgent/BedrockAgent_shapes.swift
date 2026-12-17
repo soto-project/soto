@@ -13457,7 +13457,7 @@ extension BedrockAgent {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of objects containing fields that caused validation errors and their corresponding validation error messages.
         public let fieldList: [ValidationExceptionField]?
 

@@ -3537,7 +3537,7 @@ extension EventBridgeV2 {
 /// Error enum for EventBridgeV2
 public struct EventBridgeV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The caller does not have the permissions required to perform the operation. This error is also returned when the operation cannot use the AWS KMS key for the event bus.
         case accessDeniedException = "AccessDeniedException"
         /// Another change to the resource is already in progress. Retry the request.

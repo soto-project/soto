@@ -1110,7 +1110,7 @@ extension SageMakerTrainingSessionRuntime {
 /// Error enum for SageMakerTrainingSessionRuntime
 public struct SageMakerTrainingSessionRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The training session is in a state that cannot accept new operations. The session must be in Running or Blocked state to accept requests.
         case conflictException = "ConflictException"
         /// An internal service error occurred. Retry the request using exponential backoff.

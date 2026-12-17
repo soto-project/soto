@@ -6164,7 +6164,7 @@ extension Resiliencehubv2 {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that was not found.
@@ -8417,7 +8417,7 @@ extension Resiliencehubv2 {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -9049,7 +9049,7 @@ extension Resiliencehubv2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation failure.

@@ -1877,7 +1877,7 @@ extension BCMPricingCalculator {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The identifier of the resource that is in a conflicting state.
         public let resourceId: String
         ///  The type of the resource that is in a conflicting state.
@@ -2856,7 +2856,7 @@ extension BCMPricingCalculator {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         ///  An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
         public let retryAfterSeconds: Int?
 
@@ -3588,7 +3588,7 @@ extension BCMPricingCalculator {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The identifier of the resource that wasn't found.
         public let resourceId: String
         ///  The type of the resource that wasn't found.
@@ -3606,7 +3606,7 @@ extension BCMPricingCalculator {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The quota code that was exceeded.
         public let quotaCode: String?
         ///  The identifier of the resource that exceeded quota.
@@ -3668,7 +3668,7 @@ extension BCMPricingCalculator {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code that exceeded the throttling limit.
         public let quotaCode: String?
         /// The service code that exceeded the throttling limit. Retry your request, but if the problem persists, contact Amazon Web Services support.
@@ -4093,7 +4093,7 @@ extension BCMPricingCalculator {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  The list of fields that are invalid.
         public let fieldList: [ValidationExceptionField]?
         ///  The reason for the validation exception.

@@ -1086,7 +1086,7 @@ extension Lambda {
         }
     }
 
-    public struct AliasLimitExceededException: AWSErrorShape {
+    public struct AliasLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1281,7 +1281,7 @@ extension Lambda {
         }
     }
 
-    public struct CallbackTimeoutException: AWSErrorShape {
+    public struct CallbackTimeoutException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1362,7 +1362,7 @@ extension Lambda {
         }
     }
 
-    public struct CapacityProviderLimitExceededException: AWSErrorShape {
+    public struct CapacityProviderLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1722,7 +1722,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserDeletedException: AWSErrorShape {
+    public struct CodeArtifactUserDeletedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1736,7 +1736,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserFailedException: AWSErrorShape {
+    public struct CodeArtifactUserFailedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1750,7 +1750,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeArtifactUserPendingException: AWSErrorShape {
+    public struct CodeArtifactUserPendingException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1798,7 +1798,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeSigningConfigNotFoundException: AWSErrorShape {
+    public struct CodeSigningConfigNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -1825,7 +1825,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeStorageExceededException: AWSErrorShape {
+    public struct CodeStorageExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1839,7 +1839,7 @@ extension Lambda {
         }
     }
 
-    public struct CodeVerificationFailedException: AWSErrorShape {
+    public struct CodeVerificationFailedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3266,7 +3266,7 @@ extension Lambda {
         }
     }
 
-    public struct DurableExecutionAlreadyStartedException: AWSErrorShape {
+    public struct DurableExecutionAlreadyStartedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -3280,7 +3280,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2AccessDeniedException: AWSErrorShape {
+    public struct EC2AccessDeniedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3293,7 +3293,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2ThrottledException: AWSErrorShape {
+    public struct EC2ThrottledException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3306,7 +3306,7 @@ extension Lambda {
         }
     }
 
-    public struct EC2UnexpectedException: AWSErrorShape {
+    public struct EC2UnexpectedException: AWSDecodableShape {
         public let ec2ErrorCode: String?
         public let type: String?
 
@@ -3322,7 +3322,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSIOException: AWSErrorShape {
+    public struct EFSIOException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3335,7 +3335,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountConnectivityException: AWSErrorShape {
+    public struct EFSMountConnectivityException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3348,7 +3348,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountFailureException: AWSErrorShape {
+    public struct EFSMountFailureException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3361,7 +3361,7 @@ extension Lambda {
         }
     }
 
-    public struct EFSMountTimeoutException: AWSErrorShape {
+    public struct EFSMountTimeoutException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3374,7 +3374,7 @@ extension Lambda {
         }
     }
 
-    public struct ENILimitReachedException: AWSErrorShape {
+    public struct ENILimitReachedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -3387,7 +3387,7 @@ extension Lambda {
         }
     }
 
-    public struct ENINotReadyException: AWSErrorShape {
+    public struct ENINotReadyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -4577,7 +4577,7 @@ extension Lambda {
         }
     }
 
-    public struct FunctionVersionsPerCapacityProviderLimitExceededException: AWSErrorShape {
+    public struct FunctionVersionsPerCapacityProviderLimitExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -5847,7 +5847,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidCodeSignatureException: AWSErrorShape {
+    public struct InvalidCodeSignatureException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5860,7 +5860,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -5874,7 +5874,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidRequestContentException: AWSErrorShape {
+    public struct InvalidRequestContentException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -5888,7 +5888,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidRuntimeException: AWSErrorShape {
+    public struct InvalidRuntimeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5901,7 +5901,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidSecurityGroupIDException: AWSErrorShape {
+    public struct InvalidSecurityGroupIDException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5914,7 +5914,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidSubnetIDException: AWSErrorShape {
+    public struct InvalidSubnetIDException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -5927,7 +5927,7 @@ extension Lambda {
         }
     }
 
-    public struct InvalidZipFileException: AWSErrorShape {
+    public struct InvalidZipFileException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -6237,7 +6237,7 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct KMSAccessDeniedException: AWSErrorShape {
+    public struct KMSAccessDeniedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -6250,7 +6250,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSDisabledException: AWSErrorShape {
+    public struct KMSDisabledException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -6263,7 +6263,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSInvalidStateException: AWSErrorShape {
+    public struct KMSInvalidStateException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -6276,7 +6276,7 @@ extension Lambda {
         }
     }
 
-    public struct KMSNotFoundException: AWSErrorShape {
+    public struct KMSNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7415,7 +7415,7 @@ extension Lambda {
         }
     }
 
-    public struct ModeNotSupportedException: AWSErrorShape {
+    public struct ModeNotSupportedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7429,7 +7429,7 @@ extension Lambda {
         }
     }
 
-    public struct NoPublishedVersionException: AWSErrorShape {
+    public struct NoPublishedVersionException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7695,7 +7695,7 @@ extension Lambda {
         public init() {}
     }
 
-    public struct PolicyLengthExceededException: AWSErrorShape {
+    public struct PolicyLengthExceededException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7708,7 +7708,7 @@ extension Lambda {
         }
     }
 
-    public struct PreconditionFailedException: AWSErrorShape {
+    public struct PreconditionFailedException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -7788,7 +7788,7 @@ extension Lambda {
         }
     }
 
-    public struct ProvisionedConcurrencyConfigNotFoundException: AWSErrorShape {
+    public struct ProvisionedConcurrencyConfigNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -7832,7 +7832,7 @@ extension Lambda {
         }
     }
 
-    public struct PublicPolicyException: AWSErrorShape {
+    public struct PublicPolicyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8420,7 +8420,7 @@ extension Lambda {
         }
     }
 
-    public struct RecursiveInvocationException: AWSErrorShape {
+    public struct RecursiveInvocationException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8515,7 +8515,7 @@ extension Lambda {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct RequestTooLargeException: AWSErrorShape {
+    public struct RequestTooLargeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8550,7 +8550,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceConflictException: AWSErrorShape {
+    public struct ResourceConflictException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8564,7 +8564,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8577,7 +8577,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8590,7 +8590,7 @@ extension Lambda {
         }
     }
 
-    public struct ResourceNotReadyException: AWSErrorShape {
+    public struct ResourceNotReadyException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8665,7 +8665,7 @@ extension Lambda {
         }
     }
 
-    public struct RuntimeAliasDeletedException: AWSErrorShape {
+    public struct RuntimeAliasDeletedException: AWSDecodableShape {
         /// Indicates the exception type for a deleted runtime alias.
         public let type: String?
 
@@ -8697,7 +8697,7 @@ extension Lambda {
         }
     }
 
-    public struct RuntimeVersionDeletedException: AWSErrorShape {
+    public struct RuntimeVersionDeletedException: AWSDecodableShape {
         /// Indicates the exception type for a deleted runtime version.
         public let type: String?
 
@@ -8743,7 +8743,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountConnectivityException: AWSErrorShape {
+    public struct S3FilesMountConnectivityException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8757,7 +8757,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountFailureException: AWSErrorShape {
+    public struct S3FilesMountFailureException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8771,7 +8771,7 @@ extension Lambda {
         }
     }
 
-    public struct S3FilesMountTimeoutException: AWSErrorShape {
+    public struct S3FilesMountTimeoutException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -8949,7 +8949,7 @@ extension Lambda {
         public init() {}
     }
 
-    public struct SerializedRequestEntityTooLargeException: AWSErrorShape {
+    public struct SerializedRequestEntityTooLargeException: AWSDecodableShape {
         /// The error type.
         public let type: String?
 
@@ -8963,7 +8963,7 @@ extension Lambda {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -8976,7 +8976,7 @@ extension Lambda {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -9004,7 +9004,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartException: AWSErrorShape {
+    public struct SnapStartException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -9017,7 +9017,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartNotReadyException: AWSErrorShape {
+    public struct SnapStartNotReadyException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -9030,7 +9030,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartRegenerationFailureException: AWSErrorShape {
+    public struct SnapStartRegenerationFailureException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -9062,7 +9062,7 @@ extension Lambda {
         }
     }
 
-    public struct SnapStartTimeoutException: AWSErrorShape {
+    public struct SnapStartTimeoutException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -9225,7 +9225,7 @@ extension Lambda {
         }
     }
 
-    public struct SubnetIPAddressLimitReachedException: AWSErrorShape {
+    public struct SubnetIPAddressLimitReachedException: AWSDecodableShape {
         public let type: String?
 
         @inlinable
@@ -9330,7 +9330,7 @@ extension Lambda {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let reason: ThrottleReason?
         /// The number of seconds the caller should wait before retrying.
         public let retryAfterSeconds: String?
@@ -9399,7 +9399,7 @@ extension Lambda {
         }
     }
 
-    public struct UnsupportedMediaTypeException: AWSErrorShape {
+    public struct UnsupportedMediaTypeException: AWSDecodableShape {
         public let type: String?
 
         @inlinable

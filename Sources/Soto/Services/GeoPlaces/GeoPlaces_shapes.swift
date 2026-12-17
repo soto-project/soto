@@ -3353,7 +3353,7 @@ extension GeoPlaces {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Test stub for FieldList.
         public let fieldList: [ValidationExceptionField]
         /// Test stub for reason

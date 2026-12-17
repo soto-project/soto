@@ -5589,7 +5589,7 @@ extension CodePipeline {
 /// Error enum for CodePipeline
 public struct CodePipelineErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The action execution was not found.
         case actionExecutionNotFoundException = "ActionExecutionNotFoundException"
         /// The specified action cannot be found.

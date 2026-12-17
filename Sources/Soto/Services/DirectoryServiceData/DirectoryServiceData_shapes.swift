@@ -193,7 +193,7 @@ extension DirectoryServiceData {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         ///  Reason the request was unauthorized.
         public let reason: AccessDeniedReason?
 
@@ -729,7 +729,7 @@ extension DirectoryServiceData {
         }
     }
 
-    public struct DirectoryUnavailableException: AWSErrorShape {
+    public struct DirectoryUnavailableException: AWSDecodableShape {
         ///  Reason the request failed for the specified directory.
         public let reason: DirectoryUnavailableReason?
 
@@ -1431,7 +1431,7 @@ extension DirectoryServiceData {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         ///  The recommended amount of seconds to retry after a throttling exception.
         public let retryAfterSeconds: Int?
 
@@ -1677,7 +1677,7 @@ extension DirectoryServiceData {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  Reason the request failed validation.
         public let reason: ValidationExceptionReason?
 

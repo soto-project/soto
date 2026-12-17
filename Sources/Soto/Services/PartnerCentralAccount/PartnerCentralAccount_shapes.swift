@@ -968,7 +968,7 @@ extension PartnerCentralAccount {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The specific reason for the access denial.
         public let reason: AccessDeniedExceptionReason
 
@@ -2072,7 +2072,7 @@ extension PartnerCentralAccount {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The specific reason for the conflict.
         public let reason: ConflictExceptionReason
 
@@ -5497,7 +5497,7 @@ extension PartnerCentralAccount {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The specific reason why the resource was not found.
         public let reason: ResourceNotFoundExceptionReason
 
@@ -5560,7 +5560,7 @@ extension PartnerCentralAccount {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The specific reason for the service quota being exceeded.
         public let reason: ServiceQuotaExceededExceptionReason
 
@@ -6181,7 +6181,7 @@ extension PartnerCentralAccount {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code associated with the throttling error.
         public let quotaCode: String?
         /// The service code associated with the throttling error.
@@ -6590,7 +6590,7 @@ extension PartnerCentralAccount {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of detailed validation errors that occurred during request processing.
         public let errorDetails: [ValidationError]?
         /// The reason for the validation failure.

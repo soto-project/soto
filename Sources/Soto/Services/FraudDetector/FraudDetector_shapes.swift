@@ -5397,7 +5397,7 @@ extension FraudDetector {
 /// Error enum for FraudDetector
 public struct FraudDetectorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An exception indicating Amazon Fraud Detector does not have the needed permissions. This can occur if you submit a request, such as PutExternalModel, that specifies a role that is not in your account.
         case accessDeniedException = "AccessDeniedException"
         /// An exception indicating there was a conflict during a delete operation.

@@ -694,7 +694,7 @@ extension Amp {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String
         /// Type of the resource affected.
@@ -2021,7 +2021,7 @@ extension Amp {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -2827,7 +2827,7 @@ extension Amp {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String
         /// Type of the resource affected.
@@ -3136,7 +3136,7 @@ extension Amp {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service quotas code of the originating quota.
         public let quotaCode: String
         /// Identifier of the resource affected.
@@ -3201,7 +3201,7 @@ extension Amp {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Service quotas code for the originating quota.
         public let quotaCode: String?
         /// Advice to clients on when the call can be safely retried.
@@ -3628,7 +3628,7 @@ extension Amp {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field that caused the error, if applicable.
         public let fieldList: [ValidationExceptionField]?
         /// Reason the request failed validation.

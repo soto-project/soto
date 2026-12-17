@@ -11033,7 +11033,7 @@ extension Omics {
 /// Error enum for Omics
 public struct OmicsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request cannot be applied to the target resource in its current state.

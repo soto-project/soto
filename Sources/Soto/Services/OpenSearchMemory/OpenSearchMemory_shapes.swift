@@ -349,7 +349,7 @@ extension OpenSearchMemory {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that caused the conflict.
         public let resourceId: String?
         /// The type of the resource that caused the conflict.
@@ -1607,7 +1607,7 @@ extension OpenSearchMemory {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that wasn't found.
         public let resourceId: String?
         /// The type of the resource that wasn't found.
@@ -1789,7 +1789,7 @@ extension OpenSearchMemory {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The Service Quotas code of the quota that the request would exceed. Not currently returned.
         public let quotaCode: String?
         /// The Service Quotas code of the service. Not currently returned.
@@ -1960,7 +1960,7 @@ extension OpenSearchMemory {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before you retry the request.
         public let retryAfterSeconds: Int?
 
@@ -2187,7 +2187,7 @@ extension OpenSearchMemory {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation, if any.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that the request failed validation.

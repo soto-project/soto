@@ -3698,7 +3698,7 @@ extension ElementalInference {
 /// Error enum for ElementalInference
 public struct ElementalInferenceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request could not be completed due to a conflict.

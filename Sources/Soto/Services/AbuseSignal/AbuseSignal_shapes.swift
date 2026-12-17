@@ -164,7 +164,7 @@ extension AbuseSignal {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before you retry the request. The service also returns this value in the Retry-After HTTP header.
         public let retryAfterSeconds: Int?
 
@@ -264,7 +264,7 @@ extension AbuseSignal {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
 
@@ -300,7 +300,7 @@ extension AbuseSignal {
         }
     }
 
-    public struct SubmissionRequirementException: AWSErrorShape {
+    public struct SubmissionRequirementException: AWSDecodableShape {
         /// A list of the specific submission requirements that the report did not meet.
         public let unmetRequirements: [SubmissionRequirement]?
 
@@ -314,7 +314,7 @@ extension AbuseSignal {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code for the service quota that was exceeded.
         public let quotaCode: String?
         /// The number of seconds to wait before you retry the request. The service also returns this value in the Retry-After HTTP header.
@@ -343,7 +343,7 @@ extension AbuseSignal {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of the specific input fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
 

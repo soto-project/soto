@@ -260,7 +260,7 @@ extension ConnectScheduling {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier or ARN of the resource that is in conflict.
         public let resourceId: String?
         /// The type of the resource that is in conflict.
@@ -482,7 +482,7 @@ extension ConnectScheduling {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying.
         public let retryAfterSeconds: Int?
 
@@ -595,7 +595,7 @@ extension ConnectScheduling {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier or ARN of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that was not found.
@@ -613,7 +613,7 @@ extension ConnectScheduling {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota that would be exceeded, for use with the Service Quotas API.
         public let quotaCode: String?
         /// The identifier or ARN of the resource whose quota would be exceeded.
@@ -639,7 +639,7 @@ extension ConnectScheduling {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the quota that was throttled, for use with the Service Quotas API.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying.
@@ -686,7 +686,7 @@ extension ConnectScheduling {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The specific input fields that failed validation, when Reason is FIELD_VALIDATION_FAILED.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the input failed validation. Branch on this value rather than on the message wording.

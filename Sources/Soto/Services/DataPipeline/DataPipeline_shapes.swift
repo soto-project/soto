@@ -1268,7 +1268,7 @@ extension DataPipeline {
 /// Error enum for DataPipeline
 public struct DataPipelineErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An internal service error occurred.
         case internalServiceError = "InternalServiceError"
         /// The request was not valid. Verify that your request was properly formatted, that the signature was generated with the correct credentials, and that you haven't exceeded any of the service limits for your account.

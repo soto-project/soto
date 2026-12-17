@@ -216,7 +216,7 @@ extension MarketplaceCommerceAnalytics {
 /// Error enum for MarketplaceCommerceAnalytics
 public struct MarketplaceCommerceAnalyticsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// This exception is thrown when an internal service error occurs.
         case marketplaceCommerceAnalyticsException = "MarketplaceCommerceAnalyticsException"
     }

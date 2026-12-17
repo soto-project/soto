@@ -14922,7 +14922,7 @@ extension LexModelsV2 {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds after which the user can invoke the API again.
         public let retryAfterSeconds: Int?
 

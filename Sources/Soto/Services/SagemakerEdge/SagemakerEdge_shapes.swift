@@ -469,7 +469,7 @@ extension SagemakerEdge {
 /// Error enum for SagemakerEdge
 public struct SagemakerEdgeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An internal failure occurred. Try your request again. If the problem  persists, contact Amazon Web Services customer support.
         case internalServiceException = "InternalServiceException"
     }

@@ -617,7 +617,7 @@ extension DynamoDBStreams {
 /// Error enum for DynamoDBStreams
 public struct DynamoDBStreamsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The shard iterator has expired and can no longer be used to retrieve stream records. A shard iterator expires 15 minutes after it is retrieved using the GetShardIterator action.
         case expiredIteratorException = "ExpiredIteratorException"
         /// An error occurred on the server side.

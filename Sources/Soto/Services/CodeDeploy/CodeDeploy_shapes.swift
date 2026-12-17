@@ -3796,7 +3796,7 @@ extension CodeDeploy {
 /// Error enum for CodeDeploy
 public struct CodeDeployErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The maximum number of alarms for a deployment group (10) was exceeded.
         case alarmsLimitExceededException = "AlarmsLimitExceededException"
         /// An application with the specified name with the user or Amazon Web Services account already exists.

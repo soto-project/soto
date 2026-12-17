@@ -420,7 +420,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the conflicting resource.
         public let resourceId: String
         /// Type of the conflicting resource.
@@ -1213,7 +1213,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Recommended wait time before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -1822,7 +1822,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Identifier of the resource that was not found.
         public let resourceId: String
         /// Type of the resource that was not found.
@@ -1854,7 +1854,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Specific code for the exceeded quota.
         public let quotaCode: String
         /// Identifier of the resource related to the quota.
@@ -2020,7 +2020,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Specific code for the throttling quota.
         public let quotaCode: String?
         /// Recommended wait time before retrying the request.
@@ -2084,7 +2084,7 @@ extension WorkspacesInstances {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// List of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// Specific reason for the validation failure.
@@ -2124,7 +2124,7 @@ extension WorkspacesInstances {
         }
     }
 
-    public struct VolumeModificationRateExceededException: AWSErrorShape {
+    public struct VolumeModificationRateExceededException: AWSDecodableShape {
         /// Specifies the identifier of the volume for which the modification request was rejected.
         public let resourceId: String
         /// Specifies the type of the resource for which the modification request was rejected.

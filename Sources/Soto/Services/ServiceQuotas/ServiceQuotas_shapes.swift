@@ -1557,7 +1557,7 @@ extension ServiceQuotas {
 /// Error enum for ServiceQuotas
 public struct ServiceQuotasErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient permission to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The action you attempted is not allowed unless Service Access with Service Quotas is enabled in your organization.

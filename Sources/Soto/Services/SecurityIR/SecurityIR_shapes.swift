@@ -475,7 +475,7 @@ extension SecurityIR {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the conflicting resource.
         public let resourceId: String
         /// The type of the conflicting resource.
@@ -1208,7 +1208,7 @@ extension SecurityIR {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds after which to retry the request.
         public let retryAfterSeconds: Int?
 
@@ -1767,7 +1767,7 @@ extension SecurityIR {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota.
         public let quotaCode: String
         /// The ID of the requested resource which lead to the service quota exception.
@@ -1855,7 +1855,7 @@ extension SecurityIR {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code of the exception.
         public let quotaCode: String?
         /// The number of seconds after which to retry the request.
@@ -2294,7 +2294,7 @@ extension SecurityIR {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields which lead to the exception.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the exception.

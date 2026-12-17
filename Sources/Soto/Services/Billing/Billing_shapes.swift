@@ -1030,7 +1030,7 @@ extension Billing {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The identifier for the service resource associated with the request.
         public let resourceId: String
         ///  The type of resource associated with the request.
@@ -3067,7 +3067,7 @@ extension Billing {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  Value is a list of resource IDs that were not found.
         public let resourceId: String
         ///  Value is the type of resource that was not found.
@@ -3127,7 +3127,7 @@ extension Billing {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The container for the quotaCode.
         public let quotaCode: String
         ///  The ID of the resource.
@@ -3516,7 +3516,7 @@ extension Billing {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The input fails to satisfy the constraints specified by an Amazon Web Services service.
         public let fieldList: [ValidationExceptionField]?
         /// The input fails to satisfy the constraints specified by an Amazon Web Services service.

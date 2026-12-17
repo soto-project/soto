@@ -1163,7 +1163,7 @@ extension PinpointSMSVoiceV2 {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: AccessDeniedExceptionReason?
 
@@ -1591,7 +1591,7 @@ extension PinpointSMSVoiceV2 {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ConflictExceptionReason?
         /// The unique identifier of the request.
@@ -5505,7 +5505,7 @@ extension PinpointSMSVoiceV2 {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The unique identifier of the request.
         public let requestId: String?
 
@@ -8710,7 +8710,7 @@ extension PinpointSMSVoiceV2 {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier of the resource.
         public let resourceId: String?
         /// The type of resource that caused the exception.
@@ -9595,7 +9595,7 @@ extension PinpointSMSVoiceV2 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The reason for the exception.
         public let reason: ServiceQuotaExceededExceptionReason?
 
@@ -11054,7 +11054,7 @@ extension PinpointSMSVoiceV2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field that failed validation.
         public let fields: [ValidationExceptionField]?
         /// The reason for the exception.

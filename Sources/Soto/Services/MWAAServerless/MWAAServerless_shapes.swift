@@ -139,7 +139,7 @@ extension MWAAServerless {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -787,7 +787,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the operation.
         public let retryAfterSeconds: Int?
 
@@ -1105,7 +1105,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier of the resource.
         public let resourceId: String
         /// The type of the resource.
@@ -1188,7 +1188,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota.
         public let quotaCode: String
         /// The unique identifier of the resource.
@@ -1420,7 +1420,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the quota.
         public let quotaCode: String
         /// The number of seconds to wait before retrying the operation.
@@ -1601,7 +1601,7 @@ extension MWAAServerless {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the request failed validation.

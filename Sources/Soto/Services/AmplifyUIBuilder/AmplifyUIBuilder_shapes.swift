@@ -3555,7 +3555,7 @@ extension AmplifyUIBuilder {
 /// Error enum for AmplifyUIBuilder
 public struct AmplifyUIBuilderErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An internal error has occurred. Please retry your request.
         case internalServerException = "InternalServerException"
         /// An invalid or out-of-range value was supplied for the input parameter.

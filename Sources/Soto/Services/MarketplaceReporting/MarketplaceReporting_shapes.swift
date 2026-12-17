@@ -427,7 +427,7 @@ extension MarketplaceReporting {
 /// Error enum for MarketplaceReporting
 public struct MarketplaceReportingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request is malformed, or it contains an error such as an invalid parameter. Ensure the request has all required parameters.

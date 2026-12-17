@@ -2366,7 +2366,7 @@ extension PinpointEmail {
 /// Error enum for PinpointEmail
 public struct PinpointEmailErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The message can't be sent because the account's ability to send email has been permanently restricted.
         case accountSuspendedException = "AccountSuspendedException"
         /// The resource specified in your request already exists.

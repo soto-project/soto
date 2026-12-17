@@ -286,7 +286,7 @@ extension AppConfigCloudExtension {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// Why access was denied.
         public let reason: AccessDeniedReason
 
@@ -300,7 +300,7 @@ extension AppConfigCloudExtension {
         }
     }
 
-    public struct BadGatewayException: AWSErrorShape {
+    public struct BadGatewayException: AWSDecodableShape {
         /// The Extension the request is for, when the reason concerns one.
         public let `extension`: String?
         /// Why no usable answer came back, and so what to fix.
@@ -564,7 +564,7 @@ extension AppConfigCloudExtension {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The Extension the request is for, when the reason concerns one.
         public let `extension`: String?
         /// Why the request can't be served now.
@@ -582,7 +582,7 @@ extension AppConfigCloudExtension {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The Extension the call is for.
         public let `extension`: String
         /// What throttled the call.
@@ -626,7 +626,7 @@ extension AppConfigCloudExtension {
         }
     }
 
-    public struct UpgradeRequiredException: AWSErrorShape {
+    public struct UpgradeRequiredException: AWSDecodableShape {
         /// The Extension the request is for.
         public let `extension`: String
         /// What needs the newer version.
@@ -648,7 +648,7 @@ extension AppConfigCloudExtension {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The failures, when reason is FIELD_VALIDATION_FAILED. A configuration or flag that doesn't exist
         /// is a semanticError with problem RESOURCE_NOT_FOUND or FLAG_NOT_FOUND.
         public let errors: [ValidationError]?

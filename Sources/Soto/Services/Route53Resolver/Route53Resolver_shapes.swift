@@ -3153,7 +3153,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// For an InvalidParameterException error, the name of the parameter that's invalid.
         public let fieldName: String?
 
@@ -3283,7 +3283,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         /// For a LimitExceededException error, the type of resource that exceeded the current limit.
         public let resourceType: String?
 
@@ -4944,7 +4944,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct ResourceExistsException: AWSErrorShape {
+    public struct ResourceExistsException: AWSDecodableShape {
         /// For a ResourceExistsException error, the type of resource that the error applies to.
         public let resourceType: String?
 
@@ -4958,7 +4958,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         /// For a ResourceInUseException error, the type of resource that is currently in use.
         public let resourceType: String?
 
@@ -4972,7 +4972,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// For a ResourceNotFoundException error, the type of resource that doesn't exist.
         public let resourceType: String?
 
@@ -4986,7 +4986,7 @@ extension Route53Resolver {
         }
     }
 
-    public struct ResourceUnavailableException: AWSErrorShape {
+    public struct ResourceUnavailableException: AWSDecodableShape {
         /// For a ResourceUnavailableException error, the type of resource that isn't available.
         public let resourceType: String?
 

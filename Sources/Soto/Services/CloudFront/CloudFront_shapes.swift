@@ -13355,7 +13355,7 @@ extension CloudFront {
 /// Error enum for CloudFront
 public struct CloudFrontErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access denied.
         case accessDenied = "AccessDenied"
         /// Invalidation batch specified is too large.

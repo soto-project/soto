@@ -1976,7 +1976,7 @@ extension PartnerCentralSelling {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason why access was denied for the requested operation.
         public let reason: AccessDeniedExceptionErrorCode?
 
@@ -10092,7 +10092,7 @@ extension PartnerCentralSelling {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of issues that were discovered in the submitted request or the resource state.
         public let errorList: [ValidationExceptionError]?
         /// The primary reason for this validation exception to occur.    REQUEST_VALIDATION_FAILED: The request format is not valid. Fix: Verify your request payload includes all required fields, uses correct data types and string formats.    BUSINESS_VALIDATION_FAILED: The requested change doesn't pass the business validation rules. Fix: Check that your change aligns with the business rules defined by AWS Partner Central.

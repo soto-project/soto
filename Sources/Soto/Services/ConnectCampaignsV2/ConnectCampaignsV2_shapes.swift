@@ -576,7 +576,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -847,7 +847,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -1739,7 +1739,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -1755,7 +1755,7 @@ extension ConnectCampaignsV2 {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct InvalidCampaignStateException: AWSErrorShape {
+    public struct InvalidCampaignStateException: AWSDecodableShape {
         public let state: CampaignState
         public let xAmzErrorType: String?
 
@@ -1777,7 +1777,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct InvalidStateException: AWSErrorShape {
+    public struct InvalidStateException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -2350,7 +2350,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -2441,7 +2441,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -2814,7 +2814,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable
@@ -3156,7 +3156,7 @@ extension ConnectCampaignsV2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let xAmzErrorType: String?
 
         @inlinable

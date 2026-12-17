@@ -436,7 +436,7 @@ extension SageMakerRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ModelError: AWSErrorShape {
+    public struct ModelError: AWSDecodableShape {
         ///  The Amazon Resource Name (ARN) of the log stream.
         public let logStreamArn: String?
         ///  Original message.

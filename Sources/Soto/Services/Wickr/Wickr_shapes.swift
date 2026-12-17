@@ -4349,7 +4349,7 @@ extension Wickr {
         }
     }
 
-    public struct ValidationError: AWSErrorShape {
+    public struct ValidationError: AWSDecodableShape {
         /// A list of validation error details, where each item identifies a specific field that failed validation and explains the reason for the failure.
         public let reasons: [ErrorDetail]?
 

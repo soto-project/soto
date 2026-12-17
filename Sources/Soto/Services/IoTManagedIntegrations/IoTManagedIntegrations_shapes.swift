@@ -5836,7 +5836,7 @@ extension IoTManagedIntegrations {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Id of the affected resource
         public let resourceId: String?
         /// Type of the affected resource

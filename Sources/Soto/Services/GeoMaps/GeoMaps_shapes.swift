@@ -661,7 +661,7 @@ extension GeoMaps {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A message with the reason for the validation exception error.
         public let fieldList: [ValidationExceptionField]
         /// The field where the invalid entry was detected.

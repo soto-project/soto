@@ -2340,7 +2340,7 @@ extension KinesisVideo {
 /// Error enum for KinesisVideo
 public struct KinesisVideoErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have required permissions to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// You have reached the maximum limit of active signaling channels for this Amazon Web Services account in this region.

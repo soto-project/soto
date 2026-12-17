@@ -9574,7 +9574,7 @@ extension CloudFormation {
 /// Error enum for CloudFormation
 public struct CloudFormationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The resource with the name requested already exists.
         case alreadyExistsException = "AlreadyExistsException"
         /// An error occurred during a CloudFormation registry operation.

@@ -1211,7 +1211,7 @@ extension IoTWireless {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Id of the resource in the conflicting operation.
         public let resourceId: String?
         /// Type of the resource in the conflicting operation.
@@ -6845,7 +6845,7 @@ extension IoTWireless {
         public init() {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Id of the not found resource.
         public let resourceId: String?
         /// Type of the font found resource.
@@ -8119,7 +8119,7 @@ extension IoTWireless {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// Name of the resource that exceeds maximum number of tags allowed.
         public let resourceName: String?
 

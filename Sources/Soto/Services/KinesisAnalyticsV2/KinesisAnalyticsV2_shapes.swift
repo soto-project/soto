@@ -5619,7 +5619,7 @@ extension KinesisAnalyticsV2 {
         public init() {}
     }
 
-    public struct UnableToDetectSchemaException: AWSErrorShape {
+    public struct UnableToDetectSchemaException: AWSDecodableShape {
         /// Stream data that was modified by the processor specified in the InputProcessingConfiguration parameter.
         public let processedInputRecords: [String]?
         /// Raw stream data that was sampled to infer the schema.

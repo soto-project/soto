@@ -490,7 +490,7 @@ extension AIOps {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// This quota that was exceeded.
         public let quotaCode: String?
         /// The resource that caused the quota exception.

@@ -1740,7 +1740,7 @@ extension Deadline {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
 
@@ -3999,7 +3999,7 @@ extension Deadline {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// A description of the error.
@@ -8256,7 +8256,7 @@ extension Deadline {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The number of seconds a client should wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -11161,7 +11161,7 @@ extension Deadline {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// The identifier of the resource that couldn't be found.
@@ -11778,7 +11778,7 @@ extension Deadline {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// Identifies the quota that has been exceeded.
@@ -12810,7 +12810,7 @@ extension Deadline {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// Identifies the quota that is being throttled.
@@ -14050,7 +14050,7 @@ extension Deadline {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Information about the resources in use when the exception was thrown.
         public let context: [String: String]?
         /// A list of fields that failed validation.

@@ -2612,7 +2612,7 @@ extension NetworkFlowMonitor {
 /// Error enum for NetworkFlowMonitor
 public struct NetworkFlowMonitorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have sufficient permission to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The requested resource is in use.

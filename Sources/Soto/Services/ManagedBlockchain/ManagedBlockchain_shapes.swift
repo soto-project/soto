@@ -2268,7 +2268,7 @@ extension ManagedBlockchain {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// A requested resource doesn't exist. It may have been deleted or referenced inaccurately.
         public let resourceName: String?
 
@@ -2322,7 +2322,7 @@ extension ManagedBlockchain {
         public init() {}
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable

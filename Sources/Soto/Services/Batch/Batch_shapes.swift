@@ -7156,7 +7156,7 @@ extension Batch {
 /// Error enum for Batch
 public struct BatchErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// These errors are usually caused by a client action. One example cause is using an action or resource on behalf of a user that doesn't have permissions to use the action or resource. Another cause is specifying an identifier that's not valid.
         case clientException = "ClientException"
         /// These errors are usually caused by a server issue.

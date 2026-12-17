@@ -9344,7 +9344,7 @@ extension S3Control {
 /// Error enum for S3Control
 public struct S3ControlErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         case badRequestException = "BadRequestException"
         /// The requested Outposts bucket name is not available. The bucket namespace is shared by all users of the Outposts in this Region. Select a different name and try again.
         case bucketAlreadyExists = "BucketAlreadyExists"

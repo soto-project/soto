@@ -298,7 +298,7 @@ extension Textract {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -629,7 +629,7 @@ extension Textract {
         }
     }
 
-    public struct BadDocumentException: AWSErrorShape {
+    public struct BadDocumentException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -839,7 +839,7 @@ extension Textract {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1464,7 +1464,7 @@ extension Textract {
         }
     }
 
-    public struct DocumentTooLargeException: AWSErrorShape {
+    public struct DocumentTooLargeException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2528,7 +2528,7 @@ extension Textract {
         }
     }
 
-    public struct HumanLoopQuotaExceededException: AWSErrorShape {
+    public struct HumanLoopQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// The quota code.
         public let quotaCode: String?
@@ -2553,7 +2553,7 @@ extension Textract {
         }
     }
 
-    public struct IdempotentParameterMismatchException: AWSErrorShape {
+    public struct IdempotentParameterMismatchException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2624,7 +2624,7 @@ extension Textract {
         }
     }
 
-    public struct InternalServerError: AWSErrorShape {
+    public struct InternalServerError: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2637,7 +2637,7 @@ extension Textract {
         }
     }
 
-    public struct InvalidJobIdException: AWSErrorShape {
+    public struct InvalidJobIdException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2650,7 +2650,7 @@ extension Textract {
         }
     }
 
-    public struct InvalidKMSKeyException: AWSErrorShape {
+    public struct InvalidKMSKeyException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2663,7 +2663,7 @@ extension Textract {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2676,7 +2676,7 @@ extension Textract {
         }
     }
 
-    public struct InvalidS3ObjectException: AWSErrorShape {
+    public struct InvalidS3ObjectException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2793,7 +2793,7 @@ extension Textract {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3370,7 +3370,7 @@ extension Textract {
         }
     }
 
-    public struct ProvisionedThroughputExceededException: AWSErrorShape {
+    public struct ProvisionedThroughputExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3458,7 +3458,7 @@ extension Textract {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3527,7 +3527,7 @@ extension Textract {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3973,7 +3973,7 @@ extension Textract {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -4000,7 +4000,7 @@ extension Textract {
         }
     }
 
-    public struct UnsupportedDocumentException: AWSErrorShape {
+    public struct UnsupportedDocumentException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -4235,7 +4235,7 @@ extension Textract {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

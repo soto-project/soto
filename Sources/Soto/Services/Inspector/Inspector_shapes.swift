@@ -206,7 +206,7 @@ extension Inspector {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -348,7 +348,7 @@ extension Inspector {
         }
     }
 
-    public struct AgentsAlreadyRunningAssessmentException: AWSErrorShape {
+    public struct AgentsAlreadyRunningAssessmentException: AWSDecodableShape {
         public let agents: [AgentAlreadyRunningAssessment]
         public let agentsTruncated: Bool
         /// You can immediately retry your request.
@@ -526,7 +526,7 @@ extension Inspector {
         }
     }
 
-    public struct AssessmentRunInProgressException: AWSErrorShape {
+    public struct AssessmentRunInProgressException: AWSDecodableShape {
         /// The ARNs of the assessment runs that are currently in progress.
         public let assessmentRunArns: [String]
         /// Boolean value that indicates whether the ARN list of the assessment runs is truncated.
@@ -1782,7 +1782,7 @@ extension Inspector {
         }
     }
 
-    public struct InternalException: AWSErrorShape {
+    public struct InternalException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -1796,7 +1796,7 @@ extension Inspector {
         }
     }
 
-    public struct InvalidCrossAccountRoleException: AWSErrorShape {
+    public struct InvalidCrossAccountRoleException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -1810,7 +1810,7 @@ extension Inspector {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -1824,7 +1824,7 @@ extension Inspector {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -2319,7 +2319,7 @@ extension Inspector {
         }
     }
 
-    public struct NoSuchEntityException: AWSErrorShape {
+    public struct NoSuchEntityException: AWSDecodableShape {
         /// You can immediately retry your request.
         public let canRetry: Bool
 
@@ -2576,7 +2576,7 @@ extension Inspector {
         }
     }
 
-    public struct ServiceTemporarilyUnavailableException: AWSErrorShape {
+    public struct ServiceTemporarilyUnavailableException: AWSDecodableShape {
         /// You can wait and then retry your request.
         public let canRetry: Bool
 
@@ -2824,7 +2824,7 @@ extension Inspector {
         }
     }
 
-    public struct UnsupportedFeatureException: AWSErrorShape {
+    public struct UnsupportedFeatureException: AWSDecodableShape {
         public let canRetry: Bool
 
         @inlinable

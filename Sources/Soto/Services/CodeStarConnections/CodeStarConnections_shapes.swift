@@ -1787,7 +1787,7 @@ extension CodeStarConnections {
 /// Error enum for CodeStarConnections
 public struct CodeStarConnectionsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// Exception thrown as a result of concurrent modification to an application. For example, two individuals attempting to edit the same application at the same time.

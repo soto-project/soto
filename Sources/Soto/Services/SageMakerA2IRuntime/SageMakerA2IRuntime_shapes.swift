@@ -385,7 +385,7 @@ extension SageMakerA2IRuntime {
 /// Error enum for SageMakerA2IRuntime
 public struct SageMakerA2IRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Your request has the same name as another active human loop but has different input data. You cannot start two  human loops with the same name and different input data.
         case conflictException = "ConflictException"
         /// We couldn't process your request because of an issue with the server. Try again later.

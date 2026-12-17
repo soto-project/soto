@@ -434,7 +434,7 @@ extension TimestreamInfluxDB {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier for the Timestream for InfluxDB resource associated with the request.
         public let resourceId: String
         /// The type of Timestream for InfluxDB resource associated with the request.
@@ -3516,7 +3516,7 @@ extension TimestreamInfluxDB {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier for the Timestream for InfluxDB resource associated with the request.
         public let resourceId: String
         /// The type of Timestream for InfluxDB resource associated with the request.
@@ -3722,7 +3722,7 @@ extension TimestreamInfluxDB {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds the caller should wait before retrying.
         public let retryAfterSeconds: Int?
 
@@ -4040,7 +4040,7 @@ extension TimestreamInfluxDB {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason that validation failed.
         public let reason: ValidationExceptionReason
 

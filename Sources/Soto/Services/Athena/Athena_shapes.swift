@@ -2948,7 +2948,7 @@ extension Athena {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let athenaErrorCode: String?
 
         @inlinable
@@ -4569,7 +4569,7 @@ extension Athena {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the Amazon resource.
         public let resourceName: String?
 
@@ -5378,7 +5378,7 @@ extension Athena {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let reason: ThrottleReason?
 
         @inlinable

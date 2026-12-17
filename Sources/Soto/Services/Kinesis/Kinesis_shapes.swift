@@ -4826,7 +4826,7 @@ extension Kinesis {
 /// Error enum for Kinesis
 public struct KinesisErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Specifies that you do not have the permissions required to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The request was rejected because the DryRun parameter was specified.

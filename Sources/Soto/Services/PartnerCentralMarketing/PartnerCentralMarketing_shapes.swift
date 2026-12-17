@@ -936,7 +936,7 @@ extension PartnerCentralMarketing {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// Why the caller was refused, when the refusal is about the caller's Partner Central state rather than IAM.
         public let reason: AccessDeniedExceptionReason?
 
@@ -1988,7 +1988,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Machine-readable cause, for clients that branch on it.
         /// An open set of `SCREAMING_SNAKE_CASE` tokens, deliberately typed as a string
         /// rather than an enum. `ConflictException` is shared by every resource in this
@@ -2862,7 +2862,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Seconds before retry.
         public let retryAfterSeconds: Int?
 
@@ -3223,7 +3223,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The affected resource identifier.
         public let resourceId: String?
         /// The affected resource type.
@@ -3382,7 +3382,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The exceeded quota code.
         public let quotaCode: String?
         /// The affected resource type.
@@ -3707,7 +3707,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Seconds before retry.
         public let retryAfterSeconds: Int?
 
@@ -4039,7 +4039,7 @@ extension PartnerCentralMarketing {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// Every field that failed, not just the first.
         /// ⚠️ **Every field, deliberately.** The convention comment carried by most internal models — *"if more
         /// than one field caused the error, pick one and elaborate in the message"* — is the reading this service

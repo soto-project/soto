@@ -5652,7 +5652,7 @@ extension Personalize {
 /// Error enum for Personalize
 public struct PersonalizeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Provide a valid value for the field or parameter.
         case invalidInputException = "InvalidInputException"
         /// The token is not valid.

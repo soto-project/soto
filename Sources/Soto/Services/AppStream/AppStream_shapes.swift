@@ -6930,7 +6930,7 @@ extension AppStream {
 /// Error enum for AppStream
 public struct AppStreamErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An API error occurred. Wait a few minutes and try again.
         case concurrentModificationException = "ConcurrentModificationException"
         /// The exception that is thrown when a dry run operation is requested. This indicates that the validation checks have been performed successfully, but no actual resources were created or modified.

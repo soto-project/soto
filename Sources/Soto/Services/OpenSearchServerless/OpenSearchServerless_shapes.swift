@@ -3877,7 +3877,7 @@ extension OpenSearchServerless {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service Quotas requirement to identify originating quota.
         public let quotaCode: String?
         /// Identifier of the resource affected.

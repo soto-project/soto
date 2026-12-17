@@ -1319,7 +1319,7 @@ extension Lightsail {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -1434,7 +1434,7 @@ extension Lightsail {
         }
     }
 
-    public struct AccountSetupInProgressException: AWSErrorShape {
+    public struct AccountSetupInProgressException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -9209,7 +9209,7 @@ extension Lightsail {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -9862,7 +9862,7 @@ extension Lightsail {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -9976,7 +9976,7 @@ extension Lightsail {
         }
     }
 
-    public struct OperationFailureException: AWSErrorShape {
+    public struct OperationFailureException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -10450,7 +10450,7 @@ extension Lightsail {
         }
     }
 
-    public struct RegionSetupInProgressException: AWSErrorShape {
+    public struct RegionSetupInProgressException: AWSDecodableShape {
         public let code: String?
         ///  Regions and Availability Zones for Lightsail
         public let docs: String?
@@ -11127,7 +11127,7 @@ extension Lightsail {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?
@@ -11895,7 +11895,7 @@ extension Lightsail {
         }
     }
 
-    public struct UnauthenticatedException: AWSErrorShape {
+    public struct UnauthenticatedException: AWSDecodableShape {
         public let code: String?
         public let docs: String?
         public let tip: String?

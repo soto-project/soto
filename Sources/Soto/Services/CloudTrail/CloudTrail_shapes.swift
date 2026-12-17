@@ -4775,7 +4775,7 @@ extension CloudTrail {
 /// Error enum for CloudTrail
 public struct CloudTrailErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         ///  This exception is thrown when you start a new import and a previous import is still in progress.

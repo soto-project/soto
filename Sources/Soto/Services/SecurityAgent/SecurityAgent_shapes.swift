@@ -8719,7 +8719,7 @@ extension SecurityAgent {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Quota code for throttling limit.
         public let quotaCode: String?
         /// Service code for throttling limit.
@@ -9861,7 +9861,7 @@ extension SecurityAgent {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of specific failures encountered during validation.
         public let fieldList: [ValidationExceptionField]?
 

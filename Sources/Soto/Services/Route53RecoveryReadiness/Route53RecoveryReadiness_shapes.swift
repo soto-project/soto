@@ -1735,7 +1735,7 @@ extension Route53RecoveryReadiness {
 /// Error enum for Route53RecoveryReadiness
 public struct Route53RecoveryReadinessErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// User does not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// Updating or deleting a resource can cause an inconsistent state.

@@ -6006,7 +6006,7 @@ extension Continuum {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Code identifying the quota that would be exceeded.
         public let quotaCode: String?
         /// Code identifying the service that owns the quota.
@@ -7004,7 +7004,7 @@ extension Continuum {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation, if the failure is about specific fields.
         public let fieldList: [ValidationExceptionField]?
 

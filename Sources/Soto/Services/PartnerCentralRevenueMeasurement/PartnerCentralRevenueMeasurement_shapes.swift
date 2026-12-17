@@ -228,7 +228,7 @@ extension PartnerCentralRevenueMeasurement {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the access denial.
         public let reason: AccessDeniedExceptionReason
 
@@ -308,7 +308,7 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The reason for the conflict.
         public let reason: ConflictExceptionReason
 
@@ -1742,7 +1742,7 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The reason the resource was not found.
         public let reason: ResourceNotFoundExceptionReason
 
@@ -1987,7 +1987,7 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The reason the service quota was exceeded.
         public let reason: ServiceQuotaExceededExceptionReason
 
@@ -2141,7 +2141,7 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code associated with the throttling error.
         public let quotaCode: String?
         /// The service code associated with the throttling error.
@@ -2459,7 +2459,7 @@ extension PartnerCentralRevenueMeasurement {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation failure.

@@ -1180,7 +1180,7 @@ extension CloudHSMV2 {
 /// Error enum for CloudHSMV2
 public struct CloudHSMV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request was rejected because the requester does not have permission to perform the requested operation.
         case cloudHsmAccessDeniedException = "CloudHsmAccessDeniedException"
         /// The request was rejected because of an CloudHSM internal failure. The request can be retried.

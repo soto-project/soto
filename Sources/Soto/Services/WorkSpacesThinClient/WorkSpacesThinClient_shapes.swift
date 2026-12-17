@@ -172,7 +172,7 @@ extension WorkSpacesThinClient {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource associated with the request.
         public let resourceId: String?
         /// The type of the resource associated with the request.
@@ -815,7 +815,7 @@ extension WorkSpacesThinClient {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the next request.
         public let retryAfterSeconds: Int?
 
@@ -1056,7 +1056,7 @@ extension WorkSpacesThinClient {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource associated with the request.
         public let resourceId: String?
         /// The type of the resource associated with the request.
@@ -1074,7 +1074,7 @@ extension WorkSpacesThinClient {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code for the quota in Service Quotas.
         public let quotaCode: String?
         /// The ID of the resource that exceeds the service quota.
@@ -1218,7 +1218,7 @@ extension WorkSpacesThinClient {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code for the quota in Service Quotas.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the next request.
@@ -1455,7 +1455,7 @@ extension WorkSpacesThinClient {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that didn't validate.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the exception.

@@ -1225,7 +1225,7 @@ extension Route53Domains {
         }
     }
 
-    public struct DuplicateRequest: AWSErrorShape {
+    public struct DuplicateRequest: AWSDecodableShape {
         /// ID of the request operation.
         public let requestId: String?
 
@@ -2473,7 +2473,7 @@ extension Route53Domains {
         }
     }
 
-    public struct TLDInMaintenance: AWSErrorShape {
+    public struct TLDInMaintenance: AWSDecodableShape {
         /// The top-level domain that is currently undergoing maintenance.
         public let tld: String?
 

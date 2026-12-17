@@ -2194,7 +2194,7 @@ extension ECRPublic {
         }
     }
 
-    public struct InvalidLayerPartException: AWSErrorShape {
+    public struct InvalidLayerPartException: AWSDecodableShape {
         /// The position of the last byte of the layer part.
         public let lastValidByteReceived: Int64?
         /// The Amazon Web Services account ID that's associated with the layer part.

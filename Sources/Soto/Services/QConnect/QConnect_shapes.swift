@@ -11154,7 +11154,7 @@ extension QConnect {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The specified resource name.
         public let resourceName: String?
 
@@ -12745,7 +12745,7 @@ extension QConnect {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The specified resource name.
         public let resourceName: String?
 
@@ -12981,7 +12981,7 @@ extension QConnect {
         }
     }
 
-    public struct UnprocessableContentException: AWSErrorShape {
+    public struct UnprocessableContentException: AWSDecodableShape {
         /// The reason the content could not be processed.
         public let reason: UnprocessableContentReason?
 

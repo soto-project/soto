@@ -292,7 +292,7 @@ extension SimpleDBv2 {
 /// Error enum for SimpleDBv2
 public struct SimpleDBv2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Indicates a conflict with one or more parameters of the request.
         case conflictException = "ConflictException"
         /// The specified next token is not valid.

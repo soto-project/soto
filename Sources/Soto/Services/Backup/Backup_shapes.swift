@@ -524,7 +524,7 @@ extension Backup {
         }
     }
 
-    public struct AlreadyExistsException: AWSErrorShape {
+    public struct AlreadyExistsException: AWSDecodableShape {
         public let arn: String?
         public let code: String?
         public let context: String?
@@ -1277,7 +1277,7 @@ extension Backup {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -2621,7 +2621,7 @@ extension Backup {
         public init() {}
     }
 
-    public struct DependencyFailureException: AWSErrorShape {
+    public struct DependencyFailureException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -4621,7 +4621,7 @@ extension Backup {
         }
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -4640,7 +4640,7 @@ extension Backup {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -4659,7 +4659,7 @@ extension Backup {
         }
     }
 
-    public struct InvalidResourceStateException: AWSErrorShape {
+    public struct InvalidResourceStateException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -4820,7 +4820,7 @@ extension Backup {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -6790,7 +6790,7 @@ extension Backup {
         }
     }
 
-    public struct MissingParameterValueException: AWSErrorShape {
+    public struct MissingParameterValueException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -7475,7 +7475,7 @@ extension Backup {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?
@@ -8344,7 +8344,7 @@ extension Backup {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: String?
         public let context: String?
         public let type: String?

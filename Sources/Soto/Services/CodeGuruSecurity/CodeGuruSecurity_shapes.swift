@@ -110,7 +110,7 @@ extension CodeGuruSecurity {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The identifier for the resource you don't have access to.
         public let resourceId: String?
         /// The type of resource you don't have access to.
@@ -257,7 +257,7 @@ extension CodeGuruSecurity {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier for the service resource associated with the request.
         public let resourceId: String
         /// The type of resource associated with the request.
@@ -747,7 +747,7 @@ extension CodeGuruSecurity {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The internal error encountered by the server.
         public let error: String?
 
@@ -983,7 +983,7 @@ extension CodeGuruSecurity {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier for the resource that was not found.
         public let resourceId: String
         /// The type of resource that was not found.
@@ -1111,7 +1111,7 @@ extension CodeGuruSecurity {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The identifier for the originating quota.
         public let quotaCode: String?
         /// The identifier for the originating service.
@@ -1198,7 +1198,7 @@ extension CodeGuruSecurity {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field that caused the error, if applicable.
         public let fieldList: [ValidationExceptionField]?
         /// The reason the request failed validation.

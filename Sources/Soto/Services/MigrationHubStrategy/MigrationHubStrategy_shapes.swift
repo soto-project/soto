@@ -3035,7 +3035,7 @@ extension MigrationHubStrategy {
 /// Error enum for MigrationHubStrategy
 public struct MigrationHubStrategyErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  The user does not have permission to perform the action. Check the AWS Identity and Access Management (IAM) policy associated with this user.
         case accessDeniedException = "AccessDeniedException"
         ///  Exception to indicate that there is an ongoing task when a new task is created. Return when once the existing tasks are complete.

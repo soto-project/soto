@@ -5559,7 +5559,7 @@ extension ElasticsearchService {
 /// Error enum for ElasticsearchService
 public struct ElasticsearchServiceErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An error occurred because user does not have permissions to access the resource. Returns HTTP status code 403.
         case accessDeniedException = "AccessDeniedException"
         /// An error occurred while processing the request.

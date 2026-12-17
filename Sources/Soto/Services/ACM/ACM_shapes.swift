@@ -6388,7 +6388,7 @@ extension ACM {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// One or more reasons why the request was throttled.
         public let throttlingReasons: [ThrottlingReason]?
 

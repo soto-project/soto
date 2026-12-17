@@ -2936,7 +2936,7 @@ extension HealthLake {
 /// Error enum for HealthLake
 public struct HealthLakeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access is denied. Your account is not authorized to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The data store is in a transition state and the user requested action cannot be performed.

@@ -2016,7 +2016,7 @@ extension MedicalImaging {
 /// Error enum for MedicalImaging
 public struct MedicalImagingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The user does not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request is invalid or malformed.

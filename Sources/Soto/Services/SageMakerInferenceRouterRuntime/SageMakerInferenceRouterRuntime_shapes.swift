@@ -211,7 +211,7 @@ extension SageMakerInferenceRouterRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ModelError: AWSErrorShape {
+    public struct ModelError: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the Amazon CloudWatch log stream for the destination that served the request.
         public let logStreamArn: String?
         /// The error message that the model container returned.

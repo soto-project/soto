@@ -1632,7 +1632,7 @@ extension ElasticLoadBalancing {
 /// Error enum for ElasticLoadBalancing
 public struct ElasticLoadBalancingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified load balancer does not exist.
         case accessPointNotFoundException = "LoadBalancerNotFound"
         /// The specified ARN does not refer to a valid SSL certificate in AWS Identity and Access Management (IAM)  or AWS Certificate Manager (ACM). Note that if you recently uploaded the certificate to IAM, this error might  indicate that the certificate is not fully available yet.

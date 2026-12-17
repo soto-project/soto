@@ -23710,7 +23710,7 @@ extension BedrockAgentCoreControl {
         }
     }
 
-    public struct SubscriptionRequiredException: AWSErrorShape {
+    public struct SubscriptionRequiredException: AWSDecodableShape {
         /// The product requiring subscription
         public let productName: String?
         /// URL to the Marketplace listing for subscription
@@ -27838,7 +27838,7 @@ extension BedrockAgentCoreControl {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fieldList: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason
 

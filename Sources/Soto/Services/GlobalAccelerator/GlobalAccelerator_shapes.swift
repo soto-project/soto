@@ -3474,7 +3474,7 @@ extension GlobalAccelerator {
 /// Error enum for GlobalAccelerator
 public struct GlobalAcceleratorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The accelerator that you specified could not be disabled.
         case acceleratorNotDisabledException = "AcceleratorNotDisabledException"
         /// The accelerator that you specified doesn't exist.

@@ -4180,7 +4180,7 @@ extension DocDB {
 /// Error enum for DocDB
 public struct DocDBErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified CIDR IP or Amazon EC2 security group isn't authorized for the specified security group. Amazon DocumentDB also might not be authorized to perform necessary actions on your behalf using IAM.
         case authorizationNotFoundFault = "AuthorizationNotFound"
         ///  CertificateIdentifier doesn't refer to an existing certificate.

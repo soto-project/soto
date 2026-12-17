@@ -2840,7 +2840,7 @@ extension ComputeOptimizerAutomation {
 /// Error enum for ComputeOptimizerAutomation
 public struct ComputeOptimizerAutomationErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  You do not have sufficient permissions to perform this action.
         case accessDeniedException = "AccessDeniedException"
         ///  The request conflicts with a concurrent change to the same resource. Retry the request.

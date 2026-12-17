@@ -240,7 +240,7 @@ extension SES {
         }
     }
 
-    public struct AlreadyExistsException: AWSErrorShape {
+    public struct AlreadyExistsException: AWSDecodableShape {
         /// Indicates that a resource could not be created because the resource name already exists.
         public let name: String?
 
@@ -376,7 +376,7 @@ extension SES {
         }
     }
 
-    public struct CannotDeleteException: AWSErrorShape {
+    public struct CannotDeleteException: AWSDecodableShape {
         /// Indicates that a resource could not be deleted because no resource with the specified name exists.
         public let name: String?
 
@@ -463,7 +463,7 @@ extension SES {
         }
     }
 
-    public struct ConfigurationSetAlreadyExistsException: AWSErrorShape {
+    public struct ConfigurationSetAlreadyExistsException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
 
@@ -477,7 +477,7 @@ extension SES {
         }
     }
 
-    public struct ConfigurationSetDoesNotExistException: AWSErrorShape {
+    public struct ConfigurationSetDoesNotExistException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
 
@@ -491,7 +491,7 @@ extension SES {
         }
     }
 
-    public struct ConfigurationSetSendingPausedException: AWSErrorShape {
+    public struct ConfigurationSetSendingPausedException: AWSDecodableShape {
         /// The name of the configuration set for which email sending is disabled.
         public let configurationSetName: String?
 
@@ -757,7 +757,7 @@ extension SES {
         }
     }
 
-    public struct CustomVerificationEmailTemplateAlreadyExistsException: AWSErrorShape {
+    public struct CustomVerificationEmailTemplateAlreadyExistsException: AWSDecodableShape {
         /// Indicates that the provided custom verification email template with the specified template name already exists.
         public let customVerificationEmailTemplateName: String?
 
@@ -771,7 +771,7 @@ extension SES {
         }
     }
 
-    public struct CustomVerificationEmailTemplateDoesNotExistException: AWSErrorShape {
+    public struct CustomVerificationEmailTemplateDoesNotExistException: AWSDecodableShape {
         /// Indicates that the provided custom verification email template does not exist.
         public let customVerificationEmailTemplateName: String?
 
@@ -1199,7 +1199,7 @@ extension SES {
         }
     }
 
-    public struct EventDestinationAlreadyExistsException: AWSErrorShape {
+    public struct EventDestinationAlreadyExistsException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
         /// Indicates that the event destination does not exist.
@@ -1217,7 +1217,7 @@ extension SES {
         }
     }
 
-    public struct EventDestinationDoesNotExistException: AWSErrorShape {
+    public struct EventDestinationDoesNotExistException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
         /// Indicates that the event destination does not exist.
@@ -1253,7 +1253,7 @@ extension SES {
         }
     }
 
-    public struct FromEmailAddressNotVerifiedException: AWSErrorShape {
+    public struct FromEmailAddressNotVerifiedException: AWSDecodableShape {
         /// Indicates that the from email address associated with the custom verification email template is not verified.
         public let fromEmailAddress: String?
 
@@ -1655,7 +1655,7 @@ extension SES {
         }
     }
 
-    public struct InvalidCloudWatchDestinationException: AWSErrorShape {
+    public struct InvalidCloudWatchDestinationException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
         /// Indicates that the event destination does not exist.
@@ -1673,7 +1673,7 @@ extension SES {
         }
     }
 
-    public struct InvalidFirehoseDestinationException: AWSErrorShape {
+    public struct InvalidFirehoseDestinationException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
         /// Indicates that the event destination does not exist.
@@ -1691,7 +1691,7 @@ extension SES {
         }
     }
 
-    public struct InvalidLambdaFunctionException: AWSErrorShape {
+    public struct InvalidLambdaFunctionException: AWSDecodableShape {
         /// Indicates that the ARN of the function was not found.
         public let functionArn: String?
 
@@ -1705,7 +1705,7 @@ extension SES {
         }
     }
 
-    public struct InvalidRenderingParameterException: AWSErrorShape {
+    public struct InvalidRenderingParameterException: AWSDecodableShape {
         public let templateName: String?
 
         @inlinable
@@ -1718,7 +1718,7 @@ extension SES {
         }
     }
 
-    public struct InvalidS3ConfigurationException: AWSErrorShape {
+    public struct InvalidS3ConfigurationException: AWSDecodableShape {
         /// Indicated that the S3 Bucket was not found.
         public let bucket: String?
 
@@ -1732,7 +1732,7 @@ extension SES {
         }
     }
 
-    public struct InvalidSNSDestinationException: AWSErrorShape {
+    public struct InvalidSNSDestinationException: AWSDecodableShape {
         /// Indicates that the configuration set does not exist.
         public let configurationSetName: String?
         /// Indicates that the event destination does not exist.
@@ -1750,7 +1750,7 @@ extension SES {
         }
     }
 
-    public struct InvalidSnsTopicException: AWSErrorShape {
+    public struct InvalidSnsTopicException: AWSDecodableShape {
         /// Indicates that the topic does not exist.
         public let topic: String?
 
@@ -1764,7 +1764,7 @@ extension SES {
         }
     }
 
-    public struct InvalidTemplateException: AWSErrorShape {
+    public struct InvalidTemplateException: AWSDecodableShape {
         public let templateName: String?
 
         @inlinable
@@ -2125,7 +2125,7 @@ extension SES {
         }
     }
 
-    public struct MissingRenderingAttributeException: AWSErrorShape {
+    public struct MissingRenderingAttributeException: AWSDecodableShape {
         public let templateName: String?
 
         @inlinable
@@ -2433,7 +2433,7 @@ extension SES {
         }
     }
 
-    public struct RuleDoesNotExistException: AWSErrorShape {
+    public struct RuleDoesNotExistException: AWSDecodableShape {
         /// Indicates that the named receipt rule does not exist.
         public let name: String?
 
@@ -2447,7 +2447,7 @@ extension SES {
         }
     }
 
-    public struct RuleSetDoesNotExistException: AWSErrorShape {
+    public struct RuleSetDoesNotExistException: AWSDecodableShape {
         /// Indicates that the named receipt rule set does not exist.
         public let name: String?
 
@@ -3127,7 +3127,7 @@ extension SES {
         }
     }
 
-    public struct TemplateDoesNotExistException: AWSErrorShape {
+    public struct TemplateDoesNotExistException: AWSDecodableShape {
         public let templateName: String?
 
         @inlinable
@@ -3208,7 +3208,7 @@ extension SES {
         }
     }
 
-    public struct TrackingOptionsAlreadyExistsException: AWSErrorShape {
+    public struct TrackingOptionsAlreadyExistsException: AWSDecodableShape {
         /// Indicates that a TrackingOptions object already exists in the specified configuration set.
         public let configurationSetName: String?
 
@@ -3222,7 +3222,7 @@ extension SES {
         }
     }
 
-    public struct TrackingOptionsDoesNotExistException: AWSErrorShape {
+    public struct TrackingOptionsDoesNotExistException: AWSDecodableShape {
         /// Indicates that a TrackingOptions object does not exist in the specified configuration set.
         public let configurationSetName: String?
 

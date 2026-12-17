@@ -136,7 +136,7 @@ extension ApiGatewayManagementApi {
 /// Error enum for ApiGatewayManagementApi
 public struct ApiGatewayManagementApiErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The caller is not authorized to invoke this operation.
         case forbiddenException = "ForbiddenException"
         /// The connection with the provided id no longer exists.

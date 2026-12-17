@@ -4701,7 +4701,7 @@ extension Inspector2 {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the conflicting resource.
         public let resourceId: String
         /// The type of the conflicting resource.
@@ -9311,7 +9311,7 @@ extension Inspector2 {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -12372,7 +12372,7 @@ extension Inspector2 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The ID of the resource that exceeds a service quota.
         public let resourceId: String
 
@@ -12896,7 +12896,7 @@ extension Inspector2 {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -13705,7 +13705,7 @@ extension Inspector2 {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation.
         public let fields: [ValidationExceptionField]?
         /// The reason for the validation failure.

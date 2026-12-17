@@ -1728,7 +1728,7 @@ extension InternetMonitor {
 /// Error enum for InternetMonitor
 public struct InternetMonitorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have sufficient permission to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// A bad request was received.

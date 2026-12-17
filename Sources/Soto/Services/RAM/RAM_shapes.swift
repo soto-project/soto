@@ -2567,7 +2567,7 @@ extension RAM {
 /// Error enum for RAM
 public struct RAMErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The operation failed because the client token input parameter matched one that was used with a previous call to the operation, but at least one of the other input parameters is different from the previous call.
         case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
         /// The operation failed because the specified client token isn't valid.

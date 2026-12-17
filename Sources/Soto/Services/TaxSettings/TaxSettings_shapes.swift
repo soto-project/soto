@@ -2509,7 +2509,7 @@ extension TaxSettings {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// 400
         public let fieldList: [ValidationExceptionField]?
 

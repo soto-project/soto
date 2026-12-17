@@ -10919,7 +10919,7 @@ extension Redshift {
 /// Error enum for Redshift
 public struct RedshiftErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You are not authorized to access the cluster.
         case accessToClusterDeniedFault = "AccessToClusterDenied"
         /// The owner of the specified snapshot has not authorized your account to access the snapshot.

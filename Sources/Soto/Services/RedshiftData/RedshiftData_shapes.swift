@@ -144,7 +144,7 @@ extension RedshiftData {
 
     // MARK: Shapes
 
-    public struct BatchExecuteStatementException: AWSErrorShape {
+    public struct BatchExecuteStatementException: AWSDecodableShape {
         /// Statement identifier of the exception.
         public let statementId: String
 
@@ -612,7 +612,7 @@ extension RedshiftData {
         }
     }
 
-    public struct ExecuteStatementException: AWSErrorShape {
+    public struct ExecuteStatementException: AWSDecodableShape {
         /// Statement identifier of the exception.
         public let statementId: String
 
@@ -1248,7 +1248,7 @@ extension RedshiftData {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Resource identifier associated with the exception.
         public let resourceId: String
 

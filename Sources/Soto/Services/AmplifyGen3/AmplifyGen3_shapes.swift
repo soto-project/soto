@@ -5577,7 +5577,7 @@ extension AmplifyGen3 {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before you retry the request.
         public let retryAfterSeconds: Int?
 
@@ -7445,7 +7445,7 @@ extension AmplifyGen3 {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the service quota that was exceeded.
         public let quotaCode: String?
         /// The code of the service that the quota belongs to.
@@ -7629,7 +7629,7 @@ extension AmplifyGen3 {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the service quota that caused the throttling.
         public let quotaCode: String?
         /// The number of seconds to wait before you retry the request.

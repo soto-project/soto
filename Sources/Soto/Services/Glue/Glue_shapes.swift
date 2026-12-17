@@ -14551,7 +14551,7 @@ extension Glue {
         }
     }
 
-    public struct EntityNotFoundException: AWSErrorShape {
+    public struct EntityNotFoundException: AWSDecodableShape {
         /// Indicates whether or not the exception relates to a federated source.
         public let fromFederationSource: Bool?
 
@@ -14938,7 +14938,7 @@ extension Glue {
         }
     }
 
-    public struct FederatedResourceAlreadyExistsException: AWSErrorShape {
+    public struct FederatedResourceAlreadyExistsException: AWSDecodableShape {
         /// The associated Glue resource already exists.
         public let associatedGlueResource: String?
 
@@ -14993,7 +14993,7 @@ extension Glue {
         }
     }
 
-    public struct FederationSourceException: AWSErrorShape {
+    public struct FederationSourceException: AWSDecodableShape {
         /// The error code of the problem.
         public let federationSourceErrorCode: FederationSourceErrorCode?
 
@@ -21999,7 +21999,7 @@ extension Glue {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         /// Indicates whether or not the exception relates to a federated source.
         public let fromFederationSource: Bool?
 

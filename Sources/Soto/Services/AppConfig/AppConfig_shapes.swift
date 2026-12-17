@@ -452,7 +452,7 @@ extension AppConfig {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let details: BadRequestDetails?
         public let reason: BadRequestReason?
 
@@ -3294,7 +3294,7 @@ extension AppConfig {
         }
     }
 
-    public struct PayloadTooLargeException: AWSErrorShape {
+    public struct PayloadTooLargeException: AWSDecodableShape {
         public let limit: Float?
         public let measure: BytesMeasure?
         public let size: Float?
@@ -3313,7 +3313,7 @@ extension AppConfig {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable

@@ -87,7 +87,7 @@ extension Signin {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// One of TOKEN_EXPIRED, AUTHCODE_EXPIRED, USER_CREDENTIALS_CHANGED, or INSUFFICIENT_PERMISSIONS.
         public let error: OAuth2ErrorCode
 
@@ -200,7 +200,7 @@ extension Signin {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// OAuth 2.0 error code indicating conflict
         /// Will be CONFLICT
         public let error: OAuth2ErrorCode
@@ -756,7 +756,7 @@ extension Signin {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Will be server_error.
         public let error: OAuth2ErrorCode
 
@@ -866,7 +866,7 @@ extension Signin {
         }
     }
 
-    public struct InvalidGrantException: AWSErrorShape {
+    public struct InvalidGrantException: AWSDecodableShape {
         /// Will be invalid_grant.
         public let error: OAuth2ErrorCode
 
@@ -880,7 +880,7 @@ extension Signin {
         }
     }
 
-    public struct InvalidScopeException: AWSErrorShape {
+    public struct InvalidScopeException: AWSDecodableShape {
         /// Will be invalid_scope.
         public let error: OAuth2ErrorCode
 
@@ -1164,7 +1164,7 @@ extension Signin {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// OAuth 2.0 error code indicating resource not found
         /// Will be RESOURCE_NOT_FOUND
         public let error: OAuth2ErrorCode
@@ -1218,7 +1218,7 @@ extension Signin {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// OAuth 2.0 error code indicating service quota exceeded
         /// Will be SERVICE_QUOTA_EXCEEDED
         public let error: OAuth2ErrorCode
@@ -1233,7 +1233,7 @@ extension Signin {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// Will be service_unavailable.
         public let error: OAuth2ErrorCode
 
@@ -1311,7 +1311,7 @@ extension Signin {
         }
     }
 
-    public struct TooManyRequestsError: AWSErrorShape {
+    public struct TooManyRequestsError: AWSDecodableShape {
         /// Will be rate_exceeded.
         public let error: OAuth2ErrorCode
 
@@ -1325,7 +1325,7 @@ extension Signin {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The specific code depends on which validation failed.
         public let error: OAuth2ErrorCode
 

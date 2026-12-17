@@ -630,7 +630,7 @@ extension Kafka {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -1127,7 +1127,7 @@ extension Kafka {
         }
     }
 
-    public struct ClusterConnectivityException: AWSErrorShape {
+    public struct ClusterConnectivityException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -1572,7 +1572,7 @@ extension Kafka {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -1682,7 +1682,7 @@ extension Kafka {
         }
     }
 
-    public struct ControllerMovedException: AWSErrorShape {
+    public struct ControllerMovedException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -3499,7 +3499,7 @@ extension Kafka {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -3665,7 +3665,7 @@ extension Kafka {
         }
     }
 
-    public struct GroupSubscribedToTopicException: AWSErrorShape {
+    public struct GroupSubscribedToTopicException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -3753,7 +3753,7 @@ extension Kafka {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -4067,7 +4067,7 @@ extension Kafka {
         }
     }
 
-    public struct KafkaRequestException: AWSErrorShape {
+    public struct KafkaRequestException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -4081,7 +4081,7 @@ extension Kafka {
         }
     }
 
-    public struct KafkaTimeoutException: AWSErrorShape {
+    public struct KafkaTimeoutException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -5161,7 +5161,7 @@ extension Kafka {
         }
     }
 
-    public struct NotControllerException: AWSErrorShape {
+    public struct NotControllerException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -5175,7 +5175,7 @@ extension Kafka {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -5484,7 +5484,7 @@ extension Kafka {
         }
     }
 
-    public struct ReassignmentInProgressException: AWSErrorShape {
+    public struct ReassignmentInProgressException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -6095,7 +6095,7 @@ extension Kafka {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -6315,7 +6315,7 @@ extension Kafka {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -6351,7 +6351,7 @@ extension Kafka {
         }
     }
 
-    public struct TopicExistsException: AWSErrorShape {
+    public struct TopicExistsException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -6560,7 +6560,7 @@ extension Kafka {
         }
     }
 
-    public struct UnauthorizedException: AWSErrorShape {
+    public struct UnauthorizedException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 
@@ -6574,7 +6574,7 @@ extension Kafka {
         }
     }
 
-    public struct UnknownTopicOrPartitionException: AWSErrorShape {
+    public struct UnknownTopicOrPartitionException: AWSDecodableShape {
         /// The parameter that caused the error.
         public let invalidParameter: String?
 

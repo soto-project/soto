@@ -826,7 +826,7 @@ extension VPCLattice {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The resource ID.
         public let resourceId: String
         /// The resource type.
@@ -4022,7 +4022,7 @@ extension VPCLattice {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying.
         public let retryAfterSeconds: Int?
 
@@ -5349,7 +5349,7 @@ extension VPCLattice {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resource ID.
         public let resourceId: String
         /// The resource type.
@@ -5784,7 +5784,7 @@ extension VPCLattice {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String
         /// The resource ID.
@@ -6159,7 +6159,7 @@ extension VPCLattice {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying.
@@ -6954,7 +6954,7 @@ extension VPCLattice {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason.

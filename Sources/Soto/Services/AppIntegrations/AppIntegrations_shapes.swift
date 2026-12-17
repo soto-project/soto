@@ -2139,7 +2139,7 @@ extension AppIntegrations {
 /// Error enum for AppIntegrations
 public struct AppIntegrationsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request conflicts with the current state of the resource. Verify the resource's current state and retry the request.

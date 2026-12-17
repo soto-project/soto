@@ -272,7 +272,7 @@ extension Invoicing {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// You don't have sufficient access to perform this action.
         public let resourceName: String?
 
@@ -373,7 +373,7 @@ extension Invoicing {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String?
         /// The type of resource that caused the conflict.
@@ -1101,7 +1101,7 @@ extension Invoicing {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The processing request failed because of an unknown error, exception, or failure.
         public let retryAfterSeconds: Int?
 
@@ -2163,7 +2163,7 @@ extension Invoicing {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The resource could not be found.
         public let resourceName: String?
 
@@ -2581,7 +2581,7 @@ extension Invoicing {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  The input fails to satisfy the constraints specified by an Amazon Web Services service.
         public let fieldList: [ValidationExceptionField]?
         /// You don't have sufficient access to perform this action.

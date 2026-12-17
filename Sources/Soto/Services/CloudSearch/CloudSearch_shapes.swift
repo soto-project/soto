@@ -265,7 +265,7 @@ extension CloudSearch {
         }
     }
 
-    public struct BaseException: AWSErrorShape {
+    public struct BaseException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1136,7 +1136,7 @@ extension CloudSearch {
         }
     }
 
-    public struct DisabledOperationException: AWSErrorShape {
+    public struct DisabledOperationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1577,7 +1577,7 @@ extension CloudSearch {
         }
     }
 
-    public struct InternalException: AWSErrorShape {
+    public struct InternalException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1590,7 +1590,7 @@ extension CloudSearch {
         }
     }
 
-    public struct InvalidTypeException: AWSErrorShape {
+    public struct InvalidTypeException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1643,7 +1643,7 @@ extension CloudSearch {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1792,7 +1792,7 @@ extension CloudSearch {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1805,7 +1805,7 @@ extension CloudSearch {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -2138,7 +2138,7 @@ extension CloudSearch {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

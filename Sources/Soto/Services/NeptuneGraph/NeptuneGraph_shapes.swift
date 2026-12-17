@@ -461,7 +461,7 @@ extension NeptuneGraph {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The reason for the conflict exception.
         public let reason: ConflictExceptionReason?
 
@@ -2949,7 +2949,7 @@ extension NeptuneGraph {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service quota code of the resource for which quota was exceeded.
         public let quotaCode: String?
         /// The identifier of the resource that exceeded quota.
@@ -3459,7 +3459,7 @@ extension NeptuneGraph {
         public init() {}
     }
 
-    public struct UnprocessableException: AWSErrorShape {
+    public struct UnprocessableException: AWSDecodableShape {
         /// The reason for the unprocessable exception.
         public let reason: UnprocessableExceptionReason
 
@@ -3662,7 +3662,7 @@ extension NeptuneGraph {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason that the resource could not be validated.
         public let reason: ValidationExceptionReason?
 

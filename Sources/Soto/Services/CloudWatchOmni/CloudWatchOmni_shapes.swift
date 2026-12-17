@@ -2718,7 +2718,7 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The type of conflict that caused the request to fail. Not always present.
         public let conflictType: String?
         /// The identifier of the resource that is in conflict. Not always present.
@@ -9241,7 +9241,7 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that could not be found. Not always present.
         public let resourceId: String?
         /// The type of the resource that could not be found. Not always present.
@@ -10580,7 +10580,7 @@ extension CloudWatchOmni {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request. Not always
         /// present.
         public let retryAfterSeconds: Int?

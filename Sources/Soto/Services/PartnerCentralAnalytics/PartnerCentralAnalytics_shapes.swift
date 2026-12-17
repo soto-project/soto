@@ -503,7 +503,7 @@ extension PartnerCentralAnalytics {
 /// Error enum for PartnerCentralAnalytics
 public struct PartnerCentralAnalyticsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// This exception is thrown when the client is not authorized to perform an action
         case accessDeniedException = "AccessDeniedException"
         /// This exception is thrown when the request is not formatted correctly.

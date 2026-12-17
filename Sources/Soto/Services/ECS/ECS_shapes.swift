@@ -1970,7 +1970,7 @@ extension ECS {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The existing task ARNs which are already associated with the clientToken.
         public let resourceIds: [String]?
 

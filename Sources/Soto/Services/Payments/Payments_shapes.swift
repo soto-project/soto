@@ -366,7 +366,7 @@ extension Payments {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason that access was denied. The following values are valid:    NOT_AUTHORIZED – Your IAM policies don't allow this action.    INVALID_ACCOUNT_STATE – Your Amazon Web Services account isn't in a state that allows this action, for example because registration isn't complete or the account is suspended.    OTHER – Access was denied for another reason.
         public let reason: AccessDeniedExceptionReason?
 
@@ -844,7 +844,7 @@ extension Payments {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The suggested number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -1070,7 +1070,7 @@ extension Payments {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that wasn't found.
         public let resourceId: String?
         /// The type of the resource that wasn't found.
@@ -1114,7 +1114,7 @@ extension Payments {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The suggested number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -1194,7 +1194,7 @@ extension Payments {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The request members that failed validation. This member is populated when reason is FIELD_VALIDATION_FAILED.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that validation failed. The following values are valid:    CANNOT_PARSE – The request body couldn't be parsed, or a value isn't of the expected type.    FIELD_VALIDATION_FAILED – One or more members failed validation. fieldList names them.    INVALID_PAGINATION_TOKEN – The nextToken is malformed or expired, or doesn't match the original request. Start again from the first page.    UNSUPPORTED_ACTION – The request is well formed, but the action isn't supported for your account, Region, or resource.    OTHER – The request isn't valid for another reason.

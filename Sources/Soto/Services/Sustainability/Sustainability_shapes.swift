@@ -511,7 +511,7 @@ extension Sustainability {
 /// Error enum for Sustainability
 public struct SustainabilityErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The request processing has failed because of an unknown error, exception, or failure.

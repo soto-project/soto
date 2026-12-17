@@ -8166,7 +8166,7 @@ extension GeoRoutes {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field where the invalid entry was detected.
         public let fieldList: [ValidationExceptionField]
         /// A message with the reason for the validation exception error.

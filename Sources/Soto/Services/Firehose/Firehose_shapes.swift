@@ -2992,7 +2992,7 @@ extension Firehose {
         }
     }
 
-    public struct InvalidKMSResourceException: AWSErrorShape {
+    public struct InvalidKMSResourceException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3005,7 +3005,7 @@ extension Firehose {
         }
     }
 
-    public struct InvalidSourceException: AWSErrorShape {
+    public struct InvalidSourceException: AWSDecodableShape {
         public let code: String?
 
         @inlinable

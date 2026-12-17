@@ -3005,7 +3005,7 @@ extension GameLiftStreams {
 /// Error enum for GameLiftStreams
 public struct GameLiftStreamsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don't have the required permissions to access this Amazon GameLift Streams resource. Correct the permissions before you try again.
         case accessDeniedException = "AccessDeniedException"
         /// The requested operation would cause a conflict with the current state of a service resource associated with the request. Resolve the conflict before retrying this request.

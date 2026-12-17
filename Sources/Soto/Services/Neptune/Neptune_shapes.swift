@@ -5585,7 +5585,7 @@ extension Neptune {
 /// Error enum for Neptune
 public struct NeptuneErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Specified CIDRIP or EC2 security group is not authorized for the specified DB security group. Neptune may not also be authorized via IAM to perform necessary actions on your behalf.
         case authorizationNotFoundFault = "AuthorizationNotFound"
         ///  CertificateIdentifier does not refer to an existing certificate.

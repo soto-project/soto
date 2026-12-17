@@ -1813,7 +1813,7 @@ extension Evs {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that could not be found.
         public let resourceId: String
         /// The type of the resource that is associated with the error.
@@ -1905,7 +1905,7 @@ extension Evs {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The seconds to wait to retry.
         public let retryAfterSeconds: Int?
 
@@ -2023,7 +2023,7 @@ extension Evs {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that didn't validate.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the exception.

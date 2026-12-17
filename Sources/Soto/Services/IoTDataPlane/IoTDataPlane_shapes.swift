@@ -704,7 +704,7 @@ extension IoTDataPlane {
 /// Error enum for IoTDataPlane
 public struct IoTDataPlaneErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified version does not match the version of the document.
         case conflictException = "ConflictException"
         /// The caller isn't authorized to make the request.

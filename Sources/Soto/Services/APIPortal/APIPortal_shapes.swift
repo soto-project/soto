@@ -4143,7 +4143,7 @@ extension APIPortal {
 /// Error enum for APIPortal
 public struct APIPortalErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have permission to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The request is not valid. The message identifies the field or value that failed validation.

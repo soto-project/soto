@@ -1119,7 +1119,7 @@ extension MWAA {
         public init() {}
     }
 
-    public struct RestApiClientException: AWSErrorShape {
+    public struct RestApiClientException: AWSDecodableShape {
         /// The error response data from the Apache Airflow REST API call, provided as a JSON object.
         public let restApiResponse: AWSDocument?
         /// The HTTP status code returned by the Apache Airflow REST API call.
@@ -1137,7 +1137,7 @@ extension MWAA {
         }
     }
 
-    public struct RestApiServerException: AWSErrorShape {
+    public struct RestApiServerException: AWSDecodableShape {
         /// The error response data from the Apache Airflow REST API call, provided as a JSON object.
         public let restApiResponse: AWSDocument?
         /// The HTTP status code returned by the Apache Airflow REST API call.

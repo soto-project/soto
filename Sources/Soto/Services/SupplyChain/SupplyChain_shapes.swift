@@ -2735,7 +2735,7 @@ extension SupplyChain {
 /// Error enum for SupplyChain
 public struct SupplyChainErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have the required privileges to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// Updating or deleting a resource can cause an inconsistent state.

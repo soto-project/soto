@@ -182,7 +182,7 @@ extension Forecastquery {
 /// Error enum for Forecastquery
 public struct ForecastqueryErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The value is invalid or is too long.
         case invalidInputException = "InvalidInputException"
         /// The token is not valid. Tokens expire after 24 hours.

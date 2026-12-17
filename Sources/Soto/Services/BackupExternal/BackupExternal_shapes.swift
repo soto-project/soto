@@ -2988,7 +2988,7 @@ extension BackupExternal {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Identifier of the resource the quota is counted within. For a per-account quota, the
         /// account ID.
         public let resourceId: String?

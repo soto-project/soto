@@ -250,7 +250,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String?
         /// The type of the resource that caused the conflict.
@@ -1089,7 +1089,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -1106,7 +1106,7 @@ extension LambdaMicrovms {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct InvalidParameterValueException: AWSErrorShape {
+    public struct InvalidParameterValueException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1826,7 +1826,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct ResourceConflictException: AWSErrorShape {
+    public struct ResourceConflictException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -1840,7 +1840,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that was not found.
@@ -2044,7 +2044,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct ServiceException: AWSErrorShape {
+    public struct ServiceException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 
@@ -2058,7 +2058,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code of the exceeded service quota.
         public let quotaCode: String?
         /// The identifier of the resource that exceeded the quota.
@@ -2197,7 +2197,7 @@ extension LambdaMicrovms {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code of the throttled service quota.
         public let quotaCode: String?
         /// The number of seconds to wait before retrying the request.
@@ -2226,7 +2226,7 @@ extension LambdaMicrovms {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The exception type.
         public let type: String?
 

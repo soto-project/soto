@@ -1051,7 +1051,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String?
         /// Type of the resource affected.
@@ -3199,7 +3199,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -4283,7 +4283,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Hypothetical identifier of the resource affected.
         public let resourceId: String?
         /// Hypothetical type of the resource affected.
@@ -4341,7 +4341,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The originating quota.
         public let quotaCode: String?
         /// Identifier of the resource affected.
@@ -4578,7 +4578,7 @@ extension WorkSpacesWeb {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The originating quota.
         public let quotaCode: String?
         /// Advice to clients on when the call can be safely retried.
@@ -4607,7 +4607,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// Name of the resource affected.
         public let resourceName: String?
 
@@ -5602,7 +5602,7 @@ extension WorkSpacesWeb {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field that caused the error.
         public let fieldList: [ValidationExceptionField]?
         /// Reason the request failed validation

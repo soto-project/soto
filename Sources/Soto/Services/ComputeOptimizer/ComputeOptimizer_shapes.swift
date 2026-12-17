@@ -5569,7 +5569,7 @@ extension ComputeOptimizer {
 /// Error enum for ComputeOptimizer
 public struct ComputeOptimizerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// An internal error has occurred. Try your call again.

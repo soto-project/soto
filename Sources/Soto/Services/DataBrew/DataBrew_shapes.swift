@@ -4600,7 +4600,7 @@ extension DataBrew {
 /// Error enum for DataBrew
 public struct DataBrewErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access to the specified resource was denied.
         case accessDeniedException = "AccessDeniedException"
         /// Updating or deleting a resource can cause an inconsistent state.

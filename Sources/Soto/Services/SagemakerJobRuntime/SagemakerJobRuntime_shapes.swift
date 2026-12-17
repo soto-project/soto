@@ -262,7 +262,7 @@ extension SagemakerJobRuntime {
 /// Error enum for SagemakerJobRuntime
 public struct SagemakerJobRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have permission to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The request conflicts with the current state of the resource.

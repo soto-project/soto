@@ -1029,7 +1029,7 @@ extension Mgn {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1382,7 +1382,7 @@ extension Mgn {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         /// Conflict Exception specific errors.
         public let errors: [ErrorDetails]?
@@ -3670,7 +3670,7 @@ extension Mgn {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The server encountered an unexpected condition that prevented it from fulfilling the request. The request will be retried again after x seconds.
         public let retryAfterSeconds: Int64?
 
@@ -8022,7 +8022,7 @@ extension Mgn {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// Resource ID not found error.
         public let resourceId: String?
@@ -8316,7 +8316,7 @@ extension Mgn {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// Exceeded the service quota code.
         public let quotaCode: String?
@@ -9813,7 +9813,7 @@ extension Mgn {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Reached throttling quota exception.
         public let quotaCode: String?
         /// Reached throttling quota exception will retry after x seconds.
@@ -9896,7 +9896,7 @@ extension Mgn {
         }
     }
 
-    public struct UninitializedAccountException: AWSErrorShape {
+    public struct UninitializedAccountException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -10917,7 +10917,7 @@ extension Mgn {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let code: String?
         /// Validate exception field list.
         public let fieldList: [ValidationExceptionField]?

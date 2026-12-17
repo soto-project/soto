@@ -1536,7 +1536,7 @@ extension BackupGateway {
 /// Error enum for BackupGateway
 public struct BackupGatewayErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The operation cannot proceed because you have insufficient permissions.
         case accessDeniedException = "AccessDeniedException"
         /// The operation cannot proceed because it is not supported.

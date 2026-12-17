@@ -1038,7 +1038,7 @@ extension RolesAnywhere {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The recommended number of seconds after which the client should retry the request.
         public let retryAfterSeconds: Int?
 

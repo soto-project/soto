@@ -1031,7 +1031,7 @@ extension NetworkMonitor {
 /// Error enum for NetworkMonitor
 public struct NetworkMonitorErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// This operation attempted to create a resource that already exists.

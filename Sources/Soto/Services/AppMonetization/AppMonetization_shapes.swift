@@ -1479,7 +1479,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource in a conflicting state.
         public let resourceId: String?
         /// Type of the resource in a conflicting state.
@@ -4064,7 +4064,7 @@ extension AppMonetization {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -5849,7 +5849,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Identifier of the resource that was not found.
         public let resourceId: String?
         /// Type of the resource that was not found (for example, "App" or "Plan").
@@ -5897,7 +5897,7 @@ extension AppMonetization {
         }
     }
 
-    public struct RevisionConflictException: AWSErrorShape {
+    public struct RevisionConflictException: AWSDecodableShape {
         /// Current revision, so the client can retry without a separate read.
         public let currentRevision: Int
 
@@ -5911,7 +5911,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Service Quotas identifier for the exceeded quota.
         public let quotaCode: String?
         /// Identifier of the resource affected.
@@ -5937,7 +5937,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// Advice to clients on when the call can be safely retried.
         public let retryAfterSeconds: Int?
 
@@ -6206,7 +6206,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// Service Quotas identifier for the throttled quota.
         public let quotaCode: String?
         /// Advice to clients on when the call can be safely retried.
@@ -6789,7 +6789,7 @@ extension AppMonetization {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The specific input fields that failed validation, when applicable.
         public let fieldList: [ValidationExceptionField]?
         /// Machine-readable reason the request failed validation, so callers act without parsing the message.

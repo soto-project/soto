@@ -3352,7 +3352,7 @@ extension MemoryDB {
 /// Error enum for MemoryDB
 public struct MemoryDBErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An ACL with the specified name already exists.
         case aclAlreadyExistsFault = "ACLAlreadyExistsFault"
         /// The specified ACL does not exist.

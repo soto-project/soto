@@ -264,7 +264,7 @@ extension RedshiftServerless {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -3275,7 +3275,7 @@ extension RedshiftServerless {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the resource that could not be found.
         public let resourceName: String?
 
@@ -3987,7 +3987,7 @@ extension RedshiftServerless {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -4000,7 +4000,7 @@ extension RedshiftServerless {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource that exceeded the number of tags allowed for a resource.
         public let resourceName: String?
 

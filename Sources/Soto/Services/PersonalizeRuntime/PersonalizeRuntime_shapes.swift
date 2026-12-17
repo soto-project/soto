@@ -373,7 +373,7 @@ extension PersonalizeRuntime {
 /// Error enum for PersonalizeRuntime
 public struct PersonalizeRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Provide a valid value for the field or parameter.
         case invalidInputException = "InvalidInputException"
         /// The specified resource does not exist.

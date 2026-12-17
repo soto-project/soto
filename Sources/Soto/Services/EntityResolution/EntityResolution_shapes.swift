@@ -1045,7 +1045,7 @@ extension EntityResolution {
         }
     }
 
-    public struct ExceedsLimitException: AWSErrorShape {
+    public struct ExceedsLimitException: AWSDecodableShape {
         /// The name of the quota that has been breached.
         public let quotaName: String?
         /// The current quota value for the customers.

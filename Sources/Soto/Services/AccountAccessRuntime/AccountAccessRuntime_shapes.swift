@@ -211,7 +211,7 @@ extension AccountAccessRuntime {
 /// Error enum for AccountAccessRuntime
 public struct AccountAccessRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You are authenticated but not authorized to perform the requested action, such as assuming a role that you aren't entitled to. This error returns an HTTP 403 status code.
         case accessDeniedException = "AccessDeniedException"
         /// An internal server error occurred. Retry the request. If the problem persists, contact Amazon Web Services Support. This error returns an HTTP 500 status code.

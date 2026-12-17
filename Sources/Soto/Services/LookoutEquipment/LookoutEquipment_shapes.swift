@@ -4277,7 +4277,7 @@ extension LookoutEquipment {
 /// Error enum for LookoutEquipment
 public struct LookoutEquipmentErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request could not be completed because you do not have access to the resource.
         case accessDeniedException = "AccessDeniedException"
         ///  The request could not be completed due to a conflict with the current state of the target resource.

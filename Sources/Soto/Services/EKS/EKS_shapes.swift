@@ -2001,7 +2001,7 @@ extension EKS {
         }
     }
 
-    public struct ClientException: AWSErrorShape {
+    public struct ClientException: AWSDecodableShape {
         /// The Amazon EKS add-on name associated with the exception.
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -5117,7 +5117,7 @@ extension EKS {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// The specified parameter for the add-on name is invalid. Review the available parameters for the API request
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -5147,7 +5147,7 @@ extension EKS {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         /// The request is invalid given the state of the add-on name. Check the state of the cluster and the associated operations.
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -5173,7 +5173,7 @@ extension EKS {
         }
     }
 
-    public struct InvalidStateException: AWSErrorShape {
+    public struct InvalidStateException: AWSDecodableShape {
         /// The Amazon EKS cluster associated with the exception.
         public let clusterName: String?
 
@@ -7114,7 +7114,7 @@ extension EKS {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         /// The specified add-on name is in use.
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -7136,7 +7136,7 @@ extension EKS {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         /// The Amazon EKS cluster associated with the exception.
         public let clusterName: String?
         /// The Amazon EKS managed node group associated with the exception.
@@ -7158,7 +7158,7 @@ extension EKS {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The Amazon EKS add-on name associated with the exception.
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -7288,7 +7288,7 @@ extension EKS {
         }
     }
 
-    public struct ServerException: AWSErrorShape {
+    public struct ServerException: AWSDecodableShape {
         /// The Amazon EKS add-on name associated with the exception.
         public let addonName: String?
         /// The Amazon EKS cluster associated with the exception.
@@ -7480,7 +7480,7 @@ extension EKS {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The Amazon EKS cluster associated with the exception.
         public let clusterName: String?
 
@@ -7494,7 +7494,7 @@ extension EKS {
         }
     }
 
-    public struct UnsupportedAvailabilityZoneException: AWSErrorShape {
+    public struct UnsupportedAvailabilityZoneException: AWSDecodableShape {
         /// The Amazon EKS cluster associated with the exception.
         public let clusterName: String?
         /// The Amazon EKS managed node group associated with the exception.

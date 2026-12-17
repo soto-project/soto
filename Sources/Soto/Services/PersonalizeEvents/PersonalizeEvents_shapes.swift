@@ -416,7 +416,7 @@ extension PersonalizeEvents {
 /// Error enum for PersonalizeEvents
 public struct PersonalizeEventsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Provide a valid value for the field or parameter.
         case invalidInputException = "InvalidInputException"
         /// The specified resource is in use.

@@ -1748,7 +1748,7 @@ extension CodeGuruReviewer {
 /// Error enum for CodeGuruReviewer
 public struct CodeGuruReviewerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// The requested operation would cause a conflict with the current state of a service resource associated with the request. Resolve the conflict before retrying this request.

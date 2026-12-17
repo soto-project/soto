@@ -4178,7 +4178,7 @@ extension ElasticLoadBalancingV2 {
 /// Error enum for ElasticLoadBalancingV2
 public struct ElasticLoadBalancingV2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified allocation ID does not exist.
         case allocationIdNotFoundException = "AllocationIdNotFound"
         /// The specified ALPN policy is not supported.

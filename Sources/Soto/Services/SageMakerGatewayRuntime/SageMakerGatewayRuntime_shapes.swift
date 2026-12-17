@@ -238,7 +238,7 @@ extension SageMakerGatewayRuntime {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that was not found: the gateway ID, or the model
         /// name.
         public let resourceId: String?

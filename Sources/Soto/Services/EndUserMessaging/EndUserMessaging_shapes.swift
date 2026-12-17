@@ -458,7 +458,7 @@ extension EndUserMessaging {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that the request conflicts with.
         public let resourceId: String?
         /// The type of the resource that the request conflicts with.
@@ -1952,7 +1952,7 @@ extension EndUserMessaging {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that could not be found.
         public let resourceId: String?
         /// The type of the resource that could not be found.
@@ -2859,7 +2859,7 @@ extension EndUserMessaging {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of the specific failures that were found while validating the input. A member can appear in the list more than once if it failed to satisfy multiple constraints.
         public let fieldList: [ValidationExceptionField]?
 

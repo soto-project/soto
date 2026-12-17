@@ -1509,7 +1509,7 @@ extension Scheduler {
 /// Error enum for Scheduler
 public struct SchedulerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Updating or deleting the resource can cause an inconsistent state.
         case conflictException = "ConflictException"
         /// Unexpected error encountered while processing the request.

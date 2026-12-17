@@ -699,7 +699,7 @@ extension Transcribe {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// A code that identifies why the audio in your request was rejected. Currently, TranscribeAudio returns this field, and only for problems with your audio. It isn't returned for other validation errors. Possible values:    audioTooLong: The audio is longer than the maximum duration of 1 hour.    audioTooShort: The audio is shorter than 0.5 seconds.    audioFileTooLarge: The audio is larger than the maximum size.    unsupportedAudioFormat: The media format isn't supported.    unsupportedChannelCount: You enabled ChannelIdentification and the audio has more than two channels.    invalidAudio: Amazon Transcribe couldn't decode the audio.    mediaDownloadFailed: Amazon Transcribe couldn't download the audio at your MediaFileUri.
         public let reason: BadRequestExceptionReason?
 

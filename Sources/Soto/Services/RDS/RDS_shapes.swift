@@ -18481,7 +18481,7 @@ extension RDS {
 /// Error enum for RDS
 public struct RDSErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified CIDR IP range or Amazon EC2 security group is already authorized for the specified DB security group.
         case authorizationAlreadyExistsFault = "AuthorizationAlreadyExists"
         /// The specified CIDR IP range or Amazon EC2 security group might not be authorized for the specified DB security group. Or, RDS might not be authorized to perform necessary actions using IAM on your behalf.

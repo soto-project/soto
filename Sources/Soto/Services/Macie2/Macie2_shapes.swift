@@ -7080,7 +7080,7 @@ extension Macie2 {
 /// Error enum for Macie2
 public struct Macie2ErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Provides information about an error that occurred due to insufficient access to a specified resource.
         case accessDeniedException = "AccessDeniedException"
         /// Provides information about an error that occurred due to a versioning conflict for a specified resource.

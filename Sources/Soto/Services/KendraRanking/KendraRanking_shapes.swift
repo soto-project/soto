@@ -607,7 +607,7 @@ extension KendraRanking {
 /// Error enum for KendraRanking
 public struct KendraRankingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You don’t have sufficient access to perform this action.  Please ensure you have the required permission policies  and user accounts and try again.
         case accessDeniedException = "AccessDeniedException"
         /// A conflict occurred with the request. Please fix any  inconsistencies with your resources and try again.

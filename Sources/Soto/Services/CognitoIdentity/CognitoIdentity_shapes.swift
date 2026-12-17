@@ -1374,7 +1374,7 @@ extension CognitoIdentity {
 /// Error enum for CognitoIdentity
 public struct CognitoIdentityErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Thrown if there are parallel requests to modify a resource.
         case concurrentModificationException = "ConcurrentModificationException"
         /// The provided developer user identifier is already registered with Cognito under a different identity ID.

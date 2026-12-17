@@ -853,7 +853,7 @@ extension CodeStarNotifications {
 /// Error enum for CodeStarNotifications
 public struct CodeStarNotificationsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  CodeStar Notifications can't create the notification rule because you do not have sufficient permissions.
         case accessDeniedException = "AccessDeniedException"
         ///  CodeStar Notifications can't complete the request because the resource is being modified by another process. Wait a few minutes and try again.

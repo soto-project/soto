@@ -1064,7 +1064,7 @@ extension Shield {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// Fields that caused the exception.
         public let fields: [ValidationExceptionField]?
         /// Additional information about the exception.
@@ -1100,7 +1100,7 @@ extension Shield {
         }
     }
 
-    public struct LimitsExceededException: AWSErrorShape {
+    public struct LimitsExceededException: AWSDecodableShape {
         /// The threshold that would be exceeded.
         public let limit: Int64?
         /// The type of limit that would be exceeded.
@@ -1503,7 +1503,7 @@ extension Shield {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         /// The type of resource that already exists.
         public let resourceType: String?
 
@@ -1517,7 +1517,7 @@ extension Shield {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Type of resource.
         public let resourceType: String?
 

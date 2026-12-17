@@ -1321,7 +1321,7 @@ extension Interconnect {
 /// Error enum for Interconnect
 public struct InterconnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The calling principal is not allowed to access the specified resource, or the resource does not exist.
         case accessDeniedException = "AccessDeniedException"
         /// The request was denied due to a conflict.

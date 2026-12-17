@@ -869,7 +869,7 @@ extension CredentialBrokerControl {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let reason: AccessDeniedReason?
 
         @inlinable
@@ -1113,7 +1113,7 @@ extension CredentialBrokerControl {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let reason: ConflictExceptionReason
         /// The identifier of the resource the request conflicted with, when the service attributes the conflict to a single resource.
         public let resourceId: String?
@@ -1808,7 +1808,7 @@ extension CredentialBrokerControl {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.
         public let retryAfterSeconds: Int?
 
@@ -2223,7 +2223,7 @@ extension CredentialBrokerControl {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that could not be found, echoed from the request.
         public let resourceId: String?
         /// The type of the resource named by resourceId, when present.
@@ -2312,7 +2312,7 @@ extension CredentialBrokerControl {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The Service Quotas requirement that identifies the originating quota.
         public let quotaCode: String?
         /// The identifier of the resource whose quota was exceeded, when the quota applies to a specific resource rather than the account.
@@ -2405,7 +2405,7 @@ extension CredentialBrokerControl {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying. If this field is absent, retry with exponential backoff.
         public let retryAfterSeconds: Int?
 
@@ -2672,7 +2672,7 @@ extension CredentialBrokerControl {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let reason: ValidationExceptionReason
 
         @inlinable

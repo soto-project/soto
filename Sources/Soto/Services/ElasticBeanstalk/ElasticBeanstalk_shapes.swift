@@ -4078,7 +4078,7 @@ extension ElasticBeanstalk {
 /// Error enum for ElasticBeanstalk
 public struct ElasticBeanstalkErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// CodeBuild is not available in the specified region.
         case codeBuildNotInServiceRegionException = "CodeBuildNotInServiceRegionException"
         /// A generic service exception has occurred.

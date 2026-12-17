@@ -2030,7 +2030,7 @@ extension Context {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the resource that caused the conflict. When several resources caused it, a comma-separated list of their IDs.
         public let resourceId: String?
         /// The type of the resource that caused the conflict. Valid values:    agent-context - An agent context.    connection - A connection.    curation-policy - A curation policy.    evaluation - Reserved for future use.    ontology - An ontology.    ontology-induction - An ontology induction.    resource-policy - A resource-based policy.
@@ -5487,7 +5487,7 @@ extension Context {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that was not found.
         public let resourceId: String?
         /// The type of the resource that wasn't found. Valid values:    agent-context - An agent context.    connection - A connection.    curation-policy - A curation policy.    evaluation - Reserved for future use.    ontology - An ontology.    ontology-induction - An ontology induction.    resource-policy - A resource-based policy.
@@ -5699,7 +5699,7 @@ extension Context {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota that the request would exceed.
         public let quotaCode: String?
         /// The ID of the resource that the quota applies to.
@@ -6164,7 +6164,7 @@ extension Context {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the quota that throttled the request.
         public let quotaCode: String?
         /// The number of seconds to wait before you retry the request, if AWS Context provides one.
@@ -6840,7 +6840,7 @@ extension Context {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The fields that failed validation, each with a message that describes why.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that the input failed validation. Valid values:    unknownOperation - The operation isn't recognized.    cannotParse - The request couldn't be parsed.    fieldValidationFailed - One or more fields failed validation. fieldList describes them.    other - Another reason. message describes it.

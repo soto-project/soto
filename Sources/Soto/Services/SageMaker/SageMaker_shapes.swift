@@ -61249,7 +61249,7 @@ extension SageMaker {
 /// Error enum for SageMaker
 public struct SageMakerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// There was a conflict when you attempted to modify a SageMaker entity such as an Experiment or Artifact.
         case conflictException = "ConflictException"
         /// The resource that you are trying to create already exists. Use a different resource name, or delete the existing resource before retrying.

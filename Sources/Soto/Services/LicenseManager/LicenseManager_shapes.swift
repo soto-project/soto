@@ -4069,7 +4069,7 @@ extension LicenseManager {
         }
     }
 
-    public struct RedirectException: AWSErrorShape {
+    public struct RedirectException: AWSDecodableShape {
         public let location: String?
 
         @inlinable

@@ -195,7 +195,7 @@ extension SSMGuiConnect {
 /// Error enum for SSMGuiConnect
 public struct SSMGuiConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// An error occurred due to a conflict.

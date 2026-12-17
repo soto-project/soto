@@ -405,7 +405,7 @@ extension S3Outposts {
 /// Error enum for S3Outposts
 public struct S3OutpostsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Access was denied for this action.
         case accessDeniedException = "AccessDeniedException"
         /// There was a conflict with this action, and it could not be completed.

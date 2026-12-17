@@ -13259,7 +13259,7 @@ extension MediaConnect {
 /// Error enum for MediaConnect
 public struct MediaConnectErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Exception raised by Elemental MediaConnect when adding the flow output. See the error message for the operation for more information on the cause of this exception.
         case addFlowOutputs420Exception = "AddFlowOutputs420Exception"
         /// This exception is thrown if the request contains a semantic error. The precise meaning depends on the API, and is documented in the error message.

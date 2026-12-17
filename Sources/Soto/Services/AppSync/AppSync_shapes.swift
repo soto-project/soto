@@ -831,7 +831,7 @@ extension AppSync {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let detail: BadRequestDetail?
         public let reason: BadRequestReason?
 

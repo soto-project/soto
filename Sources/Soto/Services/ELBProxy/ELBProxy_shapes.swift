@@ -1387,7 +1387,7 @@ extension ELBProxy {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The ID of the resource that caused the service quota to be exceeded.

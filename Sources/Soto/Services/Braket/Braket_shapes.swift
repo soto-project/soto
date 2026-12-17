@@ -1966,7 +1966,7 @@ extension Braket {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The validation failures in the program set submitted in the request.
         public let programSetValidationFailures: [ProgramSetValidationFailure]?
         /// The reason for validation failure.

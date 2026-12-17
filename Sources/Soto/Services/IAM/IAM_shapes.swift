@@ -11335,7 +11335,7 @@ extension IAM {
 /// Error enum for IAM
 public struct IAMErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The request was rejected because the account making the request is not the management account or delegated administrator account for centralized root access.
         case accountNotManagementOrDelegatedAdministratorException = "AccountNotManagementOrDelegatedAdministratorException"
         /// The request was rejected because the account making the request is not the management account for the organization.

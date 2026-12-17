@@ -306,7 +306,7 @@ extension AgentDiscovery {
 /// Error enum for AgentDiscovery
 public struct AgentDiscoveryErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Thrown on an internal defect — a bug or malformed state, not a failed dependency.
         /// ⚠️ Deliberately a **permanent** failure. Repeating a request that failed to serialize will fail
         /// identically, so treating a 500 as retryable would spin a poison message through redelivery forever

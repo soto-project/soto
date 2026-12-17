@@ -113,7 +113,7 @@ extension CloudHSM {
         }
     }
 
-    public struct CloudHsmInternalException: AWSErrorShape {
+    public struct CloudHsmInternalException: AWSDecodableShape {
         /// Indicates if the action can be retried.
         public let retryable: Bool?
 
@@ -127,7 +127,7 @@ extension CloudHSM {
         }
     }
 
-    public struct CloudHsmServiceException: AWSErrorShape {
+    public struct CloudHsmServiceException: AWSDecodableShape {
         /// Indicates if the action can be retried.
         public let retryable: Bool?
 
@@ -654,7 +654,7 @@ extension CloudHSM {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         /// Indicates if the action can be retried.
         public let retryable: Bool?
 

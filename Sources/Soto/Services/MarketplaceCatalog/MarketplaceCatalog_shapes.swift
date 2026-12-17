@@ -5764,7 +5764,7 @@ extension MarketplaceCatalog {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of detailed entries describing the request fields that failed validation. Present when the failure can be attributed to one or more specific fields.
         public let validationExceptionFieldList: [ValidationExceptionField]?
 

@@ -1255,7 +1255,7 @@ extension MigrationHub {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds the caller should wait before retrying.
         public let retryAfterSeconds: Int?
 

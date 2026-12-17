@@ -174,7 +174,7 @@ extension Uxc {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that are invalid.
         public let fieldList: [ValidationExceptionField]?
 

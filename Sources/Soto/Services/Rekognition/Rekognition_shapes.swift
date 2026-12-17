@@ -596,7 +596,7 @@ extension Rekognition {
 
     // MARK: Shapes
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -1114,7 +1114,7 @@ extension Rekognition {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4586,7 +4586,7 @@ extension Rekognition {
         }
     }
 
-    public struct HumanLoopQuotaExceededException: AWSErrorShape {
+    public struct HumanLoopQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4615,7 +4615,7 @@ extension Rekognition {
         }
     }
 
-    public struct IdempotentParameterMismatchException: AWSErrorShape {
+    public struct IdempotentParameterMismatchException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4674,7 +4674,7 @@ extension Rekognition {
         }
     }
 
-    public struct ImageTooLargeException: AWSErrorShape {
+    public struct ImageTooLargeException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4784,7 +4784,7 @@ extension Rekognition {
         }
     }
 
-    public struct InternalServerError: AWSErrorShape {
+    public struct InternalServerError: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4801,7 +4801,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidImageFormatException: AWSErrorShape {
+    public struct InvalidImageFormatException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4818,7 +4818,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidManifestException: AWSErrorShape {
+    public struct InvalidManifestException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4835,7 +4835,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidPaginationTokenException: AWSErrorShape {
+    public struct InvalidPaginationTokenException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4852,7 +4852,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4869,7 +4869,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidPolicyRevisionIdException: AWSErrorShape {
+    public struct InvalidPolicyRevisionIdException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -4886,7 +4886,7 @@ extension Rekognition {
         }
     }
 
-    public struct InvalidS3ObjectException: AWSErrorShape {
+    public struct InvalidS3ObjectException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -5109,7 +5109,7 @@ extension Rekognition {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -5605,7 +5605,7 @@ extension Rekognition {
         }
     }
 
-    public struct MalformedPolicyDocumentException: AWSErrorShape {
+    public struct MalformedPolicyDocumentException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6320,7 +6320,7 @@ extension Rekognition {
         }
     }
 
-    public struct ProvisionedThroughputExceededException: AWSErrorShape {
+    public struct ProvisionedThroughputExceededException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6449,7 +6449,7 @@ extension Rekognition {
         }
     }
 
-    public struct ResourceAlreadyExistsException: AWSErrorShape {
+    public struct ResourceAlreadyExistsException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6466,7 +6466,7 @@ extension Rekognition {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6483,7 +6483,7 @@ extension Rekognition {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6500,7 +6500,7 @@ extension Rekognition {
         }
     }
 
-    public struct ResourceNotReadyException: AWSErrorShape {
+    public struct ResourceNotReadyException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6953,7 +6953,7 @@ extension Rekognition {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -6984,7 +6984,7 @@ extension Rekognition {
         }
     }
 
-    public struct SessionNotFoundException: AWSErrorShape {
+    public struct SessionNotFoundException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -8144,7 +8144,7 @@ extension Rekognition {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?
@@ -8545,7 +8545,7 @@ extension Rekognition {
         }
     }
 
-    public struct VideoTooLargeException: AWSErrorShape {
+    public struct VideoTooLargeException: AWSDecodableShape {
         public let code: String?
         /// A universally unique identifier (UUID) for the request.
         public let logref: String?

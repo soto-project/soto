@@ -380,7 +380,7 @@ extension MediaStoreData {
 /// Error enum for MediaStoreData
 public struct MediaStoreDataErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified container was not found for the specified account.
         case containerNotFoundException = "ContainerNotFoundException"
         /// The service is temporarily unavailable.

@@ -1084,7 +1084,7 @@ extension ARCRegionSwitch {
         public init() {}
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource involved in the client token conflict.
         public let resourceId: String?
         /// The type of the resource involved in the client token conflict.
@@ -2872,7 +2872,7 @@ extension ARCRegionSwitch {
         }
     }
 
-    public struct RetryableConflictException: AWSErrorShape {
+    public struct RetryableConflictException: AWSDecodableShape {
         /// The identifier of the resource involved in the concurrent modification.
         public let resourceId: String?
         /// The type of the resource involved in the concurrent modification.

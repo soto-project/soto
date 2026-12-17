@@ -3137,7 +3137,7 @@ extension Budgets {
 /// Error enum for Budgets
 public struct BudgetsErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You are not authorized to use this operation with the given parameters.
         case accessDeniedException = "AccessDeniedException"
         ///  The billing view status must be HEALTHY to perform this action. Try again when the status is HEALTHY.

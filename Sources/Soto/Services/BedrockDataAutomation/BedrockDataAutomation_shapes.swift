@@ -3103,7 +3103,7 @@ extension BedrockDataAutomation {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fieldList: [ValidationExceptionField]?
 
         @inlinable

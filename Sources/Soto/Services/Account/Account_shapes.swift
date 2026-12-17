@@ -154,7 +154,7 @@ extension Account {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -201,7 +201,7 @@ extension Account {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -637,7 +637,7 @@ extension Account {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -816,7 +816,7 @@ extension Account {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -833,7 +833,7 @@ extension Account {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ResourceUnavailableException: AWSErrorShape {
+    public struct ResourceUnavailableException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -920,7 +920,7 @@ extension Account {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The value populated to the x-amzn-ErrorType response header by API Gateway.
         public let errorType: String?
 
@@ -937,7 +937,7 @@ extension Account {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The field where the invalid entry was detected.
         public let fieldList: [ValidationExceptionField]?
         /// The reason that validation failed.

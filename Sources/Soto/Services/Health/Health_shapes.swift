@@ -2400,7 +2400,7 @@ extension Health {
 /// Error enum for Health
 public struct HealthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         ///  EnableHealthServiceAccessForOrganization is already in progress. Wait for the action to complete before trying again. To get the current status, use the DescribeHealthServiceStatusForOrganization operation.
         case concurrentModificationException = "ConcurrentModificationException"
         /// The specified pagination token (nextToken) is not valid.

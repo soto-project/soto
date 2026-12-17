@@ -13317,7 +13317,7 @@ extension BedrockAgentCore {
         public init() {}
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The number of seconds to wait before you retry the request.
         public let retryAfterSeconds: Int?
 
@@ -14471,7 +14471,7 @@ extension BedrockAgentCore {
         }
     }
 
-    public struct SubscriptionRequiredException: AWSErrorShape {
+    public struct SubscriptionRequiredException: AWSDecodableShape {
         /// The name of the product that requires a Marketplace subscription.
         public let productName: String?
         /// The URL to the Marketplace listing where you can subscribe.
@@ -15289,7 +15289,7 @@ extension BedrockAgentCore {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let fieldList: [ValidationExceptionField]?
         public let reason: ValidationExceptionReason
 

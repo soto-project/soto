@@ -387,7 +387,7 @@ extension SSOAdmin {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The reason for the access denied exception.
         public let reason: AccessDeniedExceptionReason?
 
@@ -4536,7 +4536,7 @@ extension SSOAdmin {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The reason for the resource not found exception.
         public let reason: ResourceNotFoundExceptionReason?
 
@@ -4689,7 +4689,7 @@ extension SSOAdmin {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The reason for the throttling exception.
         public let reason: ThrottlingExceptionReason?
 
@@ -4995,7 +4995,7 @@ extension SSOAdmin {
         public init() {}
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the validation exception.
         public let reason: ValidationExceptionReason?
 

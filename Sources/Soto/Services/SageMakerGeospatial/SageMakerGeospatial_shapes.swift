@@ -740,7 +740,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String?
 
@@ -1508,7 +1508,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let resourceId: String?
 
         @inlinable
@@ -2231,7 +2231,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// Identifier of the resource that was not found.
         public let resourceId: String?
 
@@ -2313,7 +2313,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// Identifier of the resource affected.
         public let resourceId: String?
 
@@ -2650,7 +2650,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let resourceId: String?
 
         @inlinable
@@ -2750,7 +2750,7 @@ extension SageMakerGeospatial {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         public let resourceId: String?
 
         @inlinable

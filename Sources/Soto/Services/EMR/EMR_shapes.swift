@@ -7429,7 +7429,7 @@ extension EMR {
 /// Error enum for EMR
 public struct EMRErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have sufficient permissions to perform this operation.
         case accessDeniedException = "AccessDeniedException"
         /// The request conflicts with the current state of the resource.

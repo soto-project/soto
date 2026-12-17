@@ -5583,7 +5583,7 @@ extension CodeCommit {
 /// Error enum for CodeCommit
 public struct CodeCommitErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The specified Amazon Resource Name (ARN) does not exist in the Amazon Web Services account.
         case actorDoesNotExistException = "ActorDoesNotExistException"
         /// The content for the approval rule is empty. You must provide some content for an approval rule. The content cannot be null.

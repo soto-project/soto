@@ -349,7 +349,7 @@ extension IAMToolbox {
 /// Error enum for IAMToolbox
 public struct IAMToolboxErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The caller does not have sufficient access to perform this action.
         case accessDeniedException = "AccessDeniedException"
         /// An unexpected error occurred while processing the request. Try again.

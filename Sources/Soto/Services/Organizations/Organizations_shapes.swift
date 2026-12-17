@@ -471,7 +471,7 @@ extension Organizations {
         }
     }
 
-    public struct AccessDeniedForDependencyException: AWSErrorShape {
+    public struct AccessDeniedForDependencyException: AWSDecodableShape {
         public let reason: AccessDeniedForDependencyExceptionReason?
 
         @inlinable
@@ -625,7 +625,7 @@ extension Organizations {
         }
     }
 
-    public struct ConstraintViolationException: AWSErrorShape {
+    public struct ConstraintViolationException: AWSDecodableShape {
         public let reason: ConstraintViolationExceptionReason?
 
         @inlinable
@@ -1615,7 +1615,7 @@ extension Organizations {
         }
     }
 
-    public struct HandshakeConstraintViolationException: AWSErrorShape {
+    public struct HandshakeConstraintViolationException: AWSDecodableShape {
         public let reason: HandshakeConstraintViolationExceptionReason?
 
         @inlinable
@@ -1697,7 +1697,7 @@ extension Organizations {
         }
     }
 
-    public struct InvalidInputException: AWSErrorShape {
+    public struct InvalidInputException: AWSDecodableShape {
         public let reason: InvalidInputExceptionReason?
 
         @inlinable
@@ -2827,7 +2827,7 @@ extension Organizations {
         }
     }
 
-    public struct OneTimePasscodeResendCooldownException: AWSErrorShape {
+    public struct OneTimePasscodeResendCooldownException: AWSDecodableShape {
         /// The date and time when you can request the next one-time passcode.
         public let nextPasscodeAvailableAt: Date?
 
@@ -3338,7 +3338,7 @@ extension Organizations {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let type: String?
 
         @inlinable

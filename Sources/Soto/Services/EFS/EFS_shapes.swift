@@ -195,7 +195,7 @@ extension EFS {
 
     // MARK: Shapes
 
-    public struct AccessPointAlreadyExists: AWSErrorShape {
+    public struct AccessPointAlreadyExists: AWSDecodableShape {
         public let accessPointId: String
 
         @inlinable
@@ -1291,7 +1291,7 @@ extension EFS {
         }
     }
 
-    public struct FileSystemAlreadyExists: AWSErrorShape {
+    public struct FileSystemAlreadyExists: AWSDecodableShape {
         public let fileSystemId: String
 
         @inlinable

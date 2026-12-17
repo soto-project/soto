@@ -795,7 +795,7 @@ extension QApps {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The unique identifier of the resource
         public let resourceId: String
         /// The type of the resource
@@ -813,7 +813,7 @@ extension QApps {
         }
     }
 
-    public struct ContentTooLargeException: AWSErrorShape {
+    public struct ContentTooLargeException: AWSDecodableShape {
         /// The unique identifier of the resource
         public let resourceId: String
         /// The type of the resource
@@ -1911,7 +1911,7 @@ extension QApps {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the operation
         public let retryAfterSeconds: Int?
 
@@ -2542,7 +2542,7 @@ extension QApps {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique identifier of the resource
         public let resourceId: String
         /// The type of the resource
@@ -2560,7 +2560,7 @@ extension QApps {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota that was exceeded
         public let quotaCode: String
         /// The unique identifier of the resource
@@ -2863,7 +2863,7 @@ extension QApps {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code of the quota that was exceeded
         public let quotaCode: String
         /// The number of seconds to wait before retrying the operation

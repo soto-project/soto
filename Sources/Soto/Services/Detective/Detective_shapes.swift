@@ -203,7 +203,7 @@ extension Detective {
         }
     }
 
-    public struct AccessDeniedException: AWSErrorShape {
+    public struct AccessDeniedException: AWSDecodableShape {
         /// The SDK default explanation of why access was denied.
         public let errorCodeReason: String?
         /// The error code associated with the access denied exception.
@@ -1594,7 +1594,7 @@ extension Detective {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The type of resource that has exceeded the service quota.
         public let resources: [String]?
 
@@ -1958,7 +1958,7 @@ extension Detective {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  An explanation of why validation failed.
         public let errorCodeReason: String?
 

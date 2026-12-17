@@ -1638,7 +1638,7 @@ extension PartnerCentralBenefits {
         public init() {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code identifying the specific quota that would be exceeded.
         public let quotaCode: String
         /// The identifier of the resource that would exceed the quota.
@@ -1862,7 +1862,7 @@ extension PartnerCentralBenefits {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason for the validation failure.

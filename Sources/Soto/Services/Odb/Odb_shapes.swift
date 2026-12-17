@@ -3617,7 +3617,7 @@ extension Odb {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String
         /// The type of resource that caused the conflict.
@@ -7616,7 +7616,7 @@ extension Odb {
         public init() {}
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request after an internal server error.
         public let retryAfterSeconds: Int?
 
@@ -9527,7 +9527,7 @@ extension Odb {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the resource that was not found.
         public let resourceId: String
         /// The type of resource that was not found.
@@ -9723,7 +9723,7 @@ extension Odb {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The unqiue identifier of the service quota that was exceeded.
         public let quotaCode: String
         /// The identifier of the resource that exceeded the service quota.
@@ -10213,7 +10213,7 @@ extension Odb {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The number of seconds to wait before retrying the request after being throttled.
         public let retryAfterSeconds: Int?
 
@@ -11323,7 +11323,7 @@ extension Odb {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of fields that failed validation.
         public let fieldList: [ValidationExceptionField]?
         /// The reason why the validation failed.

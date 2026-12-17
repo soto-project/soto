@@ -170,7 +170,7 @@ extension KinesisVideoSignaling {
 /// Error enum for KinesisVideoSignaling
 public struct KinesisVideoSignalingErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Your request was throttled because you have exceeded the limit of allowed client calls. Try making the call later.
         case clientLimitExceededException = "ClientLimitExceededException"
         /// The value for this input parameter is invalid.

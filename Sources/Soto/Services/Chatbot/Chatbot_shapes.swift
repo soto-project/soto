@@ -2072,7 +2072,7 @@ extension Chatbot {
 /// Error enum for Chatbot
 public struct ChatbotErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// There was an issue processing your request.
         case conflictException = "ConflictException"
         /// We can’t process your request right now because of a server issue. Try again later.

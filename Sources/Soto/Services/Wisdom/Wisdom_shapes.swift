@@ -3050,7 +3050,7 @@ extension Wisdom {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The specified resource name.
         public let resourceName: String?
 
@@ -3563,7 +3563,7 @@ extension Wisdom {
         public init() {}
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The specified resource name.
         public let resourceName: String?
 

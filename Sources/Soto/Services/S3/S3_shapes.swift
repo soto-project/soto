@@ -6639,7 +6639,7 @@ extension S3 {
         }
     }
 
-    public struct InvalidObjectState: AWSErrorShape {
+    public struct InvalidObjectState: AWSDecodableShape {
         public let accessTier: IntelligentTieringAccessTier?
         public let storageClass: StorageClass?
 

@@ -786,7 +786,7 @@ extension CloudWatch {
         }
     }
 
-    public struct DashboardInvalidInputError: AWSErrorShape {
+    public struct DashboardInvalidInputError: AWSDecodableShape {
         public let dashboardValidationMessages: [DashboardValidationMessage]?
 
         @inlinable
@@ -4500,7 +4500,7 @@ extension CloudWatch {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let resourceId: String?
         public let resourceType: String?
 

@@ -437,7 +437,7 @@ extension CloudExtensions {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The details of the conflict.
         public let conflict: Conflict?
 
@@ -1423,7 +1423,7 @@ extension CloudExtensions {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// When present, the number of seconds to wait before retrying, from the Retry-After header.
         public let retryAfterSeconds: Int?
 
@@ -1791,7 +1791,7 @@ extension CloudExtensions {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier that was used in the lookup.
         public let identifier: String?
         /// The type of resource that was not found.
@@ -1853,7 +1853,7 @@ extension CloudExtensions {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code that would be exceeded.
         public let quotaCode: String?
         /// The identifier of the resource whose quota would be exceeded.
@@ -1987,7 +1987,7 @@ extension CloudExtensions {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// When present, the number of seconds to wait before retrying, from the Retry-After header.
         public let retryAfterSeconds: Int?
 
@@ -2301,7 +2301,7 @@ extension CloudExtensions {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// A list of specific field-level validation errors, when available.
         public let errors: [ValidationError]?
         /// A machine-readable classification of the validation failure.

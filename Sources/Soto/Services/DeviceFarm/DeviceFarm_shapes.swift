@@ -4943,7 +4943,7 @@ extension DeviceFarm {
         }
     }
 
-    public struct TagOperationException: AWSErrorShape {
+    public struct TagOperationException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -4956,7 +4956,7 @@ extension DeviceFarm {
         }
     }
 
-    public struct TagPolicyException: AWSErrorShape {
+    public struct TagPolicyException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -5281,7 +5281,7 @@ extension DeviceFarm {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable

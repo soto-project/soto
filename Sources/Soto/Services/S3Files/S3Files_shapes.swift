@@ -75,7 +75,7 @@ extension S3Files {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the resource that caused the conflict.
         public let resourceId: String?
         /// The type of the resource that caused the conflict.

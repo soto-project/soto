@@ -5015,7 +5015,7 @@ extension S3Tables {
 /// Error enum for S3Tables
 public struct S3TablesErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The action cannot be performed because you do not have the required permission.
         case accessDeniedException = "AccessDeniedException"
         /// The request is invalid or malformed.

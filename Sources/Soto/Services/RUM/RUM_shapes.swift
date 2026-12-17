@@ -510,7 +510,7 @@ extension RUM {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The name of the resource that is associated with the error.
         public let resourceName: String
         /// The type of the resource that is associated with the error.
@@ -931,7 +931,7 @@ extension RUM {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// The value of a parameter in the request caused an error.
         public let retryAfterSeconds: Int?
 
@@ -1405,7 +1405,7 @@ extension RUM {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the resource that is associated with the error.
         public let resourceName: String
         /// The type of the resource that is associated with the error.
@@ -1491,7 +1491,7 @@ extension RUM {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The value of a parameter in the request caused an error.

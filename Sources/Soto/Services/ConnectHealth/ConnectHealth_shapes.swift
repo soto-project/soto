@@ -3095,7 +3095,7 @@ extension ConnectHealth {
 /// Error enum for ConnectHealth
 public struct ConnectHealthErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// This error is thrown when the client does not supply proper credentials to the API.
         case accessDeniedException = "AccessDeniedException"
         /// This error is thrown when a resource update is no longer valid due to assumptions about initial state changing.

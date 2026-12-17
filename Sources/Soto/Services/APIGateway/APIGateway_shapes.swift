@@ -3916,7 +3916,7 @@ extension APIGateway {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable
@@ -4872,7 +4872,7 @@ extension APIGateway {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable
@@ -5264,7 +5264,7 @@ extension APIGateway {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         public let retryAfterSeconds: String?
 
         @inlinable

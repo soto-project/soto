@@ -995,7 +995,7 @@ extension Route53GlobalResolver {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The ID of the conflicting resource.
         public let resourceId: String?
         /// The type of the conflicting resource.
@@ -3900,7 +3900,7 @@ extension Route53GlobalResolver {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         /// Number of seconds in which the caller can retry the request.
         public let retryAfterSeconds: Int?
 
@@ -4497,7 +4497,7 @@ extension Route53GlobalResolver {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique ID of the resource referenced in the failed request.
         public let resourceId: String?
         /// The resource type of the resource referenced in the failed request.
@@ -4515,7 +4515,7 @@ extension Route53GlobalResolver {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String?
         /// The unique ID of the resource referenced in the failed request.
@@ -4641,7 +4641,7 @@ extension Route53GlobalResolver {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String?
         /// Number of seconds in which the caller can retry the request.
@@ -5576,7 +5576,7 @@ extension Route53GlobalResolver {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that aren't valid.
         public let fieldList: [ValidationExceptionField]?
         /// Reason the request failed validation.

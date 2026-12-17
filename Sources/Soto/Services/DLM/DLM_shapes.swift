@@ -1027,7 +1027,7 @@ extension DLM {
         }
     }
 
-    public struct InternalServerException: AWSErrorShape {
+    public struct InternalServerException: AWSDecodableShape {
         public let code: String?
 
         @inlinable
@@ -1040,7 +1040,7 @@ extension DLM {
         }
     }
 
-    public struct InvalidRequestException: AWSErrorShape {
+    public struct InvalidRequestException: AWSDecodableShape {
         public let code: String?
         /// The request included parameters that cannot be provided together.
         public let mutuallyExclusiveParameters: [String]?
@@ -1167,7 +1167,7 @@ extension DLM {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
         /// Value is the type of resource for which a limit was exceeded.
         public let resourceType: String?
@@ -1408,7 +1408,7 @@ extension DLM {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// Value is a list of resource IDs that were not found.
         public let resourceIds: [String]?

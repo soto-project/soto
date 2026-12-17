@@ -435,7 +435,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -485,7 +485,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1150,7 +1150,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1593,7 +1593,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1786,7 +1786,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ResourceLimitExceededException: AWSErrorShape {
+    public struct ResourceLimitExceededException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1799,7 +1799,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ServiceFailureException: AWSErrorShape {
+    public struct ServiceFailureException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1812,7 +1812,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1879,7 +1879,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct ThrottledClientException: AWSErrorShape {
+    public struct ThrottledClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable
@@ -1892,7 +1892,7 @@ extension ChimeSDKIdentity {
         }
     }
 
-    public struct UnauthorizedClientException: AWSErrorShape {
+    public struct UnauthorizedClientException: AWSDecodableShape {
         public let code: ErrorCode?
 
         @inlinable

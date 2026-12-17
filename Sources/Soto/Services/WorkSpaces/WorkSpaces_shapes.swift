@@ -3017,7 +3017,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the existing resource that the request conflicts with. This field is present only when known.
         public let resourceId: String?
 
@@ -7600,7 +7600,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct OperationNotSupportedException: AWSErrorShape {
+    public struct OperationNotSupportedException: AWSDecodableShape {
         /// The exception error reason.
         public let reason: String?
 
@@ -7911,7 +7911,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct ResourceInUseException: AWSErrorShape {
+    public struct ResourceInUseException: AWSDecodableShape {
         /// The ID of the resource that is in use.
         public let resourceId: String?
 
@@ -7925,7 +7925,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The ID of the resource that could not be found.
         public let resourceId: String?
         /// The type of the resource that wasn't found. This field is present only when known.
@@ -7943,7 +7943,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct ResourceUnavailableException: AWSErrorShape {
+    public struct ResourceUnavailableException: AWSDecodableShape {
         /// The identifier of the resource that is not available.
         public let resourceId: String?
 
@@ -8090,7 +8090,7 @@ extension WorkSpaces {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code of the quota that would be exceeded. This field is present only when known.
         public let quotaCode: String?
         /// The identifier of the resource whose quota would be exceeded. This field is present only when known.

@@ -699,7 +699,7 @@ extension PCS {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         ///  The unique identifier of the resource that caused the conflict exception.
         public let resourceId: String
         ///  The type or category of the resource that caused the conflict exception."
@@ -1927,7 +1927,7 @@ extension PCS {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         ///  The unique identifier of the resource that was not found.
         public let resourceId: String
         ///  The type or category of the resource that was not found.
@@ -2039,7 +2039,7 @@ extension PCS {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         ///  The quota code of the service quota that was exceeded.
         public let quotaCode: String?
         ///  The unique identifier of the resource that caused the quota to be exceeded.
@@ -2196,7 +2196,7 @@ extension PCS {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         ///  The number of seconds to wait before retrying the request.
         public let retryAfterSeconds: Int?
 
@@ -2613,7 +2613,7 @@ extension PCS {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         ///  A list of fields or properties that failed validation.
         public let fieldList: [ValidationExceptionField]?
         ///  The specific reason or cause of the validation error.

@@ -10347,7 +10347,7 @@ extension Imagebuilder {
 /// Error enum for Imagebuilder
 public struct ImagebuilderErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have permissions to perform the requested operation.
         case accessDeniedException = "AccessDeniedException"
         /// You have exceeded the permitted request rate for the Amazon EC2 APIs that Image Builder

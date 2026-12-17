@@ -611,7 +611,7 @@ extension PcaConnectorAd {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The identifier of the Amazon Web Services resource.
         public let resourceId: String
         /// The resource type, which can be one of Connector, Template, TemplateGroupAccessControlEntry, ServicePrincipalName, or DirectoryRegistration.
@@ -2127,7 +2127,7 @@ extension PcaConnectorAd {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The identifier of the Amazon Web Services resource.
         public let resourceId: String
         /// The resource type, which can be one of Connector, Template, TemplateGroupAccessControlEntry, ServicePrincipalName, or DirectoryRegistration.
@@ -2213,7 +2213,7 @@ extension PcaConnectorAd {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The code associated with the service quota.
         public let quotaCode: String
         /// The identifier of the Amazon Web Services resource.
@@ -2701,7 +2701,7 @@ extension PcaConnectorAd {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The code associated with the quota.
         public let quotaCode: String?
         /// Identifies the originating service.
@@ -2821,7 +2821,7 @@ extension PcaConnectorAd {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The reason for the validation error. This won't be return for every validation exception.
         public let reason: ValidationExceptionReason?
 

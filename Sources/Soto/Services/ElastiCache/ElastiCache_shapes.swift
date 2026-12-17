@@ -7049,7 +7049,7 @@ extension ElastiCache {
 /// Error enum for ElastiCache
 public struct ElastiCacheErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The customer has exceeded the allowed rate of API calls.
         case apiCallRateForCustomerExceededFault = "APICallRateForCustomerExceeded"
         /// The specified Amazon EC2 security group is already authorized for the specified cache security group.

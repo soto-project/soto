@@ -60,7 +60,7 @@ extension Schemas {
 
     // MARK: Shapes
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -74,7 +74,7 @@ extension Schemas {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -731,7 +731,7 @@ extension Schemas {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -869,7 +869,7 @@ extension Schemas {
         }
     }
 
-    public struct GoneException: AWSErrorShape {
+    public struct GoneException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -883,7 +883,7 @@ extension Schemas {
         }
     }
 
-    public struct InternalServerErrorException: AWSErrorShape {
+    public struct InternalServerErrorException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -1116,7 +1116,7 @@ extension Schemas {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -1130,7 +1130,7 @@ extension Schemas {
         }
     }
 
-    public struct PreconditionFailedException: AWSErrorShape {
+    public struct PreconditionFailedException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -1424,7 +1424,7 @@ extension Schemas {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -1534,7 +1534,7 @@ extension Schemas {
         }
     }
 
-    public struct TooManyRequestsException: AWSErrorShape {
+    public struct TooManyRequestsException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 
@@ -1548,7 +1548,7 @@ extension Schemas {
         }
     }
 
-    public struct UnauthorizedException: AWSErrorShape {
+    public struct UnauthorizedException: AWSDecodableShape {
         /// The error code.
         public let code: String?
 

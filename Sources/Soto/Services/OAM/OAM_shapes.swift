@@ -44,7 +44,7 @@ extension OAM {
 
     // MARK: Shapes
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 
@@ -398,7 +398,7 @@ extension OAM {
         }
     }
 
-    public struct InternalServiceFault: AWSErrorShape {
+    public struct InternalServiceFault: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 
@@ -415,7 +415,7 @@ extension OAM {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct InvalidParameterException: AWSErrorShape {
+    public struct InvalidParameterException: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 
@@ -731,7 +731,7 @@ extension OAM {
         }
     }
 
-    public struct MissingRequiredParameterException: AWSErrorShape {
+    public struct MissingRequiredParameterException: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 
@@ -792,7 +792,7 @@ extension OAM {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 
@@ -809,7 +809,7 @@ extension OAM {
         private enum CodingKeys: CodingKey {}
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The name of the exception.
         public let amznErrorType: String?
 

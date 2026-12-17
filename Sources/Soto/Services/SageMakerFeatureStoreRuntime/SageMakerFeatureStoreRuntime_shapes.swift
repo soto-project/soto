@@ -652,7 +652,7 @@ extension SageMakerFeatureStoreRuntime {
 /// Error enum for SageMakerFeatureStoreRuntime
 public struct SageMakerFeatureStoreRuntimeErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// You do not have permission to perform an action.
         case accessForbidden = "AccessForbidden"
         /// The service rejected the update because the provided EventTime is older than the record's current EventTime. To persist the update, retrieve the record's latest EventTime and resubmit the request with an EventTime that is equal to or newer than the current value.

@@ -2015,7 +2015,7 @@ extension ControlTower {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The ID of the service quota that was exceeded.
         public let quotaCode: String?
         /// The number of seconds the caller should wait before retrying.

@@ -322,7 +322,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct BadRequestException: AWSErrorShape {
+    public struct BadRequestException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -428,7 +428,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         public let code: String?
         /// The ID of the request involved in the conflict.
         public let requestId: String?
@@ -933,7 +933,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct ForbiddenException: AWSErrorShape {
+    public struct ForbiddenException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -1027,7 +1027,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct LimitExceededException: AWSErrorShape {
+    public struct LimitExceededException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -1251,7 +1251,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct NotFoundException: AWSErrorShape {
+    public struct NotFoundException: AWSDecodableShape {
         public let code: String?
         /// The request ID associated with the call responsible for the exception.
         public let requestId: String?
@@ -1302,7 +1302,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String?
         /// The ID of the resource that couldn't be found.
         public let requestId: String?
@@ -1323,7 +1323,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct ServiceFailureException: AWSErrorShape {
+    public struct ServiceFailureException: AWSDecodableShape {
         public let code: String?
         /// The ID of the failed request.
         public let requestId: String?
@@ -1340,7 +1340,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct ServiceUnavailableException: AWSErrorShape {
+    public struct ServiceUnavailableException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -1477,7 +1477,7 @@ extension ChimeSDKMeetings {
         public init() {}
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         public let code: String?
         /// The ID of the request that exceeded the throttling limit.
         public let requestId: String?
@@ -1494,7 +1494,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let code: String?
         /// The ID of the request that contains too many tags.
         public let requestId: String?
@@ -1538,7 +1538,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct UnauthorizedException: AWSErrorShape {
+    public struct UnauthorizedException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?
@@ -1555,7 +1555,7 @@ extension ChimeSDKMeetings {
         }
     }
 
-    public struct UnprocessableEntityException: AWSErrorShape {
+    public struct UnprocessableEntityException: AWSDecodableShape {
         public let code: String?
         /// The request id associated with the call responsible for the exception.
         public let requestId: String?

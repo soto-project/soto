@@ -1191,7 +1191,7 @@ extension CognitoSync {
 /// Error enum for CognitoSync
 public struct CognitoSyncErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// An exception thrown when a bulk publish operation is requested less than 24 hours after a previous bulk publish operation completed successfully.
         case alreadyStreamedException = "AlreadyStreamedException"
         /// Thrown if there are parallel requests to modify a resource.

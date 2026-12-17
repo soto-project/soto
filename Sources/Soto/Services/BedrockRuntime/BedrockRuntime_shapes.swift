@@ -4639,7 +4639,7 @@ extension BedrockRuntime {
         }
     }
 
-    public struct ModelErrorException: AWSErrorShape {
+    public struct ModelErrorException: AWSDecodableShape {
         /// The original status code.
         public let originalStatusCode: Int?
         /// The resource name.
@@ -4657,7 +4657,7 @@ extension BedrockRuntime {
         }
     }
 
-    public struct ModelStreamErrorException: AWSErrorShape {
+    public struct ModelStreamErrorException: AWSDecodableShape {
         /// The original message.
         public let originalMessage: String?
         /// The original status code.

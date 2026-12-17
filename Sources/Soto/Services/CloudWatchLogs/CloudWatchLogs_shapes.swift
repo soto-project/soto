@@ -1697,7 +1697,7 @@ extension CloudWatchLogs {
         }
     }
 
-    public struct DataAlreadyAcceptedException: AWSErrorShape {
+    public struct DataAlreadyAcceptedException: AWSDecodableShape {
         public let expectedSequenceToken: String?
 
         @inlinable
@@ -5136,7 +5136,7 @@ extension CloudWatchLogs {
         public init() {}
     }
 
-    public struct InvalidSequenceTokenException: AWSErrorShape {
+    public struct InvalidSequenceTokenException: AWSDecodableShape {
         public let expectedSequenceToken: String?
 
         @inlinable
@@ -6211,7 +6211,7 @@ extension CloudWatchLogs {
         }
     }
 
-    public struct MalformedQueryException: AWSErrorShape {
+    public struct MalformedQueryException: AWSDecodableShape {
         public let queryCompileError: QueryCompileError?
 
         @inlinable
@@ -9055,7 +9055,7 @@ extension CloudWatchLogs {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         /// The name of the resource.
         public let resourceName: String?
 

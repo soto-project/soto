@@ -2005,7 +2005,7 @@ extension SecretsManager {
 /// Error enum for SecretsManager
 public struct SecretsManagerErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Secrets Manager can't decrypt the protected secret text using the provided KMS key.
         case decryptionFailure = "DecryptionFailure"
         /// Secrets Manager can't encrypt the protected secret text using the provided KMS key. Check that the KMS key is available, enabled, and not in an invalid state. For more information, see Key state: Effect on your KMS key.

@@ -1414,7 +1414,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct ConflictException: AWSErrorShape {
+    public struct ConflictException: AWSDecodableShape {
         /// The list of resources referenced with this failed request.
         public let resources: [ResourceConflict]
 
@@ -3604,7 +3604,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         /// The unique ID of the resource referenced in the failed request.
         public let resourceId: String
         /// The resource type of the resource referenced in the failed request.
@@ -3622,7 +3622,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct ServiceQuotaExceededException: AWSErrorShape {
+    public struct ServiceQuotaExceededException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String?
         /// The unique ID of the resource referenced in the failed request.
@@ -3810,7 +3810,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct ThrottlingException: AWSErrorShape {
+    public struct ThrottlingException: AWSDecodableShape {
         /// The quota code recognized by the Amazon Web Services Service Quotas service.
         public let quotaCode: String?
         /// The code for the Amazon Web Services service that owns the quota.
@@ -3828,7 +3828,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct TooManyTagsException: AWSErrorShape {
+    public struct TooManyTagsException: AWSDecodableShape {
         public let resourceName: String?
 
         @inlinable
@@ -4354,7 +4354,7 @@ extension VerifiedPermissions {
         }
     }
 
-    public struct ValidationException: AWSErrorShape {
+    public struct ValidationException: AWSDecodableShape {
         /// The list of fields that aren't valid.
         public let fieldList: [ValidationExceptionField]?
 

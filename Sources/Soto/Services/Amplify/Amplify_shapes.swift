@@ -2486,7 +2486,7 @@ extension Amplify {
         }
     }
 
-    public struct ResourceNotFoundException: AWSErrorShape {
+    public struct ResourceNotFoundException: AWSDecodableShape {
         public let code: String
 
         @inlinable

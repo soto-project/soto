@@ -17135,7 +17135,7 @@ extension MediaConvert {
 /// Error enum for MediaConvert
 public struct MediaConvertErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// The service can't process your request because of a problem in the request. Please check your request form and syntax.
         case badRequestException = "BadRequestException"
         /// The service couldn't complete your request because there is a conflict with the current state of the resource.

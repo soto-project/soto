@@ -459,7 +459,7 @@ extension MarketplaceMetering {
 /// Error enum for MarketplaceMetering
 public struct MarketplaceMeteringErrorType: AWSErrorType, Decodable {
     @nonexhaustive
-    public enum Code: String, Sendable, Equatable {
+    public enum Code: String, Sendable {
         /// Exception thrown when the customer does not have a valid subscription for the product.
         case customerNotEntitledException = "CustomerNotEntitledException"
         /// The API is disabled in the Region.
