@@ -29,7 +29,7 @@ import Testing
 struct S3Tests {
     func testPutGetObject(
         filename: String,
-        contents: AWSHTTPBody,
+        contents: AWSHTTPRequestBody,
         s3: S3
     ) async throws {
         let putRequest = S3.PutObjectRequest(
