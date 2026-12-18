@@ -9054,7 +9054,7 @@ extension MediaLive {
     public struct DescribeInputDeviceThumbnailResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The binary data for the thumbnail that the Link device has most recently sent to MediaLive.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The length of the content.
         public let contentLength: Int64?
         /// Specifies the media type of the thumbnail.
@@ -9066,7 +9066,7 @@ extension MediaLive {
         public var lastModified: Date?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentLength: Int64? = nil, contentType: ContentType? = nil, eTag: String? = nil, lastModified: Date? = nil) {
+        public init(body: AWSHTTPResponseBody, contentLength: Int64? = nil, contentType: ContentType? = nil, eTag: String? = nil, lastModified: Date? = nil) {
             self.body = body
             self.contentLength = contentLength
             self.contentType = contentType
@@ -9077,7 +9077,7 @@ extension MediaLive {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentLength = try response.decodeHeaderIfPresent(Int64.self, key: "Content-Length")
             self.contentType = try response.decodeHeaderIfPresent(ContentType.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")

@@ -321,7 +321,7 @@ public struct LexRuntimeV2: AWSService {
     public func recognizeUtterance(
         botAliasId: String,
         botId: String,
-        inputStream: AWSHTTPBody? = nil,
+        inputStream: AWSHTTPRequestBody? = nil,
         localeId: String,
         requestAttributes: String? = nil,
         requestContentType: String,

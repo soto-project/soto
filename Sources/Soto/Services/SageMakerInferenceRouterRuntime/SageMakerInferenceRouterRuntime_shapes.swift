@@ -124,7 +124,7 @@ extension SageMakerInferenceRouterRuntime {
         /// The MIME type that you want for the inference response. The router passes it to the destination.
         public let accept: String?
         /// The input data for the inference, in the format that your model expects. The body can't be empty.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// The MIME type of the input data in the request body. The router passes it to the destination.
         public let contentType: String?
         /// Provides additional information about the inference request. The value is an opaque string that the router passes, unchanged, to the model container of the destination that serves the request. The value can contain up to 1,024 visible US-ASCII characters.
@@ -139,7 +139,7 @@ extension SageMakerInferenceRouterRuntime {
         public let routingTargetName: String
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody, contentType: String? = nil, customAttributes: String? = nil, inferenceId: String? = nil, inferenceRouterName: String, prefixAwareId: String? = nil, routingTargetName: String) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody, contentType: String? = nil, customAttributes: String? = nil, inferenceId: String? = nil, inferenceRouterName: String, prefixAwareId: String? = nil, routingTargetName: String) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -175,7 +175,7 @@ extension SageMakerInferenceRouterRuntime {
     public struct InvokeInferenceRouterOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The inference that the model returned.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The MIME type of the inference returned in the response body.
         public let contentType: String?
         /// Provides additional information in the response about the inference. This is the value that the model container of the destination returned, unchanged.
@@ -188,7 +188,7 @@ extension SageMakerInferenceRouterRuntime {
         public let routingReason: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String? = nil, customAttributes: String? = nil, invokedProductionVariant: String? = nil, invokedRoutedResourceArn: String? = nil, routingReason: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String? = nil, customAttributes: String? = nil, invokedProductionVariant: String? = nil, invokedRoutedResourceArn: String? = nil, routingReason: String? = nil) {
             self.body = body
             self.contentType = contentType
             self.customAttributes = customAttributes
@@ -200,7 +200,7 @@ extension SageMakerInferenceRouterRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.customAttributes = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-Custom-Attributes")
             self.invokedProductionVariant = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Invoked-Production-Variant")

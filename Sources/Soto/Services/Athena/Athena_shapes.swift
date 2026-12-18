@@ -2397,14 +2397,14 @@ extension Athena {
         /// Indicates the server accepts byte-range requests. Value: bytes.
         public let acceptRanges: String?
         /// The raw binary stream of query result data.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The content range for partial responses (HTTP 206).
         public let contentRange: String?
         /// The MIME type of the result data.
         public let contentType: String?
 
         @inlinable
-        public init(acceptRanges: String? = nil, body: AWSHTTPBody, contentRange: String? = nil, contentType: String? = nil) {
+        public init(acceptRanges: String? = nil, body: AWSHTTPResponseBody, contentRange: String? = nil, contentType: String? = nil) {
             self.acceptRanges = acceptRanges
             self.body = body
             self.contentRange = contentRange
@@ -2415,7 +2415,7 @@ extension Athena {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.acceptRanges = try response.decodeHeaderIfPresent(String.self, key: "Accept-Ranges")
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentRange = try response.decodeHeaderIfPresent(String.self, key: "Content-Range")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }

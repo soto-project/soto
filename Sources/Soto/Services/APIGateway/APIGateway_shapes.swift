@@ -2309,14 +2309,14 @@ extension APIGateway {
     public struct ExportResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The binary blob response to GetExport, which contains the export.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The content-disposition header value in the HTTP response.
         public let contentDisposition: String?
         /// The content-type header value in the HTTP response. This will correspond to a valid 'accept' type in the request.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentDisposition: String? = nil, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentDisposition: String? = nil, contentType: String? = nil) {
             self.body = body
             self.contentDisposition = contentDisposition
             self.contentType = contentType
@@ -2325,7 +2325,7 @@ extension APIGateway {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentDisposition = try response.decodeHeaderIfPresent(String.self, key: "Content-Disposition")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
@@ -3617,14 +3617,14 @@ extension APIGateway {
 
     public struct ImportApiKeysRequest: AWSEncodableShape {
         /// The payload of the POST request to import API keys. For the payload format, see API Key File Format.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// A query parameter to indicate whether to rollback ApiKey importation (true) or not (false) when error is encountered.
         public let failOnWarnings: Bool?
         /// A query parameter to specify the input format to imported API keys. Currently, only the csv format is supported.
         public let format: ApiKeysFormat
 
         @inlinable
-        public init(body: AWSHTTPBody, failOnWarnings: Bool? = nil, format: ApiKeysFormat) {
+        public init(body: AWSHTTPRequestBody, failOnWarnings: Bool? = nil, format: ApiKeysFormat) {
             self.body = body
             self.failOnWarnings = failOnWarnings
             self.format = format
@@ -3643,7 +3643,7 @@ extension APIGateway {
 
     public struct ImportDocumentationPartsRequest: AWSEncodableShape {
         /// Raw byte array representing the to-be-imported documentation parts. To import from an OpenAPI file, this is a JSON object.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// A query parameter to specify whether to rollback the documentation importation (true) or not (false) when a warning is encountered. The default value is false.
         public let failOnWarnings: Bool?
         /// A query parameter to indicate whether to overwrite (overwrite) any existing DocumentationParts definition or to merge (merge) the new definition into the existing one. The default value is merge.
@@ -3652,7 +3652,7 @@ extension APIGateway {
         public let restApiId: String
 
         @inlinable
-        public init(body: AWSHTTPBody, failOnWarnings: Bool? = nil, mode: PutMode? = nil, restApiId: String) {
+        public init(body: AWSHTTPRequestBody, failOnWarnings: Bool? = nil, mode: PutMode? = nil, restApiId: String) {
             self.body = body
             self.failOnWarnings = failOnWarnings
             self.mode = mode
@@ -3673,14 +3673,14 @@ extension APIGateway {
 
     public struct ImportRestApiRequest: AWSEncodableShape {
         /// The POST request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// A query parameter to indicate whether to rollback the API creation (true) or not (false) when a warning is encountered. The default value is false.
         public let failOnWarnings: Bool?
         /// A key-value map of context-specific query string parameters specifying the behavior of different API importing operations. The following shows operation-specific parameters and their supported values. To exclude DocumentationParts from the import, set parameters as ignore=documentation. To configure the endpoint type, set parameters as endpointConfigurationTypes=EDGE, endpointConfigurationTypes=REGIONAL, or endpointConfigurationTypes=PRIVATE. The default endpoint type is EDGE. To handle imported basepath, set parameters as basepath=ignore, basepath=prepend or basepath=split.
         public let parameters: [String: String]?
 
         @inlinable
-        public init(body: AWSHTTPBody, failOnWarnings: Bool? = nil, parameters: [String: String]? = nil) {
+        public init(body: AWSHTTPRequestBody, failOnWarnings: Bool? = nil, parameters: [String: String]? = nil) {
             self.body = body
             self.failOnWarnings = failOnWarnings
             self.parameters = parameters
@@ -4507,7 +4507,7 @@ extension APIGateway {
 
     public struct PutRestApiRequest: AWSEncodableShape {
         /// The PUT request body containing external API definitions. Currently, only OpenAPI definition JSON/YAML files are supported. The maximum size of the API definition file is 6MB.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// A query parameter to indicate whether to rollback the API update (true) or not (false) when a warning is encountered. The default value is false.
         public let failOnWarnings: Bool?
         /// The mode query parameter to specify the update mode. Valid values are "merge" and "overwrite". By default, the update mode is "merge".
@@ -4518,7 +4518,7 @@ extension APIGateway {
         public let restApiId: String
 
         @inlinable
-        public init(body: AWSHTTPBody, failOnWarnings: Bool? = nil, mode: PutMode? = nil, parameters: [String: String]? = nil, restApiId: String) {
+        public init(body: AWSHTTPRequestBody, failOnWarnings: Bool? = nil, mode: PutMode? = nil, parameters: [String: String]? = nil, restApiId: String) {
             self.body = body
             self.failOnWarnings = failOnWarnings
             self.mode = mode
@@ -4808,14 +4808,14 @@ extension APIGateway {
     public struct SdkResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The binary blob response to GetSdk, which contains the generated SDK.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The content-disposition header value in the HTTP response.
         public let contentDisposition: String?
         /// The content-type header value in the HTTP response.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentDisposition: String? = nil, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentDisposition: String? = nil, contentType: String? = nil) {
             self.body = body
             self.contentDisposition = contentDisposition
             self.contentType = contentType
@@ -4824,7 +4824,7 @@ extension APIGateway {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentDisposition = try response.decodeHeaderIfPresent(String.self, key: "Content-Disposition")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }

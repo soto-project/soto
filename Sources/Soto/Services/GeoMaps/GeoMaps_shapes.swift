@@ -242,7 +242,7 @@ extension GeoMaps {
     public struct GetGlyphsResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The Glyph, as a binary blob.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// Header that instructs caching configuration for the client.
         public let cacheControl: String?
         /// Header that represents the format of the response. The response returns the following as the HTTP body.
@@ -251,7 +251,7 @@ extension GeoMaps {
         public let eTag: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -261,7 +261,7 @@ extension GeoMaps {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -303,7 +303,7 @@ extension GeoMaps {
     public struct GetSpritesResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The body of the sprite sheet or JSON offset file (image/png or application/json, depending on input).
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// Header that instructs caching configuration for the client.
         public let cacheControl: String?
         /// Header that represents the format of the response. The response returns the following as the HTTP body.
@@ -312,7 +312,7 @@ extension GeoMaps {
         public let eTag: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -322,7 +322,7 @@ extension GeoMaps {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -450,7 +450,7 @@ extension GeoMaps {
     public struct GetStaticMapResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The blob represents a map image as a jpeg for the GetStaticMap API.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// Header that instructs caching configuration for the client.
         public let cacheControl: String?
         /// Header that represents the format of the response. The response returns the following as the HTTP body.
@@ -461,7 +461,7 @@ extension GeoMaps {
         public let pricingBucket: String
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil, pricingBucket: String) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil, pricingBucket: String) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -472,7 +472,7 @@ extension GeoMaps {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -552,7 +552,7 @@ extension GeoMaps {
     public struct GetStyleDescriptorResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// This Blob contains the body of the style descriptor which is in application/json format.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// Header that instructs caching configuration for the client.
         public let cacheControl: String?
         /// Header that represents the format of the response. The response returns the following as the HTTP body.
@@ -561,7 +561,7 @@ extension GeoMaps {
         public let eTag: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -571,7 +571,7 @@ extension GeoMaps {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
@@ -629,7 +629,7 @@ extension GeoMaps {
     public struct GetTileResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The blob represents a vector tile in mvt or a raster tile in an image format.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// Header that instructs caching configuration for the client.
         public let cacheControl: String?
         /// Header that represents the format of the response. The response returns the following as the HTTP body.
@@ -640,7 +640,7 @@ extension GeoMaps {
         public let pricingBucket: String
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil, pricingBucket: String) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil, eTag: String? = nil, pricingBucket: String) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -651,7 +651,7 @@ extension GeoMaps {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")

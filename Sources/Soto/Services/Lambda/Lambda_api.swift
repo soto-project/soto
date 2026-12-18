@@ -1943,7 +1943,7 @@ public struct Lambda: AWSService {
         functionName: String,
         invocationType: InvocationType? = nil,
         logType: LogType? = nil,
-        payload: AWSHTTPBody? = nil,
+        payload: AWSHTTPRequestBody? = nil,
         qualifier: String? = nil,
         tenantId: String? = nil,
         logger: Logger = .current        
@@ -1983,7 +1983,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func invokeAsync(
         functionName: String,
-        invokeArgs: AWSHTTPBody,
+        invokeArgs: AWSHTTPRequestBody,
         logger: Logger = .current        
     ) async throws -> InvokeAsyncResponse {
         let input = InvokeAsyncRequest(
@@ -2025,7 +2025,7 @@ public struct Lambda: AWSService {
         functionName: String,
         invocationType: ResponseStreamingInvocationType? = nil,
         logType: LogType? = nil,
-        payload: AWSHTTPBody? = nil,
+        payload: AWSHTTPRequestBody? = nil,
         qualifier: String? = nil,
         tenantId: String? = nil,
         logger: Logger = .current        
@@ -3194,7 +3194,7 @@ public struct Lambda: AWSService {
     @inlinable
     public func sendDurableExecutionCallbackSuccess(
         callbackId: String,
-        result: AWSHTTPBody? = nil,
+        result: AWSHTTPRequestBody? = nil,
         logger: Logger = .current        
     ) async throws -> SendDurableExecutionCallbackSuccessResponse {
         let input = SendDurableExecutionCallbackSuccessRequest(

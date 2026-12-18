@@ -269,7 +269,7 @@ public struct MediaStoreData: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func putObject(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         cacheControl: String? = nil,
         contentType: String? = nil,
         path: String,

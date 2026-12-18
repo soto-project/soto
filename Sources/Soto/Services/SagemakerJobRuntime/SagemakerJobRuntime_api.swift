@@ -199,7 +199,7 @@ public struct SagemakerJobRuntime: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func sample(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         jobArn: String,
         trajectoryId: String,
         logger: Logger = .current        
@@ -238,7 +238,7 @@ public struct SagemakerJobRuntime: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func sampleWithResponseStream(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         jobArn: String,
         trajectoryId: String,
         logger: Logger = .current        

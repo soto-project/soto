@@ -197,7 +197,7 @@ public struct ApiGatewayManagementApi: AWSService {
     @inlinable
     public func postToConnection(
         connectionId: String,
-        data: AWSHTTPBody? = nil,
+        data: AWSHTTPRequestBody? = nil,
         logger: Logger = .current        
     ) async throws {
         let input = PostToConnectionRequest(

@@ -1074,7 +1074,7 @@ extension LexRuntimeV2 {
     public struct PutSessionResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// If the requested content type was audio, the audio version of the message to convey to the user.
-        public let audioStream: AWSHTTPBody
+        public let audioStream: AWSHTTPResponseBody
         /// The type of response. Same as the type specified in the responseContentType field in the request.
         public let contentType: String?
         /// A list of messages that were last sent to the user. The messages are ordered based on how you return the messages from you Lambda function or the order that the messages are defined in the bot.
@@ -1087,7 +1087,7 @@ extension LexRuntimeV2 {
         public let sessionState: String?
 
         @inlinable
-        public init(audioStream: AWSHTTPBody, contentType: String? = nil, messages: String? = nil, requestAttributes: String? = nil, sessionId: String? = nil, sessionState: String? = nil) {
+        public init(audioStream: AWSHTTPResponseBody, contentType: String? = nil, messages: String? = nil, requestAttributes: String? = nil, sessionId: String? = nil, sessionState: String? = nil) {
             self.audioStream = audioStream
             self.contentType = contentType
             self.messages = messages
@@ -1099,7 +1099,7 @@ extension LexRuntimeV2 {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.audioStream = try container.decode(AWSHTTPBody.self)
+            self.audioStream = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.messages = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-messages")
             self.requestAttributes = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-request-attributes")
@@ -1213,7 +1213,7 @@ extension LexRuntimeV2 {
         /// The identifier of the bot that should receive the request.
         public let botId: String
         /// User input in PCM or Opus audio format or text format as described in the requestContentType parameter.
-        public let inputStream: AWSHTTPBody?
+        public let inputStream: AWSHTTPRequestBody?
         /// The locale where the session is in use.
         public let localeId: String
         /// Request-specific information passed between the client application and Amazon Lex V2  The namespace x-amz-lex: is reserved for special attributes. Don't create any request attributes for prefix x-amz-lex:. The requestAttributes field must be compressed using gzip and then base64 encoded before sending to Amazon Lex V2.
@@ -1228,7 +1228,7 @@ extension LexRuntimeV2 {
         public let sessionState: String?
 
         @inlinable
-        public init(botAliasId: String, botId: String, inputStream: AWSHTTPBody? = nil, localeId: String, requestAttributes: String? = nil, requestContentType: String, responseContentType: String? = nil, sessionId: String, sessionState: String? = nil) {
+        public init(botAliasId: String, botId: String, inputStream: AWSHTTPRequestBody? = nil, localeId: String, requestAttributes: String? = nil, requestContentType: String, responseContentType: String? = nil, sessionId: String, sessionState: String? = nil) {
             self.botAliasId = botAliasId
             self.botId = botId
             self.inputStream = inputStream
@@ -1272,7 +1272,7 @@ extension LexRuntimeV2 {
     public struct RecognizeUtteranceResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The prompt or statement to send to the user. This is based on the bot configuration and context. For example, if Amazon Lex V2 did not understand the user intent, it sends the clarificationPrompt configured for the bot. If the intent requires confirmation before taking the fulfillment action, it sends the confirmationPrompt. Another example: Suppose that the Lambda function successfully fulfilled the intent, and sent a message to convey to the user. Then Amazon Lex V2 sends that message in the response.
-        public let audioStream: AWSHTTPBody
+        public let audioStream: AWSHTTPResponseBody
         /// Content type as specified in the responseContentType in the request.
         public let contentType: String?
         /// Indicates whether the input mode to the operation was text, speech, or from a touch-tone keypad.
@@ -1293,7 +1293,7 @@ extension LexRuntimeV2 {
         public let sessionState: String?
 
         @inlinable
-        public init(audioStream: AWSHTTPBody, contentType: String? = nil, inputMode: String? = nil, inputTranscript: String? = nil, interpretations: String? = nil, messages: String? = nil, recognizedBotMember: String? = nil, requestAttributes: String? = nil, sessionId: String? = nil, sessionState: String? = nil) {
+        public init(audioStream: AWSHTTPResponseBody, contentType: String? = nil, inputMode: String? = nil, inputTranscript: String? = nil, interpretations: String? = nil, messages: String? = nil, recognizedBotMember: String? = nil, requestAttributes: String? = nil, sessionId: String? = nil, sessionState: String? = nil) {
             self.audioStream = audioStream
             self.contentType = contentType
             self.inputMode = inputMode
@@ -1309,7 +1309,7 @@ extension LexRuntimeV2 {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.audioStream = try container.decode(AWSHTTPBody.self)
+            self.audioStream = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.inputMode = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-input-mode")
             self.inputTranscript = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-input-transcript")

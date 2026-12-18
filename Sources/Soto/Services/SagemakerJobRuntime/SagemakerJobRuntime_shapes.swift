@@ -92,7 +92,7 @@ extension SagemakerJobRuntime {
 
     public struct SampleRequest: AWSEncodableShape {
         /// The raw inference request body in OpenAI-compatible JSON format.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// The job ARN that identifies which model session
         /// to route the inference request to.
         public let jobArn: String
@@ -101,7 +101,7 @@ extension SagemakerJobRuntime {
         public let trajectoryId: String
 
         @inlinable
-        public init(body: AWSHTTPBody, jobArn: String, trajectoryId: String) {
+        public init(body: AWSHTTPRequestBody, jobArn: String, trajectoryId: String) {
             self.body = body
             self.jobArn = jobArn
             self.trajectoryId = trajectoryId
@@ -129,12 +129,12 @@ extension SagemakerJobRuntime {
     public struct SampleResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The raw inference response body from the model.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// MIME type of the inference result.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String? = nil) {
             self.body = body
             self.contentType = contentType
         }
@@ -142,7 +142,7 @@ extension SagemakerJobRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
 
@@ -151,7 +151,7 @@ extension SagemakerJobRuntime {
 
     public struct SampleWithResponseStreamRequest: AWSEncodableShape {
         /// The raw inference request body in OpenAI-compatible JSON format.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// The job ARN that identifies which model session
         /// to route the inference request to.
         public let jobArn: String
@@ -160,7 +160,7 @@ extension SagemakerJobRuntime {
         public let trajectoryId: String
 
         @inlinable
-        public init(body: AWSHTTPBody, jobArn: String, trajectoryId: String) {
+        public init(body: AWSHTTPRequestBody, jobArn: String, trajectoryId: String) {
             self.body = body
             self.jobArn = jobArn
             self.trajectoryId = trajectoryId
@@ -188,12 +188,12 @@ extension SagemakerJobRuntime {
     public struct SampleWithResponseStreamResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The streaming response body, delivered as a series of PayloadPart events.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// MIME type of the streaming inference result.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String? = nil) {
             self.body = body
             self.contentType = contentType
         }
@@ -201,7 +201,7 @@ extension SagemakerJobRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
 

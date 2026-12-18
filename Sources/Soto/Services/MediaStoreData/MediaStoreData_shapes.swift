@@ -176,7 +176,7 @@ extension MediaStoreData {
     public struct GetObjectResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The bytes of the object.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// An optional CacheControl header that allows the caller to control the object's cache behavior. Headers can be passed in as specified in the HTTP spec at https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9. Headers with a custom user-defined value are also accepted.
         public let cacheControl: String?
         /// The length of the object in bytes.
@@ -194,7 +194,7 @@ extension MediaStoreData {
         public let statusCode: Int
 
         @inlinable
-        public init(body: AWSHTTPBody, cacheControl: String? = nil, contentLength: Int64? = nil, contentRange: String? = nil, contentType: String? = nil, eTag: String? = nil, lastModified: Date? = nil, statusCode: Int) {
+        public init(body: AWSHTTPResponseBody, cacheControl: String? = nil, contentLength: Int64? = nil, contentRange: String? = nil, contentType: String? = nil, eTag: String? = nil, lastModified: Date? = nil, statusCode: Int) {
             self.body = body
             self.cacheControl = cacheControl
             self.contentLength = contentLength
@@ -208,7 +208,7 @@ extension MediaStoreData {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentLength = try response.decodeHeaderIfPresent(Int64.self, key: "Content-Length")
             self.contentRange = try response.decodeHeaderIfPresent(String.self, key: "Content-Range")
@@ -309,7 +309,7 @@ extension MediaStoreData {
     public struct PutObjectRequest: AWSEncodableShape {
         public static let _options: AWSShapeOptions = [.allowStreaming, .allowChunkedStreaming]
         /// The bytes to be stored.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// An optional CacheControl header that allows the caller to control the object's cache behavior. Headers can be passed in as specified in the HTTP at https://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9. Headers with a custom user-defined value are also accepted.
         public let cacheControl: String?
         /// The content type of the object.
@@ -322,7 +322,7 @@ extension MediaStoreData {
         public let uploadAvailability: UploadAvailability?
 
         @inlinable
-        public init(body: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil, path: String, storageClass: StorageClass? = nil, uploadAvailability: UploadAvailability? = nil) {
+        public init(body: AWSHTTPRequestBody, cacheControl: String? = nil, contentType: String? = nil, path: String, storageClass: StorageClass? = nil, uploadAvailability: UploadAvailability? = nil) {
             self.body = body
             self.cacheControl = cacheControl
             self.contentType = contentType

@@ -3775,7 +3775,7 @@ public struct IoTWireless: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateResourcePosition(
-        geoJsonPayload: AWSHTTPBody? = nil,
+        geoJsonPayload: AWSHTTPRequestBody? = nil,
         resourceIdentifier: String,
         resourceType: PositionResourceType,
         logger: Logger = .current        

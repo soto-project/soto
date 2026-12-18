@@ -6122,7 +6122,7 @@ public struct DataZone: AWSService {
     public func postLineageEvent(
         clientToken: String? = PostLineageEventInput.idempotencyToken(),
         domainIdentifier: String,
-        event: AWSHTTPBody,
+        event: AWSHTTPRequestBody,
         logger: Logger = .current        
     ) async throws -> PostLineageEventOutput {
         let input = PostLineageEventInput(

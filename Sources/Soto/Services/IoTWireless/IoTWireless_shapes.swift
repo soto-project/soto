@@ -3385,16 +3385,16 @@ extension IoTWireless {
     public struct GetPositionEstimateResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The position information of the resource, displayed as a JSON payload. The payload is of type blob and uses the GeoJSON format, which a format that's used to encode geographic data structures. A sample payload contains the timestamp information, the WGS84 coordinates of the location, and the accuracy and confidence level. For more information and examples, see Resolve device location (console).
-        public let geoJsonPayload: AWSHTTPBody
+        public let geoJsonPayload: AWSHTTPResponseBody
 
         @inlinable
-        public init(geoJsonPayload: AWSHTTPBody) {
+        public init(geoJsonPayload: AWSHTTPResponseBody) {
             self.geoJsonPayload = geoJsonPayload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.geoJsonPayload = try container.decode(AWSHTTPBody.self)
+            self.geoJsonPayload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -3587,16 +3587,16 @@ extension IoTWireless {
     public struct GetResourcePositionResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The position information of the resource, displayed as a JSON payload. The payload uses the GeoJSON format, which a format that's used to encode geographic data structures. For more information, see GeoJSON.
-        public let geoJsonPayload: AWSHTTPBody
+        public let geoJsonPayload: AWSHTTPResponseBody
 
         @inlinable
-        public init(geoJsonPayload: AWSHTTPBody) {
+        public init(geoJsonPayload: AWSHTTPResponseBody) {
             self.geoJsonPayload = geoJsonPayload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.geoJsonPayload = try container.decode(AWSHTTPBody.self)
+            self.geoJsonPayload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -8720,14 +8720,14 @@ extension IoTWireless {
 
     public struct UpdateResourcePositionRequest: AWSEncodableShape {
         /// The position information of the resource, displayed as a JSON payload. The payload uses the GeoJSON format, which a format that's used to encode geographic data structures. For more information, see GeoJSON.
-        public let geoJsonPayload: AWSHTTPBody?
+        public let geoJsonPayload: AWSHTTPRequestBody?
         /// The identifier of the resource for which position information is updated. It can be the wireless device ID or the wireless gateway ID, depending on the resource type.
         public let resourceIdentifier: String
         /// The type of resource for which position information is updated, which can be a wireless device or a wireless gateway.
         public let resourceType: PositionResourceType
 
         @inlinable
-        public init(geoJsonPayload: AWSHTTPBody? = nil, resourceIdentifier: String, resourceType: PositionResourceType) {
+        public init(geoJsonPayload: AWSHTTPRequestBody? = nil, resourceIdentifier: String, resourceType: PositionResourceType) {
             self.geoJsonPayload = geoJsonPayload
             self.resourceIdentifier = resourceIdentifier
             self.resourceType = resourceType

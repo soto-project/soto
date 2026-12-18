@@ -3900,7 +3900,7 @@ extension DataExchange {
         /// Asset ID value for the API request.
         public let assetId: String
         /// The request body.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// Data set ID value for the API request.
         public let dataSetId: String
         /// HTTP method value for the API request. Alternatively, you can use the appropriate verb in your request.
@@ -3915,7 +3915,7 @@ extension DataExchange {
         public let revisionId: String
 
         @inlinable
-        public init(assetId: String, body: AWSHTTPBody? = nil, dataSetId: String, method: String? = nil, path: String? = nil, queryStringParameters: [String: String]? = nil, requestHeaders: [String: String]? = nil, revisionId: String) {
+        public init(assetId: String, body: AWSHTTPRequestBody? = nil, dataSetId: String, method: String? = nil, path: String? = nil, queryStringParameters: [String: String]? = nil, requestHeaders: [String: String]? = nil, revisionId: String) {
             self.assetId = assetId
             self.body = body
             self.dataSetId = dataSetId
@@ -3944,12 +3944,12 @@ extension DataExchange {
 
     public struct SendApiAssetResponse: AWSDecodableShape {
         /// The response body from the underlying API tracked by the API asset.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The response headers from the underlying API tracked by the API asset.
         public let responseHeaders: [String: String]?
 
         @inlinable
-        public init(body: AWSHTTPBody, responseHeaders: [String: String]? = nil) {
+        public init(body: AWSHTTPResponseBody, responseHeaders: [String: String]? = nil) {
             self.body = body
             self.responseHeaders = responseHeaders
         }
@@ -3957,7 +3957,7 @@ extension DataExchange {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.responseHeaders = try response.decodeHeaderIfPresent([String: String].self, key: "")
         }
 
