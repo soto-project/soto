@@ -108,10 +108,10 @@ extension ApiGatewayManagementApi {
         /// The identifier of the connection that a specific client is using.
         public let connectionId: String
         /// The data to be sent to the client specified by its connection id.
-        public let data: AWSHTTPBody?
+        public let data: AWSHTTPRequestBody?
 
         @inlinable
-        public init(connectionId: String, data: AWSHTTPBody? = nil) {
+        public init(connectionId: String, data: AWSHTTPRequestBody? = nil) {
             self.connectionId = connectionId
             self.data = data
         }

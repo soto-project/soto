@@ -777,16 +777,16 @@ extension Schemas {
 
     public struct GetCodeBindingSourceResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
 
         @inlinable
-        public init(body: AWSHTTPBody) {
+        public init(body: AWSHTTPResponseBody) {
             self.body = body
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

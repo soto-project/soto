@@ -238,7 +238,7 @@ public struct LexRuntimeService: AWSService {
         botAlias: String,
         botName: String,
         contentType: String,
-        inputStream: AWSHTTPBody,
+        inputStream: AWSHTTPRequestBody,
         requestAttributes: String? = nil,
         sessionAttributes: String? = nil,
         userId: String,

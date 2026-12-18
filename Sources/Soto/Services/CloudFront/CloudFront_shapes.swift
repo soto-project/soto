@@ -5772,14 +5772,14 @@ extension CloudFront {
     public struct GetConnectionFunctionResult: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The connection function's code.
-        public let connectionFunctionCode: AWSHTTPBody
+        public let connectionFunctionCode: AWSHTTPResponseBody
         /// The connection function's content type.
         public let contentType: String?
         /// The version identifier for the current version of the connection function.
         public let eTag: String?
 
         @inlinable
-        public init(connectionFunctionCode: AWSHTTPBody, contentType: String? = nil, eTag: String? = nil) {
+        public init(connectionFunctionCode: AWSHTTPResponseBody, contentType: String? = nil, eTag: String? = nil) {
             self.connectionFunctionCode = connectionFunctionCode
             self.contentType = contentType
             self.eTag = eTag
@@ -5788,7 +5788,7 @@ extension CloudFront {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.connectionFunctionCode = try container.decode(AWSHTTPBody.self)
+            self.connectionFunctionCode = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
         }
@@ -6308,10 +6308,10 @@ extension CloudFront {
         /// The version identifier for the current version of the CloudFront function.
         public let eTag: String?
         /// The function code of a CloudFront function.
-        public let functionCode: AWSHTTPBody
+        public let functionCode: AWSHTTPResponseBody
 
         @inlinable
-        public init(contentType: String? = nil, eTag: String? = nil, functionCode: AWSHTTPBody) {
+        public init(contentType: String? = nil, eTag: String? = nil, functionCode: AWSHTTPResponseBody) {
             self.contentType = contentType
             self.eTag = eTag
             self.functionCode = functionCode
@@ -6322,7 +6322,7 @@ extension CloudFront {
             let container = try decoder.singleValueContainer()
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.eTag = try response.decodeHeaderIfPresent(String.self, key: "ETag")
-            self.functionCode = try container.decode(AWSHTTPBody.self)
+            self.functionCode = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

@@ -1581,7 +1581,7 @@ public struct S3Tables: AWSService {
     public func putRows(
         channelId: String? = nil,
         checksumAlgorithm: ChecksumAlgorithm? = nil,
-        payload: AWSHTTPBody,
+        payload: AWSHTTPRequestBody,
         payloadFormat: PayloadFormat,
         tableARN: String,
         logger: Logger = .current        

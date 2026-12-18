@@ -680,7 +680,7 @@ public struct CodeGuruProfiler: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func postAgentProfile(
-        agentProfile: AWSHTTPBody,
+        agentProfile: AWSHTTPRequestBody,
         contentType: String,
         profileToken: String? = PostAgentProfileRequest.idempotencyToken(),
         profilingGroupName: String,

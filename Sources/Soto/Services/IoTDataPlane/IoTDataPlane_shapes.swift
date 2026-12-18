@@ -105,16 +105,16 @@ extension IoTDataPlane {
     public struct DeleteThingShadowResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The state information, in JSON format.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -296,16 +296,16 @@ extension IoTDataPlane {
     public struct GetThingShadowResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The state information, in JSON format.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -472,7 +472,7 @@ extension IoTDataPlane {
         /// A user-defined integer value that represents the message expiry interval in seconds. If absent, the message doesn't expire. For more information about the limits of messageExpiry, see Amazon Web Services IoT Core message broker and protocol limits and quotas  from the Amazon Web Services Reference Guide.
         public let messageExpiry: Int64?
         /// The message body. MQTT accepts text, binary, and empty (null) message payloads. Publishing an empty (null) payload with retain = true deletes the retained message identified by topic from Amazon Web Services IoT Core.
-        public let payload: AWSHTTPBody?
+        public let payload: AWSHTTPRequestBody?
         /// An Enum string value that indicates whether the payload is formatted as UTF-8. payloadFormatIndicator is an HTTP header value in the API.
         public let payloadFormatIndicator: PayloadFormatIndicator?
         /// The Quality of Service (QoS) level. The default QoS level is 0.
@@ -487,7 +487,7 @@ extension IoTDataPlane {
         public let userProperties: String?
 
         @inlinable
-        public init(contentType: String? = nil, correlationData: String? = nil, messageExpiry: Int64? = nil, payload: AWSHTTPBody? = nil, payloadFormatIndicator: PayloadFormatIndicator? = nil, qos: Int? = nil, responseTopic: String? = nil, retain: Bool? = nil, topic: String, userProperties: String? = nil) {
+        public init(contentType: String? = nil, correlationData: String? = nil, messageExpiry: Int64? = nil, payload: AWSHTTPRequestBody? = nil, payloadFormatIndicator: PayloadFormatIndicator? = nil, qos: Int? = nil, responseTopic: String? = nil, retain: Bool? = nil, topic: String, userProperties: String? = nil) {
             self.contentType = contentType
             self.correlationData = correlationData
             self.messageExpiry = messageExpiry
@@ -559,7 +559,7 @@ extension IoTDataPlane {
         /// The base64-encoded binary data used by the sender of the request message to identify which request the response message is for when it's received. correlationData is an HTTP header value in the API.
         public let correlationData: String?
         /// The message body. MQTT accepts text, binary, and empty (null) message payloads.
-        public let payload: AWSHTTPBody?
+        public let payload: AWSHTTPRequestBody?
         /// An Enum string value that indicates whether the payload is formatted as UTF-8. payloadFormatIndicator is an HTTP header value in the API.
         public let payloadFormatIndicator: PayloadFormatIndicator?
         /// A UTF-8 encoded string that's used as the topic name for a response message. The response topic describes the topic which the receiver should publish to as part of the request-response flow. The topic must not contain wildcard characters. For more information, see Amazon Web Services IoT Core message broker and protocol limits and quotas.
@@ -572,7 +572,7 @@ extension IoTDataPlane {
         public let userProperties: String?
 
         @inlinable
-        public init(clientId: String, confirmation: Bool? = nil, contentType: String? = nil, correlationData: String? = nil, payload: AWSHTTPBody? = nil, payloadFormatIndicator: PayloadFormatIndicator? = nil, responseTopic: String? = nil, timeout: Int? = nil, topic: String, userProperties: String? = nil) {
+        public init(clientId: String, confirmation: Bool? = nil, contentType: String? = nil, correlationData: String? = nil, payload: AWSHTTPRequestBody? = nil, payloadFormatIndicator: PayloadFormatIndicator? = nil, responseTopic: String? = nil, timeout: Int? = nil, topic: String, userProperties: String? = nil) {
             self.clientId = clientId
             self.confirmation = confirmation
             self.contentType = contentType
@@ -647,14 +647,14 @@ extension IoTDataPlane {
 
     public struct UpdateThingShadowRequest: AWSEncodableShape {
         /// The state information, in JSON format.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPRequestBody
         /// The name of the shadow.
         public let shadowName: String?
         /// The name of the thing.
         public let thingName: String
 
         @inlinable
-        public init(payload: AWSHTTPBody, shadowName: String? = nil, thingName: String) {
+        public init(payload: AWSHTTPRequestBody, shadowName: String? = nil, thingName: String) {
             self.payload = payload
             self.shadowName = shadowName
             self.thingName = thingName
@@ -683,16 +683,16 @@ extension IoTDataPlane {
     public struct UpdateThingShadowResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The state information, in JSON format.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

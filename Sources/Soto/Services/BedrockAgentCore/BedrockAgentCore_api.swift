@@ -1917,7 +1917,7 @@ public struct BedrockAgentCore: AWSService {
         mcpName: String? = nil,
         mcpProtocolVersion: String? = nil,
         mcpSessionId: String? = nil,
-        payload: AWSHTTPBody,
+        payload: AWSHTTPRequestBody,
         qualifier: String? = nil,
         runtimeSessionId: String? = InvokeAgentRuntimeRequest.idempotencyToken(),
         runtimeUserId: String? = nil,

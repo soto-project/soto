@@ -754,7 +754,7 @@ extension S3 {
                         results.append(element)
                     }
                 }
-                let body: AWSHTTPBody =
+                let body: AWSHTTPRequestBody =
                     if let progress = newProgress {
                         .init(
                             asyncSequence: buffer.asyncSequence(chunkSize: 64 * 1024).reportProgress(reportFn: progress),

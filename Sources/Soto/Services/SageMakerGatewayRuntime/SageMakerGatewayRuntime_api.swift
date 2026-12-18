@@ -183,7 +183,7 @@ public struct SageMakerGatewayRuntime: AWSService {
     @inlinable
     public func invokeGlobalInferenceGateway(
         accept: String? = nil,
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         contentType: String,
         customerIdentityToken: String? = nil,
         gatewayId: String,
@@ -286,7 +286,7 @@ public struct SageMakerGatewayRuntime: AWSService {
     @inlinable
     public func invokeGlobalInferenceGatewayWithResponseStream(
         accept: String? = nil,
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         contentType: String,
         customerIdentityToken: String? = nil,
         gatewayId: String,

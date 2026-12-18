@@ -14214,7 +14214,7 @@ extension DataZone {
         /// The ID of the domain.
         public let domainId: String?
         /// The lineage event details.
-        public let event: AWSHTTPBody
+        public let event: AWSHTTPResponseBody
         /// The time of the lineage event.
         @OptionalCustomCoding<HTTPHeaderDateCoder>
         public var eventTime: Date?
@@ -14224,7 +14224,7 @@ extension DataZone {
         public let processingStatus: LineageEventProcessingStatus?
 
         @inlinable
-        public init(createdAt: Date? = nil, createdBy: String? = nil, domainId: String? = nil, event: AWSHTTPBody, eventTime: Date? = nil, id: String? = nil, processingStatus: LineageEventProcessingStatus? = nil) {
+        public init(createdAt: Date? = nil, createdBy: String? = nil, domainId: String? = nil, event: AWSHTTPResponseBody, eventTime: Date? = nil, id: String? = nil, processingStatus: LineageEventProcessingStatus? = nil) {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.domainId = domainId
@@ -14240,7 +14240,7 @@ extension DataZone {
             self.createdAt = try response.decodeHeaderIfPresent(Date.self, key: "Created-At")
             self.createdBy = try response.decodeHeaderIfPresent(String.self, key: "Created-By")
             self.domainId = try response.decodeHeaderIfPresent(String.self, key: "Domain-Id")
-            self.event = try container.decode(AWSHTTPBody.self)
+            self.event = try container.decode(AWSHTTPResponseBody.self)
             self.eventTime = try response.decodeHeaderIfPresent(Date.self, key: "Event-Time")
             self.id = try response.decodeHeaderIfPresent(String.self, key: "Id")
             self.processingStatus = try response.decodeHeaderIfPresent(LineageEventProcessingStatus.self, key: "Processing-Status")
@@ -20716,10 +20716,10 @@ extension DataZone {
         /// The ID of the domain where you want to post a data lineage event.
         public let domainIdentifier: String
         /// The data lineage event that you want to post. Only open-lineage run event are supported as events.
-        public let event: AWSHTTPBody
+        public let event: AWSHTTPRequestBody
 
         @inlinable
-        public init(clientToken: String? = PostLineageEventInput.idempotencyToken(), domainIdentifier: String, event: AWSHTTPBody) {
+        public init(clientToken: String? = PostLineageEventInput.idempotencyToken(), domainIdentifier: String, event: AWSHTTPRequestBody) {
             self.clientToken = clientToken
             self.domainIdentifier = domainIdentifier
             self.event = event

@@ -974,16 +974,16 @@ extension Neptunedata {
     public struct ExecuteGremlinExplainQueryOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// A text blob containing the Gremlin explain result, as described in Tuning Gremlin queries.
-        public let output: AWSHTTPBody
+        public let output: AWSHTTPResponseBody
 
         @inlinable
-        public init(output: AWSHTTPBody) {
+        public init(output: AWSHTTPResponseBody) {
             self.output = output
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.output = try container.decode(AWSHTTPBody.self)
+            self.output = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1022,16 +1022,16 @@ extension Neptunedata {
     public struct ExecuteGremlinProfileQueryOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// A text blob containing the Gremlin Profile result. See Gremlin profile API in Neptune for details.
-        public let output: AWSHTTPBody
+        public let output: AWSHTTPResponseBody
 
         @inlinable
-        public init(output: AWSHTTPBody) {
+        public init(output: AWSHTTPResponseBody) {
             self.output = output
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.output = try container.decode(AWSHTTPBody.self)
+            self.output = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1112,16 +1112,16 @@ extension Neptunedata {
     public struct ExecuteOpenCypherExplainQueryOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// A text blob containing the openCypher explain results.
-        public let results: AWSHTTPBody
+        public let results: AWSHTTPResponseBody
 
         @inlinable
-        public init(results: AWSHTTPBody) {
+        public init(results: AWSHTTPResponseBody) {
             self.results = results
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.results = try container.decode(AWSHTTPBody.self)
+            self.results = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

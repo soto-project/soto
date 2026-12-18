@@ -1732,7 +1732,7 @@ public struct CodeArtifact: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func publishPackageVersion(
-        assetContent: AWSHTTPBody,
+        assetContent: AWSHTTPRequestBody,
         assetName: String,
         assetSHA256: String,
         domain: String,

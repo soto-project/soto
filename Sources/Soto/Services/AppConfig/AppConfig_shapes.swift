@@ -473,12 +473,12 @@ extension AppConfig {
         /// The configuration version.
         public let configurationVersion: String?
         /// The content of the configuration or the configuration data.  The Content attribute only contains data if the system finds new or updated configuration data. If there is no new or updated data and ClientConfigurationVersion matches the version of the current configuration, AppConfig returns a 204 No Content HTTP response code and the Content value will be empty.
-        public let content: AWSHTTPBody
+        public let content: AWSHTTPResponseBody
         /// A standard MIME type describing the format of the configuration content. For more information, see Content-Type.
         public let contentType: String?
 
         @inlinable
-        public init(configurationVersion: String? = nil, content: AWSHTTPBody, contentType: String? = nil) {
+        public init(configurationVersion: String? = nil, content: AWSHTTPResponseBody, contentType: String? = nil) {
             self.configurationVersion = configurationVersion
             self.content = content
             self.contentType = contentType
@@ -488,7 +488,7 @@ extension AppConfig {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.configurationVersion = try response.decodeHeaderIfPresent(String.self, key: "Configuration-Version")
-            self.content = try container.decode(AWSHTTPBody.self)
+            self.content = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
 
@@ -1057,7 +1057,7 @@ extension AppConfig {
         /// The configuration profile ID.
         public let configurationProfileId: String
         /// The configuration data, as bytes.  AppConfig accepts any type of data, including text formats like JSON or TOML, or binary formats like protocol buffers or compressed data.
-        public let content: AWSHTTPBody
+        public let content: AWSHTTPRequestBody
         /// A standard MIME type describing the format of the configuration content. For more information, see Content-Type.
         public let contentType: String
         /// A description of the configuration.  Due to HTTP limitations, this field only supports ASCII characters.
@@ -1068,7 +1068,7 @@ extension AppConfig {
         public let versionLabel: String?
 
         @inlinable
-        public init(applicationId: String, configurationProfileId: String, content: AWSHTTPBody, contentType: String, description: String? = nil, latestVersionNumber: Int? = nil, versionLabel: String? = nil) {
+        public init(applicationId: String, configurationProfileId: String, content: AWSHTTPRequestBody, contentType: String, description: String? = nil, latestVersionNumber: Int? = nil, versionLabel: String? = nil) {
             self.applicationId = applicationId
             self.configurationProfileId = configurationProfileId
             self.content = content
@@ -2648,7 +2648,7 @@ extension AppConfig {
         /// The configuration profile ID.
         public let configurationProfileId: String?
         /// The content of the configuration or the configuration data.
-        public let content: AWSHTTPBody
+        public let content: AWSHTTPResponseBody
         /// A standard MIME type describing the format of the configuration content. For more information, see Content-Type.
         public let contentType: String?
         /// A description of the configuration.
@@ -2661,7 +2661,7 @@ extension AppConfig {
         public let versionNumber: Int?
 
         @inlinable
-        public init(applicationId: String? = nil, configurationProfileId: String? = nil, content: AWSHTTPBody, contentType: String? = nil, description: String? = nil, kmsKeyArn: String? = nil, versionLabel: String? = nil, versionNumber: Int? = nil) {
+        public init(applicationId: String? = nil, configurationProfileId: String? = nil, content: AWSHTTPResponseBody, contentType: String? = nil, description: String? = nil, kmsKeyArn: String? = nil, versionLabel: String? = nil, versionNumber: Int? = nil) {
             self.applicationId = applicationId
             self.configurationProfileId = configurationProfileId
             self.content = content
@@ -2677,7 +2677,7 @@ extension AppConfig {
             let container = try decoder.singleValueContainer()
             self.applicationId = try response.decodeHeaderIfPresent(String.self, key: "Application-Id")
             self.configurationProfileId = try response.decodeHeaderIfPresent(String.self, key: "Configuration-Profile-Id")
-            self.content = try container.decode(AWSHTTPBody.self)
+            self.content = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.description = try response.decodeHeaderIfPresent(String.self, key: "Description")
             self.kmsKeyArn = try response.decodeHeaderIfPresent(String.self, key: "KmsKeyArn")

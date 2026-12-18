@@ -3199,16 +3199,16 @@ extension AppSync {
     public struct GetIntrospectionSchemaResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The schema, in GraphQL Schema Definition Language (SDL) format. For more information, see the GraphQL SDL documentation.
-        public let schema: AWSHTTPBody
+        public let schema: AWSHTTPResponseBody
 
         @inlinable
-        public init(schema: AWSHTTPBody) {
+        public init(schema: AWSHTTPResponseBody) {
             self.schema = schema
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.schema = try container.decode(AWSHTTPBody.self)
+            self.schema = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

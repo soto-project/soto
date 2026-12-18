@@ -9761,7 +9761,7 @@ extension BedrockAgentCore {
         /// The identifier of the MCP session.
         public let mcpSessionId: String?
         /// The input data to send to the agent runtime. The format of this data depends on the specific agent configuration and must match the specified content type. For most agents, this is a JSON object containing the user's request.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPRequestBody
         /// The qualifier to use for the agent runtime. This is an endpoint name that points to a specific version. If not specified, Amazon Bedrock AgentCore uses the default endpoint of the agent runtime.
         public let qualifier: String?
         /// The identifier of the runtime session.
@@ -9776,7 +9776,7 @@ extension BedrockAgentCore {
         public let traceState: String?
 
         @inlinable
-        public init(accept: String? = nil, accountId: String? = nil, agentRuntimeArn: String, baggage: String? = nil, contentType: String? = nil, mcpMethod: String? = nil, mcpName: String? = nil, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, payload: AWSHTTPBody, qualifier: String? = nil, runtimeSessionId: String? = InvokeAgentRuntimeRequest.idempotencyToken(), runtimeUserId: String? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
+        public init(accept: String? = nil, accountId: String? = nil, agentRuntimeArn: String, baggage: String? = nil, contentType: String? = nil, mcpMethod: String? = nil, mcpName: String? = nil, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, payload: AWSHTTPRequestBody, qualifier: String? = nil, runtimeSessionId: String? = InvokeAgentRuntimeRequest.idempotencyToken(), runtimeUserId: String? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
             self.accept = accept
             self.accountId = accountId
             self.agentRuntimeArn = agentRuntimeArn
@@ -9850,7 +9850,7 @@ extension BedrockAgentCore {
         /// The identifier of the MCP session.
         public let mcpSessionId: String?
         /// The response data from the agent runtime. The format of this data depends on the specific agent configuration and the requested accept type. For most agents, this is a JSON object containing the agent's response to the user's request.
-        public let response: AWSHTTPBody
+        public let response: AWSHTTPResponseBody
         /// The identifier of the runtime session.
         public let runtimeSessionId: String?
         /// The HTTPS endpoint that addresses this runtime session directly. This value is returned only when the agent runtime is configured with allowed ports and direct runtime access is available for the session. If this value is not present, use InvokeAgentRuntime to communicate with the session.
@@ -9865,7 +9865,7 @@ extension BedrockAgentCore {
         public let traceState: String?
 
         @inlinable
-        public init(baggage: String? = nil, contentType: String, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, response: AWSHTTPBody, runtimeSessionId: String? = nil, sessionEndpointUrl: String? = nil, statusCode: Int? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
+        public init(baggage: String? = nil, contentType: String, mcpProtocolVersion: String? = nil, mcpSessionId: String? = nil, response: AWSHTTPResponseBody, runtimeSessionId: String? = nil, sessionEndpointUrl: String? = nil, statusCode: Int? = nil, traceId: String? = nil, traceParent: String? = nil, traceState: String? = nil) {
             self.baggage = baggage
             self.contentType = contentType
             self.mcpProtocolVersion = mcpProtocolVersion
@@ -9886,7 +9886,7 @@ extension BedrockAgentCore {
             self.contentType = try response.decodeHeader(String.self, key: "Content-Type")
             self.mcpProtocolVersion = try response.decodeHeaderIfPresent(String.self, key: "Mcp-Protocol-Version")
             self.mcpSessionId = try response.decodeHeaderIfPresent(String.self, key: "Mcp-Session-Id")
-            self.response = try container.decode(AWSHTTPBody.self)
+            self.response = try container.decode(AWSHTTPResponseBody.self)
             self.runtimeSessionId = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id")
             self.sessionEndpointUrl = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-Bedrock-AgentCore-Runtime-Session-Endpoint-Url")
             self.statusCode = response.decodeStatus()

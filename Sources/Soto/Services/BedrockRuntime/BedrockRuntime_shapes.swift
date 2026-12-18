@@ -4222,7 +4222,7 @@ extension BedrockRuntime {
         /// The desired MIME type of the inference body in the response. The default value is application/json.
         public let accept: String?
         /// The prompt and inference parameters in the format specified in the contentType in the header. You must provide the body in JSON format. To see the format and content of the request and response bodies for different models, refer to Inference parameters. For more information, see Run inference in the Bedrock User Guide.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request. You must specify application/json.
         public let contentType: String?
         /// The unique identifier of the guardrail that you want to use. If you don't provide a value, no guardrail is applied to the invocation. An error will be thrown in the following situations.   You don't provide a guardrail identifier but you specify the amazon-bedrock-guardrailConfig field in the request body.   You enable the guardrail but the contentType isn't application/json.   You provide a guardrail identifier, but guardrailVersion isn't specified.
@@ -4243,7 +4243,7 @@ extension BedrockRuntime {
         public let trace: Trace?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -4293,7 +4293,7 @@ extension BedrockRuntime {
     public struct InvokeModelResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Inference response from the model in the format specified in the contentType header. To see the format and content of the request and response bodies for different models, refer to Inference parameters.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The MIME type of the inference result.
         public let contentType: String
         /// Model performance settings for the request.
@@ -4302,7 +4302,7 @@ extension BedrockRuntime {
         public let serviceTier: ServiceTierType?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String, performanceConfigLatency: PerformanceConfigLatency? = nil, serviceTier: ServiceTierType? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String, performanceConfigLatency: PerformanceConfigLatency? = nil, serviceTier: ServiceTierType? = nil) {
             self.body = body
             self.contentType = contentType
             self.performanceConfigLatency = performanceConfigLatency
@@ -4312,7 +4312,7 @@ extension BedrockRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeader(String.self, key: "Content-Type")
             self.performanceConfigLatency = try response.decodeHeaderIfPresent(PerformanceConfigLatency.self, key: "X-Amzn-Bedrock-PerformanceConfig-Latency")
             self.serviceTier = try response.decodeHeaderIfPresent(ServiceTierType.self, key: "X-Amzn-Bedrock-Service-Tier")
@@ -4391,7 +4391,7 @@ extension BedrockRuntime {
         /// The desired MIME type of the inference body in the response. The default value is application/json.
         public let accept: String?
         /// The prompt and inference parameters in the format specified in the contentType in the header. You must provide the body in JSON format. To see the format and content of the request and response bodies for different models, refer to Inference parameters. For more information, see Run inference in the Bedrock User Guide.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request. You must specify application/json.
         public let contentType: String?
         /// The unique identifier of the guardrail that you want to use. If you don't provide a value, no guardrail is applied to the invocation. An error is thrown in the following situations.   You don't provide a guardrail identifier but you specify the amazon-bedrock-guardrailConfig field in the request body.   You enable the guardrail but the contentType isn't application/json.   You provide a guardrail identifier, but guardrailVersion isn't specified.
@@ -4412,7 +4412,7 @@ extension BedrockRuntime {
         public let trace: Trace?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, guardrailIdentifier: String? = nil, guardrailVersion: String? = nil, modelId: String, performanceConfigLatency: PerformanceConfigLatency? = nil, projectIdentifier: String? = nil, requestMetadata: String? = nil, serviceTier: ServiceTierType? = nil, trace: Trace? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType

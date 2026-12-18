@@ -2906,16 +2906,16 @@ extension LakeFormation {
     public struct GetWorkUnitResultsResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Rows returned from the GetWorkUnitResults operation as a stream of Apache Arrow v1.0 messages.
-        public let resultStream: AWSHTTPBody
+        public let resultStream: AWSHTTPResponseBody
 
         @inlinable
-        public init(resultStream: AWSHTTPBody) {
+        public init(resultStream: AWSHTTPResponseBody) {
             self.resultStream = resultStream
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.resultStream = try container.decode(AWSHTTPBody.self)
+            self.resultStream = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

@@ -210,8 +210,6 @@ let package = Package(
         .library(name: "SotoFIS", targets: ["SotoFIS"]),
         .library(name: "SotoFMS", targets: ["SotoFMS"]),
         .library(name: "SotoFSx", targets: ["SotoFSx"]),
-        .library(name: "SotoFinspace", targets: ["SotoFinspace"]),
-        .library(name: "SotoFinspaceData", targets: ["SotoFinspaceData"]),
         .library(name: "SotoFirehose", targets: ["SotoFirehose"]),
         .library(name: "SotoForecast", targets: ["SotoForecast"]),
         .library(name: "SotoForecastquery", targets: ["SotoForecastquery"]),
@@ -467,7 +465,6 @@ let package = Package(
         .library(name: "SotoTimestreamInfluxDB", targets: ["SotoTimestreamInfluxDB"]),
         .library(name: "SotoTimestreamQuery", targets: ["SotoTimestreamQuery"]),
         .library(name: "SotoTimestreamWrite", targets: ["SotoTimestreamWrite"]),
-        .library(name: "SotoTnb", targets: ["SotoTnb"]),
         .library(name: "SotoTranscribe", targets: ["SotoTranscribe"]),
         .library(name: "SotoTranscribeStreaming", targets: ["SotoTranscribeStreaming"]),
         .library(name: "SotoTransfer", targets: ["SotoTransfer"]),
@@ -493,7 +490,7 @@ let package = Package(
         .library(name: "SotoXRay", targets: ["SotoXRay"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/soto-project/soto-core.git", branch: "8.x.x"),
+        .package(url: "https://github.com/soto-project/soto-core.git", branch: "separate-request-response-http-body"),
         .package(url: "https://github.com/apple/swift-nio.git", from: "2.100.0"),
     ],
     targets: [
@@ -1569,18 +1566,6 @@ let package = Package(
             name: "SotoFSx",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/FSx",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoFinspace",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/Finspace",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoFinspaceData",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/FinspaceData",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -3111,12 +3096,6 @@ let package = Package(
             name: "SotoTimestreamWrite",
             dependencies: [.product(name: "SotoCore", package: "soto-core")],
             path: "./Sources/Soto/Services/TimestreamWrite",
-            swiftSettings: swiftSettings
-        ),
-        .target(
-            name: "SotoTnb",
-            dependencies: [.product(name: "SotoCore", package: "soto-core")],
-            path: "./Sources/Soto/Services/Tnb",
             swiftSettings: swiftSettings
         ),
         .target(

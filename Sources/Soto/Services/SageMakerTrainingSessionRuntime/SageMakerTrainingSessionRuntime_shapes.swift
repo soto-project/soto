@@ -808,7 +808,7 @@ extension SageMakerTrainingSessionRuntime {
         /// The desired MIME type of the inference body in the response.
         public let accept: String?
         /// The raw inference request body.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request body.
         public let contentType: String?
         /// The ARN of the model package whose checkpoint to invoke.
@@ -817,7 +817,7 @@ extension SageMakerTrainingSessionRuntime {
         public let trainingSessionName: String
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, modelPackageArn: String? = nil, trainingSessionName: String) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, modelPackageArn: String? = nil, trainingSessionName: String) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -847,12 +847,12 @@ extension SageMakerTrainingSessionRuntime {
     public struct SampleTrainingSessionOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The raw inference response body from the model.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The MIME type of the inference result in the response body.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String? = nil) {
             self.body = body
             self.contentType = contentType
         }
@@ -860,7 +860,7 @@ extension SageMakerTrainingSessionRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
 
@@ -871,7 +871,7 @@ extension SageMakerTrainingSessionRuntime {
         /// The desired MIME type of the inference body in the response.
         public let accept: String?
         /// The raw inference request body.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request body.
         public let contentType: String?
         /// The ARN of the model package whose checkpoint to invoke.
@@ -880,7 +880,7 @@ extension SageMakerTrainingSessionRuntime {
         public let trainingSessionName: String
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, modelPackageArn: String? = nil, trainingSessionName: String) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, modelPackageArn: String? = nil, trainingSessionName: String) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -910,12 +910,12 @@ extension SageMakerTrainingSessionRuntime {
     public struct SampleTrainingSessionWithResponseStreamOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The streaming inference response from the model, delivered as a series of chunks.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
         /// The MIME type of the streaming inference result.
         public let contentType: String?
 
         @inlinable
-        public init(body: AWSHTTPBody, contentType: String? = nil) {
+        public init(body: AWSHTTPResponseBody, contentType: String? = nil) {
             self.body = body
             self.contentType = contentType
         }
@@ -923,7 +923,7 @@ extension SageMakerTrainingSessionRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
 

@@ -153,7 +153,7 @@ public struct SageMakerInferenceRouterRuntime: AWSService {
     @inlinable
     public func invokeInferenceRouter(
         accept: String? = nil,
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         contentType: String? = nil,
         customAttributes: String? = nil,
         inferenceId: String? = nil,
