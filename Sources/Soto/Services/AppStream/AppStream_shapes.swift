@@ -39,6 +39,7 @@ extension AppStream {
         case fileDownload = "FILE_DOWNLOAD"
         case fileUpload = "FILE_UPLOAD"
         case printingToLocalDevice = "PRINTING_TO_LOCAL_DEVICE"
+        case smartCardRedirection = "SMART_CARD_REDIRECTION"
         public var description: String { return self.rawValue }
     }
 
@@ -162,10 +163,12 @@ extension AppStream {
         case iamServiceRoleMissingEniDescribeAction = "IAM_SERVICE_ROLE_MISSING_ENI_DESCRIBE_ACTION"
         case igwNotAttached = "IGW_NOT_ATTACHED"
         case imageNotFound = "IMAGE_NOT_FOUND"
+        case insufficientCapacityErrorFleetAz = "INSUFFICIENT_CAPACITY_ERROR_FLEET_AZ"
         case internalServiceError = "INTERNAL_SERVICE_ERROR"
         case invalidSubnetConfiguration = "INVALID_SUBNET_CONFIGURATION"
         case machineRoleIsMissing = "MACHINE_ROLE_IS_MISSING"
         case networkInterfaceLimitExceeded = "NETWORK_INTERFACE_LIMIT_EXCEEDED"
+        case onDemandFleetSessionReservationError = "ON_DEMAND_FLEET_SESSION_RESERVATION_ERROR"
         case securityGroupsNotFound = "SECURITY_GROUPS_NOT_FOUND"
         case stsDisabledInRegion = "STS_DISABLED_IN_REGION"
         case subnetHasInsufficientIpAddresses = "SUBNET_HAS_INSUFFICIENT_IP_ADDRESSES"
@@ -186,6 +189,11 @@ extension AppStream {
         case alwaysOn = "ALWAYS_ON"
         case elastic = "ELASTIC"
         case onDemand = "ON_DEMAND"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ImageBuilderAttribute: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case agentAccessConfig = "AGENT_ACCESS_CONFIG"
         public var description: String { return self.rawValue }
     }
 
@@ -266,6 +274,12 @@ extension AppStream {
         public var description: String { return self.rawValue }
     }
 
+    public enum NetworkOptimizerStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PackagingType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case appstream2 = "APPSTREAM2"
         case custom = "CUSTOM"
@@ -284,6 +298,7 @@ extension AppStream {
         case rockyLinux8 = "ROCKY_LINUX8"
         case ubuntuPro2404 = "UBUNTU_PRO_2404"
         case windows = "WINDOWS"
+        case windows11 = "WINDOWS_11"
         case windowsServer2016 = "WINDOWS_SERVER_2016"
         case windowsServer2019 = "WINDOWS_SERVER_2019"
         case windowsServer2022 = "WINDOWS_SERVER_2022"
@@ -335,11 +350,14 @@ extension AppStream {
     public enum StackAttribute: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case accessEndpoints = "ACCESS_ENDPOINTS"
         case agentAccessConfig = "AGENT_ACCESS_CONFIG"
+        case agentAccessConfigKmsKeyArn = "AGENT_ACCESS_CONFIG_KMS_KEY_ARN"
         case contentRedirection = "CONTENT_REDIRECTION"
         case embedHostDomains = "EMBED_HOST_DOMAINS"
         case feedbackUrl = "FEEDBACK_URL"
         case iamRoleArn = "IAM_ROLE_ARN"
+        case networkOptimizerConfiguration = "NETWORK_OPTIMIZER_CONFIGURATION"
         case redirectUrl = "REDIRECT_URL"
+        case storageConnectorAuthentication = "STORAGE_CONNECTOR_AUTHENTICATION"
         case storageConnectorGoogleDrive = "STORAGE_CONNECTOR_GOOGLE_DRIVE"
         case storageConnectorHomefolders = "STORAGE_CONNECTOR_HOMEFOLDERS"
         case storageConnectorOneDrive = "STORAGE_CONNECTOR_ONE_DRIVE"
@@ -347,12 +365,19 @@ extension AppStream {
         case streamingExperienceSettings = "STREAMING_EXPERIENCE_SETTINGS"
         case themeName = "THEME_NAME"
         case userSettings = "USER_SETTINGS"
+        case webAuthnRedirection = "WEB_AUTHN_REDIRECTION"
         public var description: String { return self.rawValue }
     }
 
     public enum StackErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case internalServiceError = "INTERNAL_SERVICE_ERROR"
         case storageConnectorError = "STORAGE_CONNECTOR_ERROR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageConnectorAuthentication: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case forceReauthentication = "FORCE_REAUTHENTICATION"
+        case reuseCredentials = "REUSE_CREDENTIALS"
         public var description: String { return self.rawValue }
     }
 
@@ -485,7 +510,11 @@ extension AppStream {
     }
 
     public struct AgentAccessConfig: AWSEncodableShape & AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+        /// The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. The key must be in the same Region as the stack, and ReplaySessionEnabled must be true.
+        public let kmsKeyArn: String?
+        /// Indicates whether Replay Session is enabled for agent sessions. WorkSpaces Applications delivers a video combining session screenshots, a transcript, and a report for each session. Requires the COMPUTER_VISION agent action.
+        public let replaySessionEnabled: Bool?
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored. Required when ScreenshotsUploadEnabled or ReplaySessionEnabled is true.
         public let s3BucketArn: String?
         /// The image format for agent screen captures.
         public let screenImageFormat: ScreenImageFormat?
@@ -493,13 +522,15 @@ extension AppStream {
         public let screenResolution: ScreenResolution?
         /// Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.
         public let screenshotsUploadEnabled: Bool?
-        /// The list of agent access settings that define permissions for each agent action. You must specify at least one setting.
+        /// The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.
         public let settings: [AgentAccessSetting]?
         /// The user control mode for agent sessions. This setting determines how users can interact with agent sessions.
         public let userControlMode: UserControlMode?
 
         @inlinable
-        public init(s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+        public init(kmsKeyArn: String? = nil, replaySessionEnabled: Bool? = nil, s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+            self.kmsKeyArn = kmsKeyArn
+            self.replaySessionEnabled = replaySessionEnabled
             self.s3BucketArn = s3BucketArn
             self.screenImageFormat = screenImageFormat
             self.screenResolution = screenResolution
@@ -509,11 +540,14 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:kms:[a-z0-9\\-]+:\\d{12}:key/[A-Za-z0-9\\-]+$")
             try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$")
             try self.validate(self.settings, name: "settings", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "KmsKeyArn"
+            case replaySessionEnabled = "ReplaySessionEnabled"
             case s3BucketArn = "S3BucketArn"
             case screenImageFormat = "ScreenImageFormat"
             case screenResolution = "ScreenResolution"
@@ -524,7 +558,11 @@ extension AppStream {
     }
 
     public struct AgentAccessConfigForUpdate: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored.
+        /// The Amazon Resource Name (ARN) of the customer managed symmetric encryption KMS key that encrypts Replay Session artifacts while WorkSpaces Applications processes them. To remove the key, use AttributesToDelete with the AGENT_ACCESS_CONFIG_KMS_KEY_ARN value.
+        public let kmsKeyArn: String?
+        /// Indicates whether Replay Session is enabled for agent sessions. Setting this attribute to false also removes the KmsKeyArn value from the stack.
+        public let replaySessionEnabled: Bool?
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots and Replay Session artifacts are stored.
         public let s3BucketArn: String?
         /// The image format for agent screen captures.
         public let screenImageFormat: ScreenImageFormat?
@@ -532,13 +570,15 @@ extension AppStream {
         public let screenResolution: ScreenResolution?
         /// Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions.
         public let screenshotsUploadEnabled: Bool?
-        /// The list of agent access settings that define permissions for each agent action.
+        /// The list of agent access settings that define permissions for each agent action. The merged settings must have at least one agent action enabled.
         public let settings: [AgentAccessSetting]?
         /// The user control mode for agent sessions. This setting determines how users can interact with agent sessions.
         public let userControlMode: UserControlMode?
 
         @inlinable
-        public init(s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+        public init(kmsKeyArn: String? = nil, replaySessionEnabled: Bool? = nil, s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+            self.kmsKeyArn = kmsKeyArn
+            self.replaySessionEnabled = replaySessionEnabled
             self.s3BucketArn = s3BucketArn
             self.screenImageFormat = screenImageFormat
             self.screenResolution = screenResolution
@@ -548,11 +588,14 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:kms:[a-z0-9\\-]+:\\d{12}:key/[A-Za-z0-9\\-]+$")
             try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$")
             try self.validate(self.settings, name: "settings", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "KmsKeyArn"
+            case replaySessionEnabled = "ReplaySessionEnabled"
             case s3BucketArn = "S3BucketArn"
             case screenImageFormat = "ScreenImageFormat"
             case screenResolution = "ScreenResolution"
@@ -936,7 +979,7 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
+            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
             try self.validate(self.appBlockBuilderName, name: "appBlockBuilderName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$")
         }
 
@@ -1322,7 +1365,7 @@ extension AppStream {
         public let accessEndpoints: [AccessEndpoint]?
         /// The description of the app block builder.
         public let description: String?
-        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.
+        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Starting July 8, 2026, app block builders default to IMDSv2 only when this parameter is not explicitly set. To retain IMDSv1 access, explicitly set this parameter to false.
         public let disableIMDSV1: Bool?
         /// The display name of the app block builder.
         public let displayName: String?
@@ -1395,6 +1438,7 @@ extension AppStream {
     }
 
     public struct CreateAppBlockBuilderResult: AWSDecodableShape {
+        /// The app block builder.
         public let appBlockBuilder: AppBlockBuilder?
 
         @inlinable
@@ -1561,7 +1605,7 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
+            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
             try self.validate(self.description, name: "description", parent: name, max: 256)
             try self.validate(self.displayName, name: "displayName", parent: name, max: 100)
             try self.iconS3Location?.validate(name: "\(name).iconS3Location")
@@ -1600,6 +1644,7 @@ extension AppStream {
     }
 
     public struct CreateApplicationResult: AWSDecodableShape {
+        /// The application.
         public let application: Application?
 
         @inlinable
@@ -1779,9 +1824,9 @@ extension AppStream {
         public let computeCapacity: ComputeCapacity?
         /// The description to display.
         public let description: String?
-        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.
+        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Starting July 8, 2026, resources default to IMDSv2 only when this parameter is not explicitly set, if the fleet uses a compatible image or is an elastic fleet. A compatible image uses a base image or managed image update released on or after January 16, 2024. Elastic fleets always use compatible base images. To retain IMDSv1 access, explicitly set this parameter to false.
         public let disableIMDSV1: Bool?
-        /// The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.  Specify a value between 60 and 36000.
+        /// The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.  Specify a value between 60 and 432000.
         public let disconnectTimeoutInSeconds: Int?
         /// The fleet name to display.
         public let displayName: String?
@@ -1799,7 +1844,7 @@ extension AppStream {
         public let imageArn: String?
         /// The name of the image used to create the fleet.
         public let imageName: String?
-        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   The following instance types are available for Elastic fleets:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge
+        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   stream.graphics.g7.2xlarge   stream.graphics.g7.4xlarge   stream.graphics.g7.8xlarge   stream.graphics.g7.12xlarge   stream.graphics.g7.24xlarge   stream.graphics.g7.48xlarge   The following instance types are available for Elastic fleets:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge
         public let instanceType: String?
         /// The maximum concurrent sessions of the Elastic fleet. This is required for Elastic fleets, and not allowed for other fleet types.
         public let maxConcurrentSessions: Int?
@@ -1923,11 +1968,13 @@ extension AppStream {
     public struct CreateImageBuilderRequest: AWSEncodableShape {
         /// The list of interface VPC endpoint (interface endpoint) objects. Administrators can connect to the image builder only through the specified endpoints.
         public let accessEndpoints: [AccessEndpoint]?
+        /// The configuration for agent access on the image builder. If specified, agent access is enabled for the image builder.
+        public let agentAccessConfig: ImageBuilderAgentAccessConfig?
         /// The version of the WorkSpaces Applications agent to use for this image builder. To use the latest version of the WorkSpaces Applications agent, specify [LATEST].
         public let appstreamAgentVersion: String?
         /// The description to display.
         public let description: String?
-        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.
+        /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Starting July 8, 2026, resources created with compatible images default to IMDSv2 only when this parameter is not explicitly set. A compatible image uses a base image or managed image update released on or after January 16, 2024. To retain IMDSv1 access, explicitly set this parameter to false.
         public let disableIMDSV1: Bool?
         /// The image builder name to display.
         public let displayName: String?
@@ -1941,7 +1988,7 @@ extension AppStream {
         public let imageArn: String?
         /// The name of the image used to create the image builder.
         public let imageName: String?
-        /// The instance type to use when launching the image builder. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge
+        /// The instance type to use when launching the image builder. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   stream.graphics.g7.2xlarge   stream.graphics.g7.4xlarge   stream.graphics.g7.8xlarge   stream.graphics.g7.12xlarge   stream.graphics.g7.24xlarge   stream.graphics.g7.48xlarge
         public let instanceType: String?
         /// A unique name for the image builder.
         public let name: String?
@@ -1957,8 +2004,9 @@ extension AppStream {
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, appstreamAgentVersion: String? = nil, description: String? = nil, disableIMDSV1: Bool? = nil, displayName: String? = nil, domainJoinInfo: DomainJoinInfo? = nil, enableDefaultInternetAccess: Bool? = nil, iamRoleArn: String? = nil, imageArn: String? = nil, imageName: String? = nil, instanceType: String? = nil, name: String? = nil, rootVolumeConfig: VolumeConfig? = nil, softwaresToInstall: [String]? = nil, softwaresToUninstall: [String]? = nil, tags: [String: String]? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: ImageBuilderAgentAccessConfig? = nil, appstreamAgentVersion: String? = nil, description: String? = nil, disableIMDSV1: Bool? = nil, displayName: String? = nil, domainJoinInfo: DomainJoinInfo? = nil, enableDefaultInternetAccess: Bool? = nil, iamRoleArn: String? = nil, imageArn: String? = nil, imageName: String? = nil, instanceType: String? = nil, name: String? = nil, rootVolumeConfig: VolumeConfig? = nil, softwaresToInstall: [String]? = nil, softwaresToUninstall: [String]? = nil, tags: [String: String]? = nil, vpcConfig: VpcConfig? = nil) {
             self.accessEndpoints = accessEndpoints
+            self.agentAccessConfig = agentAccessConfig
             self.appstreamAgentVersion = appstreamAgentVersion
             self.description = description
             self.disableIMDSV1 = disableIMDSV1
@@ -1983,6 +2031,7 @@ extension AppStream {
             }
             try self.validate(self.accessEndpoints, name: "accessEndpoints", parent: name, max: 4)
             try self.validate(self.accessEndpoints, name: "accessEndpoints", parent: name, min: 1)
+            try self.agentAccessConfig?.validate(name: "\(name).agentAccessConfig")
             try self.validate(self.appstreamAgentVersion, name: "appstreamAgentVersion", parent: name, max: 100)
             try self.validate(self.appstreamAgentVersion, name: "appstreamAgentVersion", parent: name, min: 1)
             try self.validate(self.description, name: "description", parent: name, max: 256)
@@ -2013,6 +2062,7 @@ extension AppStream {
 
         private enum CodingKeys: String, CodingKey {
             case accessEndpoints = "AccessEndpoints"
+            case agentAccessConfig = "AgentAccessConfig"
             case appstreamAgentVersion = "AppstreamAgentVersion"
             case description = "Description"
             case disableIMDSV1 = "DisableIMDSV1"
@@ -2168,6 +2218,7 @@ extension AppStream {
     }
 
     public struct CreateImportedImageResult: AWSDecodableShape {
+        /// Information about the image.
         public let image: Image?
 
         @inlinable
@@ -2187,6 +2238,7 @@ extension AppStream {
         public let agentAccessConfig: AgentAccessConfig?
         /// The persistent application settings for users of a stack. When these settings are enabled, changes that users make to applications and Windows settings are automatically saved after each session and applied to the next session.
         public let applicationSettings: ApplicationSettings?
+        /// Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.
         public let contentRedirection: ContentRedirection?
         /// The description to display.
         public let description: String?
@@ -2198,8 +2250,12 @@ extension AppStream {
         public let feedbackURL: String?
         /// The name of the stack.
         public let name: String?
+        /// The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.
+        public let networkOptimizerConfiguration: NetworkOptimizerConfiguration?
         /// The URL that users are redirected to after their streaming session ends.
         public let redirectURL: String?
+        /// Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.
+        public let storageConnectorAuthentication: StorageConnectorAuthentication?
         /// The storage connectors to enable.
         public let storageConnectors: [StorageConnector]?
         /// The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
@@ -2208,9 +2264,11 @@ extension AppStream {
         public let tags: [String: String]?
         /// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
         public let userSettings: [UserSetting]?
+        /// Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.
+        public let webAuthnRedirection: WebAuthnRedirection?
 
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfig? = nil, applicationSettings: ApplicationSettings? = nil, contentRedirection: ContentRedirection? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, redirectURL: String? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, tags: [String: String]? = nil, userSettings: [UserSetting]? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfig? = nil, applicationSettings: ApplicationSettings? = nil, contentRedirection: ContentRedirection? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, networkOptimizerConfiguration: NetworkOptimizerConfiguration? = nil, redirectURL: String? = nil, storageConnectorAuthentication: StorageConnectorAuthentication? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, tags: [String: String]? = nil, userSettings: [UserSetting]? = nil, webAuthnRedirection: WebAuthnRedirection? = nil) {
             self.accessEndpoints = accessEndpoints
             self.agentAccessConfig = agentAccessConfig
             self.applicationSettings = applicationSettings
@@ -2220,11 +2278,14 @@ extension AppStream {
             self.embedHostDomains = embedHostDomains
             self.feedbackURL = feedbackURL
             self.name = name
+            self.networkOptimizerConfiguration = networkOptimizerConfiguration
             self.redirectURL = redirectURL
+            self.storageConnectorAuthentication = storageConnectorAuthentication
             self.storageConnectors = storageConnectors
             self.streamingExperienceSettings = streamingExperienceSettings
             self.tags = tags
             self.userSettings = userSettings
+            self.webAuthnRedirection = webAuthnRedirection
         }
 
         public func validate(name: String) throws {
@@ -2242,7 +2303,7 @@ extension AppStream {
                 try validate($0, name: "embedHostDomains[]", parent: name, max: 128)
                 try validate($0, name: "embedHostDomains[]", parent: name, pattern: "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$")
             }
-            try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, max: 20)
+            try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, max: 3000)
             try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, min: 1)
             try self.validate(self.feedbackURL, name: "feedbackURL", parent: name, max: 1000)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$")
@@ -2260,6 +2321,7 @@ extension AppStream {
             try self.validate(self.tags, name: "tags", parent: name, max: 50)
             try self.validate(self.tags, name: "tags", parent: name, min: 1)
             try self.validate(self.userSettings, name: "userSettings", parent: name, min: 1)
+            try self.webAuthnRedirection?.validate(name: "\(name).webAuthnRedirection")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2272,11 +2334,14 @@ extension AppStream {
             case embedHostDomains = "EmbedHostDomains"
             case feedbackURL = "FeedbackURL"
             case name = "Name"
+            case networkOptimizerConfiguration = "NetworkOptimizerConfiguration"
             case redirectURL = "RedirectURL"
+            case storageConnectorAuthentication = "StorageConnectorAuthentication"
             case storageConnectors = "StorageConnectors"
             case streamingExperienceSettings = "StreamingExperienceSettings"
             case tags = "Tags"
             case userSettings = "UserSettings"
+            case webAuthnRedirection = "WebAuthnRedirection"
         }
     }
 
@@ -2469,6 +2534,7 @@ extension AppStream {
     public struct CreateUpdatedImageResult: AWSDecodableShape {
         /// Indicates whether a new image can be created.
         public let canUpdateImage: Bool?
+        /// Information about the image.
         public let image: Image?
 
         @inlinable
@@ -2872,7 +2938,7 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
+            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
             try self.validate(self.appBlockBuilderName, name: "appBlockBuilderName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$")
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
         }
@@ -3845,7 +3911,7 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
+            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
             try self.validate(self.appBlockBuilderName, name: "appBlockBuilderName", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$")
         }
 
@@ -4243,7 +4309,7 @@ extension AppStream {
         public let description: String?
         /// Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for the fleet.
         public let disableIMDSV1: Bool?
-        /// The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. Specify a value between 60 and 36000.
+        /// The amount of time that a streaming session remains active after users disconnect. If they try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance. Specify a value between 60 and 432000.
         public let disconnectTimeoutInSeconds: Int?
         /// The fleet name to display.
         public let displayName: String?
@@ -4263,13 +4329,13 @@ extension AppStream {
         public let imageArn: String?
         /// The name of the image used to create the fleet.
         public let imageName: String?
-        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge
+        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   stream.graphics.g7.2xlarge   stream.graphics.g7.4xlarge   stream.graphics.g7.8xlarge   stream.graphics.g7.12xlarge   stream.graphics.g7.24xlarge   stream.graphics.g7.48xlarge
         public let instanceType: String?
         /// The maximum number of concurrent sessions for the fleet.
         public let maxConcurrentSessions: Int?
         /// The maximum number of user sessions on an instance. This only applies to multi-session fleets.
         public let maxSessionsPerInstance: Int?
-        /// The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.  Specify a value between 600 and 360000.
+        /// The maximum amount of time that a streaming session can remain active, in seconds. If users are still connected to a streaming instance five minutes before this limit is reached, they are prompted to save any open documents before being disconnected. After this time elapses, the instance is terminated and replaced by a new instance.  Specify a value between 600 and 432000.
         public let maxUserDurationInSeconds: Int?
         /// The name of the fleet.
         public let name: String?
@@ -4427,6 +4493,8 @@ extension AppStream {
         public let imagePermissions: ImagePermissions?
         /// Indicates whether the image is shared with another account ID.
         public let imageSharedWithOthers: ImageSharedWithOthers?
+        /// The software metadata associated with the image.
+        public let imageSoftwareMetadata: ImageSoftwareMetadata?
         /// The type of the image. Images created through AMI import have type "custom", while WorkSpaces Applications provided images have type "native". Custom images support additional instance types including GeneralPurpose, MemoryOptimized, ComputeOptimized, and Accelerated instance families.
         public let imageType: ImageType?
         /// Indicates whether the image is using the latest WorkSpaces Applications agent version or not.
@@ -4439,6 +4507,8 @@ extension AppStream {
         public let platform: PlatformType?
         /// The release date of the public base image.  For private images, this date is the release date of the base image from which the image was created.
         public let publicBaseImageReleasedDate: Date?
+        /// The configuration of the root volume for the image, including the storage size in GB.
+        public let rootVolumeConfig: VolumeConfig?
         /// The image starts in the PENDING state. If image creation succeeds, the state is AVAILABLE. If image creation fails, the state is FAILED.
         public let state: ImageState?
         /// The reason why the last state change occurred.
@@ -4449,7 +4519,7 @@ extension AppStream {
         public let visibility: VisibilityType?
 
         @inlinable
-        public init(applications: [Application]? = nil, appstreamAgentVersion: String? = nil, arn: String? = nil, baseImageArn: String? = nil, createdTime: Date? = nil, description: String? = nil, displayName: String? = nil, dynamicAppProvidersEnabled: DynamicAppProvidersEnabled? = nil, imageBuilderName: String? = nil, imageBuilderSupported: Bool? = nil, imageErrors: [ResourceError]? = nil, imagePermissions: ImagePermissions? = nil, imageSharedWithOthers: ImageSharedWithOthers? = nil, imageType: ImageType? = nil, latestAppstreamAgentVersion: LatestAppstreamAgentVersion? = nil, managedSoftwareIncluded: Bool? = nil, name: String? = nil, platform: PlatformType? = nil, publicBaseImageReleasedDate: Date? = nil, state: ImageState? = nil, stateChangeReason: ImageStateChangeReason? = nil, supportedInstanceFamilies: [String]? = nil, visibility: VisibilityType? = nil) {
+        public init(applications: [Application]? = nil, appstreamAgentVersion: String? = nil, arn: String? = nil, baseImageArn: String? = nil, createdTime: Date? = nil, description: String? = nil, displayName: String? = nil, dynamicAppProvidersEnabled: DynamicAppProvidersEnabled? = nil, imageBuilderName: String? = nil, imageBuilderSupported: Bool? = nil, imageErrors: [ResourceError]? = nil, imagePermissions: ImagePermissions? = nil, imageSharedWithOthers: ImageSharedWithOthers? = nil, imageSoftwareMetadata: ImageSoftwareMetadata? = nil, imageType: ImageType? = nil, latestAppstreamAgentVersion: LatestAppstreamAgentVersion? = nil, managedSoftwareIncluded: Bool? = nil, name: String? = nil, platform: PlatformType? = nil, publicBaseImageReleasedDate: Date? = nil, rootVolumeConfig: VolumeConfig? = nil, state: ImageState? = nil, stateChangeReason: ImageStateChangeReason? = nil, supportedInstanceFamilies: [String]? = nil, visibility: VisibilityType? = nil) {
             self.applications = applications
             self.appstreamAgentVersion = appstreamAgentVersion
             self.arn = arn
@@ -4463,12 +4533,14 @@ extension AppStream {
             self.imageErrors = imageErrors
             self.imagePermissions = imagePermissions
             self.imageSharedWithOthers = imageSharedWithOthers
+            self.imageSoftwareMetadata = imageSoftwareMetadata
             self.imageType = imageType
             self.latestAppstreamAgentVersion = latestAppstreamAgentVersion
             self.managedSoftwareIncluded = managedSoftwareIncluded
             self.name = name
             self.platform = platform
             self.publicBaseImageReleasedDate = publicBaseImageReleasedDate
+            self.rootVolumeConfig = rootVolumeConfig
             self.state = state
             self.stateChangeReason = stateChangeReason
             self.supportedInstanceFamilies = supportedInstanceFamilies
@@ -4489,12 +4561,14 @@ extension AppStream {
             case imageErrors = "ImageErrors"
             case imagePermissions = "ImagePermissions"
             case imageSharedWithOthers = "ImageSharedWithOthers"
+            case imageSoftwareMetadata = "ImageSoftwareMetadata"
             case imageType = "ImageType"
             case latestAppstreamAgentVersion = "LatestAppstreamAgentVersion"
             case managedSoftwareIncluded = "ManagedSoftwareIncluded"
             case name = "Name"
             case platform = "Platform"
             case publicBaseImageReleasedDate = "PublicBaseImageReleasedDate"
+            case rootVolumeConfig = "RootVolumeConfig"
             case state = "State"
             case stateChangeReason = "StateChangeReason"
             case supportedInstanceFamilies = "SupportedInstanceFamilies"
@@ -4505,6 +4579,8 @@ extension AppStream {
     public struct ImageBuilder: AWSDecodableShape {
         /// The list of virtual private cloud (VPC) interface endpoint objects. Administrators can connect to the image builder only through the specified endpoints.
         public let accessEndpoints: [AccessEndpoint]?
+        /// The agent access configuration of the image builder, if agent access is enabled.
+        public let agentAccessConfig: ImageBuilderAgentAccessConfig?
         /// The version of the WorkSpaces Applications agent that is currently being used by the image builder.
         public let appstreamAgentVersion: String?
         /// The ARN for the image builder.
@@ -4527,12 +4603,13 @@ extension AppStream {
         public let imageArn: String?
         /// The image builder errors.
         public let imageBuilderErrors: [ResourceError]?
-        /// The instance type for the image builder. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge
+        /// The instance type for the image builder. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   stream.graphics.g7.2xlarge   stream.graphics.g7.4xlarge   stream.graphics.g7.8xlarge   stream.graphics.g7.12xlarge   stream.graphics.g7.24xlarge   stream.graphics.g7.48xlarge
         public let instanceType: String?
         /// Indicates whether the image builder is using the latest WorkSpaces Applications agent version or not.
         public let latestAppstreamAgentVersion: LatestAppstreamAgentVersion?
         /// The name of the image builder.
         public let name: String?
+        /// The network details for the image builder.
         public let networkAccessConfiguration: NetworkAccessConfiguration?
         /// The operating system platform of the image builder.
         public let platform: PlatformType?
@@ -4546,8 +4623,9 @@ extension AppStream {
         public let vpcConfig: VpcConfig?
 
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, appstreamAgentVersion: String? = nil, arn: String? = nil, createdTime: Date? = nil, description: String? = nil, disableIMDSV1: Bool? = nil, displayName: String? = nil, domainJoinInfo: DomainJoinInfo? = nil, enableDefaultInternetAccess: Bool? = nil, iamRoleArn: String? = nil, imageArn: String? = nil, imageBuilderErrors: [ResourceError]? = nil, instanceType: String? = nil, latestAppstreamAgentVersion: LatestAppstreamAgentVersion? = nil, name: String? = nil, networkAccessConfiguration: NetworkAccessConfiguration? = nil, platform: PlatformType? = nil, rootVolumeConfig: VolumeConfig? = nil, state: ImageBuilderState? = nil, stateChangeReason: ImageBuilderStateChangeReason? = nil, vpcConfig: VpcConfig? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: ImageBuilderAgentAccessConfig? = nil, appstreamAgentVersion: String? = nil, arn: String? = nil, createdTime: Date? = nil, description: String? = nil, disableIMDSV1: Bool? = nil, displayName: String? = nil, domainJoinInfo: DomainJoinInfo? = nil, enableDefaultInternetAccess: Bool? = nil, iamRoleArn: String? = nil, imageArn: String? = nil, imageBuilderErrors: [ResourceError]? = nil, instanceType: String? = nil, latestAppstreamAgentVersion: LatestAppstreamAgentVersion? = nil, name: String? = nil, networkAccessConfiguration: NetworkAccessConfiguration? = nil, platform: PlatformType? = nil, rootVolumeConfig: VolumeConfig? = nil, state: ImageBuilderState? = nil, stateChangeReason: ImageBuilderStateChangeReason? = nil, vpcConfig: VpcConfig? = nil) {
             self.accessEndpoints = accessEndpoints
+            self.agentAccessConfig = agentAccessConfig
             self.appstreamAgentVersion = appstreamAgentVersion
             self.arn = arn
             self.createdTime = createdTime
@@ -4572,6 +4650,7 @@ extension AppStream {
 
         private enum CodingKeys: String, CodingKey {
             case accessEndpoints = "AccessEndpoints"
+            case agentAccessConfig = "AgentAccessConfig"
             case appstreamAgentVersion = "AppstreamAgentVersion"
             case arn = "Arn"
             case createdTime = "CreatedTime"
@@ -4592,6 +4671,84 @@ extension AppStream {
             case state = "State"
             case stateChangeReason = "StateChangeReason"
             case vpcConfig = "VpcConfig"
+        }
+    }
+
+    public struct ImageBuilderAgentAccessConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. Required when ScreenshotsUploadEnabled is true.
+        public let s3BucketArn: String?
+        /// The image format for agent screen captures.   PNG - PNG format.   JPEG - JPEG format.
+        public let screenImageFormat: ScreenImageFormat?
+        /// The screen resolution for the agent streaming environment.   W_1280xH_720 - 1280 x 720 pixels.
+        public let screenResolution: ScreenResolution?
+        /// Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.
+        public let screenshotsUploadEnabled: Bool?
+        /// The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.
+        public let settings: [AgentAccessSetting]?
+        /// The user control mode for agent sessions. This setting determines how users can interact with agent sessions.   VIEW_ONLY - Users can view and observe agent actions as they happen.   VIEW_STOP - Users can view agent actions and stop the agent if needed.   DISABLED - Users cannot view or stop the agent session.
+        public let userControlMode: UserControlMode?
+
+        @inlinable
+        public init(s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+            self.s3BucketArn = s3BucketArn
+            self.screenImageFormat = screenImageFormat
+            self.screenResolution = screenResolution
+            self.screenshotsUploadEnabled = screenshotsUploadEnabled
+            self.settings = settings
+            self.userControlMode = userControlMode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$")
+            try self.validate(self.settings, name: "settings", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3BucketArn = "S3BucketArn"
+            case screenImageFormat = "ScreenImageFormat"
+            case screenResolution = "ScreenResolution"
+            case screenshotsUploadEnabled = "ScreenshotsUploadEnabled"
+            case settings = "Settings"
+            case userControlMode = "UserControlMode"
+        }
+    }
+
+    public struct ImageBuilderAgentAccessConfigForUpdate: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon S3 bucket where agent screenshots are stored. If ScreenshotsUploadEnabled is false after the merge, the stored bucket ARN is removed.
+        public let s3BucketArn: String?
+        /// The image format for agent screen captures.   PNG - PNG format.   JPEG - JPEG format.
+        public let screenImageFormat: ScreenImageFormat?
+        /// The screen resolution for the agent streaming environment.   W_1280xH_720 - 1280 x 720 pixels.
+        public let screenResolution: ScreenResolution?
+        /// Specifies whether screenshot uploads to Amazon S3 are enabled for agent sessions.
+        public let screenshotsUploadEnabled: Bool?
+        /// The list of agent access settings that define permissions for each agent action. These settings are merged with the stored settings by agent action. A setting that you specify replaces the stored setting for the same agent action. The merged settings must have at least one agent action enabled.
+        public let settings: [AgentAccessSetting]?
+        /// The user control mode for agent sessions. This setting determines how users can interact with agent sessions.   VIEW_ONLY - Users can view and observe agent actions as they happen.   VIEW_STOP - Users can view agent actions and stop the agent if needed.   DISABLED - Users cannot view or stop the agent session.
+        public let userControlMode: UserControlMode?
+
+        @inlinable
+        public init(s3BucketArn: String? = nil, screenImageFormat: ScreenImageFormat? = nil, screenResolution: ScreenResolution? = nil, screenshotsUploadEnabled: Bool? = nil, settings: [AgentAccessSetting]? = nil, userControlMode: UserControlMode? = nil) {
+            self.s3BucketArn = s3BucketArn
+            self.screenImageFormat = screenImageFormat
+            self.screenResolution = screenResolution
+            self.screenshotsUploadEnabled = screenshotsUploadEnabled
+            self.settings = settings
+            self.userControlMode = userControlMode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3BucketArn, name: "s3BucketArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:s3:::[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9]$")
+            try self.validate(self.settings, name: "settings", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3BucketArn = "S3BucketArn"
+            case screenImageFormat = "ScreenImageFormat"
+            case screenResolution = "ScreenResolution"
+            case screenshotsUploadEnabled = "ScreenshotsUploadEnabled"
+            case settings = "Settings"
+            case userControlMode = "UserControlMode"
         }
     }
 
@@ -4628,6 +4785,20 @@ extension AppStream {
         private enum CodingKeys: String, CodingKey {
             case allowFleet = "allowFleet"
             case allowImageBuilder = "allowImageBuilder"
+        }
+    }
+
+    public struct ImageSoftwareMetadata: AWSDecodableShape {
+        /// The version of the NVIDIA GRID driver installed on the image. This field is empty if no NVIDIA GRID driver is installed.
+        public let nvidiaGridDriverVersion: String?
+
+        @inlinable
+        public init(nvidiaGridDriverVersion: String? = nil) {
+            self.nvidiaGridDriverVersion = nvidiaGridDriverVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nvidiaGridDriverVersion = "nvidiaGridDriverVersion"
         }
     }
 
@@ -4902,6 +5073,20 @@ extension AppStream {
         }
     }
 
+    public struct NetworkOptimizerConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether network optimization is enabled for the stack. ENABLED corresponds to Always on in the console, and DISABLED corresponds to Always off.
+        public let status: NetworkOptimizerStatus?
+
+        @inlinable
+        public init(status: NetworkOptimizerStatus? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+        }
+    }
+
     public struct ResourceError: AWSDecodableShape {
         /// The error code.
         public let errorCode: FleetErrorCode?
@@ -5145,19 +5330,25 @@ extension AppStream {
         public let feedbackURL: String?
         /// The name of the stack.
         public let name: String?
+        /// The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.
+        public let networkOptimizerConfiguration: NetworkOptimizerConfiguration?
         /// The URL that users are redirected to after their streaming session ends.
         public let redirectURL: String?
         /// The errors for the stack.
         public let stackErrors: [StackError]?
+        /// Indicates whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE_CREDENTIALS.
+        public let storageConnectorAuthentication: StorageConnectorAuthentication?
         /// The storage connectors to enable.
         public let storageConnectors: [StorageConnector]?
         /// The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
         public let streamingExperienceSettings: StreamingExperienceSettings?
         /// The actions that are enabled or disabled for users during their streaming sessions. By default these actions are enabled.
         public let userSettings: [UserSetting]?
+        /// Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets.
+        public let webAuthnRedirection: WebAuthnRedirection?
 
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfig? = nil, applicationSettings: ApplicationSettingsResponse? = nil, arn: String? = nil, contentRedirection: ContentRedirection? = nil, createdTime: Date? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, redirectURL: String? = nil, stackErrors: [StackError]? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfig? = nil, applicationSettings: ApplicationSettingsResponse? = nil, arn: String? = nil, contentRedirection: ContentRedirection? = nil, createdTime: Date? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, networkOptimizerConfiguration: NetworkOptimizerConfiguration? = nil, redirectURL: String? = nil, stackErrors: [StackError]? = nil, storageConnectorAuthentication: StorageConnectorAuthentication? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil, webAuthnRedirection: WebAuthnRedirection? = nil) {
             self.accessEndpoints = accessEndpoints
             self.agentAccessConfig = agentAccessConfig
             self.applicationSettings = applicationSettings
@@ -5169,11 +5360,14 @@ extension AppStream {
             self.embedHostDomains = embedHostDomains
             self.feedbackURL = feedbackURL
             self.name = name
+            self.networkOptimizerConfiguration = networkOptimizerConfiguration
             self.redirectURL = redirectURL
             self.stackErrors = stackErrors
+            self.storageConnectorAuthentication = storageConnectorAuthentication
             self.storageConnectors = storageConnectors
             self.streamingExperienceSettings = streamingExperienceSettings
             self.userSettings = userSettings
+            self.webAuthnRedirection = webAuthnRedirection
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5188,11 +5382,14 @@ extension AppStream {
             case embedHostDomains = "EmbedHostDomains"
             case feedbackURL = "FeedbackURL"
             case name = "Name"
+            case networkOptimizerConfiguration = "NetworkOptimizerConfiguration"
             case redirectURL = "RedirectURL"
             case stackErrors = "StackErrors"
+            case storageConnectorAuthentication = "StorageConnectorAuthentication"
             case storageConnectors = "StorageConnectors"
             case streamingExperienceSettings = "StreamingExperienceSettings"
             case userSettings = "UserSettings"
+            case webAuthnRedirection = "WebAuthnRedirection"
         }
     }
 
@@ -5233,6 +5430,7 @@ extension AppStream {
     }
 
     public struct StartAppBlockBuilderResult: AWSDecodableShape {
+        /// The app block builder.
         public let appBlockBuilder: AppBlockBuilder?
 
         @inlinable
@@ -5350,6 +5548,7 @@ extension AppStream {
     }
 
     public struct StopAppBlockBuilderResult: AWSDecodableShape {
+        /// The app block builder.
         public let appBlockBuilder: AppBlockBuilder?
 
         @inlinable
@@ -5676,6 +5875,7 @@ extension AppStream {
     }
 
     public struct UpdateAppBlockBuilderResult: AWSDecodableShape {
+        /// The app block builder.
         public let appBlockBuilder: AppBlockBuilder?
 
         @inlinable
@@ -5722,7 +5922,7 @@ extension AppStream {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$")
+            try self.validate(self.appBlockArn, name: "appBlockArn", parent: name, pattern: "^arn:aws(?:\\-cn|\\-iso\\-b|\\-iso|\\-us\\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$")
             try self.validate(self.attributesToDelete, name: "attributesToDelete", parent: name, max: 2)
             try self.validate(self.description, name: "description", parent: name, max: 256)
             try self.validate(self.displayName, name: "displayName", parent: name, max: 100)
@@ -5747,6 +5947,7 @@ extension AppStream {
     }
 
     public struct UpdateApplicationResult: AWSDecodableShape {
+        /// The application.
         public let application: Application?
 
         @inlinable
@@ -5872,7 +6073,7 @@ extension AppStream {
         public let description: String?
         /// Set to true to disable Instance Metadata Service Version 1 (IMDSv1) and enforce IMDSv2. Set to false to enable both IMDSv1 and IMDSv2.  Before disabling IMDSv1, ensure your WorkSpaces Applications images are running the agent version or managed image update released on or after January 16, 2024 to support IMDSv2 enforcement.
         public let disableIMDSV1: Bool?
-        /// The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.  Specify a value between 60 and 36000.
+        /// The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.  Specify a value between 60 and 432000.
         public let disconnectTimeoutInSeconds: Int?
         /// The fleet name to display.
         public let displayName: String?
@@ -5888,7 +6089,7 @@ extension AppStream {
         public let imageArn: String?
         /// The name of the image used to create the fleet.
         public let imageName: String?
-        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   The following instance types are available for Elastic fleets:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge
+        /// The instance type to use when launching fleet instances. The following instance types are available:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge   stream.compute.large   stream.compute.xlarge   stream.compute.2xlarge   stream.compute.4xlarge   stream.compute.8xlarge   stream.memory.large   stream.memory.xlarge   stream.memory.2xlarge   stream.memory.4xlarge   stream.memory.8xlarge   stream.memory.z1d.large   stream.memory.z1d.xlarge   stream.memory.z1d.2xlarge   stream.memory.z1d.3xlarge   stream.memory.z1d.6xlarge   stream.memory.z1d.12xlarge   stream.graphics.g4dn.xlarge   stream.graphics.g4dn.2xlarge   stream.graphics.g4dn.4xlarge   stream.graphics.g4dn.8xlarge   stream.graphics.g4dn.12xlarge   stream.graphics.g4dn.16xlarge   stream.graphics.g5.xlarge   stream.graphics.g5.2xlarge   stream.graphics.g5.4xlarge   stream.graphics.g5.8xlarge   stream.graphics.g5.16xlarge   stream.graphics.g5.12xlarge   stream.graphics.g5.24xlarge   stream.graphics.g6.xlarge   stream.graphics.g6.2xlarge   stream.graphics.g6.4xlarge   stream.graphics.g6.8xlarge   stream.graphics.g6.16xlarge   stream.graphics.g6.12xlarge   stream.graphics.g6.24xlarge   stream.graphics.gr6.4xlarge   stream.graphics.gr6.8xlarge   stream.graphics.g6f.large   stream.graphics.g6f.xlarge   stream.graphics.g6f.2xlarge   stream.graphics.g6f.4xlarge   stream.graphics.gr6f.4xlarge   stream.graphics.g7.2xlarge   stream.graphics.g7.4xlarge   stream.graphics.g7.8xlarge   stream.graphics.g7.12xlarge   stream.graphics.g7.24xlarge   stream.graphics.g7.48xlarge   The following instance types are available for Elastic fleets:   stream.standard.small   stream.standard.medium   stream.standard.large   stream.standard.xlarge   stream.standard.2xlarge
         public let instanceType: String?
         /// The maximum number of concurrent sessions for a fleet.
         public let maxConcurrentSessions: Int?
@@ -6027,6 +6228,58 @@ extension AppStream {
         }
     }
 
+    public struct UpdateImageBuilderRequest: AWSEncodableShape {
+        /// The configuration for agent access on the image builder. Specify this to update agent access settings. To remove agent access, use AttributesToDelete with the AGENT_ACCESS_CONFIG value.
+        public let agentAccessConfig: ImageBuilderAgentAccessConfigForUpdate?
+        /// The image builder attributes to delete.
+        public let attributesToDelete: [ImageBuilderAttribute]?
+        /// The description to display.
+        public let description: String?
+        /// The image builder name to display.
+        public let displayName: String?
+        /// The name of the image builder.
+        public let name: String?
+
+        @inlinable
+        public init(agentAccessConfig: ImageBuilderAgentAccessConfigForUpdate? = nil, attributesToDelete: [ImageBuilderAttribute]? = nil, description: String? = nil, displayName: String? = nil, name: String? = nil) {
+            self.agentAccessConfig = agentAccessConfig
+            self.attributesToDelete = attributesToDelete
+            self.description = description
+            self.displayName = displayName
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.agentAccessConfig?.validate(name: "\(name).agentAccessConfig")
+            try self.validate(self.attributesToDelete, name: "attributesToDelete", parent: name, max: 2)
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.displayName, name: "displayName", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentAccessConfig = "AgentAccessConfig"
+            case attributesToDelete = "AttributesToDelete"
+            case description = "Description"
+            case displayName = "DisplayName"
+            case name = "Name"
+        }
+    }
+
+    public struct UpdateImageBuilderResult: AWSDecodableShape {
+        /// Information about the image builder.
+        public let imageBuilder: ImageBuilder?
+
+        @inlinable
+        public init(imageBuilder: ImageBuilder? = nil) {
+            self.imageBuilder = imageBuilder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case imageBuilder = "ImageBuilder"
+        }
+    }
+
     public struct UpdateImagePermissionsRequest: AWSEncodableShape {
         /// The permissions for the image.
         public let imagePermissions: ImagePermissions?
@@ -6067,6 +6320,7 @@ extension AppStream {
         public let applicationSettings: ApplicationSettings?
         /// The stack attributes to delete.
         public let attributesToDelete: [StackAttribute]?
+        /// Configuration for bidirectional URL redirection between the streaming session and the local client. Use HostToClient to redirect URLs from the remote desktop to the local browser.
         public let contentRedirection: ContentRedirection?
         /// Deletes the storage connectors currently enabled for the stack.
         public let deleteStorageConnectors: Bool?
@@ -6080,17 +6334,23 @@ extension AppStream {
         public let feedbackURL: String?
         /// The name of the stack.
         public let name: String?
+        /// The network optimization configuration for the stack. If you omit this parameter, the current configuration is unchanged. To return the stack to the AWS default, use AttributesToDelete with the NETWORK_OPTIMIZER_CONFIGURATION value.
+        public let networkOptimizerConfiguration: NetworkOptimizerConfiguration?
         /// The URL that users are redirected to after their streaming session ends.
         public let redirectURL: String?
+        /// Specifies whether users' cloud storage authentication persists across streaming sessions. When you specify FORCE_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. To clear this attribute, add STORAGE_CONNECTOR_AUTHENTICATION to AttributesToDelete.
+        public let storageConnectorAuthentication: StorageConnectorAuthentication?
         /// The storage connectors to enable.
         public let storageConnectors: [StorageConnector]?
         /// The streaming protocol you want your stack to prefer. This can be UDP or TCP. Currently, UDP is only supported in the Windows native client.
         public let streamingExperienceSettings: StreamingExperienceSettings?
         /// The actions that are enabled or disabled for users during their streaming sessions. By default, these actions are enabled.
         public let userSettings: [UserSetting]?
+        /// Configuration for WebAuthn redirection between the streaming session and the user's local device. Use ProcessCompatibilityList to specify which processes can use WebAuthn redirection on Windows fleets. To remove WebAuthn redirection, use AttributesToDelete with the WEB_AUTHN_REDIRECTION value.
+        public let webAuthnRedirection: WebAuthnRedirection?
 
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfigForUpdate? = nil, applicationSettings: ApplicationSettings? = nil, attributesToDelete: [StackAttribute]? = nil, contentRedirection: ContentRedirection? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, redirectURL: String? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfigForUpdate? = nil, applicationSettings: ApplicationSettings? = nil, attributesToDelete: [StackAttribute]? = nil, contentRedirection: ContentRedirection? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, networkOptimizerConfiguration: NetworkOptimizerConfiguration? = nil, redirectURL: String? = nil, storageConnectorAuthentication: StorageConnectorAuthentication? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil, webAuthnRedirection: WebAuthnRedirection? = nil) {
             self.accessEndpoints = accessEndpoints
             self.agentAccessConfig = agentAccessConfig
             self.applicationSettings = applicationSettings
@@ -6102,15 +6362,18 @@ extension AppStream {
             self.embedHostDomains = embedHostDomains
             self.feedbackURL = feedbackURL
             self.name = name
+            self.networkOptimizerConfiguration = networkOptimizerConfiguration
             self.redirectURL = redirectURL
+            self.storageConnectorAuthentication = storageConnectorAuthentication
             self.storageConnectors = storageConnectors
             self.streamingExperienceSettings = streamingExperienceSettings
             self.userSettings = userSettings
+            self.webAuthnRedirection = webAuthnRedirection
         }
 
         @available(*, deprecated, message: "Members deleteStorageConnectors have been deprecated")
         @inlinable
-        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfigForUpdate? = nil, applicationSettings: ApplicationSettings? = nil, attributesToDelete: [StackAttribute]? = nil, contentRedirection: ContentRedirection? = nil, deleteStorageConnectors: Bool? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, redirectURL: String? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil) {
+        public init(accessEndpoints: [AccessEndpoint]? = nil, agentAccessConfig: AgentAccessConfigForUpdate? = nil, applicationSettings: ApplicationSettings? = nil, attributesToDelete: [StackAttribute]? = nil, contentRedirection: ContentRedirection? = nil, deleteStorageConnectors: Bool? = nil, description: String? = nil, displayName: String? = nil, embedHostDomains: [String]? = nil, feedbackURL: String? = nil, name: String? = nil, networkOptimizerConfiguration: NetworkOptimizerConfiguration? = nil, redirectURL: String? = nil, storageConnectorAuthentication: StorageConnectorAuthentication? = nil, storageConnectors: [StorageConnector]? = nil, streamingExperienceSettings: StreamingExperienceSettings? = nil, userSettings: [UserSetting]? = nil, webAuthnRedirection: WebAuthnRedirection? = nil) {
             self.accessEndpoints = accessEndpoints
             self.agentAccessConfig = agentAccessConfig
             self.applicationSettings = applicationSettings
@@ -6122,10 +6385,13 @@ extension AppStream {
             self.embedHostDomains = embedHostDomains
             self.feedbackURL = feedbackURL
             self.name = name
+            self.networkOptimizerConfiguration = networkOptimizerConfiguration
             self.redirectURL = redirectURL
+            self.storageConnectorAuthentication = storageConnectorAuthentication
             self.storageConnectors = storageConnectors
             self.streamingExperienceSettings = streamingExperienceSettings
             self.userSettings = userSettings
+            self.webAuthnRedirection = webAuthnRedirection
         }
 
         public func validate(name: String) throws {
@@ -6143,7 +6409,7 @@ extension AppStream {
                 try validate($0, name: "embedHostDomains[]", parent: name, max: 128)
                 try validate($0, name: "embedHostDomains[]", parent: name, pattern: "^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$")
             }
-            try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, max: 20)
+            try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, max: 3000)
             try self.validate(self.embedHostDomains, name: "embedHostDomains", parent: name, min: 1)
             try self.validate(self.feedbackURL, name: "feedbackURL", parent: name, max: 1000)
             try self.validate(self.name, name: "name", parent: name, min: 1)
@@ -6152,6 +6418,7 @@ extension AppStream {
                 try $0.validate(name: "\(name).storageConnectors[]")
             }
             try self.validate(self.userSettings, name: "userSettings", parent: name, min: 1)
+            try self.webAuthnRedirection?.validate(name: "\(name).webAuthnRedirection")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6166,10 +6433,13 @@ extension AppStream {
             case embedHostDomains = "EmbedHostDomains"
             case feedbackURL = "FeedbackURL"
             case name = "Name"
+            case networkOptimizerConfiguration = "NetworkOptimizerConfiguration"
             case redirectURL = "RedirectURL"
+            case storageConnectorAuthentication = "StorageConnectorAuthentication"
             case storageConnectors = "StorageConnectors"
             case streamingExperienceSettings = "StreamingExperienceSettings"
             case userSettings = "UserSettings"
+            case webAuthnRedirection = "WebAuthnRedirection"
         }
     }
 
@@ -6274,13 +6544,13 @@ extension AppStream {
             try self.allowedUrls?.forEach {
                 try validate($0, name: "allowedUrls[]", parent: name, max: 2048)
                 try validate($0, name: "allowedUrls[]", parent: name, min: 1)
-                try validate($0, name: "allowedUrls[]", parent: name, pattern: "^(\\*|https?://[^\\s,;]+)$")
+                try validate($0, name: "allowedUrls[]", parent: name, pattern: "^((https?|ftp|sftp)://|mailto:)[^\\s,;<>]+$")
             }
             try self.validate(self.allowedUrls, name: "allowedUrls", parent: name, max: 100)
             try self.deniedUrls?.forEach {
                 try validate($0, name: "deniedUrls[]", parent: name, max: 2048)
                 try validate($0, name: "deniedUrls[]", parent: name, min: 1)
-                try validate($0, name: "deniedUrls[]", parent: name, pattern: "^(\\*|https?://[^\\s,;]+)$")
+                try validate($0, name: "deniedUrls[]", parent: name, pattern: "^((https?|ftp|sftp)://|mailto:)[^\\s,;<>]+$")
             }
             try self.validate(self.deniedUrls, name: "deniedUrls", parent: name, max: 100)
         }
@@ -6361,11 +6631,11 @@ extension AppStream {
     }
 
     public struct UserSetting: AWSEncodableShape & AWSDecodableShape {
-        /// The action that is enabled or disabled.
+        /// The action you want to enable or disable. Choose from the following:  AUTO_TIME_ZONE_REDIRECTION  Controls whether the streaming session's time zone matches the time zone of your local device.  CLIPBOARD_COPY_FROM_LOCAL_DEVICE  Controls whether you can copy data from your local device and paste it into the streaming session.  CLIPBOARD_COPY_TO_LOCAL_DEVICE  Controls whether you can copy data from the streaming session and paste it to your local device.  DOMAIN_PASSWORD_SIGNIN  Controls whether you can sign in to a domain-joined streaming session by using your password.  DOMAIN_SMART_CARD_SIGNIN  Controls whether you can sign in to a domain-joined streaming session by using a smart card.  FILE_DOWNLOAD  Controls whether you can download files from the streaming session to your local device.  FILE_UPLOAD  Controls whether you can upload files from your local device to the streaming session.  PRINTING_TO_LOCAL_DEVICE  Controls whether you can print from the streaming session to a printer on your local device.  SMART_CARD_REDIRECTION  Controls whether smart cards connected to your local device are redirected into the streaming session. Applications in the session can access the local smart card for use cases such as authentication, digital signing, and email encryption.    Smart card redirection was on by default for existing streaming sessions that use a Windows single-session fleet. To preserve that behavior, SMART_CARD_REDIRECTION is ENABLED by default on existing stacks associated with Windows single-session fleets. To turn it off, call UpdateStack with SMART_CARD_REDIRECTION set to DISABLED, and use an image that includes the latest WorkSpaces Applications agent version.
         public let action: Action?
         /// Specifies the number of characters that can be copied by end users from the local device to the remote session, and to the local device from the remote session. This can be specified only for the CLIPBOARD_COPY_FROM_LOCAL_DEVICE and CLIPBOARD_COPY_TO_LOCAL_DEVICE actions. This defaults to 20,971,520 (20 MB) when unspecified and the permission is ENABLED. This can't be specified when the permission is DISABLED.  The value can be between 1 and 20,971,520 (20 MB).
         public let maximumLength: Int?
-        /// Indicates whether the action is enabled or disabled.
+        /// Specifies whether to turn the action on or off.
         public let permission: Permission?
 
         @inlinable
@@ -6478,6 +6748,34 @@ extension AppStream {
             case subnetIds = "SubnetIds"
         }
     }
+
+    public struct WebAuthnRedirection: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether WebAuthn redirection is enabled for the stack.
+        public let enabled: Bool?
+        /// The list of process executable names for which you enable WebAuthn redirection. For example, chrome.exe.
+        public let processCompatibilityList: [String]?
+
+        @inlinable
+        public init(enabled: Bool? = nil, processCompatibilityList: [String]? = nil) {
+            self.enabled = enabled
+            self.processCompatibilityList = processCompatibilityList
+        }
+
+        public func validate(name: String) throws {
+            try self.processCompatibilityList?.forEach {
+                try validate($0, name: "processCompatibilityList[]", parent: name, max: 260)
+                try validate($0, name: "processCompatibilityList[]", parent: name, min: 1)
+                try validate($0, name: "processCompatibilityList[]", parent: name, pattern: "^[\\p{L}0-9_](?:[\\p{L}0-9._ ()+-]*[\\p{L}0-9._()+-])?(?<!\\.[eE][xX][eE])\\.[eE][xX][eE]$")
+            }
+            try self.validate(self.processCompatibilityList, name: "processCompatibilityList", parent: name, max: 100)
+            try self.validate(self.processCompatibilityList, name: "processCompatibilityList", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case processCompatibilityList = "ProcessCompatibilityList"
+        }
+    }
 }
 
 // MARK: - Errors
@@ -6540,7 +6838,7 @@ public struct AppStreamErrorType: AWSErrorType {
     public static var limitExceededException: Self { .init(.limitExceededException) }
     /// The attempted operation is not permitted.
     public static var operationNotPermittedException: Self { .init(.operationNotPermittedException) }
-    /// WorkSpaces Applications can’t process the request right now because the Describe calls from your AWS account are being throttled by Amazon EC2. Try again later.
+    /// WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.
     public static var requestLimitExceededException: Self { .init(.requestLimitExceededException) }
     /// The specified resource already exists.
     public static var resourceAlreadyExistsException: Self { .init(.resourceAlreadyExistsException) }

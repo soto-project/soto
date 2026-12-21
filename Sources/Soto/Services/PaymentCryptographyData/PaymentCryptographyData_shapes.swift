@@ -197,6 +197,16 @@ extension PaymentCryptographyData {
         public var description: String { return self.rawValue }
     }
 
+    public enum ZkaEncryptionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cbc = "CBC"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ZkaMacAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case iso9797Algorithm3 = "ISO9797_ALGORITHM3"
+        public var description: String { return self.rawValue }
+    }
+
     public enum As2805KekValidationType: AWSEncodableShape, Sendable {
         /// Parameter information for generating a KEK validation request during node-to-node initialization.
         case kekValidationRequest(KekValidationRequest)
@@ -455,6 +465,10 @@ extension PaymentCryptographyData {
         case emv(EmvEncryptionAttributes)
         /// Parameters that are required to perform encryption and decryption using symmetric keys.
         case symmetric(SymmetricEncryptionAttributes)
+        /// Parameters for ciphertext decryption using DK (ZKA) keys. You can use these parameters only with DecryptData.
+        case zkaDecrypt(ZkaDecryptAttributes)
+        /// Parameters for plaintext encryption using DK (ZKA) keys. You can use these parameters only with EncryptData.
+        case zkaEncrypt(ZkaEncryptAttributes)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -467,6 +481,10 @@ extension PaymentCryptographyData {
                 try container.encode(value, forKey: .emv)
             case .symmetric(let value):
                 try container.encode(value, forKey: .symmetric)
+            case .zkaDecrypt(let value):
+                try container.encode(value, forKey: .zkaDecrypt)
+            case .zkaEncrypt(let value):
+                try container.encode(value, forKey: .zkaEncrypt)
             }
         }
 
@@ -478,6 +496,10 @@ extension PaymentCryptographyData {
                 try value.validate(name: "\(name).emv")
             case .symmetric(let value):
                 try value.validate(name: "\(name).symmetric")
+            case .zkaDecrypt(let value):
+                try value.validate(name: "\(name).zkaDecrypt")
+            case .zkaEncrypt(let value):
+                try value.validate(name: "\(name).zkaEncrypt")
             default:
                 break
             }
@@ -488,11 +510,13 @@ extension PaymentCryptographyData {
             case dukpt = "Dukpt"
             case emv = "Emv"
             case symmetric = "Symmetric"
+            case zkaDecrypt = "ZkaDecrypt"
+            case zkaEncrypt = "ZkaEncrypt"
         }
     }
 
     public enum MacAttributes: AWSEncodableShape, Sendable {
-        /// The encryption algorithm for MAC generation or verification.
+        /// The encryption algorithm for MAC generation or verification. For HMAC, the algorithm you choose depends on the key algorithm of the TR31_M7_HMAC_KEY key:    HMAC: the key algorithm must be HMAC_SHA224, HMAC_SHA256, HMAC_SHA384, or HMAC_SHA512. The hash algorithm is the one set by the key.    HMAC_SHA224, HMAC_SHA256, HMAC_SHA384, and HMAC_SHA512: the key algorithm must be TDES_2KEY, TDES_3KEY, AES_128, AES_192, or AES_256. You cannot use these values with an HMAC_SHA* key; use HMAC instead.
         case algorithm(MacAlgorithm)
         /// Parameters that are required for MAC generation or verification using DUKPT CMAC algorithm.
         case dukptCmac(MacAlgorithmDukpt)
@@ -502,6 +526,10 @@ extension PaymentCryptographyData {
         case dukptIso9797Algorithm3(MacAlgorithmDukpt)
         /// Parameters that are required for MAC generation or verification using EMV MAC algorithm.
         case emvMac(MacAlgorithmEmv)
+        /// Parameters that are required for MAC generation using a DK (ZKA) key. You can use these parameters only with GenerateMac.
+        case zkaGenerate(MacAlgorithmZkaGenerate)
+        /// Parameters that are required for MAC verification using a DK (ZKA) key. You can use these parameters only with VerifyMac.
+        case zkaVerify(MacAlgorithmZkaVerify)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -516,6 +544,10 @@ extension PaymentCryptographyData {
                 try container.encode(value, forKey: .dukptIso9797Algorithm3)
             case .emvMac(let value):
                 try container.encode(value, forKey: .emvMac)
+            case .zkaGenerate(let value):
+                try container.encode(value, forKey: .zkaGenerate)
+            case .zkaVerify(let value):
+                try container.encode(value, forKey: .zkaVerify)
             }
         }
 
@@ -529,6 +561,10 @@ extension PaymentCryptographyData {
                 try value.validate(name: "\(name).dukptIso9797Algorithm3")
             case .emvMac(let value):
                 try value.validate(name: "\(name).emvMac")
+            case .zkaGenerate(let value):
+                try value.validate(name: "\(name).zkaGenerate")
+            case .zkaVerify(let value):
+                try value.validate(name: "\(name).zkaVerify")
             default:
                 break
             }
@@ -540,6 +576,8 @@ extension PaymentCryptographyData {
             case dukptIso9797Algorithm1 = "DukptIso9797Algorithm1"
             case dukptIso9797Algorithm3 = "DukptIso9797Algorithm3"
             case emvMac = "EmvMac"
+            case zkaGenerate = "ZkaGenerate"
+            case zkaVerify = "ZkaVerify"
         }
     }
 
@@ -636,6 +674,8 @@ extension PaymentCryptographyData {
     public enum PinVerificationAttributes: AWSEncodableShape, Sendable {
         /// Parameters that are required to generate or verify Ibm3624 PIN.
         case ibm3624Pin(Ibm3624PinVerification)
+        /// Parameters that are required to verify a PIN by comparing two encrypted PIN blocks. To use this method, you must also specify a PrimaryAccountNumber of 12 to 19 digits.
+        case storedPinBlock(StoredPinBlockVerification)
         /// Parameters that are required to generate or verify Visa PIN.
         case visaPin(VisaPinVerification)
 
@@ -644,6 +684,8 @@ extension PaymentCryptographyData {
             switch self {
             case .ibm3624Pin(let value):
                 try container.encode(value, forKey: .ibm3624Pin)
+            case .storedPinBlock(let value):
+                try container.encode(value, forKey: .storedPinBlock)
             case .visaPin(let value):
                 try container.encode(value, forKey: .visaPin)
             }
@@ -653,6 +695,8 @@ extension PaymentCryptographyData {
             switch self {
             case .ibm3624Pin(let value):
                 try value.validate(name: "\(name).ibm3624Pin")
+            case .storedPinBlock(let value):
+                try value.validate(name: "\(name).storedPinBlock")
             case .visaPin(let value):
                 try value.validate(name: "\(name).visaPin")
             }
@@ -660,6 +704,7 @@ extension PaymentCryptographyData {
 
         private enum CodingKeys: String, CodingKey {
             case ibm3624Pin = "Ibm3624Pin"
+            case storedPinBlock = "StoredPinBlock"
             case visaPin = "VisaPin"
         }
     }
@@ -1685,18 +1730,22 @@ extension PaymentCryptographyData {
         public let keyArn: String
         /// The key check value (KCV) of the encryption key. The KCV is used to check if all parties holding a given key have the same key or to detect that a key has changed. Amazon Web Services Payment Cryptography computes the KCV according to the CMAC specification.
         public let keyCheckValue: String?
+        /// This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when EncryptionAttributes is ZkaEncrypt. If you provided a RandomValue in the request, this is the same value.
+        public let randomValue: String?
 
         @inlinable
-        public init(cipherText: String, keyArn: String, keyCheckValue: String? = nil) {
+        public init(cipherText: String, keyArn: String, keyCheckValue: String? = nil, randomValue: String? = nil) {
             self.cipherText = cipherText
             self.keyArn = keyArn
             self.keyCheckValue = keyCheckValue
+            self.randomValue = randomValue
         }
 
         private enum CodingKeys: String, CodingKey {
             case cipherText = "CipherText"
             case keyArn = "KeyArn"
             case keyCheckValue = "KeyCheckValue"
+            case randomValue = "RandomValue"
         }
     }
 
@@ -1981,7 +2030,7 @@ extension PaymentCryptographyData {
         public let generationAttributes: MacAttributes
         /// The keyARN of the MAC generation encryption key.
         public let keyIdentifier: String
-        /// The length of a MAC under generation.
+        /// The length of a MAC under generation. The unit and valid values depend on the MAC algorithm:    ISO9797_ALGORITHM1, ISO9797_ALGORITHM3, and CMAC with a TDES key: 8 or 16 hexadecimal characters.    CMAC with an AES key: 8, 16, or 32 hexadecimal characters.    AS2805_4_1: 8 hexadecimal characters.    DukptCmac, DukptIso9797Algorithm1, and DukptIso9797Algorithm3:   TDES working key: 8 or 16 hexadecimal characters.   AES working key: 8, 16, or 32 hexadecimal characters.      EmvMac: 4 or 8 bytes.    ZkaGenerate: 8 or 16 hexadecimal characters.   HMAC: this value is currently ignored. The MAC is always the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512.
         public let macLength: Int?
         /// The data for which a MAC is under generation. This value must be hexBinary.
         public let messageData: String
@@ -2021,18 +2070,22 @@ extension PaymentCryptographyData {
         public let keyCheckValue: String
         /// The MAC cryptogram generated within Amazon Web Services Payment Cryptography.
         public let mac: String
+        /// This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when GenerationAttributes is ZkaGenerate. If you provided a RandomValue in the request, this is the same value.
+        public let randomValue: String?
 
         @inlinable
-        public init(keyArn: String, keyCheckValue: String, mac: String) {
+        public init(keyArn: String, keyCheckValue: String, mac: String, randomValue: String? = nil) {
             self.keyArn = keyArn
             self.keyCheckValue = keyCheckValue
             self.mac = mac
+            self.randomValue = randomValue
         }
 
         private enum CodingKeys: String, CodingKey {
             case keyArn = "KeyArn"
             case keyCheckValue = "KeyCheckValue"
             case mac = "Mac"
+            case randomValue = "RandomValue"
         }
     }
 
@@ -2048,7 +2101,7 @@ extension PaymentCryptographyData {
         public let pinBlockFormat: PinBlockFormatForPinData
         /// The length of PIN under generation.
         public let pinDataLength: Int?
-        /// The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.
+        /// The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder. For the PAN field of ISO_FORMAT_0 and ISO_FORMAT_3 PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. ISO_FORMAT_4 PIN blocks use the full PAN.
         public let primaryAccountNumber: String?
 
         @inlinable
@@ -2371,6 +2424,26 @@ extension PaymentCryptographyData {
         }
     }
 
+    public struct IncomingZkaPekDerivationAttributes: AWSEncodableShape {
+        /// The random value that you receive from the sending party to derive the incoming PIN block session key.
+        public let randomValue: String
+
+        @inlinable
+        public init(randomValue: String) {
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case randomValue = "RandomValue"
+        }
+    }
+
     public struct KekValidationRequest: AWSEncodableShape {
         /// The key derivation algorithm to use for generating a KEK validation request.
         public let deriveKeyAlgorithm: SymmetricKeyAlgorithm
@@ -2477,6 +2550,54 @@ extension PaymentCryptographyData {
         }
     }
 
+    public struct MacAlgorithmZkaGenerate: AWSEncodableShape {
+        /// The encryption algorithm for MAC generation.
+        public let algorithm: ZkaMacAlgorithm
+        /// The random value to derive the MAC session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response.
+        public let randomValue: String?
+
+        @inlinable
+        public init(algorithm: ZkaMacAlgorithm, randomValue: String? = nil) {
+            self.algorithm = algorithm
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case algorithm = "Algorithm"
+            case randomValue = "RandomValue"
+        }
+    }
+
+    public struct MacAlgorithmZkaVerify: AWSEncodableShape {
+        /// The encryption algorithm for MAC verification.
+        public let algorithm: ZkaMacAlgorithm
+        /// The random value that you receive from the generating party to derive the MAC session key.
+        public let randomValue: String
+
+        @inlinable
+        public init(algorithm: ZkaMacAlgorithm, randomValue: String) {
+            self.algorithm = algorithm
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case algorithm = "Algorithm"
+            case randomValue = "RandomValue"
+        }
+    }
+
     public struct MasterCardAttributes: AWSEncodableShape {
         /// The application cryptogram for the current transaction that is provided by the terminal during transaction processing.
         public let applicationCryptogram: String
@@ -2532,6 +2653,26 @@ extension PaymentCryptographyData {
 
         private enum CodingKeys: String, CodingKey {
             case wrappingKeyIdentifier = "WrappingKeyIdentifier"
+        }
+    }
+
+    public struct OutgoingZkaPekDerivationAttributes: AWSEncodableShape {
+        /// Amazon Web Services Payment Cryptography generates this value. You can't specify it.
+        public let randomValue: String?
+
+        @inlinable
+        public init(randomValue: String? = nil) {
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case randomValue = "RandomValue"
         }
     }
 
@@ -2833,6 +2974,30 @@ extension PaymentCryptographyData {
         }
     }
 
+    public struct StoredPinBlockVerification: AWSEncodableShape {
+        /// The encrypted PIN block to compare against, encrypted under the key identified by VerificationKeyIdentifier.
+        public let encryptedPinBlock: String
+        /// The PIN block format of the stored encrypted PIN block. Must be ISO_FORMAT_0, ISO_FORMAT_3, or ISO_FORMAT_4. It can differ from the PinBlockFormat value specified in the VerifyPinData request.  If the PAN is 12 digits and you compare an ISO_FORMAT_4 PIN block with an ISO_FORMAT_0 or ISO_FORMAT_3 PIN block, Amazon Web Services Payment Cryptography derives the ISO_FORMAT_0 or ISO_FORMAT_3 PAN digits from the full PAN as specified in ISO 9564-1. For this comparison, specify the 12-digit PAN, and build the ISO_FORMAT_0 or ISO_FORMAT_3 PIN block with a 0 followed by the first 11 digits of the PAN as its PAN field. To build it with GeneratePinData, specify that 12-digit value as the PrimaryAccountNumber. If the ISO_FORMAT_0 or ISO_FORMAT_3 PIN block was built from the 12-digit PAN as provided, the result is not reliable: the comparison usually fails with a PIN verification failure (VerificationFailedException), and for some PANs a PIN other than the one in the PIN block can verify. Do not compare such PIN blocks. This issue doesn't affect PANs of 13 to 19 digits.
+        public let pinBlockFormat: PinBlockFormatForPinData
+
+        @inlinable
+        public init(encryptedPinBlock: String, pinBlockFormat: PinBlockFormatForPinData) {
+            self.encryptedPinBlock = encryptedPinBlock
+            self.pinBlockFormat = pinBlockFormat
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.encryptedPinBlock, name: "encryptedPinBlock", parent: name, max: 32)
+            try self.validate(self.encryptedPinBlock, name: "encryptedPinBlock", parent: name, min: 16)
+            try self.validate(self.encryptedPinBlock, name: "encryptedPinBlock", parent: name, pattern: "^[0-9a-fA-F]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case encryptedPinBlock = "EncryptedPinBlock"
+            case pinBlockFormat = "PinBlockFormat"
+        }
+    }
+
     public struct SymmetricEncryptionAttributes: AWSEncodableShape {
         /// An input used to provide the intial state. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.
         public let initializationVector: String?
@@ -2909,33 +3074,39 @@ extension PaymentCryptographyData {
         public let incomingAs2805Attributes: As2805PekDerivationAttributes?
         /// The attributes and values to use for incoming DUKPT encryption key for PIN block translation.
         public let incomingDukptAttributes: DukptDerivationAttributes?
-        /// The keyARN of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK. For dynamic keys, it is the keyARN of KEK of the TR-31 wrapped PEK. For ECDH, it is the keyARN of the asymmetric ECC key.
+        /// The keyARN of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key. For dynamic keys, it is the keyARN of KEK of the TR-31 wrapped PEK. For ECDH, it is the keyARN of the asymmetric ECC key.
         public let incomingKeyIdentifier: String
         /// The format of the incoming PIN block data for translation within Amazon Web Services Payment Cryptography.
         public let incomingTranslationAttributes: TranslationIsoFormats
         /// The WrappedKeyBlock containing the encryption key under which incoming PIN block data is encrypted.
         public let incomingWrappedKey: WrappedKey?
+        /// The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.
+        public let incomingZkaAttributes: IncomingZkaPekDerivationAttributes?
         /// The attributes and values to use for outgoing DUKPT encryption key after PIN block translation.
         public let outgoingDukptAttributes: DukptDerivationAttributes?
-        /// The keyARN of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK. For ECDH, it is the keyARN of the asymmetric ECC key.
+        /// The keyARN of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key. For ECDH, it is the keyARN of the asymmetric ECC key.
         public let outgoingKeyIdentifier: String
         /// The format of the outgoing PIN block data after translation by Amazon Web Services Payment Cryptography.
         public let outgoingTranslationAttributes: TranslationIsoFormats
         /// The WrappedKeyBlock containing the encryption key for encrypting outgoing PIN block data.
         public let outgoingWrappedKey: WrappedKey?
+        /// The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.
+        public let outgoingZkaAttributes: OutgoingZkaPekDerivationAttributes?
 
         @inlinable
-        public init(encryptedPinBlock: String, incomingAs2805Attributes: As2805PekDerivationAttributes? = nil, incomingDukptAttributes: DukptDerivationAttributes? = nil, incomingKeyIdentifier: String, incomingTranslationAttributes: TranslationIsoFormats, incomingWrappedKey: WrappedKey? = nil, outgoingDukptAttributes: DukptDerivationAttributes? = nil, outgoingKeyIdentifier: String, outgoingTranslationAttributes: TranslationIsoFormats, outgoingWrappedKey: WrappedKey? = nil) {
+        public init(encryptedPinBlock: String, incomingAs2805Attributes: As2805PekDerivationAttributes? = nil, incomingDukptAttributes: DukptDerivationAttributes? = nil, incomingKeyIdentifier: String, incomingTranslationAttributes: TranslationIsoFormats, incomingWrappedKey: WrappedKey? = nil, incomingZkaAttributes: IncomingZkaPekDerivationAttributes? = nil, outgoingDukptAttributes: DukptDerivationAttributes? = nil, outgoingKeyIdentifier: String, outgoingTranslationAttributes: TranslationIsoFormats, outgoingWrappedKey: WrappedKey? = nil, outgoingZkaAttributes: OutgoingZkaPekDerivationAttributes? = nil) {
             self.encryptedPinBlock = encryptedPinBlock
             self.incomingAs2805Attributes = incomingAs2805Attributes
             self.incomingDukptAttributes = incomingDukptAttributes
             self.incomingKeyIdentifier = incomingKeyIdentifier
             self.incomingTranslationAttributes = incomingTranslationAttributes
             self.incomingWrappedKey = incomingWrappedKey
+            self.incomingZkaAttributes = incomingZkaAttributes
             self.outgoingDukptAttributes = outgoingDukptAttributes
             self.outgoingKeyIdentifier = outgoingKeyIdentifier
             self.outgoingTranslationAttributes = outgoingTranslationAttributes
             self.outgoingWrappedKey = outgoingWrappedKey
+            self.outgoingZkaAttributes = outgoingZkaAttributes
         }
 
         public func validate(name: String) throws {
@@ -2949,12 +3120,14 @@ extension PaymentCryptographyData {
             try self.validate(self.incomingKeyIdentifier, name: "incomingKeyIdentifier", parent: name, pattern: "^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+$")
             try self.incomingTranslationAttributes.validate(name: "\(name).incomingTranslationAttributes")
             try self.incomingWrappedKey?.validate(name: "\(name).incomingWrappedKey")
+            try self.incomingZkaAttributes?.validate(name: "\(name).incomingZkaAttributes")
             try self.outgoingDukptAttributes?.validate(name: "\(name).outgoingDukptAttributes")
             try self.validate(self.outgoingKeyIdentifier, name: "outgoingKeyIdentifier", parent: name, max: 322)
             try self.validate(self.outgoingKeyIdentifier, name: "outgoingKeyIdentifier", parent: name, min: 7)
             try self.validate(self.outgoingKeyIdentifier, name: "outgoingKeyIdentifier", parent: name, pattern: "^arn:aws:payment-cryptography:[a-z]{2}-[a-z]{1,16}-[0-9]+:[0-9]{12}:(key/[0-9a-zA-Z]{16,64}|alias/[a-zA-Z0-9/_-]+)$|^alias/[a-zA-Z0-9/_-]+$")
             try self.outgoingTranslationAttributes.validate(name: "\(name).outgoingTranslationAttributes")
             try self.outgoingWrappedKey?.validate(name: "\(name).outgoingWrappedKey")
+            try self.outgoingZkaAttributes?.validate(name: "\(name).outgoingZkaAttributes")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2964,10 +3137,12 @@ extension PaymentCryptographyData {
             case incomingKeyIdentifier = "IncomingKeyIdentifier"
             case incomingTranslationAttributes = "IncomingTranslationAttributes"
             case incomingWrappedKey = "IncomingWrappedKey"
+            case incomingZkaAttributes = "IncomingZkaAttributes"
             case outgoingDukptAttributes = "OutgoingDukptAttributes"
             case outgoingKeyIdentifier = "OutgoingKeyIdentifier"
             case outgoingTranslationAttributes = "OutgoingTranslationAttributes"
             case outgoingWrappedKey = "OutgoingWrappedKey"
+            case outgoingZkaAttributes = "OutgoingZkaAttributes"
         }
     }
 
@@ -2978,18 +3153,22 @@ extension PaymentCryptographyData {
         public let keyCheckValue: String
         /// The outgoing encrypted PIN block data after translation.
         public let pinBlock: String
+        /// This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.
+        public let randomValue: String?
 
         @inlinable
-        public init(keyArn: String, keyCheckValue: String, pinBlock: String) {
+        public init(keyArn: String, keyCheckValue: String, pinBlock: String, randomValue: String? = nil) {
             self.keyArn = keyArn
             self.keyCheckValue = keyCheckValue
             self.pinBlock = pinBlock
+            self.randomValue = randomValue
         }
 
         private enum CodingKeys: String, CodingKey {
             case keyArn = "KeyArn"
             case keyCheckValue = "KeyCheckValue"
             case pinBlock = "PinBlock"
+            case randomValue = "RandomValue"
         }
     }
 
@@ -3221,7 +3400,7 @@ extension PaymentCryptographyData {
         public let keyIdentifier: String
         /// The MAC being verified.
         public let mac: String
-        /// The length of the MAC.
+        /// The length of the MAC. The unit and valid values depend on the MAC algorithm:    ISO9797_ALGORITHM1, ISO9797_ALGORITHM3, and CMAC with a TDES key: 8 or 16 hexadecimal characters.    CMAC with an AES key: 8, 16, or 32 hexadecimal characters.    AS2805_4_1: 8 hexadecimal characters.    DukptCmac, DukptIso9797Algorithm1, and DukptIso9797Algorithm3:   TDES working key: 8 or 16 hexadecimal characters.   AES working key: 8, 16, or 32 hexadecimal characters.      EmvMac: 4 or 8 bytes.    ZkaVerify: 8 or 16 hexadecimal characters.   HMAC: this value is currently ignored. Mac must be the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512.   For ISO9797_ALGORITHM1, ISO9797_ALGORITHM3, CMAC, and ZkaVerify, the number of hexadecimal characters in Mac must equal this value.
         public let macLength: Int?
         /// The data on for which MAC is under verification. This value must be hexBinary.
         public let messageData: String
@@ -3284,18 +3463,18 @@ extension PaymentCryptographyData {
         public let dukptAttributes: DukptAttributes?
         /// The encrypted PIN block data that Amazon Web Services Payment Cryptography verifies.
         public let encryptedPinBlock: String
-        /// The keyARN of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK.
+        /// The keyARN of the encryption key under which the PIN block data is encrypted. This key type can be PEK or BDK. For the StoredPinBlock verification method, the key under which the PIN block is encrypted must be a PEK.
         public let encryptionKeyIdentifier: String
         public let encryptionWrappedKey: WrappedKey?
-        /// The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports ISO_Format_0 and ISO_Format_3. The ISO_Format_0 PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length. The ISO_Format_3 PIN block format is the same as ISO_Format_0 except that the fill digits are random values from 10 to 15.
+        /// The PIN encoding format for pin data generation as specified in ISO 9564. Amazon Web Services Payment Cryptography supports ISO_FORMAT_0, ISO_FORMAT_3, and ISO_FORMAT_4. The ISO_FORMAT_0 PIN block format is equivalent to the ANSI X9.8, VISA-1, and ECI-1 PIN block formats. It is similar to a VISA-4 PIN block format. It supports a PIN from 4 to 12 digits in length. The ISO_FORMAT_3 PIN block format is the same as ISO_FORMAT_0 except that the fill digits are random values from 10 to 15. The ISO_FORMAT_4 PIN block format is the AES PIN block format, so the key that encrypts it must be an AES key. For the StoredPinBlock verification method, this format can differ from the format of the stored PIN block.
         public let pinBlockFormat: PinBlockFormatForPinData
-        /// The length of PIN being verified.
+        /// The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated. The StoredPinBlock verification method doesn't use this parameter and always compares the whole PIN.  If you want to validate only a part of the PIN, use the PinDataLength parameter. For example, if PinDataLength is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.
         public let pinDataLength: Int?
-        /// The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder.
+        /// The Primary Account Number (PAN), a unique identifier for a payment credit or debit card that associates the card with a specific account holder. For the PAN field of ISO_FORMAT_0 and ISO_FORMAT_3 PIN blocks, Amazon Web Services Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. ISO_FORMAT_4 PIN blocks use the full PAN. To use the StoredPinBlock verification method, you must specify the PAN. Specify the card's full PAN, without truncating or padding it. If the PAN is 12 digits, see the PinBlockFormat member of StoredPinBlockVerification for how to build the PIN blocks.
         public let primaryAccountNumber: String?
         /// The attributes and values for PIN data verification.
         public let verificationAttributes: PinVerificationAttributes
-        /// The keyARN of the PIN verification key.
+        /// The keyARN of the PIN verification key. For VISA PVV and IBM3624 methods, this is a PIN Verification Key (PVK). For the stored PIN block comparison method (StoredPinBlock), this is a PIN Encryption Key (PEK) that corresponds to the stored encrypted PIN block.
         public let verificationKeyIdentifier: String
 
         @inlinable
@@ -3558,6 +3737,68 @@ extension PaymentCryptographyData {
             case keyCheckValue = "KeyCheckValue"
             case wrappedKeyMaterial = "WrappedKeyMaterial"
             case wrappedKeyMaterialFormat = "WrappedKeyMaterialFormat"
+        }
+    }
+
+    public struct ZkaDecryptAttributes: AWSEncodableShape {
+        /// An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.
+        public let initializationVector: String?
+        /// The block cipher method to use for decryption.
+        public let mode: ZkaEncryptionMode
+        /// The random value that you receive from the encrypting party to derive the data session key.
+        public let randomValue: String
+
+        @inlinable
+        public init(initializationVector: String? = nil, mode: ZkaEncryptionMode, randomValue: String) {
+            self.initializationVector = initializationVector
+            self.mode = mode
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, max: 32)
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, min: 16)
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, pattern: "^(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case initializationVector = "InitializationVector"
+            case mode = "Mode"
+            case randomValue = "RandomValue"
+        }
+    }
+
+    public struct ZkaEncryptAttributes: AWSEncodableShape {
+        /// An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.
+        public let initializationVector: String?
+        /// The block cipher method to use for encryption.
+        public let mode: ZkaEncryptionMode
+        /// The random value to derive the data session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response.
+        public let randomValue: String?
+
+        @inlinable
+        public init(initializationVector: String? = nil, mode: ZkaEncryptionMode, randomValue: String? = nil) {
+            self.initializationVector = initializationVector
+            self.mode = mode
+            self.randomValue = randomValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, max: 32)
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, min: 16)
+            try self.validate(self.initializationVector, name: "initializationVector", parent: name, pattern: "^(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
+            try self.validate(self.randomValue, name: "randomValue", parent: name, max: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, min: 32)
+            try self.validate(self.randomValue, name: "randomValue", parent: name, pattern: "^[0-9a-fA-F]{32}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case initializationVector = "InitializationVector"
+            case mode = "Mode"
+            case randomValue = "RandomValue"
         }
     }
 

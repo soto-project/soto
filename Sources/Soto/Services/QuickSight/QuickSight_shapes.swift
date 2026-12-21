@@ -25,6 +25,17 @@ import Foundation
 extension QuickSight {
     // MARK: Enums
 
+    public enum AccessControlApplicationAuthenticationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case oidc = "OIDC"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AccessControlApplicationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ActionConnectorErrorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case internalFailure = "INTERNAL_FAILURE"
         public var description: String { return self.rawValue }
@@ -289,6 +300,7 @@ extension QuickSight {
 
     public enum AssetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case agent = "AGENT"
+        case flow = "FLOW"
         case knowledgeBase = "KNOWLEDGE_BASE"
         case space = "SPACE"
         public var description: String { return self.rawValue }
@@ -451,6 +463,11 @@ extension QuickSight {
 
     public enum ClientCredentialsSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case plainCredentials = "PLAIN_CREDENTIALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ClientSecretSourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case idpProvided = "IDP_PROVIDED"
         public var description: String { return self.rawValue }
     }
 
@@ -1128,6 +1145,7 @@ extension QuickSight {
     }
 
     public enum GovernedAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case publish = "PUBLISH"
         case share = "SHARE"
         public var description: String { return self.rawValue }
     }
@@ -1139,6 +1157,12 @@ extension QuickSight {
 
     public enum GroupFilterOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case startsWith = "StartsWith"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HierarchyFilterMatchOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case exclude = "EXCLUDE"
+        case include = "INCLUDE"
         public var description: String { return self.rawValue }
     }
 
@@ -1198,6 +1222,14 @@ extension QuickSight {
         public var description: String { return self.rawValue }
     }
 
+    public enum IdpAuthorizingType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case externalIdpConfidentialAuthCode = "EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE"
+        case externalIdpPublicAuthCode = "EXTERNAL_IDP_PUBLIC_AUTH_CODE"
+        case idcAuthCode = "IDC_AUTH_CODE"
+        case quickManagedAuthCode = "QUICK_MANAGED_AUTH_CODE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ImageCustomActionTrigger: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case click = "CLICK"
         case menu = "MENU"
@@ -1207,6 +1239,17 @@ extension QuickSight {
     public enum ImageExtractionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case disabled = "DISABLED"
         case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InboundConnectorStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InboundConnectorType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case quickDesktop = "QUICK_DESKTOP"
         public var description: String { return self.rawValue }
     }
 
@@ -1348,6 +1391,17 @@ extension QuickSight {
         public var description: String { return self.rawValue }
     }
 
+    public enum KbDayOfWeek: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case friday = "FRIDAY"
+        case monday = "MONDAY"
+        case saturday = "SATURDAY"
+        case sunday = "SUNDAY"
+        case thursday = "THURSDAY"
+        case tuesday = "TUESDAY"
+        case wednesday = "WEDNESDAY"
+        public var description: String { return self.rawValue }
+    }
+
     public enum KbIngestionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case cancelled = "CANCELLED"
         case cancelling = "CANCELLING"
@@ -1357,6 +1411,14 @@ extension QuickSight {
         case queued = "QUEUED"
         case running = "RUNNING"
         case timeout = "TIMEOUT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum KbRefreshInterval: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case daily = "DAILY"
+        case hourly = "HOURLY"
+        case monthly = "MONTHLY"
+        case weekly = "WEEKLY"
         public var description: String { return self.rawValue }
     }
 
@@ -1710,10 +1772,23 @@ extension QuickSight {
         public var description: String { return self.rawValue }
     }
 
+    public enum PolicyType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customPermissions = "CUSTOM_PERMISSIONS"
+        case limitsProfile = "LIMITS_PROFILE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PrimaryValueDisplayType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case actual = "ACTUAL"
         case comparison = "COMPARISON"
         case hidden = "HIDDEN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PrincipalType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case group = "GROUP"
+        case user = "USER"
         public var description: String { return self.rawValue }
     }
 
@@ -1764,6 +1839,11 @@ extension QuickSight {
     public enum QueryExecutionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case auto = "AUTO"
         case manual = "MANUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum QuickAuthenticationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case quickManagedPublicAuthCode = "QUICK_MANAGED_PUBLIC_AUTH_CODE"
         public var description: String { return self.rawValue }
     }
 
@@ -1902,6 +1982,12 @@ extension QuickSight {
         public var description: String { return self.rawValue }
     }
 
+    public enum ScheduleState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SearchAppsFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case appId = "APP_ID"
         case appName = "APP_NAME"
@@ -1962,9 +2048,16 @@ extension QuickSight {
         public var description: String { return self.rawValue }
     }
 
+    public enum ServiceRoleType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customerManaged = "CUSTOMER_MANAGED"
+        case quicksightManaged = "QUICKSIGHT_MANAGED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ServiceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case athena = "ATHENA"
         case glueDataCatalog = "GLUE_DATA_CATALOG"
+        case kiro = "KIRO"
         case qbusiness = "QBUSINESS"
         case redshift = "REDSHIFT"
         public var description: String { return self.rawValue }
@@ -3089,6 +3182,130 @@ extension QuickSight {
         }
     }
 
+    public enum IdpAuthorizingConfigurationDetail: AWSDecodableShape, Sendable {
+        /// The configuration for an external IdP with a confidential client.
+        case externalIdpConfidentialAuthCode(ExternalIdpConfidentialAuthCodeAuthorizingConfig)
+        /// The configuration for an external IdP with a public client.
+        case externalIdpPublicAuthCode(ExternalIdpPublicAuthCodeAuthorizingConfig)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .externalIdpConfidentialAuthCode:
+                let value = try container.decode(ExternalIdpConfidentialAuthCodeAuthorizingConfig.self, forKey: .externalIdpConfidentialAuthCode)
+                self = .externalIdpConfidentialAuthCode(value)
+            case .externalIdpPublicAuthCode:
+                let value = try container.decode(ExternalIdpPublicAuthCodeAuthorizingConfig.self, forKey: .externalIdpPublicAuthCode)
+                self = .externalIdpPublicAuthCode(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case externalIdpConfidentialAuthCode = "ExternalIdpConfidentialAuthCode"
+            case externalIdpPublicAuthCode = "ExternalIdpPublicAuthCode"
+        }
+    }
+
+    public enum IdpAuthorizingConfigurationDetailInput: AWSEncodableShape, Sendable {
+        /// The configuration for an external IdP with a confidential client.
+        case externalIdpConfidentialAuthCode(ExternalIdpConfidentialAuthCodeAuthorizingConfigInput)
+        /// The configuration for an external IdP with a public client.
+        case externalIdpPublicAuthCode(ExternalIdpPublicAuthCodeAuthorizingConfig)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .externalIdpConfidentialAuthCode(let value):
+                try container.encode(value, forKey: .externalIdpConfidentialAuthCode)
+            case .externalIdpPublicAuthCode(let value):
+                try container.encode(value, forKey: .externalIdpPublicAuthCode)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .externalIdpConfidentialAuthCode(let value):
+                try value.validate(name: "\(name).externalIdpConfidentialAuthCode")
+            case .externalIdpPublicAuthCode(let value):
+                try value.validate(name: "\(name).externalIdpPublicAuthCode")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case externalIdpConfidentialAuthCode = "ExternalIdpConfidentialAuthCode"
+            case externalIdpPublicAuthCode = "ExternalIdpPublicAuthCode"
+        }
+    }
+
+    public enum IdpAuthorizingConfigurationDetailUpdateInput: AWSEncodableShape, Sendable {
+        /// The configuration for an external IdP with a confidential client.
+        case externalIdpConfidentialAuthCode(ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput)
+        /// The configuration for an external IdP with a public client.
+        case externalIdpPublicAuthCode(ExternalIdpPublicAuthCodeAuthorizingConfig)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .externalIdpConfidentialAuthCode(let value):
+                try container.encode(value, forKey: .externalIdpConfidentialAuthCode)
+            case .externalIdpPublicAuthCode(let value):
+                try container.encode(value, forKey: .externalIdpPublicAuthCode)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .externalIdpConfidentialAuthCode(let value):
+                try value.validate(name: "\(name).externalIdpConfidentialAuthCode")
+            case .externalIdpPublicAuthCode(let value):
+                try value.validate(name: "\(name).externalIdpPublicAuthCode")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case externalIdpConfidentialAuthCode = "ExternalIdpConfidentialAuthCode"
+            case externalIdpPublicAuthCode = "ExternalIdpPublicAuthCode"
+        }
+    }
+
+    public enum IdpAuthorizingConfigurationSummaryDetail: AWSDecodableShape, Sendable {
+        /// The configuration for an external IdP with a confidential client.
+        case externalIdpConfidentialAuthCode(ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary)
+        /// The configuration for an external IdP with a public client.
+        case externalIdpPublicAuthCode(ExternalIdpPublicAuthCodeAuthorizingConfig)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .externalIdpConfidentialAuthCode:
+                let value = try container.decode(ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary.self, forKey: .externalIdpConfidentialAuthCode)
+                self = .externalIdpConfidentialAuthCode(value)
+            case .externalIdpPublicAuthCode:
+                let value = try container.decode(ExternalIdpPublicAuthCodeAuthorizingConfig.self, forKey: .externalIdpPublicAuthCode)
+                self = .externalIdpPublicAuthCode(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case externalIdpConfidentialAuthCode = "ExternalIdpConfidentialAuthCode"
+            case externalIdpPublicAuthCode = "ExternalIdpPublicAuthCode"
+        }
+    }
+
     public enum ImageSource: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// The public URL that points to the source image.
         case publicUrl(String)
@@ -3459,6 +3676,126 @@ extension QuickSight {
             case apiKey = "ApiKey"
             case baseEndpoint = "BaseEndpoint"
             case email = "Email"
+        }
+    }
+
+    public struct AccessControlApplication: AWSDecodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ARN of the access control application.
+        public let arn: String
+        /// The authentication protocol that the access control application uses.
+        public let authenticationType: AccessControlApplicationAuthenticationType
+        /// The time when the access control application was created.
+        public let createdTime: Date
+        /// The description of the access control application.
+        public let description: String?
+        /// The ARN of the Amazon Web Services IAM Identity Center application that Quick Sight manages for this access control application. This value is present when the IdpAuthorizingType is IDC_AUTH_CODE, or when a trusted token issuer is configured.
+        public let idcApplicationArn: String?
+        /// The identity provider configuration of the access control application. Client secret values are never included.
+        public let idpAuthorizingConfiguration: IdpAuthorizingConfig?
+        /// The time when the access control application was last updated.
+        public let lastUpdatedTime: Date
+        /// The name of the access control application.
+        public let name: String
+        /// The Quick Sight namespace that the access control application belongs to.
+        public let namespace: String
+        /// The Quick Sight authentication configuration of the access control application. Client secret values are never included.
+        public let quickAuthenticationConfiguration: QuickAuthenticationConfig?
+        /// The status of the access control application.
+        public let status: AccessControlApplicationStatus
+        /// The tenant URL of the access control application. This URL hosts the OAuth 2.0 and OpenID Connect endpoints for the application, such as /authorize, /token, /.well-known/openid-configuration, and /jwks.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(applicationId: String, arn: String, authenticationType: AccessControlApplicationAuthenticationType, createdTime: Date, description: String? = nil, idcApplicationArn: String? = nil, idpAuthorizingConfiguration: IdpAuthorizingConfig? = nil, lastUpdatedTime: Date, name: String, namespace: String, quickAuthenticationConfiguration: QuickAuthenticationConfig? = nil, status: AccessControlApplicationStatus, tenantUrl: String) {
+            self.applicationId = applicationId
+            self.arn = arn
+            self.authenticationType = authenticationType
+            self.createdTime = createdTime
+            self.description = description
+            self.idcApplicationArn = idcApplicationArn
+            self.idpAuthorizingConfiguration = idpAuthorizingConfiguration
+            self.lastUpdatedTime = lastUpdatedTime
+            self.name = name
+            self.namespace = namespace
+            self.quickAuthenticationConfiguration = quickAuthenticationConfiguration
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationId = "ApplicationId"
+            case arn = "Arn"
+            case authenticationType = "AuthenticationType"
+            case createdTime = "CreatedTime"
+            case description = "Description"
+            case idcApplicationArn = "IdcApplicationArn"
+            case idpAuthorizingConfiguration = "IdpAuthorizingConfiguration"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case name = "Name"
+            case namespace = "Namespace"
+            case quickAuthenticationConfiguration = "QuickAuthenticationConfiguration"
+            case status = "Status"
+            case tenantUrl = "TenantUrl"
+        }
+    }
+
+    public struct AccessControlApplicationSummary: AWSDecodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ARN of the access control application.
+        public let arn: String
+        /// The authentication protocol that the access control application uses.
+        public let authenticationType: AccessControlApplicationAuthenticationType
+        /// The time when the access control application was created.
+        public let createdTime: Date
+        /// The description of the access control application.
+        public let description: String?
+        /// A summary of the identity provider configuration of the access control application, without client secret information.
+        public let idpAuthorizingConfiguration: IdpAuthorizingConfigSummary?
+        /// The time when the access control application was last updated.
+        public let lastUpdatedTime: Date
+        /// The name of the access control application.
+        public let name: String
+        /// The Quick Sight namespace that the access control application belongs to.
+        public let namespace: String
+        /// The Quick Sight authentication configuration of the access control application. Client secret values are never included.
+        public let quickAuthenticationConfiguration: QuickAuthenticationConfig?
+        /// The status of the access control application.
+        public let status: AccessControlApplicationStatus
+        /// The tenant URL of the access control application. This URL hosts the OAuth 2.0 and OpenID Connect endpoints for the application, such as /authorize, /token, /.well-known/openid-configuration, and /jwks.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(applicationId: String, arn: String, authenticationType: AccessControlApplicationAuthenticationType, createdTime: Date, description: String? = nil, idpAuthorizingConfiguration: IdpAuthorizingConfigSummary? = nil, lastUpdatedTime: Date, name: String, namespace: String, quickAuthenticationConfiguration: QuickAuthenticationConfig? = nil, status: AccessControlApplicationStatus, tenantUrl: String) {
+            self.applicationId = applicationId
+            self.arn = arn
+            self.authenticationType = authenticationType
+            self.createdTime = createdTime
+            self.description = description
+            self.idpAuthorizingConfiguration = idpAuthorizingConfiguration
+            self.lastUpdatedTime = lastUpdatedTime
+            self.name = name
+            self.namespace = namespace
+            self.quickAuthenticationConfiguration = quickAuthenticationConfiguration
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationId = "ApplicationId"
+            case arn = "Arn"
+            case authenticationType = "AuthenticationType"
+            case createdTime = "CreatedTime"
+            case description = "Description"
+            case idpAuthorizingConfiguration = "IdpAuthorizingConfiguration"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case name = "Name"
+            case namespace = "Namespace"
+            case quickAuthenticationConfiguration = "QuickAuthenticationConfiguration"
+            case status = "Status"
+            case tenantUrl = "TenantUrl"
         }
     }
 
@@ -3996,7 +4333,7 @@ extension QuickSight {
 
         public func validate(name: String) throws {
             try self.aggregationFunction.validate(name: "\(name).aggregationFunction")
-            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 64)
+            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 256)
             try self.validate(self.newColumnId, name: "newColumnId", parent: name, min: 1)
             try self.validate(self.newColumnName, name: "newColumnName", parent: name, max: 128)
             try self.validate(self.newColumnName, name: "newColumnName", parent: name, min: 1)
@@ -4745,7 +5082,7 @@ extension QuickSight {
         public func validate(name: String) throws {
             try self.validate(self.columnName, name: "columnName", parent: name, max: 128)
             try self.validate(self.columnName, name: "columnName", parent: name, min: 1)
-            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 64)
+            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 256)
             try self.validate(self.newColumnId, name: "newColumnId", parent: name, min: 1)
         }
 
@@ -7642,6 +7979,109 @@ extension QuickSight {
         }
     }
 
+    public struct BatchDeletePolicyAssignmentByPolicyRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the policy and the principals.
+        public let accountId: String
+        /// The ARN of the policy to remove. For each principal, the operation removes the assignment only if the principal currently has this policy.
+        public let policyArn: String
+        /// A list of 1–50 principal ARNs to remove the policy from. Each ARN must be unique within the request.
+        public let principalArns: [String]
+
+        @inlinable
+        public init(accountId: String, policyArn: String, principalArns: [String]) {
+            self.accountId = accountId
+            self.policyArn = policyArn
+            self.principalArns = principalArns
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            try container.encode(self.policyArn, forKey: .policyArn)
+            try container.encode(self.principalArns, forKey: .principalArns)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.policyArn, name: "policyArn", parent: name, max: 2048)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+            try self.principalArns.forEach {
+                try validate($0, name: "principalArns[]", parent: name, max: 2048)
+                try validate($0, name: "principalArns[]", parent: name, min: 1)
+                try validate($0, name: "principalArns[]", parent: name, pattern: "^arn:.+$")
+            }
+            try self.validate(self.principalArns, name: "principalArns", parent: name, max: 50)
+            try self.validate(self.principalArns, name: "principalArns", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyArn = "PolicyArn"
+            case principalArns = "PrincipalArns"
+        }
+    }
+
+    public struct BatchDeletePolicyAssignmentByPolicyResponse: AWSDecodableShape {
+        /// A list of principals that the operation couldn't remove the policy from, with the reason for each failure.
+        public let errors: [BatchDeletePolicyAssignmentError]
+        /// The ARN of the policy from the request.
+        public let policyArn: String
+        /// A list of principals that no longer have the policy.
+        public let success: [BatchDeletePolicyAssignmentSuccess]
+
+        @inlinable
+        public init(errors: [BatchDeletePolicyAssignmentError], policyArn: String, success: [BatchDeletePolicyAssignmentSuccess]) {
+            self.errors = errors
+            self.policyArn = policyArn
+            self.success = success
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case policyArn = "PolicyArn"
+            case success = "Success"
+        }
+    }
+
+    public struct BatchDeletePolicyAssignmentError: AWSDecodableShape {
+        /// The reason the entry failed. Possible values:    ValidationException – The entry is not valid.    ResourceNotFoundException – The principal doesn't exist.    ConflictException – The principal has a different policy of the same type, or the assignment changed while this request was being processed.    ThrottlingException – The entry was throttled. You can retry this entry.    InternalFailureException – An internal error occurred.
+        public let errorCode: String
+        /// A description of the error.
+        public let errorMessage: String
+        /// The ARN of the principal.
+        public let principalArn: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String, principalArn: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.principalArn = principalArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case principalArn = "PrincipalArn"
+        }
+    }
+
+    public struct BatchDeletePolicyAssignmentSuccess: AWSDecodableShape {
+        /// The ARN of the principal.
+        public let principalArn: String
+
+        @inlinable
+        public init(principalArn: String) {
+            self.principalArn = principalArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principalArn = "PrincipalArn"
+        }
+    }
+
     public struct BatchDeleteTopicReviewedAnswerRequest: AWSEncodableShape {
         /// The Answer IDs of the Answers to be deleted.
         public let answerIds: [String]?
@@ -7808,6 +8248,115 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case errors = "errors"
             case userLimits = "userLimits"
+        }
+    }
+
+    public struct BatchPutPolicyAssignmentByPolicyRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the policy and the principals.
+        public let accountId: String
+        /// A list of 1–50 principals to assign the policy to. Each principal ARN must be unique within the request.
+        public let assignments: [PutAssignmentEntry]
+        /// The ARN of the policy to assign.
+        public let policyArn: String
+
+        @inlinable
+        public init(accountId: String, assignments: [PutAssignmentEntry], policyArn: String) {
+            self.accountId = accountId
+            self.assignments = assignments
+            self.policyArn = policyArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            try container.encode(self.assignments, forKey: .assignments)
+            try container.encode(self.policyArn, forKey: .policyArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.assignments.forEach {
+                try $0.validate(name: "\(name).assignments[]")
+            }
+            try self.validate(self.assignments, name: "assignments", parent: name, max: 50)
+            try self.validate(self.assignments, name: "assignments", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, max: 2048)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assignments = "Assignments"
+            case policyArn = "PolicyArn"
+        }
+    }
+
+    public struct BatchPutPolicyAssignmentByPolicyResponse: AWSDecodableShape {
+        /// A list of principals that the policy couldn't be assigned to, with the reason for each failure.
+        public let errors: [BatchPutPolicyAssignmentError]
+        /// The ARN of the policy from the request.
+        public let policyArn: String
+        /// A list of principals that the policy was assigned to.
+        public let success: [BatchPutPolicyAssignmentSuccess]
+
+        @inlinable
+        public init(errors: [BatchPutPolicyAssignmentError], policyArn: String, success: [BatchPutPolicyAssignmentSuccess]) {
+            self.errors = errors
+            self.policyArn = policyArn
+            self.success = success
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errors = "Errors"
+            case policyArn = "PolicyArn"
+            case success = "Success"
+        }
+    }
+
+    public struct BatchPutPolicyAssignmentError: AWSDecodableShape {
+        /// The reason the entry failed. Possible values:    ValidationException – The entry is not valid.    ResourceNotFoundException – The principal doesn't exist, or the policy was deleted while the request was being processed.    ConflictException – The principal doesn't have the existing policy that you specified, or the assignment changed since the revision that you specified.    ThrottlingException – The entry was throttled. You can retry this entry.    InternalFailureException – An internal error occurred.
+        public let errorCode: String
+        /// A description of the error.
+        public let errorMessage: String
+        /// The ARN of the principal.
+        public let principalArn: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String, principalArn: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.principalArn = principalArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case principalArn = "PrincipalArn"
+        }
+    }
+
+    public struct BatchPutPolicyAssignmentSuccess: AWSDecodableShape {
+        /// The ARN of the principal.
+        public let principalArn: String
+        /// The ARN of the policy that this assignment replaced. This value is absent if the principal had no policy of this type before the request.
+        public let replacedPolicyArn: String?
+        /// The revision of the assignment after this request.
+        public let revision: Int64
+
+        @inlinable
+        public init(principalArn: String, replacedPolicyArn: String? = nil, revision: Int64) {
+            self.principalArn = principalArn
+            self.replacedPolicyArn = replacedPolicyArn
+            self.revision = revision
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principalArn = "PrincipalArn"
+            case replacedPolicyArn = "ReplacedPolicyArn"
+            case revision = "Revision"
         }
     }
 
@@ -8584,7 +9133,7 @@ extension QuickSight {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.columnId, name: "columnId", parent: name, max: 64)
+            try self.validate(self.columnId, name: "columnId", parent: name, max: 256)
             try self.validate(self.columnId, name: "columnId", parent: name, min: 1)
             try self.validate(self.columnName, name: "columnName", parent: name, max: 128)
             try self.validate(self.columnName, name: "columnName", parent: name, min: 1)
@@ -8732,12 +9281,16 @@ extension QuickSight {
     public struct Capabilities: AWSEncodableShape & AWSDecodableShape {
         /// The ability to access the native data store for new and existing apps.
         public let accessAppsNativeDataStore: CapabilityState?
+        /// The ability to use coding agents.
+        public let acpAgents: CapabilityState?
         /// The ability to perform actions in external services through Action connectors. Actions allow users to interact with third-party systems.
         public let action: CapabilityState?
         /// The ability to add or run anomaly detection.
         public let addOrRunAnomalyDetectionForAnalyses: CapabilityState?
         /// The ability to perform actions using Adobe Marketing Agent connectors.
         public let adobeAction: CapabilityState?
+        /// The ability to create, update, and share Adobe Analytics data sources.
+        public let adobeAnalyticsDataSource: CapabilityState?
         /// The ability to perform actions using Airtable connectors.
         public let airtableAction: CapabilityState?
         /// The ability to perform actions using Bedrock Agent connectors.
@@ -8746,8 +9299,12 @@ extension QuickSight {
         public let amazonBedrockFSAction: CapabilityState?
         /// The ability to perform actions using Bedrock Data Automation Runtime connectors.
         public let amazonBedrockKRSAction: CapabilityState?
+        /// The ability to perform actions using Amazon Selling Partner connectors.
+        public let amazonSellingPartnerAction: CapabilityState?
         /// The ability to perform actions using Amazon S3 connectors.
         public let amazonSThreeAction: CapabilityState?
+        /// The ability to perform actions using Amplitude connectors.
+        public let amplitudeAction: CapabilityState?
         /// The ability to perform analysis-related actions.
         public let analysis: CapabilityState?
         /// The ability to review and approve sharing requests of Flows.
@@ -8756,8 +9313,14 @@ extension QuickSight {
         public let apps: CapabilityState?
         /// The ability to perform actions using Asana connectors.
         public let asanaAction: CapabilityState?
+        /// The ability to create, update, and share Amazon Athena data sources.
+        public let athenaDataSource: CapabilityState?
+        /// The ability to create, update, and share Amazon Aurora data sources.
+        public let auroraDataSource: CapabilityState?
         /// The ability to perform automate-related actions.
         public let automate: CapabilityState?
+        /// The ability to perform actions using AWS Events Central connectors.
+        public let awsEventsCentralAction: CapabilityState?
         /// The ability to perform actions using BambooHR connectors.
         public let bambooHRAction: CapabilityState?
         public let bedrockManagedKnowledgeBase: CapabilityState?
@@ -8766,16 +9329,26 @@ extension QuickSight {
         /// The ability to perform actions using Box Agent connectors.
         public let boxAgentAction: CapabilityState?
         public let boxKnowledgeBase: CapabilityState?
+        /// The ability to use briefings.
+        public let briefing: CapabilityState?
+        /// The ability to automate browser actions.
+        public let browserAutomation: CapabilityState?
         /// The ability to Build Calculation with AI
         public let buildCalculatedFieldWithQ: CapabilityState?
         /// The ability to perform actions using Canva Agent connectors.
         public let canvaAgentAction: CapabilityState?
         /// The ability to perform chat-related actions.
         public let chatAgent: CapabilityState?
+        /// The ability to receive chat notifications.
+        public let chatNotifications: CapabilityState?
         /// The ability to perform actions using Cisco Webex Meetings connectors.
         public let ciscoWebexMeetingsAction: CapabilityState?
         /// The ability to perform actions using Cisco Webex Video Messaging Agent connectors.
         public let ciscoWebexVidcastAction: CapabilityState?
+        /// The ability to perform actions using Clio connectors.
+        public let clioAction: CapabilityState?
+        /// The ability to execute code locally.
+        public let codeExecution: CapabilityState?
         /// The ability to perform actions using Comprehend connectors.
         public let comprehendAction: CapabilityState?
         /// The ability to perform actions using Comprehend Medical connectors.
@@ -8783,6 +9356,8 @@ extension QuickSight {
         /// The ability to perform actions using Atlassian Confluence Cloud connectors.
         public let confluenceAction: CapabilityState?
         public let confluenceKnowledgeBase: CapabilityState?
+        /// The ability to create Adobe Analytics data sources.
+        public let createAdobeAnalyticsDataSource: CapabilityState?
         /// The ability to create and update Adobe Marketing Agent actions.
         public let createAndUpdateAdobeAction: CapabilityState?
         /// The ability to create and update Airtable actions.
@@ -8793,12 +9368,18 @@ extension QuickSight {
         public let createAndUpdateAmazonBedrockFSAction: CapabilityState?
         /// The ability to create and update Bedrock Data Automation Runtime actions.
         public let createAndUpdateAmazonBedrockKRSAction: CapabilityState?
+        /// The ability to create and update Amazon Selling Partner actions.
+        public let createAndUpdateAmazonSellingPartnerAction: CapabilityState?
         /// The ability to create and update Amazon S3 actions.
         public let createAndUpdateAmazonSThreeAction: CapabilityState?
+        /// The ability to create and update Amplitude actions.
+        public let createAndUpdateAmplitudeAction: CapabilityState?
         /// The ability to create or update apps.
         public let createAndUpdateApps: CapabilityState?
         /// The ability to create and update Asana actions.
         public let createAndUpdateAsanaAction: CapabilityState?
+        /// The ability to create and update AWS Events Central actions.
+        public let createAndUpdateAWSEventsCentralAction: CapabilityState?
         /// The ability to create and update BambooHR actions.
         public let createAndUpdateBambooHRAction: CapabilityState?
         public let createAndUpdateBedrockManagedKnowledgeBase: CapabilityState?
@@ -8807,12 +9388,16 @@ extension QuickSight {
         /// The ability to create and update Box Agent actions.
         public let createAndUpdateBoxAgentAction: CapabilityState?
         public let createAndUpdateBoxKnowledgeBase: CapabilityState?
+        /// The ability to create and update brand kits.
+        public let createAndUpdateBrandKit: CapabilityState?
         /// The ability to create and update Canva Agent actions.
         public let createAndUpdateCanvaAgentAction: CapabilityState?
         /// The ability to create and update Cisco Webex Meetings actions.
         public let createAndUpdateCiscoWebexMeetingsAction: CapabilityState?
         /// The ability to create and update Cisco Webex Video Messaging Agent actions.
         public let createAndUpdateCiscoWebexVidcastAction: CapabilityState?
+        /// The ability to create and update Clio actions.
+        public let createAndUpdateClioAction: CapabilityState?
         /// The ability to create and update Comprehend actions.
         public let createAndUpdateComprehendAction: CapabilityState?
         /// The ability to create and update Comprehend Medical actions.
@@ -8826,10 +9411,14 @@ extension QuickSight {
         public let createAndUpdateDatasets: CapabilityState?
         /// The ability to create and update data sources.
         public let createAndUpdateDataSources: CapabilityState?
+        /// The ability to create and update Docusign actions.
+        public let createAndUpdateDocusignAction: CapabilityState?
         /// The ability to create and update Dropbox actions.
         public let createAndUpdateDropboxAction: CapabilityState?
         /// The ability to create and update Dun and Bradstreet actions.
         public let createAndUpdateDunAndBradstreetAction: CapabilityState?
+        /// The ability to create and update Epiq AI actions.
+        public let createAndUpdateEpiqAIAction: CapabilityState?
         /// The ability to create and update FactSet actions.
         public let createAndUpdateFactSetAction: CapabilityState?
         /// The ability to create and update Figma actions.
@@ -8840,6 +9429,8 @@ extension QuickSight {
         public let createAndUpdateGithubAction: CapabilityState?
         /// The ability to create and update Gmail actions.
         public let createAndUpdateGmailAction: CapabilityState?
+        /// The ability to create and update Gong actions.
+        public let createAndUpdateGongAction: CapabilityState?
         /// The ability to create and update Google Analytics actions.
         public let createAndUpdateGoogleAnalyticsAction: CapabilityState?
         /// The ability to create and update Google Calendar actions.
@@ -8857,6 +9448,8 @@ extension QuickSight {
         public let createAndUpdateGoogleSheetsAction: CapabilityState?
         /// The ability to create and update Google Slides actions.
         public let createAndUpdateGoogleSlidesAction: CapabilityState?
+        /// The ability to create and update Harvey Legal AI actions.
+        public let createAndUpdateHarveyLegalAIAction: CapabilityState?
         /// The ability to create and update HG Insights Agent actions.
         public let createAndUpdateHGInsightsAction: CapabilityState?
         /// The ability to create and update Hubspot actions.
@@ -8864,15 +9457,25 @@ extension QuickSight {
         /// The ability to create and update HuggingFace actions.
         public let createAndUpdateHuggingFaceAction: CapabilityState?
         public let createAndUpdateIDCKnowledgeBase: CapabilityState?
+        /// The ability to create and update Informatica Catalog Discovery actions.
+        public let createAndUpdateInformaticaCatalogDiscoveryAction: CapabilityState?
+        /// The ability to create and update Informatica Data Exploration Agent actions.
+        public let createAndUpdateInformaticaDataExplorerAction: CapabilityState?
         /// The ability to create and update Intercom actions.
         public let createAndUpdateIntercomAction: CapabilityState?
         /// The ability to create and update Jira actions.
         public let createAndUpdateJiraAction: CapabilityState?
         public let createAndUpdateKnowledgeBases: CapabilityState?
+        /// The ability to create and update Legora actions.
+        public let createAndUpdateLegoraAction: CapabilityState?
         /// The ability to create and update Linear actions.
         public let createAndUpdateLinearAction: CapabilityState?
+        /// The ability to create and update local Model Context Protocol (MCP) server configurations. Denying this capability does not by itself deny use of previously configured local MCP servers.
+        public let createAndUpdateLocalMCPAction: CapabilityState?
         /// The ability to create and update Model Context Protocol actions.
         public let createAndUpdateMCPAction: CapabilityState?
+        /// The ability to create and update Meta Ads actions.
+        public let createAndUpdateMetaAdsAction: CapabilityState?
         /// The ability to create and update Monday actions.
         public let createAndUpdateMondayAction: CapabilityState?
         /// The ability to create and update Moody's GenAI Ready Data actions.
@@ -8881,6 +9484,8 @@ extension QuickSight {
         public let createAndUpdateMSExchangeAction: CapabilityState?
         /// The ability to create and update Microsoft Teams actions.
         public let createAndUpdateMSTeamsAction: CapabilityState?
+        /// The ability to create and update NetDocuments actions.
+        public let createAndUpdateNetDocumentsAction: CapabilityState?
         /// The ability to create and update New Relic actions.
         public let createAndUpdateNewRelicAction: CapabilityState?
         /// The ability to create and update Notion actions.
@@ -8929,12 +9534,16 @@ extension QuickSight {
         public let createAndUpdateSmartsheetAction: CapabilityState?
         /// The ability to create and update Snowflake Cortex Agent actions.
         public let createAndUpdateSnowFlakeAction: CapabilityState?
+        /// The ability to create and update Tableau actions.
+        public let createAndUpdateTableauAction: CapabilityState?
         /// The ability to create and update Textract actions.
         public let createAndUpdateTextractAction: CapabilityState?
         /// The ability to export to Create and Update themes.
         public let createAndUpdateThemes: CapabilityState?
         /// The ability to create and update threshold alerts.
         public let createAndUpdateThresholdAlerts: CapabilityState?
+        /// The ability to create and update Verisk Underwriting Intelligence actions.
+        public let createAndUpdateVeriskAction: CapabilityState?
         /// The ability to create and update Visier Agent actions.
         public let createAndUpdateVisierAgentAction: CapabilityState?
         public let createAndUpdateWebCrawlerKnowledgeBase: CapabilityState?
@@ -8948,24 +9557,132 @@ extension QuickSight {
         public let createAndUpdateZoomAction: CapabilityState?
         /// The ability to create and update ZoomInfo Agent actions.
         public let createAndUpdateZoomInfoAction: CapabilityState?
+        /// The ability to create Amazon Athena data sources.
+        public let createAthenaDataSource: CapabilityState?
+        /// The ability to create Amazon Aurora data sources.
+        public let createAuroraDataSource: CapabilityState?
         /// The ability to create chat agents.
         public let createChatAgents: CapabilityState?
         /// The ability to Create Executive Summary
         public let createDashboardExecutiveSummaryWithQ: CapabilityState?
+        /// The ability to create Databricks data sources.
+        public let createDatabricksDataSource: CapabilityState?
+        /// The ability to create Db2 data sources.
+        public let createDb2DataSource: CapabilityState?
+        /// The ability to create Denodo data sources.
+        public let createDenodoDataSource: CapabilityState?
+        /// The ability to create Amazon DocumentDB data sources.
+        public let createDocumentDbDataSource: CapabilityState?
+        /// The ability to create Dremio data sources.
+        public let createDremioDataSource: CapabilityState?
+        /// The ability to create Amazon DynamoDB data sources.
+        public let createDynamoDbDataSource: CapabilityState?
+        /// The ability to create Exasol data sources.
+        public let createExasolDataSource: CapabilityState?
+        /// The ability to create file data sources.
+        public let createFileDataSource: CapabilityState?
+        /// The ability to create GitHub data sources.
+        public let createGitHubDataSource: CapabilityState?
+        /// The ability to create Google Analytics data sources.
+        public let createGoogleAnalyticsDataSource: CapabilityState?
+        /// The ability to create Google BigQuery data sources.
+        public let createGoogleBigQueryDataSource: CapabilityState?
+        /// The ability to create Google Sheets data sources.
+        public let createGoogleSheetsDataSource: CapabilityState?
+        /// The ability to create Impala data sources.
+        public let createImpalaDataSource: CapabilityState?
+        /// The ability to create Jira data sources.
+        public let createJiraDataSource: CapabilityState?
+        /// The ability to create MariaDB data sources.
+        public let createMariaDbDataSource: CapabilityState?
+        /// The ability to create MongoDB Atlas data sources.
+        public let createMongoAtlasDataSource: CapabilityState?
+        /// The ability to create MongoDB data sources.
+        public let createMongoDbDataSource: CapabilityState?
+        /// The ability to create MySQL data sources.
+        public let createMySqlDataSource: CapabilityState?
+        /// The ability to create Amazon OpenSearch Service data sources.
+        public let createOpenSearchDataSource: CapabilityState?
+        /// The ability to create Oracle data sources.
+        public let createOracleDataSource: CapabilityState?
+        /// The ability to create PayPal data sources.
+        public let createPayPalDataSource: CapabilityState?
+        /// The ability to create PostgreSQL data sources.
+        public let createPostgreSqlDataSource: CapabilityState?
+        /// The ability to create Presto data sources.
+        public let createPrestoDataSource: CapabilityState?
+        /// The ability to create Amazon QuickSight data sources.
+        public let createRadiantDataSource: CapabilityState?
+        /// The ability to create auto-discovered Amazon RDS data sources.
+        public let createRdsDataSource: CapabilityState?
+        /// The ability to create auto-discovered Amazon Redshift data sources.
+        public let createRedshiftAutoDiscoveredDataSource: CapabilityState?
+        /// The ability to create manually configured Amazon Redshift data sources.
+        public let createRedshiftManualDataSource: CapabilityState?
+        /// The ability to create Amazon S3 Analytics data sources.
+        public let createS3AnalyticsDataSource: CapabilityState?
+        /// The ability to create Amazon S3 data sources.
+        public let createS3DataSource: CapabilityState?
+        /// The ability to create Amazon S3 Tables data sources.
+        public let createS3TablesDataSource: CapabilityState?
+        /// The ability to create Salesforce data sources.
+        public let createSalesforceDataSource: CapabilityState?
+        /// The ability to create SAP HANA data sources.
+        public let createSapHanaDataSource: CapabilityState?
+        /// The ability to create ServiceNow data sources.
+        public let createServiceNowDataSource: CapabilityState?
         /// The ability to create shared folders.
         public let createSharedFolders: CapabilityState?
+        /// The ability to create Snowflake data sources.
+        public let createSnowflakeDataSource: CapabilityState?
         /// The ability to create spaces.
         public let createSpaces: CapabilityState?
+        /// The ability to create Spark data sources.
+        public let createSparkDataSource: CapabilityState?
         /// The ability to create a SPICE dataset.
         public let createSPICEDataset: CapabilityState?
+        /// The ability to create SQL Server data sources.
+        public let createSqlServerDataSource: CapabilityState?
+        /// The ability to create Square data sources.
+        public let createSquareDataSource: CapabilityState?
+        /// The ability to create Starburst data sources.
+        public let createStarburstDataSource: CapabilityState?
+        /// The ability to create Teradata data sources.
+        public let createTeradataDataSource: CapabilityState?
+        /// The ability to create Amazon Timestream data sources.
+        public let createTimestreamDataSource: CapabilityState?
+        /// The ability to create Trino data sources.
+        public let createTrinoDataSource: CapabilityState?
+        /// The ability to create Twitter data sources.
+        public let createTwitterDataSource: CapabilityState?
         /// The ability to perform dashboard-related actions.
         public let dashboard: CapabilityState?
+        /// The ability to create, update, and share Databricks data sources.
+        public let databricksDataSource: CapabilityState?
+        /// The ability to create, update, and share Db2 data sources.
+        public let db2DataSource: CapabilityState?
+        /// The ability to create, update, and share Denodo data sources.
+        public let denodoDataSource: CapabilityState?
+        /// The ability to create, update, and share Amazon DocumentDB data sources.
+        public let documentDbDataSource: CapabilityState?
+        /// The ability to perform actions using Docusign connectors.
+        public let docusignAction: CapabilityState?
+        /// The ability to create, update, and share Dremio data sources.
+        public let dremioDataSource: CapabilityState?
         /// The ability to perform actions using Dropbox connectors.
         public let dropboxAction: CapabilityState?
         /// The ability to perform actions using Dun and Bradstreet connectors.
         public let dunAndBradstreetAction: CapabilityState?
+        /// The ability to create, update, and share Amazon DynamoDB data sources.
+        public let dynamoDbDataSource: CapabilityState?
         /// The ability to Edit Visual with AI
         public let editVisualWithQ: CapabilityState?
+        /// The ability to build and manage engrams.
+        public let engramBuilder: CapabilityState?
+        /// The ability to perform actions using Epiq AI connectors.
+        public let epiqAIAction: CapabilityState?
+        /// The ability to create, update, and share Exasol data sources.
+        public let exasolDataSource: CapabilityState?
         /// The ability to export to CSV files from the UI.
         public let exportToCsv: CapabilityState?
         /// The ability to export to CSV files in scheduled email reports.
@@ -8984,6 +9701,8 @@ extension QuickSight {
         public let factSetAction: CapabilityState?
         /// The ability to perform actions using Figma connectors.
         public let figmaAction: CapabilityState?
+        /// The ability to create, update, and share file data sources.
+        public let fileDataSource: CapabilityState?
         /// The ability to perform flow-related actions.
         public let flow: CapabilityState?
         /// The ability to generate analysis using AI
@@ -8992,10 +9711,18 @@ extension QuickSight {
         public let genericHTTPAction: CapabilityState?
         /// The ability to perform actions using GitHub connectors.
         public let githubAction: CapabilityState?
+        /// The ability to create, update, and share GitHub data sources.
+        public let gitHubDataSource: CapabilityState?
         /// The ability to perform actions using Gmail connectors.
         public let gmailAction: CapabilityState?
+        /// The ability to perform actions using Gong connectors.
+        public let gongAction: CapabilityState?
         /// The ability to perform actions using Google Analytics connectors.
         public let googleAnalyticsAction: CapabilityState?
+        /// The ability to create, update, and share Google Analytics data sources.
+        public let googleAnalyticsDataSource: CapabilityState?
+        /// The ability to create, update, and share Google BigQuery data sources.
+        public let googleBigQueryDataSource: CapabilityState?
         /// The ability to perform actions using Google Calendar connectors.
         public let googleCalendarAction: CapabilityState?
         /// The ability to perform actions using Google Chat connectors.
@@ -9009,8 +9736,12 @@ extension QuickSight {
         public let googleMeetAction: CapabilityState?
         /// The ability to perform actions using Google Sheets connectors.
         public let googleSheetsAction: CapabilityState?
+        /// The ability to create, update, and share Google Sheets data sources.
+        public let googleSheetsDataSource: CapabilityState?
         /// The ability to perform actions using Google Slides connectors.
         public let googleSlidesAction: CapabilityState?
+        /// The ability to perform actions using Harvey Legal AI connectors.
+        public let harveyLegalAIAction: CapabilityState?
         /// The ability to perform actions using HG Insights Agent connectors.
         public let hgInsightsAction: CapabilityState?
         /// The ability to perform actions using Hubspot connectors.
@@ -9018,32 +9749,62 @@ extension QuickSight {
         /// The ability to perform actions using HuggingFace connectors.
         public let huggingFaceAction: CapabilityState?
         public let idcKnowledgeBase: CapabilityState?
+        /// The ability to generate images.
+        public let imageGeneration: CapabilityState?
+        /// The ability to create, update, and share Impala data sources.
+        public let impalaDataSource: CapabilityState?
         /// The ability to create, view, edit, delete, and run inbound email triggers for flows and automations.
         public let inboundEmailTrigger: CapabilityState?
         /// The ability to include content in scheduled email reports.
         public let includeContentInScheduledReportsEmail: CapabilityState?
+        /// The ability to perform actions using Informatica Catalog Discovery connectors.
+        public let informaticaCatalogDiscoveryAction: CapabilityState?
+        /// The ability to perform actions using Informatica Data Exploration Agent connectors.
+        public let informaticaDataExplorerAction: CapabilityState?
         /// The ability to perform actions using Intercom connectors.
         public let intercomAction: CapabilityState?
         /// The ability to add and invoke AI inference in new and existing apps.
         public let invokeAppsAIInference: CapabilityState?
         /// The ability to perform actions using Jira connectors.
         public let jiraAction: CapabilityState?
+        /// The ability to create, update, and share Jira data sources.
+        public let jiraDataSource: CapabilityState?
         /// The ability to use knowledge bases to specify content from external applications.
         public let knowledgeBase: CapabilityState?
+        /// The ability to create and access knowledge memory.
+        public let knowledgeMemory: CapabilityState?
+        /// The ability to perform actions using Legora connectors.
+        public let legoraAction: CapabilityState?
         /// The ability to perform actions using Linear connectors.
         public let linearAction: CapabilityState?
+        /// The ability to create, update, and use local Model Context Protocol (MCP) actions. This capability includes CreateAndUpdateLocalMCPAction and UseLocalMCPAction.
+        public let localMCPAction: CapabilityState?
         /// The ability to create, update, delete and view shared folders (both restricted and unrestricted), ability to add any asset to shared folders, and ability to share the folders.  Note: This does not prevent inheriting access to assets that others share with them through folder membership.
         public let manageSharedFolders: CapabilityState?
+        /// The ability to manage triggers.
+        public let manageTriggers: CapabilityState?
+        /// The ability to create, update, and share MariaDB data sources.
+        public let mariaDbDataSource: CapabilityState?
         /// The ability to perform actions using Model Context Protocol connectors.
         public let mcpAction: CapabilityState?
+        /// The ability to perform actions using Meta Ads connectors.
+        public let metaAdsAction: CapabilityState?
         /// The ability to perform actions using Monday connectors.
         public let mondayAction: CapabilityState?
+        /// The ability to create, update, and share MongoDB Atlas data sources.
+        public let mongoAtlasDataSource: CapabilityState?
+        /// The ability to create, update, and share MongoDB data sources.
+        public let mongoDbDataSource: CapabilityState?
         /// The ability to perform actions using Moody's GenAI Ready Data connectors.
         public let moodysAction: CapabilityState?
         /// The ability to perform actions using Microsoft Outlook connectors.
         public let msExchangeAction: CapabilityState?
         /// The ability to perform actions using Microsoft Teams connectors.
         public let msTeamsAction: CapabilityState?
+        /// The ability to create, update, and share MySQL data sources.
+        public let mySqlDataSource: CapabilityState?
+        /// The ability to perform actions using NetDocuments connectors.
+        public let netDocumentsAction: CapabilityState?
         /// The ability to perform actions using New Relic connectors.
         public let newRelicAction: CapabilityState?
         /// The ability to perform actions using Notion connectors.
@@ -9055,12 +9816,24 @@ extension QuickSight {
         public let oneNoteAction: CapabilityState?
         /// The ability to perform actions using OpenAPI Specification connectors.
         public let openAPIAction: CapabilityState?
+        /// The ability to create, update, and share Amazon OpenSearch Service data sources.
+        public let openSearchDataSource: CapabilityState?
+        /// The ability to create, update, and share Oracle data sources.
+        public let oracleDataSource: CapabilityState?
         /// The ability to perform actions using PagerDuty Advance connectors.
         public let pagerDutyAction: CapabilityState?
         /// The ability to perform actions using PagerDuty Agent connectors.
         public let pagerDutyAgentAction: CapabilityState?
+        /// The ability to create, update, and share PayPal data sources.
+        public let payPalDataSource: CapabilityState?
         /// The ability to use UI Agent step to perform tasks on public websites.
         public let performFlowUiTask: CapabilityState?
+        /// The ability to use plugins.
+        public let plugin: CapabilityState?
+        /// The ability to create, update, and share PostgreSQL data sources.
+        public let postgreSqlDataSource: CapabilityState?
+        /// The ability to create, update, and share Presto data sources.
+        public let prestoDataSource: CapabilityState?
         /// The ability to print reports.
         public let printReports: CapabilityState?
         /// The ability to enable approvals for flow share.
@@ -9068,15 +9841,35 @@ extension QuickSight {
         public let qBusinessKnowledgeBase: CapabilityState?
         /// The ability to perform actions using QuickBooks connectors.
         public let quickBooksAction: CapabilityState?
+        /// The ability to use desktop features.
+        public let quickDesktop: CapabilityState?
         /// The ability to create, view, edit, delete, and run Quick event triggers for flows and automations.
         public let quickEventTrigger: CapabilityState?
+        /// The ability to create, update, and share Amazon QuickSight data sources.
+        public let radiantDataSource: CapabilityState?
+        /// The ability to create, update, and share auto-discovered Amazon RDS data sources.
+        public let rdsDataSource: CapabilityState?
+        /// The ability to create, update, and share auto-discovered Amazon Redshift data sources.
+        public let redshiftAutoDiscoveredDataSource: CapabilityState?
+        /// The ability to create, update, and share manually configured Amazon Redshift data sources.
+        public let redshiftManualDataSource: CapabilityState?
+        /// The ability to automate remote managed browser actions.
+        public let remoteManagedBrowserAutomation: CapabilityState?
         /// The ability to rename shared folders.
         public let renameSharedFolders: CapabilityState?
         /// The ability to perform research-related actions.
         public let research: CapabilityState?
+        /// The ability to create, update, and share Amazon S3 Analytics data sources.
+        public let s3AnalyticsDataSource: CapabilityState?
+        /// The ability to create, update, and share Amazon S3 data sources.
+        public let s3DataSource: CapabilityState?
         public let s3KnowledgeBase: CapabilityState?
+        /// The ability to create, update, and share Amazon S3 Tables data sources.
+        public let s3TablesDataSource: CapabilityState?
         /// The ability to perform actions using Salesforce connectors.
         public let salesforceAction: CapabilityState?
+        /// The ability to create, update, and share Salesforce data sources.
+        public let salesforceDataSource: CapabilityState?
         /// The ability to perform actions using S&P Global Energy connectors.
         public let sandPGlobalEnergyAction: CapabilityState?
         /// The ability to perform actions using S&P Global Market Intelligence connectors.
@@ -9085,6 +9878,8 @@ extension QuickSight {
         public let sapBillOfMaterialAction: CapabilityState?
         /// The ability to perform actions using SAP Business Partner connectors.
         public let sapBusinessPartnerAction: CapabilityState?
+        /// The ability to create, update, and share SAP HANA data sources.
+        public let sapHanaDataSource: CapabilityState?
         /// The ability to perform actions using SAP Material Stock connectors.
         public let sapMaterialStockAction: CapabilityState?
         /// The ability to perform actions using SAP Physical Inventory connectors.
@@ -9099,8 +9894,18 @@ extension QuickSight {
         public let selfUpgradeUserRole: CapabilityState?
         /// The ability to perform actions using ServiceNow connectors.
         public let serviceNowAction: CapabilityState?
+        /// The ability to create, update, and share ServiceNow data sources.
+        public let serviceNowDataSource: CapabilityState?
+        /// The ability to publish chat agents that are installed by default for other users.
+        public let setChatAgentDefaultInstall: CapabilityState?
+        /// The ability to publish skills that are installed by default for other users.
+        public let setSkillDefaultInstall: CapabilityState?
+        /// The ability to publish skills that are installed by default for all users in the namespace.
+        public let setSkillDefaultInstallForNamespace: CapabilityState?
         /// The ability to share Adobe Marketing Agent actions.
         public let shareAdobeAction: CapabilityState?
+        /// The ability to share Adobe Analytics data sources.
+        public let shareAdobeAnalyticsDataSource: CapabilityState?
         /// The ability to share Airtable actions.
         public let shareAirtableAction: CapabilityState?
         /// The ability to share Bedrock Agent actions.
@@ -9109,14 +9914,24 @@ extension QuickSight {
         public let shareAmazonBedrockFSAction: CapabilityState?
         /// The ability to share Bedrock Data Automation Runtime actions.
         public let shareAmazonBedrockKRSAction: CapabilityState?
+        /// The ability to share Amazon Selling Partner actions.
+        public let shareAmazonSellingPartnerAction: CapabilityState?
         /// The ability to share Amazon S3 actions.
         public let shareAmazonSThreeAction: CapabilityState?
+        /// The ability to share Amplitude actions.
+        public let shareAmplitudeAction: CapabilityState?
         /// The ability to share analyses.
         public let shareAnalyses: CapabilityState?
         /// The ability to share apps with other users.
         public let shareApps: CapabilityState?
         /// The ability to share Asana actions.
         public let shareAsanaAction: CapabilityState?
+        /// The ability to share Amazon Athena data sources.
+        public let shareAthenaDataSource: CapabilityState?
+        /// The ability to share Amazon Aurora data sources.
+        public let shareAuroraDataSource: CapabilityState?
+        /// The ability to share AWS Events Central actions.
+        public let shareAWSEventsCentralAction: CapabilityState?
         /// The ability to share BambooHR actions.
         public let shareBambooHRAction: CapabilityState?
         public let shareBedrockManagedKnowledgeBase: CapabilityState?
@@ -9133,6 +9948,8 @@ extension QuickSight {
         public let shareCiscoWebexMeetingsAction: CapabilityState?
         /// The ability to share Cisco Webex Video Messaging Agent actions.
         public let shareCiscoWebexVidcastAction: CapabilityState?
+        /// The ability to share Clio actions.
+        public let shareClioAction: CapabilityState?
         /// The ability to share Comprehend actions.
         public let shareComprehendAction: CapabilityState?
         /// The ability to share Comprehend Medical actions.
@@ -9142,26 +9959,58 @@ extension QuickSight {
         public let shareConfluenceKnowledgeBase: CapabilityState?
         /// The ability to share dashboards.
         public let shareDashboards: CapabilityState?
+        /// The ability to share Databricks data sources.
+        public let shareDatabricksDataSource: CapabilityState?
         /// The ability to share datasets.
         public let shareDatasets: CapabilityState?
         /// The ability to share data sources.
         public let shareDataSources: CapabilityState?
+        /// The ability to share Db2 data sources.
+        public let shareDb2DataSource: CapabilityState?
+        /// The ability to share Denodo data sources.
+        public let shareDenodoDataSource: CapabilityState?
+        /// The ability to share Amazon DocumentDB data sources.
+        public let shareDocumentDbDataSource: CapabilityState?
+        /// The ability to share Docusign actions.
+        public let shareDocusignAction: CapabilityState?
+        /// The ability to share Dremio data sources.
+        public let shareDremioDataSource: CapabilityState?
         /// The ability to share Dropbox actions.
         public let shareDropboxAction: CapabilityState?
         /// The ability to share Dun and Bradstreet actions.
         public let shareDunAndBradstreetAction: CapabilityState?
+        /// The ability to share Amazon DynamoDB data sources.
+        public let shareDynamoDbDataSource: CapabilityState?
+        /// The ability to share Epiq AI actions.
+        public let shareEpiqAIAction: CapabilityState?
+        /// The ability to share Exasol data sources.
+        public let shareExasolDataSource: CapabilityState?
         /// The ability to share FactSet actions.
         public let shareFactSetAction: CapabilityState?
         /// The ability to share Figma actions.
         public let shareFigmaAction: CapabilityState?
+        /// The ability to share file data sources.
+        public let shareFileDataSource: CapabilityState?
+        /// The ability to share flows.
+        public let shareFlows: CapabilityState?
+        /// The ability to share flows with all users in the namespace.
+        public let shareFlowsWithNamespace: CapabilityState?
         /// The ability to share REST API connection actions.
         public let shareGenericHTTPAction: CapabilityState?
         /// The ability to share GitHub actions.
         public let shareGithubAction: CapabilityState?
+        /// The ability to share GitHub data sources.
+        public let shareGitHubDataSource: CapabilityState?
         /// The ability to share Gmail actions.
         public let shareGmailAction: CapabilityState?
+        /// The ability to share Gong actions.
+        public let shareGongAction: CapabilityState?
         /// The ability to share Google Analytics actions.
         public let shareGoogleAnalyticsAction: CapabilityState?
+        /// The ability to share Google Analytics data sources.
+        public let shareGoogleAnalyticsDataSource: CapabilityState?
+        /// The ability to share Google BigQuery data sources.
+        public let shareGoogleBigQueryDataSource: CapabilityState?
         /// The ability to share Google Calendar actions.
         public let shareGoogleCalendarAction: CapabilityState?
         /// The ability to share Google Chat actions.
@@ -9175,8 +10024,12 @@ extension QuickSight {
         public let shareGoogleMeetAction: CapabilityState?
         /// The ability to share Google Sheets actions.
         public let shareGoogleSheetsAction: CapabilityState?
+        /// The ability to share Google Sheets data sources.
+        public let shareGoogleSheetsDataSource: CapabilityState?
         /// The ability to share Google Slides actions.
         public let shareGoogleSlidesAction: CapabilityState?
+        /// The ability to share Harvey Legal AI actions.
+        public let shareHarveyLegalAIAction: CapabilityState?
         /// The ability to share HG Insights Agent actions.
         public let shareHGInsightsAction: CapabilityState?
         /// The ability to share Hubspot actions.
@@ -9184,23 +10037,45 @@ extension QuickSight {
         /// The ability to share HuggingFace actions.
         public let shareHuggingFaceAction: CapabilityState?
         public let shareIDCKnowledgeBase: CapabilityState?
+        /// The ability to share Impala data sources.
+        public let shareImpalaDataSource: CapabilityState?
+        /// The ability to share Informatica Catalog Discovery actions.
+        public let shareInformaticaCatalogDiscoveryAction: CapabilityState?
+        /// The ability to share Informatica Data Exploration Agent actions.
+        public let shareInformaticaDataExplorerAction: CapabilityState?
         /// The ability to share Intercom actions.
         public let shareIntercomAction: CapabilityState?
         /// The ability to share Jira actions.
         public let shareJiraAction: CapabilityState?
+        /// The ability to share Jira data sources.
+        public let shareJiraDataSource: CapabilityState?
         public let shareKnowledgeBases: CapabilityState?
+        /// The ability to share Legora actions.
+        public let shareLegoraAction: CapabilityState?
         /// The ability to share Linear actions.
         public let shareLinearAction: CapabilityState?
+        /// The ability to share MariaDB data sources.
+        public let shareMariaDbDataSource: CapabilityState?
         /// The ability to share Model Context Protocol actions.
         public let shareMCPAction: CapabilityState?
+        /// The ability to share Meta Ads actions.
+        public let shareMetaAdsAction: CapabilityState?
         /// The ability to share Monday actions.
         public let shareMondayAction: CapabilityState?
+        /// The ability to share MongoDB Atlas data sources.
+        public let shareMongoAtlasDataSource: CapabilityState?
+        /// The ability to share MongoDB data sources.
+        public let shareMongoDbDataSource: CapabilityState?
         /// The ability to share Moody's GenAI Ready Data actions.
         public let shareMoodysAction: CapabilityState?
         /// The ability to share Microsoft Outlook actions.
         public let shareMSExchangeAction: CapabilityState?
         /// The ability to share Microsoft Teams actions.
         public let shareMSTeamsAction: CapabilityState?
+        /// The ability to share MySQL data sources.
+        public let shareMySqlDataSource: CapabilityState?
+        /// The ability to share NetDocuments actions.
+        public let shareNetDocumentsAction: CapabilityState?
         /// The ability to share New Relic actions.
         public let shareNewRelicAction: CapabilityState?
         /// The ability to share Notion actions.
@@ -9212,19 +10087,47 @@ extension QuickSight {
         public let shareOneNoteAction: CapabilityState?
         /// The ability to share OpenAPI Specification actions.
         public let shareOpenAPIAction: CapabilityState?
+        /// The ability to share Amazon OpenSearch Service data sources.
+        public let shareOpenSearchDataSource: CapabilityState?
+        /// The ability to share Oracle data sources.
+        public let shareOracleDataSource: CapabilityState?
         /// The ability to share PagerDuty Advance actions.
         public let sharePagerDutyAction: CapabilityState?
         /// The ability to share PagerDuty Agent actions.
         public let sharePagerDutyAgentAction: CapabilityState?
+        /// The ability to share PayPal data sources.
+        public let sharePayPalDataSource: CapabilityState?
+        /// The ability to share plugins.
+        public let sharePlugin: CapabilityState?
         /// The ability to perform actions using Microsoft SharePoint Online connectors.
         public let sharePointAction: CapabilityState?
         public let sharePointKnowledgeBase: CapabilityState?
+        /// The ability to share PostgreSQL data sources.
+        public let sharePostgreSqlDataSource: CapabilityState?
+        /// The ability to share Presto data sources.
+        public let sharePrestoDataSource: CapabilityState?
         public let shareQBusinessKnowledgeBase: CapabilityState?
         /// The ability to share QuickBooks actions.
         public let shareQuickBooksAction: CapabilityState?
+        /// The ability to share Amazon QuickSight data sources.
+        public let shareRadiantDataSource: CapabilityState?
+        /// The ability to share auto-discovered Amazon RDS data sources.
+        public let shareRdsDataSource: CapabilityState?
+        /// The ability to share auto-discovered Amazon Redshift data sources.
+        public let shareRedshiftAutoDiscoveredDataSource: CapabilityState?
+        /// The ability to share manually configured Amazon Redshift data sources.
+        public let shareRedshiftManualDataSource: CapabilityState?
+        /// The ability to share Amazon S3 Analytics data sources.
+        public let shareS3AnalyticsDataSource: CapabilityState?
+        /// The ability to share Amazon S3 data sources.
+        public let shareS3DataSource: CapabilityState?
         public let shareS3KnowledgeBase: CapabilityState?
+        /// The ability to share Amazon S3 Tables data sources.
+        public let shareS3TablesDataSource: CapabilityState?
         /// The ability to share Salesforce actions.
         public let shareSalesforceAction: CapabilityState?
+        /// The ability to share Salesforce data sources.
+        public let shareSalesforceDataSource: CapabilityState?
         /// The ability to share S&P Global Energy actions.
         public let shareSandPGlobalEnergyAction: CapabilityState?
         /// The ability to share S&P Global Market Intelligence actions.
@@ -9233,6 +10136,8 @@ extension QuickSight {
         public let shareSAPBillOfMaterialAction: CapabilityState?
         /// The ability to share SAP Business Partner actions.
         public let shareSAPBusinessPartnerAction: CapabilityState?
+        /// The ability to share SAP HANA data sources.
+        public let shareSapHanaDataSource: CapabilityState?
         /// The ability to share SAP Material Stock actions.
         public let shareSAPMaterialStockAction: CapabilityState?
         /// The ability to share SAP Physical Inventory actions.
@@ -9241,21 +10146,49 @@ extension QuickSight {
         public let shareSAPProductMasterDataAction: CapabilityState?
         /// The ability to share ServiceNow actions.
         public let shareServiceNowAction: CapabilityState?
+        /// The ability to share ServiceNow data sources.
+        public let shareServiceNowDataSource: CapabilityState?
         /// The ability to share Microsoft SharePoint Online actions.
         public let shareSharePointAction: CapabilityState?
         public let shareSharePointKnowledgeBase: CapabilityState?
         /// The ability to share Shopify actions.
         public let shareShopifyAction: CapabilityState?
+        /// The ability to share skills.
+        public let shareSkill: CapabilityState?
+        /// The ability to share skills with all users in the namespace.
+        public let shareSkillWithNamespace: CapabilityState?
         /// The ability to share Slack actions.
         public let shareSlackAction: CapabilityState?
         /// The ability to share Smartsheet actions.
         public let shareSmartsheetAction: CapabilityState?
         /// The ability to share Snowflake Cortex Agent actions.
         public let shareSnowFlakeAction: CapabilityState?
+        /// The ability to share Snowflake data sources.
+        public let shareSnowflakeDataSource: CapabilityState?
         /// The ability to share spaces with other users and groups.
         public let shareSpaces: CapabilityState?
+        /// The ability to share Spark data sources.
+        public let shareSparkDataSource: CapabilityState?
+        /// The ability to share SQL Server data sources.
+        public let shareSqlServerDataSource: CapabilityState?
+        /// The ability to share Square data sources.
+        public let shareSquareDataSource: CapabilityState?
+        /// The ability to share Starburst data sources.
+        public let shareStarburstDataSource: CapabilityState?
+        /// The ability to share Tableau actions.
+        public let shareTableauAction: CapabilityState?
+        /// The ability to share Teradata data sources.
+        public let shareTeradataDataSource: CapabilityState?
         /// The ability to share Textract actions.
         public let shareTextractAction: CapabilityState?
+        /// The ability to share Amazon Timestream data sources.
+        public let shareTimestreamDataSource: CapabilityState?
+        /// The ability to share Trino data sources.
+        public let shareTrinoDataSource: CapabilityState?
+        /// The ability to share Twitter data sources.
+        public let shareTwitterDataSource: CapabilityState?
+        /// The ability to share Verisk Underwriting Intelligence actions.
+        public let shareVeriskAction: CapabilityState?
         /// The ability to share Visier Agent actions.
         public let shareVisierAgentAction: CapabilityState?
         public let shareWebCrawlerKnowledgeBase: CapabilityState?
@@ -9271,24 +10204,138 @@ extension QuickSight {
         public let shareZoomInfoAction: CapabilityState?
         /// The ability to perform actions using Shopify connectors.
         public let shopifyAction: CapabilityState?
+        /// The ability to use skills.
+        public let skill: CapabilityState?
         /// The ability to perform actions using Slack connectors.
         public let slackAction: CapabilityState?
         /// The ability to perform actions using Smartsheet connectors.
         public let smartsheetAction: CapabilityState?
         /// The ability to perform actions using Snowflake Cortex Agent connectors.
         public let snowFlakeAction: CapabilityState?
+        /// The ability to create, update, and share Snowflake data sources.
+        public let snowflakeDataSource: CapabilityState?
         /// The ability to perform space-related actions.
         public let space: CapabilityState?
+        /// The ability to create, update, and share Spark data sources.
+        public let sparkDataSource: CapabilityState?
+        /// The ability to create, update, and share SQL Server data sources.
+        public let sqlServerDataSource: CapabilityState?
+        /// The ability to create, update, and share Square data sources.
+        public let squareDataSource: CapabilityState?
+        /// The ability to create, update, and share Starburst data sources.
+        public let starburstDataSource: CapabilityState?
         /// The ability to perform Story-related actions.
         public let story: CapabilityState?
         /// The ability to subscribe to email reports.
         public let subscribeDashboardEmailReports: CapabilityState?
+        /// The ability to perform actions using Tableau connectors.
+        public let tableauAction: CapabilityState?
+        /// The ability to manage tasks.
+        public let taskManagement: CapabilityState?
+        /// The ability to create, update, and share Teradata data sources.
+        public let teradataDataSource: CapabilityState?
         /// The ability to perform actions using Textract connectors.
         public let textractAction: CapabilityState?
+        /// The ability to create, update, and share Amazon Timestream data sources.
+        public let timestreamDataSource: CapabilityState?
         /// The ability to perform Topic-related actions.
         public let topic: CapabilityState?
         /// The ability to manage trigger-related settings for flows and automations.
         public let trigger: CapabilityState?
+        /// The ability to create, update, and share Trino data sources.
+        public let trinoDataSource: CapabilityState?
+        /// The ability to create, update, and share Twitter data sources.
+        public let twitterDataSource: CapabilityState?
+        /// The ability to update Adobe Analytics data sources.
+        public let updateAdobeAnalyticsDataSource: CapabilityState?
+        /// The ability to update Amazon Athena data sources.
+        public let updateAthenaDataSource: CapabilityState?
+        /// The ability to update Amazon Aurora data sources.
+        public let updateAuroraDataSource: CapabilityState?
+        /// The ability to update Databricks data sources.
+        public let updateDatabricksDataSource: CapabilityState?
+        /// The ability to update Db2 data sources.
+        public let updateDb2DataSource: CapabilityState?
+        /// The ability to update Denodo data sources.
+        public let updateDenodoDataSource: CapabilityState?
+        /// The ability to update Amazon DocumentDB data sources.
+        public let updateDocumentDbDataSource: CapabilityState?
+        /// The ability to update Dremio data sources.
+        public let updateDremioDataSource: CapabilityState?
+        /// The ability to update Amazon DynamoDB data sources.
+        public let updateDynamoDbDataSource: CapabilityState?
+        /// The ability to update Exasol data sources.
+        public let updateExasolDataSource: CapabilityState?
+        /// The ability to update file data sources.
+        public let updateFileDataSource: CapabilityState?
+        /// The ability to update GitHub data sources.
+        public let updateGitHubDataSource: CapabilityState?
+        /// The ability to update Google Analytics data sources.
+        public let updateGoogleAnalyticsDataSource: CapabilityState?
+        /// The ability to update Google BigQuery data sources.
+        public let updateGoogleBigQueryDataSource: CapabilityState?
+        /// The ability to update Google Sheets data sources.
+        public let updateGoogleSheetsDataSource: CapabilityState?
+        /// The ability to update Impala data sources.
+        public let updateImpalaDataSource: CapabilityState?
+        /// The ability to update Jira data sources.
+        public let updateJiraDataSource: CapabilityState?
+        /// The ability to update MariaDB data sources.
+        public let updateMariaDbDataSource: CapabilityState?
+        /// The ability to update MongoDB Atlas data sources.
+        public let updateMongoAtlasDataSource: CapabilityState?
+        /// The ability to update MongoDB data sources.
+        public let updateMongoDbDataSource: CapabilityState?
+        /// The ability to update MySQL data sources.
+        public let updateMySqlDataSource: CapabilityState?
+        /// The ability to update Amazon OpenSearch Service data sources.
+        public let updateOpenSearchDataSource: CapabilityState?
+        /// The ability to update Oracle data sources.
+        public let updateOracleDataSource: CapabilityState?
+        /// The ability to update PayPal data sources.
+        public let updatePayPalDataSource: CapabilityState?
+        /// The ability to update PostgreSQL data sources.
+        public let updatePostgreSqlDataSource: CapabilityState?
+        /// The ability to update Presto data sources.
+        public let updatePrestoDataSource: CapabilityState?
+        /// The ability to update Amazon QuickSight data sources.
+        public let updateRadiantDataSource: CapabilityState?
+        /// The ability to update auto-discovered Amazon RDS data sources.
+        public let updateRdsDataSource: CapabilityState?
+        /// The ability to update auto-discovered Amazon Redshift data sources.
+        public let updateRedshiftAutoDiscoveredDataSource: CapabilityState?
+        /// The ability to update manually configured Amazon Redshift data sources.
+        public let updateRedshiftManualDataSource: CapabilityState?
+        /// The ability to update Amazon S3 Analytics data sources.
+        public let updateS3AnalyticsDataSource: CapabilityState?
+        /// The ability to update Amazon S3 data sources.
+        public let updateS3DataSource: CapabilityState?
+        /// The ability to update Amazon S3 Tables data sources.
+        public let updateS3TablesDataSource: CapabilityState?
+        /// The ability to update Salesforce data sources.
+        public let updateSalesforceDataSource: CapabilityState?
+        /// The ability to update SAP HANA data sources.
+        public let updateSapHanaDataSource: CapabilityState?
+        /// The ability to update ServiceNow data sources.
+        public let updateServiceNowDataSource: CapabilityState?
+        /// The ability to update Snowflake data sources.
+        public let updateSnowflakeDataSource: CapabilityState?
+        /// The ability to update Spark data sources.
+        public let updateSparkDataSource: CapabilityState?
+        /// The ability to update SQL Server data sources.
+        public let updateSqlServerDataSource: CapabilityState?
+        /// The ability to update Square data sources.
+        public let updateSquareDataSource: CapabilityState?
+        /// The ability to update Starburst data sources.
+        public let updateStarburstDataSource: CapabilityState?
+        /// The ability to update Teradata data sources.
+        public let updateTeradataDataSource: CapabilityState?
+        /// The ability to update Amazon Timestream data sources.
+        public let updateTimestreamDataSource: CapabilityState?
+        /// The ability to update Trino data sources.
+        public let updateTrinoDataSource: CapabilityState?
+        /// The ability to update Twitter data sources.
+        public let updateTwitterDataSource: CapabilityState?
         /// The ability to use Adobe Marketing Agent actions.
         public let useAdobeAction: CapabilityState?
         /// The ability to use internet to enhance results in Chat Agents, Flows, and Quick Research.
@@ -9302,10 +10349,16 @@ extension QuickSight {
         public let useAmazonBedrockFSAction: CapabilityState?
         /// The ability to use Bedrock Data Automation Runtime actions.
         public let useAmazonBedrockKRSAction: CapabilityState?
+        /// The ability to use Amazon Selling Partner actions.
+        public let useAmazonSellingPartnerAction: CapabilityState?
         /// The ability to use Amazon S3 actions.
         public let useAmazonSThreeAction: CapabilityState?
+        /// The ability to use Amplitude actions.
+        public let useAmplitudeAction: CapabilityState?
         /// The ability to use Asana actions.
         public let useAsanaAction: CapabilityState?
+        /// The ability to use AWS Events Central actions.
+        public let useAWSEventsCentralAction: CapabilityState?
         /// The ability to use BambooHR actions.
         public let useBambooHRAction: CapabilityState?
         public let useBedrockManagedKnowledgeBase: CapabilityState?
@@ -9324,6 +10377,8 @@ extension QuickSight {
         public let useCiscoWebexMeetingsAction: CapabilityState?
         /// The ability to use Cisco Webex Video Messaging Agent actions.
         public let useCiscoWebexVidcastAction: CapabilityState?
+        /// The ability to use Clio actions.
+        public let useClioAction: CapabilityState?
         /// The ability to use Comprehend actions.
         public let useComprehendAction: CapabilityState?
         /// The ability to use Comprehend Medical actions.
@@ -9331,10 +10386,14 @@ extension QuickSight {
         /// The ability to use Atlassian Confluence Cloud actions.
         public let useConfluenceAction: CapabilityState?
         public let useConfluenceKnowledgeBase: CapabilityState?
+        /// The ability to use Docusign actions.
+        public let useDocusignAction: CapabilityState?
         /// The ability to use Dropbox actions.
         public let useDropboxAction: CapabilityState?
         /// The ability to use Dun and Bradstreet actions.
         public let useDunAndBradstreetAction: CapabilityState?
+        /// The ability to use Epiq AI actions.
+        public let useEpiqAIAction: CapabilityState?
         /// The ability to use Amazon Quick through the Microsoft Excel add-in.
         public let useExcelAddInExtension: CapabilityState?
         /// The ability to use FactSet actions.
@@ -9347,6 +10406,8 @@ extension QuickSight {
         public let useGithubAction: CapabilityState?
         /// The ability to use Gmail actions.
         public let useGmailAction: CapabilityState?
+        /// The ability to use Gong actions.
+        public let useGongAction: CapabilityState?
         /// The ability to use Google Analytics actions.
         public let useGoogleAnalyticsAction: CapabilityState?
         /// The ability to use Google Calendar actions.
@@ -9364,6 +10425,8 @@ extension QuickSight {
         public let useGoogleSheetsAction: CapabilityState?
         /// The ability to use Google Slides actions.
         public let useGoogleSlidesAction: CapabilityState?
+        /// The ability to use Harvey Legal AI actions.
+        public let useHarveyLegalAIAction: CapabilityState?
         /// The ability to use HG Insights Agent actions.
         public let useHGInsightsAction: CapabilityState?
         /// The ability to use Hubspot actions.
@@ -9371,14 +10434,24 @@ extension QuickSight {
         /// The ability to use HuggingFace actions.
         public let useHuggingFaceAction: CapabilityState?
         public let useIDCKnowledgeBase: CapabilityState?
+        /// The ability to use Informatica Catalog Discovery actions.
+        public let useInformaticaCatalogDiscoveryAction: CapabilityState?
+        /// The ability to use Informatica Data Exploration Agent actions.
+        public let useInformaticaDataExplorerAction: CapabilityState?
         /// The ability to use Intercom actions.
         public let useIntercomAction: CapabilityState?
         /// The ability to use Jira actions.
         public let useJiraAction: CapabilityState?
+        /// The ability to use Legora actions.
+        public let useLegoraAction: CapabilityState?
         /// The ability to use Linear actions.
         public let useLinearAction: CapabilityState?
+        /// The ability to start local Model Context Protocol (MCP) servers and use their actions, including actions from previously configured local MCP servers.
+        public let useLocalMCPAction: CapabilityState?
         /// The ability to use Model Context Protocol actions.
         public let useMCPAction: CapabilityState?
+        /// The ability to use Meta Ads actions.
+        public let useMetaAdsAction: CapabilityState?
         /// The ability to use Monday actions.
         public let useMondayAction: CapabilityState?
         /// The ability to use Moody's GenAI Ready Data actions.
@@ -9387,6 +10460,8 @@ extension QuickSight {
         public let useMSExchangeAction: CapabilityState?
         /// The ability to use Microsoft Teams actions.
         public let useMSTeamsAction: CapabilityState?
+        /// The ability to use NetDocuments actions.
+        public let useNetDocumentsAction: CapabilityState?
         /// The ability to use New Relic actions.
         public let useNewRelicAction: CapabilityState?
         /// The ability to use Notion actions.
@@ -9435,14 +10510,22 @@ extension QuickSight {
         public let useShopifyAction: CapabilityState?
         /// The ability to use Slack actions.
         public let useSlackAction: CapabilityState?
+        /// The ability to use smart approvals.
+        public let useSmartApprovals: CapabilityState?
         /// The ability to use Smartsheet actions.
         public let useSmartsheetAction: CapabilityState?
         /// The ability to use Snowflake Cortex Agent actions.
         public let useSnowFlakeAction: CapabilityState?
+        /// The ability to use Tableau actions.
+        public let useTableauAction: CapabilityState?
         /// The ability to use Textract actions.
         public let useTextractAction: CapabilityState?
+        /// The ability to use Verisk Underwriting Intelligence actions.
+        public let useVeriskAction: CapabilityState?
         /// The ability to use Visier Agent actions.
         public let useVisierAgentAction: CapabilityState?
+        /// The ability to use voice mode.
+        public let useVoiceMode: CapabilityState?
         public let useWebCrawlerKnowledgeBase: CapabilityState?
         /// The ability to use WhatsApp actions.
         public let useWhatsAppAction: CapabilityState?
@@ -9456,6 +10539,8 @@ extension QuickSight {
         public let useZoomAction: CapabilityState?
         /// The ability to use ZoomInfo Agent actions.
         public let useZoomInfoAction: CapabilityState?
+        /// The ability to perform actions using Verisk Underwriting Intelligence connectors.
+        public let veriskAction: CapabilityState?
         /// The ability to view account SPICE capacity.
         public let viewAccountSPICECapacity: CapabilityState?
         /// The ability to perform actions using Visier Agent connectors.
@@ -9473,51 +10558,69 @@ extension QuickSight {
         public let zoomInfoAction: CapabilityState?
 
         @inlinable
-        public init(accessAppsNativeDataStore: CapabilityState? = nil, action: CapabilityState? = nil, addOrRunAnomalyDetectionForAnalyses: CapabilityState? = nil, adobeAction: CapabilityState? = nil, airtableAction: CapabilityState? = nil, amazonBedrockARSAction: CapabilityState? = nil, amazonBedrockFSAction: CapabilityState? = nil, amazonBedrockKRSAction: CapabilityState? = nil, amazonSThreeAction: CapabilityState? = nil, analysis: CapabilityState? = nil, approveFlowShareRequests: CapabilityState? = nil, apps: CapabilityState? = nil, asanaAction: CapabilityState? = nil, automate: CapabilityState? = nil, bambooHRAction: CapabilityState? = nil, bedrockManagedKnowledgeBase: CapabilityState? = nil, beeAction: CapabilityState? = nil, boxAgentAction: CapabilityState? = nil, boxKnowledgeBase: CapabilityState? = nil, buildCalculatedFieldWithQ: CapabilityState? = nil, canvaAgentAction: CapabilityState? = nil, chatAgent: CapabilityState? = nil, ciscoWebexMeetingsAction: CapabilityState? = nil, ciscoWebexVidcastAction: CapabilityState? = nil, comprehendAction: CapabilityState? = nil, comprehendMedicalAction: CapabilityState? = nil, confluenceAction: CapabilityState? = nil, confluenceKnowledgeBase: CapabilityState? = nil, createAndUpdateAdobeAction: CapabilityState? = nil, createAndUpdateAirtableAction: CapabilityState? = nil, createAndUpdateAmazonBedrockARSAction: CapabilityState? = nil, createAndUpdateAmazonBedrockFSAction: CapabilityState? = nil, createAndUpdateAmazonBedrockKRSAction: CapabilityState? = nil, createAndUpdateAmazonSThreeAction: CapabilityState? = nil, createAndUpdateApps: CapabilityState? = nil, createAndUpdateAsanaAction: CapabilityState? = nil, createAndUpdateBambooHRAction: CapabilityState? = nil, createAndUpdateBedrockManagedKnowledgeBase: CapabilityState? = nil, createAndUpdateBeeAction: CapabilityState? = nil, createAndUpdateBoxAgentAction: CapabilityState? = nil, createAndUpdateBoxKnowledgeBase: CapabilityState? = nil, createAndUpdateCanvaAgentAction: CapabilityState? = nil, createAndUpdateCiscoWebexMeetingsAction: CapabilityState? = nil, createAndUpdateCiscoWebexVidcastAction: CapabilityState? = nil, createAndUpdateComprehendAction: CapabilityState? = nil, createAndUpdateComprehendMedicalAction: CapabilityState? = nil, createAndUpdateConfluenceAction: CapabilityState? = nil, createAndUpdateConfluenceKnowledgeBase: CapabilityState? = nil, createAndUpdateDashboardEmailReports: CapabilityState? = nil, createAndUpdateDatasets: CapabilityState? = nil, createAndUpdateDataSources: CapabilityState? = nil, createAndUpdateDropboxAction: CapabilityState? = nil, createAndUpdateDunAndBradstreetAction: CapabilityState? = nil, createAndUpdateFactSetAction: CapabilityState? = nil, createAndUpdateFigmaAction: CapabilityState? = nil, createAndUpdateGenericHTTPAction: CapabilityState? = nil, createAndUpdateGithubAction: CapabilityState? = nil, createAndUpdateGmailAction: CapabilityState? = nil, createAndUpdateGoogleAnalyticsAction: CapabilityState? = nil, createAndUpdateGoogleCalendarAction: CapabilityState? = nil, createAndUpdateGoogleChatAction: CapabilityState? = nil, createAndUpdateGoogleDocsAction: CapabilityState? = nil, createAndUpdateGoogleDriveAction: CapabilityState? = nil, createAndUpdateGoogleDriveKnowledgeBase: CapabilityState? = nil, createAndUpdateGoogleMeetAction: CapabilityState? = nil, createAndUpdateGoogleSheetsAction: CapabilityState? = nil, createAndUpdateGoogleSlidesAction: CapabilityState? = nil, createAndUpdateHGInsightsAction: CapabilityState? = nil, createAndUpdateHubspotAction: CapabilityState? = nil, createAndUpdateHuggingFaceAction: CapabilityState? = nil, createAndUpdateIDCKnowledgeBase: CapabilityState? = nil, createAndUpdateIntercomAction: CapabilityState? = nil, createAndUpdateJiraAction: CapabilityState? = nil, createAndUpdateKnowledgeBases: CapabilityState? = nil, createAndUpdateLinearAction: CapabilityState? = nil, createAndUpdateMCPAction: CapabilityState? = nil, createAndUpdateMondayAction: CapabilityState? = nil, createAndUpdateMoodysAction: CapabilityState? = nil, createAndUpdateMSExchangeAction: CapabilityState? = nil, createAndUpdateMSTeamsAction: CapabilityState? = nil, createAndUpdateNewRelicAction: CapabilityState? = nil, createAndUpdateNotionAction: CapabilityState? = nil, createAndUpdateOneDriveAction: CapabilityState? = nil, createAndUpdateOneDriveKnowledgeBase: CapabilityState? = nil, createAndUpdateOneNoteAction: CapabilityState? = nil, createAndUpdateOpenAPIAction: CapabilityState? = nil, createAndUpdatePagerDutyAction: CapabilityState? = nil, createAndUpdatePagerDutyAgentAction: CapabilityState? = nil, createAndUpdateQBusinessKnowledgeBase: CapabilityState? = nil, createAndUpdateQuickBooksAction: CapabilityState? = nil, createAndUpdateS3KnowledgeBase: CapabilityState? = nil, createAndUpdateSalesforceAction: CapabilityState? = nil, createAndUpdateSandPGlobalEnergyAction: CapabilityState? = nil, createAndUpdateSandPGMIAction: CapabilityState? = nil, createAndUpdateSAPBillOfMaterialAction: CapabilityState? = nil, createAndUpdateSAPBusinessPartnerAction: CapabilityState? = nil, createAndUpdateSAPMaterialStockAction: CapabilityState? = nil, createAndUpdateSAPPhysicalInventoryAction: CapabilityState? = nil, createAndUpdateSAPProductMasterDataAction: CapabilityState? = nil, createAndUpdateServiceNowAction: CapabilityState? = nil, createAndUpdateSharePointAction: CapabilityState? = nil, createAndUpdateSharePointKnowledgeBase: CapabilityState? = nil, createAndUpdateShopifyAction: CapabilityState? = nil, createAndUpdateSlackAction: CapabilityState? = nil, createAndUpdateSmartsheetAction: CapabilityState? = nil, createAndUpdateSnowFlakeAction: CapabilityState? = nil, createAndUpdateTextractAction: CapabilityState? = nil, createAndUpdateThemes: CapabilityState? = nil, createAndUpdateThresholdAlerts: CapabilityState? = nil, createAndUpdateVisierAgentAction: CapabilityState? = nil, createAndUpdateWebCrawlerKnowledgeBase: CapabilityState? = nil, createAndUpdateWhatsAppAction: CapabilityState? = nil, createAndUpdateZapierAction: CapabilityState? = nil, createAndUpdateZendeskAction: CapabilityState? = nil, createAndUpdateZoomAction: CapabilityState? = nil, createAndUpdateZoomInfoAction: CapabilityState? = nil, createChatAgents: CapabilityState? = nil, createDashboardExecutiveSummaryWithQ: CapabilityState? = nil, createSharedFolders: CapabilityState? = nil, createSpaces: CapabilityState? = nil, createSPICEDataset: CapabilityState? = nil, dashboard: CapabilityState? = nil, dropboxAction: CapabilityState? = nil, dunAndBradstreetAction: CapabilityState? = nil, editVisualWithQ: CapabilityState? = nil, exportToCsv: CapabilityState? = nil, exportToCsvInScheduledReports: CapabilityState? = nil, exportToExcel: CapabilityState? = nil, exportToExcelInScheduledReports: CapabilityState? = nil, exportToPdf: CapabilityState? = nil, exportToPdfInScheduledReports: CapabilityState? = nil, extension: CapabilityState? = nil, factSetAction: CapabilityState? = nil, figmaAction: CapabilityState? = nil, flow: CapabilityState? = nil, generateAnalyses: CapabilityState? = nil, genericHTTPAction: CapabilityState? = nil, githubAction: CapabilityState? = nil, gmailAction: CapabilityState? = nil, googleAnalyticsAction: CapabilityState? = nil, googleCalendarAction: CapabilityState? = nil, googleChatAction: CapabilityState? = nil, googleDocsAction: CapabilityState? = nil, googleDriveAction: CapabilityState? = nil, googleDriveKnowledgeBase: CapabilityState? = nil, googleMeetAction: CapabilityState? = nil, googleSheetsAction: CapabilityState? = nil, googleSlidesAction: CapabilityState? = nil, hgInsightsAction: CapabilityState? = nil, hubspotAction: CapabilityState? = nil, huggingFaceAction: CapabilityState? = nil, idcKnowledgeBase: CapabilityState? = nil, inboundEmailTrigger: CapabilityState? = nil, includeContentInScheduledReportsEmail: CapabilityState? = nil, intercomAction: CapabilityState? = nil, invokeAppsAIInference: CapabilityState? = nil, jiraAction: CapabilityState? = nil, knowledgeBase: CapabilityState? = nil, linearAction: CapabilityState? = nil, manageSharedFolders: CapabilityState? = nil, mcpAction: CapabilityState? = nil, mondayAction: CapabilityState? = nil, moodysAction: CapabilityState? = nil, msExchangeAction: CapabilityState? = nil, msTeamsAction: CapabilityState? = nil, newRelicAction: CapabilityState? = nil, notionAction: CapabilityState? = nil, oneDriveAction: CapabilityState? = nil, oneDriveKnowledgeBase: CapabilityState? = nil, oneNoteAction: CapabilityState? = nil, openAPIAction: CapabilityState? = nil, pagerDutyAction: CapabilityState? = nil, pagerDutyAgentAction: CapabilityState? = nil, performFlowUiTask: CapabilityState? = nil, printReports: CapabilityState? = nil, publishWithoutApproval: CapabilityState? = nil, qBusinessKnowledgeBase: CapabilityState? = nil, quickBooksAction: CapabilityState? = nil, quickEventTrigger: CapabilityState? = nil, renameSharedFolders: CapabilityState? = nil, research: CapabilityState? = nil, s3KnowledgeBase: CapabilityState? = nil, salesforceAction: CapabilityState? = nil, sandPGlobalEnergyAction: CapabilityState? = nil, sandPGMIAction: CapabilityState? = nil, sapBillOfMaterialAction: CapabilityState? = nil, sapBusinessPartnerAction: CapabilityState? = nil, sapMaterialStockAction: CapabilityState? = nil, sapPhysicalInventoryAction: CapabilityState? = nil, sapProductMasterDataAction: CapabilityState? = nil, scenario: CapabilityState? = nil, scheduleTrigger: CapabilityState? = nil, selfUpgradeUserRole: CapabilityState? = nil, serviceNowAction: CapabilityState? = nil, shareAdobeAction: CapabilityState? = nil, shareAirtableAction: CapabilityState? = nil, shareAmazonBedrockARSAction: CapabilityState? = nil, shareAmazonBedrockFSAction: CapabilityState? = nil, shareAmazonBedrockKRSAction: CapabilityState? = nil, shareAmazonSThreeAction: CapabilityState? = nil, shareAnalyses: CapabilityState? = nil, shareApps: CapabilityState? = nil, shareAsanaAction: CapabilityState? = nil, shareBambooHRAction: CapabilityState? = nil, shareBedrockManagedKnowledgeBase: CapabilityState? = nil, shareBeeAction: CapabilityState? = nil, shareBoxAgentAction: CapabilityState? = nil, shareBoxKnowledgeBase: CapabilityState? = nil, shareCanvaAgentAction: CapabilityState? = nil, shareChatAgents: CapabilityState? = nil, shareCiscoWebexMeetingsAction: CapabilityState? = nil, shareCiscoWebexVidcastAction: CapabilityState? = nil, shareComprehendAction: CapabilityState? = nil, shareComprehendMedicalAction: CapabilityState? = nil, shareConfluenceAction: CapabilityState? = nil, shareConfluenceKnowledgeBase: CapabilityState? = nil, shareDashboards: CapabilityState? = nil, shareDatasets: CapabilityState? = nil, shareDataSources: CapabilityState? = nil, shareDropboxAction: CapabilityState? = nil, shareDunAndBradstreetAction: CapabilityState? = nil, shareFactSetAction: CapabilityState? = nil, shareFigmaAction: CapabilityState? = nil, shareGenericHTTPAction: CapabilityState? = nil, shareGithubAction: CapabilityState? = nil, shareGmailAction: CapabilityState? = nil, shareGoogleAnalyticsAction: CapabilityState? = nil, shareGoogleCalendarAction: CapabilityState? = nil, shareGoogleChatAction: CapabilityState? = nil, shareGoogleDocsAction: CapabilityState? = nil, shareGoogleDriveAction: CapabilityState? = nil, shareGoogleDriveKnowledgeBase: CapabilityState? = nil, shareGoogleMeetAction: CapabilityState? = nil, shareGoogleSheetsAction: CapabilityState? = nil, shareGoogleSlidesAction: CapabilityState? = nil, shareHGInsightsAction: CapabilityState? = nil, shareHubspotAction: CapabilityState? = nil, shareHuggingFaceAction: CapabilityState? = nil, shareIDCKnowledgeBase: CapabilityState? = nil, shareIntercomAction: CapabilityState? = nil, shareJiraAction: CapabilityState? = nil, shareKnowledgeBases: CapabilityState? = nil, shareLinearAction: CapabilityState? = nil, shareMCPAction: CapabilityState? = nil, shareMondayAction: CapabilityState? = nil, shareMoodysAction: CapabilityState? = nil, shareMSExchangeAction: CapabilityState? = nil, shareMSTeamsAction: CapabilityState? = nil, shareNewRelicAction: CapabilityState? = nil, shareNotionAction: CapabilityState? = nil, shareOneDriveAction: CapabilityState? = nil, shareOneDriveKnowledgeBase: CapabilityState? = nil, shareOneNoteAction: CapabilityState? = nil, shareOpenAPIAction: CapabilityState? = nil, sharePagerDutyAction: CapabilityState? = nil, sharePagerDutyAgentAction: CapabilityState? = nil, sharePointAction: CapabilityState? = nil, sharePointKnowledgeBase: CapabilityState? = nil, shareQBusinessKnowledgeBase: CapabilityState? = nil, shareQuickBooksAction: CapabilityState? = nil, shareS3KnowledgeBase: CapabilityState? = nil, shareSalesforceAction: CapabilityState? = nil, shareSandPGlobalEnergyAction: CapabilityState? = nil, shareSandPGMIAction: CapabilityState? = nil, shareSAPBillOfMaterialAction: CapabilityState? = nil, shareSAPBusinessPartnerAction: CapabilityState? = nil, shareSAPMaterialStockAction: CapabilityState? = nil, shareSAPPhysicalInventoryAction: CapabilityState? = nil, shareSAPProductMasterDataAction: CapabilityState? = nil, shareServiceNowAction: CapabilityState? = nil, shareSharePointAction: CapabilityState? = nil, shareSharePointKnowledgeBase: CapabilityState? = nil, shareShopifyAction: CapabilityState? = nil, shareSlackAction: CapabilityState? = nil, shareSmartsheetAction: CapabilityState? = nil, shareSnowFlakeAction: CapabilityState? = nil, shareSpaces: CapabilityState? = nil, shareTextractAction: CapabilityState? = nil, shareVisierAgentAction: CapabilityState? = nil, shareWebCrawlerKnowledgeBase: CapabilityState? = nil, shareWhatsAppAction: CapabilityState? = nil, shareZapierAction: CapabilityState? = nil, shareZendeskAction: CapabilityState? = nil, shareZoomAction: CapabilityState? = nil, shareZoomInfoAction: CapabilityState? = nil, shopifyAction: CapabilityState? = nil, slackAction: CapabilityState? = nil, smartsheetAction: CapabilityState? = nil, snowFlakeAction: CapabilityState? = nil, space: CapabilityState? = nil, story: CapabilityState? = nil, subscribeDashboardEmailReports: CapabilityState? = nil, textractAction: CapabilityState? = nil, topic: CapabilityState? = nil, trigger: CapabilityState? = nil, useAdobeAction: CapabilityState? = nil, useAgentWebSearch: CapabilityState? = nil, useAirtableAction: CapabilityState? = nil, useAmazonBedrockARSAction: CapabilityState? = nil, useAmazonBedrockFSAction: CapabilityState? = nil, useAmazonBedrockKRSAction: CapabilityState? = nil, useAmazonSThreeAction: CapabilityState? = nil, useAsanaAction: CapabilityState? = nil, useBambooHRAction: CapabilityState? = nil, useBedrockManagedKnowledgeBase: CapabilityState? = nil, useBedrockModels: CapabilityState? = nil, useBeeAction: CapabilityState? = nil, useBoxAgentAction: CapabilityState? = nil, useBoxKnowledgeBase: CapabilityState? = nil, useBrowserExtension: CapabilityState? = nil, useCanvaAgentAction: CapabilityState? = nil, useCiscoWebexMeetingsAction: CapabilityState? = nil, useCiscoWebexVidcastAction: CapabilityState? = nil, useComprehendAction: CapabilityState? = nil, useComprehendMedicalAction: CapabilityState? = nil, useConfluenceAction: CapabilityState? = nil, useConfluenceKnowledgeBase: CapabilityState? = nil, useDropboxAction: CapabilityState? = nil, useDunAndBradstreetAction: CapabilityState? = nil, useExcelAddInExtension: CapabilityState? = nil, useFactSetAction: CapabilityState? = nil, useFigmaAction: CapabilityState? = nil, useGenericHTTPAction: CapabilityState? = nil, useGithubAction: CapabilityState? = nil, useGmailAction: CapabilityState? = nil, useGoogleAnalyticsAction: CapabilityState? = nil, useGoogleCalendarAction: CapabilityState? = nil, useGoogleChatAction: CapabilityState? = nil, useGoogleDocsAction: CapabilityState? = nil, useGoogleDriveAction: CapabilityState? = nil, useGoogleDriveKnowledgeBase: CapabilityState? = nil, useGoogleMeetAction: CapabilityState? = nil, useGoogleSheetsAction: CapabilityState? = nil, useGoogleSlidesAction: CapabilityState? = nil, useHGInsightsAction: CapabilityState? = nil, useHubspotAction: CapabilityState? = nil, useHuggingFaceAction: CapabilityState? = nil, useIDCKnowledgeBase: CapabilityState? = nil, useIntercomAction: CapabilityState? = nil, useJiraAction: CapabilityState? = nil, useLinearAction: CapabilityState? = nil, useMCPAction: CapabilityState? = nil, useMondayAction: CapabilityState? = nil, useMoodysAction: CapabilityState? = nil, useMSExchangeAction: CapabilityState? = nil, useMSTeamsAction: CapabilityState? = nil, useNewRelicAction: CapabilityState? = nil, useNotionAction: CapabilityState? = nil, useOneDriveAction: CapabilityState? = nil, useOneDriveKnowledgeBase: CapabilityState? = nil, useOneNoteAction: CapabilityState? = nil, useOpenAPIAction: CapabilityState? = nil, useOutlookAddInExtension: CapabilityState? = nil, usePagerDutyAction: CapabilityState? = nil, usePagerDutyAgentAction: CapabilityState? = nil, usePowerpointAddInExtension: CapabilityState? = nil, useQBusinessKnowledgeBase: CapabilityState? = nil, useQuickBooksAction: CapabilityState? = nil, useS3KnowledgeBase: CapabilityState? = nil, useSalesforceAction: CapabilityState? = nil, useSandPGlobalEnergyAction: CapabilityState? = nil, useSandPGMIAction: CapabilityState? = nil, useSAPBillOfMaterialAction: CapabilityState? = nil, useSAPBusinessPartnerAction: CapabilityState? = nil, useSAPMaterialStockAction: CapabilityState? = nil, useSAPPhysicalInventoryAction: CapabilityState? = nil, useSAPProductMasterDataAction: CapabilityState? = nil, useServiceNowAction: CapabilityState? = nil, useSharePointAction: CapabilityState? = nil, useSharePointKnowledgeBase: CapabilityState? = nil, useShopifyAction: CapabilityState? = nil, useSlackAction: CapabilityState? = nil, useSmartsheetAction: CapabilityState? = nil, useSnowFlakeAction: CapabilityState? = nil, useTextractAction: CapabilityState? = nil, useVisierAgentAction: CapabilityState? = nil, useWebCrawlerKnowledgeBase: CapabilityState? = nil, useWhatsAppAction: CapabilityState? = nil, useWordAddInExtension: CapabilityState? = nil, useZapierAction: CapabilityState? = nil, useZendeskAction: CapabilityState? = nil, useZoomAction: CapabilityState? = nil, useZoomInfoAction: CapabilityState? = nil, viewAccountSPICECapacity: CapabilityState? = nil, visierAgentAction: CapabilityState? = nil, webCrawlerKnowledgeBase: CapabilityState? = nil, whatsAppAction: CapabilityState? = nil, zapierAction: CapabilityState? = nil, zendeskAction: CapabilityState? = nil, zoomAction: CapabilityState? = nil, zoomInfoAction: CapabilityState? = nil) {
+        public init(accessAppsNativeDataStore: CapabilityState? = nil, acpAgents: CapabilityState? = nil, action: CapabilityState? = nil, addOrRunAnomalyDetectionForAnalyses: CapabilityState? = nil, adobeAction: CapabilityState? = nil, adobeAnalyticsDataSource: CapabilityState? = nil, airtableAction: CapabilityState? = nil, amazonBedrockARSAction: CapabilityState? = nil, amazonBedrockFSAction: CapabilityState? = nil, amazonBedrockKRSAction: CapabilityState? = nil, amazonSellingPartnerAction: CapabilityState? = nil, amazonSThreeAction: CapabilityState? = nil, amplitudeAction: CapabilityState? = nil, analysis: CapabilityState? = nil, approveFlowShareRequests: CapabilityState? = nil, apps: CapabilityState? = nil, asanaAction: CapabilityState? = nil, athenaDataSource: CapabilityState? = nil, auroraDataSource: CapabilityState? = nil, automate: CapabilityState? = nil, awsEventsCentralAction: CapabilityState? = nil, bambooHRAction: CapabilityState? = nil, bedrockManagedKnowledgeBase: CapabilityState? = nil, beeAction: CapabilityState? = nil, boxAgentAction: CapabilityState? = nil, boxKnowledgeBase: CapabilityState? = nil, briefing: CapabilityState? = nil, browserAutomation: CapabilityState? = nil, buildCalculatedFieldWithQ: CapabilityState? = nil, canvaAgentAction: CapabilityState? = nil, chatAgent: CapabilityState? = nil, chatNotifications: CapabilityState? = nil, ciscoWebexMeetingsAction: CapabilityState? = nil, ciscoWebexVidcastAction: CapabilityState? = nil, clioAction: CapabilityState? = nil, codeExecution: CapabilityState? = nil, comprehendAction: CapabilityState? = nil, comprehendMedicalAction: CapabilityState? = nil, confluenceAction: CapabilityState? = nil, confluenceKnowledgeBase: CapabilityState? = nil, createAdobeAnalyticsDataSource: CapabilityState? = nil, createAndUpdateAdobeAction: CapabilityState? = nil, createAndUpdateAirtableAction: CapabilityState? = nil, createAndUpdateAmazonBedrockARSAction: CapabilityState? = nil, createAndUpdateAmazonBedrockFSAction: CapabilityState? = nil, createAndUpdateAmazonBedrockKRSAction: CapabilityState? = nil, createAndUpdateAmazonSellingPartnerAction: CapabilityState? = nil, createAndUpdateAmazonSThreeAction: CapabilityState? = nil, createAndUpdateAmplitudeAction: CapabilityState? = nil, createAndUpdateApps: CapabilityState? = nil, createAndUpdateAsanaAction: CapabilityState? = nil, createAndUpdateAWSEventsCentralAction: CapabilityState? = nil, createAndUpdateBambooHRAction: CapabilityState? = nil, createAndUpdateBedrockManagedKnowledgeBase: CapabilityState? = nil, createAndUpdateBeeAction: CapabilityState? = nil, createAndUpdateBoxAgentAction: CapabilityState? = nil, createAndUpdateBoxKnowledgeBase: CapabilityState? = nil, createAndUpdateBrandKit: CapabilityState? = nil, createAndUpdateCanvaAgentAction: CapabilityState? = nil, createAndUpdateCiscoWebexMeetingsAction: CapabilityState? = nil, createAndUpdateCiscoWebexVidcastAction: CapabilityState? = nil, createAndUpdateClioAction: CapabilityState? = nil, createAndUpdateComprehendAction: CapabilityState? = nil, createAndUpdateComprehendMedicalAction: CapabilityState? = nil, createAndUpdateConfluenceAction: CapabilityState? = nil, createAndUpdateConfluenceKnowledgeBase: CapabilityState? = nil, createAndUpdateDashboardEmailReports: CapabilityState? = nil, createAndUpdateDatasets: CapabilityState? = nil, createAndUpdateDataSources: CapabilityState? = nil, createAndUpdateDocusignAction: CapabilityState? = nil, createAndUpdateDropboxAction: CapabilityState? = nil, createAndUpdateDunAndBradstreetAction: CapabilityState? = nil, createAndUpdateEpiqAIAction: CapabilityState? = nil, createAndUpdateFactSetAction: CapabilityState? = nil, createAndUpdateFigmaAction: CapabilityState? = nil, createAndUpdateGenericHTTPAction: CapabilityState? = nil, createAndUpdateGithubAction: CapabilityState? = nil, createAndUpdateGmailAction: CapabilityState? = nil, createAndUpdateGongAction: CapabilityState? = nil, createAndUpdateGoogleAnalyticsAction: CapabilityState? = nil, createAndUpdateGoogleCalendarAction: CapabilityState? = nil, createAndUpdateGoogleChatAction: CapabilityState? = nil, createAndUpdateGoogleDocsAction: CapabilityState? = nil, createAndUpdateGoogleDriveAction: CapabilityState? = nil, createAndUpdateGoogleDriveKnowledgeBase: CapabilityState? = nil, createAndUpdateGoogleMeetAction: CapabilityState? = nil, createAndUpdateGoogleSheetsAction: CapabilityState? = nil, createAndUpdateGoogleSlidesAction: CapabilityState? = nil, createAndUpdateHarveyLegalAIAction: CapabilityState? = nil, createAndUpdateHGInsightsAction: CapabilityState? = nil, createAndUpdateHubspotAction: CapabilityState? = nil, createAndUpdateHuggingFaceAction: CapabilityState? = nil, createAndUpdateIDCKnowledgeBase: CapabilityState? = nil, createAndUpdateInformaticaCatalogDiscoveryAction: CapabilityState? = nil, createAndUpdateInformaticaDataExplorerAction: CapabilityState? = nil, createAndUpdateIntercomAction: CapabilityState? = nil, createAndUpdateJiraAction: CapabilityState? = nil, createAndUpdateKnowledgeBases: CapabilityState? = nil, createAndUpdateLegoraAction: CapabilityState? = nil, createAndUpdateLinearAction: CapabilityState? = nil, createAndUpdateLocalMCPAction: CapabilityState? = nil, createAndUpdateMCPAction: CapabilityState? = nil, createAndUpdateMetaAdsAction: CapabilityState? = nil, createAndUpdateMondayAction: CapabilityState? = nil, createAndUpdateMoodysAction: CapabilityState? = nil, createAndUpdateMSExchangeAction: CapabilityState? = nil, createAndUpdateMSTeamsAction: CapabilityState? = nil, createAndUpdateNetDocumentsAction: CapabilityState? = nil, createAndUpdateNewRelicAction: CapabilityState? = nil, createAndUpdateNotionAction: CapabilityState? = nil, createAndUpdateOneDriveAction: CapabilityState? = nil, createAndUpdateOneDriveKnowledgeBase: CapabilityState? = nil, createAndUpdateOneNoteAction: CapabilityState? = nil, createAndUpdateOpenAPIAction: CapabilityState? = nil, createAndUpdatePagerDutyAction: CapabilityState? = nil, createAndUpdatePagerDutyAgentAction: CapabilityState? = nil, createAndUpdateQBusinessKnowledgeBase: CapabilityState? = nil, createAndUpdateQuickBooksAction: CapabilityState? = nil, createAndUpdateS3KnowledgeBase: CapabilityState? = nil, createAndUpdateSalesforceAction: CapabilityState? = nil, createAndUpdateSandPGlobalEnergyAction: CapabilityState? = nil, createAndUpdateSandPGMIAction: CapabilityState? = nil, createAndUpdateSAPBillOfMaterialAction: CapabilityState? = nil, createAndUpdateSAPBusinessPartnerAction: CapabilityState? = nil, createAndUpdateSAPMaterialStockAction: CapabilityState? = nil, createAndUpdateSAPPhysicalInventoryAction: CapabilityState? = nil, createAndUpdateSAPProductMasterDataAction: CapabilityState? = nil, createAndUpdateServiceNowAction: CapabilityState? = nil, createAndUpdateSharePointAction: CapabilityState? = nil, createAndUpdateSharePointKnowledgeBase: CapabilityState? = nil, createAndUpdateShopifyAction: CapabilityState? = nil, createAndUpdateSlackAction: CapabilityState? = nil, createAndUpdateSmartsheetAction: CapabilityState? = nil, createAndUpdateSnowFlakeAction: CapabilityState? = nil, createAndUpdateTableauAction: CapabilityState? = nil, createAndUpdateTextractAction: CapabilityState? = nil, createAndUpdateThemes: CapabilityState? = nil, createAndUpdateThresholdAlerts: CapabilityState? = nil, createAndUpdateVeriskAction: CapabilityState? = nil, createAndUpdateVisierAgentAction: CapabilityState? = nil, createAndUpdateWebCrawlerKnowledgeBase: CapabilityState? = nil, createAndUpdateWhatsAppAction: CapabilityState? = nil, createAndUpdateZapierAction: CapabilityState? = nil, createAndUpdateZendeskAction: CapabilityState? = nil, createAndUpdateZoomAction: CapabilityState? = nil, createAndUpdateZoomInfoAction: CapabilityState? = nil, createAthenaDataSource: CapabilityState? = nil, createAuroraDataSource: CapabilityState? = nil, createChatAgents: CapabilityState? = nil, createDashboardExecutiveSummaryWithQ: CapabilityState? = nil, createDatabricksDataSource: CapabilityState? = nil, createDb2DataSource: CapabilityState? = nil, createDenodoDataSource: CapabilityState? = nil, createDocumentDbDataSource: CapabilityState? = nil, createDremioDataSource: CapabilityState? = nil, createDynamoDbDataSource: CapabilityState? = nil, createExasolDataSource: CapabilityState? = nil, createFileDataSource: CapabilityState? = nil, createGitHubDataSource: CapabilityState? = nil, createGoogleAnalyticsDataSource: CapabilityState? = nil, createGoogleBigQueryDataSource: CapabilityState? = nil, createGoogleSheetsDataSource: CapabilityState? = nil, createImpalaDataSource: CapabilityState? = nil, createJiraDataSource: CapabilityState? = nil, createMariaDbDataSource: CapabilityState? = nil, createMongoAtlasDataSource: CapabilityState? = nil, createMongoDbDataSource: CapabilityState? = nil, createMySqlDataSource: CapabilityState? = nil, createOpenSearchDataSource: CapabilityState? = nil, createOracleDataSource: CapabilityState? = nil, createPayPalDataSource: CapabilityState? = nil, createPostgreSqlDataSource: CapabilityState? = nil, createPrestoDataSource: CapabilityState? = nil, createRadiantDataSource: CapabilityState? = nil, createRdsDataSource: CapabilityState? = nil, createRedshiftAutoDiscoveredDataSource: CapabilityState? = nil, createRedshiftManualDataSource: CapabilityState? = nil, createS3AnalyticsDataSource: CapabilityState? = nil, createS3DataSource: CapabilityState? = nil, createS3TablesDataSource: CapabilityState? = nil, createSalesforceDataSource: CapabilityState? = nil, createSapHanaDataSource: CapabilityState? = nil, createServiceNowDataSource: CapabilityState? = nil, createSharedFolders: CapabilityState? = nil, createSnowflakeDataSource: CapabilityState? = nil, createSpaces: CapabilityState? = nil, createSparkDataSource: CapabilityState? = nil, createSPICEDataset: CapabilityState? = nil, createSqlServerDataSource: CapabilityState? = nil, createSquareDataSource: CapabilityState? = nil, createStarburstDataSource: CapabilityState? = nil, createTeradataDataSource: CapabilityState? = nil, createTimestreamDataSource: CapabilityState? = nil, createTrinoDataSource: CapabilityState? = nil, createTwitterDataSource: CapabilityState? = nil, dashboard: CapabilityState? = nil, databricksDataSource: CapabilityState? = nil, db2DataSource: CapabilityState? = nil, denodoDataSource: CapabilityState? = nil, documentDbDataSource: CapabilityState? = nil, docusignAction: CapabilityState? = nil, dremioDataSource: CapabilityState? = nil, dropboxAction: CapabilityState? = nil, dunAndBradstreetAction: CapabilityState? = nil, dynamoDbDataSource: CapabilityState? = nil, editVisualWithQ: CapabilityState? = nil, engramBuilder: CapabilityState? = nil, epiqAIAction: CapabilityState? = nil, exasolDataSource: CapabilityState? = nil, exportToCsv: CapabilityState? = nil, exportToCsvInScheduledReports: CapabilityState? = nil, exportToExcel: CapabilityState? = nil, exportToExcelInScheduledReports: CapabilityState? = nil, exportToPdf: CapabilityState? = nil, exportToPdfInScheduledReports: CapabilityState? = nil, extension: CapabilityState? = nil, factSetAction: CapabilityState? = nil, figmaAction: CapabilityState? = nil, fileDataSource: CapabilityState? = nil, flow: CapabilityState? = nil, generateAnalyses: CapabilityState? = nil, genericHTTPAction: CapabilityState? = nil, githubAction: CapabilityState? = nil, gitHubDataSource: CapabilityState? = nil, gmailAction: CapabilityState? = nil, gongAction: CapabilityState? = nil, googleAnalyticsAction: CapabilityState? = nil, googleAnalyticsDataSource: CapabilityState? = nil, googleBigQueryDataSource: CapabilityState? = nil, googleCalendarAction: CapabilityState? = nil, googleChatAction: CapabilityState? = nil, googleDocsAction: CapabilityState? = nil, googleDriveAction: CapabilityState? = nil, googleDriveKnowledgeBase: CapabilityState? = nil, googleMeetAction: CapabilityState? = nil, googleSheetsAction: CapabilityState? = nil, googleSheetsDataSource: CapabilityState? = nil, googleSlidesAction: CapabilityState? = nil, harveyLegalAIAction: CapabilityState? = nil, hgInsightsAction: CapabilityState? = nil, hubspotAction: CapabilityState? = nil, huggingFaceAction: CapabilityState? = nil, idcKnowledgeBase: CapabilityState? = nil, imageGeneration: CapabilityState? = nil, impalaDataSource: CapabilityState? = nil, inboundEmailTrigger: CapabilityState? = nil, includeContentInScheduledReportsEmail: CapabilityState? = nil, informaticaCatalogDiscoveryAction: CapabilityState? = nil, informaticaDataExplorerAction: CapabilityState? = nil, intercomAction: CapabilityState? = nil, invokeAppsAIInference: CapabilityState? = nil, jiraAction: CapabilityState? = nil, jiraDataSource: CapabilityState? = nil, knowledgeBase: CapabilityState? = nil, knowledgeMemory: CapabilityState? = nil, legoraAction: CapabilityState? = nil, linearAction: CapabilityState? = nil, localMCPAction: CapabilityState? = nil, manageSharedFolders: CapabilityState? = nil, manageTriggers: CapabilityState? = nil, mariaDbDataSource: CapabilityState? = nil, mcpAction: CapabilityState? = nil, metaAdsAction: CapabilityState? = nil, mondayAction: CapabilityState? = nil, mongoAtlasDataSource: CapabilityState? = nil, mongoDbDataSource: CapabilityState? = nil, moodysAction: CapabilityState? = nil, msExchangeAction: CapabilityState? = nil, msTeamsAction: CapabilityState? = nil, mySqlDataSource: CapabilityState? = nil, netDocumentsAction: CapabilityState? = nil, newRelicAction: CapabilityState? = nil, notionAction: CapabilityState? = nil, oneDriveAction: CapabilityState? = nil, oneDriveKnowledgeBase: CapabilityState? = nil, oneNoteAction: CapabilityState? = nil, openAPIAction: CapabilityState? = nil, openSearchDataSource: CapabilityState? = nil, oracleDataSource: CapabilityState? = nil, pagerDutyAction: CapabilityState? = nil, pagerDutyAgentAction: CapabilityState? = nil, payPalDataSource: CapabilityState? = nil, performFlowUiTask: CapabilityState? = nil, plugin: CapabilityState? = nil, postgreSqlDataSource: CapabilityState? = nil, prestoDataSource: CapabilityState? = nil, printReports: CapabilityState? = nil, publishWithoutApproval: CapabilityState? = nil, qBusinessKnowledgeBase: CapabilityState? = nil, quickBooksAction: CapabilityState? = nil, quickDesktop: CapabilityState? = nil, quickEventTrigger: CapabilityState? = nil, radiantDataSource: CapabilityState? = nil, rdsDataSource: CapabilityState? = nil, redshiftAutoDiscoveredDataSource: CapabilityState? = nil, redshiftManualDataSource: CapabilityState? = nil, remoteManagedBrowserAutomation: CapabilityState? = nil, renameSharedFolders: CapabilityState? = nil, research: CapabilityState? = nil, s3AnalyticsDataSource: CapabilityState? = nil, s3DataSource: CapabilityState? = nil, s3KnowledgeBase: CapabilityState? = nil, s3TablesDataSource: CapabilityState? = nil, salesforceAction: CapabilityState? = nil, salesforceDataSource: CapabilityState? = nil, sandPGlobalEnergyAction: CapabilityState? = nil, sandPGMIAction: CapabilityState? = nil, sapBillOfMaterialAction: CapabilityState? = nil, sapBusinessPartnerAction: CapabilityState? = nil, sapHanaDataSource: CapabilityState? = nil, sapMaterialStockAction: CapabilityState? = nil, sapPhysicalInventoryAction: CapabilityState? = nil, sapProductMasterDataAction: CapabilityState? = nil, scenario: CapabilityState? = nil, scheduleTrigger: CapabilityState? = nil, selfUpgradeUserRole: CapabilityState? = nil, serviceNowAction: CapabilityState? = nil, serviceNowDataSource: CapabilityState? = nil, setChatAgentDefaultInstall: CapabilityState? = nil, setSkillDefaultInstall: CapabilityState? = nil, setSkillDefaultInstallForNamespace: CapabilityState? = nil, shareAdobeAction: CapabilityState? = nil, shareAdobeAnalyticsDataSource: CapabilityState? = nil, shareAirtableAction: CapabilityState? = nil, shareAmazonBedrockARSAction: CapabilityState? = nil, shareAmazonBedrockFSAction: CapabilityState? = nil, shareAmazonBedrockKRSAction: CapabilityState? = nil, shareAmazonSellingPartnerAction: CapabilityState? = nil, shareAmazonSThreeAction: CapabilityState? = nil, shareAmplitudeAction: CapabilityState? = nil, shareAnalyses: CapabilityState? = nil, shareApps: CapabilityState? = nil, shareAsanaAction: CapabilityState? = nil, shareAthenaDataSource: CapabilityState? = nil, shareAuroraDataSource: CapabilityState? = nil, shareAWSEventsCentralAction: CapabilityState? = nil, shareBambooHRAction: CapabilityState? = nil, shareBedrockManagedKnowledgeBase: CapabilityState? = nil, shareBeeAction: CapabilityState? = nil, shareBoxAgentAction: CapabilityState? = nil, shareBoxKnowledgeBase: CapabilityState? = nil, shareCanvaAgentAction: CapabilityState? = nil, shareChatAgents: CapabilityState? = nil, shareCiscoWebexMeetingsAction: CapabilityState? = nil, shareCiscoWebexVidcastAction: CapabilityState? = nil, shareClioAction: CapabilityState? = nil, shareComprehendAction: CapabilityState? = nil, shareComprehendMedicalAction: CapabilityState? = nil, shareConfluenceAction: CapabilityState? = nil, shareConfluenceKnowledgeBase: CapabilityState? = nil, shareDashboards: CapabilityState? = nil, shareDatabricksDataSource: CapabilityState? = nil, shareDatasets: CapabilityState? = nil, shareDataSources: CapabilityState? = nil, shareDb2DataSource: CapabilityState? = nil, shareDenodoDataSource: CapabilityState? = nil, shareDocumentDbDataSource: CapabilityState? = nil, shareDocusignAction: CapabilityState? = nil, shareDremioDataSource: CapabilityState? = nil, shareDropboxAction: CapabilityState? = nil, shareDunAndBradstreetAction: CapabilityState? = nil, shareDynamoDbDataSource: CapabilityState? = nil, shareEpiqAIAction: CapabilityState? = nil, shareExasolDataSource: CapabilityState? = nil, shareFactSetAction: CapabilityState? = nil, shareFigmaAction: CapabilityState? = nil, shareFileDataSource: CapabilityState? = nil, shareFlows: CapabilityState? = nil, shareFlowsWithNamespace: CapabilityState? = nil, shareGenericHTTPAction: CapabilityState? = nil, shareGithubAction: CapabilityState? = nil, shareGitHubDataSource: CapabilityState? = nil, shareGmailAction: CapabilityState? = nil, shareGongAction: CapabilityState? = nil, shareGoogleAnalyticsAction: CapabilityState? = nil, shareGoogleAnalyticsDataSource: CapabilityState? = nil, shareGoogleBigQueryDataSource: CapabilityState? = nil, shareGoogleCalendarAction: CapabilityState? = nil, shareGoogleChatAction: CapabilityState? = nil, shareGoogleDocsAction: CapabilityState? = nil, shareGoogleDriveAction: CapabilityState? = nil, shareGoogleDriveKnowledgeBase: CapabilityState? = nil, shareGoogleMeetAction: CapabilityState? = nil, shareGoogleSheetsAction: CapabilityState? = nil, shareGoogleSheetsDataSource: CapabilityState? = nil, shareGoogleSlidesAction: CapabilityState? = nil, shareHarveyLegalAIAction: CapabilityState? = nil, shareHGInsightsAction: CapabilityState? = nil, shareHubspotAction: CapabilityState? = nil, shareHuggingFaceAction: CapabilityState? = nil, shareIDCKnowledgeBase: CapabilityState? = nil, shareImpalaDataSource: CapabilityState? = nil, shareInformaticaCatalogDiscoveryAction: CapabilityState? = nil, shareInformaticaDataExplorerAction: CapabilityState? = nil, shareIntercomAction: CapabilityState? = nil, shareJiraAction: CapabilityState? = nil, shareJiraDataSource: CapabilityState? = nil, shareKnowledgeBases: CapabilityState? = nil, shareLegoraAction: CapabilityState? = nil, shareLinearAction: CapabilityState? = nil, shareMariaDbDataSource: CapabilityState? = nil, shareMCPAction: CapabilityState? = nil, shareMetaAdsAction: CapabilityState? = nil, shareMondayAction: CapabilityState? = nil, shareMongoAtlasDataSource: CapabilityState? = nil, shareMongoDbDataSource: CapabilityState? = nil, shareMoodysAction: CapabilityState? = nil, shareMSExchangeAction: CapabilityState? = nil, shareMSTeamsAction: CapabilityState? = nil, shareMySqlDataSource: CapabilityState? = nil, shareNetDocumentsAction: CapabilityState? = nil, shareNewRelicAction: CapabilityState? = nil, shareNotionAction: CapabilityState? = nil, shareOneDriveAction: CapabilityState? = nil, shareOneDriveKnowledgeBase: CapabilityState? = nil, shareOneNoteAction: CapabilityState? = nil, shareOpenAPIAction: CapabilityState? = nil, shareOpenSearchDataSource: CapabilityState? = nil, shareOracleDataSource: CapabilityState? = nil, sharePagerDutyAction: CapabilityState? = nil, sharePagerDutyAgentAction: CapabilityState? = nil, sharePayPalDataSource: CapabilityState? = nil, sharePlugin: CapabilityState? = nil, sharePointAction: CapabilityState? = nil, sharePointKnowledgeBase: CapabilityState? = nil, sharePostgreSqlDataSource: CapabilityState? = nil, sharePrestoDataSource: CapabilityState? = nil, shareQBusinessKnowledgeBase: CapabilityState? = nil, shareQuickBooksAction: CapabilityState? = nil, shareRadiantDataSource: CapabilityState? = nil, shareRdsDataSource: CapabilityState? = nil, shareRedshiftAutoDiscoveredDataSource: CapabilityState? = nil, shareRedshiftManualDataSource: CapabilityState? = nil, shareS3AnalyticsDataSource: CapabilityState? = nil, shareS3DataSource: CapabilityState? = nil, shareS3KnowledgeBase: CapabilityState? = nil, shareS3TablesDataSource: CapabilityState? = nil, shareSalesforceAction: CapabilityState? = nil, shareSalesforceDataSource: CapabilityState? = nil, shareSandPGlobalEnergyAction: CapabilityState? = nil, shareSandPGMIAction: CapabilityState? = nil, shareSAPBillOfMaterialAction: CapabilityState? = nil, shareSAPBusinessPartnerAction: CapabilityState? = nil, shareSapHanaDataSource: CapabilityState? = nil, shareSAPMaterialStockAction: CapabilityState? = nil, shareSAPPhysicalInventoryAction: CapabilityState? = nil, shareSAPProductMasterDataAction: CapabilityState? = nil, shareServiceNowAction: CapabilityState? = nil, shareServiceNowDataSource: CapabilityState? = nil, shareSharePointAction: CapabilityState? = nil, shareSharePointKnowledgeBase: CapabilityState? = nil, shareShopifyAction: CapabilityState? = nil, shareSkill: CapabilityState? = nil, shareSkillWithNamespace: CapabilityState? = nil, shareSlackAction: CapabilityState? = nil, shareSmartsheetAction: CapabilityState? = nil, shareSnowFlakeAction: CapabilityState? = nil, shareSnowflakeDataSource: CapabilityState? = nil, shareSpaces: CapabilityState? = nil, shareSparkDataSource: CapabilityState? = nil, shareSqlServerDataSource: CapabilityState? = nil, shareSquareDataSource: CapabilityState? = nil, shareStarburstDataSource: CapabilityState? = nil, shareTableauAction: CapabilityState? = nil, shareTeradataDataSource: CapabilityState? = nil, shareTextractAction: CapabilityState? = nil, shareTimestreamDataSource: CapabilityState? = nil, shareTrinoDataSource: CapabilityState? = nil, shareTwitterDataSource: CapabilityState? = nil, shareVeriskAction: CapabilityState? = nil, shareVisierAgentAction: CapabilityState? = nil, shareWebCrawlerKnowledgeBase: CapabilityState? = nil, shareWhatsAppAction: CapabilityState? = nil, shareZapierAction: CapabilityState? = nil, shareZendeskAction: CapabilityState? = nil, shareZoomAction: CapabilityState? = nil, shareZoomInfoAction: CapabilityState? = nil, shopifyAction: CapabilityState? = nil, skill: CapabilityState? = nil, slackAction: CapabilityState? = nil, smartsheetAction: CapabilityState? = nil, snowFlakeAction: CapabilityState? = nil, snowflakeDataSource: CapabilityState? = nil, space: CapabilityState? = nil, sparkDataSource: CapabilityState? = nil, sqlServerDataSource: CapabilityState? = nil, squareDataSource: CapabilityState? = nil, starburstDataSource: CapabilityState? = nil, story: CapabilityState? = nil, subscribeDashboardEmailReports: CapabilityState? = nil, tableauAction: CapabilityState? = nil, taskManagement: CapabilityState? = nil, teradataDataSource: CapabilityState? = nil, textractAction: CapabilityState? = nil, timestreamDataSource: CapabilityState? = nil, topic: CapabilityState? = nil, trigger: CapabilityState? = nil, trinoDataSource: CapabilityState? = nil, twitterDataSource: CapabilityState? = nil, updateAdobeAnalyticsDataSource: CapabilityState? = nil, updateAthenaDataSource: CapabilityState? = nil, updateAuroraDataSource: CapabilityState? = nil, updateDatabricksDataSource: CapabilityState? = nil, updateDb2DataSource: CapabilityState? = nil, updateDenodoDataSource: CapabilityState? = nil, updateDocumentDbDataSource: CapabilityState? = nil, updateDremioDataSource: CapabilityState? = nil, updateDynamoDbDataSource: CapabilityState? = nil, updateExasolDataSource: CapabilityState? = nil, updateFileDataSource: CapabilityState? = nil, updateGitHubDataSource: CapabilityState? = nil, updateGoogleAnalyticsDataSource: CapabilityState? = nil, updateGoogleBigQueryDataSource: CapabilityState? = nil, updateGoogleSheetsDataSource: CapabilityState? = nil, updateImpalaDataSource: CapabilityState? = nil, updateJiraDataSource: CapabilityState? = nil, updateMariaDbDataSource: CapabilityState? = nil, updateMongoAtlasDataSource: CapabilityState? = nil, updateMongoDbDataSource: CapabilityState? = nil, updateMySqlDataSource: CapabilityState? = nil, updateOpenSearchDataSource: CapabilityState? = nil, updateOracleDataSource: CapabilityState? = nil, updatePayPalDataSource: CapabilityState? = nil, updatePostgreSqlDataSource: CapabilityState? = nil, updatePrestoDataSource: CapabilityState? = nil, updateRadiantDataSource: CapabilityState? = nil, updateRdsDataSource: CapabilityState? = nil, updateRedshiftAutoDiscoveredDataSource: CapabilityState? = nil, updateRedshiftManualDataSource: CapabilityState? = nil, updateS3AnalyticsDataSource: CapabilityState? = nil, updateS3DataSource: CapabilityState? = nil, updateS3TablesDataSource: CapabilityState? = nil, updateSalesforceDataSource: CapabilityState? = nil, updateSapHanaDataSource: CapabilityState? = nil, updateServiceNowDataSource: CapabilityState? = nil, updateSnowflakeDataSource: CapabilityState? = nil, updateSparkDataSource: CapabilityState? = nil, updateSqlServerDataSource: CapabilityState? = nil, updateSquareDataSource: CapabilityState? = nil, updateStarburstDataSource: CapabilityState? = nil, updateTeradataDataSource: CapabilityState? = nil, updateTimestreamDataSource: CapabilityState? = nil, updateTrinoDataSource: CapabilityState? = nil, updateTwitterDataSource: CapabilityState? = nil, useAdobeAction: CapabilityState? = nil, useAgentWebSearch: CapabilityState? = nil, useAirtableAction: CapabilityState? = nil, useAmazonBedrockARSAction: CapabilityState? = nil, useAmazonBedrockFSAction: CapabilityState? = nil, useAmazonBedrockKRSAction: CapabilityState? = nil, useAmazonSellingPartnerAction: CapabilityState? = nil, useAmazonSThreeAction: CapabilityState? = nil, useAmplitudeAction: CapabilityState? = nil, useAsanaAction: CapabilityState? = nil, useAWSEventsCentralAction: CapabilityState? = nil, useBambooHRAction: CapabilityState? = nil, useBedrockManagedKnowledgeBase: CapabilityState? = nil, useBedrockModels: CapabilityState? = nil, useBeeAction: CapabilityState? = nil, useBoxAgentAction: CapabilityState? = nil, useBoxKnowledgeBase: CapabilityState? = nil, useBrowserExtension: CapabilityState? = nil, useCanvaAgentAction: CapabilityState? = nil, useCiscoWebexMeetingsAction: CapabilityState? = nil, useCiscoWebexVidcastAction: CapabilityState? = nil, useClioAction: CapabilityState? = nil, useComprehendAction: CapabilityState? = nil, useComprehendMedicalAction: CapabilityState? = nil, useConfluenceAction: CapabilityState? = nil, useConfluenceKnowledgeBase: CapabilityState? = nil, useDocusignAction: CapabilityState? = nil, useDropboxAction: CapabilityState? = nil, useDunAndBradstreetAction: CapabilityState? = nil, useEpiqAIAction: CapabilityState? = nil, useExcelAddInExtension: CapabilityState? = nil, useFactSetAction: CapabilityState? = nil, useFigmaAction: CapabilityState? = nil, useGenericHTTPAction: CapabilityState? = nil, useGithubAction: CapabilityState? = nil, useGmailAction: CapabilityState? = nil, useGongAction: CapabilityState? = nil, useGoogleAnalyticsAction: CapabilityState? = nil, useGoogleCalendarAction: CapabilityState? = nil, useGoogleChatAction: CapabilityState? = nil, useGoogleDocsAction: CapabilityState? = nil, useGoogleDriveAction: CapabilityState? = nil, useGoogleDriveKnowledgeBase: CapabilityState? = nil, useGoogleMeetAction: CapabilityState? = nil, useGoogleSheetsAction: CapabilityState? = nil, useGoogleSlidesAction: CapabilityState? = nil, useHarveyLegalAIAction: CapabilityState? = nil, useHGInsightsAction: CapabilityState? = nil, useHubspotAction: CapabilityState? = nil, useHuggingFaceAction: CapabilityState? = nil, useIDCKnowledgeBase: CapabilityState? = nil, useInformaticaCatalogDiscoveryAction: CapabilityState? = nil, useInformaticaDataExplorerAction: CapabilityState? = nil, useIntercomAction: CapabilityState? = nil, useJiraAction: CapabilityState? = nil, useLegoraAction: CapabilityState? = nil, useLinearAction: CapabilityState? = nil, useLocalMCPAction: CapabilityState? = nil, useMCPAction: CapabilityState? = nil, useMetaAdsAction: CapabilityState? = nil, useMondayAction: CapabilityState? = nil, useMoodysAction: CapabilityState? = nil, useMSExchangeAction: CapabilityState? = nil, useMSTeamsAction: CapabilityState? = nil, useNetDocumentsAction: CapabilityState? = nil, useNewRelicAction: CapabilityState? = nil, useNotionAction: CapabilityState? = nil, useOneDriveAction: CapabilityState? = nil, useOneDriveKnowledgeBase: CapabilityState? = nil, useOneNoteAction: CapabilityState? = nil, useOpenAPIAction: CapabilityState? = nil, useOutlookAddInExtension: CapabilityState? = nil, usePagerDutyAction: CapabilityState? = nil, usePagerDutyAgentAction: CapabilityState? = nil, usePowerpointAddInExtension: CapabilityState? = nil, useQBusinessKnowledgeBase: CapabilityState? = nil, useQuickBooksAction: CapabilityState? = nil, useS3KnowledgeBase: CapabilityState? = nil, useSalesforceAction: CapabilityState? = nil, useSandPGlobalEnergyAction: CapabilityState? = nil, useSandPGMIAction: CapabilityState? = nil, useSAPBillOfMaterialAction: CapabilityState? = nil, useSAPBusinessPartnerAction: CapabilityState? = nil, useSAPMaterialStockAction: CapabilityState? = nil, useSAPPhysicalInventoryAction: CapabilityState? = nil, useSAPProductMasterDataAction: CapabilityState? = nil, useServiceNowAction: CapabilityState? = nil, useSharePointAction: CapabilityState? = nil, useSharePointKnowledgeBase: CapabilityState? = nil, useShopifyAction: CapabilityState? = nil, useSlackAction: CapabilityState? = nil, useSmartApprovals: CapabilityState? = nil, useSmartsheetAction: CapabilityState? = nil, useSnowFlakeAction: CapabilityState? = nil, useTableauAction: CapabilityState? = nil, useTextractAction: CapabilityState? = nil, useVeriskAction: CapabilityState? = nil, useVisierAgentAction: CapabilityState? = nil, useVoiceMode: CapabilityState? = nil, useWebCrawlerKnowledgeBase: CapabilityState? = nil, useWhatsAppAction: CapabilityState? = nil, useWordAddInExtension: CapabilityState? = nil, useZapierAction: CapabilityState? = nil, useZendeskAction: CapabilityState? = nil, useZoomAction: CapabilityState? = nil, useZoomInfoAction: CapabilityState? = nil, veriskAction: CapabilityState? = nil, viewAccountSPICECapacity: CapabilityState? = nil, visierAgentAction: CapabilityState? = nil, webCrawlerKnowledgeBase: CapabilityState? = nil, whatsAppAction: CapabilityState? = nil, zapierAction: CapabilityState? = nil, zendeskAction: CapabilityState? = nil, zoomAction: CapabilityState? = nil, zoomInfoAction: CapabilityState? = nil) {
             self.accessAppsNativeDataStore = accessAppsNativeDataStore
+            self.acpAgents = acpAgents
             self.action = action
             self.addOrRunAnomalyDetectionForAnalyses = addOrRunAnomalyDetectionForAnalyses
             self.adobeAction = adobeAction
+            self.adobeAnalyticsDataSource = adobeAnalyticsDataSource
             self.airtableAction = airtableAction
             self.amazonBedrockARSAction = amazonBedrockARSAction
             self.amazonBedrockFSAction = amazonBedrockFSAction
             self.amazonBedrockKRSAction = amazonBedrockKRSAction
+            self.amazonSellingPartnerAction = amazonSellingPartnerAction
             self.amazonSThreeAction = amazonSThreeAction
+            self.amplitudeAction = amplitudeAction
             self.analysis = analysis
             self.approveFlowShareRequests = approveFlowShareRequests
             self.apps = apps
             self.asanaAction = asanaAction
+            self.athenaDataSource = athenaDataSource
+            self.auroraDataSource = auroraDataSource
             self.automate = automate
+            self.awsEventsCentralAction = awsEventsCentralAction
             self.bambooHRAction = bambooHRAction
             self.bedrockManagedKnowledgeBase = bedrockManagedKnowledgeBase
             self.beeAction = beeAction
             self.boxAgentAction = boxAgentAction
             self.boxKnowledgeBase = boxKnowledgeBase
+            self.briefing = briefing
+            self.browserAutomation = browserAutomation
             self.buildCalculatedFieldWithQ = buildCalculatedFieldWithQ
             self.canvaAgentAction = canvaAgentAction
             self.chatAgent = chatAgent
+            self.chatNotifications = chatNotifications
             self.ciscoWebexMeetingsAction = ciscoWebexMeetingsAction
             self.ciscoWebexVidcastAction = ciscoWebexVidcastAction
+            self.clioAction = clioAction
+            self.codeExecution = codeExecution
             self.comprehendAction = comprehendAction
             self.comprehendMedicalAction = comprehendMedicalAction
             self.confluenceAction = confluenceAction
             self.confluenceKnowledgeBase = confluenceKnowledgeBase
+            self.createAdobeAnalyticsDataSource = createAdobeAnalyticsDataSource
             self.createAndUpdateAdobeAction = createAndUpdateAdobeAction
             self.createAndUpdateAirtableAction = createAndUpdateAirtableAction
             self.createAndUpdateAmazonBedrockARSAction = createAndUpdateAmazonBedrockARSAction
             self.createAndUpdateAmazonBedrockFSAction = createAndUpdateAmazonBedrockFSAction
             self.createAndUpdateAmazonBedrockKRSAction = createAndUpdateAmazonBedrockKRSAction
+            self.createAndUpdateAmazonSellingPartnerAction = createAndUpdateAmazonSellingPartnerAction
             self.createAndUpdateAmazonSThreeAction = createAndUpdateAmazonSThreeAction
+            self.createAndUpdateAmplitudeAction = createAndUpdateAmplitudeAction
             self.createAndUpdateApps = createAndUpdateApps
             self.createAndUpdateAsanaAction = createAndUpdateAsanaAction
+            self.createAndUpdateAWSEventsCentralAction = createAndUpdateAWSEventsCentralAction
             self.createAndUpdateBambooHRAction = createAndUpdateBambooHRAction
             self.createAndUpdateBedrockManagedKnowledgeBase = createAndUpdateBedrockManagedKnowledgeBase
             self.createAndUpdateBeeAction = createAndUpdateBeeAction
             self.createAndUpdateBoxAgentAction = createAndUpdateBoxAgentAction
             self.createAndUpdateBoxKnowledgeBase = createAndUpdateBoxKnowledgeBase
+            self.createAndUpdateBrandKit = createAndUpdateBrandKit
             self.createAndUpdateCanvaAgentAction = createAndUpdateCanvaAgentAction
             self.createAndUpdateCiscoWebexMeetingsAction = createAndUpdateCiscoWebexMeetingsAction
             self.createAndUpdateCiscoWebexVidcastAction = createAndUpdateCiscoWebexVidcastAction
+            self.createAndUpdateClioAction = createAndUpdateClioAction
             self.createAndUpdateComprehendAction = createAndUpdateComprehendAction
             self.createAndUpdateComprehendMedicalAction = createAndUpdateComprehendMedicalAction
             self.createAndUpdateConfluenceAction = createAndUpdateConfluenceAction
@@ -9525,13 +10628,16 @@ extension QuickSight {
             self.createAndUpdateDashboardEmailReports = createAndUpdateDashboardEmailReports
             self.createAndUpdateDatasets = createAndUpdateDatasets
             self.createAndUpdateDataSources = createAndUpdateDataSources
+            self.createAndUpdateDocusignAction = createAndUpdateDocusignAction
             self.createAndUpdateDropboxAction = createAndUpdateDropboxAction
             self.createAndUpdateDunAndBradstreetAction = createAndUpdateDunAndBradstreetAction
+            self.createAndUpdateEpiqAIAction = createAndUpdateEpiqAIAction
             self.createAndUpdateFactSetAction = createAndUpdateFactSetAction
             self.createAndUpdateFigmaAction = createAndUpdateFigmaAction
             self.createAndUpdateGenericHTTPAction = createAndUpdateGenericHTTPAction
             self.createAndUpdateGithubAction = createAndUpdateGithubAction
             self.createAndUpdateGmailAction = createAndUpdateGmailAction
+            self.createAndUpdateGongAction = createAndUpdateGongAction
             self.createAndUpdateGoogleAnalyticsAction = createAndUpdateGoogleAnalyticsAction
             self.createAndUpdateGoogleCalendarAction = createAndUpdateGoogleCalendarAction
             self.createAndUpdateGoogleChatAction = createAndUpdateGoogleChatAction
@@ -9541,19 +10647,26 @@ extension QuickSight {
             self.createAndUpdateGoogleMeetAction = createAndUpdateGoogleMeetAction
             self.createAndUpdateGoogleSheetsAction = createAndUpdateGoogleSheetsAction
             self.createAndUpdateGoogleSlidesAction = createAndUpdateGoogleSlidesAction
+            self.createAndUpdateHarveyLegalAIAction = createAndUpdateHarveyLegalAIAction
             self.createAndUpdateHGInsightsAction = createAndUpdateHGInsightsAction
             self.createAndUpdateHubspotAction = createAndUpdateHubspotAction
             self.createAndUpdateHuggingFaceAction = createAndUpdateHuggingFaceAction
             self.createAndUpdateIDCKnowledgeBase = createAndUpdateIDCKnowledgeBase
+            self.createAndUpdateInformaticaCatalogDiscoveryAction = createAndUpdateInformaticaCatalogDiscoveryAction
+            self.createAndUpdateInformaticaDataExplorerAction = createAndUpdateInformaticaDataExplorerAction
             self.createAndUpdateIntercomAction = createAndUpdateIntercomAction
             self.createAndUpdateJiraAction = createAndUpdateJiraAction
             self.createAndUpdateKnowledgeBases = createAndUpdateKnowledgeBases
+            self.createAndUpdateLegoraAction = createAndUpdateLegoraAction
             self.createAndUpdateLinearAction = createAndUpdateLinearAction
+            self.createAndUpdateLocalMCPAction = createAndUpdateLocalMCPAction
             self.createAndUpdateMCPAction = createAndUpdateMCPAction
+            self.createAndUpdateMetaAdsAction = createAndUpdateMetaAdsAction
             self.createAndUpdateMondayAction = createAndUpdateMondayAction
             self.createAndUpdateMoodysAction = createAndUpdateMoodysAction
             self.createAndUpdateMSExchangeAction = createAndUpdateMSExchangeAction
             self.createAndUpdateMSTeamsAction = createAndUpdateMSTeamsAction
+            self.createAndUpdateNetDocumentsAction = createAndUpdateNetDocumentsAction
             self.createAndUpdateNewRelicAction = createAndUpdateNewRelicAction
             self.createAndUpdateNotionAction = createAndUpdateNotionAction
             self.createAndUpdateOneDriveAction = createAndUpdateOneDriveAction
@@ -9580,9 +10693,11 @@ extension QuickSight {
             self.createAndUpdateSlackAction = createAndUpdateSlackAction
             self.createAndUpdateSmartsheetAction = createAndUpdateSmartsheetAction
             self.createAndUpdateSnowFlakeAction = createAndUpdateSnowFlakeAction
+            self.createAndUpdateTableauAction = createAndUpdateTableauAction
             self.createAndUpdateTextractAction = createAndUpdateTextractAction
             self.createAndUpdateThemes = createAndUpdateThemes
             self.createAndUpdateThresholdAlerts = createAndUpdateThresholdAlerts
+            self.createAndUpdateVeriskAction = createAndUpdateVeriskAction
             self.createAndUpdateVisierAgentAction = createAndUpdateVisierAgentAction
             self.createAndUpdateWebCrawlerKnowledgeBase = createAndUpdateWebCrawlerKnowledgeBase
             self.createAndUpdateWhatsAppAction = createAndUpdateWhatsAppAction
@@ -9590,15 +10705,69 @@ extension QuickSight {
             self.createAndUpdateZendeskAction = createAndUpdateZendeskAction
             self.createAndUpdateZoomAction = createAndUpdateZoomAction
             self.createAndUpdateZoomInfoAction = createAndUpdateZoomInfoAction
+            self.createAthenaDataSource = createAthenaDataSource
+            self.createAuroraDataSource = createAuroraDataSource
             self.createChatAgents = createChatAgents
             self.createDashboardExecutiveSummaryWithQ = createDashboardExecutiveSummaryWithQ
+            self.createDatabricksDataSource = createDatabricksDataSource
+            self.createDb2DataSource = createDb2DataSource
+            self.createDenodoDataSource = createDenodoDataSource
+            self.createDocumentDbDataSource = createDocumentDbDataSource
+            self.createDremioDataSource = createDremioDataSource
+            self.createDynamoDbDataSource = createDynamoDbDataSource
+            self.createExasolDataSource = createExasolDataSource
+            self.createFileDataSource = createFileDataSource
+            self.createGitHubDataSource = createGitHubDataSource
+            self.createGoogleAnalyticsDataSource = createGoogleAnalyticsDataSource
+            self.createGoogleBigQueryDataSource = createGoogleBigQueryDataSource
+            self.createGoogleSheetsDataSource = createGoogleSheetsDataSource
+            self.createImpalaDataSource = createImpalaDataSource
+            self.createJiraDataSource = createJiraDataSource
+            self.createMariaDbDataSource = createMariaDbDataSource
+            self.createMongoAtlasDataSource = createMongoAtlasDataSource
+            self.createMongoDbDataSource = createMongoDbDataSource
+            self.createMySqlDataSource = createMySqlDataSource
+            self.createOpenSearchDataSource = createOpenSearchDataSource
+            self.createOracleDataSource = createOracleDataSource
+            self.createPayPalDataSource = createPayPalDataSource
+            self.createPostgreSqlDataSource = createPostgreSqlDataSource
+            self.createPrestoDataSource = createPrestoDataSource
+            self.createRadiantDataSource = createRadiantDataSource
+            self.createRdsDataSource = createRdsDataSource
+            self.createRedshiftAutoDiscoveredDataSource = createRedshiftAutoDiscoveredDataSource
+            self.createRedshiftManualDataSource = createRedshiftManualDataSource
+            self.createS3AnalyticsDataSource = createS3AnalyticsDataSource
+            self.createS3DataSource = createS3DataSource
+            self.createS3TablesDataSource = createS3TablesDataSource
+            self.createSalesforceDataSource = createSalesforceDataSource
+            self.createSapHanaDataSource = createSapHanaDataSource
+            self.createServiceNowDataSource = createServiceNowDataSource
             self.createSharedFolders = createSharedFolders
+            self.createSnowflakeDataSource = createSnowflakeDataSource
             self.createSpaces = createSpaces
+            self.createSparkDataSource = createSparkDataSource
             self.createSPICEDataset = createSPICEDataset
+            self.createSqlServerDataSource = createSqlServerDataSource
+            self.createSquareDataSource = createSquareDataSource
+            self.createStarburstDataSource = createStarburstDataSource
+            self.createTeradataDataSource = createTeradataDataSource
+            self.createTimestreamDataSource = createTimestreamDataSource
+            self.createTrinoDataSource = createTrinoDataSource
+            self.createTwitterDataSource = createTwitterDataSource
             self.dashboard = dashboard
+            self.databricksDataSource = databricksDataSource
+            self.db2DataSource = db2DataSource
+            self.denodoDataSource = denodoDataSource
+            self.documentDbDataSource = documentDbDataSource
+            self.docusignAction = docusignAction
+            self.dremioDataSource = dremioDataSource
             self.dropboxAction = dropboxAction
             self.dunAndBradstreetAction = dunAndBradstreetAction
+            self.dynamoDbDataSource = dynamoDbDataSource
             self.editVisualWithQ = editVisualWithQ
+            self.engramBuilder = engramBuilder
+            self.epiqAIAction = epiqAIAction
+            self.exasolDataSource = exasolDataSource
             self.exportToCsv = exportToCsv
             self.exportToCsvInScheduledReports = exportToCsvInScheduledReports
             self.exportToExcel = exportToExcel
@@ -9608,12 +10777,17 @@ extension QuickSight {
             self.`extension` = `extension`
             self.factSetAction = factSetAction
             self.figmaAction = figmaAction
+            self.fileDataSource = fileDataSource
             self.flow = flow
             self.generateAnalyses = generateAnalyses
             self.genericHTTPAction = genericHTTPAction
             self.githubAction = githubAction
+            self.gitHubDataSource = gitHubDataSource
             self.gmailAction = gmailAction
+            self.gongAction = gongAction
             self.googleAnalyticsAction = googleAnalyticsAction
+            self.googleAnalyticsDataSource = googleAnalyticsDataSource
+            self.googleBigQueryDataSource = googleBigQueryDataSource
             self.googleCalendarAction = googleCalendarAction
             self.googleChatAction = googleChatAction
             self.googleDocsAction = googleDocsAction
@@ -9621,46 +10795,80 @@ extension QuickSight {
             self.googleDriveKnowledgeBase = googleDriveKnowledgeBase
             self.googleMeetAction = googleMeetAction
             self.googleSheetsAction = googleSheetsAction
+            self.googleSheetsDataSource = googleSheetsDataSource
             self.googleSlidesAction = googleSlidesAction
+            self.harveyLegalAIAction = harveyLegalAIAction
             self.hgInsightsAction = hgInsightsAction
             self.hubspotAction = hubspotAction
             self.huggingFaceAction = huggingFaceAction
             self.idcKnowledgeBase = idcKnowledgeBase
+            self.imageGeneration = imageGeneration
+            self.impalaDataSource = impalaDataSource
             self.inboundEmailTrigger = inboundEmailTrigger
             self.includeContentInScheduledReportsEmail = includeContentInScheduledReportsEmail
+            self.informaticaCatalogDiscoveryAction = informaticaCatalogDiscoveryAction
+            self.informaticaDataExplorerAction = informaticaDataExplorerAction
             self.intercomAction = intercomAction
             self.invokeAppsAIInference = invokeAppsAIInference
             self.jiraAction = jiraAction
+            self.jiraDataSource = jiraDataSource
             self.knowledgeBase = knowledgeBase
+            self.knowledgeMemory = knowledgeMemory
+            self.legoraAction = legoraAction
             self.linearAction = linearAction
+            self.localMCPAction = localMCPAction
             self.manageSharedFolders = manageSharedFolders
+            self.manageTriggers = manageTriggers
+            self.mariaDbDataSource = mariaDbDataSource
             self.mcpAction = mcpAction
+            self.metaAdsAction = metaAdsAction
             self.mondayAction = mondayAction
+            self.mongoAtlasDataSource = mongoAtlasDataSource
+            self.mongoDbDataSource = mongoDbDataSource
             self.moodysAction = moodysAction
             self.msExchangeAction = msExchangeAction
             self.msTeamsAction = msTeamsAction
+            self.mySqlDataSource = mySqlDataSource
+            self.netDocumentsAction = netDocumentsAction
             self.newRelicAction = newRelicAction
             self.notionAction = notionAction
             self.oneDriveAction = oneDriveAction
             self.oneDriveKnowledgeBase = oneDriveKnowledgeBase
             self.oneNoteAction = oneNoteAction
             self.openAPIAction = openAPIAction
+            self.openSearchDataSource = openSearchDataSource
+            self.oracleDataSource = oracleDataSource
             self.pagerDutyAction = pagerDutyAction
             self.pagerDutyAgentAction = pagerDutyAgentAction
+            self.payPalDataSource = payPalDataSource
             self.performFlowUiTask = performFlowUiTask
+            self.plugin = plugin
+            self.postgreSqlDataSource = postgreSqlDataSource
+            self.prestoDataSource = prestoDataSource
             self.printReports = printReports
             self.publishWithoutApproval = publishWithoutApproval
             self.qBusinessKnowledgeBase = qBusinessKnowledgeBase
             self.quickBooksAction = quickBooksAction
+            self.quickDesktop = quickDesktop
             self.quickEventTrigger = quickEventTrigger
+            self.radiantDataSource = radiantDataSource
+            self.rdsDataSource = rdsDataSource
+            self.redshiftAutoDiscoveredDataSource = redshiftAutoDiscoveredDataSource
+            self.redshiftManualDataSource = redshiftManualDataSource
+            self.remoteManagedBrowserAutomation = remoteManagedBrowserAutomation
             self.renameSharedFolders = renameSharedFolders
             self.research = research
+            self.s3AnalyticsDataSource = s3AnalyticsDataSource
+            self.s3DataSource = s3DataSource
             self.s3KnowledgeBase = s3KnowledgeBase
+            self.s3TablesDataSource = s3TablesDataSource
             self.salesforceAction = salesforceAction
+            self.salesforceDataSource = salesforceDataSource
             self.sandPGlobalEnergyAction = sandPGlobalEnergyAction
             self.sandPGMIAction = sandPGMIAction
             self.sapBillOfMaterialAction = sapBillOfMaterialAction
             self.sapBusinessPartnerAction = sapBusinessPartnerAction
+            self.sapHanaDataSource = sapHanaDataSource
             self.sapMaterialStockAction = sapMaterialStockAction
             self.sapPhysicalInventoryAction = sapPhysicalInventoryAction
             self.sapProductMasterDataAction = sapProductMasterDataAction
@@ -9668,15 +10876,25 @@ extension QuickSight {
             self.scheduleTrigger = scheduleTrigger
             self.selfUpgradeUserRole = selfUpgradeUserRole
             self.serviceNowAction = serviceNowAction
+            self.serviceNowDataSource = serviceNowDataSource
+            self.setChatAgentDefaultInstall = setChatAgentDefaultInstall
+            self.setSkillDefaultInstall = setSkillDefaultInstall
+            self.setSkillDefaultInstallForNamespace = setSkillDefaultInstallForNamespace
             self.shareAdobeAction = shareAdobeAction
+            self.shareAdobeAnalyticsDataSource = shareAdobeAnalyticsDataSource
             self.shareAirtableAction = shareAirtableAction
             self.shareAmazonBedrockARSAction = shareAmazonBedrockARSAction
             self.shareAmazonBedrockFSAction = shareAmazonBedrockFSAction
             self.shareAmazonBedrockKRSAction = shareAmazonBedrockKRSAction
+            self.shareAmazonSellingPartnerAction = shareAmazonSellingPartnerAction
             self.shareAmazonSThreeAction = shareAmazonSThreeAction
+            self.shareAmplitudeAction = shareAmplitudeAction
             self.shareAnalyses = shareAnalyses
             self.shareApps = shareApps
             self.shareAsanaAction = shareAsanaAction
+            self.shareAthenaDataSource = shareAthenaDataSource
+            self.shareAuroraDataSource = shareAuroraDataSource
+            self.shareAWSEventsCentralAction = shareAWSEventsCentralAction
             self.shareBambooHRAction = shareBambooHRAction
             self.shareBedrockManagedKnowledgeBase = shareBedrockManagedKnowledgeBase
             self.shareBeeAction = shareBeeAction
@@ -9686,21 +10904,38 @@ extension QuickSight {
             self.shareChatAgents = shareChatAgents
             self.shareCiscoWebexMeetingsAction = shareCiscoWebexMeetingsAction
             self.shareCiscoWebexVidcastAction = shareCiscoWebexVidcastAction
+            self.shareClioAction = shareClioAction
             self.shareComprehendAction = shareComprehendAction
             self.shareComprehendMedicalAction = shareComprehendMedicalAction
             self.shareConfluenceAction = shareConfluenceAction
             self.shareConfluenceKnowledgeBase = shareConfluenceKnowledgeBase
             self.shareDashboards = shareDashboards
+            self.shareDatabricksDataSource = shareDatabricksDataSource
             self.shareDatasets = shareDatasets
             self.shareDataSources = shareDataSources
+            self.shareDb2DataSource = shareDb2DataSource
+            self.shareDenodoDataSource = shareDenodoDataSource
+            self.shareDocumentDbDataSource = shareDocumentDbDataSource
+            self.shareDocusignAction = shareDocusignAction
+            self.shareDremioDataSource = shareDremioDataSource
             self.shareDropboxAction = shareDropboxAction
             self.shareDunAndBradstreetAction = shareDunAndBradstreetAction
+            self.shareDynamoDbDataSource = shareDynamoDbDataSource
+            self.shareEpiqAIAction = shareEpiqAIAction
+            self.shareExasolDataSource = shareExasolDataSource
             self.shareFactSetAction = shareFactSetAction
             self.shareFigmaAction = shareFigmaAction
+            self.shareFileDataSource = shareFileDataSource
+            self.shareFlows = shareFlows
+            self.shareFlowsWithNamespace = shareFlowsWithNamespace
             self.shareGenericHTTPAction = shareGenericHTTPAction
             self.shareGithubAction = shareGithubAction
+            self.shareGitHubDataSource = shareGitHubDataSource
             self.shareGmailAction = shareGmailAction
+            self.shareGongAction = shareGongAction
             self.shareGoogleAnalyticsAction = shareGoogleAnalyticsAction
+            self.shareGoogleAnalyticsDataSource = shareGoogleAnalyticsDataSource
+            self.shareGoogleBigQueryDataSource = shareGoogleBigQueryDataSource
             self.shareGoogleCalendarAction = shareGoogleCalendarAction
             self.shareGoogleChatAction = shareGoogleChatAction
             self.shareGoogleDocsAction = shareGoogleDocsAction
@@ -9708,50 +10943,92 @@ extension QuickSight {
             self.shareGoogleDriveKnowledgeBase = shareGoogleDriveKnowledgeBase
             self.shareGoogleMeetAction = shareGoogleMeetAction
             self.shareGoogleSheetsAction = shareGoogleSheetsAction
+            self.shareGoogleSheetsDataSource = shareGoogleSheetsDataSource
             self.shareGoogleSlidesAction = shareGoogleSlidesAction
+            self.shareHarveyLegalAIAction = shareHarveyLegalAIAction
             self.shareHGInsightsAction = shareHGInsightsAction
             self.shareHubspotAction = shareHubspotAction
             self.shareHuggingFaceAction = shareHuggingFaceAction
             self.shareIDCKnowledgeBase = shareIDCKnowledgeBase
+            self.shareImpalaDataSource = shareImpalaDataSource
+            self.shareInformaticaCatalogDiscoveryAction = shareInformaticaCatalogDiscoveryAction
+            self.shareInformaticaDataExplorerAction = shareInformaticaDataExplorerAction
             self.shareIntercomAction = shareIntercomAction
             self.shareJiraAction = shareJiraAction
+            self.shareJiraDataSource = shareJiraDataSource
             self.shareKnowledgeBases = shareKnowledgeBases
+            self.shareLegoraAction = shareLegoraAction
             self.shareLinearAction = shareLinearAction
+            self.shareMariaDbDataSource = shareMariaDbDataSource
             self.shareMCPAction = shareMCPAction
+            self.shareMetaAdsAction = shareMetaAdsAction
             self.shareMondayAction = shareMondayAction
+            self.shareMongoAtlasDataSource = shareMongoAtlasDataSource
+            self.shareMongoDbDataSource = shareMongoDbDataSource
             self.shareMoodysAction = shareMoodysAction
             self.shareMSExchangeAction = shareMSExchangeAction
             self.shareMSTeamsAction = shareMSTeamsAction
+            self.shareMySqlDataSource = shareMySqlDataSource
+            self.shareNetDocumentsAction = shareNetDocumentsAction
             self.shareNewRelicAction = shareNewRelicAction
             self.shareNotionAction = shareNotionAction
             self.shareOneDriveAction = shareOneDriveAction
             self.shareOneDriveKnowledgeBase = shareOneDriveKnowledgeBase
             self.shareOneNoteAction = shareOneNoteAction
             self.shareOpenAPIAction = shareOpenAPIAction
+            self.shareOpenSearchDataSource = shareOpenSearchDataSource
+            self.shareOracleDataSource = shareOracleDataSource
             self.sharePagerDutyAction = sharePagerDutyAction
             self.sharePagerDutyAgentAction = sharePagerDutyAgentAction
+            self.sharePayPalDataSource = sharePayPalDataSource
+            self.sharePlugin = sharePlugin
             self.sharePointAction = sharePointAction
             self.sharePointKnowledgeBase = sharePointKnowledgeBase
+            self.sharePostgreSqlDataSource = sharePostgreSqlDataSource
+            self.sharePrestoDataSource = sharePrestoDataSource
             self.shareQBusinessKnowledgeBase = shareQBusinessKnowledgeBase
             self.shareQuickBooksAction = shareQuickBooksAction
+            self.shareRadiantDataSource = shareRadiantDataSource
+            self.shareRdsDataSource = shareRdsDataSource
+            self.shareRedshiftAutoDiscoveredDataSource = shareRedshiftAutoDiscoveredDataSource
+            self.shareRedshiftManualDataSource = shareRedshiftManualDataSource
+            self.shareS3AnalyticsDataSource = shareS3AnalyticsDataSource
+            self.shareS3DataSource = shareS3DataSource
             self.shareS3KnowledgeBase = shareS3KnowledgeBase
+            self.shareS3TablesDataSource = shareS3TablesDataSource
             self.shareSalesforceAction = shareSalesforceAction
+            self.shareSalesforceDataSource = shareSalesforceDataSource
             self.shareSandPGlobalEnergyAction = shareSandPGlobalEnergyAction
             self.shareSandPGMIAction = shareSandPGMIAction
             self.shareSAPBillOfMaterialAction = shareSAPBillOfMaterialAction
             self.shareSAPBusinessPartnerAction = shareSAPBusinessPartnerAction
+            self.shareSapHanaDataSource = shareSapHanaDataSource
             self.shareSAPMaterialStockAction = shareSAPMaterialStockAction
             self.shareSAPPhysicalInventoryAction = shareSAPPhysicalInventoryAction
             self.shareSAPProductMasterDataAction = shareSAPProductMasterDataAction
             self.shareServiceNowAction = shareServiceNowAction
+            self.shareServiceNowDataSource = shareServiceNowDataSource
             self.shareSharePointAction = shareSharePointAction
             self.shareSharePointKnowledgeBase = shareSharePointKnowledgeBase
             self.shareShopifyAction = shareShopifyAction
+            self.shareSkill = shareSkill
+            self.shareSkillWithNamespace = shareSkillWithNamespace
             self.shareSlackAction = shareSlackAction
             self.shareSmartsheetAction = shareSmartsheetAction
             self.shareSnowFlakeAction = shareSnowFlakeAction
+            self.shareSnowflakeDataSource = shareSnowflakeDataSource
             self.shareSpaces = shareSpaces
+            self.shareSparkDataSource = shareSparkDataSource
+            self.shareSqlServerDataSource = shareSqlServerDataSource
+            self.shareSquareDataSource = shareSquareDataSource
+            self.shareStarburstDataSource = shareStarburstDataSource
+            self.shareTableauAction = shareTableauAction
+            self.shareTeradataDataSource = shareTeradataDataSource
             self.shareTextractAction = shareTextractAction
+            self.shareTimestreamDataSource = shareTimestreamDataSource
+            self.shareTrinoDataSource = shareTrinoDataSource
+            self.shareTwitterDataSource = shareTwitterDataSource
+            self.shareVeriskAction = shareVeriskAction
             self.shareVisierAgentAction = shareVisierAgentAction
             self.shareWebCrawlerKnowledgeBase = shareWebCrawlerKnowledgeBase
             self.shareWhatsAppAction = shareWhatsAppAction
@@ -9760,23 +11037,83 @@ extension QuickSight {
             self.shareZoomAction = shareZoomAction
             self.shareZoomInfoAction = shareZoomInfoAction
             self.shopifyAction = shopifyAction
+            self.skill = skill
             self.slackAction = slackAction
             self.smartsheetAction = smartsheetAction
             self.snowFlakeAction = snowFlakeAction
+            self.snowflakeDataSource = snowflakeDataSource
             self.space = space
+            self.sparkDataSource = sparkDataSource
+            self.sqlServerDataSource = sqlServerDataSource
+            self.squareDataSource = squareDataSource
+            self.starburstDataSource = starburstDataSource
             self.story = story
             self.subscribeDashboardEmailReports = subscribeDashboardEmailReports
+            self.tableauAction = tableauAction
+            self.taskManagement = taskManagement
+            self.teradataDataSource = teradataDataSource
             self.textractAction = textractAction
+            self.timestreamDataSource = timestreamDataSource
             self.topic = topic
             self.trigger = trigger
+            self.trinoDataSource = trinoDataSource
+            self.twitterDataSource = twitterDataSource
+            self.updateAdobeAnalyticsDataSource = updateAdobeAnalyticsDataSource
+            self.updateAthenaDataSource = updateAthenaDataSource
+            self.updateAuroraDataSource = updateAuroraDataSource
+            self.updateDatabricksDataSource = updateDatabricksDataSource
+            self.updateDb2DataSource = updateDb2DataSource
+            self.updateDenodoDataSource = updateDenodoDataSource
+            self.updateDocumentDbDataSource = updateDocumentDbDataSource
+            self.updateDremioDataSource = updateDremioDataSource
+            self.updateDynamoDbDataSource = updateDynamoDbDataSource
+            self.updateExasolDataSource = updateExasolDataSource
+            self.updateFileDataSource = updateFileDataSource
+            self.updateGitHubDataSource = updateGitHubDataSource
+            self.updateGoogleAnalyticsDataSource = updateGoogleAnalyticsDataSource
+            self.updateGoogleBigQueryDataSource = updateGoogleBigQueryDataSource
+            self.updateGoogleSheetsDataSource = updateGoogleSheetsDataSource
+            self.updateImpalaDataSource = updateImpalaDataSource
+            self.updateJiraDataSource = updateJiraDataSource
+            self.updateMariaDbDataSource = updateMariaDbDataSource
+            self.updateMongoAtlasDataSource = updateMongoAtlasDataSource
+            self.updateMongoDbDataSource = updateMongoDbDataSource
+            self.updateMySqlDataSource = updateMySqlDataSource
+            self.updateOpenSearchDataSource = updateOpenSearchDataSource
+            self.updateOracleDataSource = updateOracleDataSource
+            self.updatePayPalDataSource = updatePayPalDataSource
+            self.updatePostgreSqlDataSource = updatePostgreSqlDataSource
+            self.updatePrestoDataSource = updatePrestoDataSource
+            self.updateRadiantDataSource = updateRadiantDataSource
+            self.updateRdsDataSource = updateRdsDataSource
+            self.updateRedshiftAutoDiscoveredDataSource = updateRedshiftAutoDiscoveredDataSource
+            self.updateRedshiftManualDataSource = updateRedshiftManualDataSource
+            self.updateS3AnalyticsDataSource = updateS3AnalyticsDataSource
+            self.updateS3DataSource = updateS3DataSource
+            self.updateS3TablesDataSource = updateS3TablesDataSource
+            self.updateSalesforceDataSource = updateSalesforceDataSource
+            self.updateSapHanaDataSource = updateSapHanaDataSource
+            self.updateServiceNowDataSource = updateServiceNowDataSource
+            self.updateSnowflakeDataSource = updateSnowflakeDataSource
+            self.updateSparkDataSource = updateSparkDataSource
+            self.updateSqlServerDataSource = updateSqlServerDataSource
+            self.updateSquareDataSource = updateSquareDataSource
+            self.updateStarburstDataSource = updateStarburstDataSource
+            self.updateTeradataDataSource = updateTeradataDataSource
+            self.updateTimestreamDataSource = updateTimestreamDataSource
+            self.updateTrinoDataSource = updateTrinoDataSource
+            self.updateTwitterDataSource = updateTwitterDataSource
             self.useAdobeAction = useAdobeAction
             self.useAgentWebSearch = useAgentWebSearch
             self.useAirtableAction = useAirtableAction
             self.useAmazonBedrockARSAction = useAmazonBedrockARSAction
             self.useAmazonBedrockFSAction = useAmazonBedrockFSAction
             self.useAmazonBedrockKRSAction = useAmazonBedrockKRSAction
+            self.useAmazonSellingPartnerAction = useAmazonSellingPartnerAction
             self.useAmazonSThreeAction = useAmazonSThreeAction
+            self.useAmplitudeAction = useAmplitudeAction
             self.useAsanaAction = useAsanaAction
+            self.useAWSEventsCentralAction = useAWSEventsCentralAction
             self.useBambooHRAction = useBambooHRAction
             self.useBedrockManagedKnowledgeBase = useBedrockManagedKnowledgeBase
             self.useBedrockModels = useBedrockModels
@@ -9787,18 +11124,22 @@ extension QuickSight {
             self.useCanvaAgentAction = useCanvaAgentAction
             self.useCiscoWebexMeetingsAction = useCiscoWebexMeetingsAction
             self.useCiscoWebexVidcastAction = useCiscoWebexVidcastAction
+            self.useClioAction = useClioAction
             self.useComprehendAction = useComprehendAction
             self.useComprehendMedicalAction = useComprehendMedicalAction
             self.useConfluenceAction = useConfluenceAction
             self.useConfluenceKnowledgeBase = useConfluenceKnowledgeBase
+            self.useDocusignAction = useDocusignAction
             self.useDropboxAction = useDropboxAction
             self.useDunAndBradstreetAction = useDunAndBradstreetAction
+            self.useEpiqAIAction = useEpiqAIAction
             self.useExcelAddInExtension = useExcelAddInExtension
             self.useFactSetAction = useFactSetAction
             self.useFigmaAction = useFigmaAction
             self.useGenericHTTPAction = useGenericHTTPAction
             self.useGithubAction = useGithubAction
             self.useGmailAction = useGmailAction
+            self.useGongAction = useGongAction
             self.useGoogleAnalyticsAction = useGoogleAnalyticsAction
             self.useGoogleCalendarAction = useGoogleCalendarAction
             self.useGoogleChatAction = useGoogleChatAction
@@ -9808,18 +11149,25 @@ extension QuickSight {
             self.useGoogleMeetAction = useGoogleMeetAction
             self.useGoogleSheetsAction = useGoogleSheetsAction
             self.useGoogleSlidesAction = useGoogleSlidesAction
+            self.useHarveyLegalAIAction = useHarveyLegalAIAction
             self.useHGInsightsAction = useHGInsightsAction
             self.useHubspotAction = useHubspotAction
             self.useHuggingFaceAction = useHuggingFaceAction
             self.useIDCKnowledgeBase = useIDCKnowledgeBase
+            self.useInformaticaCatalogDiscoveryAction = useInformaticaCatalogDiscoveryAction
+            self.useInformaticaDataExplorerAction = useInformaticaDataExplorerAction
             self.useIntercomAction = useIntercomAction
             self.useJiraAction = useJiraAction
+            self.useLegoraAction = useLegoraAction
             self.useLinearAction = useLinearAction
+            self.useLocalMCPAction = useLocalMCPAction
             self.useMCPAction = useMCPAction
+            self.useMetaAdsAction = useMetaAdsAction
             self.useMondayAction = useMondayAction
             self.useMoodysAction = useMoodysAction
             self.useMSExchangeAction = useMSExchangeAction
             self.useMSTeamsAction = useMSTeamsAction
+            self.useNetDocumentsAction = useNetDocumentsAction
             self.useNewRelicAction = useNewRelicAction
             self.useNotionAction = useNotionAction
             self.useOneDriveAction = useOneDriveAction
@@ -9846,10 +11194,14 @@ extension QuickSight {
             self.useSharePointKnowledgeBase = useSharePointKnowledgeBase
             self.useShopifyAction = useShopifyAction
             self.useSlackAction = useSlackAction
+            self.useSmartApprovals = useSmartApprovals
             self.useSmartsheetAction = useSmartsheetAction
             self.useSnowFlakeAction = useSnowFlakeAction
+            self.useTableauAction = useTableauAction
             self.useTextractAction = useTextractAction
+            self.useVeriskAction = useVeriskAction
             self.useVisierAgentAction = useVisierAgentAction
+            self.useVoiceMode = useVoiceMode
             self.useWebCrawlerKnowledgeBase = useWebCrawlerKnowledgeBase
             self.useWhatsAppAction = useWhatsAppAction
             self.useWordAddInExtension = useWordAddInExtension
@@ -9857,6 +11209,7 @@ extension QuickSight {
             self.useZendeskAction = useZendeskAction
             self.useZoomAction = useZoomAction
             self.useZoomInfoAction = useZoomInfoAction
+            self.veriskAction = veriskAction
             self.viewAccountSPICECapacity = viewAccountSPICECapacity
             self.visierAgentAction = visierAgentAction
             self.webCrawlerKnowledgeBase = webCrawlerKnowledgeBase
@@ -9869,49 +11222,67 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case accessAppsNativeDataStore = "AccessAppsNativeDataStore"
+            case acpAgents = "ACPAgents"
             case action = "Action"
             case addOrRunAnomalyDetectionForAnalyses = "AddOrRunAnomalyDetectionForAnalyses"
             case adobeAction = "AdobeAction"
+            case adobeAnalyticsDataSource = "AdobeAnalyticsDataSource"
             case airtableAction = "AirtableAction"
             case amazonBedrockARSAction = "AmazonBedrockARSAction"
             case amazonBedrockFSAction = "AmazonBedrockFSAction"
             case amazonBedrockKRSAction = "AmazonBedrockKRSAction"
+            case amazonSellingPartnerAction = "AmazonSellingPartnerAction"
             case amazonSThreeAction = "AmazonSThreeAction"
+            case amplitudeAction = "AmplitudeAction"
             case analysis = "Analysis"
             case approveFlowShareRequests = "ApproveFlowShareRequests"
             case apps = "Apps"
             case asanaAction = "AsanaAction"
+            case athenaDataSource = "AthenaDataSource"
+            case auroraDataSource = "AuroraDataSource"
             case automate = "Automate"
+            case awsEventsCentralAction = "AWSEventsCentralAction"
             case bambooHRAction = "BambooHRAction"
             case bedrockManagedKnowledgeBase = "BedrockManagedKnowledgeBase"
             case beeAction = "BeeAction"
             case boxAgentAction = "BoxAgentAction"
             case boxKnowledgeBase = "BoxKnowledgeBase"
+            case briefing = "Briefing"
+            case browserAutomation = "BrowserAutomation"
             case buildCalculatedFieldWithQ = "BuildCalculatedFieldWithQ"
             case canvaAgentAction = "CanvaAgentAction"
             case chatAgent = "ChatAgent"
+            case chatNotifications = "ChatNotifications"
             case ciscoWebexMeetingsAction = "CiscoWebexMeetingsAction"
             case ciscoWebexVidcastAction = "CiscoWebexVidcastAction"
+            case clioAction = "ClioAction"
+            case codeExecution = "CodeExecution"
             case comprehendAction = "ComprehendAction"
             case comprehendMedicalAction = "ComprehendMedicalAction"
             case confluenceAction = "ConfluenceAction"
             case confluenceKnowledgeBase = "ConfluenceKnowledgeBase"
+            case createAdobeAnalyticsDataSource = "CreateAdobeAnalyticsDataSource"
             case createAndUpdateAdobeAction = "CreateAndUpdateAdobeAction"
             case createAndUpdateAirtableAction = "CreateAndUpdateAirtableAction"
             case createAndUpdateAmazonBedrockARSAction = "CreateAndUpdateAmazonBedrockARSAction"
             case createAndUpdateAmazonBedrockFSAction = "CreateAndUpdateAmazonBedrockFSAction"
             case createAndUpdateAmazonBedrockKRSAction = "CreateAndUpdateAmazonBedrockKRSAction"
+            case createAndUpdateAmazonSellingPartnerAction = "CreateAndUpdateAmazonSellingPartnerAction"
             case createAndUpdateAmazonSThreeAction = "CreateAndUpdateAmazonSThreeAction"
+            case createAndUpdateAmplitudeAction = "CreateAndUpdateAmplitudeAction"
             case createAndUpdateApps = "CreateAndUpdateApps"
             case createAndUpdateAsanaAction = "CreateAndUpdateAsanaAction"
+            case createAndUpdateAWSEventsCentralAction = "CreateAndUpdateAWSEventsCentralAction"
             case createAndUpdateBambooHRAction = "CreateAndUpdateBambooHRAction"
             case createAndUpdateBedrockManagedKnowledgeBase = "CreateAndUpdateBedrockManagedKnowledgeBase"
             case createAndUpdateBeeAction = "CreateAndUpdateBeeAction"
             case createAndUpdateBoxAgentAction = "CreateAndUpdateBoxAgentAction"
             case createAndUpdateBoxKnowledgeBase = "CreateAndUpdateBoxKnowledgeBase"
+            case createAndUpdateBrandKit = "CreateAndUpdateBrandKit"
             case createAndUpdateCanvaAgentAction = "CreateAndUpdateCanvaAgentAction"
             case createAndUpdateCiscoWebexMeetingsAction = "CreateAndUpdateCiscoWebexMeetingsAction"
             case createAndUpdateCiscoWebexVidcastAction = "CreateAndUpdateCiscoWebexVidcastAction"
+            case createAndUpdateClioAction = "CreateAndUpdateClioAction"
             case createAndUpdateComprehendAction = "CreateAndUpdateComprehendAction"
             case createAndUpdateComprehendMedicalAction = "CreateAndUpdateComprehendMedicalAction"
             case createAndUpdateConfluenceAction = "CreateAndUpdateConfluenceAction"
@@ -9919,13 +11290,16 @@ extension QuickSight {
             case createAndUpdateDashboardEmailReports = "CreateAndUpdateDashboardEmailReports"
             case createAndUpdateDatasets = "CreateAndUpdateDatasets"
             case createAndUpdateDataSources = "CreateAndUpdateDataSources"
+            case createAndUpdateDocusignAction = "CreateAndUpdateDocusignAction"
             case createAndUpdateDropboxAction = "CreateAndUpdateDropboxAction"
             case createAndUpdateDunAndBradstreetAction = "CreateAndUpdateDunAndBradstreetAction"
+            case createAndUpdateEpiqAIAction = "CreateAndUpdateEpiqAIAction"
             case createAndUpdateFactSetAction = "CreateAndUpdateFactSetAction"
             case createAndUpdateFigmaAction = "CreateAndUpdateFigmaAction"
             case createAndUpdateGenericHTTPAction = "CreateAndUpdateGenericHTTPAction"
             case createAndUpdateGithubAction = "CreateAndUpdateGithubAction"
             case createAndUpdateGmailAction = "CreateAndUpdateGmailAction"
+            case createAndUpdateGongAction = "CreateAndUpdateGongAction"
             case createAndUpdateGoogleAnalyticsAction = "CreateAndUpdateGoogleAnalyticsAction"
             case createAndUpdateGoogleCalendarAction = "CreateAndUpdateGoogleCalendarAction"
             case createAndUpdateGoogleChatAction = "CreateAndUpdateGoogleChatAction"
@@ -9935,19 +11309,26 @@ extension QuickSight {
             case createAndUpdateGoogleMeetAction = "CreateAndUpdateGoogleMeetAction"
             case createAndUpdateGoogleSheetsAction = "CreateAndUpdateGoogleSheetsAction"
             case createAndUpdateGoogleSlidesAction = "CreateAndUpdateGoogleSlidesAction"
+            case createAndUpdateHarveyLegalAIAction = "CreateAndUpdateHarveyLegalAIAction"
             case createAndUpdateHGInsightsAction = "CreateAndUpdateHGInsightsAction"
             case createAndUpdateHubspotAction = "CreateAndUpdateHubspotAction"
             case createAndUpdateHuggingFaceAction = "CreateAndUpdateHuggingFaceAction"
             case createAndUpdateIDCKnowledgeBase = "CreateAndUpdateIDCKnowledgeBase"
+            case createAndUpdateInformaticaCatalogDiscoveryAction = "CreateAndUpdateInformaticaCatalogDiscoveryAction"
+            case createAndUpdateInformaticaDataExplorerAction = "CreateAndUpdateInformaticaDataExplorerAction"
             case createAndUpdateIntercomAction = "CreateAndUpdateIntercomAction"
             case createAndUpdateJiraAction = "CreateAndUpdateJiraAction"
             case createAndUpdateKnowledgeBases = "CreateAndUpdateKnowledgeBases"
+            case createAndUpdateLegoraAction = "CreateAndUpdateLegoraAction"
             case createAndUpdateLinearAction = "CreateAndUpdateLinearAction"
+            case createAndUpdateLocalMCPAction = "CreateAndUpdateLocalMCPAction"
             case createAndUpdateMCPAction = "CreateAndUpdateMCPAction"
+            case createAndUpdateMetaAdsAction = "CreateAndUpdateMetaAdsAction"
             case createAndUpdateMondayAction = "CreateAndUpdateMondayAction"
             case createAndUpdateMoodysAction = "CreateAndUpdateMoodysAction"
             case createAndUpdateMSExchangeAction = "CreateAndUpdateMSExchangeAction"
             case createAndUpdateMSTeamsAction = "CreateAndUpdateMSTeamsAction"
+            case createAndUpdateNetDocumentsAction = "CreateAndUpdateNetDocumentsAction"
             case createAndUpdateNewRelicAction = "CreateAndUpdateNewRelicAction"
             case createAndUpdateNotionAction = "CreateAndUpdateNotionAction"
             case createAndUpdateOneDriveAction = "CreateAndUpdateOneDriveAction"
@@ -9974,9 +11355,11 @@ extension QuickSight {
             case createAndUpdateSlackAction = "CreateAndUpdateSlackAction"
             case createAndUpdateSmartsheetAction = "CreateAndUpdateSmartsheetAction"
             case createAndUpdateSnowFlakeAction = "CreateAndUpdateSnowFlakeAction"
+            case createAndUpdateTableauAction = "CreateAndUpdateTableauAction"
             case createAndUpdateTextractAction = "CreateAndUpdateTextractAction"
             case createAndUpdateThemes = "CreateAndUpdateThemes"
             case createAndUpdateThresholdAlerts = "CreateAndUpdateThresholdAlerts"
+            case createAndUpdateVeriskAction = "CreateAndUpdateVeriskAction"
             case createAndUpdateVisierAgentAction = "CreateAndUpdateVisierAgentAction"
             case createAndUpdateWebCrawlerKnowledgeBase = "CreateAndUpdateWebCrawlerKnowledgeBase"
             case createAndUpdateWhatsAppAction = "CreateAndUpdateWhatsAppAction"
@@ -9984,15 +11367,69 @@ extension QuickSight {
             case createAndUpdateZendeskAction = "CreateAndUpdateZendeskAction"
             case createAndUpdateZoomAction = "CreateAndUpdateZoomAction"
             case createAndUpdateZoomInfoAction = "CreateAndUpdateZoomInfoAction"
+            case createAthenaDataSource = "CreateAthenaDataSource"
+            case createAuroraDataSource = "CreateAuroraDataSource"
             case createChatAgents = "CreateChatAgents"
             case createDashboardExecutiveSummaryWithQ = "CreateDashboardExecutiveSummaryWithQ"
+            case createDatabricksDataSource = "CreateDatabricksDataSource"
+            case createDb2DataSource = "CreateDb2DataSource"
+            case createDenodoDataSource = "CreateDenodoDataSource"
+            case createDocumentDbDataSource = "CreateDocumentDbDataSource"
+            case createDremioDataSource = "CreateDremioDataSource"
+            case createDynamoDbDataSource = "CreateDynamoDbDataSource"
+            case createExasolDataSource = "CreateExasolDataSource"
+            case createFileDataSource = "CreateFileDataSource"
+            case createGitHubDataSource = "CreateGitHubDataSource"
+            case createGoogleAnalyticsDataSource = "CreateGoogleAnalyticsDataSource"
+            case createGoogleBigQueryDataSource = "CreateGoogleBigQueryDataSource"
+            case createGoogleSheetsDataSource = "CreateGoogleSheetsDataSource"
+            case createImpalaDataSource = "CreateImpalaDataSource"
+            case createJiraDataSource = "CreateJiraDataSource"
+            case createMariaDbDataSource = "CreateMariaDbDataSource"
+            case createMongoAtlasDataSource = "CreateMongoAtlasDataSource"
+            case createMongoDbDataSource = "CreateMongoDbDataSource"
+            case createMySqlDataSource = "CreateMySqlDataSource"
+            case createOpenSearchDataSource = "CreateOpenSearchDataSource"
+            case createOracleDataSource = "CreateOracleDataSource"
+            case createPayPalDataSource = "CreatePayPalDataSource"
+            case createPostgreSqlDataSource = "CreatePostgreSqlDataSource"
+            case createPrestoDataSource = "CreatePrestoDataSource"
+            case createRadiantDataSource = "CreateRadiantDataSource"
+            case createRdsDataSource = "CreateRdsDataSource"
+            case createRedshiftAutoDiscoveredDataSource = "CreateRedshiftAutoDiscoveredDataSource"
+            case createRedshiftManualDataSource = "CreateRedshiftManualDataSource"
+            case createS3AnalyticsDataSource = "CreateS3AnalyticsDataSource"
+            case createS3DataSource = "CreateS3DataSource"
+            case createS3TablesDataSource = "CreateS3TablesDataSource"
+            case createSalesforceDataSource = "CreateSalesforceDataSource"
+            case createSapHanaDataSource = "CreateSapHanaDataSource"
+            case createServiceNowDataSource = "CreateServiceNowDataSource"
             case createSharedFolders = "CreateSharedFolders"
+            case createSnowflakeDataSource = "CreateSnowflakeDataSource"
             case createSpaces = "CreateSpaces"
+            case createSparkDataSource = "CreateSparkDataSource"
             case createSPICEDataset = "CreateSPICEDataset"
+            case createSqlServerDataSource = "CreateSqlServerDataSource"
+            case createSquareDataSource = "CreateSquareDataSource"
+            case createStarburstDataSource = "CreateStarburstDataSource"
+            case createTeradataDataSource = "CreateTeradataDataSource"
+            case createTimestreamDataSource = "CreateTimestreamDataSource"
+            case createTrinoDataSource = "CreateTrinoDataSource"
+            case createTwitterDataSource = "CreateTwitterDataSource"
             case dashboard = "Dashboard"
+            case databricksDataSource = "DatabricksDataSource"
+            case db2DataSource = "Db2DataSource"
+            case denodoDataSource = "DenodoDataSource"
+            case documentDbDataSource = "DocumentDbDataSource"
+            case docusignAction = "DocusignAction"
+            case dremioDataSource = "DremioDataSource"
             case dropboxAction = "DropboxAction"
             case dunAndBradstreetAction = "DunAndBradstreetAction"
+            case dynamoDbDataSource = "DynamoDbDataSource"
             case editVisualWithQ = "EditVisualWithQ"
+            case engramBuilder = "EngramBuilder"
+            case epiqAIAction = "EpiqAIAction"
+            case exasolDataSource = "ExasolDataSource"
             case exportToCsv = "ExportToCsv"
             case exportToCsvInScheduledReports = "ExportToCsvInScheduledReports"
             case exportToExcel = "ExportToExcel"
@@ -10002,12 +11439,17 @@ extension QuickSight {
             case `extension` = "Extension"
             case factSetAction = "FactSetAction"
             case figmaAction = "FigmaAction"
+            case fileDataSource = "FileDataSource"
             case flow = "Flow"
             case generateAnalyses = "GenerateAnalyses"
             case genericHTTPAction = "GenericHTTPAction"
             case githubAction = "GithubAction"
+            case gitHubDataSource = "GitHubDataSource"
             case gmailAction = "GmailAction"
+            case gongAction = "GongAction"
             case googleAnalyticsAction = "GoogleAnalyticsAction"
+            case googleAnalyticsDataSource = "GoogleAnalyticsDataSource"
+            case googleBigQueryDataSource = "GoogleBigQueryDataSource"
             case googleCalendarAction = "GoogleCalendarAction"
             case googleChatAction = "GoogleChatAction"
             case googleDocsAction = "GoogleDocsAction"
@@ -10015,46 +11457,80 @@ extension QuickSight {
             case googleDriveKnowledgeBase = "GoogleDriveKnowledgeBase"
             case googleMeetAction = "GoogleMeetAction"
             case googleSheetsAction = "GoogleSheetsAction"
+            case googleSheetsDataSource = "GoogleSheetsDataSource"
             case googleSlidesAction = "GoogleSlidesAction"
+            case harveyLegalAIAction = "HarveyLegalAIAction"
             case hgInsightsAction = "HGInsightsAction"
             case hubspotAction = "HubspotAction"
             case huggingFaceAction = "HuggingFaceAction"
             case idcKnowledgeBase = "IDCKnowledgeBase"
+            case imageGeneration = "ImageGeneration"
+            case impalaDataSource = "ImpalaDataSource"
             case inboundEmailTrigger = "InboundEmailTrigger"
             case includeContentInScheduledReportsEmail = "IncludeContentInScheduledReportsEmail"
+            case informaticaCatalogDiscoveryAction = "InformaticaCatalogDiscoveryAction"
+            case informaticaDataExplorerAction = "InformaticaDataExplorerAction"
             case intercomAction = "IntercomAction"
             case invokeAppsAIInference = "InvokeAppsAIInference"
             case jiraAction = "JiraAction"
+            case jiraDataSource = "JiraDataSource"
             case knowledgeBase = "KnowledgeBase"
+            case knowledgeMemory = "KnowledgeMemory"
+            case legoraAction = "LegoraAction"
             case linearAction = "LinearAction"
+            case localMCPAction = "LocalMCPAction"
             case manageSharedFolders = "ManageSharedFolders"
+            case manageTriggers = "ManageTriggers"
+            case mariaDbDataSource = "MariaDbDataSource"
             case mcpAction = "MCPAction"
+            case metaAdsAction = "MetaAdsAction"
             case mondayAction = "MondayAction"
+            case mongoAtlasDataSource = "MongoAtlasDataSource"
+            case mongoDbDataSource = "MongoDbDataSource"
             case moodysAction = "MoodysAction"
             case msExchangeAction = "MSExchangeAction"
             case msTeamsAction = "MSTeamsAction"
+            case mySqlDataSource = "MySqlDataSource"
+            case netDocumentsAction = "NetDocumentsAction"
             case newRelicAction = "NewRelicAction"
             case notionAction = "NotionAction"
             case oneDriveAction = "OneDriveAction"
             case oneDriveKnowledgeBase = "OneDriveKnowledgeBase"
             case oneNoteAction = "OneNoteAction"
             case openAPIAction = "OpenAPIAction"
+            case openSearchDataSource = "OpenSearchDataSource"
+            case oracleDataSource = "OracleDataSource"
             case pagerDutyAction = "PagerDutyAction"
             case pagerDutyAgentAction = "PagerDutyAgentAction"
+            case payPalDataSource = "PayPalDataSource"
             case performFlowUiTask = "PerformFlowUiTask"
+            case plugin = "Plugin"
+            case postgreSqlDataSource = "PostgreSqlDataSource"
+            case prestoDataSource = "PrestoDataSource"
             case printReports = "PrintReports"
             case publishWithoutApproval = "PublishWithoutApproval"
             case qBusinessKnowledgeBase = "QBusinessKnowledgeBase"
             case quickBooksAction = "QuickBooksAction"
+            case quickDesktop = "QuickDesktop"
             case quickEventTrigger = "QuickEventTrigger"
+            case radiantDataSource = "RadiantDataSource"
+            case rdsDataSource = "RdsDataSource"
+            case redshiftAutoDiscoveredDataSource = "RedshiftAutoDiscoveredDataSource"
+            case redshiftManualDataSource = "RedshiftManualDataSource"
+            case remoteManagedBrowserAutomation = "RemoteManagedBrowserAutomation"
             case renameSharedFolders = "RenameSharedFolders"
             case research = "Research"
+            case s3AnalyticsDataSource = "S3AnalyticsDataSource"
+            case s3DataSource = "S3DataSource"
             case s3KnowledgeBase = "S3KnowledgeBase"
+            case s3TablesDataSource = "S3TablesDataSource"
             case salesforceAction = "SalesforceAction"
+            case salesforceDataSource = "SalesforceDataSource"
             case sandPGlobalEnergyAction = "SandPGlobalEnergyAction"
             case sandPGMIAction = "SandPGMIAction"
             case sapBillOfMaterialAction = "SAPBillOfMaterialAction"
             case sapBusinessPartnerAction = "SAPBusinessPartnerAction"
+            case sapHanaDataSource = "SapHanaDataSource"
             case sapMaterialStockAction = "SAPMaterialStockAction"
             case sapPhysicalInventoryAction = "SAPPhysicalInventoryAction"
             case sapProductMasterDataAction = "SAPProductMasterDataAction"
@@ -10062,15 +11538,25 @@ extension QuickSight {
             case scheduleTrigger = "ScheduleTrigger"
             case selfUpgradeUserRole = "SelfUpgradeUserRole"
             case serviceNowAction = "ServiceNowAction"
+            case serviceNowDataSource = "ServiceNowDataSource"
+            case setChatAgentDefaultInstall = "SetChatAgentDefaultInstall"
+            case setSkillDefaultInstall = "SetSkillDefaultInstall"
+            case setSkillDefaultInstallForNamespace = "SetSkillDefaultInstallForNamespace"
             case shareAdobeAction = "ShareAdobeAction"
+            case shareAdobeAnalyticsDataSource = "ShareAdobeAnalyticsDataSource"
             case shareAirtableAction = "ShareAirtableAction"
             case shareAmazonBedrockARSAction = "ShareAmazonBedrockARSAction"
             case shareAmazonBedrockFSAction = "ShareAmazonBedrockFSAction"
             case shareAmazonBedrockKRSAction = "ShareAmazonBedrockKRSAction"
+            case shareAmazonSellingPartnerAction = "ShareAmazonSellingPartnerAction"
             case shareAmazonSThreeAction = "ShareAmazonSThreeAction"
+            case shareAmplitudeAction = "ShareAmplitudeAction"
             case shareAnalyses = "ShareAnalyses"
             case shareApps = "ShareApps"
             case shareAsanaAction = "ShareAsanaAction"
+            case shareAthenaDataSource = "ShareAthenaDataSource"
+            case shareAuroraDataSource = "ShareAuroraDataSource"
+            case shareAWSEventsCentralAction = "ShareAWSEventsCentralAction"
             case shareBambooHRAction = "ShareBambooHRAction"
             case shareBedrockManagedKnowledgeBase = "ShareBedrockManagedKnowledgeBase"
             case shareBeeAction = "ShareBeeAction"
@@ -10080,21 +11566,38 @@ extension QuickSight {
             case shareChatAgents = "ShareChatAgents"
             case shareCiscoWebexMeetingsAction = "ShareCiscoWebexMeetingsAction"
             case shareCiscoWebexVidcastAction = "ShareCiscoWebexVidcastAction"
+            case shareClioAction = "ShareClioAction"
             case shareComprehendAction = "ShareComprehendAction"
             case shareComprehendMedicalAction = "ShareComprehendMedicalAction"
             case shareConfluenceAction = "ShareConfluenceAction"
             case shareConfluenceKnowledgeBase = "ShareConfluenceKnowledgeBase"
             case shareDashboards = "ShareDashboards"
+            case shareDatabricksDataSource = "ShareDatabricksDataSource"
             case shareDatasets = "ShareDatasets"
             case shareDataSources = "ShareDataSources"
+            case shareDb2DataSource = "ShareDb2DataSource"
+            case shareDenodoDataSource = "ShareDenodoDataSource"
+            case shareDocumentDbDataSource = "ShareDocumentDbDataSource"
+            case shareDocusignAction = "ShareDocusignAction"
+            case shareDremioDataSource = "ShareDremioDataSource"
             case shareDropboxAction = "ShareDropboxAction"
             case shareDunAndBradstreetAction = "ShareDunAndBradstreetAction"
+            case shareDynamoDbDataSource = "ShareDynamoDbDataSource"
+            case shareEpiqAIAction = "ShareEpiqAIAction"
+            case shareExasolDataSource = "ShareExasolDataSource"
             case shareFactSetAction = "ShareFactSetAction"
             case shareFigmaAction = "ShareFigmaAction"
+            case shareFileDataSource = "ShareFileDataSource"
+            case shareFlows = "ShareFlows"
+            case shareFlowsWithNamespace = "ShareFlowsWithNamespace"
             case shareGenericHTTPAction = "ShareGenericHTTPAction"
             case shareGithubAction = "ShareGithubAction"
+            case shareGitHubDataSource = "ShareGitHubDataSource"
             case shareGmailAction = "ShareGmailAction"
+            case shareGongAction = "ShareGongAction"
             case shareGoogleAnalyticsAction = "ShareGoogleAnalyticsAction"
+            case shareGoogleAnalyticsDataSource = "ShareGoogleAnalyticsDataSource"
+            case shareGoogleBigQueryDataSource = "ShareGoogleBigQueryDataSource"
             case shareGoogleCalendarAction = "ShareGoogleCalendarAction"
             case shareGoogleChatAction = "ShareGoogleChatAction"
             case shareGoogleDocsAction = "ShareGoogleDocsAction"
@@ -10102,50 +11605,92 @@ extension QuickSight {
             case shareGoogleDriveKnowledgeBase = "ShareGoogleDriveKnowledgeBase"
             case shareGoogleMeetAction = "ShareGoogleMeetAction"
             case shareGoogleSheetsAction = "ShareGoogleSheetsAction"
+            case shareGoogleSheetsDataSource = "ShareGoogleSheetsDataSource"
             case shareGoogleSlidesAction = "ShareGoogleSlidesAction"
+            case shareHarveyLegalAIAction = "ShareHarveyLegalAIAction"
             case shareHGInsightsAction = "ShareHGInsightsAction"
             case shareHubspotAction = "ShareHubspotAction"
             case shareHuggingFaceAction = "ShareHuggingFaceAction"
             case shareIDCKnowledgeBase = "ShareIDCKnowledgeBase"
+            case shareImpalaDataSource = "ShareImpalaDataSource"
+            case shareInformaticaCatalogDiscoveryAction = "ShareInformaticaCatalogDiscoveryAction"
+            case shareInformaticaDataExplorerAction = "ShareInformaticaDataExplorerAction"
             case shareIntercomAction = "ShareIntercomAction"
             case shareJiraAction = "ShareJiraAction"
+            case shareJiraDataSource = "ShareJiraDataSource"
             case shareKnowledgeBases = "ShareKnowledgeBases"
+            case shareLegoraAction = "ShareLegoraAction"
             case shareLinearAction = "ShareLinearAction"
+            case shareMariaDbDataSource = "ShareMariaDbDataSource"
             case shareMCPAction = "ShareMCPAction"
+            case shareMetaAdsAction = "ShareMetaAdsAction"
             case shareMondayAction = "ShareMondayAction"
+            case shareMongoAtlasDataSource = "ShareMongoAtlasDataSource"
+            case shareMongoDbDataSource = "ShareMongoDbDataSource"
             case shareMoodysAction = "ShareMoodysAction"
             case shareMSExchangeAction = "ShareMSExchangeAction"
             case shareMSTeamsAction = "ShareMSTeamsAction"
+            case shareMySqlDataSource = "ShareMySqlDataSource"
+            case shareNetDocumentsAction = "ShareNetDocumentsAction"
             case shareNewRelicAction = "ShareNewRelicAction"
             case shareNotionAction = "ShareNotionAction"
             case shareOneDriveAction = "ShareOneDriveAction"
             case shareOneDriveKnowledgeBase = "ShareOneDriveKnowledgeBase"
             case shareOneNoteAction = "ShareOneNoteAction"
             case shareOpenAPIAction = "ShareOpenAPIAction"
+            case shareOpenSearchDataSource = "ShareOpenSearchDataSource"
+            case shareOracleDataSource = "ShareOracleDataSource"
             case sharePagerDutyAction = "SharePagerDutyAction"
             case sharePagerDutyAgentAction = "SharePagerDutyAgentAction"
+            case sharePayPalDataSource = "SharePayPalDataSource"
+            case sharePlugin = "SharePlugin"
             case sharePointAction = "SharePointAction"
             case sharePointKnowledgeBase = "SharePointKnowledgeBase"
+            case sharePostgreSqlDataSource = "SharePostgreSqlDataSource"
+            case sharePrestoDataSource = "SharePrestoDataSource"
             case shareQBusinessKnowledgeBase = "ShareQBusinessKnowledgeBase"
             case shareQuickBooksAction = "ShareQuickBooksAction"
+            case shareRadiantDataSource = "ShareRadiantDataSource"
+            case shareRdsDataSource = "ShareRdsDataSource"
+            case shareRedshiftAutoDiscoveredDataSource = "ShareRedshiftAutoDiscoveredDataSource"
+            case shareRedshiftManualDataSource = "ShareRedshiftManualDataSource"
+            case shareS3AnalyticsDataSource = "ShareS3AnalyticsDataSource"
+            case shareS3DataSource = "ShareS3DataSource"
             case shareS3KnowledgeBase = "ShareS3KnowledgeBase"
+            case shareS3TablesDataSource = "ShareS3TablesDataSource"
             case shareSalesforceAction = "ShareSalesforceAction"
+            case shareSalesforceDataSource = "ShareSalesforceDataSource"
             case shareSandPGlobalEnergyAction = "ShareSandPGlobalEnergyAction"
             case shareSandPGMIAction = "ShareSandPGMIAction"
             case shareSAPBillOfMaterialAction = "ShareSAPBillOfMaterialAction"
             case shareSAPBusinessPartnerAction = "ShareSAPBusinessPartnerAction"
+            case shareSapHanaDataSource = "ShareSapHanaDataSource"
             case shareSAPMaterialStockAction = "ShareSAPMaterialStockAction"
             case shareSAPPhysicalInventoryAction = "ShareSAPPhysicalInventoryAction"
             case shareSAPProductMasterDataAction = "ShareSAPProductMasterDataAction"
             case shareServiceNowAction = "ShareServiceNowAction"
+            case shareServiceNowDataSource = "ShareServiceNowDataSource"
             case shareSharePointAction = "ShareSharePointAction"
             case shareSharePointKnowledgeBase = "ShareSharePointKnowledgeBase"
             case shareShopifyAction = "ShareShopifyAction"
+            case shareSkill = "ShareSkill"
+            case shareSkillWithNamespace = "ShareSkillWithNamespace"
             case shareSlackAction = "ShareSlackAction"
             case shareSmartsheetAction = "ShareSmartsheetAction"
             case shareSnowFlakeAction = "ShareSnowFlakeAction"
+            case shareSnowflakeDataSource = "ShareSnowflakeDataSource"
             case shareSpaces = "ShareSpaces"
+            case shareSparkDataSource = "ShareSparkDataSource"
+            case shareSqlServerDataSource = "ShareSqlServerDataSource"
+            case shareSquareDataSource = "ShareSquareDataSource"
+            case shareStarburstDataSource = "ShareStarburstDataSource"
+            case shareTableauAction = "ShareTableauAction"
+            case shareTeradataDataSource = "ShareTeradataDataSource"
             case shareTextractAction = "ShareTextractAction"
+            case shareTimestreamDataSource = "ShareTimestreamDataSource"
+            case shareTrinoDataSource = "ShareTrinoDataSource"
+            case shareTwitterDataSource = "ShareTwitterDataSource"
+            case shareVeriskAction = "ShareVeriskAction"
             case shareVisierAgentAction = "ShareVisierAgentAction"
             case shareWebCrawlerKnowledgeBase = "ShareWebCrawlerKnowledgeBase"
             case shareWhatsAppAction = "ShareWhatsAppAction"
@@ -10154,23 +11699,83 @@ extension QuickSight {
             case shareZoomAction = "ShareZoomAction"
             case shareZoomInfoAction = "ShareZoomInfoAction"
             case shopifyAction = "ShopifyAction"
+            case skill = "Skill"
             case slackAction = "SlackAction"
             case smartsheetAction = "SmartsheetAction"
             case snowFlakeAction = "SnowFlakeAction"
+            case snowflakeDataSource = "SnowflakeDataSource"
             case space = "Space"
+            case sparkDataSource = "SparkDataSource"
+            case sqlServerDataSource = "SqlServerDataSource"
+            case squareDataSource = "SquareDataSource"
+            case starburstDataSource = "StarburstDataSource"
             case story = "Story"
             case subscribeDashboardEmailReports = "SubscribeDashboardEmailReports"
+            case tableauAction = "TableauAction"
+            case taskManagement = "TaskManagement"
+            case teradataDataSource = "TeradataDataSource"
             case textractAction = "TextractAction"
+            case timestreamDataSource = "TimestreamDataSource"
             case topic = "Topic"
             case trigger = "Trigger"
+            case trinoDataSource = "TrinoDataSource"
+            case twitterDataSource = "TwitterDataSource"
+            case updateAdobeAnalyticsDataSource = "UpdateAdobeAnalyticsDataSource"
+            case updateAthenaDataSource = "UpdateAthenaDataSource"
+            case updateAuroraDataSource = "UpdateAuroraDataSource"
+            case updateDatabricksDataSource = "UpdateDatabricksDataSource"
+            case updateDb2DataSource = "UpdateDb2DataSource"
+            case updateDenodoDataSource = "UpdateDenodoDataSource"
+            case updateDocumentDbDataSource = "UpdateDocumentDbDataSource"
+            case updateDremioDataSource = "UpdateDremioDataSource"
+            case updateDynamoDbDataSource = "UpdateDynamoDbDataSource"
+            case updateExasolDataSource = "UpdateExasolDataSource"
+            case updateFileDataSource = "UpdateFileDataSource"
+            case updateGitHubDataSource = "UpdateGitHubDataSource"
+            case updateGoogleAnalyticsDataSource = "UpdateGoogleAnalyticsDataSource"
+            case updateGoogleBigQueryDataSource = "UpdateGoogleBigQueryDataSource"
+            case updateGoogleSheetsDataSource = "UpdateGoogleSheetsDataSource"
+            case updateImpalaDataSource = "UpdateImpalaDataSource"
+            case updateJiraDataSource = "UpdateJiraDataSource"
+            case updateMariaDbDataSource = "UpdateMariaDbDataSource"
+            case updateMongoAtlasDataSource = "UpdateMongoAtlasDataSource"
+            case updateMongoDbDataSource = "UpdateMongoDbDataSource"
+            case updateMySqlDataSource = "UpdateMySqlDataSource"
+            case updateOpenSearchDataSource = "UpdateOpenSearchDataSource"
+            case updateOracleDataSource = "UpdateOracleDataSource"
+            case updatePayPalDataSource = "UpdatePayPalDataSource"
+            case updatePostgreSqlDataSource = "UpdatePostgreSqlDataSource"
+            case updatePrestoDataSource = "UpdatePrestoDataSource"
+            case updateRadiantDataSource = "UpdateRadiantDataSource"
+            case updateRdsDataSource = "UpdateRdsDataSource"
+            case updateRedshiftAutoDiscoveredDataSource = "UpdateRedshiftAutoDiscoveredDataSource"
+            case updateRedshiftManualDataSource = "UpdateRedshiftManualDataSource"
+            case updateS3AnalyticsDataSource = "UpdateS3AnalyticsDataSource"
+            case updateS3DataSource = "UpdateS3DataSource"
+            case updateS3TablesDataSource = "UpdateS3TablesDataSource"
+            case updateSalesforceDataSource = "UpdateSalesforceDataSource"
+            case updateSapHanaDataSource = "UpdateSapHanaDataSource"
+            case updateServiceNowDataSource = "UpdateServiceNowDataSource"
+            case updateSnowflakeDataSource = "UpdateSnowflakeDataSource"
+            case updateSparkDataSource = "UpdateSparkDataSource"
+            case updateSqlServerDataSource = "UpdateSqlServerDataSource"
+            case updateSquareDataSource = "UpdateSquareDataSource"
+            case updateStarburstDataSource = "UpdateStarburstDataSource"
+            case updateTeradataDataSource = "UpdateTeradataDataSource"
+            case updateTimestreamDataSource = "UpdateTimestreamDataSource"
+            case updateTrinoDataSource = "UpdateTrinoDataSource"
+            case updateTwitterDataSource = "UpdateTwitterDataSource"
             case useAdobeAction = "UseAdobeAction"
             case useAgentWebSearch = "UseAgentWebSearch"
             case useAirtableAction = "UseAirtableAction"
             case useAmazonBedrockARSAction = "UseAmazonBedrockARSAction"
             case useAmazonBedrockFSAction = "UseAmazonBedrockFSAction"
             case useAmazonBedrockKRSAction = "UseAmazonBedrockKRSAction"
+            case useAmazonSellingPartnerAction = "UseAmazonSellingPartnerAction"
             case useAmazonSThreeAction = "UseAmazonSThreeAction"
+            case useAmplitudeAction = "UseAmplitudeAction"
             case useAsanaAction = "UseAsanaAction"
+            case useAWSEventsCentralAction = "UseAWSEventsCentralAction"
             case useBambooHRAction = "UseBambooHRAction"
             case useBedrockManagedKnowledgeBase = "UseBedrockManagedKnowledgeBase"
             case useBedrockModels = "UseBedrockModels"
@@ -10181,18 +11786,22 @@ extension QuickSight {
             case useCanvaAgentAction = "UseCanvaAgentAction"
             case useCiscoWebexMeetingsAction = "UseCiscoWebexMeetingsAction"
             case useCiscoWebexVidcastAction = "UseCiscoWebexVidcastAction"
+            case useClioAction = "UseClioAction"
             case useComprehendAction = "UseComprehendAction"
             case useComprehendMedicalAction = "UseComprehendMedicalAction"
             case useConfluenceAction = "UseConfluenceAction"
             case useConfluenceKnowledgeBase = "UseConfluenceKnowledgeBase"
+            case useDocusignAction = "UseDocusignAction"
             case useDropboxAction = "UseDropboxAction"
             case useDunAndBradstreetAction = "UseDunAndBradstreetAction"
+            case useEpiqAIAction = "UseEpiqAIAction"
             case useExcelAddInExtension = "UseExcelAddInExtension"
             case useFactSetAction = "UseFactSetAction"
             case useFigmaAction = "UseFigmaAction"
             case useGenericHTTPAction = "UseGenericHTTPAction"
             case useGithubAction = "UseGithubAction"
             case useGmailAction = "UseGmailAction"
+            case useGongAction = "UseGongAction"
             case useGoogleAnalyticsAction = "UseGoogleAnalyticsAction"
             case useGoogleCalendarAction = "UseGoogleCalendarAction"
             case useGoogleChatAction = "UseGoogleChatAction"
@@ -10202,18 +11811,25 @@ extension QuickSight {
             case useGoogleMeetAction = "UseGoogleMeetAction"
             case useGoogleSheetsAction = "UseGoogleSheetsAction"
             case useGoogleSlidesAction = "UseGoogleSlidesAction"
+            case useHarveyLegalAIAction = "UseHarveyLegalAIAction"
             case useHGInsightsAction = "UseHGInsightsAction"
             case useHubspotAction = "UseHubspotAction"
             case useHuggingFaceAction = "UseHuggingFaceAction"
             case useIDCKnowledgeBase = "UseIDCKnowledgeBase"
+            case useInformaticaCatalogDiscoveryAction = "UseInformaticaCatalogDiscoveryAction"
+            case useInformaticaDataExplorerAction = "UseInformaticaDataExplorerAction"
             case useIntercomAction = "UseIntercomAction"
             case useJiraAction = "UseJiraAction"
+            case useLegoraAction = "UseLegoraAction"
             case useLinearAction = "UseLinearAction"
+            case useLocalMCPAction = "UseLocalMCPAction"
             case useMCPAction = "UseMCPAction"
+            case useMetaAdsAction = "UseMetaAdsAction"
             case useMondayAction = "UseMondayAction"
             case useMoodysAction = "UseMoodysAction"
             case useMSExchangeAction = "UseMSExchangeAction"
             case useMSTeamsAction = "UseMSTeamsAction"
+            case useNetDocumentsAction = "UseNetDocumentsAction"
             case useNewRelicAction = "UseNewRelicAction"
             case useNotionAction = "UseNotionAction"
             case useOneDriveAction = "UseOneDriveAction"
@@ -10240,10 +11856,14 @@ extension QuickSight {
             case useSharePointKnowledgeBase = "UseSharePointKnowledgeBase"
             case useShopifyAction = "UseShopifyAction"
             case useSlackAction = "UseSlackAction"
+            case useSmartApprovals = "UseSmartApprovals"
             case useSmartsheetAction = "UseSmartsheetAction"
             case useSnowFlakeAction = "UseSnowFlakeAction"
+            case useTableauAction = "UseTableauAction"
             case useTextractAction = "UseTextractAction"
+            case useVeriskAction = "UseVeriskAction"
             case useVisierAgentAction = "UseVisierAgentAction"
+            case useVoiceMode = "UseVoiceMode"
             case useWebCrawlerKnowledgeBase = "UseWebCrawlerKnowledgeBase"
             case useWhatsAppAction = "UseWhatsAppAction"
             case useWordAddInExtension = "UseWordAddInExtension"
@@ -10251,6 +11871,7 @@ extension QuickSight {
             case useZendeskAction = "UseZendeskAction"
             case useZoomAction = "UseZoomAction"
             case useZoomInfoAction = "UseZoomInfoAction"
+            case veriskAction = "VeriskAction"
             case viewAccountSPICECapacity = "ViewAccountSPICECapacity"
             case visierAgentAction = "VisierAgentAction"
             case webCrawlerKnowledgeBase = "WebCrawlerKnowledgeBase"
@@ -10681,6 +12302,28 @@ extension QuickSight {
             case baseEndpoint = "BaseEndpoint"
             case clientCredentialsDetails = "ClientCredentialsDetails"
             case clientCredentialsSource = "ClientCredentialsSource"
+        }
+    }
+
+    public struct ClientSecretConfiguration: AWSEncodableShape {
+        /// The details of the client secret. This is required when the ClientSecretSourceType is IDP_PROVIDED.
+        public let clientSecretConfigurationDetail: ClientSecretConfigurationDetail?
+        /// The source of the client secret. The only valid value is IDP_PROVIDED: your IdP issued the secret value.
+        public let clientSecretSourceType: ClientSecretSourceType
+
+        @inlinable
+        public init(clientSecretConfigurationDetail: ClientSecretConfigurationDetail? = nil, clientSecretSourceType: ClientSecretSourceType) {
+            self.clientSecretConfigurationDetail = clientSecretConfigurationDetail
+            self.clientSecretSourceType = clientSecretSourceType
+        }
+
+        public func validate(name: String) throws {
+            try self.clientSecretConfigurationDetail?.validate(name: "\(name).clientSecretConfigurationDetail")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSecretConfigurationDetail = "ClientSecretConfigurationDetail"
+            case clientSecretSourceType = "ClientSecretSourceType"
         }
     }
 
@@ -11743,7 +13386,9 @@ extension QuickSight {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.unicodeIcon, name: "unicodeIcon", parent: name, pattern: "^[^\\u0000-\\u00FF]$")
+            try self.validate(self.unicodeIcon, name: "unicodeIcon", parent: name, max: 16)
+            try self.validate(self.unicodeIcon, name: "unicodeIcon", parent: name, min: 1)
+            try self.validate(self.unicodeIcon, name: "unicodeIcon", parent: name, pattern: "^[^\\u0000-\\u00FF]+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -12099,6 +13744,227 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case latitude = "Latitude"
             case longitude = "Longitude"
+        }
+    }
+
+    public struct CreateAccessControlApplicationRequest: AWSEncodableShape {
+        /// The ID for the access control application. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. Quick Sight reserves IDs that start with quick-aca- for the access control application of the Quick Sight desktop application. To create one, the ID must be quick-aca- followed by your Amazon Web Services account ID and the namespace, separated by a hyphen. For example, quick-aca-111122223333-default. In addition, QuickAuthenticationType must be QUICK_MANAGED_PUBLIC_AUTH_CODE with http://localhost:18080 as the only redirect URI, and IdpAuthorizingType must be IDC_AUTH_CODE or QUICK_MANAGED_AUTH_CODE.
+        public let applicationId: String
+        /// The authentication protocol that the access control application uses.
+        public let authenticationType: AccessControlApplicationAuthenticationType
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The description of the access control application.
+        public let description: String?
+        /// The identity provider configuration of the access control application.
+        public let idpAuthorizingConfiguration: IdpAuthorizingConfigInput
+        /// The name of the access control application.
+        public let name: String
+        /// The Quick Sight namespace for the access control application.
+        public let namespace: String
+        /// The Quick Sight authentication configuration of the access control application. You provide redirect URIs, and Quick Sight generates the client ID.
+        public let quickAuthenticationConfiguration: QuickAuthenticationConfigInput
+        /// The tags to assign to the access control application.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(applicationId: String, authenticationType: AccessControlApplicationAuthenticationType, awsAccountId: String, description: String? = nil, idpAuthorizingConfiguration: IdpAuthorizingConfigInput, name: String, namespace: String, quickAuthenticationConfiguration: QuickAuthenticationConfigInput, tags: [Tag]? = nil) {
+            self.applicationId = applicationId
+            self.authenticationType = authenticationType
+            self.awsAccountId = awsAccountId
+            self.description = description
+            self.idpAuthorizingConfiguration = idpAuthorizingConfiguration
+            self.name = name
+            self.namespace = namespace
+            self.quickAuthenticationConfiguration = quickAuthenticationConfiguration
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.applicationId, forKey: .applicationId)
+            try container.encode(self.authenticationType, forKey: .authenticationType)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.idpAuthorizingConfiguration, forKey: .idpAuthorizingConfiguration)
+            try container.encode(self.name, forKey: .name)
+            try container.encode(self.namespace, forKey: .namespace)
+            try container.encode(self.quickAuthenticationConfiguration, forKey: .quickAuthenticationConfiguration)
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[A-Za-z0-9 _.,!?\\-]*$")
+            try self.idpAuthorizingConfiguration.validate(name: "\(name).idpAuthorizingConfiguration")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 64)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[a-zA-Z0-9._-]*$")
+            try self.quickAuthenticationConfiguration.validate(name: "\(name).quickAuthenticationConfiguration")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationId = "ApplicationId"
+            case authenticationType = "AuthenticationType"
+            case description = "Description"
+            case idpAuthorizingConfiguration = "IdpAuthorizingConfiguration"
+            case name = "Name"
+            case namespace = "Namespace"
+            case quickAuthenticationConfiguration = "QuickAuthenticationConfiguration"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateAccessControlApplicationResponse: AWSDecodableShape {
+        /// The status of the access control application. A new application is always ENABLED.
+        public let accessControlApplicationStatus: AccessControlApplicationStatus
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ARN of the access control application.
+        public let arn: String
+        /// The time when the access control application was created.
+        public let createdTime: Date
+        /// The ARN of the Amazon Web Services IAM Identity Center application that Quick Sight manages for this access control application. This value is present when the IdpAuthorizingType is IDC_AUTH_CODE, or when a trusted token issuer is configured.
+        public let idcApplicationArn: String?
+        /// The generated Quick Sight authentication configuration. It contains the generated client ID.
+        public let quickAuthenticationConfiguration: QuickAuthenticationConfigCreateOutput?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+        /// The tenant URL of the access control application.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(accessControlApplicationStatus: AccessControlApplicationStatus, applicationId: String, arn: String, createdTime: Date, idcApplicationArn: String? = nil, quickAuthenticationConfiguration: QuickAuthenticationConfigCreateOutput? = nil, requestId: String, status: Int, tenantUrl: String) {
+            self.accessControlApplicationStatus = accessControlApplicationStatus
+            self.applicationId = applicationId
+            self.arn = arn
+            self.createdTime = createdTime
+            self.idcApplicationArn = idcApplicationArn
+            self.quickAuthenticationConfiguration = quickAuthenticationConfiguration
+            self.requestId = requestId
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.accessControlApplicationStatus = try container.decode(AccessControlApplicationStatus.self, forKey: .accessControlApplicationStatus)
+            self.applicationId = try container.decode(String.self, forKey: .applicationId)
+            self.arn = try container.decode(String.self, forKey: .arn)
+            self.createdTime = try container.decode(Date.self, forKey: .createdTime)
+            self.idcApplicationArn = try container.decodeIfPresent(String.self, forKey: .idcApplicationArn)
+            self.quickAuthenticationConfiguration = try container.decodeIfPresent(QuickAuthenticationConfigCreateOutput.self, forKey: .quickAuthenticationConfiguration)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+            self.tenantUrl = try container.decode(String.self, forKey: .tenantUrl)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessControlApplicationStatus = "AccessControlApplicationStatus"
+            case applicationId = "ApplicationId"
+            case arn = "Arn"
+            case createdTime = "CreatedTime"
+            case idcApplicationArn = "IdcApplicationArn"
+            case quickAuthenticationConfiguration = "QuickAuthenticationConfiguration"
+            case requestId = "RequestId"
+            case tenantUrl = "TenantUrl"
+        }
+    }
+
+    public struct CreateAccessControlApplicationSecretRequest: AWSEncodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The source of the client secret, which is your IdP, and the Amazon Web Services Secrets Manager ARNs of the secret.
+        public let clientSecretConfiguration: ClientSecretConfiguration
+        /// A description of the client secret, for example rotation-june-2026. If you don't provide a description, the client secret has no description.
+        public let description: String?
+
+        @inlinable
+        public init(applicationId: String, awsAccountId: String, clientSecretConfiguration: ClientSecretConfiguration, description: String? = nil) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+            self.clientSecretConfiguration = clientSecretConfiguration
+            self.description = description
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encode(self.clientSecretConfiguration, forKey: .clientSecretConfiguration)
+            try container.encodeIfPresent(self.description, forKey: .description)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.clientSecretConfiguration.validate(name: "\(name).clientSecretConfiguration")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[A-Za-z0-9 _.,!?\\-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSecretConfiguration = "ClientSecretConfiguration"
+            case description = "Description"
+        }
+    }
+
+    public struct CreateAccessControlApplicationSecretResponse: AWSDecodableShape {
+        /// The ID of the client secret.
+        public let clientSecretId: String
+        /// The time when the client secret was created.
+        public let createdAt: Date
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(clientSecretId: String, createdAt: Date, requestId: String, status: Int) {
+            self.clientSecretId = clientSecretId
+            self.createdAt = createdAt
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.clientSecretId = try container.decode(String.self, forKey: .clientSecretId)
+            self.createdAt = try container.decode(Date.self, forKey: .createdAt)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSecretId = "ClientSecretId"
+            case createdAt = "CreatedAt"
+            case requestId = "RequestId"
         }
     }
 
@@ -13179,12 +15045,16 @@ extension QuickSight {
         /// Contains a map of the key-value pairs for the resource tag or tags assigned to the
         /// 			dataset.
         public let tags: [Tag]?
+        /// A list of unmaterialized calculated columns for the dataset. These columns are computed
+        /// 			at analysis time and are not stored in the prepared data.
+        /// 			You can only use this with the new data preparation experience.
+        public let unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]?
         /// The usage of the dataset. RLS_RULES must be specified for RLS permission
         /// 			datasets.
         public let useAs: DataSetUseAs?
 
         @inlinable
-        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, folderArns: [String]? = nil, importMode: DataSetImportMode, name: String, performanceConfiguration: PerformanceConfiguration? = nil, permissions: [ResourcePermission]? = nil, physicalTableMap: [String: PhysicalTable], semanticModelConfiguration: SemanticModelConfiguration? = nil, tags: [Tag]? = nil, useAs: DataSetUseAs? = nil) {
+        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, folderArns: [String]? = nil, importMode: DataSetImportMode, name: String, performanceConfiguration: PerformanceConfiguration? = nil, permissions: [ResourcePermission]? = nil, physicalTableMap: [String: PhysicalTable], semanticModelConfiguration: SemanticModelConfiguration? = nil, tags: [Tag]? = nil, unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil, useAs: DataSetUseAs? = nil) {
             self.awsAccountId = awsAccountId
             self.columnGroups = columnGroups
             self.columnLevelPermissionRules = columnLevelPermissionRules
@@ -13204,12 +15074,13 @@ extension QuickSight {
             self.rowLevelPermissionTagConfiguration = nil
             self.semanticModelConfiguration = semanticModelConfiguration
             self.tags = tags
+            self.unmaterializedCalculatedColumns = unmaterializedCalculatedColumns
             self.useAs = useAs
         }
 
         @available(*, deprecated, message: "Members logicalTableMap, rowLevelPermissionDataSet, rowLevelPermissionTagConfiguration have been deprecated")
         @inlinable
-        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, folderArns: [String]? = nil, importMode: DataSetImportMode, logicalTableMap: [String: LogicalTable]? = nil, name: String, performanceConfiguration: PerformanceConfiguration? = nil, permissions: [ResourcePermission]? = nil, physicalTableMap: [String: PhysicalTable], rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil, tags: [Tag]? = nil, useAs: DataSetUseAs? = nil) {
+        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, folderArns: [String]? = nil, importMode: DataSetImportMode, logicalTableMap: [String: LogicalTable]? = nil, name: String, performanceConfiguration: PerformanceConfiguration? = nil, permissions: [ResourcePermission]? = nil, physicalTableMap: [String: PhysicalTable], rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil, tags: [Tag]? = nil, unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil, useAs: DataSetUseAs? = nil) {
             self.awsAccountId = awsAccountId
             self.columnGroups = columnGroups
             self.columnLevelPermissionRules = columnLevelPermissionRules
@@ -13229,6 +15100,7 @@ extension QuickSight {
             self.rowLevelPermissionTagConfiguration = rowLevelPermissionTagConfiguration
             self.semanticModelConfiguration = semanticModelConfiguration
             self.tags = tags
+            self.unmaterializedCalculatedColumns = unmaterializedCalculatedColumns
             self.useAs = useAs
         }
 
@@ -13254,6 +15126,7 @@ extension QuickSight {
             try container.encodeIfPresent(self.rowLevelPermissionTagConfiguration, forKey: .rowLevelPermissionTagConfiguration)
             try container.encodeIfPresent(self.semanticModelConfiguration, forKey: .semanticModelConfiguration)
             try container.encodeIfPresent(self.tags, forKey: .tags)
+            try container.encodeIfPresent(self.unmaterializedCalculatedColumns, forKey: .unmaterializedCalculatedColumns)
             try container.encodeIfPresent(self.useAs, forKey: .useAs)
         }
 
@@ -13313,6 +15186,10 @@ extension QuickSight {
             }
             try self.validate(self.tags, name: "tags", parent: name, max: 200)
             try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.unmaterializedCalculatedColumns?.forEach {
+                try $0.validate(name: "\(name).unmaterializedCalculatedColumns[]")
+            }
+            try self.validate(self.unmaterializedCalculatedColumns, name: "unmaterializedCalculatedColumns", parent: name, max: 512)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -13334,6 +15211,7 @@ extension QuickSight {
             case rowLevelPermissionTagConfiguration = "RowLevelPermissionTagConfiguration"
             case semanticModelConfiguration = "SemanticModelConfiguration"
             case tags = "Tags"
+            case unmaterializedCalculatedColumns = "UnmaterializedCalculatedColumns"
             case useAs = "UseAs"
         }
     }
@@ -14147,6 +16025,118 @@ extension QuickSight {
         }
     }
 
+    public struct CreateInboundConnectorRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The description of the inbound connector.
+        public let description: String?
+        /// The configuration of the inbound connector.
+        public let inboundConnectorConfiguration: InboundConnectorConfig
+        /// The ID for the inbound connector. This ID is unique per Amazon Web Services Region for each Amazon Web Services account. For a QUICK_DESKTOP inbound connector, the ID must be ibc-desktop- followed by your Amazon Web Services account ID and the Region that you call, separated by a hyphen. For example, ibc-desktop-111122223333-us-east-1. Quick Sight reserves IDs that start with ibc-desktop- for QUICK_DESKTOP inbound connectors.
+        public let inboundConnectorId: String
+        /// The name of the inbound connector.
+        public let name: String
+        /// The tags to assign to the inbound connector.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(awsAccountId: String, description: String? = nil, inboundConnectorConfiguration: InboundConnectorConfig, inboundConnectorId: String, name: String, tags: [Tag]? = nil) {
+            self.awsAccountId = awsAccountId
+            self.description = description
+            self.inboundConnectorConfiguration = inboundConnectorConfiguration
+            self.inboundConnectorId = inboundConnectorId
+            self.name = name
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encode(self.inboundConnectorConfiguration, forKey: .inboundConnectorConfiguration)
+            try container.encode(self.inboundConnectorId, forKey: .inboundConnectorId)
+            try container.encode(self.name, forKey: .name)
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.description, name: "description", parent: name, max: 512)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[A-Za-z0-9 _.,!?\\-]*$")
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case inboundConnectorConfiguration = "InboundConnectorConfiguration"
+            case inboundConnectorId = "InboundConnectorId"
+            case name = "Name"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateInboundConnectorResponse: AWSDecodableShape {
+        /// The ARN of the inbound connector.
+        public let arn: String
+        /// The time when the inbound connector was created.
+        public let createdTime: Date
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The status of the inbound connector. A new connector is always ENABLED.
+        public let inboundConnectorStatus: InboundConnectorStatus
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+        /// The endpoint URL that clients use to reach Quick Sight through the inbound connector.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(arn: String, createdTime: Date, inboundConnectorId: String, inboundConnectorStatus: InboundConnectorStatus, requestId: String, status: Int, tenantUrl: String) {
+            self.arn = arn
+            self.createdTime = createdTime
+            self.inboundConnectorId = inboundConnectorId
+            self.inboundConnectorStatus = inboundConnectorStatus
+            self.requestId = requestId
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.arn = try container.decode(String.self, forKey: .arn)
+            self.createdTime = try container.decode(Date.self, forKey: .createdTime)
+            self.inboundConnectorId = try container.decode(String.self, forKey: .inboundConnectorId)
+            self.inboundConnectorStatus = try container.decode(InboundConnectorStatus.self, forKey: .inboundConnectorStatus)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+            self.tenantUrl = try container.decode(String.self, forKey: .tenantUrl)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdTime = "CreatedTime"
+            case inboundConnectorId = "InboundConnectorId"
+            case inboundConnectorStatus = "InboundConnectorStatus"
+            case requestId = "RequestId"
+            case tenantUrl = "TenantUrl"
+        }
+    }
+
     public struct CreateIngestionRequest: AWSEncodableShape {
         /// The Amazon Web Services account ID.
         public let awsAccountId: String
@@ -14224,6 +16214,96 @@ extension QuickSight {
             case ingestionId = "IngestionId"
             case ingestionStatus = "IngestionStatus"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct CreateKnowledgeBaseRefreshScheduleRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the knowledge base.
+        public let awsAccountId: String
+        /// The unique identifier for the knowledge base.
+        public let knowledgeBaseId: String
+        /// The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.
+        public let scheduleFrequency: KnowledgeBaseRefreshFrequency
+        /// A unique identifier for the knowledge base refresh schedule.
+        public let scheduleId: String
+        /// The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify a value, the schedule becomes active immediately, and the first refresh runs at the next scheduled time.
+        public let startTime: Date?
+        /// The state that you want the refresh schedule to have when you create it. If you don't specify a state, the schedule is created in the ENABLED state. A schedule that isn't ENABLED doesn't run refreshes.
+        public let state: ScheduleState?
+
+        @inlinable
+        public init(awsAccountId: String, knowledgeBaseId: String, scheduleFrequency: KnowledgeBaseRefreshFrequency, scheduleId: String, startTime: Date? = nil, state: ScheduleState? = nil) {
+            self.awsAccountId = awsAccountId
+            self.knowledgeBaseId = knowledgeBaseId
+            self.scheduleFrequency = scheduleFrequency
+            self.scheduleId = scheduleId
+            self.startTime = startTime
+            self.state = state
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
+            try container.encode(self.scheduleFrequency, forKey: .scheduleFrequency)
+            try container.encode(self.scheduleId, forKey: .scheduleId)
+            try container.encodeIfPresent(self.startTime, forKey: .startTime)
+            try container.encodeIfPresent(self.state, forKey: .state)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]*$")
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, max: 1024)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, min: 1)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, pattern: "^[0-9a-zA-Z-_=.+]+$")
+            try self.scheduleFrequency.validate(name: "\(name).scheduleFrequency")
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, max: 1024)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, min: 1)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, pattern: "^[0-9a-zA-Z_=-][0-9a-zA-Z_=.-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduleFrequency = "ScheduleFrequency"
+            case scheduleId = "ScheduleId"
+            case startTime = "StartTime"
+            case state = "State"
+        }
+    }
+
+    public struct CreateKnowledgeBaseRefreshScheduleResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the knowledge base that the schedule applies to.
+        public let knowledgeBaseArn: String
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The unique identifier for the refresh schedule.
+        public let scheduleId: String
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(knowledgeBaseArn: String, requestId: String? = nil, scheduleId: String, status: Int? = nil) {
+            self.knowledgeBaseArn = knowledgeBaseArn
+            self.requestId = requestId
+            self.scheduleId = scheduleId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.scheduleId = try container.decode(String.self, forKey: .scheduleId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case knowledgeBaseArn = "KnowledgeBaseArn"
+            case requestId = "RequestId"
+            case scheduleId = "ScheduleId"
         }
     }
 
@@ -16165,7 +18245,7 @@ extension QuickSight {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.customInstructionsString, name: "customInstructionsString", parent: name, max: 5000)
+            try self.validate(self.customInstructionsString, name: "customInstructionsString", parent: name, max: 50000)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -17664,11 +19744,13 @@ extension QuickSight {
         public let rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration?
         /// The semantic model configuration associated with this dataset.
         public let semanticModelConfiguration: SemanticModelConfiguration?
+        /// The unmaterialized calculated columns associated with this dataset. You can only use this with the new data preparation experience.
+        public let unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]?
         /// The usage of the dataset.
         public let useAs: DataSetUseAs?
 
         @inlinable
-        public init(arn: String? = nil, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, consumedSpiceCapacityInBytes: Int64? = nil, createdTime: Date? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String? = nil, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode? = nil, lastUpdatedTime: Date? = nil, logicalTableMap: [String: LogicalTable]? = nil, name: String? = nil, outputColumns: [OutputColumn]? = nil, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable]? = nil, rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil, useAs: DataSetUseAs? = nil) {
+        public init(arn: String? = nil, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, consumedSpiceCapacityInBytes: Int64? = nil, createdTime: Date? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String? = nil, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode? = nil, lastUpdatedTime: Date? = nil, logicalTableMap: [String: LogicalTable]? = nil, name: String? = nil, outputColumns: [OutputColumn]? = nil, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable]? = nil, rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil, unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil, useAs: DataSetUseAs? = nil) {
             self.arn = arn
             self.columnGroups = columnGroups
             self.columnLevelPermissionRules = columnLevelPermissionRules
@@ -17689,6 +19771,7 @@ extension QuickSight {
             self.rowLevelPermissionDataSet = rowLevelPermissionDataSet
             self.rowLevelPermissionTagConfiguration = rowLevelPermissionTagConfiguration
             self.semanticModelConfiguration = semanticModelConfiguration
+            self.unmaterializedCalculatedColumns = unmaterializedCalculatedColumns
             self.useAs = useAs
         }
 
@@ -17713,6 +19796,7 @@ extension QuickSight {
             case rowLevelPermissionDataSet = "RowLevelPermissionDataSet"
             case rowLevelPermissionTagConfiguration = "RowLevelPermissionTagConfiguration"
             case semanticModelConfiguration = "SemanticModelConfiguration"
+            case unmaterializedCalculatedColumns = "UnmaterializedCalculatedColumns"
             case useAs = "UseAs"
         }
     }
@@ -17730,9 +19814,9 @@ extension QuickSight {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.sourceColumnId, name: "sourceColumnId", parent: name, max: 64)
+            try self.validate(self.sourceColumnId, name: "sourceColumnId", parent: name, max: 256)
             try self.validate(self.sourceColumnId, name: "sourceColumnId", parent: name, min: 1)
-            try self.validate(self.targetColumnId, name: "targetColumnId", parent: name, max: 64)
+            try self.validate(self.targetColumnId, name: "targetColumnId", parent: name, max: 256)
             try self.validate(self.targetColumnId, name: "targetColumnId", parent: name, min: 1)
         }
 
@@ -18357,18 +20441,27 @@ extension QuickSight {
         public let keyPairCredentials: KeyPairCredentials?
         /// The OAuth client credentials for connecting to a data source using OAuth 2.0 client credentials (2LO) authentication. For more information, see  OAuthClientCredentials .
         public let oAuthClientCredentials: OAuthClientCredentials?
+        /// The client credentials for connecting to a Microsoft OneDrive data source using two-legged OAuth (2LO) certificate-based authentication.
+        public let oneDriveClientCredentials: OneDriveClientCredentials?
         /// The Amazon Resource Name (ARN) of the secret associated with the data source in Amazon Secrets Manager.
         public let secretArn: String?
+        /// The service account credentials for connecting to a data source that uses Google Workspace domain-wide delegation.
+        public let serviceAccountCredentials: ServiceAccountCredentials?
+        /// The client credentials for connecting to a Microsoft SharePoint data source using two-legged OAuth (2LO) certificate-based authentication.
+        public let sharePointClientCredentials: SharePointClientCredentials?
         /// The credentials for connecting through a web proxy server.
         public let webProxyCredentials: WebProxyCredentials?
 
         @inlinable
-        public init(copySourceArn: String? = nil, credentialPair: CredentialPair? = nil, keyPairCredentials: KeyPairCredentials? = nil, oAuthClientCredentials: OAuthClientCredentials? = nil, secretArn: String? = nil, webProxyCredentials: WebProxyCredentials? = nil) {
+        public init(copySourceArn: String? = nil, credentialPair: CredentialPair? = nil, keyPairCredentials: KeyPairCredentials? = nil, oAuthClientCredentials: OAuthClientCredentials? = nil, oneDriveClientCredentials: OneDriveClientCredentials? = nil, secretArn: String? = nil, serviceAccountCredentials: ServiceAccountCredentials? = nil, sharePointClientCredentials: SharePointClientCredentials? = nil, webProxyCredentials: WebProxyCredentials? = nil) {
             self.copySourceArn = copySourceArn
             self.credentialPair = credentialPair
             self.keyPairCredentials = keyPairCredentials
             self.oAuthClientCredentials = oAuthClientCredentials
+            self.oneDriveClientCredentials = oneDriveClientCredentials
             self.secretArn = secretArn
+            self.serviceAccountCredentials = serviceAccountCredentials
+            self.sharePointClientCredentials = sharePointClientCredentials
             self.webProxyCredentials = webProxyCredentials
         }
 
@@ -18377,9 +20470,12 @@ extension QuickSight {
             try self.credentialPair?.validate(name: "\(name).credentialPair")
             try self.keyPairCredentials?.validate(name: "\(name).keyPairCredentials")
             try self.oAuthClientCredentials?.validate(name: "\(name).oAuthClientCredentials")
+            try self.oneDriveClientCredentials?.validate(name: "\(name).oneDriveClientCredentials")
             try self.validate(self.secretArn, name: "secretArn", parent: name, max: 2048)
             try self.validate(self.secretArn, name: "secretArn", parent: name, min: 1)
             try self.validate(self.secretArn, name: "secretArn", parent: name, pattern: "^arn:[-a-z0-9]*:secretsmanager:[-a-z0-9]*:[0-9]{12}:secret:.+$")
+            try self.serviceAccountCredentials?.validate(name: "\(name).serviceAccountCredentials")
+            try self.sharePointClientCredentials?.validate(name: "\(name).sharePointClientCredentials")
             try self.webProxyCredentials?.validate(name: "\(name).webProxyCredentials")
         }
 
@@ -18388,7 +20484,10 @@ extension QuickSight {
             case credentialPair = "CredentialPair"
             case keyPairCredentials = "KeyPairCredentials"
             case oAuthClientCredentials = "OAuthClientCredentials"
+            case oneDriveClientCredentials = "OneDriveClientCredentials"
             case secretArn = "SecretArn"
+            case serviceAccountCredentials = "ServiceAccountCredentials"
+            case sharePointClientCredentials = "SharePointClientCredentials"
             case webProxyCredentials = "WebProxyCredentials"
         }
     }
@@ -18496,16 +20595,22 @@ extension QuickSight {
     }
 
     public struct DatabricksParameters: AWSEncodableShape & AWSDecodableShape {
+        /// The authentication type that you want to use for your connection. This parameter accepts OAuth and non-OAuth authentication types.
+        public let authenticationType: AuthenticationType?
         /// The host name of the Databricks data source.
         public let host: String
+        /// An object that contains information needed to create a data source connection between an Quick Sight account and Databricks.
+        public let oAuthParameters: OAuthParameters?
         /// The port for the Databricks data source.
         public let port: Int
         /// The HTTP path of the Databricks data source.
         public let sqlEndpointPath: String
 
         @inlinable
-        public init(host: String, port: Int, sqlEndpointPath: String) {
+        public init(authenticationType: AuthenticationType? = nil, host: String, oAuthParameters: OAuthParameters? = nil, port: Int, sqlEndpointPath: String) {
+            self.authenticationType = authenticationType
             self.host = host
+            self.oAuthParameters = oAuthParameters
             self.port = port
             self.sqlEndpointPath = sqlEndpointPath
         }
@@ -18513,6 +20618,7 @@ extension QuickSight {
         public func validate(name: String) throws {
             try self.validate(self.host, name: "host", parent: name, max: 256)
             try self.validate(self.host, name: "host", parent: name, min: 1)
+            try self.oAuthParameters?.validate(name: "\(name).oAuthParameters")
             try self.validate(self.port, name: "port", parent: name, max: 65535)
             try self.validate(self.port, name: "port", parent: name, min: 1)
             try self.validate(self.sqlEndpointPath, name: "sqlEndpointPath", parent: name, max: 4096)
@@ -18520,7 +20626,9 @@ extension QuickSight {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case authenticationType = "AuthenticationType"
             case host = "Host"
+            case oAuthParameters = "OAuthParameters"
             case port = "Port"
             case sqlEndpointPath = "SqlEndpointPath"
         }
@@ -19257,6 +21365,10 @@ extension QuickSight {
         public let defaultDateTimePickerOptions: DefaultDateTimePickerControlOptions?
         /// The default options that correspond to the Dropdown filter control type.
         public let defaultDropdownOptions: DefaultFilterDropDownControlOptions?
+        /// The default options that correspond to the HierarchyDropdown filter control type.
+        public let defaultHierarchyDropdown: DefaultHierarchyFilterDropDownControlOptions?
+        /// The default options that correspond to the HierarchyList filter control type.
+        public let defaultHierarchyList: DefaultHierarchyFilterListControlOptions?
         /// The default options that correspond to the List filter control type.
         public let defaultListOptions: DefaultFilterListControlOptions?
         /// The default options that correspond to the RelativeDateTime filter control type.
@@ -19269,9 +21381,11 @@ extension QuickSight {
         public let defaultTextFieldOptions: DefaultTextFieldControlOptions?
 
         @inlinable
-        public init(defaultDateTimePickerOptions: DefaultDateTimePickerControlOptions? = nil, defaultDropdownOptions: DefaultFilterDropDownControlOptions? = nil, defaultListOptions: DefaultFilterListControlOptions? = nil, defaultRelativeDateTimeOptions: DefaultRelativeDateTimeControlOptions? = nil, defaultSliderOptions: DefaultSliderControlOptions? = nil, defaultTextAreaOptions: DefaultTextAreaControlOptions? = nil, defaultTextFieldOptions: DefaultTextFieldControlOptions? = nil) {
+        public init(defaultDateTimePickerOptions: DefaultDateTimePickerControlOptions? = nil, defaultDropdownOptions: DefaultFilterDropDownControlOptions? = nil, defaultHierarchyDropdown: DefaultHierarchyFilterDropDownControlOptions? = nil, defaultHierarchyList: DefaultHierarchyFilterListControlOptions? = nil, defaultListOptions: DefaultFilterListControlOptions? = nil, defaultRelativeDateTimeOptions: DefaultRelativeDateTimeControlOptions? = nil, defaultSliderOptions: DefaultSliderControlOptions? = nil, defaultTextAreaOptions: DefaultTextAreaControlOptions? = nil, defaultTextFieldOptions: DefaultTextFieldControlOptions? = nil) {
             self.defaultDateTimePickerOptions = defaultDateTimePickerOptions
             self.defaultDropdownOptions = defaultDropdownOptions
+            self.defaultHierarchyDropdown = defaultHierarchyDropdown
+            self.defaultHierarchyList = defaultHierarchyList
             self.defaultListOptions = defaultListOptions
             self.defaultRelativeDateTimeOptions = defaultRelativeDateTimeOptions
             self.defaultSliderOptions = defaultSliderOptions
@@ -19282,6 +21396,8 @@ extension QuickSight {
         public func validate(name: String) throws {
             try self.defaultDateTimePickerOptions?.validate(name: "\(name).defaultDateTimePickerOptions")
             try self.defaultDropdownOptions?.validate(name: "\(name).defaultDropdownOptions")
+            try self.defaultHierarchyDropdown?.validate(name: "\(name).defaultHierarchyDropdown")
+            try self.defaultHierarchyList?.validate(name: "\(name).defaultHierarchyList")
             try self.defaultListOptions?.validate(name: "\(name).defaultListOptions")
             try self.defaultRelativeDateTimeOptions?.validate(name: "\(name).defaultRelativeDateTimeOptions")
             try self.defaultSliderOptions?.validate(name: "\(name).defaultSliderOptions")
@@ -19292,6 +21408,8 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case defaultDateTimePickerOptions = "DefaultDateTimePickerOptions"
             case defaultDropdownOptions = "DefaultDropdownOptions"
+            case defaultHierarchyDropdown = "DefaultHierarchyDropdown"
+            case defaultHierarchyList = "DefaultHierarchyList"
             case defaultListOptions = "DefaultListOptions"
             case defaultRelativeDateTimeOptions = "DefaultRelativeDateTimeOptions"
             case defaultSliderOptions = "DefaultSliderOptions"
@@ -19421,6 +21539,84 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case canvasSizeOptions = "CanvasSizeOptions"
+        }
+    }
+
+    public struct DefaultHierarchyFilterDropDownControlOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The visibility configuration of the Apply button on a HierarchyFilterDropDownControl.
+        public let commitMode: CommitMode?
+        /// The sort configuration for the values displayed in the control. Only one sort configuration can be applied per control.
+        public let controlSortConfigurations: [ControlSortConfiguration]?
+        /// The title text format configuration for the control.
+        public let controlTitleFormatText: ControlTitleFormatText?
+        /// The display options of a control.
+        public let displayOptions: HierarchyFilterDropDownControlDisplayOptions?
+        /// The type of the DefaultHierarchyFilterDropDownControlOptions. Choose one of the following options:    MULTI_SELECT: The user can select multiple entries from a dropdown menu.    SINGLE_SELECT: The user can select a single entry from a dropdown menu.
+        public let type: SheetControlListType?
+
+        @inlinable
+        public init(commitMode: CommitMode? = nil, controlSortConfigurations: [ControlSortConfiguration]? = nil, controlTitleFormatText: ControlTitleFormatText? = nil, displayOptions: HierarchyFilterDropDownControlDisplayOptions? = nil, type: SheetControlListType? = nil) {
+            self.commitMode = commitMode
+            self.controlSortConfigurations = controlSortConfigurations
+            self.controlTitleFormatText = controlTitleFormatText
+            self.displayOptions = displayOptions
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.controlSortConfigurations?.forEach {
+                try $0.validate(name: "\(name).controlSortConfigurations[]")
+            }
+            try self.validate(self.controlSortConfigurations, name: "controlSortConfigurations", parent: name, max: 1)
+            try self.controlTitleFormatText?.validate(name: "\(name).controlTitleFormatText")
+            try self.displayOptions?.validate(name: "\(name).displayOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitMode = "CommitMode"
+            case controlSortConfigurations = "ControlSortConfigurations"
+            case controlTitleFormatText = "ControlTitleFormatText"
+            case displayOptions = "DisplayOptions"
+            case type = "Type"
+        }
+    }
+
+    public struct DefaultHierarchyFilterListControlOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The visibility configuration of the Apply button on a HierarchyFilterListControl.
+        public let commitMode: CommitMode?
+        /// The sort configuration for the values displayed in the control. Only one sort configuration can be applied per control.
+        public let controlSortConfigurations: [ControlSortConfiguration]?
+        /// The title text format configuration for the control.
+        public let controlTitleFormatText: ControlTitleFormatText?
+        /// The display options of a control.
+        public let displayOptions: HierarchyFilterListControlDisplayOptions?
+        /// The type of the DefaultHierarchyFilterListControlOptions. Choose one of the following options:    MULTI_SELECT: The user can select multiple entries from the list.    SINGLE_SELECT: The user can select a single entry from the list.
+        public let type: SheetControlListType?
+
+        @inlinable
+        public init(commitMode: CommitMode? = nil, controlSortConfigurations: [ControlSortConfiguration]? = nil, controlTitleFormatText: ControlTitleFormatText? = nil, displayOptions: HierarchyFilterListControlDisplayOptions? = nil, type: SheetControlListType? = nil) {
+            self.commitMode = commitMode
+            self.controlSortConfigurations = controlSortConfigurations
+            self.controlTitleFormatText = controlTitleFormatText
+            self.displayOptions = displayOptions
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.controlSortConfigurations?.forEach {
+                try $0.validate(name: "\(name).controlSortConfigurations[]")
+            }
+            try self.validate(self.controlSortConfigurations, name: "controlSortConfigurations", parent: name, max: 1)
+            try self.controlTitleFormatText?.validate(name: "\(name).controlTitleFormatText")
+            try self.displayOptions?.validate(name: "\(name).displayOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitMode = "CommitMode"
+            case controlSortConfigurations = "ControlSortConfigurations"
+            case controlTitleFormatText = "ControlTitleFormatText"
+            case displayOptions = "DisplayOptions"
+            case type = "Type"
         }
     }
 
@@ -19587,6 +21783,132 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case displayOptions = "DisplayOptions"
+        }
+    }
+
+    public struct DeleteAccessControlApplicationRequest: AWSEncodableShape {
+        /// The ID of the access control application to delete.
+        public let applicationId: String?
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ARN of an IAM Identity Center application that Quick Sight created for an access control application that has already been deleted. Provide this ARN to clean up the IAM Identity Center application.
+        public let idcApplicationArn: String?
+
+        @inlinable
+        public init(applicationId: String? = nil, awsAccountId: String, idcApplicationArn: String? = nil) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+            self.idcApplicationArn = idcApplicationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodeQuery(self.idcApplicationArn, key: "IdcApplicationArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAccessControlApplicationResponse: AWSDecodableShape {
+        /// The ID of the deleted access control application.
+        public let applicationId: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(applicationId: String? = nil, requestId: String, status: Int) {
+            self.applicationId = applicationId
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.applicationId = try container.decodeIfPresent(String.self, forKey: .applicationId)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationId = "ApplicationId"
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct DeleteAccessControlApplicationSecretRequest: AWSEncodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ID of the client secret.
+        public let clientSecretId: String
+
+        @inlinable
+        public init(applicationId: String, awsAccountId: String, clientSecretId: String) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+            self.clientSecretId = clientSecretId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.clientSecretId, key: "ClientSecretId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, max: 512)
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, min: 1)
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, pattern: "^[\\w\\-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAccessControlApplicationSecretResponse: AWSDecodableShape {
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(requestId: String, status: Int) {
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requestId = "RequestId"
         }
     }
 
@@ -20902,6 +23224,138 @@ extension QuickSight {
         }
     }
 
+    public struct DeleteInboundConnectorRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+
+        @inlinable
+        public init(awsAccountId: String, inboundConnectorId: String) {
+            self.awsAccountId = awsAccountId
+            self.inboundConnectorId = inboundConnectorId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.inboundConnectorId, key: "InboundConnectorId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteInboundConnectorResponse: AWSDecodableShape {
+        /// The ID of the deleted inbound connector.
+        public let inboundConnectorId: String
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(inboundConnectorId: String, requestId: String, status: Int) {
+            self.inboundConnectorId = inboundConnectorId
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.inboundConnectorId = try container.decode(String.self, forKey: .inboundConnectorId)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inboundConnectorId = "InboundConnectorId"
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct DeleteKnowledgeBaseRefreshScheduleRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the knowledge base.
+        public let awsAccountId: String
+        /// The unique identifier for the knowledge base.
+        public let knowledgeBaseId: String
+        /// The unique identifier for the refresh schedule to delete.
+        public let scheduleId: String
+
+        @inlinable
+        public init(awsAccountId: String, knowledgeBaseId: String, scheduleId: String) {
+            self.awsAccountId = awsAccountId
+            self.knowledgeBaseId = knowledgeBaseId
+            self.scheduleId = scheduleId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
+            request.encodePath(self.scheduleId, key: "ScheduleId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]*$")
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, max: 1024)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, min: 1)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, pattern: "^[0-9a-zA-Z-_=.+]+$")
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, max: 1024)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, min: 1)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, pattern: "^[0-9a-zA-Z_=-][0-9a-zA-Z_=.-]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteKnowledgeBaseRefreshScheduleResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the knowledge base that the schedule applied to.
+        public let knowledgeBaseArn: String
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The unique identifier for the deleted refresh schedule.
+        public let scheduleId: String
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(knowledgeBaseArn: String, requestId: String? = nil, scheduleId: String, status: Int? = nil) {
+            self.knowledgeBaseArn = knowledgeBaseArn
+            self.requestId = requestId
+            self.scheduleId = scheduleId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.scheduleId = try container.decode(String.self, forKey: .scheduleId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case knowledgeBaseArn = "KnowledgeBaseArn"
+            case requestId = "RequestId"
+            case scheduleId = "ScheduleId"
+        }
+    }
+
     public struct DeleteKnowledgeBaseRequest: AWSEncodableShape {
         /// The ID of the Amazon Web Services account that contains the knowledge base.
         public let awsAccountId: String
@@ -21129,6 +23583,53 @@ extension QuickSight {
             case oAuthClientApplicationId = "OAuthClientApplicationId"
             case requestId = "RequestId"
         }
+    }
+
+    public struct DeletePolicyAssignmentRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the principal.
+        public let accountId: String
+        /// The ARN of the policy to remove. The operation removes the assignment only if the principal currently has this policy.
+        public let policyArn: String
+        /// The ARN of the user, group, or account to remove the policy from.
+        public let principalArn: String
+        /// The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a ConflictException. If you don't specify a value, the operation doesn't check the revision.
+        public let revision: Int64?
+
+        @inlinable
+        public init(accountId: String, policyArn: String, principalArn: String, revision: Int64? = nil) {
+            self.accountId = accountId
+            self.policyArn = policyArn
+            self.principalArn = principalArn
+            self.revision = revision
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            request.encodeQuery(self.policyArn, key: "PolicyArn")
+            request.encodeQuery(self.principalArn, key: "PrincipalArn")
+            request.encodeQuery(self.revision, key: "Revision")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.policyArn, name: "policyArn", parent: name, max: 2048)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+            try self.validate(self.principalArn, name: "principalArn", parent: name, max: 2048)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, min: 1)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, pattern: "^arn:.+$")
+            try self.validate(self.revision, name: "revision", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeletePolicyAssignmentResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct DeleteRefreshScheduleRequest: AWSEncodableShape {
@@ -22122,6 +24623,66 @@ extension QuickSight {
             case deletionStatus = "DeletionStatus"
             case requestId = "RequestId"
             case vpcConnectionId = "VPCConnectionId"
+        }
+    }
+
+    public struct DescribeAccessControlApplicationRequest: AWSEncodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+
+        @inlinable
+        public init(applicationId: String, awsAccountId: String) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeAccessControlApplicationResponse: AWSDecodableShape {
+        /// The access control application.
+        public let accessControlApplication: AccessControlApplication
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(accessControlApplication: AccessControlApplication, requestId: String, status: Int) {
+            self.accessControlApplication = accessControlApplication
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.accessControlApplication = try container.decode(AccessControlApplication.self, forKey: .accessControlApplication)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessControlApplication = "AccessControlApplication"
+            case requestId = "RequestId"
         }
     }
 
@@ -24917,6 +27478,66 @@ extension QuickSight {
         }
     }
 
+    public struct DescribeInboundConnectorRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+
+        @inlinable
+        public init(awsAccountId: String, inboundConnectorId: String) {
+            self.awsAccountId = awsAccountId
+            self.inboundConnectorId = inboundConnectorId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.inboundConnectorId, key: "InboundConnectorId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeInboundConnectorResponse: AWSDecodableShape {
+        /// The inbound connector.
+        public let inboundConnector: InboundConnector
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(inboundConnector: InboundConnector, requestId: String, status: Int) {
+            self.inboundConnector = inboundConnector
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.inboundConnector = try container.decode(InboundConnector.self, forKey: .inboundConnector)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inboundConnector = "InboundConnector"
+            case requestId = "RequestId"
+        }
+    }
+
     public struct DescribeIngestionRequest: AWSEncodableShape {
         /// The Amazon Web Services account ID.
         public let awsAccountId: String
@@ -25180,6 +27801,78 @@ extension QuickSight {
             case knowledgeBaseId = "KnowledgeBaseId"
             case permissions = "Permissions"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct DescribeKnowledgeBaseRefreshScheduleRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the knowledge base.
+        public let awsAccountId: String
+        /// The unique identifier for the knowledge base.
+        public let knowledgeBaseId: String
+        /// The unique identifier for the refresh schedule.
+        public let scheduleId: String
+
+        @inlinable
+        public init(awsAccountId: String, knowledgeBaseId: String, scheduleId: String) {
+            self.awsAccountId = awsAccountId
+            self.knowledgeBaseId = knowledgeBaseId
+            self.scheduleId = scheduleId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
+            request.encodePath(self.scheduleId, key: "ScheduleId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]*$")
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, max: 1024)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, min: 1)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, pattern: "^[0-9a-zA-Z-_=.+]+$")
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, max: 1024)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, min: 1)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, pattern: "^[0-9a-zA-Z_=-][0-9a-zA-Z_=.-]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeKnowledgeBaseRefreshScheduleResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the knowledge base that the schedule applies to.
+        public let knowledgeBaseArn: String
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The refresh schedule for the knowledge base.
+        public let schedule: KnowledgeBaseRefreshScheduleSummary
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(knowledgeBaseArn: String, requestId: String? = nil, schedule: KnowledgeBaseRefreshScheduleSummary, status: Int? = nil) {
+            self.knowledgeBaseArn = knowledgeBaseArn
+            self.requestId = requestId
+            self.schedule = schedule
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.schedule = try container.decode(KnowledgeBaseRefreshScheduleSummary.self, forKey: .schedule)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case knowledgeBaseArn = "KnowledgeBaseArn"
+            case requestId = "RequestId"
+            case schedule = "Schedule"
         }
     }
 
@@ -25576,6 +28269,64 @@ extension QuickSight {
             case arn = "Arn"
             case refreshSchedule = "RefreshSchedule"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct DescribeResourcePermissionsRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account whose service role configuration you want to describe.
+        public let awsAccountId: String
+
+        @inlinable
+        public init(awsAccountId: String) {
+            self.awsAccountId = awsAccountId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeResourcePermissionsResponse: AWSDecodableShape {
+        /// The ARN of the customer-managed role that Amazon Quick Sight uses for your account. Amazon Quick Sight returns this value only when RoleType is CUSTOMER_MANAGED.
+        public let customerManagedRoleArn: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The type of service role that Amazon Quick Sight uses for your account.
+        public let roleType: ServiceRoleType?
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(customerManagedRoleArn: String? = nil, requestId: String? = nil, roleType: ServiceRoleType? = nil, status: Int? = nil) {
+            self.customerManagedRoleArn = customerManagedRoleArn
+            self.requestId = requestId
+            self.roleType = roleType
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.customerManagedRoleArn = try container.decodeIfPresent(String.self, forKey: .customerManagedRoleArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.roleType = try container.decodeIfPresent(ServiceRoleType.self, forKey: .roleType)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customerManagedRoleArn = "CustomerManagedRoleArn"
+            case requestId = "RequestId"
+            case roleType = "RoleType"
         }
     }
 
@@ -27540,6 +30291,159 @@ extension QuickSight {
         }
     }
 
+    public struct ExternalIdpConfidentialAuthCodeAuthorizingConfig: AWSDecodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The client secrets of the confidential client, with the Amazon Web Services Secrets Manager ARN for each Region. Secret values are never included.
+        public let clientSecrets: [ExternalIdpConfidentialClientSecret]?
+        /// The issuer URL of the external OpenID Connect IdP.
+        public let issuerUrl: String
+
+        @inlinable
+        public init(clientId: String, clientSecrets: [ExternalIdpConfidentialClientSecret]? = nil, issuerUrl: String) {
+            self.clientId = clientId
+            self.clientSecrets = clientSecrets
+            self.issuerUrl = issuerUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case clientSecrets = "ClientSecrets"
+            case issuerUrl = "IssuerUrl"
+        }
+    }
+
+    public struct ExternalIdpConfidentialAuthCodeAuthorizingConfigInput: AWSEncodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The first client secret of the confidential client.
+        public let clientSecret: IdpClientSecretInput
+        /// The issuer URL of the external OpenID Connect IdP.
+        public let issuerUrl: String
+
+        @inlinable
+        public init(clientId: String, clientSecret: IdpClientSecretInput, issuerUrl: String) {
+            self.clientId = clientId
+            self.clientSecret = clientSecret
+            self.issuerUrl = issuerUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 256)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.clientSecret.validate(name: "\(name).clientSecret")
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, max: 2048)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, min: 1)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, pattern: "^https?://[-a-zA-Z0-9+&@/%=~_|!:,.;]*[-a-zA-Z0-9+&@/%=~_|]$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case clientSecret = "ClientSecret"
+            case issuerUrl = "IssuerUrl"
+        }
+    }
+
+    public struct ExternalIdpConfidentialAuthCodeAuthorizingConfigSummary: AWSDecodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The issuer URL of the external OpenID Connect IdP.
+        public let issuerUrl: String
+
+        @inlinable
+        public init(clientId: String, issuerUrl: String) {
+            self.clientId = clientId
+            self.issuerUrl = issuerUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case issuerUrl = "IssuerUrl"
+        }
+    }
+
+    public struct ExternalIdpConfidentialAuthCodeAuthorizingConfigUpdateInput: AWSEncodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The issuer URL of the external OpenID Connect IdP.
+        public let issuerUrl: String
+
+        @inlinable
+        public init(clientId: String, issuerUrl: String) {
+            self.clientId = clientId
+            self.issuerUrl = issuerUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 256)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, max: 2048)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, min: 1)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, pattern: "^https?://[-a-zA-Z0-9+&@/%=~_|!:,.;]*[-a-zA-Z0-9+&@/%=~_|]$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case issuerUrl = "IssuerUrl"
+        }
+    }
+
+    public struct ExternalIdpConfidentialClientSecret: AWSDecodableShape {
+        /// The ID of the client secret.
+        public let clientSecretId: String
+        /// The time when the client secret was created.
+        public let createdAt: Date
+        /// The description of the client secret.
+        public let description: String?
+        /// The ARN of the Amazon Web Services Secrets Manager secret that holds the client secret, for each Region.
+        public let regionalSecretManagerArns: [String: String]?
+        /// The time when the secret's Region ARNs were last updated. This value is present only after you call UpdateAccessControlApplicationSecret.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(clientSecretId: String, createdAt: Date, description: String? = nil, regionalSecretManagerArns: [String: String]? = nil, updatedAt: Date? = nil) {
+            self.clientSecretId = clientSecretId
+            self.createdAt = createdAt
+            self.description = description
+            self.regionalSecretManagerArns = regionalSecretManagerArns
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSecretId = "ClientSecretId"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case regionalSecretManagerArns = "RegionalSecretManagerArns"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct ExternalIdpPublicAuthCodeAuthorizingConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The issuer URL of the external OpenID Connect IdP.
+        public let issuerUrl: String
+
+        @inlinable
+        public init(clientId: String, issuerUrl: String) {
+            self.clientId = clientId
+            self.issuerUrl = issuerUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientId, name: "clientId", parent: name, max: 256)
+            try self.validate(self.clientId, name: "clientId", parent: name, min: 1)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, max: 2048)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, min: 1)
+            try self.validate(self.issuerUrl, name: "issuerUrl", parent: name, pattern: "^https?://[-a-zA-Z0-9+&@/%=~_|!:,.;]*[-a-zA-Z0-9+&@/%=~_|]$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case issuerUrl = "IssuerUrl"
+        }
+    }
+
     public struct FMKBParameters: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the Amazon Bedrock knowledge base.
         public let knowledgeBaseArn: String
@@ -28152,6 +31056,8 @@ extension QuickSight {
     public struct Filter: AWSEncodableShape & AWSDecodableShape {
         /// A CategoryFilter filters text values. For more information, see Adding text filters in the Amazon Quick Suite User Guide.
         public let categoryFilter: CategoryFilter?
+        /// A HierarchyFilter filters data by drilling down through an ordered list of columns. Each level in the list narrows the data by one column, and the selected values at each level determine which values are available at the next.
+        public let hierarchyFilter: HierarchyFilter?
         /// A NestedFilter filters data with a subset of data that is defined by the nested inner filter.
         public let nestedFilter: NestedFilter?
         /// A NumericEqualityFilter filters numeric values that equal or do not equal a given numeric value.
@@ -28168,8 +31074,9 @@ extension QuickSight {
         public let topBottomFilter: TopBottomFilter?
 
         @inlinable
-        public init(categoryFilter: CategoryFilter? = nil, nestedFilter: NestedFilter? = nil, numericEqualityFilter: NumericEqualityFilter? = nil, numericRangeFilter: NumericRangeFilter? = nil, relativeDatesFilter: RelativeDatesFilter? = nil, timeEqualityFilter: TimeEqualityFilter? = nil, timeRangeFilter: TimeRangeFilter? = nil, topBottomFilter: TopBottomFilter? = nil) {
+        public init(categoryFilter: CategoryFilter? = nil, hierarchyFilter: HierarchyFilter? = nil, nestedFilter: NestedFilter? = nil, numericEqualityFilter: NumericEqualityFilter? = nil, numericRangeFilter: NumericRangeFilter? = nil, relativeDatesFilter: RelativeDatesFilter? = nil, timeEqualityFilter: TimeEqualityFilter? = nil, timeRangeFilter: TimeRangeFilter? = nil, topBottomFilter: TopBottomFilter? = nil) {
             self.categoryFilter = categoryFilter
+            self.hierarchyFilter = hierarchyFilter
             self.nestedFilter = nestedFilter
             self.numericEqualityFilter = numericEqualityFilter
             self.numericRangeFilter = numericRangeFilter
@@ -28181,6 +31088,7 @@ extension QuickSight {
 
         public func validate(name: String) throws {
             try self.categoryFilter?.validate(name: "\(name).categoryFilter")
+            try self.hierarchyFilter?.validate(name: "\(name).hierarchyFilter")
             try self.nestedFilter?.validate(name: "\(name).nestedFilter")
             try self.numericEqualityFilter?.validate(name: "\(name).numericEqualityFilter")
             try self.numericRangeFilter?.validate(name: "\(name).numericRangeFilter")
@@ -28192,6 +31100,7 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case categoryFilter = "CategoryFilter"
+            case hierarchyFilter = "HierarchyFilter"
             case nestedFilter = "NestedFilter"
             case numericEqualityFilter = "NumericEqualityFilter"
             case numericRangeFilter = "NumericRangeFilter"
@@ -28235,6 +31144,10 @@ extension QuickSight {
         public let dateTimePicker: FilterDateTimePickerControl?
         /// A control to display a dropdown list with buttons that are used to select a single value.
         public let dropdown: FilterDropDownControl?
+        /// A control from a hierarchy filter that displays the hierarchy as a dropdown list. You can expand a value to see and select the values beneath it, and select either a single value or multiple values.
+        public let hierarchyDropdown: HierarchyFilterDropDownControl?
+        /// A control from a hierarchy filter that displays the hierarchy as a list. You can expand a value to see and select the values beneath it, and select either a single value or multiple values.
+        public let hierarchyList: HierarchyFilterListControl?
         /// A control to display a list of buttons or boxes. This is used to select either a single value or multiple values.
         public let list: FilterListControl?
         /// A control from a date filter that is used to specify the relative date.
@@ -28247,10 +31160,12 @@ extension QuickSight {
         public let textField: FilterTextFieldControl?
 
         @inlinable
-        public init(crossSheet: FilterCrossSheetControl? = nil, dateTimePicker: FilterDateTimePickerControl? = nil, dropdown: FilterDropDownControl? = nil, list: FilterListControl? = nil, relativeDateTime: FilterRelativeDateTimeControl? = nil, slider: FilterSliderControl? = nil, textArea: FilterTextAreaControl? = nil, textField: FilterTextFieldControl? = nil) {
+        public init(crossSheet: FilterCrossSheetControl? = nil, dateTimePicker: FilterDateTimePickerControl? = nil, dropdown: FilterDropDownControl? = nil, hierarchyDropdown: HierarchyFilterDropDownControl? = nil, hierarchyList: HierarchyFilterListControl? = nil, list: FilterListControl? = nil, relativeDateTime: FilterRelativeDateTimeControl? = nil, slider: FilterSliderControl? = nil, textArea: FilterTextAreaControl? = nil, textField: FilterTextFieldControl? = nil) {
             self.crossSheet = crossSheet
             self.dateTimePicker = dateTimePicker
             self.dropdown = dropdown
+            self.hierarchyDropdown = hierarchyDropdown
+            self.hierarchyList = hierarchyList
             self.list = list
             self.relativeDateTime = relativeDateTime
             self.slider = slider
@@ -28262,6 +31177,8 @@ extension QuickSight {
             try self.crossSheet?.validate(name: "\(name).crossSheet")
             try self.dateTimePicker?.validate(name: "\(name).dateTimePicker")
             try self.dropdown?.validate(name: "\(name).dropdown")
+            try self.hierarchyDropdown?.validate(name: "\(name).hierarchyDropdown")
+            try self.hierarchyList?.validate(name: "\(name).hierarchyList")
             try self.list?.validate(name: "\(name).list")
             try self.relativeDateTime?.validate(name: "\(name).relativeDateTime")
             try self.slider?.validate(name: "\(name).slider")
@@ -28273,6 +31190,8 @@ extension QuickSight {
             case crossSheet = "CrossSheet"
             case dateTimePicker = "DateTimePicker"
             case dropdown = "Dropdown"
+            case hierarchyDropdown = "HierarchyDropdown"
+            case hierarchyList = "HierarchyList"
             case list = "List"
             case relativeDateTime = "RelativeDateTime"
             case slider = "Slider"
@@ -30102,11 +33021,11 @@ extension QuickSight {
         public let awsAccountId: String
         /// The configuration of the experience that you are embedding.
         public let experienceConfiguration: AnonymousUserEmbeddingExperienceConfiguration
-        /// The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Amazon Quick custom namespace, set this to default.
+        /// The Amazon Quick Sight namespace that the anonymous user virtually belongs to. If you are not using an Quick custom namespace, set this to default.
         public let namespace: String
         /// How many minutes the session is valid. The session lifetime must be in [15-600] minutes range.
         public let sessionLifetimeInMinutes: Int64?
-        /// Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the SessionTags parameter, make sure that you have configured the relevant datasets using the DataSet$RowLevelPermissionTagConfiguration parameter so that session tags can be used to provide row-level security. When using SessionTags in GenerateEmbedUrlForAnonymousUser,   Treat SessionTags as security credentials. Do not expose SessionTags to end users or client-side code.   Implement server-side controls. Ensure that SessionTags are set exclusively by your trusted backend services, not by parameters that end users can modify.   Protect SessionTags from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.   Review your architecture. If downstream customers or partners are allowed to call the GenerateEmbedUrlForAnonymousUser API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.   Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see Using Row-Level Security (RLS) with Tags in the Amazon Quick User Guide.
+        /// Session tags are user-specified strings that identify a session in your application. You can use these tags to implement row-level security (RLS) controls. Before you use the SessionTags parameter, make sure that you have configured the relevant datasets using the DataSet$RowLevelPermissionTagConfiguration parameter so that session tags can be used to provide row-level security. When using SessionTags in GenerateEmbedUrlForAnonymousUser,   Treat SessionTags as security credentials. Do not expose SessionTags to end users or client-side code.   Implement server-side controls. Ensure that SessionTags are set exclusively by your trusted backend services, not by parameters that end users can modify.   Protect SessionTags from enumeration. Ensure that users in one tenant cannot discover or guess sessionTag values belonging to other tenants.   Review your architecture. If downstream customers or partners are allowed to call the GenerateEmbedUrlForAnonymousUser API directly, evaluate whether those parties could specify sessionTag values for tenants they should not access.   Besides, these are not the tags used for the Amazon Web Services resource tagging feature. For more information, see Using Row-Level Security (RLS) with Tags in the Quick User Guide.
         public let sessionTags: [SessionTag]?
 
         @inlinable
@@ -30159,7 +33078,7 @@ extension QuickSight {
     }
 
     public struct GenerateEmbedUrlForAnonymousUserResponse: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) to use for the anonymous Amazon Quick user.
+        /// The Amazon Resource Name (ARN) to use for the anonymous Quick user.
         public let anonymousUserArn: String
         /// The embed URL for the dashboard.
         public let embedUrl: String
@@ -31538,7 +34457,7 @@ extension QuickSight {
         public let statePersistenceEnabled: Bool?
         /// Remove the undo/redo button on the embedded dashboard. The default is FALSE, which enables the undo/redo button.
         public let undoRedoDisabled: Bool?
-        /// The Amazon Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any Amazon Quick users in your account (readers, authors, or admins) authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.   Omit this parameter for users in the third group – IAM users and IAM role-based sessions.
+        /// The Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any Quick users in your account (readers, authors, or admins) authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation.   Omit this parameter for users in the third group – IAM users and IAM role-based sessions.
         public let userArn: String?
 
         @inlinable
@@ -31865,6 +34784,67 @@ extension QuickSight {
         }
     }
 
+    public struct GetPolicyAssignmentRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the principal.
+        public let accountId: String
+        /// The type of policy to describe. Choose one of the following values:    LIMITS_PROFILE – A limits profile that sets resource usage limits.    CUSTOM_PERMISSIONS – A custom permissions profile that restricts the capabilities available to a principal.
+        public let policyType: PolicyType
+        /// The ARN of the user, group, or account.
+        public let principalArn: String
+
+        @inlinable
+        public init(accountId: String, policyType: PolicyType, principalArn: String) {
+            self.accountId = accountId
+            self.policyType = policyType
+            self.principalArn = principalArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            request.encodeQuery(self.policyType, key: "PolicyType")
+            request.encodeQuery(self.principalArn, key: "PrincipalArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.principalArn, name: "principalArn", parent: name, max: 2048)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, min: 1)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, pattern: "^arn:.+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetPolicyAssignmentResponse: AWSDecodableShape {
+        /// The ARN of the policy that the principal has. The response doesn't include this value if the principal has no policy of the requested type.
+        public let policyArn: String?
+        /// The display name of the assigned policy. This value is absent if the policy has no name or the name can't be retrieved.
+        public let policyName: String?
+        /// The current revision of the assignment. Pass this value in a later PutPolicyAssignment or DeletePolicyAssignment request to make sure that the assignment hasn't changed.
+        public let revision: Int64?
+        /// The date and time that the assignment was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(policyArn: String? = nil, policyName: String? = nil, revision: Int64? = nil, updatedAt: Date? = nil) {
+            self.policyArn = policyArn
+            self.policyName = policyName
+            self.revision = revision
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyArn = "PolicyArn"
+            case policyName = "PolicyName"
+            case revision = "Revision"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct GetSessionEmbedUrlRequest: AWSEncodableShape {
         /// The ID for the Amazon Web Services account associated with your Amazon Quick Sight subscription.
         public let awsAccountId: String
@@ -31872,7 +34852,7 @@ extension QuickSight {
         public let entryPoint: String?
         /// How many minutes the session is valid. The session lifetime must be 15-600 minutes.
         public let sessionLifetimeInMinutes: Int64?
-        /// The Amazon Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any type of Amazon Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation   Omit this parameter for users in the third group, IAM users and IAM role-based sessions.
+        /// The Quick user's Amazon Resource Name (ARN), for use with QUICKSIGHT identity type. You can use this for any type of Quick users in your account (readers, authors, or admins). They need to be authenticated as one of the following:   Active Directory (AD) users or group members   Invited nonfederated users   IAM users and IAM role-based sessions authenticated through Federated Single Sign-On using SAML, OpenID Connect, or IAM federation   Omit this parameter for users in the third group, IAM users and IAM role-based sessions.
         public let userArn: String?
 
         @inlinable
@@ -32586,6 +35566,295 @@ extension QuickSight {
         }
     }
 
+    public struct HierarchyFilter: AWSEncodableShape & AWSDecodableShape {
+        /// The column that anchors the filter. This column determines the dataset that the whole filter applies to, so every column in HierarchyLevels and in HierarchyTree must belong to the same dataset.
+        public let column: ColumnIdentifier
+        /// The default configurations for the associated controls. This applies only for filters that are scoped to multiple sheets.
+        public let defaultFilterControlConfiguration: DefaultFilterControlConfiguration?
+        /// An identifier that uniquely identifies a filter within a dashboard, analysis, or template.
+        public let filterId: String
+        /// The ordered list of columns that defines the drill-down path of the filter. The first level is the top of the hierarchy. You can specify a maximum of 5 levels.
+        public let hierarchyLevels: [HierarchyFilterLevel]
+        /// The tree of selected values for the filter. Each node records the values that are selected at one level of the hierarchy, and its children record the selections beneath those values. Omit this attribute to define the drill-down path without restricting any values.
+        public let hierarchyTree: HierarchyFilterNode?
+        /// Determines whether the values selected in HierarchyTree are kept or removed. Choose one of the following options:    INCLUDE: Keep only the selected values.    EXCLUDE: Remove the selected values.
+        public let matchOperator: HierarchyFilterMatchOperator
+        /// This option determines how null values should be treated when filtering data.    ALL_VALUES: Include null values in filtered results.    NULLS_ONLY: Only include null values in filtered results.    NON_NULLS_ONLY: Exclude null values from filtered results.
+        public let nullOption: FilterNullOption
+
+        @inlinable
+        public init(column: ColumnIdentifier, defaultFilterControlConfiguration: DefaultFilterControlConfiguration? = nil, filterId: String, hierarchyLevels: [HierarchyFilterLevel], hierarchyTree: HierarchyFilterNode? = nil, matchOperator: HierarchyFilterMatchOperator, nullOption: FilterNullOption) {
+            self.column = column
+            self.defaultFilterControlConfiguration = defaultFilterControlConfiguration
+            self.filterId = filterId
+            self.hierarchyLevels = hierarchyLevels
+            self.hierarchyTree = hierarchyTree
+            self.matchOperator = matchOperator
+            self.nullOption = nullOption
+        }
+
+        public func validate(name: String) throws {
+            try self.column.validate(name: "\(name).column")
+            try self.defaultFilterControlConfiguration?.validate(name: "\(name).defaultFilterControlConfiguration")
+            try self.validate(self.filterId, name: "filterId", parent: name, max: 512)
+            try self.validate(self.filterId, name: "filterId", parent: name, min: 1)
+            try self.validate(self.filterId, name: "filterId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.hierarchyLevels.forEach {
+                try $0.validate(name: "\(name).hierarchyLevels[]")
+            }
+            try self.validate(self.hierarchyLevels, name: "hierarchyLevels", parent: name, max: 5)
+            try self.validate(self.hierarchyLevels, name: "hierarchyLevels", parent: name, min: 1)
+            try self.hierarchyTree?.validate(name: "\(name).hierarchyTree")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case column = "Column"
+            case defaultFilterControlConfiguration = "DefaultFilterControlConfiguration"
+            case filterId = "FilterId"
+            case hierarchyLevels = "HierarchyLevels"
+            case hierarchyTree = "HierarchyTree"
+            case matchOperator = "MatchOperator"
+            case nullOption = "NullOption"
+        }
+    }
+
+    public struct HierarchyFilterDropDownControl: AWSEncodableShape & AWSDecodableShape {
+        /// The visibility configuration of the Apply button on a HierarchyFilterDropDownControl.
+        public let commitMode: CommitMode?
+        /// The sort configuration for the values displayed in the control. Only one sort configuration can be applied per control.
+        public let controlSortConfigurations: [ControlSortConfiguration]?
+        /// The title text format configuration for the control.
+        public let controlTitleFormatText: ControlTitleFormatText?
+        /// The display options of a control.
+        public let displayOptions: HierarchyFilterDropDownControlDisplayOptions?
+        /// The ID of the HierarchyFilterDropDownControl.
+        public let filterControlId: String
+        /// The source filter ID of the HierarchyFilterDropDownControl. This must be the FilterId of a HierarchyFilter.
+        public let sourceFilterId: String
+        /// The title of the HierarchyFilterDropDownControl.
+        public let title: String?
+        /// The type of the HierarchyFilterDropDownControl. Choose one of the following options:    MULTI_SELECT: The user can select multiple entries from a dropdown menu.    SINGLE_SELECT: The user can select a single entry from a dropdown menu.
+        public let type: SheetControlListType?
+
+        @inlinable
+        public init(commitMode: CommitMode? = nil, controlSortConfigurations: [ControlSortConfiguration]? = nil, controlTitleFormatText: ControlTitleFormatText? = nil, displayOptions: HierarchyFilterDropDownControlDisplayOptions? = nil, filterControlId: String, sourceFilterId: String, title: String? = nil, type: SheetControlListType? = nil) {
+            self.commitMode = commitMode
+            self.controlSortConfigurations = controlSortConfigurations
+            self.controlTitleFormatText = controlTitleFormatText
+            self.displayOptions = displayOptions
+            self.filterControlId = filterControlId
+            self.sourceFilterId = sourceFilterId
+            self.title = title
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.controlSortConfigurations?.forEach {
+                try $0.validate(name: "\(name).controlSortConfigurations[]")
+            }
+            try self.validate(self.controlSortConfigurations, name: "controlSortConfigurations", parent: name, max: 1)
+            try self.controlTitleFormatText?.validate(name: "\(name).controlTitleFormatText")
+            try self.displayOptions?.validate(name: "\(name).displayOptions")
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, max: 512)
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, min: 1)
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, max: 512)
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, min: 1)
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.title, name: "title", parent: name, max: 2048)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitMode = "CommitMode"
+            case controlSortConfigurations = "ControlSortConfigurations"
+            case controlTitleFormatText = "ControlTitleFormatText"
+            case displayOptions = "DisplayOptions"
+            case filterControlId = "FilterControlId"
+            case sourceFilterId = "SourceFilterId"
+            case title = "Title"
+            case type = "Type"
+        }
+    }
+
+    public struct HierarchyFilterDropDownControlDisplayOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of info icon label options.
+        public let infoIconLabelOptions: SheetControlInfoIconLabelOptions?
+        /// The options to configure the title visibility, name, and font size.
+        public let titleOptions: LabelOptions?
+
+        @inlinable
+        public init(infoIconLabelOptions: SheetControlInfoIconLabelOptions? = nil, titleOptions: LabelOptions? = nil) {
+            self.infoIconLabelOptions = infoIconLabelOptions
+            self.titleOptions = titleOptions
+        }
+
+        public func validate(name: String) throws {
+            try self.infoIconLabelOptions?.validate(name: "\(name).infoIconLabelOptions")
+            try self.titleOptions?.validate(name: "\(name).titleOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case infoIconLabelOptions = "InfoIconLabelOptions"
+            case titleOptions = "TitleOptions"
+        }
+    }
+
+    public struct HierarchyFilterLevel: AWSEncodableShape & AWSDecodableShape {
+        /// The column that this level of the hierarchy drills down by. This column must belong to the same dataset as HierarchyFilter$Column.
+        public let column: ColumnIdentifier
+
+        @inlinable
+        public init(column: ColumnIdentifier) {
+            self.column = column
+        }
+
+        public func validate(name: String) throws {
+            try self.column.validate(name: "\(name).column")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case column = "Column"
+        }
+    }
+
+    public struct HierarchyFilterListControl: AWSEncodableShape & AWSDecodableShape {
+        /// The visibility configuration of the Apply button on a HierarchyFilterListControl.
+        public let commitMode: CommitMode?
+        /// The sort configuration for the values displayed in the control. Only one sort configuration can be applied per control.
+        public let controlSortConfigurations: [ControlSortConfiguration]?
+        /// The title text format configuration for the control.
+        public let controlTitleFormatText: ControlTitleFormatText?
+        /// The display options of a control.
+        public let displayOptions: HierarchyFilterListControlDisplayOptions?
+        /// The ID of the HierarchyFilterListControl.
+        public let filterControlId: String
+        /// The source filter ID of the HierarchyFilterListControl. This must be the FilterId of a HierarchyFilter.
+        public let sourceFilterId: String
+        /// The title of the HierarchyFilterListControl.
+        public let title: String?
+        /// The type of the HierarchyFilterListControl. Choose one of the following options:    MULTI_SELECT: The user can select multiple entries from the list.    SINGLE_SELECT: The user can select a single entry from the list.
+        public let type: SheetControlListType?
+
+        @inlinable
+        public init(commitMode: CommitMode? = nil, controlSortConfigurations: [ControlSortConfiguration]? = nil, controlTitleFormatText: ControlTitleFormatText? = nil, displayOptions: HierarchyFilterListControlDisplayOptions? = nil, filterControlId: String, sourceFilterId: String, title: String? = nil, type: SheetControlListType? = nil) {
+            self.commitMode = commitMode
+            self.controlSortConfigurations = controlSortConfigurations
+            self.controlTitleFormatText = controlTitleFormatText
+            self.displayOptions = displayOptions
+            self.filterControlId = filterControlId
+            self.sourceFilterId = sourceFilterId
+            self.title = title
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.controlSortConfigurations?.forEach {
+                try $0.validate(name: "\(name).controlSortConfigurations[]")
+            }
+            try self.validate(self.controlSortConfigurations, name: "controlSortConfigurations", parent: name, max: 1)
+            try self.controlTitleFormatText?.validate(name: "\(name).controlTitleFormatText")
+            try self.displayOptions?.validate(name: "\(name).displayOptions")
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, max: 512)
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, min: 1)
+            try self.validate(self.filterControlId, name: "filterControlId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, max: 512)
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, min: 1)
+            try self.validate(self.sourceFilterId, name: "sourceFilterId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.title, name: "title", parent: name, max: 2048)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case commitMode = "CommitMode"
+            case controlSortConfigurations = "ControlSortConfigurations"
+            case controlTitleFormatText = "ControlTitleFormatText"
+            case displayOptions = "DisplayOptions"
+            case filterControlId = "FilterControlId"
+            case sourceFilterId = "SourceFilterId"
+            case title = "Title"
+            case type = "Type"
+        }
+    }
+
+    public struct HierarchyFilterListControlDisplayOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The configuration of info icon label options.
+        public let infoIconLabelOptions: SheetControlInfoIconLabelOptions?
+        /// The configuration of the search options in a hierarchy list control.
+        public let searchOptions: HierarchyFilterListControlSearchOptions?
+        /// The options to configure the title visibility, name, and font size.
+        public let titleOptions: LabelOptions?
+
+        @inlinable
+        public init(infoIconLabelOptions: SheetControlInfoIconLabelOptions? = nil, searchOptions: HierarchyFilterListControlSearchOptions? = nil, titleOptions: LabelOptions? = nil) {
+            self.infoIconLabelOptions = infoIconLabelOptions
+            self.searchOptions = searchOptions
+            self.titleOptions = titleOptions
+        }
+
+        public func validate(name: String) throws {
+            try self.infoIconLabelOptions?.validate(name: "\(name).infoIconLabelOptions")
+            try self.titleOptions?.validate(name: "\(name).titleOptions")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case infoIconLabelOptions = "InfoIconLabelOptions"
+            case searchOptions = "SearchOptions"
+            case titleOptions = "TitleOptions"
+        }
+    }
+
+    public struct HierarchyFilterListControlSearchOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The visibility configuration of the search options in a hierarchy list control.
+        public let visibility: Visibility?
+
+        @inlinable
+        public init(visibility: Visibility? = nil) {
+            self.visibility = visibility
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case visibility = "Visibility"
+        }
+    }
+
+    public struct HierarchyFilterNode: AWSEncodableShape & AWSDecodableShape {
+        /// The nodes that record the selections at the next level of the hierarchy. You can specify a maximum of 1,000 children per node.
+        public let children: [HierarchyFilterNode]?
+        /// The column that this node selects values from. This column must match the column of the corresponding level in HierarchyFilter$HierarchyLevels. The node at depth 1 must match the first level, the node at depth 2 must match the second level, and so on.
+        public let column: ColumnIdentifier
+        /// The values that are selected at this level of the hierarchy. You can specify a maximum of 2,000 values per node.
+        public let hierarchyValues: [String]?
+        /// The value in the parent node's HierarchyValues that this node belongs to. When a parent selects several values, each of its children repeats one of them here to identify which branch of the hierarchy that child describes. Omit this attribute on the root node of HierarchyTree, which has no parent.
+        public let parentValue: String?
+
+        @inlinable
+        public init(children: [HierarchyFilterNode]? = nil, column: ColumnIdentifier, hierarchyValues: [String]? = nil, parentValue: String? = nil) {
+            self.children = children
+            self.column = column
+            self.hierarchyValues = hierarchyValues
+            self.parentValue = parentValue
+        }
+
+        public func validate(name: String) throws {
+            try self.children?.forEach {
+                try $0.validate(name: "\(name).children[]")
+            }
+            try self.validate(self.children, name: "children", parent: name, max: 1000)
+            try self.column.validate(name: "\(name).column")
+            try self.hierarchyValues?.forEach {
+                try validate($0, name: "hierarchyValues[]", parent: name, max: 512)
+            }
+            try self.validate(self.hierarchyValues, name: "hierarchyValues", parent: name, max: 2000)
+            try self.validate(self.parentValue, name: "parentValue", parent: name, max: 512)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case children = "Children"
+            case column = "Column"
+            case hierarchyValues = "HierarchyValues"
+            case parentValue = "ParentValue"
+        }
+    }
+
     public struct HistogramAggregatedFieldWells: AWSEncodableShape & AWSDecodableShape {
         /// The value field wells of a histogram. Values are aggregated by COUNT or DISTINCT_COUNT.
         public let values: [MeasureField]?
@@ -32833,6 +36102,26 @@ extension QuickSight {
         }
     }
 
+    public struct IdcTrustedTokenIssuerConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The ARN of the trusted token issuer in IAM Identity Center.
+        public let idcTrustedTokenIssuerArn: String
+
+        @inlinable
+        public init(idcTrustedTokenIssuerArn: String) {
+            self.idcTrustedTokenIssuerArn = idcTrustedTokenIssuerArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.idcTrustedTokenIssuerArn, name: "idcTrustedTokenIssuerArn", parent: name, max: 1284)
+            try self.validate(self.idcTrustedTokenIssuerArn, name: "idcTrustedTokenIssuerArn", parent: name, min: 20)
+            try self.validate(self.idcTrustedTokenIssuerArn, name: "idcTrustedTokenIssuerArn", parent: name, pattern: "^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):sso::\\d{12}:trustedTokenIssuer/(sso)?ins-[a-zA-Z0-9-.]{16}/tti-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idcTrustedTokenIssuerArn = "IdcTrustedTokenIssuerArn"
+        }
+    }
+
     public struct Identifier: AWSEncodableShape & AWSDecodableShape {
         /// The identity of the identifier.
         public let identity: String
@@ -32879,6 +36168,131 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case message = "Message"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct IdpAuthorizingConfig: AWSDecodableShape {
+        /// A trusted token issuer configuration. When you provide it, Quick Sight authenticates the user with the external IdP and then exchanges the token with IAM Identity Center through the specified trusted token issuer. You can't change it after the application is created.
+        public let idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig?
+        /// The details of the external IdP configuration. This is present when the IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE.
+        public let idpAuthorizingConfigurationDetail: IdpAuthorizingConfigurationDetail?
+        /// How users of the access control application are authenticated.
+        public let idpAuthorizingType: IdpAuthorizingType
+
+        @inlinable
+        public init(idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig? = nil, idpAuthorizingConfigurationDetail: IdpAuthorizingConfigurationDetail? = nil, idpAuthorizingType: IdpAuthorizingType) {
+            self.idcTrustedTokenIssuerConfiguration = idcTrustedTokenIssuerConfiguration
+            self.idpAuthorizingConfigurationDetail = idpAuthorizingConfigurationDetail
+            self.idpAuthorizingType = idpAuthorizingType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idcTrustedTokenIssuerConfiguration = "IdcTrustedTokenIssuerConfiguration"
+            case idpAuthorizingConfigurationDetail = "IdpAuthorizingConfigurationDetail"
+            case idpAuthorizingType = "IdpAuthorizingType"
+        }
+    }
+
+    public struct IdpAuthorizingConfigInput: AWSEncodableShape {
+        /// A trusted token issuer configuration. When you provide it, Quick Sight authenticates the user with the external IdP and then exchanges the token with IAM Identity Center through the specified trusted token issuer. You can't change it after the application is created. This is required when the application uses an external IdP and its namespace uses IAM Identity Center.
+        public let idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig?
+        /// The details of the external IdP configuration. This is present when the IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE.
+        public let idpAuthorizingConfigurationDetailInput: IdpAuthorizingConfigurationDetailInput?
+        /// How users of the access control application are authenticated.
+        public let idpAuthorizingType: IdpAuthorizingType
+
+        @inlinable
+        public init(idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig? = nil, idpAuthorizingConfigurationDetailInput: IdpAuthorizingConfigurationDetailInput? = nil, idpAuthorizingType: IdpAuthorizingType) {
+            self.idcTrustedTokenIssuerConfiguration = idcTrustedTokenIssuerConfiguration
+            self.idpAuthorizingConfigurationDetailInput = idpAuthorizingConfigurationDetailInput
+            self.idpAuthorizingType = idpAuthorizingType
+        }
+
+        public func validate(name: String) throws {
+            try self.idcTrustedTokenIssuerConfiguration?.validate(name: "\(name).idcTrustedTokenIssuerConfiguration")
+            try self.idpAuthorizingConfigurationDetailInput?.validate(name: "\(name).idpAuthorizingConfigurationDetailInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idcTrustedTokenIssuerConfiguration = "IdcTrustedTokenIssuerConfiguration"
+            case idpAuthorizingConfigurationDetailInput = "IdpAuthorizingConfigurationDetailInput"
+            case idpAuthorizingType = "IdpAuthorizingType"
+        }
+    }
+
+    public struct IdpAuthorizingConfigSummary: AWSDecodableShape {
+        /// A trusted token issuer configuration. When you provide it, Quick Sight authenticates the user with the external IdP and then exchanges the token with IAM Identity Center through the specified trusted token issuer. You can't change it after the application is created.
+        public let idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig?
+        /// The details of the external IdP configuration. This is present when the IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE.
+        public let idpAuthorizingConfigurationSummaryDetail: IdpAuthorizingConfigurationSummaryDetail?
+        /// How users of the access control application are authenticated.
+        public let idpAuthorizingType: IdpAuthorizingType
+
+        @inlinable
+        public init(idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig? = nil, idpAuthorizingConfigurationSummaryDetail: IdpAuthorizingConfigurationSummaryDetail? = nil, idpAuthorizingType: IdpAuthorizingType) {
+            self.idcTrustedTokenIssuerConfiguration = idcTrustedTokenIssuerConfiguration
+            self.idpAuthorizingConfigurationSummaryDetail = idpAuthorizingConfigurationSummaryDetail
+            self.idpAuthorizingType = idpAuthorizingType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idcTrustedTokenIssuerConfiguration = "IdcTrustedTokenIssuerConfiguration"
+            case idpAuthorizingConfigurationSummaryDetail = "IdpAuthorizingConfigurationSummaryDetail"
+            case idpAuthorizingType = "IdpAuthorizingType"
+        }
+    }
+
+    public struct IdpAuthorizingConfigUpdateInput: AWSEncodableShape {
+        /// A trusted token issuer configuration. When you provide it, Quick Sight authenticates the user with the external IdP and then exchanges the token with IAM Identity Center through the specified trusted token issuer. You can't change it after the application is created.
+        public let idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig?
+        /// The details of the external IdP configuration. This is present when the IdpAuthorizingType is EXTERNAL_IDP_PUBLIC_AUTH_CODE or EXTERNAL_IDP_CONFIDENTIAL_AUTH_CODE.
+        public let idpAuthorizingConfigurationDetailInput: IdpAuthorizingConfigurationDetailUpdateInput?
+        /// How users of the access control application are authenticated.
+        public let idpAuthorizingType: IdpAuthorizingType
+
+        @inlinable
+        public init(idcTrustedTokenIssuerConfiguration: IdcTrustedTokenIssuerConfig? = nil, idpAuthorizingConfigurationDetailInput: IdpAuthorizingConfigurationDetailUpdateInput? = nil, idpAuthorizingType: IdpAuthorizingType) {
+            self.idcTrustedTokenIssuerConfiguration = idcTrustedTokenIssuerConfiguration
+            self.idpAuthorizingConfigurationDetailInput = idpAuthorizingConfigurationDetailInput
+            self.idpAuthorizingType = idpAuthorizingType
+        }
+
+        public func validate(name: String) throws {
+            try self.idcTrustedTokenIssuerConfiguration?.validate(name: "\(name).idcTrustedTokenIssuerConfiguration")
+            try self.idpAuthorizingConfigurationDetailInput?.validate(name: "\(name).idpAuthorizingConfigurationDetailInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idcTrustedTokenIssuerConfiguration = "IdcTrustedTokenIssuerConfiguration"
+            case idpAuthorizingConfigurationDetailInput = "IdpAuthorizingConfigurationDetailInput"
+            case idpAuthorizingType = "IdpAuthorizingType"
+        }
+    }
+
+    public struct IdpClientSecretInput: AWSEncodableShape {
+        /// The ARN of the Amazon Web Services Secrets Manager secret that holds the client secret, for each Region.
+        public let regionalSecretManagerArns: [String: String]
+
+        @inlinable
+        public init(regionalSecretManagerArns: [String: String]) {
+            self.regionalSecretManagerArns = regionalSecretManagerArns
+        }
+
+        public func validate(name: String) throws {
+            try self.regionalSecretManagerArns.forEach {
+                try validate($0.key, name: "regionalSecretManagerArns.key", parent: name, max: 30)
+                try validate($0.key, name: "regionalSecretManagerArns.key", parent: name, min: 5)
+                try validate($0.key, name: "regionalSecretManagerArns.key", parent: name, pattern: "^[a-z]{2}(-[a-z]+)+-[0-9]+$")
+                try validate($0.value, name: "regionalSecretManagerArns[\"\($0.key)\"]", parent: name, max: 2048)
+                try validate($0.value, name: "regionalSecretManagerArns[\"\($0.key)\"]", parent: name, min: 20)
+                try validate($0.value, name: "regionalSecretManagerArns[\"\($0.key)\"]", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$")
+            }
+            try self.validate(self.regionalSecretManagerArns, name: "regionalSecretManagerArns", parent: name, max: 10)
+            try self.validate(self.regionalSecretManagerArns, name: "regionalSecretManagerArns", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regionalSecretManagerArns = "RegionalSecretManagerArns"
         }
     }
 
@@ -33174,6 +36588,130 @@ extension QuickSight {
         }
     }
 
+    public struct InboundConnector: AWSDecodableShape {
+        /// The ARN of the inbound connector.
+        public let arn: String
+        /// The time when the inbound connector was created.
+        public let createdTime: Date
+        /// The description of the inbound connector.
+        public let description: String?
+        /// The configuration of the inbound connector.
+        public let inboundConnectorConfiguration: InboundConnectorConfig
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The time when the inbound connector was last updated.
+        public let lastUpdatedTime: Date
+        /// The name of the inbound connector.
+        public let name: String
+        /// The status of the inbound connector.
+        public let status: InboundConnectorStatus
+        /// The endpoint URL that clients use to reach Quick Sight through the inbound connector.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(arn: String, createdTime: Date, description: String? = nil, inboundConnectorConfiguration: InboundConnectorConfig, inboundConnectorId: String, lastUpdatedTime: Date, name: String, status: InboundConnectorStatus, tenantUrl: String) {
+            self.arn = arn
+            self.createdTime = createdTime
+            self.description = description
+            self.inboundConnectorConfiguration = inboundConnectorConfiguration
+            self.inboundConnectorId = inboundConnectorId
+            self.lastUpdatedTime = lastUpdatedTime
+            self.name = name
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdTime = "CreatedTime"
+            case description = "Description"
+            case inboundConnectorConfiguration = "InboundConnectorConfiguration"
+            case inboundConnectorId = "InboundConnectorId"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case name = "Name"
+            case status = "Status"
+            case tenantUrl = "TenantUrl"
+        }
+    }
+
+    public struct InboundConnectorApplicationAssociationSummary: AWSDecodableShape {
+        /// The ARN of the associated access control application.
+        public let accessControlApplicationArn: String
+        /// The time when the association was created.
+        public let createdTime: Date
+
+        @inlinable
+        public init(accessControlApplicationArn: String, createdTime: Date) {
+            self.accessControlApplicationArn = accessControlApplicationArn
+            self.createdTime = createdTime
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessControlApplicationArn = "AccessControlApplicationArn"
+            case createdTime = "CreatedTime"
+        }
+    }
+
+    public struct InboundConnectorConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The type of the inbound connector. You can't change the type after the connector is created.
+        public let inboundConnectorType: InboundConnectorType
+
+        @inlinable
+        public init(inboundConnectorType: InboundConnectorType) {
+            self.inboundConnectorType = inboundConnectorType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inboundConnectorType = "InboundConnectorType"
+        }
+    }
+
+    public struct InboundConnectorSummary: AWSDecodableShape {
+        /// The ARN of the inbound connector.
+        public let arn: String
+        /// The time when the inbound connector was created.
+        public let createdTime: Date
+        /// The description of the inbound connector.
+        public let description: String?
+        /// The configuration of the inbound connector.
+        public let inboundConnectorConfiguration: InboundConnectorConfig
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The time when the inbound connector was last updated.
+        public let lastUpdatedTime: Date
+        /// The name of the inbound connector.
+        public let name: String
+        /// The status of the inbound connector.
+        public let status: InboundConnectorStatus
+        /// The endpoint URL that clients use to reach Quick Sight through the inbound connector.
+        public let tenantUrl: String
+
+        @inlinable
+        public init(arn: String, createdTime: Date, description: String? = nil, inboundConnectorConfiguration: InboundConnectorConfig, inboundConnectorId: String, lastUpdatedTime: Date, name: String, status: InboundConnectorStatus, tenantUrl: String) {
+            self.arn = arn
+            self.createdTime = createdTime
+            self.description = description
+            self.inboundConnectorConfiguration = inboundConnectorConfiguration
+            self.inboundConnectorId = inboundConnectorId
+            self.lastUpdatedTime = lastUpdatedTime
+            self.name = name
+            self.status = status
+            self.tenantUrl = tenantUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdTime = "CreatedTime"
+            case description = "Description"
+            case inboundConnectorConfiguration = "InboundConnectorConfiguration"
+            case inboundConnectorId = "InboundConnectorId"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case name = "Name"
+            case status = "Status"
+            case tenantUrl = "TenantUrl"
+        }
+    }
+
     public struct IncrementalRefresh: AWSEncodableShape & AWSDecodableShape {
         /// The lookback window setup for an incremental refresh configuration.
         public let lookbackWindow: LookbackWindow
@@ -33304,7 +36842,7 @@ extension QuickSight {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.id, name: "id", parent: name, max: 64)
+            try self.validate(self.id, name: "id", parent: name, max: 256)
             try self.validate(self.id, name: "id", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 128)
             try self.validate(self.name, name: "name", parent: name, min: 1)
@@ -34432,6 +37970,76 @@ extension QuickSight {
         }
     }
 
+    public struct KnowledgeBaseRefreshFrequency: AWSEncodableShape & AWSDecodableShape {
+        /// The interval at which the schedule refreshes the knowledge base. Valid values include:    DAILY – The schedule refreshes the knowledge base once each day.    WEEKLY – The schedule refreshes the knowledge base once each week, on the day that you specify in RefreshOnDay.DayOfWeek.    MONTHLY – The schedule refreshes the knowledge base once each month, on the day that you specify in RefreshOnDay.DayOfMonth.    HOURLY – The schedule refreshes the knowledge base once each hour. Available only if your account is enabled for hourly refresh. Otherwise, the request fails with an InvalidParameterValueException.   For DAILY, WEEKLY, and MONTHLY intervals, the service chooses the time of day at which the refresh runs. You can't specify the time of day.
+        public let interval: KbRefreshInterval
+        /// The day on which the refresh runs. This parameter is required for a WEEKLY or MONTHLY interval: specify the day of the week for WEEKLY or the day of the month for MONTHLY. If you don't specify it for one of these intervals, the request fails. This parameter isn't used for a DAILY or HOURLY interval.
+        public let refreshOnDay: KnowledgeBaseScheduleRefreshOnEntity?
+
+        @inlinable
+        public init(interval: KbRefreshInterval, refreshOnDay: KnowledgeBaseScheduleRefreshOnEntity? = nil) {
+            self.interval = interval
+            self.refreshOnDay = refreshOnDay
+        }
+
+        public func validate(name: String) throws {
+            try self.refreshOnDay?.validate(name: "\(name).refreshOnDay")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case interval = "Interval"
+            case refreshOnDay = "RefreshOnDay"
+        }
+    }
+
+    public struct KnowledgeBaseRefreshScheduleSummary: AWSDecodableShape {
+        /// The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs.
+        public let scheduleFrequency: KnowledgeBaseRefreshFrequency
+        /// The unique identifier for the refresh schedule.
+        public let scheduleId: String
+        /// The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base.
+        public let startTime: Date?
+        /// The current state of the refresh schedule. A schedule that isn't ENABLED doesn't run refreshes.
+        public let state: ScheduleState?
+
+        @inlinable
+        public init(scheduleFrequency: KnowledgeBaseRefreshFrequency, scheduleId: String, startTime: Date? = nil, state: ScheduleState? = nil) {
+            self.scheduleFrequency = scheduleFrequency
+            self.scheduleId = scheduleId
+            self.startTime = startTime
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduleFrequency = "ScheduleFrequency"
+            case scheduleId = "ScheduleId"
+            case startTime = "StartTime"
+            case state = "State"
+        }
+    }
+
+    public struct KnowledgeBaseScheduleRefreshOnEntity: AWSEncodableShape & AWSDecodableShape {
+        /// The day of the month on which a monthly refresh runs. Valid values include:    1 through 28 – The refresh runs on that day of each month.    LAST_DAY_OF_MONTH – The refresh runs on the last day of each month.
+        public let dayOfMonth: String?
+        /// The day of the week on which a weekly refresh runs.
+        public let dayOfWeek: KbDayOfWeek?
+
+        @inlinable
+        public init(dayOfMonth: String? = nil, dayOfWeek: KbDayOfWeek? = nil) {
+            self.dayOfMonth = dayOfMonth
+            self.dayOfWeek = dayOfWeek
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dayOfMonth, name: "dayOfMonth", parent: name, pattern: "^(?:LAST_DAY_OF_MONTH|1[0-9]|2[0-8]|[12]|[3-9])$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dayOfMonth = "DayOfMonth"
+            case dayOfWeek = "DayOfWeek"
+        }
+    }
+
     public struct KnowledgeBaseSearchFilter: AWSEncodableShape {
         /// The name of the field to filter on.
         public let name: KnowledgeBaseSearchFilterName
@@ -35298,6 +38906,80 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case permissions = "Permissions"
+        }
+    }
+
+    public struct ListAccessControlApplicationsRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The maximum number of results to return. The default is 100.
+        public let maxResults: Int?
+        /// The namespace to filter by. If you don't specify a namespace, access control applications in all namespaces are returned.
+        public let namespace: String?
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(awsAccountId: String, maxResults: Int? = nil, namespace: String? = nil, nextToken: String? = nil) {
+            self.awsAccountId = awsAccountId
+            self.maxResults = maxResults
+            self.namespace = namespace
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.namespace, key: "namespace")
+            request.encodeQuery(self.nextToken, key: "next-token")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.namespace, name: "namespace", parent: name, max: 64)
+            try self.validate(self.namespace, name: "namespace", parent: name, pattern: "^[a-zA-Z0-9._-]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAccessControlApplicationsResponse: AWSDecodableShape {
+        /// A list of access control application summaries.
+        public let accessControlApplications: [AccessControlApplicationSummary]
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(accessControlApplications: [AccessControlApplicationSummary], nextToken: String? = nil, requestId: String, status: Int) {
+            self.accessControlApplications = accessControlApplications
+            self.nextToken = nextToken
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.accessControlApplications = try container.decode([AccessControlApplicationSummary].self, forKey: .accessControlApplications)
+            self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessControlApplications = "AccessControlApplications"
+            case nextToken = "NextToken"
+            case requestId = "RequestId"
         }
     }
 
@@ -36917,6 +40599,155 @@ extension QuickSight {
         }
     }
 
+    public struct ListInboundConnectorApplicationAssociationsRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The maximum number of results to return. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(awsAccountId: String, inboundConnectorId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.awsAccountId = awsAccountId
+            self.inboundConnectorId = inboundConnectorId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.inboundConnectorId, key: "InboundConnectorId")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.nextToken, key: "next-token")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListInboundConnectorApplicationAssociationsResponse: AWSDecodableShape {
+        /// A list of the access control applications that are associated with the inbound connector.
+        public let applicationAssociations: [InboundConnectorApplicationAssociationSummary]
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(applicationAssociations: [InboundConnectorApplicationAssociationSummary], nextToken: String? = nil, requestId: String, status: Int) {
+            self.applicationAssociations = applicationAssociations
+            self.nextToken = nextToken
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.applicationAssociations = try container.decode([InboundConnectorApplicationAssociationSummary].self, forKey: .applicationAssociations)
+            self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applicationAssociations = "ApplicationAssociations"
+            case nextToken = "NextToken"
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct ListInboundConnectorsRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The maximum number of results to return. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The inbound connector type to filter by.
+        public let type: [InboundConnectorType]?
+
+        @inlinable
+        public init(awsAccountId: String, maxResults: Int? = nil, nextToken: String? = nil, type: [InboundConnectorType]? = nil) {
+            self.awsAccountId = awsAccountId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.type = type
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.nextToken, key: "next-token")
+            request.encodeQuery(self.type, key: "type")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.type, name: "type", parent: name, max: 1)
+            try self.validate(self.type, name: "type", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListInboundConnectorsResponse: AWSDecodableShape {
+        /// A list of inbound connector summaries.
+        public let inboundConnectorSummaries: [InboundConnectorSummary]
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(inboundConnectorSummaries: [InboundConnectorSummary], nextToken: String? = nil, requestId: String, status: Int) {
+            self.inboundConnectorSummaries = inboundConnectorSummaries
+            self.nextToken = nextToken
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.inboundConnectorSummaries = try container.decode([InboundConnectorSummary].self, forKey: .inboundConnectorSummaries)
+            self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inboundConnectorSummaries = "InboundConnectorSummaries"
+            case nextToken = "NextToken"
+            case requestId = "RequestId"
+        }
+    }
+
     public struct ListIngestionsRequest: AWSEncodableShape {
         /// The Amazon Web Services account ID.
         public let awsAccountId: String
@@ -36986,6 +40817,88 @@ extension QuickSight {
             case ingestions = "Ingestions"
             case nextToken = "NextToken"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct ListKnowledgeBaseRefreshSchedulesRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the knowledge base.
+        public let awsAccountId: String
+        /// The unique identifier for the knowledge base.
+        public let knowledgeBaseId: String
+        /// The maximum number of results to return in a single page. Valid values are 1 through 100. If you don't specify a value, the default is 25.
+        public let maxResults: Int?
+        /// The token for the next set of results. If you don't specify a value, the request returns the first page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(awsAccountId: String, knowledgeBaseId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.awsAccountId = awsAccountId
+            self.knowledgeBaseId = knowledgeBaseId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
+            request.encodeQuery(self.maxResults, key: "max-results")
+            request.encodeQuery(self.nextToken, key: "next-token")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]*$")
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, max: 1024)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, min: 1)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, pattern: "^[0-9a-zA-Z-_=.+]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 800)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListKnowledgeBaseRefreshSchedulesResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the knowledge base that the schedules apply to.
+        public let knowledgeBaseArn: String
+        /// The token for the next set of results, or null if there are no more results.
+        public let nextToken: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// A list of refresh schedules for the knowledge base.
+        public let scheduleSummaries: [KnowledgeBaseRefreshScheduleSummary]
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(knowledgeBaseArn: String, nextToken: String? = nil, requestId: String? = nil, scheduleSummaries: [KnowledgeBaseRefreshScheduleSummary], status: Int? = nil) {
+            self.knowledgeBaseArn = knowledgeBaseArn
+            self.nextToken = nextToken
+            self.requestId = requestId
+            self.scheduleSummaries = scheduleSummaries
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
+            self.nextToken = try container.decodeIfPresent(String.self, forKey: .nextToken)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.scheduleSummaries = try container.decode([KnowledgeBaseRefreshScheduleSummary].self, forKey: .scheduleSummaries)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case knowledgeBaseArn = "KnowledgeBaseArn"
+            case nextToken = "NextToken"
+            case requestId = "RequestId"
+            case scheduleSummaries = "ScheduleSummaries"
         }
     }
 
@@ -37248,6 +41161,71 @@ extension QuickSight {
             case nextToken = "NextToken"
             case oAuthClientApplications = "OAuthClientApplications"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct ListPrincipalsForPolicyRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the policy.
+        public let accountId: String
+        /// The maximum number of results to return in a single call. Valid range is 1–100. If you don't specify a value, the operation returns up to 100 results.
+        public let maxResults: Int?
+        /// The token returned by a previous call. Use it to get the next page of results.
+        public let nextToken: String?
+        /// The ARN of the policy.
+        public let policyArn: String
+        /// An optional filter that limits the results to principals of the specified type. If you don't specify a value, the operation returns principals of all types. You can specify one of the following values:    USER – An Amazon Quick Sight user.    GROUP – An Amazon Quick Sight group.    ACCOUNT – The Amazon Quick Sight account.
+        public let principalType: PrincipalType?
+
+        @inlinable
+        public init(accountId: String, maxResults: Int? = nil, nextToken: String? = nil, policyArn: String, principalType: PrincipalType? = nil) {
+            self.accountId = accountId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.policyArn = policyArn
+            self.principalType = principalType
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+            request.encodeQuery(self.policyArn, key: "PolicyArn")
+            request.encodeQuery(self.principalType, key: "PrincipalType")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, max: 2048)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListPrincipalsForPolicyResponse: AWSDecodableShape {
+        /// The token for the next page of results. This value is absent if there are no more results.
+        public let nextToken: String?
+        /// A list of principals that the policy is assigned to.
+        public let principals: [PolicyPrincipal]
+
+        @inlinable
+        public init(nextToken: String? = nil, principals: [PolicyPrincipal]) {
+            self.nextToken = nextToken
+            self.principals = principals
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case principals = "Principals"
         }
     }
 
@@ -40173,6 +44151,32 @@ extension QuickSight {
         }
     }
 
+    public struct OneDriveClientCredentials: AWSEncodableShape {
+        /// The thumbprint of the certificate used for two-legged OAuth (2LO) authentication to OneDrive. This field is required.
+        public let certThumbprint: String
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to encrypt the OneDrive certificate credentials. This field is required.
+        public let kmsKeyArn: String
+
+        @inlinable
+        public init(certThumbprint: String, kmsKeyArn: String) {
+            self.certThumbprint = certThumbprint
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certThumbprint, name: "certThumbprint", parent: name, max: 128)
+            try self.validate(self.certThumbprint, name: "certThumbprint", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certThumbprint = "CertThumbprint"
+            case kmsKeyArn = "KmsKeyArn"
+        }
+    }
+
     public struct OneDriveParameters: AWSEncodableShape & AWSDecodableShape {
         /// The authentication type for the OneDrive data source. Valid values include:    TWO_LEGGED_OAUTH – Server-to-server authentication using client credentials that do not require user interaction.    THREE_LEGGED_OAUTH – Interactive OAuth that requires user consent.
         public let authType: AuthType?
@@ -41117,7 +45121,7 @@ extension QuickSight {
     public struct Permission: AWSEncodableShape & AWSDecodableShape {
         /// A list of actions that the principal can perform against the flow. The following are the list of values to set a principal as a flow owner:   quicksight:PublishFlow   quicksight:GetFlow   quicksight:UpdateFlowPermissions   quicksight:GetFlowSession   quicksight:StartFlowSession   quicksight:StopFlowSession   quicksight:UpdateFlowSession   quicksight:UnpublishFlow   quicksight:GetFlowStages   quicksight:DeleteFlow   quicksight:DescribeFlowPermissions   quicksight:UpdateFlow   quicksight:CreatePresignedUrl   The following are the list of values to set a principal as a flow viewer:   quicksight:GetFlow   quicksight:UpdateFlowSession   quicksight:StartFlowSession   quicksight:StopFlowSession   quicksight:GetFlowSession   quicksight:CreatePresignedUrl   quicksight:GetFlowStages
         public let actions: [String]
-        /// The Amazon Resource Name (ARN) of the principal.  This can be an Amazon Quick user, group or namespace associated with the flow. Namespace principal can only be set as a viewer and will grant everyone in the same namespace viewer permissions.
+        /// The Amazon Resource Name (ARN) of the principal.  This can be an Quick user, group or namespace associated with the flow. Namespace principal can only be set as a viewer and will grant everyone in the same namespace viewer permissions.
         public let principal: String
 
         @inlinable
@@ -42128,7 +46132,7 @@ extension QuickSight {
 
         public func validate(name: String) throws {
             try self.validate(self.labelName, name: "labelName", parent: name, max: 2047)
-            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 64)
+            try self.validate(self.newColumnId, name: "newColumnId", parent: name, max: 256)
             try self.validate(self.newColumnId, name: "newColumnId", parent: name, min: 1)
             try self.validate(self.newColumnName, name: "newColumnName", parent: name, max: 128)
             try self.validate(self.newColumnName, name: "newColumnName", parent: name, min: 1)
@@ -42349,6 +46353,32 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case itemsLimitConfiguration = "ItemsLimitConfiguration"
             case rowSort = "RowSort"
+        }
+    }
+
+    public struct PolicyPrincipal: AWSDecodableShape {
+        /// The ARN of the user, group, or account.
+        public let principalArn: String
+        /// The type of the principal.
+        public let principalType: PrincipalType?
+        /// The current revision of the assignment.
+        public let revision: Int64?
+        /// The date and time that the assignment was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(principalArn: String, principalType: PrincipalType? = nil, revision: Int64? = nil, updatedAt: Date? = nil) {
+            self.principalArn = principalArn
+            self.principalType = principalType
+            self.revision = revision
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principalArn = "PrincipalArn"
+            case principalType = "PrincipalType"
+            case revision = "Revision"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -42614,6 +46644,38 @@ extension QuickSight {
         }
     }
 
+    public struct PutAssignmentEntry: AWSEncodableShape {
+        /// The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, this entry fails with a ConflictException error code and makes no change.
+        public let existingPolicyArn: String?
+        /// The ARN of the user, group, or account to assign the policy to.
+        public let principalArn: String
+        /// The revision of the assignment from your most recent read. If the assignment has changed since that revision, this entry fails with a ConflictException error code.
+        public let revision: Int64?
+
+        @inlinable
+        public init(existingPolicyArn: String? = nil, principalArn: String, revision: Int64? = nil) {
+            self.existingPolicyArn = existingPolicyArn
+            self.principalArn = principalArn
+            self.revision = revision
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, max: 2048)
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, min: 1)
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+            try self.validate(self.principalArn, name: "principalArn", parent: name, max: 2048)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, min: 1)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, pattern: "^arn:.+$")
+            try self.validate(self.revision, name: "revision", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case existingPolicyArn = "ExistingPolicyArn"
+            case principalArn = "PrincipalArn"
+            case revision = "Revision"
+        }
+    }
+
     public struct PutDataSetRefreshPropertiesRequest: AWSEncodableShape {
         /// The Amazon Web Services account ID.
         public let awsAccountId: String
@@ -42670,6 +46732,83 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case requestId = "RequestId"
+        }
+    }
+
+    public struct PutPolicyAssignmentRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the policy and the principal.
+        public let accountId: String
+        /// The ARN of the policy that you expect the principal to have before this request. If the principal has a different policy of the same type, or no policy of that type, the request fails with a ConflictException and makes no change. If you don't specify a value, the operation doesn't check the existing assignment.
+        public let existingPolicyArn: String?
+        /// The Amazon Resource Name (ARN) of the policy to assign.
+        public let policyArn: String
+        /// The ARN of the user, group, or account to assign the policy to.
+        public let principalArn: String
+        /// The revision of the assignment from your most recent read. If the assignment has changed since that revision, the request fails with a ConflictException. If you don't specify a value, the operation doesn't check the revision.
+        public let revision: Int64?
+
+        @inlinable
+        public init(accountId: String, existingPolicyArn: String? = nil, policyArn: String, principalArn: String, revision: Int64? = nil) {
+            self.accountId = accountId
+            self.existingPolicyArn = existingPolicyArn
+            self.policyArn = policyArn
+            self.principalArn = principalArn
+            self.revision = revision
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.accountId, key: "AccountId")
+            try container.encodeIfPresent(self.existingPolicyArn, forKey: .existingPolicyArn)
+            try container.encode(self.policyArn, forKey: .policyArn)
+            try container.encode(self.principalArn, forKey: .principalArn)
+            try container.encodeIfPresent(self.revision, forKey: .revision)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, max: 2048)
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, min: 1)
+            try self.validate(self.existingPolicyArn, name: "existingPolicyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+            try self.validate(self.policyArn, name: "policyArn", parent: name, max: 2048)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, min: 1)
+            try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]+:[\\x21-\\x39\\x3b-\\x7e]*:[0-9]{12}:[\\x21-\\x7e]+$")
+            try self.validate(self.principalArn, name: "principalArn", parent: name, max: 2048)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, min: 1)
+            try self.validate(self.principalArn, name: "principalArn", parent: name, pattern: "^arn:.+$")
+            try self.validate(self.revision, name: "revision", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case existingPolicyArn = "ExistingPolicyArn"
+            case policyArn = "PolicyArn"
+            case principalArn = "PrincipalArn"
+            case revision = "Revision"
+        }
+    }
+
+    public struct PutPolicyAssignmentResponse: AWSDecodableShape {
+        /// The ARN of the policy that is now assigned to the principal.
+        public let policyArn: String
+        /// The ARN of the policy that this request replaced. This value is absent if the principal had no policy of this type before the request.
+        public let replacedPolicyArn: String?
+        /// The revision of the assignment after this request. Use this value in later requests to detect concurrent changes.
+        public let revision: Int64
+
+        @inlinable
+        public init(policyArn: String, replacedPolicyArn: String? = nil, revision: Int64) {
+            self.policyArn = policyArn
+            self.replacedPolicyArn = replacedPolicyArn
+            self.revision = revision
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyArn = "PolicyArn"
+            case replacedPolicyArn = "ReplacedPolicyArn"
+            case revision = "Revision"
         }
     }
 
@@ -42762,6 +46901,106 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case queuedIngestion = "QueuedIngestion"
             case waitingOnIngestion = "WaitingOnIngestion"
+        }
+    }
+
+    public struct QuickAuthenticationConfig: AWSDecodableShape {
+        /// The details of the Quick Sight authentication configuration.
+        public let quickAuthenticationConfigurationDetail: QuickAuthenticationConfigurationDetail?
+        /// How the external client authenticates to Quick Sight.
+        public let quickAuthenticationType: QuickAuthenticationType
+
+        @inlinable
+        public init(quickAuthenticationConfigurationDetail: QuickAuthenticationConfigurationDetail? = nil, quickAuthenticationType: QuickAuthenticationType) {
+            self.quickAuthenticationConfigurationDetail = quickAuthenticationConfigurationDetail
+            self.quickAuthenticationType = quickAuthenticationType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickAuthenticationConfigurationDetail = "QuickAuthenticationConfigurationDetail"
+            case quickAuthenticationType = "QuickAuthenticationType"
+        }
+    }
+
+    public struct QuickAuthenticationConfigCreateOutput: AWSDecodableShape {
+        /// The details of the Quick Sight authentication configuration.
+        public let quickAuthenticationConfigurationDetailCreateOutput: QuickAuthenticationConfigurationDetailCreateOutput?
+        /// How the external client authenticates to Quick Sight.
+        public let quickAuthenticationType: QuickAuthenticationType
+
+        @inlinable
+        public init(quickAuthenticationConfigurationDetailCreateOutput: QuickAuthenticationConfigurationDetailCreateOutput? = nil, quickAuthenticationType: QuickAuthenticationType) {
+            self.quickAuthenticationConfigurationDetailCreateOutput = quickAuthenticationConfigurationDetailCreateOutput
+            self.quickAuthenticationType = quickAuthenticationType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickAuthenticationConfigurationDetailCreateOutput = "QuickAuthenticationConfigurationDetailCreateOutput"
+            case quickAuthenticationType = "QuickAuthenticationType"
+        }
+    }
+
+    public struct QuickAuthenticationConfigInput: AWSEncodableShape {
+        /// The details of the Quick Sight authentication configuration.
+        public let quickAuthenticationConfigurationDetailInput: QuickAuthenticationConfigurationDetailInput?
+        /// How the external client authenticates to Quick Sight.
+        public let quickAuthenticationType: QuickAuthenticationType
+
+        @inlinable
+        public init(quickAuthenticationConfigurationDetailInput: QuickAuthenticationConfigurationDetailInput? = nil, quickAuthenticationType: QuickAuthenticationType) {
+            self.quickAuthenticationConfigurationDetailInput = quickAuthenticationConfigurationDetailInput
+            self.quickAuthenticationType = quickAuthenticationType
+        }
+
+        public func validate(name: String) throws {
+            try self.quickAuthenticationConfigurationDetailInput?.validate(name: "\(name).quickAuthenticationConfigurationDetailInput")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickAuthenticationConfigurationDetailInput = "QuickAuthenticationConfigurationDetailInput"
+            case quickAuthenticationType = "QuickAuthenticationType"
+        }
+    }
+
+    public struct QuickManagedAuthCodeQuickAuthenticationConfigInput: AWSEncodableShape {
+        /// The OAuth 2.0 redirect URIs of the client.
+        public let redirectUris: [String]
+
+        @inlinable
+        public init(redirectUris: [String]) {
+            self.redirectUris = redirectUris
+        }
+
+        public func validate(name: String) throws {
+            try self.redirectUris.forEach {
+                try validate($0, name: "redirectUris[]", parent: name, max: 2048)
+                try validate($0, name: "redirectUris[]", parent: name, min: 1)
+                try validate($0, name: "redirectUris[]", parent: name, pattern: "^https?://[-a-zA-Z0-9+&@/%=~_|!:,.;]*[-a-zA-Z0-9+&@/%=~_|]$")
+            }
+            try self.validate(self.redirectUris, name: "redirectUris", parent: name, max: 10)
+            try self.validate(self.redirectUris, name: "redirectUris", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case redirectUris = "RedirectUris"
+        }
+    }
+
+    public struct QuickManagedPublicAuthCodeQuickAuthenticationConfig: AWSDecodableShape {
+        /// The OAuth 2.0 client ID.
+        public let clientId: String
+        /// The OAuth 2.0 redirect URIs of the client.
+        public let redirectUris: [String]
+
+        @inlinable
+        public init(clientId: String, redirectUris: [String]) {
+            self.clientId = clientId
+            self.redirectUris = redirectUris
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientId = "ClientId"
+            case redirectUris = "RedirectUris"
         }
     }
 
@@ -43356,6 +47595,8 @@ extension QuickSight {
         public let clusterId: String?
         /// Database.
         public let database: String
+        /// The federated database to use for table and schema discovery. Specify the exact database name returned by SHOW DATABASES, such as producer_database@catalog_name. This value must differ from Database, which specifies the database used for the connection. For UpdateDataSource, omit this parameter to keep the current catalog, or specify an empty string to clear the configured catalog.
+        public let federatedCatalog: String?
         /// Host. This field can be blank if ClusterId is provided.
         public let host: String?
         /// An optional parameter that uses IAM authentication to grant Quick Sight access to your cluster. This parameter can be used instead of DataSourceCredentials.
@@ -43366,9 +47607,10 @@ extension QuickSight {
         public let port: Int?
 
         @inlinable
-        public init(clusterId: String? = nil, database: String, host: String? = nil, iamParameters: RedshiftIAMParameters? = nil, identityCenterConfiguration: IdentityCenterConfiguration? = nil, port: Int? = nil) {
+        public init(clusterId: String? = nil, database: String, federatedCatalog: String? = nil, host: String? = nil, iamParameters: RedshiftIAMParameters? = nil, identityCenterConfiguration: IdentityCenterConfiguration? = nil, port: Int? = nil) {
             self.clusterId = clusterId
             self.database = database
+            self.federatedCatalog = federatedCatalog
             self.host = host
             self.iamParameters = iamParameters
             self.identityCenterConfiguration = identityCenterConfiguration
@@ -43380,6 +47622,7 @@ extension QuickSight {
             try self.validate(self.clusterId, name: "clusterId", parent: name, min: 1)
             try self.validate(self.database, name: "database", parent: name, max: 128)
             try self.validate(self.database, name: "database", parent: name, min: 1)
+            try self.validate(self.federatedCatalog, name: "federatedCatalog", parent: name, max: 127)
             try self.validate(self.host, name: "host", parent: name, max: 256)
             try self.validate(self.host, name: "host", parent: name, min: 1)
             try self.iamParameters?.validate(name: "\(name).iamParameters")
@@ -43390,6 +47633,7 @@ extension QuickSight {
         private enum CodingKeys: String, CodingKey {
             case clusterId = "ClusterId"
             case database = "Database"
+            case federatedCatalog = "FederatedCatalog"
             case host = "Host"
             case iamParameters = "IAMParameters"
             case identityCenterConfiguration = "IdentityCenterConfiguration"
@@ -44010,7 +48254,7 @@ extension QuickSight {
         public let qSearchBar: RegisteredUserQSearchBarEmbeddingConfiguration?
         /// The configuration details for embedding the Quick chat agent.
         public let quickChat: RegisteredUserQuickChatEmbeddingConfiguration?
-        /// The configuration details for providing each Amazon Quick Sight console embedding experience. This can be used along with custom permissions to restrict access to certain features. For more information, see Customizing Access to the Amazon Quick Sight Console in the Amazon Quick User Guide. Use  GenerateEmbedUrlForRegisteredUser where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who accesses an embedded Amazon Quick Sight console needs to belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use the  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Amazon Quick User Guide:    Embedding the Full Functionality of the Amazon Quick Sight Console for Authenticated Users     Customizing Access to the Amazon Quick Console    For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Amazon Quick Developer Portal.
+        /// The configuration details for providing each Amazon Quick Sight console embedding experience. This can be used along with custom permissions to restrict access to certain features. For more information, see Customizing Access to the Amazon Quick Sight Console in the Quick User Guide. Use  GenerateEmbedUrlForRegisteredUser where you want to provide an authoring portal that allows users to create data sources, datasets, analyses, and dashboards. The users who accesses an embedded Amazon Quick Sight console needs to belong to the author or admin security cohort. If you want to restrict permissions to some of these features, add a custom permissions profile to the user with the  UpdateUser API operation. Use the  RegisterUser API operation to add a new user with a custom permission profile attached. For more information, see the following sections in the Quick User Guide:    Embedding the Full Functionality of the Amazon Quick Sight Console for Authenticated Users     Customizing Access to the Quick Console    For more information about the high-level steps for embedding and for an interactive demo of the ways you can customize embedding, visit the Quick Developer Portal.
         public let quickSightConsole: RegisteredUserQuickSightConsoleEmbeddingConfiguration?
 
         @inlinable
@@ -46896,6 +51140,38 @@ extension QuickSight {
         }
     }
 
+    public struct ServiceAccountCredentials: AWSEncodableShape {
+        /// The email address of the Google Workspace administrator account that the service account impersonates through domain-wide delegation. This field is required.
+        public let adminAccountEmail: String
+        /// The client email address of the Google service account used for domain-wide delegation. This field is required.
+        public let clientEmail: String
+        /// The private key of the Google service account used for domain-wide delegation. This field is required.
+        public let serviceAccountPrivateKey: String
+
+        @inlinable
+        public init(adminAccountEmail: String, clientEmail: String, serviceAccountPrivateKey: String) {
+            self.adminAccountEmail = adminAccountEmail
+            self.clientEmail = clientEmail
+            self.serviceAccountPrivateKey = serviceAccountPrivateKey
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.adminAccountEmail, name: "adminAccountEmail", parent: name, max: 256)
+            try self.validate(self.adminAccountEmail, name: "adminAccountEmail", parent: name, min: 1)
+            try self.validate(self.clientEmail, name: "clientEmail", parent: name, max: 256)
+            try self.validate(self.clientEmail, name: "clientEmail", parent: name, min: 1)
+            try self.validate(self.serviceAccountPrivateKey, name: "serviceAccountPrivateKey", parent: name, max: 8000)
+            try self.validate(self.serviceAccountPrivateKey, name: "serviceAccountPrivateKey", parent: name, min: 1600)
+            try self.validate(self.serviceAccountPrivateKey, name: "serviceAccountPrivateKey", parent: name, pattern: "^-{5}BEGIN (ENCRYPTED )?PRIVATE KEY-{5}\\u000D?\\u000A([A-Za-z0-9/+]{64}\\u000D?\\u000A)*[A-Za-z0-9/+]{1,64}={0,2}\\u000D?\\u000A-{5}END (ENCRYPTED )?PRIVATE KEY-{5}(\\u000D?\\u000A)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case adminAccountEmail = "AdminAccountEmail"
+            case clientEmail = "ClientEmail"
+            case serviceAccountPrivateKey = "ServiceAccountPrivateKey"
+        }
+    }
+
     public struct ServiceNowParameters: AWSEncodableShape & AWSDecodableShape {
         /// URL of the base site.
         public let siteBaseUrl: String
@@ -46996,6 +51272,32 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case backgroundColor = "BackgroundColor"
+        }
+    }
+
+    public struct SharePointClientCredentials: AWSEncodableShape {
+        /// The thumbprint of the certificate used for two-legged OAuth (2LO) authentication to SharePoint. This field is required.
+        public let certThumbprint: String
+        /// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used to encrypt the SharePoint certificate credentials. This field is required.
+        public let kmsKeyArn: String
+
+        @inlinable
+        public init(certThumbprint: String, kmsKeyArn: String) {
+            self.certThumbprint = certThumbprint
+            self.kmsKeyArn = kmsKeyArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certThumbprint, name: "certThumbprint", parent: name, max: 128)
+            try self.validate(self.certThumbprint, name: "certThumbprint", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, max: 2048)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, min: 1)
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^arn:[-a-z0-9]*:kms:[-a-z0-9]*:[0-9]{12}:key/.+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certThumbprint = "CertThumbprint"
+            case kmsKeyArn = "KmsKeyArn"
         }
     }
 
@@ -47840,7 +52142,7 @@ extension QuickSight {
     }
 
     public struct SnapshotAnonymousUser: AWSEncodableShape {
-        /// The tags to be used for row-level security (RLS). Make sure that the relevant datasets have RLS tags configured before you start a snapshot export job. You can configure the RLS tags of a dataset with a DataSet$RowLevelPermissionTagConfiguration API call. These are not the tags that are used for Amazon Web Services resource tagging. For more information on row level security in Amazon Quick Sight, see Using Row-Level Security (RLS) with Tagsin the Amazon Quick User Guide.
+        /// The tags to be used for row-level security (RLS). Make sure that the relevant datasets have RLS tags configured before you start a snapshot export job. You can configure the RLS tags of a dataset with a DataSet$RowLevelPermissionTagConfiguration API call. These are not the tags that are used for Amazon Web Services resource tagging. For more information on row level security in Amazon Quick Sight, see Using Row-Level Security (RLS) with Tagsin the Quick User Guide.
         public let rowLevelPermissionTags: [SessionTag]?
 
         @inlinable
@@ -53843,6 +58145,45 @@ extension QuickSight {
         }
     }
 
+    public struct UnmaterializedCalculatedColumn: AWSEncodableShape & AWSDecodableShape {
+        /// A unique ID to identify the unmaterialized calculated column.
+        public let columnId: String
+        /// The name of the unmaterialized calculated column.
+        public let columnName: String
+        /// An expression that defines the unmaterialized calculated column.
+        public let expression: String
+        /// The sub data type of the unmaterialized calculated column.
+        public let subType: ColumnDataSubType?
+        /// The data type of the unmaterialized calculated column.
+        public let type: ColumnDataType?
+
+        @inlinable
+        public init(columnId: String, columnName: String, expression: String, subType: ColumnDataSubType? = nil, type: ColumnDataType? = nil) {
+            self.columnId = columnId
+            self.columnName = columnName
+            self.expression = expression
+            self.subType = subType
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.columnId, name: "columnId", parent: name, max: 256)
+            try self.validate(self.columnId, name: "columnId", parent: name, min: 1)
+            try self.validate(self.columnName, name: "columnName", parent: name, max: 128)
+            try self.validate(self.columnName, name: "columnName", parent: name, min: 1)
+            try self.validate(self.expression, name: "expression", parent: name, max: 250000)
+            try self.validate(self.expression, name: "expression", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case columnId = "ColumnId"
+            case columnName = "ColumnName"
+            case expression = "Expression"
+            case subType = "SubType"
+            case type = "Type"
+        }
+    }
+
     public struct UnpivotOperation: AWSEncodableShape & AWSDecodableShape {
         /// Alias for this operation.
         public let alias: String
@@ -53878,11 +58219,11 @@ extension QuickSight {
             }
             try self.validate(self.columnsToUnpivot, name: "columnsToUnpivot", parent: name, max: 100)
             try self.source.validate(name: "\(name).source")
-            try self.validate(self.unpivotedLabelColumnId, name: "unpivotedLabelColumnId", parent: name, max: 64)
+            try self.validate(self.unpivotedLabelColumnId, name: "unpivotedLabelColumnId", parent: name, max: 256)
             try self.validate(self.unpivotedLabelColumnId, name: "unpivotedLabelColumnId", parent: name, min: 1)
             try self.validate(self.unpivotedLabelColumnName, name: "unpivotedLabelColumnName", parent: name, max: 128)
             try self.validate(self.unpivotedLabelColumnName, name: "unpivotedLabelColumnName", parent: name, min: 1)
-            try self.validate(self.unpivotedValueColumnId, name: "unpivotedValueColumnId", parent: name, max: 64)
+            try self.validate(self.unpivotedValueColumnId, name: "unpivotedValueColumnId", parent: name, max: 256)
             try self.validate(self.unpivotedValueColumnId, name: "unpivotedValueColumnId", parent: name, min: 1)
             try self.validate(self.unpivotedValueColumnName, name: "unpivotedValueColumnName", parent: name, max: 128)
             try self.validate(self.unpivotedValueColumnName, name: "unpivotedValueColumnName", parent: name, min: 1)
@@ -54009,6 +58350,218 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case requestId = "RequestId"
+        }
+    }
+
+    public struct UpdateAccessControlApplicationRequest: AWSEncodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The new description of the access control application.
+        public let description: String?
+        /// The identity provider settings to update, such as the client ID and issuer URL. You can't change the IdpAuthorizingType or the trusted token issuer. To manage client secrets, use the client secret operations.
+        public let idpAuthorizingConfiguration: IdpAuthorizingConfigUpdateInput?
+        /// The new name of the access control application.
+        public let name: String?
+        /// The Quick Sight authentication settings to update, such as redirect URIs. You can't change the QuickAuthenticationType.
+        public let quickAuthenticationConfiguration: QuickAuthenticationConfigInput?
+        /// The new status of the access control application.
+        public let status: AccessControlApplicationStatus?
+
+        @inlinable
+        public init(applicationId: String, awsAccountId: String, description: String? = nil, idpAuthorizingConfiguration: IdpAuthorizingConfigUpdateInput? = nil, name: String? = nil, quickAuthenticationConfiguration: QuickAuthenticationConfigInput? = nil, status: AccessControlApplicationStatus? = nil) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+            self.description = description
+            self.idpAuthorizingConfiguration = idpAuthorizingConfiguration
+            self.name = name
+            self.quickAuthenticationConfiguration = quickAuthenticationConfiguration
+            self.status = status
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.idpAuthorizingConfiguration, forKey: .idpAuthorizingConfiguration)
+            try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.quickAuthenticationConfiguration, forKey: .quickAuthenticationConfiguration)
+            try container.encodeIfPresent(self.status, forKey: .status)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[A-Za-z0-9 _.,!?\\-]*$")
+            try self.idpAuthorizingConfiguration?.validate(name: "\(name).idpAuthorizingConfiguration")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.quickAuthenticationConfiguration?.validate(name: "\(name).quickAuthenticationConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case idpAuthorizingConfiguration = "IdpAuthorizingConfiguration"
+            case name = "Name"
+            case quickAuthenticationConfiguration = "QuickAuthenticationConfiguration"
+            case status = "Status"
+        }
+    }
+
+    public struct UpdateAccessControlApplicationResponse: AWSDecodableShape {
+        /// The status of the access control application.
+        public let accessControlApplicationStatus: AccessControlApplicationStatus
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ARN of the access control application.
+        public let arn: String
+        /// The time when the access control application was last updated.
+        public let lastUpdatedTime: Date
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(accessControlApplicationStatus: AccessControlApplicationStatus, applicationId: String, arn: String, lastUpdatedTime: Date, requestId: String, status: Int) {
+            self.accessControlApplicationStatus = accessControlApplicationStatus
+            self.applicationId = applicationId
+            self.arn = arn
+            self.lastUpdatedTime = lastUpdatedTime
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.accessControlApplicationStatus = try container.decode(AccessControlApplicationStatus.self, forKey: .accessControlApplicationStatus)
+            self.applicationId = try container.decode(String.self, forKey: .applicationId)
+            self.arn = try container.decode(String.self, forKey: .arn)
+            self.lastUpdatedTime = try container.decode(Date.self, forKey: .lastUpdatedTime)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessControlApplicationStatus = "AccessControlApplicationStatus"
+            case applicationId = "ApplicationId"
+            case arn = "Arn"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct UpdateAccessControlApplicationSecretRequest: AWSEncodableShape {
+        /// The ID of the access control application.
+        public let applicationId: String
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ID of the client secret.
+        public let clientSecretId: String
+        /// The Regions whose ARNs to remove. You can't remove the last remaining Region. To remove it, delete the client secret instead.
+        public let removeRegionalSecretManagerArns: [String]?
+        /// The Region ARNs to add or replace. The Region in each ARN must match its key.
+        public let updateRegionalSecretManagerArns: [String: String]?
+
+        @inlinable
+        public init(applicationId: String, awsAccountId: String, clientSecretId: String, removeRegionalSecretManagerArns: [String]? = nil, updateRegionalSecretManagerArns: [String: String]? = nil) {
+            self.applicationId = applicationId
+            self.awsAccountId = awsAccountId
+            self.clientSecretId = clientSecretId
+            self.removeRegionalSecretManagerArns = removeRegionalSecretManagerArns
+            self.updateRegionalSecretManagerArns = updateRegionalSecretManagerArns
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.applicationId, key: "ApplicationId")
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.clientSecretId, key: "ClientSecretId")
+            try container.encodeIfPresent(self.removeRegionalSecretManagerArns, forKey: .removeRegionalSecretManagerArns)
+            try container.encodeIfPresent(self.updateRegionalSecretManagerArns, forKey: .updateRegionalSecretManagerArns)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applicationId, name: "applicationId", parent: name, max: 512)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, min: 1)
+            try self.validate(self.applicationId, name: "applicationId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, max: 512)
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, min: 1)
+            try self.validate(self.clientSecretId, name: "clientSecretId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.removeRegionalSecretManagerArns?.forEach {
+                try validate($0, name: "removeRegionalSecretManagerArns[]", parent: name, max: 30)
+                try validate($0, name: "removeRegionalSecretManagerArns[]", parent: name, min: 5)
+                try validate($0, name: "removeRegionalSecretManagerArns[]", parent: name, pattern: "^[a-z]{2}(-[a-z]+)+-[0-9]+$")
+            }
+            try self.validate(self.removeRegionalSecretManagerArns, name: "removeRegionalSecretManagerArns", parent: name, max: 10)
+            try self.updateRegionalSecretManagerArns?.forEach {
+                try validate($0.key, name: "updateRegionalSecretManagerArns.key", parent: name, max: 30)
+                try validate($0.key, name: "updateRegionalSecretManagerArns.key", parent: name, min: 5)
+                try validate($0.key, name: "updateRegionalSecretManagerArns.key", parent: name, pattern: "^[a-z]{2}(-[a-z]+)+-[0-9]+$")
+                try validate($0.value, name: "updateRegionalSecretManagerArns[\"\($0.key)\"]", parent: name, max: 2048)
+                try validate($0.value, name: "updateRegionalSecretManagerArns[\"\($0.key)\"]", parent: name, min: 20)
+                try validate($0.value, name: "updateRegionalSecretManagerArns[\"\($0.key)\"]", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$")
+            }
+            try self.validate(self.updateRegionalSecretManagerArns, name: "updateRegionalSecretManagerArns", parent: name, max: 10)
+            try self.validate(self.updateRegionalSecretManagerArns, name: "updateRegionalSecretManagerArns", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case removeRegionalSecretManagerArns = "RemoveRegionalSecretManagerArns"
+            case updateRegionalSecretManagerArns = "UpdateRegionalSecretManagerArns"
+        }
+    }
+
+    public struct UpdateAccessControlApplicationSecretResponse: AWSDecodableShape {
+        /// The ID of the client secret.
+        public let clientSecretId: String
+        /// The Region ARNs of the client secret after the update.
+        public let regionalSecretManagerArns: [String: String]
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+        /// The time when the client secret was updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(clientSecretId: String, regionalSecretManagerArns: [String: String], requestId: String, status: Int, updatedAt: Date) {
+            self.clientSecretId = clientSecretId
+            self.regionalSecretManagerArns = regionalSecretManagerArns
+            self.requestId = requestId
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.clientSecretId = try container.decode(String.self, forKey: .clientSecretId)
+            self.regionalSecretManagerArns = try container.decode([String: String].self, forKey: .regionalSecretManagerArns)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+            self.updatedAt = try container.decode(Date.self, forKey: .updatedAt)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientSecretId = "ClientSecretId"
+            case regionalSecretManagerArns = "RegionalSecretManagerArns"
+            case requestId = "RequestId"
+            case updatedAt = "UpdatedAt"
         }
     }
 
@@ -55815,9 +60368,13 @@ extension QuickSight {
         /// 			data is structured for an analysis, including table mappings and row-level security configurations.
         /// 			Required when using the new data preparation experience.
         public let semanticModelConfiguration: SemanticModelConfiguration?
+        /// A list of unmaterialized calculated columns for the dataset. These columns are computed
+        /// 			at analysis time and are not stored in the prepared data.
+        /// 			You can only use this with the new data preparation experience.
+        public let unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]?
 
         @inlinable
-        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode, name: String, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable], semanticModelConfiguration: SemanticModelConfiguration? = nil) {
+        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode, name: String, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable], semanticModelConfiguration: SemanticModelConfiguration? = nil, unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil) {
             self.awsAccountId = awsAccountId
             self.columnGroups = columnGroups
             self.columnLevelPermissionRules = columnLevelPermissionRules
@@ -55834,11 +60391,12 @@ extension QuickSight {
             self.rowLevelPermissionDataSet = nil
             self.rowLevelPermissionTagConfiguration = nil
             self.semanticModelConfiguration = semanticModelConfiguration
+            self.unmaterializedCalculatedColumns = unmaterializedCalculatedColumns
         }
 
         @available(*, deprecated, message: "Members logicalTableMap, rowLevelPermissionDataSet, rowLevelPermissionTagConfiguration have been deprecated")
         @inlinable
-        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode, logicalTableMap: [String: LogicalTable]? = nil, name: String, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable], rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil) {
+        public init(awsAccountId: String, columnGroups: [ColumnGroup]? = nil, columnLevelPermissionRules: [ColumnLevelPermissionRule]? = nil, dataPrepConfiguration: DataPrepConfiguration? = nil, dataSetId: String, datasetParameters: [DatasetParameter]? = nil, dataSetUsageConfiguration: DataSetUsageConfiguration? = nil, fieldFolders: [String: FieldFolder]? = nil, importMode: DataSetImportMode, logicalTableMap: [String: LogicalTable]? = nil, name: String, performanceConfiguration: PerformanceConfiguration? = nil, physicalTableMap: [String: PhysicalTable], rowLevelPermissionDataSet: RowLevelPermissionDataSet? = nil, rowLevelPermissionTagConfiguration: RowLevelPermissionTagConfiguration? = nil, semanticModelConfiguration: SemanticModelConfiguration? = nil, unmaterializedCalculatedColumns: [UnmaterializedCalculatedColumn]? = nil) {
             self.awsAccountId = awsAccountId
             self.columnGroups = columnGroups
             self.columnLevelPermissionRules = columnLevelPermissionRules
@@ -55855,6 +60413,7 @@ extension QuickSight {
             self.rowLevelPermissionDataSet = rowLevelPermissionDataSet
             self.rowLevelPermissionTagConfiguration = rowLevelPermissionTagConfiguration
             self.semanticModelConfiguration = semanticModelConfiguration
+            self.unmaterializedCalculatedColumns = unmaterializedCalculatedColumns
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -55876,6 +60435,7 @@ extension QuickSight {
             try container.encodeIfPresent(self.rowLevelPermissionDataSet, forKey: .rowLevelPermissionDataSet)
             try container.encodeIfPresent(self.rowLevelPermissionTagConfiguration, forKey: .rowLevelPermissionTagConfiguration)
             try container.encodeIfPresent(self.semanticModelConfiguration, forKey: .semanticModelConfiguration)
+            try container.encodeIfPresent(self.unmaterializedCalculatedColumns, forKey: .unmaterializedCalculatedColumns)
         }
 
         public func validate(name: String) throws {
@@ -55923,6 +60483,10 @@ extension QuickSight {
             try self.rowLevelPermissionDataSet?.validate(name: "\(name).rowLevelPermissionDataSet")
             try self.rowLevelPermissionTagConfiguration?.validate(name: "\(name).rowLevelPermissionTagConfiguration")
             try self.semanticModelConfiguration?.validate(name: "\(name).semanticModelConfiguration")
+            try self.unmaterializedCalculatedColumns?.forEach {
+                try $0.validate(name: "\(name).unmaterializedCalculatedColumns[]")
+            }
+            try self.validate(self.unmaterializedCalculatedColumns, name: "unmaterializedCalculatedColumns", parent: name, max: 512)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -55940,6 +60504,7 @@ extension QuickSight {
             case rowLevelPermissionDataSet = "RowLevelPermissionDataSet"
             case rowLevelPermissionTagConfiguration = "RowLevelPermissionTagConfiguration"
             case semanticModelConfiguration = "SemanticModelConfiguration"
+            case unmaterializedCalculatedColumns = "UnmaterializedCalculatedColumns"
         }
     }
 
@@ -56901,6 +61466,177 @@ extension QuickSight {
         }
     }
 
+    public struct UpdateInboundConnectorApplicationAssociationsRequest: AWSEncodableShape {
+        /// The ARNs of up to 20 access control applications to associate with the inbound connector. ARNs that are already associated are ignored.
+        public let associateAccessControlApplications: [String]?
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The ARNs of up to 20 access control applications to disassociate from the inbound connector. ARNs that aren't associated are ignored.
+        public let disassociateAccessControlApplications: [String]?
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+
+        @inlinable
+        public init(associateAccessControlApplications: [String]? = nil, awsAccountId: String, disassociateAccessControlApplications: [String]? = nil, inboundConnectorId: String) {
+            self.associateAccessControlApplications = associateAccessControlApplications
+            self.awsAccountId = awsAccountId
+            self.disassociateAccessControlApplications = disassociateAccessControlApplications
+            self.inboundConnectorId = inboundConnectorId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.associateAccessControlApplications, forKey: .associateAccessControlApplications)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encodeIfPresent(self.disassociateAccessControlApplications, forKey: .disassociateAccessControlApplications)
+            request.encodePath(self.inboundConnectorId, key: "InboundConnectorId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associateAccessControlApplications, name: "associateAccessControlApplications", parent: name, max: 20)
+            try self.validate(self.associateAccessControlApplications, name: "associateAccessControlApplications", parent: name, min: 1)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.disassociateAccessControlApplications, name: "disassociateAccessControlApplications", parent: name, max: 20)
+            try self.validate(self.disassociateAccessControlApplications, name: "disassociateAccessControlApplications", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associateAccessControlApplications = "AssociateAccessControlApplications"
+            case disassociateAccessControlApplications = "DisassociateAccessControlApplications"
+        }
+    }
+
+    public struct UpdateInboundConnectorApplicationAssociationsResponse: AWSDecodableShape {
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(requestId: String, status: Int) {
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct UpdateInboundConnectorRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the Quick Sight account.
+        public let awsAccountId: String
+        /// The new description of the inbound connector.
+        public let description: String?
+        /// The new configuration of the inbound connector. You can't change the InboundConnectorType.
+        public let inboundConnectorConfiguration: InboundConnectorConfig?
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The new status of the inbound connector.
+        public let inboundConnectorStatus: InboundConnectorStatus?
+        /// The new name of the inbound connector.
+        public let name: String?
+
+        @inlinable
+        public init(awsAccountId: String, description: String? = nil, inboundConnectorConfiguration: InboundConnectorConfig? = nil, inboundConnectorId: String, inboundConnectorStatus: InboundConnectorStatus? = nil, name: String? = nil) {
+            self.awsAccountId = awsAccountId
+            self.description = description
+            self.inboundConnectorConfiguration = inboundConnectorConfiguration
+            self.inboundConnectorId = inboundConnectorId
+            self.inboundConnectorStatus = inboundConnectorStatus
+            self.name = name
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.inboundConnectorConfiguration, forKey: .inboundConnectorConfiguration)
+            request.encodePath(self.inboundConnectorId, key: "InboundConnectorId")
+            try container.encodeIfPresent(self.inboundConnectorStatus, forKey: .inboundConnectorStatus)
+            try container.encodeIfPresent(self.name, forKey: .name)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.description, name: "description", parent: name, max: 512)
+            try self.validate(self.description, name: "description", parent: name, min: 1)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[A-Za-z0-9 _.,!?\\-]*$")
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, max: 512)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, min: 1)
+            try self.validate(self.inboundConnectorId, name: "inboundConnectorId", parent: name, pattern: "^[\\w\\-]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case inboundConnectorConfiguration = "InboundConnectorConfiguration"
+            case inboundConnectorStatus = "InboundConnectorStatus"
+            case name = "Name"
+        }
+    }
+
+    public struct UpdateInboundConnectorResponse: AWSDecodableShape {
+        /// The ARN of the inbound connector.
+        public let arn: String
+        /// The ID of the inbound connector.
+        public let inboundConnectorId: String
+        /// The status of the inbound connector.
+        public let inboundConnectorStatus: InboundConnectorStatus
+        /// The time when the inbound connector was last updated.
+        public let lastUpdatedTime: Date
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String
+        /// The HTTP status of the request.
+        public let status: Int
+
+        @inlinable
+        public init(arn: String, inboundConnectorId: String, inboundConnectorStatus: InboundConnectorStatus, lastUpdatedTime: Date, requestId: String, status: Int) {
+            self.arn = arn
+            self.inboundConnectorId = inboundConnectorId
+            self.inboundConnectorStatus = inboundConnectorStatus
+            self.lastUpdatedTime = lastUpdatedTime
+            self.requestId = requestId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.arn = try container.decode(String.self, forKey: .arn)
+            self.inboundConnectorId = try container.decode(String.self, forKey: .inboundConnectorId)
+            self.inboundConnectorStatus = try container.decode(InboundConnectorStatus.self, forKey: .inboundConnectorStatus)
+            self.lastUpdatedTime = try container.decode(Date.self, forKey: .lastUpdatedTime)
+            self.requestId = try container.decode(String.self, forKey: .requestId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case inboundConnectorId = "InboundConnectorId"
+            case inboundConnectorStatus = "InboundConnectorStatus"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case requestId = "RequestId"
+        }
+    }
+
     public struct UpdateIpRestrictionRequest: AWSEncodableShape {
         /// The ID of the Amazon Web Services account that contains the IP rules.
         public let awsAccountId: String
@@ -57131,6 +61867,95 @@ extension QuickSight {
             case knowledgeBaseId = "KnowledgeBaseId"
             case permissions = "Permissions"
             case requestId = "RequestId"
+        }
+    }
+
+    public struct UpdateKnowledgeBaseRefreshScheduleRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account that contains the knowledge base.
+        public let awsAccountId: String
+        /// The unique identifier for the knowledge base.
+        public let knowledgeBaseId: String
+        /// The frequency configuration for the refresh schedule. The frequency configuration specifies how often the schedule runs and, for weekly or monthly schedules, the day on which it runs. If you don't specify this parameter, the schedule keeps its existing frequency.
+        public let scheduleFrequency: KnowledgeBaseRefreshFrequency?
+        /// The unique identifier for the refresh schedule to update.
+        public let scheduleId: String
+        /// The date and time, in ISO 8601 format, after which the schedule can start refreshing the knowledge base. The first refresh runs at the next scheduled time after this date and time. If you don't specify this parameter, the schedule keeps its existing start time.
+        public let startTime: Date?
+        /// The state of the refresh schedule. A schedule that isn't ENABLED doesn't run refreshes. If you don't specify this parameter, the schedule keeps its existing state.
+        public let state: ScheduleState?
+
+        @inlinable
+        public init(awsAccountId: String, knowledgeBaseId: String, scheduleFrequency: KnowledgeBaseRefreshFrequency? = nil, scheduleId: String, startTime: Date? = nil, state: ScheduleState? = nil) {
+            self.awsAccountId = awsAccountId
+            self.knowledgeBaseId = knowledgeBaseId
+            self.scheduleFrequency = scheduleFrequency
+            self.scheduleId = scheduleId
+            self.startTime = startTime
+            self.state = state
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            request.encodePath(self.knowledgeBaseId, key: "KnowledgeBaseId")
+            try container.encodeIfPresent(self.scheduleFrequency, forKey: .scheduleFrequency)
+            request.encodePath(self.scheduleId, key: "ScheduleId")
+            try container.encodeIfPresent(self.startTime, forKey: .startTime)
+            try container.encodeIfPresent(self.state, forKey: .state)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]*$")
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, max: 1024)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, min: 1)
+            try self.validate(self.knowledgeBaseId, name: "knowledgeBaseId", parent: name, pattern: "^[0-9a-zA-Z-_=.+]+$")
+            try self.scheduleFrequency?.validate(name: "\(name).scheduleFrequency")
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, max: 1024)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, min: 1)
+            try self.validate(self.scheduleId, name: "scheduleId", parent: name, pattern: "^[0-9a-zA-Z_=-][0-9a-zA-Z_=.-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scheduleFrequency = "ScheduleFrequency"
+            case startTime = "StartTime"
+            case state = "State"
+        }
+    }
+
+    public struct UpdateKnowledgeBaseRefreshScheduleResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the knowledge base that the schedule applies to.
+        public let knowledgeBaseArn: String
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The unique identifier for the refresh schedule.
+        public let scheduleId: String
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(knowledgeBaseArn: String, requestId: String? = nil, scheduleId: String, status: Int? = nil) {
+            self.knowledgeBaseArn = knowledgeBaseArn
+            self.requestId = requestId
+            self.scheduleId = scheduleId
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.knowledgeBaseArn = try container.decode(String.self, forKey: .knowledgeBaseArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.scheduleId = try container.decode(String.self, forKey: .scheduleId)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case knowledgeBaseArn = "KnowledgeBaseArn"
+            case requestId = "RequestId"
+            case scheduleId = "ScheduleId"
         }
     }
 
@@ -57664,6 +62489,77 @@ extension QuickSight {
             case arn = "Arn"
             case requestId = "RequestId"
             case scheduleId = "ScheduleId"
+        }
+    }
+
+    public struct UpdateResourcePermissionsRequest: AWSEncodableShape {
+        /// The ID of the Amazon Web Services account whose service role configuration you want to update.
+        public let awsAccountId: String
+        /// The ARN of the customer-managed role that you want Amazon Quick Sight to use. To use this operation, you must have the iam:PassRole permission for the role. Configure the role as follows:   The role must belong to the Amazon Web Services account specified by AwsAccountId.   Configure the role trust policy to allow the Amazon Quick Sight service principal to call sts:AssumeRole.   Attach a permissions policy that allows access to the resources that you want Amazon Quick Sight to use.   To use features that rely on session tags, configure the role trust policy to allow the Amazon Quick Sight service principal to call sts:TagSession.   If the role doesn't exist or its trust policy doesn't allow sts:AssumeRole, the request returns an AccessDeniedException. When you call this operation, Amazon Quick Sight attempts to assume the role with session tags and records whether the attempt succeeds. If you later add or remove sts:TagSession from the trust policy, call this operation again with the same role ARN to refresh the stored capability.
+        public let customerManagedRoleArn: String
+        /// The type of service role that you want Amazon Quick Sight to use. The only supported value for this operation is CUSTOMER_MANAGED. Requests that specify QUICKSIGHT_MANAGED are rejected.
+        public let roleType: ServiceRoleType
+
+        @inlinable
+        public init(awsAccountId: String, customerManagedRoleArn: String, roleType: ServiceRoleType) {
+            self.awsAccountId = awsAccountId
+            self.customerManagedRoleArn = customerManagedRoleArn
+            self.roleType = roleType
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.awsAccountId, key: "AwsAccountId")
+            try container.encode(self.customerManagedRoleArn, forKey: .customerManagedRoleArn)
+            try container.encode(self.roleType, forKey: .roleType)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, max: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, min: 12)
+            try self.validate(self.awsAccountId, name: "awsAccountId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.customerManagedRoleArn, name: "customerManagedRoleArn", parent: name, max: 2048)
+            try self.validate(self.customerManagedRoleArn, name: "customerManagedRoleArn", parent: name, min: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customerManagedRoleArn = "CustomerManagedRoleArn"
+            case roleType = "RoleType"
+        }
+    }
+
+    public struct UpdateResourcePermissionsResponse: AWSDecodableShape {
+        /// The ARN of the customer-managed role that Amazon Quick Sight uses for your account after the update.
+        public let customerManagedRoleArn: String?
+        /// The Amazon Web Services request ID for this operation.
+        public let requestId: String?
+        /// The type of service role that Amazon Quick Sight uses for your account after the update. This value is CUSTOMER_MANAGED.
+        public let roleType: ServiceRoleType?
+        /// The HTTP status of the request.
+        public let status: Int?
+
+        @inlinable
+        public init(customerManagedRoleArn: String? = nil, requestId: String? = nil, roleType: ServiceRoleType? = nil, status: Int? = nil) {
+            self.customerManagedRoleArn = customerManagedRoleArn
+            self.requestId = requestId
+            self.roleType = roleType
+            self.status = status
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.customerManagedRoleArn = try container.decodeIfPresent(String.self, forKey: .customerManagedRoleArn)
+            self.requestId = try container.decodeIfPresent(String.self, forKey: .requestId)
+            self.roleType = try container.decodeIfPresent(ServiceRoleType.self, forKey: .roleType)
+            self.status = response.decodeStatus()
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customerManagedRoleArn = "CustomerManagedRoleArn"
+            case requestId = "RequestId"
+            case roleType = "RoleType"
         }
     }
 
@@ -59739,6 +64635,45 @@ extension QuickSight {
         }
     }
 
+    public struct ValidationException: AWSErrorShape {
+        /// A list of the request fields that failed validation.
+        public let fieldList: [ValidationExceptionField]?
+        public let message: String
+        /// The Amazon Web Services request ID for this request.
+        public let requestId: String?
+
+        @inlinable
+        public init(fieldList: [ValidationExceptionField]? = nil, message: String, requestId: String? = nil) {
+            self.fieldList = fieldList
+            self.message = message
+            self.requestId = requestId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldList = "FieldList"
+            case message = "Message"
+            case requestId = "RequestId"
+        }
+    }
+
+    public struct ValidationExceptionField: AWSDecodableShape {
+        /// A message that describes why the field failed validation.
+        public let message: String
+        /// The name of the field that failed validation.
+        public let name: String
+
+        @inlinable
+        public init(message: String, name: String) {
+            self.message = message
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case name = "Name"
+        }
+    }
+
     public struct ValidationStrategy: AWSEncodableShape {
         /// The mode of validation for the asset to be created or updated. When you set this value to STRICT, strict validation for every error is enforced. When you set this value to LENIENT, validation is skipped for specific UI errors.
         public let mode: ValidationStrategyMode
@@ -60990,6 +65925,24 @@ extension QuickSight {
         }
     }
 
+    public struct ClientSecretConfigurationDetail: AWSEncodableShape {
+        /// An IdP-provided client secret, with the Amazon Web Services Secrets Manager secret ARN for each Region.
+        public let idp: IdpClientSecretInput?
+
+        @inlinable
+        public init(idp: IdpClientSecretInput? = nil) {
+            self.idp = idp
+        }
+
+        public func validate(name: String) throws {
+            try self.idp?.validate(name: "\(name).idp")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idp = "Idp"
+        }
+    }
+
     public struct ProviderConfig: AWSEncodableShape & AWSDecodableShape {
         /// The configuration for a Microsoft Purview DLP integration.
         public let microsoftPurview: MicrosoftPurviewProviderConfig?
@@ -61005,6 +65958,52 @@ extension QuickSight {
 
         private enum CodingKeys: String, CodingKey {
             case microsoftPurview = "MicrosoftPurview"
+        }
+    }
+
+    public struct QuickAuthenticationConfigurationDetail: AWSDecodableShape {
+        /// The configuration of a Quick Sight-managed public client.
+        public let quickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig?
+
+        @inlinable
+        public init(quickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig? = nil) {
+            self.quickManagedPublicAuthCode = quickManagedPublicAuthCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickManagedPublicAuthCode = "QuickManagedPublicAuthCode"
+        }
+    }
+
+    public struct QuickAuthenticationConfigurationDetailCreateOutput: AWSDecodableShape {
+        /// The configuration of a Quick Sight-managed public client.
+        public let quickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig?
+
+        @inlinable
+        public init(quickManagedPublicAuthCode: QuickManagedPublicAuthCodeQuickAuthenticationConfig? = nil) {
+            self.quickManagedPublicAuthCode = quickManagedPublicAuthCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickManagedPublicAuthCode = "QuickManagedPublicAuthCode"
+        }
+    }
+
+    public struct QuickAuthenticationConfigurationDetailInput: AWSEncodableShape {
+        /// The configuration of a Quick Sight-managed public client.
+        public let quickManagedPublicAuthCode: QuickManagedAuthCodeQuickAuthenticationConfigInput?
+
+        @inlinable
+        public init(quickManagedPublicAuthCode: QuickManagedAuthCodeQuickAuthenticationConfigInput? = nil) {
+            self.quickManagedPublicAuthCode = quickManagedPublicAuthCode
+        }
+
+        public func validate(name: String) throws {
+            try self.quickManagedPublicAuthCode?.validate(name: "\(name).quickManagedPublicAuthCode")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case quickManagedPublicAuthCode = "QuickManagedPublicAuthCode"
         }
     }
 
@@ -61079,6 +66078,7 @@ public struct QuickSightErrorType: AWSErrorType {
         case throttlingException = "ThrottlingException"
         case unsupportedPricingPlanException = "UnsupportedPricingPlanException"
         case unsupportedUserEditionException = "UnsupportedUserEditionException"
+        case validationException = "ValidationException"
     }
 
     private let error: Code
@@ -61160,6 +66160,8 @@ public struct QuickSightErrorType: AWSErrorType {
     /// 			Quick Suite currently has Standard Edition and Enterprise Edition. Not every operation and
     /// 			capability is available in every edition.
     public static var unsupportedUserEditionException: Self { .init(.unsupportedUserEditionException) }
+    /// The input fails to satisfy the constraints specified by the service.
+    public static var validationException: Self { .init(.validationException) }
 }
 
 extension QuickSightErrorType: AWSServiceErrorType {
@@ -61185,7 +66187,8 @@ extension QuickSightErrorType: AWSServiceErrorType {
         "SessionLifetimeInMinutesInvalidException": QuickSight.SessionLifetimeInMinutesInvalidException.self,
         "ThrottlingException": QuickSight.ThrottlingException.self,
         "UnsupportedPricingPlanException": QuickSight.UnsupportedPricingPlanException.self,
-        "UnsupportedUserEditionException": QuickSight.UnsupportedUserEditionException.self
+        "UnsupportedUserEditionException": QuickSight.UnsupportedUserEditionException.self,
+        "ValidationException": QuickSight.ValidationException.self
     ]
 }
 

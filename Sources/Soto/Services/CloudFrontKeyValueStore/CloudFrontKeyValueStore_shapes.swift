@@ -28,11 +28,11 @@ extension CloudFrontKeyValueStore {
     // MARK: Shapes
 
     public struct DeleteKeyRequest: AWSEncodableShape {
-        /// The current version (ETag) of the Key Value Store that you are deleting keys from, which you can get using DescribeKeyValueStore.
+        /// The current version (ETag) of the key value store that you are deleting keys from, which you can get by using the DescribeKeyValueStore API operation.
         public let ifMatch: String
         /// The key to delete.
         public let key: String
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
 
         @inlinable
@@ -61,7 +61,7 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct DeleteKeyRequestListItem: AWSEncodableShape {
-        /// The key of the key value pair to be deleted.
+        /// The key of the key-value pair to be deleted.
         public let key: String
 
         @inlinable
@@ -80,11 +80,11 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct DeleteKeyResponse: AWSDecodableShape {
-        /// The current version identifier of the Key Value Store after the successful delete.
+        /// The current version identifier of the key value store after the successful delete.
         public let eTag: String
-        /// Number of key value pairs in the Key Value Store after the successful delete.
+        /// Number of key-value pairs in the key value store after the successful delete.
         public let itemCount: Int
-        /// Total size of the Key Value Store after the successful delete, in bytes.
+        /// Total size of the key value store after the successful delete, in bytes.
         public let totalSizeInBytes: Int64
 
         @inlinable
@@ -109,7 +109,7 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct DescribeKeyValueStoreRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
 
         @inlinable
@@ -132,21 +132,21 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct DescribeKeyValueStoreResponse: AWSDecodableShape {
-        /// Date and time when the Key Value Store was created.
+        /// Date and time when the key value store was created.
         public let created: Date
-        /// The version identifier for the current version of the Key Value Store.
+        /// The version identifier for the current version of the key value store.
         public let eTag: String
-        /// The reason for Key Value Store creation failure.
+        /// The reason why the key value store wasn't created.
         public let failureReason: String?
-        /// Number of key value pairs in the Key Value Store.
+        /// Number of key-value pairs in the key value store.
         public let itemCount: Int
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
-        /// Date and time when the key value pairs in the Key Value Store was last modified.
+        /// Date and time when the key-value pairs in the key value store was last modified.
         public let lastModified: Date?
-        /// The current status of the Key Value Store.
+        /// The current status of the key value store.
         public let status: String?
-        /// Total size of the Key Value Store in bytes.
+        /// Total size of the key value store in bytes.
         public let totalSizeInBytes: Int64
 
         @inlinable
@@ -188,7 +188,7 @@ extension CloudFrontKeyValueStore {
     public struct GetKeyRequest: AWSEncodableShape {
         /// The key to get.
         public let key: String
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
 
         @inlinable
@@ -215,13 +215,13 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct GetKeyResponse: AWSDecodableShape {
-        /// Number of key value pairs in the Key Value Store.
+        /// Number of key-value pairs in the key value store.
         public let itemCount: Int
-        /// The key of the key value pair.
+        /// The key of the key-value pair.
         public let key: String
-        /// Total size of the Key Value Store in bytes.
+        /// Total size of the key value store in bytes.
         public let totalSizeInBytes: Int64
-        /// The value of the key value pair.
+        /// The value of the key-value pair.
         public let value: String
 
         @inlinable
@@ -241,7 +241,7 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct ListKeysRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
         /// Maximum number of results that are returned per call. The default is 10 and maximum allowed page is 50.
         public let maxResults: Int?
@@ -272,7 +272,7 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct ListKeysResponse: AWSDecodableShape {
-        /// Key value pairs
+        /// The key-value pairs.
         public let items: [ListKeysResponseListItem]?
         /// If nextToken is returned in the response, there are more results available. Make the next call using the returned token to retrieve the next page.
         public let nextToken: String?
@@ -290,9 +290,9 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct ListKeysResponseListItem: AWSDecodableShape {
-        /// The key of the key value pair.
+        /// The key of the key-value pair.
         public let key: String
-        /// The value of the key value pair.
+        /// The value of the key-value pair.
         public let value: String
 
         @inlinable
@@ -308,11 +308,11 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct PutKeyRequest: AWSEncodableShape {
-        /// The current version (ETag) of the Key Value Store that you are putting keys into, which you can get using DescribeKeyValueStore.
+        /// The current version (ETag) of the key value store that you are putting keys into, which you can get by using the DescribeKeyValueStore API operation.
         public let ifMatch: String
         /// The key to put.
         public let key: String
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
         /// The value to put.
         public let value: String
@@ -347,9 +347,9 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct PutKeyRequestListItem: AWSEncodableShape {
-        /// The key of the key value pair list item to put.
+        /// The key of the key-value pair list item to put.
         public let key: String
-        /// The value for the key value pair to put.
+        /// The value for the key-value pair to put.
         public let value: String
 
         @inlinable
@@ -370,11 +370,11 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct PutKeyResponse: AWSDecodableShape {
-        /// The current version identifier of the Key Value Store after the successful put.
+        /// The current version identifier of the key value store after the successful put.
         public let eTag: String
-        /// Number of key value pairs in the Key Value Store after the successful put.
+        /// Number of key-value pairs in the key value store after the successful put.
         public let itemCount: Int
-        /// Total size of the Key Value Store after the successful put, in bytes.
+        /// Total size of the key value store after the successful put, in bytes.
         public let totalSizeInBytes: Int64
 
         @inlinable
@@ -401,11 +401,11 @@ extension CloudFrontKeyValueStore {
     public struct UpdateKeysRequest: AWSEncodableShape {
         /// List of keys to delete.
         public let deletes: [DeleteKeyRequestListItem]?
-        /// The current version (ETag) of the Key Value Store that you are updating keys of, which you can get using DescribeKeyValueStore.
+        /// The current version (ETag) of the key value store that you are updating keys of, which you can get by using the DescribeKeyValueStore API operation.
         public let ifMatch: String
-        /// The Amazon Resource Name (ARN) of the Key Value Store.
+        /// The Amazon Resource Name (ARN) of the key value store.
         public let kvsARN: String
-        /// List of key value pairs to put.
+        /// List of key-value pairs to put.
         public let puts: [PutKeyRequestListItem]?
 
         @inlinable
@@ -443,11 +443,11 @@ extension CloudFrontKeyValueStore {
     }
 
     public struct UpdateKeysResponse: AWSDecodableShape {
-        /// The current version identifier of the Key Value Store after the successful update.
+        /// The current version identifier of the key value store after the successful update.
         public let eTag: String
-        /// Number of key value pairs in the Key Value Store after the successful update.
+        /// Number of key-value pairs in the key value store after the successful update.
         public let itemCount: Int
-        /// Total size of the Key Value Store after the successful update, in bytes.
+        /// Total size of the key value store after the successful update, in bytes.
         public let totalSizeInBytes: Int64
 
         @inlinable

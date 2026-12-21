@@ -107,6 +107,7 @@ extension Route53GlobalResolver {
     public enum IpAddressType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ipv4 = "IPV4"
         case ipv6 = "IPV6"
+        case none = "NONE"
         public var description: String { return self.rawValue }
     }
 
@@ -121,10 +122,35 @@ extension Route53GlobalResolver {
         public var description: String { return self.rawValue }
     }
 
+    public enum PublicIpStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabledReleased = "DISABLED_RELEASED"
+        case disabledReserved = "DISABLED_RESERVED"
+        case enabledReserved = "ENABLED_RESERVED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RegionScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The IP address applies to all Amazon Web Services Regions in which the core network endpoint is available.
+        case all = "ALL"
+        /// The IP address applies only to the specific Amazon Web Services Regions that you identify in the regions field.
+        case regional = "REGIONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum TokenStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case creating = "CREATING"
         case deleting = "DELETING"
         case operational = "OPERATIONAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum UpdateIpAddressOperation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Adds a new DNS IP address to the core network endpoint.
+        case add = "ADD"
+        /// Removes an existing DNS IP address from the core network endpoint.
+        case remove = "REMOVE"
+        /// Updates the configuration of an existing DNS IP address on the core network endpoint.
+        case update = "UPDATE"
         public var description: String { return self.rawValue }
     }
 
@@ -142,7 +168,9 @@ extension Route53GlobalResolver {
         /// The Amazon Resource Name (ARN) of the access source.
         public let arn: String
         /// The CIDR block that defines the IP address range for the access source.
-        public let cidr: String
+        public let cidr: String?
+        /// The ID of the core network endpoint associated with this access source.
+        public let coreNetworkEndpointId: String?
         /// The date and time when the access source was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -151,11 +179,13 @@ extension Route53GlobalResolver {
         /// The unique identifier of the access source.
         public let id: String
         /// The IP address type of the access source.
-        public let ipAddressType: IpAddressType
+        public let ipAddressType: IpAddressType?
         /// The name of the access source.
         public let name: String?
         /// The protocol used by the access source.
         public let `protocol`: DnsProtocol
+        /// The name of the segment associated with this access source.
+        public let segment: String?
         /// The current status of the access source.
         public let status: CRResourceStatus
         /// The date and time when the access source was last updated.
@@ -163,15 +193,17 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, cidr: String, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType, name: String? = nil, protocol: DnsProtocol, status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, cidr: String? = nil, coreNetworkEndpointId: String? = nil, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.cidr = cidr
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.createdAt = createdAt
             self.dnsViewId = dnsViewId
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.status = status
             self.updatedAt = updatedAt
         }
@@ -179,12 +211,14 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case cidr = "cidr"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case createdAt = "createdAt"
             case dnsViewId = "dnsViewId"
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case status = "status"
             case updatedAt = "updatedAt"
         }
@@ -904,44 +938,184 @@ extension Route53GlobalResolver {
         }
     }
 
+    public struct CoreNetworkEndpointDnsIpInputItem: AWSEncodableShape {
+        /// The DNS label to associate with the IP address.
+        public let dnsLabel: String
+        /// The IPv4 address for the core network endpoint to receive DNS queries.
+        public let ipv4Address: String?
+        /// The IPv6 address for the core network endpoint to receive DNS queries.
+        public let ipv6Address: String?
+        /// The Amazon Web Services Regions in which the IP address applies when the region scope is REGIONAL.
+        public let regions: [String]?
+        /// Indicates whether the IP address applies to all Amazon Web Services Regions or only to the specific Regions that you identify. When the value is REGIONAL, the Regions are listed in the regions field.
+        public let regionScope: RegionScopeType
+
+        @inlinable
+        public init(dnsLabel: String, ipv4Address: String? = nil, ipv6Address: String? = nil, regions: [String]? = nil, regionScope: RegionScopeType) {
+            self.dnsLabel = dnsLabel
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.regions = regions
+            self.regionScope = regionScope
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dnsLabel, name: "dnsLabel", parent: name, max: 32)
+            try self.validate(self.dnsLabel, name: "dnsLabel", parent: name, min: 1)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, max: 15)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, min: 1)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, pattern: "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$")
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, max: 39)
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, min: 1)
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, pattern: "^(?:[A-Fa-f0-9]{0,4}:){2,7}[A-Fa-f0-9]{1,4}$")
+            try self.regions?.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 32)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dnsLabel = "dnsLabel"
+            case ipv4Address = "ipv4Address"
+            case ipv6Address = "ipv6Address"
+            case regions = "regions"
+            case regionScope = "regionScope"
+        }
+    }
+
+    public struct CoreNetworkEndpointDnsIpItem: AWSDecodableShape {
+        /// The DNS label associated with the IP address.
+        public let dnsLabel: String
+        /// The fully qualified DNS name associated with the IP address.
+        public let dnsName: String?
+        /// The IPv4 address that the core network endpoint uses to receive DNS queries.
+        public let ipv4Address: String?
+        /// The IPv6 address that the core network endpoint uses to receive DNS queries.
+        public let ipv6Address: String?
+        /// The Amazon Web Services Regions in which the IP address applies when the region scope is REGIONAL.
+        public let regions: [String]?
+        /// Indicates whether the IP address applies to all Amazon Web Services Regions or only to the specific Regions that you identify. When the value is REGIONAL, the Regions are listed in the regions field.
+        public let regionScope: RegionScopeType
+
+        @inlinable
+        public init(dnsLabel: String, dnsName: String? = nil, ipv4Address: String? = nil, ipv6Address: String? = nil, regions: [String]? = nil, regionScope: RegionScopeType) {
+            self.dnsLabel = dnsLabel
+            self.dnsName = dnsName
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.regions = regions
+            self.regionScope = regionScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dnsLabel = "dnsLabel"
+            case dnsName = "dnsName"
+            case ipv4Address = "ipv4Address"
+            case ipv6Address = "ipv6Address"
+            case regions = "regions"
+            case regionScope = "regionScope"
+        }
+    }
+
+    public struct CoreNetworkEndpointsItem: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the core network endpoint.
+        public let arn: String
+        /// The Amazon Web Services Regions in which the core network endpoint is available.
+        public let availableRegions: [String]
+        /// The Amazon Resource Name (ARN) of the Cloud WAN core network that the endpoint connects to.
+        public let coreNetworkArn: String
+        /// The date and time when the core network endpoint was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The identifier of the Route 53 Global Resolver that the core network endpoint is associated with.
+        public let globalResolverId: String
+        /// The unique identifier of the core network endpoint.
+        public let id: String
+        /// The DNS IP addresses that the core network endpoint uses to receive DNS queries.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpItem]
+        /// The name of the core network endpoint.
+        public let name: String?
+        /// The current status of the core network endpoint.
+        public let status: CRResourceStatus
+        /// The date and time when the core network endpoint was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, availableRegions: [String], coreNetworkArn: String, createdAt: Date, globalResolverId: String, id: String, ipAddresses: [CoreNetworkEndpointDnsIpItem], name: String? = nil, status: CRResourceStatus, updatedAt: Date) {
+            self.arn = arn
+            self.availableRegions = availableRegions
+            self.coreNetworkArn = coreNetworkArn
+            self.createdAt = createdAt
+            self.globalResolverId = globalResolverId
+            self.id = id
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case availableRegions = "availableRegions"
+            case coreNetworkArn = "coreNetworkArn"
+            case createdAt = "createdAt"
+            case globalResolverId = "globalResolverId"
+            case id = "id"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
     public struct CreateAccessSourceInput: AWSEncodableShape {
         /// The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.
-        public let cidr: String
+        public let cidr: String?
         /// A unique string that identifies the request and ensures idempotency.
         public let clientToken: String?
+        /// The ID of the core network endpoint to associate with this access source.
+        public let coreNetworkEndpointId: String?
         /// The ID of the DNS view to associate with this access source.
         public let dnsViewId: String
-        /// The IP address type for this access source. Valid values are IPv4 and IPv6 (if the Route 53 Global Resolver supports dual-stack).
+        /// The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.
         public let ipAddressType: IpAddressType?
         /// A descriptive name for the access source.
         public let name: String?
         /// The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).
         public let `protocol`: DnsProtocol
+        /// The name of the segment to associate with this access source.
+        public let segment: String?
         /// Tags to associate with the access source.
         public let tags: [String: String]?
 
         @inlinable
-        public init(cidr: String, clientToken: String? = CreateAccessSourceInput.idempotencyToken(), dnsViewId: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, tags: [String: String]? = nil) {
+        public init(cidr: String? = nil, clientToken: String? = CreateAccessSourceInput.idempotencyToken(), coreNetworkEndpointId: String? = nil, dnsViewId: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, tags: [String: String]? = nil) {
             self.cidr = cidr
             self.clientToken = clientToken
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.dnsViewId = dnsViewId
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.tags = tags
         }
 
         public func validate(name: String) throws {
             try self.validate(self.cidr, name: "cidr", parent: name, max: 43)
-            try self.validate(self.cidr, name: "cidr", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, max: 64)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, min: 1)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
             try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, max: 64)
             try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, min: 1)
             try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
             try self.validate(self.name, name: "name", parent: name, max: 32)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$")
+            try self.validate(self.segment, name: "segment", parent: name, max: 256)
+            try self.validate(self.segment, name: "segment", parent: name, min: 1)
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -955,10 +1129,12 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case cidr = "cidr"
             case clientToken = "clientToken"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case dnsViewId = "dnsViewId"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case tags = "tags"
         }
     }
@@ -967,7 +1143,9 @@ extension Route53GlobalResolver {
         /// The Amazon Resource Name (ARN) of the access source.
         public let arn: String
         /// The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.
-        public let cidr: String
+        public let cidr: String?
+        /// The ID of the core network endpoint associated with this access source.
+        public let coreNetworkEndpointId: String?
         /// The date and time when the access source was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -975,12 +1153,14 @@ extension Route53GlobalResolver {
         public let dnsViewId: String
         /// The unique identifier for the access source.
         public let id: String
-        /// The IP address type for this access source (IPv4 or IPv6).
-        public let ipAddressType: IpAddressType
+        /// The IP address type for this access source. Valid values are IPV4, IPV6, and NONE.
+        public let ipAddressType: IpAddressType?
         /// The descriptive name of the access source.
         public let name: String?
         /// The DNS protocol that is permitted for this access source (Do53, DoT, or DoH).
         public let `protocol`: DnsProtocol
+        /// The name of the segment associated with this access source.
+        public let segment: String?
         /// The operational status of the access source.
         public let status: CRResourceStatus
         /// The date and time when the access source was last updated.
@@ -988,15 +1168,17 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, cidr: String, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType, name: String? = nil, protocol: DnsProtocol, status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, cidr: String? = nil, coreNetworkEndpointId: String? = nil, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.cidr = cidr
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.createdAt = createdAt
             self.dnsViewId = dnsViewId
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.status = status
             self.updatedAt = updatedAt
         }
@@ -1004,12 +1186,14 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case cidr = "cidr"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case createdAt = "createdAt"
             case dnsViewId = "dnsViewId"
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case status = "status"
             case updatedAt = "updatedAt"
         }
@@ -1119,6 +1303,117 @@ extension Route53GlobalResolver {
             case name = "name"
             case status = "status"
             case value = "value"
+        }
+    }
+
+    public struct CreateCoreNetworkEndpointInput: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same clientToken produces the same result every time.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.
+        public let coreNetworkArn: String
+        /// The ID of the Route 53 Global Resolver to associate with this core network endpoint.
+        public let globalResolverId: String
+        /// The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpInputItem]
+        /// A descriptive name for the core network endpoint.
+        public let name: String?
+        /// An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(clientToken: String? = CreateCoreNetworkEndpointInput.idempotencyToken(), coreNetworkArn: String, globalResolverId: String, ipAddresses: [CoreNetworkEndpointDnsIpInputItem], name: String? = nil, tags: [String: String]? = nil) {
+            self.clientToken = clientToken
+            self.coreNetworkArn = coreNetworkArn
+            self.globalResolverId = globalResolverId
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.coreNetworkArn, name: "coreNetworkArn", parent: name, max: 2048)
+            try self.validate(self.coreNetworkArn, name: "coreNetworkArn", parent: name, min: 1)
+            try self.validate(self.coreNetworkArn, name: "coreNetworkArn", parent: name, pattern: "^arn:[-.a-z0-9]{1,63}:[-.a-z0-9]{1,63}:[-.a-z0-9]{0,63}:[-.a-z0-9]{0,63}:[^/].{0,1023}$")
+            try self.validate(self.globalResolverId, name: "globalResolverId", parent: name, max: 64)
+            try self.validate(self.globalResolverId, name: "globalResolverId", parent: name, min: 1)
+            try self.validate(self.globalResolverId, name: "globalResolverId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
+            try self.ipAddresses.forEach {
+                try $0.validate(name: "\(name).ipAddresses[]")
+            }
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case coreNetworkArn = "coreNetworkArn"
+            case globalResolverId = "globalResolverId"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateCoreNetworkEndpointOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the core network endpoint.
+        public let arn: String
+        /// The Amazon Web Services Regions in which the core network endpoint is available.
+        public let availableRegions: [String]
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network connected to the endpoint.
+        public let coreNetworkArn: String
+        /// The date and time when the core network endpoint was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The ID of the Route 53 Global Resolver associated with the core network endpoint.
+        public let globalResolverId: String
+        /// The unique identifier of the core network endpoint.
+        public let id: String
+        /// The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpItem]
+        /// The name of the core network endpoint.
+        public let name: String?
+        /// The current status of the core network endpoint.
+        public let status: CRResourceStatus
+        /// The date and time when the core network endpoint was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, availableRegions: [String], coreNetworkArn: String, createdAt: Date, globalResolverId: String, id: String, ipAddresses: [CoreNetworkEndpointDnsIpItem], name: String? = nil, status: CRResourceStatus, updatedAt: Date) {
+            self.arn = arn
+            self.availableRegions = availableRegions
+            self.coreNetworkArn = coreNetworkArn
+            self.createdAt = createdAt
+            self.globalResolverId = globalResolverId
+            self.id = id
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case availableRegions = "availableRegions"
+            case coreNetworkArn = "coreNetworkArn"
+            case createdAt = "createdAt"
+            case globalResolverId = "globalResolverId"
+            case id = "id"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -1546,18 +1841,21 @@ extension Route53GlobalResolver {
         public let name: String
         /// The Amazon Web Services Region where query resolution logs and metrics will be aggregated and delivered. If not specified, logging is not enabled.
         public let observabilityRegion: String?
+        /// Specifies the public IP connectivity to configure for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// List of Amazon Web Services Regions where the Route 53 Global Resolver will operate. The resolver will be distributed across these Regions to provide global availability and low-latency DNS resolution.
         public let regions: [String]
         /// Tags to associate with the Route 53 Global Resolver. Tags are key-value pairs that help you organize and identify your resources.
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreateGlobalResolverInput.idempotencyToken(), description: String? = nil, ipAddressType: GlobalResolverIpAddressType? = nil, name: String, observabilityRegion: String? = nil, regions: [String], tags: [String: String]? = nil) {
+        public init(clientToken: String? = CreateGlobalResolverInput.idempotencyToken(), description: String? = nil, ipAddressType: GlobalResolverIpAddressType? = nil, name: String, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String], tags: [String: String]? = nil) {
             self.clientToken = clientToken
             self.description = description
             self.ipAddressType = ipAddressType
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
             self.tags = tags
         }
@@ -1590,6 +1888,7 @@ extension Route53GlobalResolver {
             case ipAddressType = "ipAddressType"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
             case tags = "tags"
         }
@@ -1619,6 +1918,8 @@ extension Route53GlobalResolver {
         public let name: String
         /// The Amazon Web Services Region where observability data for the Route 53 Global Resolver is stored.
         public let observabilityRegion: String?
+        /// The public IP connectivity configured for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// The Amazon Web Services Regions where the Route 53 Global Resolver is deployed and operational.
         public let regions: [String]
         /// The current status of the Route 53 Global Resolver. Possible values are CREATING (being provisioned), UPDATING (being modified), OPERATIONAL (ready to serve queries), or DELETING (being removed).
@@ -1628,7 +1929,7 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.clientToken = clientToken
             self.createdAt = createdAt
@@ -1640,6 +1941,7 @@ extension Route53GlobalResolver {
             self.ipv6Addresses = ipv6Addresses
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
             self.status = status
             self.updatedAt = updatedAt
@@ -1657,6 +1959,7 @@ extension Route53GlobalResolver {
             case ipv6Addresses = "ipv6Addresses"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -1751,7 +2054,9 @@ extension Route53GlobalResolver {
         /// The Amazon Resource Name (ARN) of the deleted access source.
         public let arn: String
         /// The IP address or CIDR range of the deleted access source.
-        public let cidr: String
+        public let cidr: String?
+        /// The ID of the core network endpoint associated with this access source.
+        public let coreNetworkEndpointId: String?
         /// The date and time when the access source was originally created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -1759,12 +2064,14 @@ extension Route53GlobalResolver {
         public let dnsViewId: String
         /// The unique identifier of the deleted access source.
         public let id: String
-        /// The IP address type of the deleted access source (IPv4 or IPv6).
-        public let ipAddressType: IpAddressType
+        /// The IP address type of the deleted access source. Valid values are IPV4, IPV6, and NONE.
+        public let ipAddressType: IpAddressType?
         /// The name of the deleted access source.
         public let name: String?
         /// The DNS protocol that was permitted for the deleted access source.
         public let `protocol`: DnsProtocol
+        /// The name of the segment associated with this access source.
+        public let segment: String?
         /// The final status of the deleted access source.
         public let status: CRResourceStatus
         /// The date and time when the access source was last updated before deletion.
@@ -1772,15 +2079,17 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, cidr: String, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType, name: String? = nil, protocol: DnsProtocol, status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, cidr: String? = nil, coreNetworkEndpointId: String? = nil, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.cidr = cidr
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.createdAt = createdAt
             self.dnsViewId = dnsViewId
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.status = status
             self.updatedAt = updatedAt
         }
@@ -1788,12 +2097,14 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case cidr = "cidr"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case createdAt = "createdAt"
             case dnsViewId = "dnsViewId"
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case status = "status"
             case updatedAt = "updatedAt"
         }
@@ -1843,6 +2154,82 @@ extension Route53GlobalResolver {
             case deletedAt = "deletedAt"
             case id = "id"
             case status = "status"
+        }
+    }
+
+    public struct DeleteCoreNetworkEndpointInput: AWSEncodableShape {
+        /// The unique identifier of the core network endpoint to delete.
+        public let coreNetworkEndpointId: String
+
+        @inlinable
+        public init(coreNetworkEndpointId: String) {
+            self.coreNetworkEndpointId = coreNetworkEndpointId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.coreNetworkEndpointId, key: "coreNetworkEndpointId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, max: 64)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, min: 1)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteCoreNetworkEndpointOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the deleted core network endpoint.
+        public let arn: String
+        /// The Amazon Web Services Regions in which the deleted core network endpoint was available.
+        public let availableRegions: [String]
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network that was connected to the deleted endpoint.
+        public let coreNetworkArn: String
+        /// The date and time when the core network endpoint was originally created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The ID of the Route 53 Global Resolver that was associated with the deleted core network endpoint.
+        public let globalResolverId: String
+        /// The unique identifier of the deleted core network endpoint.
+        public let id: String
+        /// The IP addresses that the deleted core network endpoint used to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpItem]
+        /// The name of the deleted core network endpoint.
+        public let name: String?
+        /// The final status of the deleted core network endpoint.
+        public let status: CRResourceStatus
+        /// The date and time when the core network endpoint was last updated before deletion.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, availableRegions: [String], coreNetworkArn: String, createdAt: Date, globalResolverId: String, id: String, ipAddresses: [CoreNetworkEndpointDnsIpItem], name: String? = nil, status: CRResourceStatus, updatedAt: Date) {
+            self.arn = arn
+            self.availableRegions = availableRegions
+            self.coreNetworkArn = coreNetworkArn
+            self.createdAt = createdAt
+            self.globalResolverId = globalResolverId
+            self.id = id
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case availableRegions = "availableRegions"
+            case coreNetworkArn = "coreNetworkArn"
+            case createdAt = "createdAt"
+            case globalResolverId = "globalResolverId"
+            case id = "id"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -2570,7 +2957,9 @@ extension Route53GlobalResolver {
         /// The Amazon Resource Name (ARN) of the access source.
         public let arn: String
         /// The IP range for the rule's parameters in CIDR notation.
-        public let cidr: String
+        public let cidr: String?
+        /// The ID of the core network endpoint associated with this access source.
+        public let coreNetworkEndpointId: String?
         /// The time and date the rule was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -2579,11 +2968,13 @@ extension Route53GlobalResolver {
         /// ID for the rule.
         public let id: String
         /// The IP address type.
-        public let ipAddressType: IpAddressType
+        public let ipAddressType: IpAddressType?
         /// Name for the access source.
         public let name: String?
         /// The protocol determines how data is transmitted to a Global Resolver instance.
         public let `protocol`: DnsProtocol
+        /// The name of the segment associated with this access source.
+        public let segment: String?
         /// Information about the status of the rule.
         public let status: CRResourceStatus
         /// The time and date the access source was updated.
@@ -2591,15 +2982,17 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, cidr: String, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType, name: String? = nil, protocol: DnsProtocol, status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, cidr: String? = nil, coreNetworkEndpointId: String? = nil, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.cidr = cidr
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.createdAt = createdAt
             self.dnsViewId = dnsViewId
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.status = status
             self.updatedAt = updatedAt
         }
@@ -2607,12 +3000,14 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case cidr = "cidr"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case createdAt = "createdAt"
             case dnsViewId = "dnsViewId"
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case status = "status"
             case updatedAt = "updatedAt"
         }
@@ -2696,6 +3091,82 @@ extension Route53GlobalResolver {
             case status = "status"
             case updatedAt = "updatedAt"
             case value = "value"
+        }
+    }
+
+    public struct GetCoreNetworkEndpointInput: AWSEncodableShape {
+        /// The unique identifier of the core network endpoint to retrieve information about.
+        public let coreNetworkEndpointId: String
+
+        @inlinable
+        public init(coreNetworkEndpointId: String) {
+            self.coreNetworkEndpointId = coreNetworkEndpointId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.coreNetworkEndpointId, key: "coreNetworkEndpointId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, max: 64)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, min: 1)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetCoreNetworkEndpointOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the core network endpoint.
+        public let arn: String
+        /// The Amazon Web Services Regions in which the core network endpoint is available.
+        public let availableRegions: [String]
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network connected to the endpoint.
+        public let coreNetworkArn: String
+        /// The date and time when the core network endpoint was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The ID of the Route 53 Global Resolver associated with the core network endpoint.
+        public let globalResolverId: String
+        /// The unique identifier of the core network endpoint.
+        public let id: String
+        /// The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpItem]
+        /// The name of the core network endpoint.
+        public let name: String?
+        /// The current status of the core network endpoint.
+        public let status: CRResourceStatus
+        /// The date and time when the core network endpoint was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, availableRegions: [String], coreNetworkArn: String, createdAt: Date, globalResolverId: String, id: String, ipAddresses: [CoreNetworkEndpointDnsIpItem], name: String? = nil, status: CRResourceStatus, updatedAt: Date) {
+            self.arn = arn
+            self.availableRegions = availableRegions
+            self.coreNetworkArn = coreNetworkArn
+            self.createdAt = createdAt
+            self.globalResolverId = globalResolverId
+            self.id = id
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case availableRegions = "availableRegions"
+            case coreNetworkArn = "coreNetworkArn"
+            case createdAt = "createdAt"
+            case globalResolverId = "globalResolverId"
+            case id = "id"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -3015,6 +3486,8 @@ extension Route53GlobalResolver {
         public let name: String
         /// The Amazon Web Services Regions in which the users' Global Resolver query resolution logs will be propagated.
         public let observabilityRegion: String?
+        /// The public IP connectivity configured for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// The Amazon Web Services Regions in which the Global Resolver operate.
         public let regions: [String]
         /// The operational status of the Global Resolver.
@@ -3024,7 +3497,7 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.clientToken = clientToken
             self.createdAt = createdAt
@@ -3036,6 +3509,7 @@ extension Route53GlobalResolver {
             self.ipv6Addresses = ipv6Addresses
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
             self.status = status
             self.updatedAt = updatedAt
@@ -3053,6 +3527,7 @@ extension Route53GlobalResolver {
             case ipv6Addresses = "ipv6Addresses"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -3201,6 +3676,8 @@ extension Route53GlobalResolver {
         public let name: String
         /// The Amazon Web Services Region where observability data is collected for the global resolver.
         public let observabilityRegion: String?
+        /// The public IP connectivity configured for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// The Amazon Web Services Regions where the global resolver is deployed.
         public let regions: [String]
         /// The current status of the global resolver.
@@ -3210,7 +3687,7 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.clientToken = clientToken
             self.createdAt = createdAt
@@ -3222,6 +3699,7 @@ extension Route53GlobalResolver {
             self.ipv6Addresses = ipv6Addresses
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
             self.status = status
             self.updatedAt = updatedAt
@@ -3239,6 +3717,7 @@ extension Route53GlobalResolver {
             case ipv6Addresses = "ipv6Addresses"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -3396,7 +3875,7 @@ extension Route53GlobalResolver {
     }
 
     public struct ListAccessSourcesOutput: AWSDecodableShape {
-        /// An array containing information about the access sources, such as the ID, CIDR etc.
+        /// An array containing information about the access sources, such as the ID and CIDR.
         public let accessSources: [AccessSourcesItem]
         /// A pagination token used for large sets of results that can't be returned in a single response. Provide this token in the next call to get the results not returned in this call.
         public let nextToken: String?
@@ -3467,6 +3946,50 @@ extension Route53GlobalResolver {
         }
     }
 
+    public struct ListCoreNetworkEndpointsInput: AWSEncodableShape {
+        /// Values to filter the results.
+        public let filters: [String: [String]]?
+        /// The maximum number of results to retrieve in a single call.
+        public let maxResults: Int?
+        /// A pagination token used for large sets of results that can't be returned in a single response.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filters: [String: [String]]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.filters)
+            request.encodeQuery(self.maxResults, key: "max_results")
+            request.encodeQuery(self.nextToken, key: "next_token")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListCoreNetworkEndpointsOutput: AWSDecodableShape {
+        /// An array of information about the core network endpoints.
+        public let coreNetworkEndpoints: [CoreNetworkEndpointsItem]
+        /// A pagination token used for large sets of results that can't be returned in a single response. Provide this token in the next call to get the results not returned in this call.
+        public let nextToken: String?
+
+        @inlinable
+        public init(coreNetworkEndpoints: [CoreNetworkEndpointsItem], nextToken: String? = nil) {
+            self.coreNetworkEndpoints = coreNetworkEndpoints
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case coreNetworkEndpoints = "coreNetworkEndpoints"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListDNSViewsInput: AWSEncodableShape {
         /// The Global Resolver ID.
         public let globalResolverId: String
@@ -3500,7 +4023,7 @@ extension Route53GlobalResolver {
     }
 
     public struct ListDNSViewsOutput: AWSDecodableShape {
-        /// An array of information about the DNS views, such as whether DNSSEC is enabled, creation time, etc.
+        /// An array of information about the DNS views, such as whether DNSSEC is enabled and the creation time.
         public let dnsViews: [DNSViewSummary]
         /// A pagination token used for large sets of results that can't be returned in a single response. Provide this token in the next call to get the results not returned in this call.
         public let nextToken: String?
@@ -4126,6 +4649,8 @@ extension Route53GlobalResolver {
         public let accessSourceId: String
         /// The CIDR block for the access source.
         public let cidr: String?
+        /// The ID of the DNS view to associate with this access source.
+        public let dnsViewId: String?
         /// The IP address type for the access source.
         public let ipAddressType: IpAddressType?
         /// The name of the access source.
@@ -4134,9 +4659,10 @@ extension Route53GlobalResolver {
         public let `protocol`: DnsProtocol?
 
         @inlinable
-        public init(accessSourceId: String, cidr: String? = nil, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol? = nil) {
+        public init(accessSourceId: String, cidr: String? = nil, dnsViewId: String? = nil, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol? = nil) {
             self.accessSourceId = accessSourceId
             self.cidr = cidr
+            self.dnsViewId = dnsViewId
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
@@ -4147,6 +4673,7 @@ extension Route53GlobalResolver {
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.accessSourceId, key: "accessSourceId")
             try container.encodeIfPresent(self.cidr, forKey: .cidr)
+            try container.encodeIfPresent(self.dnsViewId, forKey: .dnsViewId)
             try container.encodeIfPresent(self.ipAddressType, forKey: .ipAddressType)
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.`protocol`, forKey: .`protocol`)
@@ -4157,7 +4684,9 @@ extension Route53GlobalResolver {
             try self.validate(self.accessSourceId, name: "accessSourceId", parent: name, min: 1)
             try self.validate(self.accessSourceId, name: "accessSourceId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
             try self.validate(self.cidr, name: "cidr", parent: name, max: 43)
-            try self.validate(self.cidr, name: "cidr", parent: name, min: 1)
+            try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, max: 64)
+            try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, min: 1)
+            try self.validate(self.dnsViewId, name: "dnsViewId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
             try self.validate(self.name, name: "name", parent: name, max: 32)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$")
@@ -4165,6 +4694,7 @@ extension Route53GlobalResolver {
 
         private enum CodingKeys: String, CodingKey {
             case cidr = "cidr"
+            case dnsViewId = "dnsViewId"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
@@ -4175,7 +4705,9 @@ extension Route53GlobalResolver {
         /// The Amazon Resource Name (ARN) of the updated access source.
         public let arn: String
         /// The CIDR block of the updated access source.
-        public let cidr: String
+        public let cidr: String?
+        /// The ID of the core network endpoint associated with this access source.
+        public let coreNetworkEndpointId: String?
         /// The date and time when the access source was originally created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -4184,11 +4716,13 @@ extension Route53GlobalResolver {
         /// The unique identifier of the updated access source.
         public let id: String
         /// The IP address type of the updated access source.
-        public let ipAddressType: IpAddressType
+        public let ipAddressType: IpAddressType?
         /// The name of the updated access source.
         public let name: String?
         /// The protocol of the updated access source.
         public let `protocol`: DnsProtocol
+        /// The name of the segment associated with this access source.
+        public let segment: String?
         /// The current status of the updated access source.
         public let status: CRResourceStatus
         /// The date and time when the access source was last updated.
@@ -4196,15 +4730,17 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, cidr: String, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType, name: String? = nil, protocol: DnsProtocol, status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, cidr: String? = nil, coreNetworkEndpointId: String? = nil, createdAt: Date, dnsViewId: String, id: String, ipAddressType: IpAddressType? = nil, name: String? = nil, protocol: DnsProtocol, segment: String? = nil, status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.cidr = cidr
+            self.coreNetworkEndpointId = coreNetworkEndpointId
             self.createdAt = createdAt
             self.dnsViewId = dnsViewId
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
             self.`protocol` = `protocol`
+            self.segment = segment
             self.status = status
             self.updatedAt = updatedAt
         }
@@ -4212,12 +4748,14 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case cidr = "cidr"
+            case coreNetworkEndpointId = "coreNetworkEndpointId"
             case createdAt = "createdAt"
             case dnsViewId = "dnsViewId"
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
             case `protocol` = "protocol"
+            case segment = "segment"
             case status = "status"
             case updatedAt = "updatedAt"
         }
@@ -4271,6 +4809,99 @@ extension Route53GlobalResolver {
         private enum CodingKeys: String, CodingKey {
             case id = "id"
             case name = "name"
+        }
+    }
+
+    public struct UpdateCoreNetworkEndpointInput: AWSEncodableShape {
+        /// The unique identifier of the core network endpoint to update.
+        public let coreNetworkEndpointId: String
+        /// The name of the core network endpoint.
+        public let name: String?
+        /// The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let updateIpAddresses: [UpdateIpAddressEntry]?
+
+        @inlinable
+        public init(coreNetworkEndpointId: String, name: String? = nil, updateIpAddresses: [UpdateIpAddressEntry]? = nil) {
+            self.coreNetworkEndpointId = coreNetworkEndpointId
+            self.name = name
+            self.updateIpAddresses = updateIpAddresses
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.coreNetworkEndpointId, key: "coreNetworkEndpointId")
+            try container.encodeIfPresent(self.name, forKey: .name)
+            try container.encodeIfPresent(self.updateIpAddresses, forKey: .updateIpAddresses)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, max: 64)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, min: 1)
+            try self.validate(self.coreNetworkEndpointId, name: "coreNetworkEndpointId", parent: name, pattern: "^[-.a-zA-Z0-9]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 64)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^(?!^[0-9]+$)([a-zA-Z0-9-_/' ']+)$")
+            try self.updateIpAddresses?.forEach {
+                try $0.validate(name: "\(name).updateIpAddresses[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "name"
+            case updateIpAddresses = "updateIpAddresses"
+        }
+    }
+
+    public struct UpdateCoreNetworkEndpointOutput: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the updated core network endpoint.
+        public let arn: String
+        /// The Amazon Web Services Regions in which the updated core network endpoint is available.
+        public let availableRegions: [String]
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network connected to the updated endpoint.
+        public let coreNetworkArn: String
+        /// The date and time when the core network endpoint was originally created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The ID of the Route 53 Global Resolver associated with the updated core network endpoint.
+        public let globalResolverId: String
+        /// The unique identifier of the updated core network endpoint.
+        public let id: String
+        /// The IP addresses that the updated core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+        public let ipAddresses: [CoreNetworkEndpointDnsIpItem]
+        /// The name of the updated core network endpoint.
+        public let name: String?
+        /// The current status of the updated core network endpoint.
+        public let status: CRResourceStatus
+        /// The date and time when the core network endpoint was last updated.
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, availableRegions: [String], coreNetworkArn: String, createdAt: Date, globalResolverId: String, id: String, ipAddresses: [CoreNetworkEndpointDnsIpItem], name: String? = nil, status: CRResourceStatus, updatedAt: Date) {
+            self.arn = arn
+            self.availableRegions = availableRegions
+            self.coreNetworkArn = coreNetworkArn
+            self.createdAt = createdAt
+            self.globalResolverId = globalResolverId
+            self.id = id
+            self.ipAddresses = ipAddresses
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case availableRegions = "availableRegions"
+            case coreNetworkArn = "coreNetworkArn"
+            case createdAt = "createdAt"
+            case globalResolverId = "globalResolverId"
+            case id = "id"
+            case ipAddresses = "ipAddresses"
+            case name = "name"
+            case status = "status"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -4636,16 +5267,19 @@ extension Route53GlobalResolver {
         public let name: String?
         /// The Amazon Web Services Regions in which the users' Global Resolver query resolution logs will be propagated.
         public let observabilityRegion: String?
+        /// Specifies the public IP connectivity to configure for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// The list of Amazon Web Services Regions where the Global Resolver will operate. The resolver will be distributed across these Regions to provide global availability and low-latency DNS resolution.
         public let regions: [String]?
 
         @inlinable
-        public init(description: String? = nil, globalResolverId: String, ipAddressType: GlobalResolverIpAddressType? = nil, name: String? = nil, observabilityRegion: String? = nil, regions: [String]? = nil) {
+        public init(description: String? = nil, globalResolverId: String, ipAddressType: GlobalResolverIpAddressType? = nil, name: String? = nil, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String]? = nil) {
             self.description = description
             self.globalResolverId = globalResolverId
             self.ipAddressType = ipAddressType
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
         }
 
@@ -4657,6 +5291,7 @@ extension Route53GlobalResolver {
             try container.encodeIfPresent(self.ipAddressType, forKey: .ipAddressType)
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.observabilityRegion, forKey: .observabilityRegion)
+            try container.encodeIfPresent(self.publicIpStatus, forKey: .publicIpStatus)
             try container.encodeIfPresent(self.regions, forKey: .regions)
         }
 
@@ -4680,6 +5315,7 @@ extension Route53GlobalResolver {
             case ipAddressType = "ipAddressType"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
         }
     }
@@ -4708,6 +5344,8 @@ extension Route53GlobalResolver {
         public let name: String
         /// The Amazon Web Services Regions in which the users' Global Resolver query resolution logs will be propagated.
         public let observabilityRegion: String?
+        /// The public IP connectivity configured for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
+        public let publicIpStatus: PublicIpStatus?
         /// The Amazon Web Services Regions in which the Global Resolver will operate.
         public let regions: [String]
         /// The operational status of the Global Resolver.
@@ -4717,7 +5355,7 @@ extension Route53GlobalResolver {
         public var updatedAt: Date
 
         @inlinable
-        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
+        public init(arn: String, clientToken: String, createdAt: Date, description: String? = nil, dnsName: String, id: String, ipAddressType: GlobalResolverIpAddressType? = nil, ipv4Addresses: [String], ipv6Addresses: [String]? = nil, name: String, observabilityRegion: String? = nil, publicIpStatus: PublicIpStatus? = nil, regions: [String], status: CRResourceStatus, updatedAt: Date) {
             self.arn = arn
             self.clientToken = clientToken
             self.createdAt = createdAt
@@ -4729,6 +5367,7 @@ extension Route53GlobalResolver {
             self.ipv6Addresses = ipv6Addresses
             self.name = name
             self.observabilityRegion = observabilityRegion
+            self.publicIpStatus = publicIpStatus
             self.regions = regions
             self.status = status
             self.updatedAt = updatedAt
@@ -4746,6 +5385,7 @@ extension Route53GlobalResolver {
             case ipv6Addresses = "ipv6Addresses"
             case name = "name"
             case observabilityRegion = "observabilityRegion"
+            case publicIpStatus = "publicIpStatus"
             case regions = "regions"
             case status = "status"
             case updatedAt = "updatedAt"
@@ -4826,6 +5466,54 @@ extension Route53GlobalResolver {
             case resourceArn = "resourceArn"
             case status = "status"
             case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct UpdateIpAddressEntry: AWSEncodableShape {
+        /// The DNS label associated with the IP address.
+        public let dnsLabel: String?
+        /// The IPv4 address that the operation acts on.
+        public let ipv4Address: String?
+        /// The IPv6 address that the operation acts on.
+        public let ipv6Address: String?
+        /// The operation to perform on the IP address. Valid values are ADD, REMOVE, and UPDATE.
+        public let operation: UpdateIpAddressOperation
+        /// The Amazon Web Services Regions in which the IP address applies when the region scope is REGIONAL.
+        public let regions: [String]?
+        /// Indicates whether the IP address applies to all Amazon Web Services Regions or only to the specific Regions that you identify. When the value is REGIONAL, the Regions are listed in the regions field.
+        public let regionScope: RegionScopeType?
+
+        @inlinable
+        public init(dnsLabel: String? = nil, ipv4Address: String? = nil, ipv6Address: String? = nil, operation: UpdateIpAddressOperation, regions: [String]? = nil, regionScope: RegionScopeType? = nil) {
+            self.dnsLabel = dnsLabel
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.operation = operation
+            self.regions = regions
+            self.regionScope = regionScope
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dnsLabel, name: "dnsLabel", parent: name, max: 32)
+            try self.validate(self.dnsLabel, name: "dnsLabel", parent: name, min: 1)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, max: 15)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, min: 1)
+            try self.validate(self.ipv4Address, name: "ipv4Address", parent: name, pattern: "^((25[0-5]|(2[0-4]|1\\d|[1-9]|)\\d)\\.?\\b){4}$")
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, max: 39)
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, min: 1)
+            try self.validate(self.ipv6Address, name: "ipv6Address", parent: name, pattern: "^(?:[A-Fa-f0-9]{0,4}:){2,7}[A-Fa-f0-9]{1,4}$")
+            try self.regions?.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 32)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dnsLabel = "dnsLabel"
+            case ipv4Address = "ipv4Address"
+            case ipv6Address = "ipv6Address"
+            case operation = "operation"
+            case regions = "regions"
+            case regionScope = "regionScope"
         }
     }
 

@@ -133,11 +133,48 @@ extension Resiliencehubv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum DevOpsAgentConfidence: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case high = "HIGH"
+        case low = "LOW"
+        case medium = "MEDIUM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DevOpsAgentConnectionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case connected = "CONNECTED"
+        case connecting = "CONNECTING"
+        case disconnected = "DISCONNECTED"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DevOpsAgentInvestigationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case canceled = "CANCELED"
+        case completed = "COMPLETED"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case pending = "PENDING"
+        case timedOut = "TIMED_OUT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DevOpsAgentVerdict: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fail = "FAIL"
+        case pass = "PASS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EksLabelSelectorOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `in` = "IN"
         case doesNotExist = "DOES_NOT_EXIST"
         case exists = "EXISTS"
         case notIn = "NOT_IN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EnablementStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -283,6 +320,40 @@ extension Resiliencehubv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum ScoreBand: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fair = "FAIR"
+        case good = "GOOD"
+        case needsAttention = "NEEDS_ATTENTION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScoreSignalName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failureModeAssessmentRecency = "FAILURE_MODE_ASSESSMENT_RECENCY"
+        case failureModeFindingResolutionRate = "FAILURE_MODE_FINDING_RESOLUTION_RATE"
+        case failureModeFindingSeverity = "FAILURE_MODE_FINDING_SEVERITY"
+        case policyAchievability = "POLICY_ACHIEVABILITY"
+        case testRunSuccessRate = "TEST_RUN_SUCCESS_RATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScoreSignalStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case insufficientData = "INSUFFICIENT_DATA"
+        case scored = "SCORED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScoringConfigurationScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case orgStandard = "ORG_STANDARD"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ScoringConfigurationSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case _self = "SELF"
+        case org = "ORG"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ServiceEventType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case assertionCreated = "ASSERTION_CREATED"
         case assertionDeleted = "ASSERTION_DELETED"
@@ -318,6 +389,15 @@ extension Resiliencehubv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum ServiceScoreEventType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failureModeAssessmentCompleted = "FAILURE_MODE_ASSESSMENT_COMPLETED"
+        case failureModeAssessmentRecencyThresholdCrossed = "FAILURE_MODE_ASSESSMENT_RECENCY_THRESHOLD_CROSSED"
+        case failureModeFindingChanged = "FAILURE_MODE_FINDING_CHANGED"
+        case scoringConfigurationChanged = "SCORING_CONFIGURATION_CHANGED"
+        case testRunCompleted = "TEST_RUN_COMPLETED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case asc = "ASC"
         case desc = "DESC"
@@ -343,9 +423,36 @@ extension Resiliencehubv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum TestBoundary: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case availabilityZone = "AVAILABILITY_ZONE"
+        case multiRegion = "MULTI_REGION"
+        case region = "REGION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TestEvaluationCriteria: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case rto = "RTO"
+        case sustainedHealth = "SUSTAINED_HEALTH"
+        public var description: String { return self.rawValue }
+    }
+
     public enum TestRunDependencySource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case discovered = "DISCOVERED"
         case manual = "MANUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TestRunReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case internalError = "INTERNAL_ERROR"
+        case invalidConfiguration = "INVALID_CONFIGURATION"
+        case permissionDenied = "PERMISSION_DENIED"
+        case policyNotConfigured = "POLICY_NOT_CONFIGURED"
+        case policyRtoMismatch = "POLICY_RTO_MISMATCH"
+        case quotaExceeded = "QUOTA_EXCEEDED"
+        case stopConditionNotOk = "STOP_CONDITION_NOT_OK"
+        case successCriteriaNotMet = "SUCCESS_CRITERIA_NOT_MET"
+        case targetNotFound = "TARGET_NOT_FOUND"
+        case timeout = "TIMEOUT"
         public var description: String { return self.rawValue }
     }
 
@@ -369,6 +476,7 @@ extension Resiliencehubv2 {
     public enum TestRunStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case error = "ERROR"
         case failed = "FAILED"
+        case failedToComplete = "FAILED_TO_COMPLETE"
         case initializing = "INITIALIZING"
         case passed = "PASSED"
         case running = "RUNNING"
@@ -387,6 +495,26 @@ extension Resiliencehubv2 {
     public enum TestSourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case observability = "OBSERVABILITY"
         case successCriteria = "SUCCESS_CRITERIA"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TestTemplateEvaluationCriteria: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case rto = "RTO"
+        case sustainedHealth = "SUSTAINED_HEALTH"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TestTemplateSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case _self = "SELF"
+        case aws = "AWS"
+        case crossAccount = "CROSS_ACCOUNT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TestTemplateTestBoundary: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case availabilityZone = "AVAILABILITY_ZONE"
+        case multiRegion = "MULTI_REGION"
+        case region = "REGION"
         public var description: String { return self.rawValue }
     }
 
@@ -535,6 +663,43 @@ extension Resiliencehubv2 {
             case eks = "eks"
             case resourceTags = "resourceTags"
             case tfStateFileUrl = "tfStateFileUrl"
+        }
+    }
+
+    public enum ScoreSignalDetails: AWSDecodableShape, Sendable {
+        /// The data behind the failure mode finding resolution rate signal.
+        case failureModeFindingResolutionRate(FailureModeFindingResolutionRateDetails)
+        /// The data behind the failure mode finding severity signal.
+        case failureModeFindingSeverity(FailureModeFindingSeverityDetails)
+        /// The data behind the test run success rate signal.
+        case testRunSuccessRate(TestRunSuccessRateDetails)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .failureModeFindingResolutionRate:
+                let value = try container.decode(FailureModeFindingResolutionRateDetails.self, forKey: .failureModeFindingResolutionRate)
+                self = .failureModeFindingResolutionRate(value)
+            case .failureModeFindingSeverity:
+                let value = try container.decode(FailureModeFindingSeverityDetails.self, forKey: .failureModeFindingSeverity)
+                self = .failureModeFindingSeverity(value)
+            case .testRunSuccessRate:
+                let value = try container.decode(TestRunSuccessRateDetails.self, forKey: .testRunSuccessRate)
+                self = .testRunSuccessRate(value)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureModeFindingResolutionRate = "failureModeFindingResolutionRate"
+            case failureModeFindingSeverity = "failureModeFindingSeverity"
+            case testRunSuccessRate = "testRunSuccessRate"
         }
     }
 
@@ -1142,9 +1307,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
             try self.validate(self.text, name: "text", parent: name, max: 1000)
@@ -1185,9 +1350,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.resourceConfiguration.validate(name: "\(name).resourceConfiguration")
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
@@ -1249,9 +1414,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.description, name: "description", parent: name, max: 615)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
@@ -1302,26 +1467,31 @@ extension Resiliencehubv2 {
         /// The type of report to generate.
         public let reportType: ReportType
         public let serviceArn: String
+        /// The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.
+        public let testRunId: String?
 
         @inlinable
-        public init(clientToken: String? = CreateReportRequest.idempotencyToken(), reportType: ReportType, serviceArn: String) {
+        public init(clientToken: String? = CreateReportRequest.idempotencyToken(), reportType: ReportType, serviceArn: String, testRunId: String? = nil) {
             self.clientToken = clientToken
             self.reportType = reportType
             self.serviceArn = serviceArn
+            self.testRunId = testRunId
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+            try self.validate(self.testRunId, name: "testRunId", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
             case reportType = "reportType"
             case serviceArn = "serviceArn"
+            case testRunId = "testRunId"
         }
     }
 
@@ -1357,9 +1527,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.description, name: "description", parent: name, max: 500)
             try self.validate(self.name, name: "name", parent: name, max: 60)
             try self.validate(self.name, name: "name", parent: name, min: 2)
@@ -1449,6 +1619,8 @@ extension Resiliencehubv2 {
         public let clientToken: String?
         public let dependencyDiscovery: DependencyDiscoveryInput?
         public let description: String?
+        /// The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.
+        public let devOpsAgentConfiguration: DevOpsAgentConfiguration?
         public let kmsKeyId: String?
         public let name: String
         /// The permission model for the service.
@@ -1460,11 +1632,12 @@ extension Resiliencehubv2 {
         public let tags: [String: String]?
 
         @inlinable
-        public init(associatedSystems: [AssociatedSystem]? = nil, clientToken: String? = CreateServiceRequest.idempotencyToken(), dependencyDiscovery: DependencyDiscoveryInput? = nil, description: String? = nil, kmsKeyId: String? = nil, name: String, permissionModel: PermissionModel, policyArn: String? = nil, regions: [String], reportConfiguration: ServiceReportConfiguration? = nil, tags: [String: String]? = nil) {
+        public init(associatedSystems: [AssociatedSystem]? = nil, clientToken: String? = CreateServiceRequest.idempotencyToken(), dependencyDiscovery: DependencyDiscoveryInput? = nil, description: String? = nil, devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil, kmsKeyId: String? = nil, name: String, permissionModel: PermissionModel, policyArn: String? = nil, regions: [String], reportConfiguration: ServiceReportConfiguration? = nil, tags: [String: String]? = nil) {
             self.associatedSystems = associatedSystems
             self.clientToken = clientToken
             self.dependencyDiscovery = dependencyDiscovery
             self.description = description
+            self.devOpsAgentConfiguration = devOpsAgentConfiguration
             self.kmsKeyId = kmsKeyId
             self.name = name
             self.permissionModel = permissionModel
@@ -1479,10 +1652,11 @@ extension Resiliencehubv2 {
                 try $0.validate(name: "\(name).associatedSystems[]")
             }
             try self.validate(self.associatedSystems, name: "associatedSystems", parent: name, max: 20)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.description, name: "description", parent: name, max: 615)
+            try self.devOpsAgentConfiguration?.validate(name: "\(name).devOpsAgentConfiguration")
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, max: 60)
@@ -1514,6 +1688,7 @@ extension Resiliencehubv2 {
             case clientToken = "clientToken"
             case dependencyDiscovery = "dependencyDiscovery"
             case description = "description"
+            case devOpsAgentConfiguration = "devOpsAgentConfiguration"
             case kmsKeyId = "kmsKeyId"
             case name = "name"
             case permissionModel = "permissionModel"
@@ -1558,9 +1733,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.description, name: "description", parent: name, max: 500)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
@@ -1615,15 +1790,18 @@ extension Resiliencehubv2 {
         public let stopConditions: [StopCondition]?
         /// The ARN of the test template to configure.
         public let testTemplateArn: String
+        /// The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.
+        public let testTemplateVersion: String?
 
         @inlinable
-        public init(loggingConfiguration: LoggingConfiguration? = nil, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, testTemplateArn: String) {
+        public init(loggingConfiguration: LoggingConfiguration? = nil, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, testTemplateArn: String, testTemplateVersion: String? = nil) {
             self.loggingConfiguration = loggingConfiguration
             self.parameters = parameters
             self.roleName = roleName
             self.serviceArn = serviceArn
             self.stopConditions = stopConditions
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
         }
 
         public func validate(name: String) throws {
@@ -1642,6 +1820,7 @@ extension Resiliencehubv2 {
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
             try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
             try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+            try self.validate(self.testTemplateVersion, name: "testTemplateVersion", parent: name, pattern: "^[1-9][0-9]{0,9}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1651,6 +1830,7 @@ extension Resiliencehubv2 {
             case serviceArn = "serviceArn"
             case stopConditions = "stopConditions"
             case testTemplateArn = "testTemplateArn"
+            case testTemplateVersion = "testTemplateVersion"
         }
     }
 
@@ -1665,6 +1845,142 @@ extension Resiliencehubv2 {
 
         private enum CodingKeys: String, CodingKey {
             case test = "test"
+        }
+    }
+
+    public struct CreateTestTemplateRequest: AWSEncodableShape {
+        /// The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.
+        public let actions: [TestTemplateActionInput]
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.
+        public let clientToken: String?
+        /// A description of the test template. You must provide a description, and it can't be blank.
+        public let description: String
+        /// How AWS Resilience Hub evaluates the runs of tests that you create from this template.
+        public let evaluationCriteria: TestTemplateEvaluationCriteria
+        /// The name of the test template. The name must meet the following requirements:   Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.   Doesn't start with aws, in any combination of uppercase and lowercase letters.   Is unique among the test templates in your account and Region.   You can't change the name after you create the template.
+        public let name: String
+        /// Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.
+        public let sharingEnabled: Bool?
+        /// The tags to add to the test template.
+        public let tags: [String: String]?
+        /// The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.
+        public let testBoundary: TestTemplateTestBoundary
+
+        @inlinable
+        public init(actions: [TestTemplateActionInput], clientToken: String? = CreateTestTemplateRequest.idempotencyToken(), description: String, evaluationCriteria: TestTemplateEvaluationCriteria, name: String, sharingEnabled: Bool? = nil, tags: [String: String]? = nil, testBoundary: TestTemplateTestBoundary) {
+            self.actions = actions
+            self.clientToken = clientToken
+            self.description = description
+            self.evaluationCriteria = evaluationCriteria
+            self.name = name
+            self.sharingEnabled = sharingEnabled
+            self.tags = tags
+            self.testBoundary = testBoundary
+        }
+
+        public func validate(name: String) throws {
+            try self.actions.forEach {
+                try $0.validate(name: "\(name).actions[]")
+            }
+            try self.validate(self.actions, name: "actions", parent: name, max: 10)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
+            try self.validate(self.description, name: "description", parent: name, max: 500)
+            try self.validate(self.name, name: "name", parent: name, max: 60)
+            try self.validate(self.name, name: "name", parent: name, min: 2)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[A-Za-z0-9][A-Za-z0-9_\\-]{1,59}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[^\\x00-\\x1f\\x22]+$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^[^\\x00-\\x1f\\x22]*$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actions = "actions"
+            case clientToken = "clientToken"
+            case description = "description"
+            case evaluationCriteria = "evaluationCriteria"
+            case name = "name"
+            case sharingEnabled = "sharingEnabled"
+            case tags = "tags"
+            case testBoundary = "testBoundary"
+        }
+    }
+
+    public struct CreateTestTemplateResponse: AWSDecodableShape {
+        /// The test template that was created.
+        public let testTemplate: TestTemplate
+
+        @inlinable
+        public init(testTemplate: TestTemplate) {
+            self.testTemplate = testTemplate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testTemplate = "testTemplate"
+        }
+    }
+
+    public struct CreateTestTemplateVersionRequest: AWSEncodableShape {
+        /// The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.
+        public let actions: [TestTemplateActionInput]?
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.
+        public let clientToken: String?
+        /// How AWS Resilience Hub evaluates the runs of tests that use this version.
+        public let evaluationCriteria: TestTemplateEvaluationCriteria?
+        /// The ARN of the test template to create a version of.
+        public let testTemplateArn: String
+        /// A description of the changes in this version.
+        public let versionDescription: String?
+
+        @inlinable
+        public init(actions: [TestTemplateActionInput]? = nil, clientToken: String? = CreateTestTemplateVersionRequest.idempotencyToken(), evaluationCriteria: TestTemplateEvaluationCriteria? = nil, testTemplateArn: String, versionDescription: String? = nil) {
+            self.actions = actions
+            self.clientToken = clientToken
+            self.evaluationCriteria = evaluationCriteria
+            self.testTemplateArn = testTemplateArn
+            self.versionDescription = versionDescription
+        }
+
+        public func validate(name: String) throws {
+            try self.actions?.forEach {
+                try $0.validate(name: "\(name).actions[]")
+            }
+            try self.validate(self.actions, name: "actions", parent: name, max: 10)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+            try self.validate(self.versionDescription, name: "versionDescription", parent: name, max: 500)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actions = "actions"
+            case clientToken = "clientToken"
+            case evaluationCriteria = "evaluationCriteria"
+            case testTemplateArn = "testTemplateArn"
+            case versionDescription = "versionDescription"
+        }
+    }
+
+    public struct CreateTestTemplateVersionResponse: AWSDecodableShape {
+        /// The test template at the new version.
+        public let testTemplate: TestTemplate
+
+        @inlinable
+        public init(testTemplate: TestTemplate) {
+            self.testTemplate = testTemplate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testTemplate = "testTemplate"
         }
     }
 
@@ -1685,9 +2001,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.description, name: "description", parent: name, max: 500)
             try self.validate(self.name, name: "name", parent: name, max: 60)
             try self.validate(self.name, name: "name", parent: name, min: 2)
@@ -2097,6 +2413,39 @@ extension Resiliencehubv2 {
         public init() {}
     }
 
+    public struct DeleteTestTemplateRequest: AWSEncodableShape {
+        /// The ARN of the test template to delete.
+        public let testTemplateArn: String
+
+        @inlinable
+        public init(testTemplateArn: String) {
+            self.testTemplateArn = testTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testTemplateArn = "testTemplateArn"
+        }
+    }
+
+    public struct DeleteTestTemplateResponse: AWSDecodableShape {
+        /// The ARN of the deleted test template.
+        public let testTemplateArn: String
+
+        @inlinable
+        public init(testTemplateArn: String) {
+            self.testTemplateArn = testTemplateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testTemplateArn = "testTemplateArn"
+        }
+    }
+
     public struct DeleteUserJourneyRequest: AWSEncodableShape {
         public let systemArn: String
         /// The identifier of the user journey to delete.
@@ -2163,7 +2512,7 @@ extension Resiliencehubv2 {
     }
 
     public struct DependencyInsight: AWSDecodableShape {
-        /// The category of the insight. Valid values:   CROSS_REGION - The insight relates to dependencies used across multiple Regions.   NEW_DEPENDENCY - The insight relates to a recently detected dependency.   THIRD_PARTY - The insight relates to a third-party dependency.   UNEVEN_USAGE - The insight relates to a dependency with uneven usage across the service.   AWS_SERVICE - The insight relates to a dependency on an Amazon Web Services service.
+        /// The category of the insight. Valid values:   CROSS_REGION - The insight relates to dependencies used across multiple Regions.   NEW_DEPENDENCY - The insight relates to a recently detected dependency.   THIRD_PARTY - The insight relates to a third-party dependency.   UNEVEN_USAGE - The insight relates to a dependency with uneven usage across the service.   AWS_SERVICE - The insight relates to a dependency on an Amazon Web Services service. Resilience Hub doesn't currently return this value.
         public let category: InsightsCategory
         /// A human-readable explanation of the insight, describing the dependency behavior or condition that was detected.
         public let description: String
@@ -2230,6 +2579,94 @@ extension Resiliencehubv2 {
             case queryRange = "queryRange"
             case serviceArn = "serviceArn"
             case sourceRegions = "sourceRegions"
+        }
+    }
+
+    public struct DevOpsAgentConfiguration: AWSEncodableShape {
+        /// The ARN of the DevOps Agent Agent Space to link to this service.
+        public let agentSpaceArn: String?
+
+        @inlinable
+        public init(agentSpaceArn: String? = nil) {
+            self.agentSpaceArn = agentSpaceArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentSpaceArn, name: "agentSpaceArn", parent: name, max: 2048)
+            try self.validate(self.agentSpaceArn, name: "agentSpaceArn", parent: name, min: 1)
+            try self.validate(self.agentSpaceArn, name: "agentSpaceArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:aidevops:[a-z0-9-]+:[0-9]{12}:agentspace/[a-zA-Z0-9-]{1,64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentSpaceArn = "agentSpaceArn"
+        }
+    }
+
+    public struct DevOpsAgentConfigurationView: AWSDecodableShape {
+        /// The ARN of the linked DevOps Agent Agent Space.
+        public let agentSpaceArn: String?
+        /// The identifier of the linked DevOps Agent Agent Space.
+        public let agentSpaceId: String?
+        /// The timestamp when the service successfully connected to the DevOps Agent Agent Space.
+        public let connectedAt: Date?
+        /// The URL of the DevOps Agent Operator App for the linked Agent Space. This URL is present when the connection status is CONNECTED.
+        public let operatorAppUrl: String?
+        /// The AWS Region of the linked DevOps Agent Agent Space.
+        public let region: String?
+        /// The connection status of the DevOps Agent integration for this service. Valid values:   CONNECTING - The service is being connected to the Agent Space.   CONNECTED - The service is connected to the Agent Space.   DISCONNECTED - The service is not connected to an Agent Space.   FAILED - The connection attempt failed. See statusReason for details.
+        public let status: DevOpsAgentConnectionStatus?
+        /// A human-readable explanation of the current connection status. This field explains the status when the connection fails.
+        public let statusReason: String?
+
+        @inlinable
+        public init(agentSpaceArn: String? = nil, agentSpaceId: String? = nil, connectedAt: Date? = nil, operatorAppUrl: String? = nil, region: String? = nil, status: DevOpsAgentConnectionStatus? = nil, statusReason: String? = nil) {
+            self.agentSpaceArn = agentSpaceArn
+            self.agentSpaceId = agentSpaceId
+            self.connectedAt = connectedAt
+            self.operatorAppUrl = operatorAppUrl
+            self.region = region
+            self.status = status
+            self.statusReason = statusReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentSpaceArn = "agentSpaceArn"
+            case agentSpaceId = "agentSpaceId"
+            case connectedAt = "connectedAt"
+            case operatorAppUrl = "operatorAppUrl"
+            case region = "region"
+            case status = "status"
+            case statusReason = "statusReason"
+        }
+    }
+
+    public struct DevOpsAgentInvestigation: AWSDecodableShape {
+        /// The confidence level of the verdict. Valid values:   HIGH - The verdict is highly reliable.   MEDIUM - The verdict has moderate reliability.   LOW - The verdict has low reliability.
+        public let confidence: DevOpsAgentConfidence?
+        /// A deep link to the interactive DevOps Agent investigation session.
+        public let deepLink: String?
+        /// The lifecycle status of the investigation. Valid values:   PENDING - The investigation has been created but has not started.   IN_PROGRESS - The investigation is running.   COMPLETED - The investigation finished successfully.   FAILED - The investigation failed to complete.   TIMED_OUT - The investigation did not complete within the allotted time.   CANCELED - The investigation was canceled.
+        public let status: DevOpsAgentInvestigationStatus?
+        /// The DevOps Agent analysis summary for the investigation.
+        public let summary: String?
+        /// The investigation verdict. Valid values:   PASS - The resilience test run passed.   FAIL - The resilience test run failed.   INCONCLUSIVE - The investigation could not determine a clear outcome.
+        public let verdict: DevOpsAgentVerdict?
+
+        @inlinable
+        public init(confidence: DevOpsAgentConfidence? = nil, deepLink: String? = nil, status: DevOpsAgentInvestigationStatus? = nil, summary: String? = nil, verdict: DevOpsAgentVerdict? = nil) {
+            self.confidence = confidence
+            self.deepLink = deepLink
+            self.status = status
+            self.summary = summary
+            self.verdict = verdict
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case confidence = "confidence"
+            case deepLink = "deepLink"
+            case status = "status"
+            case summary = "summary"
+            case verdict = "verdict"
         }
     }
 
@@ -2474,6 +2911,168 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct FailureModeAssessmentRecencySignal: AWSEncodableShape & AWSDecodableShape {
+        /// The number of days after which the latest assessment counts as stale, from 1 to 90.
+        public let stalenessThresholdDays: Int?
+        /// The enablement status of the signal.
+        public let status: EnablementStatus?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int?
+
+        @inlinable
+        public init(stalenessThresholdDays: Int? = nil, status: EnablementStatus? = nil, weight: Int? = nil) {
+            self.stalenessThresholdDays = stalenessThresholdDays
+            self.status = status
+            self.weight = weight
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.stalenessThresholdDays, name: "stalenessThresholdDays", parent: name, max: 90)
+            try self.validate(self.stalenessThresholdDays, name: "stalenessThresholdDays", parent: name, min: 1)
+            try self.validate(self.weight, name: "weight", parent: name, max: 100)
+            try self.validate(self.weight, name: "weight", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case stalenessThresholdDays = "stalenessThresholdDays"
+            case status = "status"
+            case weight = "weight"
+        }
+    }
+
+    public struct FailureModeAssessmentSignals: AWSEncodableShape & AWSDecodableShape {
+        /// The settings of the failure mode assessment recency signal.
+        public let failureModeAssessmentRecency: FailureModeAssessmentRecencySignal?
+        /// The settings of the failure mode finding resolution rate signal.
+        public let failureModeFindingResolutionRate: FailureModeFindingResolutionRateSignal?
+        /// The settings of the failure mode finding severity signal.
+        public let failureModeFindingSeverity: FailureModeFindingSeveritySignal?
+        /// The settings of the policy achievability signal.
+        public let policyAchievability: PolicyAchievabilitySignal?
+
+        @inlinable
+        public init(failureModeAssessmentRecency: FailureModeAssessmentRecencySignal? = nil, failureModeFindingResolutionRate: FailureModeFindingResolutionRateSignal? = nil, failureModeFindingSeverity: FailureModeFindingSeveritySignal? = nil, policyAchievability: PolicyAchievabilitySignal? = nil) {
+            self.failureModeAssessmentRecency = failureModeAssessmentRecency
+            self.failureModeFindingResolutionRate = failureModeFindingResolutionRate
+            self.failureModeFindingSeverity = failureModeFindingSeverity
+            self.policyAchievability = policyAchievability
+        }
+
+        public func validate(name: String) throws {
+            try self.failureModeAssessmentRecency?.validate(name: "\(name).failureModeAssessmentRecency")
+            try self.failureModeFindingResolutionRate?.validate(name: "\(name).failureModeFindingResolutionRate")
+            try self.failureModeFindingSeverity?.validate(name: "\(name).failureModeFindingSeverity")
+            try self.policyAchievability?.validate(name: "\(name).policyAchievability")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureModeAssessmentRecency = "failureModeAssessmentRecency"
+            case failureModeFindingResolutionRate = "failureModeFindingResolutionRate"
+            case failureModeFindingSeverity = "failureModeFindingSeverity"
+            case policyAchievability = "policyAchievability"
+        }
+    }
+
+    public struct FailureModeFindingResolutionRateDetails: AWSDecodableShape {
+        /// The number of open findings that the signal counted.
+        public let openFindingCount: Int?
+        /// The number of resolved findings that the signal counted.
+        public let resolvedFindingCount: Int?
+        /// The total number of days that those findings have been open, counted when the score was calculated.
+        public let totalOpenDays: Int?
+        /// The total number of days that your team took to resolve those findings.
+        public let totalResolutionDays: Int?
+
+        @inlinable
+        public init(openFindingCount: Int? = nil, resolvedFindingCount: Int? = nil, totalOpenDays: Int? = nil, totalResolutionDays: Int? = nil) {
+            self.openFindingCount = openFindingCount
+            self.resolvedFindingCount = resolvedFindingCount
+            self.totalOpenDays = totalOpenDays
+            self.totalResolutionDays = totalResolutionDays
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case openFindingCount = "openFindingCount"
+            case resolvedFindingCount = "resolvedFindingCount"
+            case totalOpenDays = "totalOpenDays"
+            case totalResolutionDays = "totalResolutionDays"
+        }
+    }
+
+    public struct FailureModeFindingResolutionRateSignal: AWSEncodableShape & AWSDecodableShape {
+        /// The target average number of days to resolve a finding, from 1 to 90.
+        public let resolutionTargetDays: Int?
+        /// The enablement status of the signal.
+        public let status: EnablementStatus?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int?
+
+        @inlinable
+        public init(resolutionTargetDays: Int? = nil, status: EnablementStatus? = nil, weight: Int? = nil) {
+            self.resolutionTargetDays = resolutionTargetDays
+            self.status = status
+            self.weight = weight
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.resolutionTargetDays, name: "resolutionTargetDays", parent: name, max: 90)
+            try self.validate(self.resolutionTargetDays, name: "resolutionTargetDays", parent: name, min: 1)
+            try self.validate(self.weight, name: "weight", parent: name, max: 100)
+            try self.validate(self.weight, name: "weight", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resolutionTargetDays = "resolutionTargetDays"
+            case status = "status"
+            case weight = "weight"
+        }
+    }
+
+    public struct FailureModeFindingSeverityDetails: AWSDecodableShape {
+        /// The number of open high severity findings.
+        public let openHighFindingCount: Int?
+        /// The number of open low severity findings.
+        public let openLowFindingCount: Int?
+        /// The number of open medium severity findings.
+        public let openMediumFindingCount: Int?
+
+        @inlinable
+        public init(openHighFindingCount: Int? = nil, openLowFindingCount: Int? = nil, openMediumFindingCount: Int? = nil) {
+            self.openHighFindingCount = openHighFindingCount
+            self.openLowFindingCount = openLowFindingCount
+            self.openMediumFindingCount = openMediumFindingCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case openHighFindingCount = "openHighFindingCount"
+            case openLowFindingCount = "openLowFindingCount"
+            case openMediumFindingCount = "openMediumFindingCount"
+        }
+    }
+
+    public struct FailureModeFindingSeveritySignal: AWSEncodableShape & AWSDecodableShape {
+        /// The enablement status of the signal.
+        public let status: EnablementStatus?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int?
+
+        @inlinable
+        public init(status: EnablementStatus? = nil, weight: Int? = nil) {
+            self.status = status
+            self.weight = weight
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.weight, name: "weight", parent: name, max: 100)
+            try self.validate(self.weight, name: "weight", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+            case weight = "weight"
+        }
+    }
+
     public struct Finding: AWSDecodableShape {
         /// A user-provided comment about the finding.
         public let comment: String?
@@ -2484,6 +3083,8 @@ extension Resiliencehubv2 {
         public let findingId: String?
         /// Infrastructure and code recommendations to address the finding.
         public let infrastructureAndCodeRecommendations: [InfrastructureAndCodeRecommendation]?
+        /// A deep link to an interactive DevOps Agent investigation seeded with this finding. This value is null until DevOps Agent creates an investigation.
+        public let investigationDeepLink: String?
         /// The name of the finding.
         public let name: String?
         /// Observability recommendations to address the finding.
@@ -2504,12 +3105,13 @@ extension Resiliencehubv2 {
         public let updatedAt: Date?
 
         @inlinable
-        public init(comment: String? = nil, description: String? = nil, failureCategory: FailureCategory? = nil, findingId: String? = nil, infrastructureAndCodeRecommendations: [InfrastructureAndCodeRecommendation]? = nil, name: String? = nil, observabilityRecommendations: [ObservabilityRecommendation]? = nil, policyComponent: PolicyComponent? = nil, reasoning: String? = nil, serviceFunctions: [String]? = nil, severity: FindingSeverity? = nil, status: FindingStatus? = nil, testingRecommendations: [TestingRecommendation]? = nil, updatedAt: Date? = nil) {
+        public init(comment: String? = nil, description: String? = nil, failureCategory: FailureCategory? = nil, findingId: String? = nil, infrastructureAndCodeRecommendations: [InfrastructureAndCodeRecommendation]? = nil, investigationDeepLink: String? = nil, name: String? = nil, observabilityRecommendations: [ObservabilityRecommendation]? = nil, policyComponent: PolicyComponent? = nil, reasoning: String? = nil, serviceFunctions: [String]? = nil, severity: FindingSeverity? = nil, status: FindingStatus? = nil, testingRecommendations: [TestingRecommendation]? = nil, updatedAt: Date? = nil) {
             self.comment = comment
             self.description = description
             self.failureCategory = failureCategory
             self.findingId = findingId
             self.infrastructureAndCodeRecommendations = infrastructureAndCodeRecommendations
+            self.investigationDeepLink = investigationDeepLink
             self.name = name
             self.observabilityRecommendations = observabilityRecommendations
             self.policyComponent = policyComponent
@@ -2527,6 +3129,7 @@ extension Resiliencehubv2 {
             case failureCategory = "failureCategory"
             case findingId = "findingId"
             case infrastructureAndCodeRecommendations = "infrastructureAndCodeRecommendations"
+            case investigationDeepLink = "investigationDeepLink"
             case name = "name"
             case observabilityRecommendations = "observabilityRecommendations"
             case policyComponent = "policyComponent"
@@ -2545,6 +3148,8 @@ extension Resiliencehubv2 {
         public let failureCategory: FailureCategory?
         /// The unique identifier of the finding.
         public let findingId: String?
+        /// A deep link to an interactive DevOps Agent investigation seeded with this finding. This value is null until DevOps Agent creates an investigation.
+        public let investigationDeepLink: String?
         /// The name of the finding.
         public let name: String?
         /// The policy component associated with the finding.
@@ -2558,10 +3163,11 @@ extension Resiliencehubv2 {
         public let updatedAt: Date?
 
         @inlinable
-        public init(description: String? = nil, failureCategory: FailureCategory? = nil, findingId: String? = nil, name: String? = nil, policyComponent: PolicyComponent? = nil, serviceArn: String? = nil, severity: FindingSeverity? = nil, status: FindingStatus? = nil, updatedAt: Date? = nil) {
+        public init(description: String? = nil, failureCategory: FailureCategory? = nil, findingId: String? = nil, investigationDeepLink: String? = nil, name: String? = nil, policyComponent: PolicyComponent? = nil, serviceArn: String? = nil, severity: FindingSeverity? = nil, status: FindingStatus? = nil, updatedAt: Date? = nil) {
             self.description = description
             self.failureCategory = failureCategory
             self.findingId = findingId
+            self.investigationDeepLink = investigationDeepLink
             self.name = name
             self.policyComponent = policyComponent
             self.serviceArn = serviceArn
@@ -2574,6 +3180,7 @@ extension Resiliencehubv2 {
             case description = "description"
             case failureCategory = "failureCategory"
             case findingId = "findingId"
+            case investigationDeepLink = "investigationDeepLink"
             case name = "name"
             case policyComponent = "policyComponent"
             case serviceArn = "serviceArn"
@@ -2715,6 +3322,70 @@ extension Resiliencehubv2 {
 
         private enum CodingKeys: String, CodingKey {
             case policy = "policy"
+        }
+    }
+
+    public struct GetResilienceScoreRequest: AWSEncodableShape {
+        /// The score thresholds of a proposed scoring configuration to preview.
+        public let scoreThresholds: ScoreThresholds?
+        /// The ARN of the service to retrieve the score for.
+        public let serviceArn: String
+        /// The signal settings of a proposed scoring configuration to preview.
+        public let signals: ScoringSignals?
+
+        @inlinable
+        public init(scoreThresholds: ScoreThresholds? = nil, serviceArn: String, signals: ScoringSignals? = nil) {
+            self.scoreThresholds = scoreThresholds
+            self.serviceArn = serviceArn
+            self.signals = signals
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
+            try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+            try self.signals?.validate(name: "\(name).signals")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scoreThresholds = "scoreThresholds"
+            case serviceArn = "serviceArn"
+            case signals = "signals"
+        }
+    }
+
+    public struct GetResilienceScoreResponse: AWSDecodableShape {
+        /// The resilience score of the service.
+        public let resilienceScore: ResilienceScore?
+        /// The ARN of the service.
+        public let serviceArn: String
+
+        @inlinable
+        public init(resilienceScore: ResilienceScore? = nil, serviceArn: String) {
+            self.resilienceScore = resilienceScore
+            self.serviceArn = serviceArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case resilienceScore = "resilienceScore"
+            case serviceArn = "serviceArn"
+        }
+    }
+
+    public struct GetScoringConfigurationRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetScoringConfigurationResponse: AWSDecodableShape {
+        /// The active scoring configuration for your account.
+        public let scoringConfiguration: ScoringConfiguration
+
+        @inlinable
+        public init(scoringConfiguration: ScoringConfiguration) {
+            self.scoringConfiguration = scoringConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scoringConfiguration = "scoringConfiguration"
         }
     }
 
@@ -2877,21 +3548,26 @@ extension Resiliencehubv2 {
     public struct GetTestTemplateRequest: AWSEncodableShape {
         /// The ARN of the test template to retrieve.
         public let testTemplateArn: String
+        /// The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.
+        public let testTemplateVersion: String?
 
         @inlinable
-        public init(testTemplateArn: String) {
+        public init(testTemplateArn: String, testTemplateVersion: String? = nil) {
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodeQuery(self.testTemplateArn, key: "testTemplateArn")
+            request.encodeQuery(self.testTemplateVersion, key: "testTemplateVersion")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
             try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+            try self.validate(self.testTemplateVersion, name: "testTemplateVersion", parent: name, pattern: "^[1-9][0-9]{0,9}$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2981,9 +3657,9 @@ extension Resiliencehubv2 {
                 try $0.validate(name: "\(name).associatedSystems[]")
             }
             try self.validate(self.associatedSystems, name: "associatedSystems", parent: name, max: 20)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
             try self.validate(self.policyArn, name: "policyArn", parent: name, min: 31)
@@ -3050,9 +3726,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, min: 1)
             try self.tags?.forEach {
@@ -3890,6 +4566,68 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct ListServiceScoreEventsRequest: AWSEncodableShape {
+        /// The end time for filtering events.
+        public let endTime: Date?
+        /// The maximum number of events to return, from 1 to 100. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ARN of the service to list score events for.
+        public let serviceArn: String
+        /// The start time for filtering events.
+        public let startTime: Date?
+
+        @inlinable
+        public init(endTime: Date? = nil, maxResults: Int? = nil, nextToken: String? = nil, serviceArn: String, startTime: Date? = nil) {
+            self.endTime = endTime
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.serviceArn = serviceArn
+            self.startTime = startTime
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.endTime, key: "endTime")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.serviceArn, key: "serviceArn")
+            request.encodeQuery(self.startTime, key: "startTime")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S{1,2000}$")
+            try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
+            try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListServiceScoreEventsResponse: AWSDecodableShape {
+        /// The list of score events.
+        public let events: [ServiceScoreEvent]
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(events: [ServiceScoreEvent], nextToken: String? = nil) {
+            self.events = events
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case events = "events"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListServiceTopologyEdgesRequest: AWSEncodableShape {
         public let maxResults: Int?
         public let nextToken: String?
@@ -4528,20 +5266,105 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct ListTestTemplateVersionsRequest: AWSEncodableShape {
+        /// The maximum number of results to return in a single call. The default is 100.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ARN of the test template to list versions for.
+        public let testTemplateArn: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, testTemplateArn: String) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.testTemplateArn = testTemplateArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.testTemplateArn, key: "testTemplateArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S{1,2000}$")
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTestTemplateVersionsResponse: AWSDecodableShape {
+        /// The token to use to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// The versions of the test template.
+        public let testTemplateVersions: [TestTemplateVersionSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, testTemplateVersions: [TestTemplateVersionSummary]) {
+            self.nextToken = nextToken
+            self.testTemplateVersions = testTemplateVersions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case testTemplateVersions = "testTemplateVersions"
+        }
+    }
+
     public struct ListTestTemplatesRequest: AWSEncodableShape {
-        public init() {}
+        public let maxResults: Int?
+        public let nextToken: String?
+        /// Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.
+        public let source: TestTemplateSource?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, source: TestTemplateSource? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.source = source
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.source, key: "source")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^\\S{1,2000}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct ListTestTemplatesResponse: AWSDecodableShape {
+        public let nextToken: String?
         /// The list of test template summaries.
         public let testTemplates: [TestTemplateSummary]
 
         @inlinable
-        public init(testTemplates: [TestTemplateSummary]) {
+        public init(nextToken: String? = nil, testTemplates: [TestTemplateSummary]) {
+            self.nextToken = nextToken
             self.testTemplates = testTemplates
         }
 
         private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
             case testTemplates = "testTemplates"
         }
     }
@@ -4870,6 +5693,29 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct PolicyAchievabilitySignal: AWSEncodableShape & AWSDecodableShape {
+        /// The enablement status of the signal.
+        public let status: EnablementStatus?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int?
+
+        @inlinable
+        public init(status: EnablementStatus? = nil, weight: Int? = nil) {
+            self.status = status
+            self.weight = weight
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.weight, name: "weight", parent: name, max: 100)
+            try self.validate(self.weight, name: "weight", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+            case weight = "weight"
+        }
+    }
+
     public struct PolicyAttachedToServiceMetadata: AWSDecodableShape {
         /// The account that owns the service.
         public let accountId: String?
@@ -5038,6 +5884,50 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct PutScoringConfigurationRequest: AWSEncodableShape {
+        /// The scope of the scoring configuration.
+        public let scope: ScoringConfigurationScope
+        /// The score thresholds that define the score bands.
+        public let scoreThresholds: ScoreThresholds?
+        /// The settings of the signals that contribute to the resilience score.
+        public let signals: ScoringSignals?
+        /// The enablement status of scoring for your account.
+        public let status: EnablementStatus
+
+        @inlinable
+        public init(scope: ScoringConfigurationScope, scoreThresholds: ScoreThresholds? = nil, signals: ScoringSignals? = nil, status: EnablementStatus) {
+            self.scope = scope
+            self.scoreThresholds = scoreThresholds
+            self.signals = signals
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.signals?.validate(name: "\(name).signals")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "scope"
+            case scoreThresholds = "scoreThresholds"
+            case signals = "signals"
+            case status = "status"
+        }
+    }
+
+    public struct PutScoringConfigurationResponse: AWSDecodableShape {
+        /// The saved scoring configuration.
+        public let scoringConfiguration: ScoringConfiguration
+
+        @inlinable
+        public init(scoringConfiguration: ScoringConfiguration) {
+            self.scoringConfiguration = scoringConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scoringConfiguration = "scoringConfiguration"
+        }
+    }
+
     public struct PutTestSourcesRequest: AWSEncodableShape {
         /// The ARN of the service the test belongs to.
         public let serviceArn: String
@@ -5159,6 +6049,64 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct ResilienceScore: AWSDecodableShape {
+        /// The band that the resilience score falls into.
+        public let band: ScoreBand?
+        /// The resilience score of the service, from 0 to 100.
+        public let score: Double?
+        /// The signals that make up the resilience score.
+        public let signals: [ScoreSignal]?
+
+        @inlinable
+        public init(band: ScoreBand? = nil, score: Double? = nil, signals: [ScoreSignal]? = nil) {
+            self.band = band
+            self.score = score
+            self.signals = signals
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case band = "band"
+            case score = "score"
+            case signals = "signals"
+        }
+    }
+
+    public struct ResilienceScoreSummary: AWSDecodableShape {
+        /// The band that the resilience score falls into.
+        public let band: ScoreBand?
+        /// The resilience score of the service, from 0 to 100.
+        public let score: Double?
+
+        @inlinable
+        public init(band: ScoreBand? = nil, score: Double? = nil) {
+            self.band = band
+            self.score = score
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case band = "band"
+            case score = "score"
+        }
+    }
+
+    public struct ResilienceTestingSignals: AWSEncodableShape & AWSDecodableShape {
+        /// The settings of the test run success rate signal.
+        public let testRunSuccessRate: TestRunSuccessRateSignal?
+
+        @inlinable
+        public init(testRunSuccessRate: TestRunSuccessRateSignal? = nil) {
+            self.testRunSuccessRate = testRunSuccessRate
+        }
+
+        public func validate(name: String) throws {
+            try self.testRunSuccessRate?.validate(name: "\(name).testRunSuccessRate")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testRunSuccessRate = "testRunSuccessRate"
+        }
+    }
+
     public struct ResolvedTargetResource: AWSDecodableShape {
         /// The AWS FIS resource type the target belongs to, such as aws:ec2:instance, aws:ecs:task, or aws:eks:pod.
         public let resourceType: String
@@ -5182,27 +6130,43 @@ extension Resiliencehubv2 {
     }
 
     public struct Resource: AWSDecodableShape {
+        /// The Availability Zone ID of the Availability Zone that hosts the resource, such as use1-az1. The Availability Zone ID is consistent across Amazon Web Services (AWS) accounts, unlike the Availability Zone name.
+        public let availabilityZoneId: String?
+        /// The name of the Availability Zone that hosts the resource, such as us-west-2a.
+        public let availabilityZoneName: String?
         /// The AWS account ID that owns the resource.
         public let awsAccountId: String?
         /// The AWS Region where the resource is located.
         public let awsRegion: String?
+        /// The identifier of the single parent resource that contains this resource, used to represent containment relationships in the resource topology. A resource has at most one containment parent.
+        public let containmentParentId: String?
         /// The identifier of the resource.
         public let identifier: String
+        /// The identifier of the logical resource group that this resource belongs to. Resources that share this identifier are managed as a single unit.
+        public let logicalResourceGroupId: String?
         /// The type of the resource.
         public let resourceType: String?
 
         @inlinable
-        public init(awsAccountId: String? = nil, awsRegion: String? = nil, identifier: String, resourceType: String? = nil) {
+        public init(availabilityZoneId: String? = nil, availabilityZoneName: String? = nil, awsAccountId: String? = nil, awsRegion: String? = nil, containmentParentId: String? = nil, identifier: String, logicalResourceGroupId: String? = nil, resourceType: String? = nil) {
+            self.availabilityZoneId = availabilityZoneId
+            self.availabilityZoneName = availabilityZoneName
             self.awsAccountId = awsAccountId
             self.awsRegion = awsRegion
+            self.containmentParentId = containmentParentId
             self.identifier = identifier
+            self.logicalResourceGroupId = logicalResourceGroupId
             self.resourceType = resourceType
         }
 
         private enum CodingKeys: String, CodingKey {
+            case availabilityZoneId = "availabilityZoneId"
+            case availabilityZoneName = "availabilityZoneName"
             case awsAccountId = "awsAccountId"
             case awsRegion = "awsRegion"
+            case containmentParentId = "containmentParentId"
             case identifier = "identifier"
+            case logicalResourceGroupId = "logicalResourceGroupId"
             case resourceType = "resourceType"
         }
     }
@@ -5322,6 +6286,111 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct ScoreSignal: AWSDecodableShape {
+        /// The data behind the sub-score of the signal.
+        public let details: ScoreSignalDetails?
+        /// The name of the signal.
+        public let name: ScoreSignalName
+        /// The status of the signal.
+        public let status: ScoreSignalStatus
+        /// The sub-score of the signal, from 0 to 100.
+        public let subScore: Double?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int
+
+        @inlinable
+        public init(details: ScoreSignalDetails? = nil, name: ScoreSignalName, status: ScoreSignalStatus, subScore: Double? = nil, weight: Int) {
+            self.details = details
+            self.name = name
+            self.status = status
+            self.subScore = subScore
+            self.weight = weight
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case details = "details"
+            case name = "name"
+            case status = "status"
+            case subScore = "subScore"
+            case weight = "weight"
+        }
+    }
+
+    public struct ScoreThresholds: AWSEncodableShape & AWSDecodableShape {
+        /// The lowest score, from 0 to 100, in the FAIR band.
+        public let fair: Int?
+        /// The lowest score, from 0 to 100, in the GOOD band.
+        public let good: Int?
+
+        @inlinable
+        public init(fair: Int? = nil, good: Int? = nil) {
+            self.fair = fair
+            self.good = good
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fair = "fair"
+            case good = "good"
+        }
+    }
+
+    public struct ScoringConfiguration: AWSDecodableShape {
+        /// The scope of the scoring configuration.
+        public let scope: ScoringConfigurationScope?
+        /// The score thresholds that define the score bands.
+        public let scoreThresholds: ScoreThresholds?
+        /// The settings of the signals that contribute to the resilience score.
+        public let signals: ScoringSignals?
+        /// The source of the active scoring configuration.
+        public let source: ScoringConfigurationSource?
+        /// The enablement status of scoring for the account.
+        public let status: EnablementStatus
+        /// The timestamp when the configuration was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(scope: ScoringConfigurationScope? = nil, scoreThresholds: ScoreThresholds? = nil, signals: ScoringSignals? = nil, source: ScoringConfigurationSource? = nil, status: EnablementStatus, updatedAt: Date? = nil) {
+            self.scope = scope
+            self.scoreThresholds = scoreThresholds
+            self.signals = signals
+            self.source = source
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case scope = "scope"
+            case scoreThresholds = "scoreThresholds"
+            case signals = "signals"
+            case source = "source"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct ScoringSignals: AWSEncodableShape & AWSDecodableShape {
+        /// The settings of the signals that use failure mode assessment results.
+        public let failureModeAssessment: FailureModeAssessmentSignals?
+        /// The settings of the signals that use resilience test results.
+        public let resilienceTesting: ResilienceTestingSignals?
+
+        @inlinable
+        public init(failureModeAssessment: FailureModeAssessmentSignals? = nil, resilienceTesting: ResilienceTestingSignals? = nil) {
+            self.failureModeAssessment = failureModeAssessment
+            self.resilienceTesting = resilienceTesting
+        }
+
+        public func validate(name: String) throws {
+            try self.failureModeAssessment?.validate(name: "\(name).failureModeAssessment")
+            try self.resilienceTesting?.validate(name: "\(name).resilienceTesting")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureModeAssessment = "failureModeAssessment"
+            case resilienceTesting = "resilienceTesting"
+        }
+    }
+
     public struct Service: AWSDecodableShape {
         /// The AWS account ID that owns the service.
         public let accountId: String?
@@ -5336,6 +6405,8 @@ extension Resiliencehubv2 {
         /// The dependency discovery configuration for the service.
         public let dependencyDiscovery: DependencyDiscoveryConfig?
         public let description: String?
+        /// The current DevOps Agent integration state for the service.
+        public let devOpsAgentConfiguration: DevOpsAgentConfigurationView?
         /// The effective policy values for the service.
         public let effectivePolicyValues: EffectivePolicyValues?
         /// The estimated cost of running an assessment on the service.
@@ -5356,6 +6427,8 @@ extension Resiliencehubv2 {
         public let reportConfiguration: ServiceReportConfiguration?
         /// Indicates whether the assessment should be rerun.
         public let rerunAssessment: Bool?
+        /// The resilience score of the service.
+        public let resilienceScore: ResilienceScore?
         /// The number of resolved findings for the service.
         public let resolvedFindingsCount: Int?
         /// The resource discovery status for the service.
@@ -5366,7 +6439,7 @@ extension Resiliencehubv2 {
         public let updatedAt: Date?
 
         @inlinable
-        public init(accountId: String? = nil, achievability: Achievability? = nil, assessmentStatus: AssessmentStatus? = nil, associatedSystems: [AssociatedSystem]? = nil, createdAt: Date? = nil, dependencyDiscovery: DependencyDiscoveryConfig? = nil, description: String? = nil, effectivePolicyValues: EffectivePolicyValues? = nil, estimatedAssessmentCost: AssessmentCost? = nil, kmsKeyId: String? = nil, name: String, openFindingsCount: Int? = nil, organizationId: String? = nil, ouId: String? = nil, permissionModel: PermissionModel? = nil, policyArn: String? = nil, regions: [String]? = nil, reportConfiguration: ServiceReportConfiguration? = nil, rerunAssessment: Bool? = nil, resolvedFindingsCount: Int? = nil, resourceDiscovery: ResourceDiscoveryStatus? = nil, serviceArn: String, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(accountId: String? = nil, achievability: Achievability? = nil, assessmentStatus: AssessmentStatus? = nil, associatedSystems: [AssociatedSystem]? = nil, createdAt: Date? = nil, dependencyDiscovery: DependencyDiscoveryConfig? = nil, description: String? = nil, devOpsAgentConfiguration: DevOpsAgentConfigurationView? = nil, effectivePolicyValues: EffectivePolicyValues? = nil, estimatedAssessmentCost: AssessmentCost? = nil, kmsKeyId: String? = nil, name: String, openFindingsCount: Int? = nil, organizationId: String? = nil, ouId: String? = nil, permissionModel: PermissionModel? = nil, policyArn: String? = nil, regions: [String]? = nil, reportConfiguration: ServiceReportConfiguration? = nil, rerunAssessment: Bool? = nil, resilienceScore: ResilienceScore? = nil, resolvedFindingsCount: Int? = nil, resourceDiscovery: ResourceDiscoveryStatus? = nil, serviceArn: String, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.accountId = accountId
             self.achievability = achievability
             self.assessmentStatus = assessmentStatus
@@ -5374,6 +6447,7 @@ extension Resiliencehubv2 {
             self.createdAt = createdAt
             self.dependencyDiscovery = dependencyDiscovery
             self.description = description
+            self.devOpsAgentConfiguration = devOpsAgentConfiguration
             self.effectivePolicyValues = effectivePolicyValues
             self.estimatedAssessmentCost = estimatedAssessmentCost
             self.kmsKeyId = kmsKeyId
@@ -5386,6 +6460,7 @@ extension Resiliencehubv2 {
             self.regions = regions
             self.reportConfiguration = reportConfiguration
             self.rerunAssessment = rerunAssessment
+            self.resilienceScore = resilienceScore
             self.resolvedFindingsCount = resolvedFindingsCount
             self.resourceDiscovery = resourceDiscovery
             self.serviceArn = serviceArn
@@ -5401,6 +6476,7 @@ extension Resiliencehubv2 {
             case createdAt = "createdAt"
             case dependencyDiscovery = "dependencyDiscovery"
             case description = "description"
+            case devOpsAgentConfiguration = "devOpsAgentConfiguration"
             case effectivePolicyValues = "effectivePolicyValues"
             case estimatedAssessmentCost = "estimatedAssessmentCost"
             case kmsKeyId = "kmsKeyId"
@@ -5413,6 +6489,7 @@ extension Resiliencehubv2 {
             case regions = "regions"
             case reportConfiguration = "reportConfiguration"
             case rerunAssessment = "rerunAssessment"
+            case resilienceScore = "resilienceScore"
             case resolvedFindingsCount = "resolvedFindingsCount"
             case resourceDiscovery = "resourceDiscovery"
             case serviceArn = "serviceArn"
@@ -5426,15 +6503,18 @@ extension Resiliencehubv2 {
         public let assessmentId: String?
         /// The updated achievability status of the availability SLO.
         public let availabilitySlo: String?
+        /// Specifies the updated achievability status of the data recovery time between backups.
+        public let dataRecoveryTimeBetweenBackups: String?
         /// The updated achievability status of the multi-AZ RTO and RPO targets.
         public let multiAzRtoRpo: String?
         /// The updated achievability status of the multi-Region RTO and RPO targets.
         public let multiRegionRtoRpo: String?
 
         @inlinable
-        public init(assessmentId: String? = nil, availabilitySlo: String? = nil, multiAzRtoRpo: String? = nil, multiRegionRtoRpo: String? = nil) {
+        public init(assessmentId: String? = nil, availabilitySlo: String? = nil, dataRecoveryTimeBetweenBackups: String? = nil, multiAzRtoRpo: String? = nil, multiRegionRtoRpo: String? = nil) {
             self.assessmentId = assessmentId
             self.availabilitySlo = availabilitySlo
+            self.dataRecoveryTimeBetweenBackups = dataRecoveryTimeBetweenBackups
             self.multiAzRtoRpo = multiAzRtoRpo
             self.multiRegionRtoRpo = multiRegionRtoRpo
         }
@@ -5442,6 +6522,7 @@ extension Resiliencehubv2 {
         private enum CodingKeys: String, CodingKey {
             case assessmentId = "assessmentId"
             case availabilitySlo = "availabilitySlo"
+            case dataRecoveryTimeBetweenBackups = "dataRecoveryTimeBetweenBackups"
             case multiAzRtoRpo = "multiAzRtoRpo"
             case multiRegionRtoRpo = "multiRegionRtoRpo"
         }
@@ -5832,6 +6913,66 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct ServiceScoreEvent: AWSDecodableShape {
+        /// The band of the score after the change.
+        public let band: ScoreBand?
+        /// The title and description of the event.
+        public let eventDetails: ServiceScoreEventDetails?
+        /// The unique identifier of the event.
+        public let eventId: String
+        /// The type of the event.
+        public let eventType: ServiceScoreEventType
+        /// The score of the service after the change.
+        public let newScore: Double?
+        /// The score of the service before the change.
+        public let oldScore: Double?
+        /// The ARN of the service the event belongs to.
+        public let serviceArn: String
+        /// The timestamp of the event.
+        public let timestamp: Date
+
+        @inlinable
+        public init(band: ScoreBand? = nil, eventDetails: ServiceScoreEventDetails? = nil, eventId: String, eventType: ServiceScoreEventType, newScore: Double? = nil, oldScore: Double? = nil, serviceArn: String, timestamp: Date) {
+            self.band = band
+            self.eventDetails = eventDetails
+            self.eventId = eventId
+            self.eventType = eventType
+            self.newScore = newScore
+            self.oldScore = oldScore
+            self.serviceArn = serviceArn
+            self.timestamp = timestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case band = "band"
+            case eventDetails = "eventDetails"
+            case eventId = "eventId"
+            case eventType = "eventType"
+            case newScore = "newScore"
+            case oldScore = "oldScore"
+            case serviceArn = "serviceArn"
+            case timestamp = "timestamp"
+        }
+    }
+
+    public struct ServiceScoreEventDetails: AWSDecodableShape {
+        /// The description of the event.
+        public let description: String?
+        /// The title of the event.
+        public let title: String
+
+        @inlinable
+        public init(description: String? = nil, title: String) {
+            self.description = description
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case title = "title"
+        }
+    }
+
     public struct ServiceSummary: AWSDecodableShape {
         /// Displayed only if caller has access.
         public let accountId: String?
@@ -5845,6 +6986,10 @@ extension Resiliencehubv2 {
         public let createdAt: Date?
         /// The dependency discovery configuration.
         public let dependencyDiscovery: DependencyDiscoveryConfig?
+        /// The ARN of the DevOps Agent Agent Space linked to the service, when the service is linked to one.
+        public let devOpsAgentSpaceArn: String?
+        /// The DevOps Agent connection status for the service. Valid values:   CONNECTING - The service is being connected to the Agent Space.   CONNECTED - The service is connected to the Agent Space.   DISCONNECTED - The service is not connected to an Agent Space.   FAILED - The connection attempt failed.
+        public let devOpsAgentStatus: DevOpsAgentConnectionStatus?
         public let name: String
         /// The number of open findings.
         public let openFindingsCount: Int?
@@ -5855,6 +7000,8 @@ extension Resiliencehubv2 {
         public let policyArn: String?
         /// The Regions where the service operates.
         public let regions: [String]?
+        /// The resilience score of the service, without its signals.
+        public let resilienceScore: ResilienceScoreSummary?
         /// The number of resolved findings.
         public let resolvedFindingsCount: Int?
         public let serviceArn: String
@@ -5862,19 +7009,22 @@ extension Resiliencehubv2 {
         public let updatedAt: Date?
 
         @inlinable
-        public init(accountId: String? = nil, achievability: Achievability? = nil, assessmentStatus: AssessmentStatus? = nil, associatedSystems: [AssociatedSystem]? = nil, createdAt: Date? = nil, dependencyDiscovery: DependencyDiscoveryConfig? = nil, name: String, openFindingsCount: Int? = nil, organizationId: String? = nil, ouId: String? = nil, policyArn: String? = nil, regions: [String]? = nil, resolvedFindingsCount: Int? = nil, serviceArn: String, updatedAt: Date? = nil) {
+        public init(accountId: String? = nil, achievability: Achievability? = nil, assessmentStatus: AssessmentStatus? = nil, associatedSystems: [AssociatedSystem]? = nil, createdAt: Date? = nil, dependencyDiscovery: DependencyDiscoveryConfig? = nil, devOpsAgentSpaceArn: String? = nil, devOpsAgentStatus: DevOpsAgentConnectionStatus? = nil, name: String, openFindingsCount: Int? = nil, organizationId: String? = nil, ouId: String? = nil, policyArn: String? = nil, regions: [String]? = nil, resilienceScore: ResilienceScoreSummary? = nil, resolvedFindingsCount: Int? = nil, serviceArn: String, updatedAt: Date? = nil) {
             self.accountId = accountId
             self.achievability = achievability
             self.assessmentStatus = assessmentStatus
             self.associatedSystems = associatedSystems
             self.createdAt = createdAt
             self.dependencyDiscovery = dependencyDiscovery
+            self.devOpsAgentSpaceArn = devOpsAgentSpaceArn
+            self.devOpsAgentStatus = devOpsAgentStatus
             self.name = name
             self.openFindingsCount = openFindingsCount
             self.organizationId = organizationId
             self.ouId = ouId
             self.policyArn = policyArn
             self.regions = regions
+            self.resilienceScore = resilienceScore
             self.resolvedFindingsCount = resolvedFindingsCount
             self.serviceArn = serviceArn
             self.updatedAt = updatedAt
@@ -5887,12 +7037,15 @@ extension Resiliencehubv2 {
             case associatedSystems = "associatedSystems"
             case createdAt = "createdAt"
             case dependencyDiscovery = "dependencyDiscovery"
+            case devOpsAgentSpaceArn = "devOpsAgentSpaceArn"
+            case devOpsAgentStatus = "devOpsAgentStatus"
             case name = "name"
             case openFindingsCount = "openFindingsCount"
             case organizationId = "organizationId"
             case ouId = "ouId"
             case policyArn = "policyArn"
             case regions = "regions"
+            case resilienceScore = "resilienceScore"
             case resolvedFindingsCount = "resolvedFindingsCount"
             case serviceArn = "serviceArn"
             case updatedAt = "updatedAt"
@@ -6025,9 +7178,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
         }
@@ -6063,9 +7216,9 @@ extension Resiliencehubv2 {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 63)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
-            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{0,63}$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9_.-]{1,64}$")
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
         }
@@ -6628,8 +7781,12 @@ extension Resiliencehubv2 {
         public let actions: [TestAction]?
         /// The timestamp when the test was created.
         public let creationTime: Date
+        /// How AWS Resilience Hub evaluates the runs of the test, from the template version that the test is pinned to. Present for tests created from custom test templates only.
+        public let evaluationCriteria: TestEvaluationCriteria?
         /// The logging configuration for the test.
         public let loggingConfiguration: LoggingConfiguration?
+        /// The maximum duration of a test run, in minutes, from the template version that the test is pinned to. Present for tests created from custom test templates only.
+        public let maxDurationInMinutes: Int?
         /// The name of the test.
         public let name: String
         /// The parameter values configured for the test.
@@ -6642,41 +7799,53 @@ extension Resiliencehubv2 {
         public let stopConditions: [StopCondition]?
         /// The number of successful runs of the test.
         public let successfulTestRuns: Int
+        /// The test boundary of the test template that the test was created from. Present for tests created from custom test templates only.
+        public let testBoundary: TestBoundary?
         /// The unique identifier of the test.
         public let testId: String
         /// The ARN of the test template the test was created from.
         public let testTemplateArn: String
+        /// The version of the test template that the test is pinned to. This value is 1 for recommended test templates.
+        public let testTemplateVersion: String?
         /// The total number of runs of the test.
         public let totalTestRuns: Int
 
         @inlinable
-        public init(actions: [TestAction]? = nil, creationTime: Date, loggingConfiguration: LoggingConfiguration? = nil, name: String, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, successfulTestRuns: Int, testId: String, testTemplateArn: String, totalTestRuns: Int) {
+        public init(actions: [TestAction]? = nil, creationTime: Date, evaluationCriteria: TestEvaluationCriteria? = nil, loggingConfiguration: LoggingConfiguration? = nil, maxDurationInMinutes: Int? = nil, name: String, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, successfulTestRuns: Int, testBoundary: TestBoundary? = nil, testId: String, testTemplateArn: String, testTemplateVersion: String? = nil, totalTestRuns: Int) {
             self.actions = actions
             self.creationTime = creationTime
+            self.evaluationCriteria = evaluationCriteria
             self.loggingConfiguration = loggingConfiguration
+            self.maxDurationInMinutes = maxDurationInMinutes
             self.name = name
             self.parameters = parameters
             self.roleName = roleName
             self.serviceArn = serviceArn
             self.stopConditions = stopConditions
             self.successfulTestRuns = successfulTestRuns
+            self.testBoundary = testBoundary
             self.testId = testId
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
             self.totalTestRuns = totalTestRuns
         }
 
         private enum CodingKeys: String, CodingKey {
             case actions = "actions"
             case creationTime = "creationTime"
+            case evaluationCriteria = "evaluationCriteria"
             case loggingConfiguration = "loggingConfiguration"
+            case maxDurationInMinutes = "maxDurationInMinutes"
             case name = "name"
             case parameters = "parameters"
             case roleName = "roleName"
             case serviceArn = "serviceArn"
             case stopConditions = "stopConditions"
             case successfulTestRuns = "successfulTestRuns"
+            case testBoundary = "testBoundary"
             case testId = "testId"
             case testTemplateArn = "testTemplateArn"
+            case testTemplateVersion = "testTemplateVersion"
             case totalTestRuns = "totalTestRuns"
         }
     }
@@ -6684,28 +7853,44 @@ extension Resiliencehubv2 {
     public struct TestAction: AWSDecodableShape {
         /// The identifier of the fault action.
         public let actionId: String
+        /// The name of the action within the test template. Present for custom test templates only.
+        public let actionName: String?
         /// A description of the fault action.
         public let description: String?
+        /// The parameters of the FIS action. Present for custom test templates only.
+        public let parameters: [String: String]?
         /// The resource type that the action targets.
         public let resourceType: String
+        /// The names of the actions in the same test template that must finish before this action starts.
+        public let startAfter: [String]?
 
         @inlinable
-        public init(actionId: String, description: String? = nil, resourceType: String) {
+        public init(actionId: String, actionName: String? = nil, description: String? = nil, parameters: [String: String]? = nil, resourceType: String, startAfter: [String]? = nil) {
             self.actionId = actionId
+            self.actionName = actionName
             self.description = description
+            self.parameters = parameters
             self.resourceType = resourceType
+            self.startAfter = startAfter
         }
 
         private enum CodingKeys: String, CodingKey {
             case actionId = "actionId"
+            case actionName = "actionName"
             case description = "description"
+            case parameters = "parameters"
             case resourceType = "resourceType"
+            case startAfter = "startAfter"
         }
     }
 
     public struct TestRun: AWSDecodableShape {
         /// Indicates whether the test run targets resources in a single AWS account or across multiple accounts.
         public let accountTargeting: AccountTargeting?
+        /// The DevOps Agent investigation result for the test run, present when the integration is enabled for the service.
+        public let devOpsAgentInvestigation: DevOpsAgentInvestigation?
+        /// The effective resilience policy values snapshotted from the service when the run was started. The test run is evaluated against these values.
+        public let effectivePolicyValues: TestRunEffectivePolicyValues?
         /// The timestamp when the test run ended.
         public let endedAt: Date?
         /// A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.
@@ -6716,12 +7901,16 @@ extension Resiliencehubv2 {
         public let experiments: [ExperimentDetails]?
         /// The logging configuration snapshotted from the test when the run was started.
         public let loggingConfiguration: LoggingConfiguration?
+        /// The maximum duration of the test run, in minutes, when the run started. Present for test runs of tests created from custom test templates only.
+        public let maxDurationInMinutes: Int?
         /// The parameter values used for the test run.
         public let parameters: [String: [String]]?
         /// The permission model snapshotted from the service when the run was started.
         public let permissionModel: PermissionModel?
         /// The resilience policy snapshotted from the service when the run was started.
         public let policy: TestRunPolicySnapshot?
+        /// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+        public let reasonCode: TestRunReasonCode?
         /// The Regions snapshotted from the service when the run was started.
         public let regions: [String]?
         /// The identifier of the ARC Region switch execution detected during the test run.
@@ -6748,18 +7937,24 @@ extension Resiliencehubv2 {
         public let testRunId: String
         /// The ARN of the test template snapshotted from the test when the run was started.
         public let testTemplateArn: String
+        /// The version of the test template that the test run used. This value is 1 for recommended test templates.
+        public let testTemplateVersion: String?
 
         @inlinable
-        public init(accountTargeting: AccountTargeting? = nil, endedAt: Date? = nil, errorMessage: String? = nil, eventCount: Int? = nil, experiments: [ExperimentDetails]? = nil, loggingConfiguration: LoggingConfiguration? = nil, parameters: [String: [String]]? = nil, permissionModel: PermissionModel? = nil, policy: TestRunPolicySnapshot? = nil, regions: [String]? = nil, regionSwitchExecutionId: String? = nil, regionSwitchPlanArn: String? = nil, reportConfiguration: TestRunReportConfiguration? = nil, reportOutput: ReportGenerationResult? = nil, roleName: String? = nil, serviceArn: String? = nil, startedAt: Date, status: TestRunStatus, stopConditions: [StopCondition]? = nil, testId: String, testRunId: String, testTemplateArn: String) {
+        public init(accountTargeting: AccountTargeting? = nil, devOpsAgentInvestigation: DevOpsAgentInvestigation? = nil, effectivePolicyValues: TestRunEffectivePolicyValues? = nil, endedAt: Date? = nil, errorMessage: String? = nil, eventCount: Int? = nil, experiments: [ExperimentDetails]? = nil, loggingConfiguration: LoggingConfiguration? = nil, maxDurationInMinutes: Int? = nil, parameters: [String: [String]]? = nil, permissionModel: PermissionModel? = nil, policy: TestRunPolicySnapshot? = nil, reasonCode: TestRunReasonCode? = nil, regions: [String]? = nil, regionSwitchExecutionId: String? = nil, regionSwitchPlanArn: String? = nil, reportConfiguration: TestRunReportConfiguration? = nil, reportOutput: ReportGenerationResult? = nil, roleName: String? = nil, serviceArn: String? = nil, startedAt: Date, status: TestRunStatus, stopConditions: [StopCondition]? = nil, testId: String, testRunId: String, testTemplateArn: String, testTemplateVersion: String? = nil) {
             self.accountTargeting = accountTargeting
+            self.devOpsAgentInvestigation = devOpsAgentInvestigation
+            self.effectivePolicyValues = effectivePolicyValues
             self.endedAt = endedAt
             self.errorMessage = errorMessage
             self.eventCount = eventCount
             self.experiments = experiments
             self.loggingConfiguration = loggingConfiguration
+            self.maxDurationInMinutes = maxDurationInMinutes
             self.parameters = parameters
             self.permissionModel = permissionModel
             self.policy = policy
+            self.reasonCode = reasonCode
             self.regions = regions
             self.regionSwitchExecutionId = regionSwitchExecutionId
             self.regionSwitchPlanArn = regionSwitchPlanArn
@@ -6773,18 +7968,23 @@ extension Resiliencehubv2 {
             self.testId = testId
             self.testRunId = testRunId
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountTargeting = "accountTargeting"
+            case devOpsAgentInvestigation = "devOpsAgentInvestigation"
+            case effectivePolicyValues = "effectivePolicyValues"
             case endedAt = "endedAt"
             case errorMessage = "errorMessage"
             case eventCount = "eventCount"
             case experiments = "experiments"
             case loggingConfiguration = "loggingConfiguration"
+            case maxDurationInMinutes = "maxDurationInMinutes"
             case parameters = "parameters"
             case permissionModel = "permissionModel"
             case policy = "policy"
+            case reasonCode = "reasonCode"
             case regions = "regions"
             case regionSwitchExecutionId = "regionSwitchExecutionId"
             case regionSwitchPlanArn = "regionSwitchPlanArn"
@@ -6798,6 +7998,7 @@ extension Resiliencehubv2 {
             case testId = "testId"
             case testRunId = "testRunId"
             case testTemplateArn = "testTemplateArn"
+            case testTemplateVersion = "testTemplateVersion"
         }
     }
 
@@ -6840,6 +8041,48 @@ extension Resiliencehubv2 {
             case provider = "provider"
             case source = "source"
             case sourceRegions = "sourceRegions"
+        }
+    }
+
+    public struct TestRunEffectivePolicyValues: AWSDecodableShape {
+        /// The effective availability SLO value for the test run.
+        public let availabilitySlo: SloSource?
+        /// The effective data recovery time between backups value for the test run.
+        public let dataRecoveryTimeBetweenBackups: TargetSource?
+        /// The effective multi-Availability Zone (AZ) disaster recovery approach for the test run.
+        public let multiAzDrApproach: DisasterRecoverySource?
+        /// The effective multi-AZ RPO value for the test run, in minutes.
+        public let multiAzRpo: TargetSource?
+        /// The effective multi-AZ RTO value for the test run, in minutes.
+        public let multiAzRto: TargetSource?
+        /// The effective multi-Region disaster recovery approach for the test run.
+        public let multiRegionDrApproach: DisasterRecoverySource?
+        /// The effective multi-Region RPO value for the test run, in minutes.
+        public let multiRegionRpo: TargetSource?
+        /// The effective multi-Region RTO value for the test run, in minutes.
+        public let multiRegionRto: TargetSource?
+
+        @inlinable
+        public init(availabilitySlo: SloSource? = nil, dataRecoveryTimeBetweenBackups: TargetSource? = nil, multiAzDrApproach: DisasterRecoverySource? = nil, multiAzRpo: TargetSource? = nil, multiAzRto: TargetSource? = nil, multiRegionDrApproach: DisasterRecoverySource? = nil, multiRegionRpo: TargetSource? = nil, multiRegionRto: TargetSource? = nil) {
+            self.availabilitySlo = availabilitySlo
+            self.dataRecoveryTimeBetweenBackups = dataRecoveryTimeBetweenBackups
+            self.multiAzDrApproach = multiAzDrApproach
+            self.multiAzRpo = multiAzRpo
+            self.multiAzRto = multiAzRto
+            self.multiRegionDrApproach = multiRegionDrApproach
+            self.multiRegionRpo = multiRegionRpo
+            self.multiRegionRto = multiRegionRto
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilitySlo = "availabilitySlo"
+            case dataRecoveryTimeBetweenBackups = "dataRecoveryTimeBetweenBackups"
+            case multiAzDrApproach = "multiAzDrApproach"
+            case multiAzRpo = "multiAzRpo"
+            case multiAzRto = "multiAzRto"
+            case multiRegionDrApproach = "multiRegionDrApproach"
+            case multiRegionRpo = "multiRegionRpo"
+            case multiRegionRto = "multiRegionRto"
         }
     }
 
@@ -7025,6 +8268,47 @@ extension Resiliencehubv2 {
         }
     }
 
+    public struct TestRunSuccessRateDetails: AWSDecodableShape {
+        /// The number of recommended test templates whose latest run passed.
+        public let passedTestRunCount: Int?
+        /// The number of recommended test templates whose latest run passed or failed.
+        public let totalTestRunCount: Int?
+
+        @inlinable
+        public init(passedTestRunCount: Int? = nil, totalTestRunCount: Int? = nil) {
+            self.passedTestRunCount = passedTestRunCount
+            self.totalTestRunCount = totalTestRunCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case passedTestRunCount = "passedTestRunCount"
+            case totalTestRunCount = "totalTestRunCount"
+        }
+    }
+
+    public struct TestRunSuccessRateSignal: AWSEncodableShape & AWSDecodableShape {
+        /// The enablement status of the signal.
+        public let status: EnablementStatus?
+        /// The weight of the signal in the resilience score.
+        public let weight: Int?
+
+        @inlinable
+        public init(status: EnablementStatus? = nil, weight: Int? = nil) {
+            self.status = status
+            self.weight = weight
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.weight, name: "weight", parent: name, max: 100)
+            try self.validate(self.weight, name: "weight", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+            case weight = "weight"
+        }
+    }
+
     public struct TestRunSummary: AWSDecodableShape {
         /// Indicates whether the test run targets resources in a single AWS account or across multiple accounts.
         public let accountTargeting: AccountTargeting?
@@ -7032,6 +8316,8 @@ extension Resiliencehubv2 {
         public let endedAt: Date?
         /// A human-readable reason for test run failure. Only present when the status is FAILED or ERROR.
         public let errorMessage: String?
+        /// Reason code for a FAILED, FAILED_TO_COMPLETE, or ERROR run.
+        public let reasonCode: TestRunReasonCode?
         /// The ARN of the service the test run belongs to.
         public let serviceArn: String?
         /// The timestamp when the test run started.
@@ -7042,28 +8328,34 @@ extension Resiliencehubv2 {
         public let testRunId: String
         /// The ARN of the test template the test run was based on.
         public let testTemplateArn: String
+        /// The version of the test template that the test run used. This value is 1 for recommended test templates.
+        public let testTemplateVersion: String?
 
         @inlinable
-        public init(accountTargeting: AccountTargeting? = nil, endedAt: Date? = nil, errorMessage: String? = nil, serviceArn: String? = nil, startedAt: Date, status: TestRunStatus, testRunId: String, testTemplateArn: String) {
+        public init(accountTargeting: AccountTargeting? = nil, endedAt: Date? = nil, errorMessage: String? = nil, reasonCode: TestRunReasonCode? = nil, serviceArn: String? = nil, startedAt: Date, status: TestRunStatus, testRunId: String, testTemplateArn: String, testTemplateVersion: String? = nil) {
             self.accountTargeting = accountTargeting
             self.endedAt = endedAt
             self.errorMessage = errorMessage
+            self.reasonCode = reasonCode
             self.serviceArn = serviceArn
             self.startedAt = startedAt
             self.status = status
             self.testRunId = testRunId
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountTargeting = "accountTargeting"
             case endedAt = "endedAt"
             case errorMessage = "errorMessage"
+            case reasonCode = "reasonCode"
             case serviceArn = "serviceArn"
             case startedAt = "startedAt"
             case status = "status"
             case testRunId = "testRunId"
             case testTemplateArn = "testTemplateArn"
+            case testTemplateVersion = "testTemplateVersion"
         }
     }
 
@@ -7078,16 +8370,19 @@ extension Resiliencehubv2 {
         public let testId: String
         /// The ARN of the test template the test was created from.
         public let testTemplateArn: String
+        /// The version of the test template that the test is pinned to. This value is 1 for recommended test templates.
+        public let testTemplateVersion: String?
         /// The total number of runs of the test.
         public let totalTestRuns: Int
 
         @inlinable
-        public init(creationTime: Date, serviceArn: String, successfulTestRuns: Int, testId: String, testTemplateArn: String, totalTestRuns: Int) {
+        public init(creationTime: Date, serviceArn: String, successfulTestRuns: Int, testId: String, testTemplateArn: String, testTemplateVersion: String? = nil, totalTestRuns: Int) {
             self.creationTime = creationTime
             self.serviceArn = serviceArn
             self.successfulTestRuns = successfulTestRuns
             self.testId = testId
             self.testTemplateArn = testTemplateArn
+            self.testTemplateVersion = testTemplateVersion
             self.totalTestRuns = totalTestRuns
         }
 
@@ -7097,6 +8392,7 @@ extension Resiliencehubv2 {
             case successfulTestRuns = "successfulTestRuns"
             case testId = "testId"
             case testTemplateArn = "testTemplateArn"
+            case testTemplateVersion = "testTemplateVersion"
             case totalTestRuns = "totalTestRuns"
         }
     }
@@ -7104,30 +8400,123 @@ extension Resiliencehubv2 {
     public struct TestTemplate: AWSDecodableShape {
         /// The fault actions the test template runs.
         public let actions: [TestAction]?
+        /// The date and time that the test template was created.
+        public let createdAt: Date?
         /// A description of the test template.
         public let description: String?
+        /// How AWS Resilience Hub evaluates the runs of tests that you create from this test template.
+        public let evaluationCriteria: TestTemplateEvaluationCriteria?
+        /// The maximum duration of a test run, in minutes, calculated from the longest chain of actions in the test template. Present for custom test templates only.
+        public let maxDurationInMinutes: Int?
         /// The name of the test template.
         public let name: String
+        /// The identifier of the organization that the test template is shared with. Present only while sharing is enabled.
+        public let organizationId: String?
         /// The parameters the test template accepts.
         public let parameters: [TestTemplateParameter]?
+        /// Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.
+        public let sharingEnabled: Bool?
+        /// The tags on the test template. Recommended test templates don't have tags.
+        public let tags: [String: String]?
+        /// The scope of the disruption that the test template simulates.
+        public let testBoundary: TestTemplateTestBoundary?
         /// The ARN of the test template.
         public let testTemplateArn: String
+        /// The date and time that the description or organization sharing of the test template was last updated.
+        public let updatedAt: Date?
+        /// The version of the test template. Recommended test templates have a single version, 1.
+        public let version: String?
+        /// The date and time that this version was created. Absent for version 1. For version 1, see createdAt.
+        public let versionCreatedAt: Date?
+        /// The description of the changes in this version. Absent when the version has no description.
+        public let versionDescription: String?
 
         @inlinable
-        public init(actions: [TestAction]? = nil, description: String? = nil, name: String, parameters: [TestTemplateParameter]? = nil, testTemplateArn: String) {
+        public init(actions: [TestAction]? = nil, createdAt: Date? = nil, description: String? = nil, evaluationCriteria: TestTemplateEvaluationCriteria? = nil, maxDurationInMinutes: Int? = nil, name: String, organizationId: String? = nil, parameters: [TestTemplateParameter]? = nil, sharingEnabled: Bool? = nil, tags: [String: String]? = nil, testBoundary: TestTemplateTestBoundary? = nil, testTemplateArn: String, updatedAt: Date? = nil, version: String? = nil, versionCreatedAt: Date? = nil, versionDescription: String? = nil) {
             self.actions = actions
+            self.createdAt = createdAt
             self.description = description
+            self.evaluationCriteria = evaluationCriteria
+            self.maxDurationInMinutes = maxDurationInMinutes
             self.name = name
+            self.organizationId = organizationId
             self.parameters = parameters
+            self.sharingEnabled = sharingEnabled
+            self.tags = tags
+            self.testBoundary = testBoundary
             self.testTemplateArn = testTemplateArn
+            self.updatedAt = updatedAt
+            self.version = version
+            self.versionCreatedAt = versionCreatedAt
+            self.versionDescription = versionDescription
         }
 
         private enum CodingKeys: String, CodingKey {
             case actions = "actions"
+            case createdAt = "createdAt"
             case description = "description"
+            case evaluationCriteria = "evaluationCriteria"
+            case maxDurationInMinutes = "maxDurationInMinutes"
             case name = "name"
+            case organizationId = "organizationId"
             case parameters = "parameters"
+            case sharingEnabled = "sharingEnabled"
+            case tags = "tags"
+            case testBoundary = "testBoundary"
             case testTemplateArn = "testTemplateArn"
+            case updatedAt = "updatedAt"
+            case version = "version"
+            case versionCreatedAt = "versionCreatedAt"
+            case versionDescription = "versionDescription"
+        }
+    }
+
+    public struct TestTemplateActionInput: AWSEncodableShape {
+        /// The identifier of the AWS Fault Injection Service (FIS) action to run, for example aws:ec2:stop-instances.
+        public let actionId: String
+        /// A name for the action that is unique within the test template. The name can have up to 64 characters and can't contain whitespace. Other actions use this name in startAfter.
+        public let actionName: String
+        /// The parameters of the FIS action, as key-value pairs.
+        public let parameters: [String: String]?
+        /// The names of the actions in the same test template that must finish before this action starts. You can specify up to 9 unique action names, and the actions can't form a loop. If you don't specify any, the action starts when the test run starts.
+        public let startAfter: [String]?
+
+        @inlinable
+        public init(actionId: String, actionName: String, parameters: [String: String]? = nil, startAfter: [String]? = nil) {
+            self.actionId = actionId
+            self.actionName = actionName
+            self.parameters = parameters
+            self.startAfter = startAfter
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.actionId, name: "actionId", parent: name, max: 255)
+            try self.validate(self.actionId, name: "actionId", parent: name, min: 1)
+            try self.validate(self.actionId, name: "actionId", parent: name, pattern: "^\\S{1,255}$")
+            try self.validate(self.actionName, name: "actionName", parent: name, max: 255)
+            try self.validate(self.actionName, name: "actionName", parent: name, min: 1)
+            try self.validate(self.actionName, name: "actionName", parent: name, pattern: "^\\S{1,255}$")
+            try self.parameters?.forEach {
+                try validate($0.key, name: "parameters.key", parent: name, max: 255)
+                try validate($0.key, name: "parameters.key", parent: name, min: 1)
+                try validate($0.key, name: "parameters.key", parent: name, pattern: "^\\S{1,255}$")
+                try validate($0.value, name: "parameters[\"\($0.key)\"]", parent: name, max: 1024)
+                try validate($0.value, name: "parameters[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.parameters, name: "parameters", parent: name, max: 60)
+            try self.startAfter?.forEach {
+                try validate($0, name: "startAfter[]", parent: name, max: 255)
+                try validate($0, name: "startAfter[]", parent: name, min: 1)
+                try validate($0, name: "startAfter[]", parent: name, pattern: "^\\S{1,255}$")
+            }
+            try self.validate(self.startAfter, name: "startAfter", parent: name, max: 9)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionId = "actionId"
+            case actionName = "actionName"
+            case parameters = "parameters"
+            case startAfter = "startAfter"
         }
     }
 
@@ -7166,24 +8555,82 @@ extension Resiliencehubv2 {
     }
 
     public struct TestTemplateSummary: AWSDecodableShape {
+        /// The date and time that the test template was created.
+        public let createdAt: Date?
         /// A description of the test template.
         public let description: String
+        /// The latest version of the test template.
+        public let latestVersion: String?
         /// The name of the test template.
         public let name: String
+        /// The identifier of the organization that the test template is shared with. Present only while sharing is enabled.
+        public let organizationId: String?
+        /// Specifies whether the owner shares the test template with their organization. Returned only to the account that owns the template.
+        public let sharingEnabled: Bool?
+        /// Where the test template comes from, relative to you.
+        public let source: TestTemplateSource?
+        /// The scope of the disruption that the test template simulates.
+        public let testBoundary: TestTemplateTestBoundary?
         /// The ARN of the test template.
         public let testTemplateArn: String
 
         @inlinable
-        public init(description: String, name: String, testTemplateArn: String) {
+        public init(createdAt: Date? = nil, description: String, latestVersion: String? = nil, name: String, organizationId: String? = nil, sharingEnabled: Bool? = nil, source: TestTemplateSource? = nil, testBoundary: TestTemplateTestBoundary? = nil, testTemplateArn: String) {
+            self.createdAt = createdAt
+            self.description = description
+            self.latestVersion = latestVersion
+            self.name = name
+            self.organizationId = organizationId
+            self.sharingEnabled = sharingEnabled
+            self.source = source
+            self.testBoundary = testBoundary
+            self.testTemplateArn = testTemplateArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case description = "description"
+            case latestVersion = "latestVersion"
+            case name = "name"
+            case organizationId = "organizationId"
+            case sharingEnabled = "sharingEnabled"
+            case source = "source"
+            case testBoundary = "testBoundary"
+            case testTemplateArn = "testTemplateArn"
+        }
+    }
+
+    public struct TestTemplateVersionSummary: AWSDecodableShape {
+        /// The description of the test template.
+        public let description: String?
+        /// The name of the test template.
+        public let name: String
+        /// The ARN of the test template.
+        public let testTemplateArn: String
+        /// The version number.
+        public let version: String?
+        /// The date and time that this version was created. Absent for version 1. For version 1, see the createdAt of the test template.
+        public let versionCreatedAt: Date?
+        /// The description of the changes in this version. Absent when the version has no description.
+        public let versionDescription: String?
+
+        @inlinable
+        public init(description: String? = nil, name: String, testTemplateArn: String, version: String? = nil, versionCreatedAt: Date? = nil, versionDescription: String? = nil) {
             self.description = description
             self.name = name
             self.testTemplateArn = testTemplateArn
+            self.version = version
+            self.versionCreatedAt = versionCreatedAt
+            self.versionDescription = versionDescription
         }
 
         private enum CodingKeys: String, CodingKey {
             case description = "description"
             case name = "name"
             case testTemplateArn = "testTemplateArn"
+            case version = "version"
+            case versionCreatedAt = "versionCreatedAt"
+            case versionDescription = "versionDescription"
         }
     }
 
@@ -7532,6 +8979,8 @@ extension Resiliencehubv2 {
         public let associatedSystems: [AssociatedSystem]?
         public let dependencyDiscovery: DependencyDiscoveryInput?
         public let description: String?
+        /// The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.
+        public let devOpsAgentConfiguration: DevOpsAgentConfiguration?
         /// The updated permission model for the service.
         public let permissionModel: PermissionModel?
         public let policyArn: String?
@@ -7541,10 +8990,11 @@ extension Resiliencehubv2 {
         public let serviceArn: String
 
         @inlinable
-        public init(associatedSystems: [AssociatedSystem]? = nil, dependencyDiscovery: DependencyDiscoveryInput? = nil, description: String? = nil, permissionModel: PermissionModel? = nil, policyArn: String? = nil, regions: [String]? = nil, reportConfiguration: ServiceReportConfiguration? = nil, serviceArn: String) {
+        public init(associatedSystems: [AssociatedSystem]? = nil, dependencyDiscovery: DependencyDiscoveryInput? = nil, description: String? = nil, devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil, permissionModel: PermissionModel? = nil, policyArn: String? = nil, regions: [String]? = nil, reportConfiguration: ServiceReportConfiguration? = nil, serviceArn: String) {
             self.associatedSystems = associatedSystems
             self.dependencyDiscovery = dependencyDiscovery
             self.description = description
+            self.devOpsAgentConfiguration = devOpsAgentConfiguration
             self.permissionModel = permissionModel
             self.policyArn = policyArn
             self.regions = regions
@@ -7558,6 +9008,7 @@ extension Resiliencehubv2 {
             }
             try self.validate(self.associatedSystems, name: "associatedSystems", parent: name, max: 20)
             try self.validate(self.description, name: "description", parent: name, max: 615)
+            try self.devOpsAgentConfiguration?.validate(name: "\(name).devOpsAgentConfiguration")
             try self.permissionModel?.validate(name: "\(name).permissionModel")
             try self.validate(self.policyArn, name: "policyArn", parent: name, min: 31)
             try self.validate(self.policyArn, name: "policyArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
@@ -7576,6 +9027,7 @@ extension Resiliencehubv2 {
             case associatedSystems = "associatedSystems"
             case dependencyDiscovery = "dependencyDiscovery"
             case description = "description"
+            case devOpsAgentConfiguration = "devOpsAgentConfiguration"
             case permissionModel = "permissionModel"
             case policyArn = "policyArn"
             case regions = "regions"
@@ -7651,15 +9103,18 @@ extension Resiliencehubv2 {
         public let stopConditions: [StopCondition]?
         /// The identifier of the test to update.
         public let testId: String
+        /// The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template. AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message Version N can't be used for this test, followed by the reason.
+        public let testTemplateVersion: String?
 
         @inlinable
-        public init(loggingConfiguration: LoggingConfiguration? = nil, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, testId: String) {
+        public init(loggingConfiguration: LoggingConfiguration? = nil, parameters: [String: [String]]? = nil, roleName: String? = nil, serviceArn: String, stopConditions: [StopCondition]? = nil, testId: String, testTemplateVersion: String? = nil) {
             self.loggingConfiguration = loggingConfiguration
             self.parameters = parameters
             self.roleName = roleName
             self.serviceArn = serviceArn
             self.stopConditions = stopConditions
             self.testId = testId
+            self.testTemplateVersion = testTemplateVersion
         }
 
         public func validate(name: String) throws {
@@ -7677,6 +9132,7 @@ extension Resiliencehubv2 {
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, min: 31)
             try self.validate(self.serviceArn, name: "serviceArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):[0-9]{12}:[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
             try self.validate(self.testId, name: "testId", parent: name, min: 1)
+            try self.validate(self.testTemplateVersion, name: "testTemplateVersion", parent: name, pattern: "^[1-9][0-9]{0,9}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7686,6 +9142,7 @@ extension Resiliencehubv2 {
             case serviceArn = "serviceArn"
             case stopConditions = "stopConditions"
             case testId = "testId"
+            case testTemplateVersion = "testTemplateVersion"
         }
     }
 
@@ -7700,6 +9157,48 @@ extension Resiliencehubv2 {
 
         private enum CodingKeys: String, CodingKey {
             case test = "test"
+        }
+    }
+
+    public struct UpdateTestTemplateRequest: AWSEncodableShape {
+        /// The new description of the test template.
+        public let description: String?
+        /// Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.
+        public let sharingEnabled: Bool?
+        /// The Amazon Resource Name (ARN) of the test template to update.
+        public let testTemplateArn: String
+
+        @inlinable
+        public init(description: String? = nil, sharingEnabled: Bool? = nil, testTemplateArn: String) {
+            self.description = description
+            self.sharingEnabled = sharingEnabled
+            self.testTemplateArn = testTemplateArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 500)
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, min: 31)
+            try self.validate(self.testTemplateArn, name: "testTemplateArn", parent: name, pattern: "^arn:(aws|aws-cn|aws-iso|aws-iso-[a-z]{1}|aws-us-gov):[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:([a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-[0-9]):([0-9]{12}|aws):[A-Za-z0-9/][A-Za-z0-9:_/+.-]{0,1023}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "description"
+            case sharingEnabled = "sharingEnabled"
+            case testTemplateArn = "testTemplateArn"
+        }
+    }
+
+    public struct UpdateTestTemplateResponse: AWSDecodableShape {
+        /// The updated test template.
+        public let testTemplate: TestTemplate
+
+        @inlinable
+        public init(testTemplate: TestTemplate) {
+            self.testTemplate = testTemplate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case testTemplate = "testTemplate"
         }
     }
 

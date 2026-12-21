@@ -204,6 +204,7 @@ public struct SESv2: AWSService {
     /// Parameters:
     ///   - archivingOptions: An object that defines the MailManager archiving options for emails that you send using the configuration set.
     ///   - configurationSetName: The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.
+    ///   - contactListOptions: An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If the contact list or the topic that you specify doesn't exist, the request fails with a NotFoundException. When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow ses:CreateConfigurationSet on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an AccessDeniedException.
     ///   - deliveryOptions: An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.
     ///   - messageSecurityOptions: The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.
     ///   - reputationOptions: An object that defines whether or not Amazon SES collects reputation metrics for the emails that you send that use the configuration set.
@@ -217,6 +218,7 @@ public struct SESv2: AWSService {
     public func createConfigurationSet(
         archivingOptions: ArchivingOptions? = nil,
         configurationSetName: String,
+        contactListOptions: ContactListOptions? = nil,
         deliveryOptions: DeliveryOptions? = nil,
         messageSecurityOptions: MessageSecurityOptions? = nil,
         reputationOptions: ReputationOptions? = nil,
@@ -230,6 +232,7 @@ public struct SESv2: AWSService {
         let input = CreateConfigurationSetRequest(
             archivingOptions: archivingOptions, 
             configurationSetName: configurationSetName, 
+            contactListOptions: contactListOptions, 
             deliveryOptions: deliveryOptions, 
             messageSecurityOptions: messageSecurityOptions, 
             reputationOptions: reputationOptions, 
@@ -293,8 +296,9 @@ public struct SESv2: AWSService {
     /// Creates a contact, which is an end-user who is receiving the email, and adds them to a contact list.
     ///
     /// Parameters:
-    ///   - attributesData: The attribute data attached to a contact.
+    ///   - attributesData: The attribute data attached to a contact. The value can have a maximum of 1,000 characters. If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a BadRequestException and doesn't create the contact in any of the following cases:   The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.   The attribute data has a key, at any nesting level, that isn't in the schema.   A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.   A nested schema attribute is sent as one dotted key, such as {"address.city": "Seattle"} instead of {"address": {"city": "Seattle"}}.   Schema attributes are optional, and a null value counts as an absent attribute.
     ///   - contactListName: The name of the contact list to which the contact should be added.
+    ///   - defaultSubscriptionStatus: The default subscription status of the contact. If you don't specify a value, the contact uses INHERIT.
     ///   - emailAddress: The contact's email address.
     ///   - topicPreferences: The contact's preferences for being opted-in to or opted-out of topics.
     ///   - unsubscribeAll: A boolean value status noting if the contact is unsubscribed from all contact list topics.
@@ -303,6 +307,7 @@ public struct SESv2: AWSService {
     public func createContact(
         attributesData: String? = nil,
         contactListName: String,
+        defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil,
         emailAddress: String,
         topicPreferences: [TopicPreference]? = nil,
         unsubscribeAll: Bool? = nil,
@@ -311,6 +316,7 @@ public struct SESv2: AWSService {
         let input = CreateContactRequest(
             attributesData: attributesData, 
             contactListName: contactListName, 
+            defaultSubscriptionStatus: defaultSubscriptionStatus, 
             emailAddress: emailAddress, 
             topicPreferences: topicPreferences, 
             unsubscribeAll: unsubscribeAll
@@ -334,6 +340,7 @@ public struct SESv2: AWSService {
     /// Creates a contact list.
     ///
     /// Parameters:
+    ///   - attributesSchema: The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is ACTIVE as soon as the contact list is created. The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with ses:. An attribute can't be named *, because ListContacts reserves that name in AttributesToGet. Each type must be STRING, NUMBER, BOOLEAN, or DATE. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a BadRequestException. In an attribute name, a period (.) separates nesting levels. For example, address.city names the city value inside address, written as {"address": {"city": ...}}. A name can have at most 5 levels, a level can't be empty or contain [, ], or \, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as address together with address.city.
     ///   - contactListName: The name of the contact list.
     ///   - description: A description of what the contact list is about.
     ///   - tags: The tags associated with a contact list.
@@ -341,6 +348,7 @@ public struct SESv2: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createContactList(
+        attributesSchema: [String: ContactAttributeType]? = nil,
         contactListName: String,
         description: String? = nil,
         tags: [Tag]? = nil,
@@ -348,6 +356,7 @@ public struct SESv2: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateContactListResponse {
         let input = CreateContactListRequest(
+            attributesSchema: attributesSchema, 
             contactListName: contactListName, 
             description: description, 
             tags: tags, 
@@ -476,6 +485,50 @@ public struct SESv2: AWSService {
         return try await self.createDeliverabilityTestReport(input, logger: logger)
     }
 
+    /// Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write any DNS records itself. Your DNS provider publishes them only after you approve them there. To choose which record sets to request, supply the matching block in the request. You can request the following record sets:    Dkim – Easy DKIM.    MailFrom – A custom MAIL FROM domain.    Dmarc – Domain-based Message Authentication, Reporting, and Conformance (DMARC).    Tracking – Open and click tracking.    Bimi – Brand Indicators for Message Identification (BIMI).   You must supply at least one of these blocks. If you don't, the request returns a BadRequestException. For each record set that you request, the SetupRecords field in the response reports whether that set was INCLUDED in the URL or SKIPPED. When a set is skipped, the field also reports the reason. Amazon SES skips a record set for one of the following reasons:   The records already exist, and Amazon SES keeps them.   The records would conflict with records that Amazon SES manages, or Amazon SES can't resolve the DNS name.   The identity has nothing to publish for the set.   The identity doesn't use Easy DKIM for signing.   The response includes SetupUrl only when at least one requested record set is INCLUDED. When no record set is included, the response omits SetupUrl and reports the outcome for each requested set. For manual setup, get the DKIM tokens and MAIL FROM domain from GetEmailIdentity. The EmailIdentity that you specify must be a domain identity in your account. If you specify an email address identity, the request returns a BadRequestException. If the domain identity doesn't exist in your account, the request returns a NotFoundException. If the domain's DNS provider doesn't support automatic setup, the request returns a DnsSetupNotSupportedException.
+    @Sendable
+    @inlinable
+    public func createDnsSetupUrl(_ input: CreateDnsSetupUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDnsSetupUrlResponse {
+        try await self.client.execute(
+            operation: "CreateDnsSetupUrl", 
+            path: "/v2/email/identities/{EmailIdentity}/dns-setup-url", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a DNS setup URL that you open at the DNS provider of a domain identity to review and approve the DNS records that Amazon SES recommends. Amazon SES doesn't write any DNS records itself. Your DNS provider publishes them only after you approve them there. To choose which record sets to request, supply the matching block in the request. You can request the following record sets:    Dkim – Easy DKIM.    MailFrom – A custom MAIL FROM domain.    Dmarc – Domain-based Message Authentication, Reporting, and Conformance (DMARC).    Tracking – Open and click tracking.    Bimi – Brand Indicators for Message Identification (BIMI).   You must supply at least one of these blocks. If you don't, the request returns a BadRequestException. For each record set that you request, the SetupRecords field in the response reports whether that set was INCLUDED in the URL or SKIPPED. When a set is skipped, the field also reports the reason. Amazon SES skips a record set for one of the following reasons:   The records already exist, and Amazon SES keeps them.   The records would conflict with records that Amazon SES manages, or Amazon SES can't resolve the DNS name.   The identity has nothing to publish for the set.   The identity doesn't use Easy DKIM for signing.   The response includes SetupUrl only when at least one requested record set is INCLUDED. When no record set is included, the response omits SetupUrl and reports the outcome for each requested set. For manual setup, get the DKIM tokens and MAIL FROM domain from GetEmailIdentity. The EmailIdentity that you specify must be a domain identity in your account. If you specify an email address identity, the request returns a BadRequestException. If the domain identity doesn't exist in your account, the request returns a NotFoundException. If the domain's DNS provider doesn't support automatic setup, the request returns a DnsSetupNotSupportedException.
+    ///
+    /// Parameters:
+    ///   - bimi: Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at default._bimi below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.
+    ///   - dkim: Include this block to request the Easy DKIM CNAME records for the identity.
+    ///   - dmarc: Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.
+    ///   - emailIdentity: The domain identity that the DNS records apply to. This must be a domain identity in your account.
+    ///   - mailFrom: Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.
+    ///   - tracking: Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDnsSetupUrl(
+        bimi: DnsSetupBimi? = nil,
+        dkim: DnsSetupDkim? = nil,
+        dmarc: DnsSetupDmarc? = nil,
+        emailIdentity: String,
+        mailFrom: DnsSetupMailFrom? = nil,
+        tracking: DnsSetupTracking? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDnsSetupUrlResponse {
+        let input = CreateDnsSetupUrlRequest(
+            bimi: bimi, 
+            dkim: dkim, 
+            dmarc: dmarc, 
+            emailIdentity: emailIdentity, 
+            mailFrom: mailFrom, 
+            tracking: tracking
+        )
+        return try await self.createDnsSetupUrl(input, logger: logger)
+    }
+
     /// Starts the process of verifying an email identity. An identity is an email address or domain that you use when you send email. Before you can use an identity to send email, you first have to verify it. By verifying an identity, you demonstrate that you're the owner of the identity, and that you've given Amazon SES API v2 permission to send email from the identity. When you verify an email address, Amazon SES sends an email to the address. Your email address is verified as soon as you follow the link in the verification email.   When you verify a domain without specifying the DkimSigningAttributes object, this operation provides a set of DKIM tokens. You can convert these tokens into CNAME records, which you then add to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. This verification method is known as Easy DKIM. Alternatively, you can perform the verification process by providing your own public-private key pair. This verification method is known as Bring Your Own DKIM (BYODKIM). To use BYODKIM, your call to the CreateEmailIdentity operation has to include the DkimSigningAttributes object. When you specify this object, you provide a selector (a component of the DNS record name that identifies the public key to use for DKIM authentication) and a private key. When you verify a domain, this operation provides a set of DKIM tokens, which you can convert into CNAME tokens. You add these CNAME tokens to the DNS configuration for your domain. Your domain is verified when Amazon SES detects these records in the DNS configuration for your domain. For some DNS providers, it can take 72 hours or more to complete the domain verification process. Additionally, you can associate an existing configuration set with the email identity that you're verifying.
     @Sendable
     @inlinable
@@ -584,7 +637,7 @@ public struct SESv2: AWSService {
         return try await self.createEmailTemplate(input, logger: logger)
     }
 
-    /// Creates an export job for a data source and destination. You can execute this operation no more than once per second.
+    /// Creates an export job for a data source and destination. Export jobs run asynchronously. This operation returns a JobId. Call GetExportJob with that ID until JobStatus is COMPLETED, FAILED, or CANCELLED. When the status is COMPLETED, download the export file from the pre-signed URL in ExportDestination.S3Url. When the status is FAILED, see FailureInfo. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include S3Url in the request. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
     public func createExportJob(_ input: CreateExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateExportJobResponse {
@@ -597,11 +650,11 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Creates an export job for a data source and destination. You can execute this operation no more than once per second.
+    /// Creates an export job for a data source and destination. Export jobs run asynchronously. This operation returns a JobId. Call GetExportJob with that ID until JobStatus is COMPLETED, FAILED, or CANCELLED. When the status is COMPLETED, download the export file from the pre-signed URL in ExportDestination.S3Url. When the status is FAILED, see FailureInfo. To store a copy in your own bucket, upload the downloaded file to your bucket. Do not include S3Url in the request. You can execute this operation no more than once per second.
     ///
     /// Parameters:
     ///   - exportDataSource: The data source for the export job.
-    ///   - exportDestination: The destination for the export job.
+    ///   - exportDestination: The destination for the export job. Specify only DataFormat. Do not include S3Url in this request. SES writes the export file to a location that it manages and returns the download URL in GetExportJob.
     ///   - logger: Logger use during operation
     @inlinable
     public func createExportJob(
@@ -843,7 +896,7 @@ public struct SESv2: AWSService {
         return try await self.deleteContact(input, logger: logger)
     }
 
-    /// Deletes a contact list and all of the contacts on that list.
+    /// Deletes a contact list and all of the contacts on that list. While a configuration set uses the contact list in its ContactListOptions, the request fails.
     @Sendable
     @inlinable
     public func deleteContactList(_ input: DeleteContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContactListResponse {
@@ -856,7 +909,7 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Deletes a contact list and all of the contacts on that list.
+    /// Deletes a contact list and all of the contacts on that list. While a configuration set uses the contact list in its ContactListOptions, the request fails.
     ///
     /// Parameters:
     ///   - contactListName: The name of the contact list.
@@ -1705,7 +1758,7 @@ public struct SESv2: AWSService {
         return try await self.getEmailTemplate(input, logger: logger)
     }
 
-    /// Provides information about an export job.
+    /// Provides information about an export job. When the job status is COMPLETED, the response includes a pre-signed URL in ExportDestination.S3Url that you use to download the export file.
     @Sendable
     @inlinable
     public func getExportJob(_ input: GetExportJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobResponse {
@@ -1718,7 +1771,7 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Provides information about an export job.
+    /// Provides information about an export job. When the job status is COMPLETED, the response includes a pre-signed URL in ExportDestination.S3Url that you use to download the export file.
     ///
     /// Parameters:
     ///   - jobId: The export job ID.
@@ -1732,6 +1785,32 @@ public struct SESv2: AWSService {
             jobId: jobId
         )
         return try await self.getExportJob(input, logger: logger)
+    }
+
+    /// Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its status, and the state of each vital. For each vital, the response lists the issues that lower its score and the recommendations that fix them.
+    @Sendable
+    @inlinable
+    public func getHealth(_ input: GetHealthRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetHealthResponse {
+        try await self.client.execute(
+            operation: "GetHealth", 
+            path: "/v2/email/vdm/health", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the health of your Amazon SES account in the current Amazon Web Services Region: a score out of 100, its status, and the state of each vital. For each vital, the response lists the issues that lower its score and the recommendations that fix them.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getHealth(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetHealthResponse {
+        let input = GetHealthRequest(
+        )
+        return try await self.getHealth(input, logger: logger)
     }
 
     /// Provides information about an import job.
@@ -1819,6 +1898,35 @@ public struct SESv2: AWSService {
             endpointName: endpointName
         )
         return try await self.getMultiRegionEndpoint(input, logger: logger)
+    }
+
+    /// Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+    @Sendable
+    @inlinable
+    public func getRecommendation(_ input: GetRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendationResponse {
+        try await self.client.execute(
+            operation: "GetRecommendation", 
+            path: "/v2/email/vdm/recommendations/{RecommendationId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves details about a recommendation for your Amazon SES account in the current Amazon Web Services Region.
+    ///
+    /// Parameters:
+    ///   - recommendationId: The ID of the recommendation to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getRecommendation(
+        recommendationId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetRecommendationResponse {
+        let input = GetRecommendationRequest(
+            recommendationId: recommendationId
+        )
+        return try await self.getRecommendation(input, logger: logger)
     }
 
     /// Retrieve information about a specific reputation entity, including its reputation  management policy, customer-managed status, Amazon Web Services Amazon SES-managed status, and aggregate  sending status.  Reputation entities represent resources in your Amazon SES account that have reputation  tracking and management capabilities. The reputation impact reflects the highest  impact reputation finding for the entity. Reputation findings can be retrieved  using the ListRecommendations operation.
@@ -1920,8 +2028,8 @@ public struct SESv2: AWSService {
     public func listConfigurationSets(_ input: ListConfigurationSetsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListConfigurationSetsResponse {
         try await self.client.execute(
             operation: "ListConfigurationSets", 
-            path: "/v2/email/configuration-sets", 
-            httpMethod: .GET, 
+            path: "/v2/email/list-configuration-sets", 
+            httpMethod: .POST, 
             serviceConfig: self.config, 
             input: input, 
             logger: logger
@@ -1930,16 +2038,19 @@ public struct SESv2: AWSService {
     /// List all of the configuration sets associated with your account in the current region.  Configuration sets are groups of rules that you can apply to the emails you send. You apply a configuration set to an email by including a reference to the configuration set in the headers of the email. When you apply a configuration set to an email, all of the rules in that configuration set are applied to the email.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
     ///   - nextToken: A token returned from a previous call to ListConfigurationSets to indicate the position in the list of configuration sets.
     ///   - pageSize: The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listConfigurationSets(
+        filter: [ConfigurationSetFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListConfigurationSetsResponse {
         let input = ListConfigurationSetsRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -1994,6 +2105,7 @@ public struct SESv2: AWSService {
     /// Lists the contacts present in a specific contact list.
     ///
     /// Parameters:
+    ///   - attributesToGet: The names of the contact attributes to return in the AttributesData of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, ListContacts doesn't return attribute data. To return every attribute in the contact attributes schema of the contact list, specify * as the only name in the list. If the list contains * and any other name, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has a contact attributes schema, each name other than * must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has no schema, each name other than * must still be a valid attribute path, or Amazon SES API v2 rejects the request with a BadRequestException. A period (.) separates nesting levels, so address.city names the city value inside address, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain [, ], or \, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in AttributesData, and * returns every top-level key of each contact. A stored key that itself contains a period can be returned only with *. A request that specifies one or more names also requires permission for ses:GetContact on the contact list, in addition to ses:ListContacts. Without that permission, the request fails with an AccessDeniedException.
     ///   - contactListName: The name of the contact list.
     ///   - filter: A filter that can be applied to a list of contacts.
     ///   - nextToken: A string token indicating that there might be additional contacts available to be listed. Use the token provided in the Response to use in the subsequent call to ListContacts with the same parameters to retrieve the next page of contacts.
@@ -2001,6 +2113,7 @@ public struct SESv2: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func listContacts(
+        attributesToGet: [String]? = nil,
         contactListName: String,
         filter: ListContactsFilter? = nil,
         nextToken: String? = nil,
@@ -2008,6 +2121,7 @@ public struct SESv2: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListContactsResponse {
         let input = ListContactsRequest(
+            attributesToGet: attributesToGet, 
             contactListName: contactListName, 
             filter: filter, 
             nextToken: nextToken, 
@@ -2159,8 +2273,8 @@ public struct SESv2: AWSService {
     public func listEmailIdentities(_ input: ListEmailIdentitiesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEmailIdentitiesResponse {
         try await self.client.execute(
             operation: "ListEmailIdentities", 
-            path: "/v2/email/identities", 
-            httpMethod: .GET, 
+            path: "/v2/email/list-identities", 
+            httpMethod: .POST, 
             serviceConfig: self.config, 
             input: input, 
             logger: logger
@@ -2169,16 +2283,19 @@ public struct SESv2: AWSService {
     /// Returns a list of all of the email identities that are associated with your Amazon Web Services account. An identity can be either an email address or a domain. This operation returns identities that are verified as well as those that aren't. This operation returns identities that are associated with Amazon SES and Amazon Pinpoint.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
     ///   - nextToken: A token returned from a previous call to ListEmailIdentities to indicate the position in the list of identities.
     ///   - pageSize: The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
     ///   - logger: Logger use during operation
     @inlinable
     public func listEmailIdentities(
+        filter: [IdentityFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListEmailIdentitiesResponse {
         let input = ListEmailIdentitiesRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2357,6 +2474,47 @@ public struct SESv2: AWSService {
         return try await self.listMultiRegionEndpoints(input, logger: logger)
     }
 
+    /// Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.
+    @Sendable
+    @inlinable
+    public func listRecommendationEvents(_ input: ListRecommendationEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRecommendationEventsResponse {
+        try await self.client.execute(
+            operation: "ListRecommendationEvents", 
+            path: "/v2/email/vdm/recommendations/{RecommendationId}/events/list", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the history of a recommendation in your Amazon SES account in the current Amazon Web Services Region: what Amazon SES observed, each decision and change, and what Amazon SES observed after a change.
+    ///
+    /// Parameters:
+    ///   - nextToken: A token returned from a previous call to ListRecommendationEvents to indicate the position in the list of events.
+    ///   - pageSize: The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a NextToken, use it to continue listing events.
+    ///   - recommendationId: The ID of the recommendation whose history you want to list.
+    ///   - sortOrder: The order of the events by Timestamp. The default is DESCENDING, which lists the newest event first.
+    ///   - type: Lists only the events of this type. Without it, the list has every type.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRecommendationEvents(
+        nextToken: String? = nil,
+        pageSize: Int? = nil,
+        recommendationId: String,
+        sortOrder: SortOrder? = nil,
+        type: RecommendationEventType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRecommendationEventsResponse {
+        let input = ListRecommendationEventsRequest(
+            nextToken: nextToken, 
+            pageSize: pageSize, 
+            recommendationId: recommendationId, 
+            sortOrder: sortOrder, 
+            type: type
+        )
+        return try await self.listRecommendationEvents(input, logger: logger)
+    }
+
     /// Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region. You can execute this operation no more than once per second.
     @Sendable
     @inlinable
@@ -2373,7 +2531,7 @@ public struct SESv2: AWSService {
     /// Lists the recommendations present in your Amazon SES account in the current Amazon Web Services Region. You can execute this operation no more than once per second.
     ///
     /// Parameters:
-    ///   - filter: Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of STATUS and IMPACT or STATUS and TYPE
+    ///   - filter: Use a single filter, or combine STATUS with IMPACT or TYPE. See ListRecommendationsFilterKey for the filter keys and their values. Eligible accounts can combine the listed filter keys and use comma-separated STATUS values to match any of the specified statuses. The filter {"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"} matches delivery recommendations with either status.
     ///   - nextToken: A token returned from a previous call to ListRecommendations to indicate the position in the list of recommendations.
     ///   - pageSize: The number of results to show in a single call to ListRecommendations. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 1, and can be no more than 100.
     ///   - logger: Logger use during operation
@@ -2589,16 +2747,19 @@ public struct SESv2: AWSService {
     /// List all tenants associated with your account in the current Amazon Web Services Region. This operation returns basic information about each tenant, such as tenant name, ID, ARN, and creation timestamp.
     ///
     /// Parameters:
+    ///   - filter: An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
     ///   - nextToken: A token returned from a previous call to ListTenants to indicate the position in the list of tenants.
     ///   - pageSize: The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTenants(
+        filter: [ListTenantsFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListTenantsResponse {
         let input = ListTenantsRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2634,6 +2795,35 @@ public struct SESv2: AWSService {
         return try await self.putAccountDedicatedIpWarmupAttributes(input, logger: logger)
     }
 
+    /// Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition. A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.
+    @Sendable
+    @inlinable
+    public func putAccountDeliveryAttributes(_ input: PutAccountDeliveryAttributesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDeliveryAttributesResponse {
+        try await self.client.execute(
+            operation: "PutAccountDeliveryAttributes", 
+            path: "/v2/email/account/delivery", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Set the shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. The mode controls whether Amazon SES can deliver your email from shared IP addresses in other Amazon Web Services Regions within the same Amazon Web Services partition. A change may take a few minutes to take effect. Messages that are already queued for delivery keep the mode that they were sent with.
+    ///
+    /// Parameters:
+    ///   - sharedPoolDeliveryMode: The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAccountDeliveryAttributes(
+        sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAccountDeliveryAttributesResponse {
+        let input = PutAccountDeliveryAttributesRequest(
+            sharedPoolDeliveryMode: sharedPoolDeliveryMode
+        )
+        return try await self.putAccountDeliveryAttributes(input, logger: logger)
+    }
+
     /// Update your Amazon SES account details.
     @Sendable
     @inlinable
@@ -2651,7 +2841,7 @@ public struct SESv2: AWSService {
     ///
     /// Parameters:
     ///   - additionalContactEmailAddresses: Additional email addresses that you would like to be notified regarding Amazon SES matters.
-    ///   - contactLanguage: The language you would prefer to be contacted with.
+    ///   - contactLanguage: The language you would prefer to be contacted with. The contact language can be one of EN or JA.
     ///   - mailType: The type of email your account will send.
     ///   - productionAccessEnabled: Indicates whether or not your account should have production access in the current Amazon Web Services Region. If the value is false, then your account is in the sandbox. When your account is in the sandbox, you can only send email to verified identities.  If the value is true, then your account has production access. When your account has production access, you can send email to any address. The sending quota and maximum sending rate for your account vary based on your specific use case.
     ///   - useCaseDescription: A description of the types of email that you plan to send.
@@ -2829,7 +3019,7 @@ public struct SESv2: AWSService {
         return try await self.putConfigurationSetArchivingOptions(input, logger: logger)
     }
 
-    /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.
+    /// Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.
     @Sendable
     @inlinable
     public func putConfigurationSetDeliveryOptions(_ input: PutConfigurationSetDeliveryOptionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutConfigurationSetDeliveryOptionsResponse {
@@ -2842,19 +3032,21 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for sending specific types of email.
+    /// Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS policy, maximum delivery time, and shared pool delivery mode.
     ///
     /// Parameters:
-    ///   - configurationSetName: The name of the configuration set to associate with a dedicated IP pool.
+    ///   - configurationSetName: The name of the configuration set to change the delivery options for.
     ///   - maxDeliverySeconds: The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
     ///   - sendingPoolName: The name of the dedicated IP pool to associate with the configuration set.
-    ///   - tlsPolicy: Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+    ///   - sharedPoolDeliveryMode: The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the current value doesn't change.
+    ///   - tlsPolicy: Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
     ///   - logger: Logger use during operation
     @inlinable
     public func putConfigurationSetDeliveryOptions(
         configurationSetName: String,
         maxDeliverySeconds: Int64? = nil,
         sendingPoolName: String? = nil,
+        sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil,
         tlsPolicy: TlsPolicy? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> PutConfigurationSetDeliveryOptionsResponse {
@@ -2862,6 +3054,7 @@ public struct SESv2: AWSService {
             configurationSetName: configurationSetName, 
             maxDeliverySeconds: maxDeliverySeconds, 
             sendingPoolName: sendingPoolName, 
+            sharedPoolDeliveryMode: sharedPoolDeliveryMode, 
             tlsPolicy: tlsPolicy
         )
         return try await self.putConfigurationSetDeliveryOptions(input, logger: logger)
@@ -3309,7 +3502,7 @@ public struct SESv2: AWSService {
     /// Used to enable or disable the custom Mail-From domain configuration for an email identity.
     ///
     /// Parameters:
-    ///   - behaviorOnMxFailure: The action to take if the required MX record isn't found when you send an email. When you set this value to UseDefaultValue, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to RejectMessage, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+    ///   - behaviorOnMxFailure: The action to take if the required MX record isn't found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
     ///   - emailIdentity: The verified email identity.
     ///   - mailFromDomain:  The custom MAIL FROM domain that you want the verified identity to use. The MAIL FROM domain must meet the following criteria:   It has to be a subdomain of the verified identity.   It can't be used to receive email.   It can't be used in a "From" address if the MAIL FROM domain is a destination for feedback forwarding emails.
     ///   - logger: Logger use during operation
@@ -3418,7 +3611,7 @@ public struct SESv2: AWSService {
     ///   - configurationOverrides: An object that overrides, for the messages in this request only, settings that would otherwise apply to them. The overrides apply to every message in the request. Each setting that you don't override keeps the value that already applies.
     ///   - configurationSetName: The name of the configuration set to use when sending the email.
     ///   - defaultContent: An object that contains the body of the message. You can specify a template message.
-    ///   - defaultEmailTags: A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+    ///   - defaultEmailTags: A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
     ///   - endpointId: The ID of the multi-region endpoint (global-endpoint).
     ///   - feedbackForwardingEmailAddress: The address that you want bounce and complaint notifications to be sent to.
     ///   - feedbackForwardingEmailAddressIdentityArn: This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the FeedbackForwardingEmailAddress parameter. For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the FeedbackForwardingEmailAddressIdentityArn to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the FeedbackForwardingEmailAddress to be feedback@example.com. For more information about sending authorization, see the Amazon SES Developer Guide.
@@ -3521,7 +3714,7 @@ public struct SESv2: AWSService {
     ///   - feedbackForwardingEmailAddressIdentityArn: This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the FeedbackForwardingEmailAddress parameter. For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use feedback@example.com, then you would specify the FeedbackForwardingEmailAddressIdentityArn to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the FeedbackForwardingEmailAddress to be feedback@example.com. For more information about sending authorization, see the Amazon SES Developer Guide.
     ///   - fromEmailAddress: The email address to use as the "From" address for the email. The address that you specify has to be verified.
     ///   - fromEmailAddressIdentityArn: This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the FromEmailAddress parameter. For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the FromEmailAddressIdentityArn to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the FromEmailAddress to be sender@example.com. For more information about sending authorization, see the Amazon SES Developer Guide. For Raw emails, the FromEmailAddressIdentityArn value overrides the X-SES-SOURCE-ARN and X-SES-FROM-ARN headers specified in raw email message content.
-    ///   - listManagementOptions: An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.
+    ///   - listManagementOptions: An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies ContactListOptions, this value overrides it for this email.
     ///   - replyToAddresses: The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.
     ///   - tenantName: The name of the tenant through which this email will be sent.  The email sending operation will only succeed if all referenced resources (identities, configuration sets, and templates) are associated with this tenant.
     ///   - logger: Logger use during operation
@@ -3673,17 +3866,23 @@ public struct SESv2: AWSService {
     ///
     /// Parameters:
     ///   - configurationSetName: The name of the configuration set to update.
+    ///   - contactListOptions: An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify NoContactListOptions. If the contact list or the topic that you specify doesn't exist, the request fails with a NotFoundException. When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow ses:UpdateConfigurationSet on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an AccessDeniedException.
     ///   - messageSecurityOptions: The security options that apply to the MIME message itself for messages sent with the configuration set.
+    ///   - trackingOptions: The tracking options to update for the configuration set. Use the MessageThreading member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit. To change the custom tracking domain, use PutConfigurationSetTrackingOptions.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateConfigurationSet(
         configurationSetName: String,
+        contactListOptions: ContactListOptions? = nil,
         messageSecurityOptions: MessageSecurityOptions? = nil,
+        trackingOptions: TrackingOptions? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateConfigurationSetResponse {
         let input = UpdateConfigurationSetRequest(
             configurationSetName: configurationSetName, 
-            messageSecurityOptions: messageSecurityOptions
+            contactListOptions: contactListOptions, 
+            messageSecurityOptions: messageSecurityOptions, 
+            trackingOptions: trackingOptions
         )
         return try await self.updateConfigurationSet(input, logger: logger)
     }
@@ -3739,8 +3938,9 @@ public struct SESv2: AWSService {
     /// Updates a contact's preferences for a list.  You must specify all existing topic preferences in the TopicPreferences object, not just the ones that need updating; otherwise, all your existing preferences will be removed.
     ///
     /// Parameters:
-    ///   - attributesData: The attribute data attached to a contact.
+    ///   - attributesData: The attribute data attached to a contact. The value can have a maximum of 1,000 characters. If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a BadRequestException and doesn't change the contact in any of the following cases:   The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.   The attribute data has a key, at any nesting level, that isn't in the schema.   A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.   A nested schema attribute is sent as one dotted key, such as {"address.city": "Seattle"} instead of {"address": {"city": "Seattle"}}.   Schema attributes are optional, and a null value counts as an absent attribute.
     ///   - contactListName: The name of the contact list.
+    ///   - defaultSubscriptionStatus: The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.
     ///   - emailAddress: The contact's email address.
     ///   - topicPreferences: The contact's preference for being opted-in to or opted-out of a topic.
     ///   - unsubscribeAll: A boolean value status noting if the contact is unsubscribed from all contact list topics.
@@ -3749,6 +3949,7 @@ public struct SESv2: AWSService {
     public func updateContact(
         attributesData: String? = nil,
         contactListName: String,
+        defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil,
         emailAddress: String,
         topicPreferences: [TopicPreference]? = nil,
         unsubscribeAll: Bool? = nil,
@@ -3757,6 +3958,7 @@ public struct SESv2: AWSService {
         let input = UpdateContactRequest(
             attributesData: attributesData, 
             contactListName: contactListName, 
+            defaultSubscriptionStatus: defaultSubscriptionStatus, 
             emailAddress: emailAddress, 
             topicPreferences: topicPreferences, 
             unsubscribeAll: unsubscribeAll
@@ -3764,7 +3966,7 @@ public struct SESv2: AWSService {
         return try await self.updateContact(input, logger: logger)
     }
 
-    /// Updates contact list metadata. This operation does a complete replacement.
+    /// Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify Description or Topics, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you specify AttributesSchema. The request fails if it removes a topic that a configuration set uses in its ContactListOptions, or if it specifies a different SubscriptionManagement value for an existing topic.
     @Sendable
     @inlinable
     public func updateContactList(_ input: UpdateContactListRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContactListResponse {
@@ -3777,21 +3979,24 @@ public struct SESv2: AWSService {
             logger: logger
         )
     }
-    /// Updates contact list metadata. This operation does a complete replacement.
+    /// Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify Description or Topics, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you specify AttributesSchema. The request fails if it removes a topic that a configuration set uses in its ContactListOptions, or if it specifies a different SubscriptionManagement value for an existing topic.
     ///
     /// Parameters:
+    ///   - attributesSchema: The contact attributes schema of the contact list. The schema maps each attribute name to its type.   If you don't specify this value, Amazon SES API v2 doesn't change the schema.   If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.   If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.   An attribute that you add, or whose type you change, is PENDING until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a PENDING attribute in a ListContacts filter. While any attribute is PENDING, a request that changes the schema fails with a ConcurrentModificationException. Adding a schema to a contact list that already has contacts doesn't change those contacts. The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with ses:. An attribute can't be named *, because ListContacts reserves that name in AttributesToGet. Each type must be STRING, NUMBER, BOOLEAN, or DATE. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a BadRequestException. In an attribute name, a period (.) separates nesting levels. For example, address.city names the city value inside address, written as {"address": {"city": ...}}. A name can have at most 5 levels, a level can't be empty or contain [, ], or \, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as address together with address.city.
     ///   - contactListName: The name of the contact list.
     ///   - description: A description of what the contact list is about.
     ///   - topics: An interest group, theme, or label within a list. A contact list can have multiple topics.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateContactList(
+        attributesSchema: [String: ContactAttributeType]? = nil,
         contactListName: String,
         description: String? = nil,
         topics: [Topic]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateContactListResponse {
         let input = UpdateContactListRequest(
+            attributesSchema: attributesSchema, 
             contactListName: contactListName, 
             description: description, 
             topics: topics
@@ -3910,6 +4115,38 @@ public struct SESv2: AWSService {
         return try await self.updateEmailTemplate(input, logger: logger)
     }
 
+    /// Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. ACCEPTED lets Amazon SES make the change that the recommendation's action describes. REJECTED declines the change. A successful response confirms that your decision is recorded. Action execution is asynchronous. Use GetRecommendation to check progress. An action status of SUCCESS means the action completed. A recommendation status of FIXED means the success condition has been met. Retry a failed request with the same decision. Repeating a recorded decision preserves it. Retrying ACCEPTED can resume action execution.  ConflictException indicates that the decision conflicts with the recommendation's current state. BadRequestException indicates a request with no decision to record, because it omits the optional Status. NotFoundException indicates that the recommendation or action is unavailable.
+    @Sendable
+    @inlinable
+    public func updateRecommendation(_ input: UpdateRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRecommendationResponse {
+        try await self.client.execute(
+            operation: "UpdateRecommendation", 
+            path: "/v2/email/vdm/recommendations/{RecommendationId}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Records your decision on a recommendation in your Amazon SES account in the current Amazon Web Services Region. ACCEPTED lets Amazon SES make the change that the recommendation's action describes. REJECTED declines the change. A successful response confirms that your decision is recorded. Action execution is asynchronous. Use GetRecommendation to check progress. An action status of SUCCESS means the action completed. A recommendation status of FIXED means the success condition has been met. Retry a failed request with the same decision. Repeating a recorded decision preserves it. Retrying ACCEPTED can resume action execution.  ConflictException indicates that the decision conflicts with the recommendation's current state. BadRequestException indicates a request with no decision to record, because it omits the optional Status. NotFoundException indicates that the recommendation or action is unavailable.
+    ///
+    /// Parameters:
+    ///   - recommendationId: The ID of the recommendation that you decide on.
+    ///   - status: Your decision. Specify ACCEPTED or REJECTED. Omitting Status returns BadRequestException.  REVERTED is reserved. Sending it for an existing action returns ConflictException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateRecommendation(
+        recommendationId: String,
+        status: RecommendationDecision? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateRecommendationResponse {
+        let input = UpdateRecommendationRequest(
+            recommendationId: recommendationId, 
+            status: status
+        )
+        return try await self.updateRecommendation(input, logger: logger)
+    }
+
     /// Update the customer-managed sending status for a reputation entity. This allows  you to enable, disable, or reinstate sending for the entity. The customer-managed status works in conjunction with the Amazon Web Services Amazon SES-managed status to determine the overall sending capability. When you update the customer-managed status, the Amazon Web Services Amazon SES-managed status remains unchanged. If Amazon Web Services Amazon SES has disabled the entity, it will not be allowed to send regardless of the customer-managed status setting. When you reinstate an entity through the customer-managed status, it can continue sending only if the Amazon Web Services Amazon SES-managed status also permits sending, even if there are active reputation findings, until the findings are resolved or new violations occur.
     @Sendable
     @inlinable
@@ -3984,7 +4221,7 @@ public struct SESv2: AWSService {
 extension SESv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: SESv2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4052,14 +4289,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listConfigurationSets(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
     ///   - pageSize: The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger used for logging
     @inlinable
     public func listConfigurationSetsPaginator(
+        filter: [ConfigurationSetFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListConfigurationSetsRequest, ListConfigurationSetsResponse> {
         let input = ListConfigurationSetsRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listConfigurationSetsPaginator(input, logger: logger)
@@ -4120,18 +4360,21 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listContacts(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - attributesToGet: The names of the contact attributes to return in the AttributesData of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, ListContacts doesn't return attribute data. To return every attribute in the contact attributes schema of the contact list, specify * as the only name in the list. If the list contains * and any other name, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has a contact attributes schema, each name other than * must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has no schema, each name other than * must still be a valid attribute path, or Amazon SES API v2 rejects the request with a BadRequestException. A period (.) separates nesting levels, so address.city names the city value inside address, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain [, ], or \, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in AttributesData, and * returns every top-level key of each contact. A stored key that itself contains a period can be returned only with *. A request that specifies one or more names also requires permission for ses:GetContact on the contact list, in addition to ses:ListContacts. Without that permission, the request fails with an AccessDeniedException.
     ///   - contactListName: The name of the contact list.
     ///   - filter: A filter that can be applied to a list of contacts.
     ///   - pageSize: The number of contacts that may be returned at once, which is dependent on if there are more or less contacts than the value of the PageSize. Use this parameter to paginate results. If additional contacts exist beyond the specified limit, the NextToken element is sent in the response. Use the NextToken value in subsequent requests to retrieve additional contacts.
     ///   - logger: Logger used for logging
     @inlinable
     public func listContactsPaginator(
+        attributesToGet: [String]? = nil,
         contactListName: String,
         filter: ListContactsFilter? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListContactsRequest, ListContactsResponse> {
         let input = ListContactsRequest(
+            attributesToGet: attributesToGet, 
             contactListName: contactListName, 
             filter: filter, 
             pageSize: pageSize
@@ -4305,14 +4548,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listEmailIdentities(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
     ///   - pageSize: The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
     ///   - logger: Logger used for logging
     @inlinable
     public func listEmailIdentitiesPaginator(
+        filter: [IdentityFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListEmailIdentitiesRequest, ListEmailIdentitiesResponse> {
         let input = ListEmailIdentitiesRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listEmailIdentitiesPaginator(input, logger: logger)
@@ -4500,6 +4746,49 @@ extension SESv2 {
         return self.listMultiRegionEndpointsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listRecommendationEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRecommendationEventsPaginator(
+        _ input: ListRecommendationEventsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListRecommendationEventsRequest, ListRecommendationEventsResponse> {
+        return .init(
+            input: input,
+            command: self.listRecommendationEvents,
+            inputKey: \ListRecommendationEventsRequest.nextToken,
+            outputKey: \ListRecommendationEventsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listRecommendationEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - pageSize: The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a NextToken, use it to continue listing events.
+    ///   - recommendationId: The ID of the recommendation whose history you want to list.
+    ///   - sortOrder: The order of the events by Timestamp. The default is DESCENDING, which lists the newest event first.
+    ///   - type: Lists only the events of this type. Without it, the list has every type.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listRecommendationEventsPaginator(
+        pageSize: Int? = nil,
+        recommendationId: String,
+        sortOrder: SortOrder? = nil,
+        type: RecommendationEventType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListRecommendationEventsRequest, ListRecommendationEventsResponse> {
+        let input = ListRecommendationEventsRequest(
+            pageSize: pageSize, 
+            recommendationId: recommendationId, 
+            sortOrder: sortOrder, 
+            type: type
+        )
+        return self.listRecommendationEventsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listRecommendations(_:logger:)``.
     ///
     /// - Parameters:
@@ -4521,7 +4810,7 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listRecommendations(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - filter: Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of STATUS and IMPACT or STATUS and TYPE
+    ///   - filter: Use a single filter, or combine STATUS with IMPACT or TYPE. See ListRecommendationsFilterKey for the filter keys and their values. Eligible accounts can combine the listed filter keys and use comma-separated STATUS values to match any of the specified statuses. The filter {"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"} matches delivery recommendations with either status.
     ///   - pageSize: The number of results to show in a single call to ListRecommendations. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 1, and can be no more than 100.
     ///   - logger: Logger used for logging
     @inlinable
@@ -4718,14 +5007,17 @@ extension SESv2 {
     /// Return PaginatorSequence for operation ``listTenants(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
     ///   - pageSize: The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
     ///   - logger: Logger used for logging
     @inlinable
     public func listTenantsPaginator(
+        filter: [ListTenantsFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListTenantsRequest, ListTenantsResponse> {
         let input = ListTenantsRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listTenantsPaginator(input, logger: logger)
@@ -4747,6 +5039,7 @@ extension SESv2.ListConfigurationSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListConfigurationSetsRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )
@@ -4767,6 +5060,7 @@ extension SESv2.ListContactsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListContactsRequest {
         return .init(
+            attributesToGet: self.attributesToGet,
             contactListName: self.contactListName,
             filter: self.filter,
             nextToken: token,
@@ -4822,6 +5116,7 @@ extension SESv2.ListEmailIdentitiesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListEmailIdentitiesRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )
@@ -4878,6 +5173,19 @@ extension SESv2.ListMultiRegionEndpointsRequest: AWSPaginateToken {
         return .init(
             nextToken: token,
             pageSize: self.pageSize
+        )
+    }
+}
+
+extension SESv2.ListRecommendationEventsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SESv2.ListRecommendationEventsRequest {
+        return .init(
+            nextToken: token,
+            pageSize: self.pageSize,
+            recommendationId: self.recommendationId,
+            sortOrder: self.sortOrder,
+            type: self.type
         )
     }
 }
@@ -4945,6 +5253,7 @@ extension SESv2.ListTenantsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SESv2.ListTenantsRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )

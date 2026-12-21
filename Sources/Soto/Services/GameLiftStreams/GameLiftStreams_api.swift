@@ -152,6 +152,7 @@ public struct GameLiftStreams: AWSService {
             "me-south-1": "gameliftstreams-fips.me-south-1.api.aws",
             "mx-central-1": "gameliftstreams-fips.mx-central-1.api.aws",
             "sa-east-1": "gameliftstreams-fips.sa-east-1.api.aws",
+            "sa-west-1": "gameliftstreams-fips.sa-west-1.api.aws",
             "us-east-1": "gameliftstreams-fips.us-east-1.api.aws",
             "us-east-2": "gameliftstreams-fips.us-east-2.api.aws",
             "us-gov-east-1": "gameliftstreams-fips.us-gov-east-1.api.aws",
@@ -1256,7 +1257,7 @@ public struct GameLiftStreams: AWSService {
 extension GameLiftStreams {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: GameLiftStreams, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

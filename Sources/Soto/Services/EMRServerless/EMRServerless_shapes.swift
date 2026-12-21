@@ -712,6 +712,20 @@ extension EMRServerless {
         }
     }
 
+    public struct FlexExecution: AWSEncodableShape & AWSDecodableShape {
+        /// Enables Amazon EMR Serverless Flex capacity for the job run and defaults to false. If set to true, the job run uses Flex capacity.
+        public let enabled: Bool?
+
+        @inlinable
+        public init(enabled: Bool? = nil) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
+        }
+    }
+
     public struct GetApplicationRequest: AWSEncodableShape {
         /// The ID of the application that will be described.
         public let applicationId: String
@@ -855,6 +869,8 @@ extension EMRServerless {
     }
 
     public struct GetResourceDashboardRequest: AWSEncodableShape {
+        /// Allows access to system profile logs for Lake Formation-enabled sessions. Default is false.
+        public let accessSystemProfileLogs: Bool?
         /// The ID of the application that the resource belongs to.
         public let applicationId: String
         /// The ID of the resource.
@@ -863,7 +879,8 @@ extension EMRServerless {
         public let resourceType: ResourceType
 
         @inlinable
-        public init(applicationId: String, resourceId: String, resourceType: ResourceType) {
+        public init(accessSystemProfileLogs: Bool? = nil, applicationId: String, resourceId: String, resourceType: ResourceType) {
+            self.accessSystemProfileLogs = accessSystemProfileLogs
             self.applicationId = applicationId
             self.resourceId = resourceId
             self.resourceType = resourceType
@@ -872,6 +889,7 @@ extension EMRServerless {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.accessSystemProfileLogs, key: "accessSystemProfileLogs")
             request.encodePath(self.applicationId, key: "applicationId")
             request.encodeQuery(self.resourceId, key: "resourceId")
             request.encodeQuery(self.resourceType, key: "resourceType")
@@ -1219,8 +1237,10 @@ extension EMRServerless {
         public let executionIamPolicy: JobRunExecutionIamPolicy?
         /// The execution role ARN of the job run.
         public let executionRole: String
-        /// Returns the job run timeout value from the StartJobRun call. If no timeout was specified, then it returns the default timeout of 720 minutes.
+        /// Returns the job run timeout value from the StartJobRun call. If you didn't specify a timeout, this value defaults to 720 minutes. For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11.
         public let executionTimeoutMinutes: Int64?
+        /// The Amazon EMR Serverless Flex settings for the job run.
+        public let flexExecution: FlexExecution?
         public let imageConfiguration: ImageConfiguration?
         /// The job driver for the job run.
         public let jobDriver: JobDriver
@@ -1255,7 +1275,7 @@ extension EMRServerless {
         public let workerTypeSpecifications: [String: WorkerTypeSpecification]?
 
         @inlinable
-        public init(applicationId: String, arn: String, attempt: Int? = nil, attemptCreatedAt: Date? = nil, attemptUpdatedAt: Date? = nil, billedResourceUtilization: ResourceUtilization? = nil, configurationOverrides: ConfigurationOverrides? = nil, createdAt: Date, createdBy: String, endedAt: Date? = nil, executionIamPolicy: JobRunExecutionIamPolicy? = nil, executionRole: String, executionTimeoutMinutes: Int64? = nil, imageConfiguration: ImageConfiguration? = nil, jobDriver: JobDriver, jobRunId: String, mode: JobRunMode? = nil, name: String? = nil, networkConfiguration: NetworkConfiguration? = nil, queuedDurationMilliseconds: Int64? = nil, releaseLabel: String, retryPolicy: RetryPolicy? = nil, startedAt: Date? = nil, state: JobRunState, stateDetails: String, tags: [String: String]? = nil, totalExecutionDurationSeconds: Int? = nil, totalResourceUtilization: TotalResourceUtilization? = nil, updatedAt: Date, workerTypeSpecifications: [String: WorkerTypeSpecification]? = nil) {
+        public init(applicationId: String, arn: String, attempt: Int? = nil, attemptCreatedAt: Date? = nil, attemptUpdatedAt: Date? = nil, billedResourceUtilization: ResourceUtilization? = nil, configurationOverrides: ConfigurationOverrides? = nil, createdAt: Date, createdBy: String, endedAt: Date? = nil, executionIamPolicy: JobRunExecutionIamPolicy? = nil, executionRole: String, executionTimeoutMinutes: Int64? = nil, flexExecution: FlexExecution? = nil, imageConfiguration: ImageConfiguration? = nil, jobDriver: JobDriver, jobRunId: String, mode: JobRunMode? = nil, name: String? = nil, networkConfiguration: NetworkConfiguration? = nil, queuedDurationMilliseconds: Int64? = nil, releaseLabel: String, retryPolicy: RetryPolicy? = nil, startedAt: Date? = nil, state: JobRunState, stateDetails: String, tags: [String: String]? = nil, totalExecutionDurationSeconds: Int? = nil, totalResourceUtilization: TotalResourceUtilization? = nil, updatedAt: Date, workerTypeSpecifications: [String: WorkerTypeSpecification]? = nil) {
             self.applicationId = applicationId
             self.arn = arn
             self.attempt = attempt
@@ -1269,6 +1289,7 @@ extension EMRServerless {
             self.executionIamPolicy = executionIamPolicy
             self.executionRole = executionRole
             self.executionTimeoutMinutes = executionTimeoutMinutes
+            self.flexExecution = flexExecution
             self.imageConfiguration = imageConfiguration
             self.jobDriver = jobDriver
             self.jobRunId = jobRunId
@@ -1302,6 +1323,7 @@ extension EMRServerless {
             case executionIamPolicy = "executionIamPolicy"
             case executionRole = "executionRole"
             case executionTimeoutMinutes = "executionTimeoutMinutes"
+            case flexExecution = "flexExecution"
             case imageConfiguration = "imageConfiguration"
             case jobDriver = "jobDriver"
             case jobRunId = "jobRunId"
@@ -1335,6 +1357,8 @@ extension EMRServerless {
         public let createdBy: String
         /// The Amazon Resource Name (ARN) of the execution role of the job run..
         public let executionRole: String
+        /// The Amazon EMR Serverless Flex settings for the job run attempt.
+        public let flexExecution: FlexExecution?
         /// The ID of the job run attempt.
         public let id: String
         /// The date and time of when the job run was created.
@@ -1355,13 +1379,14 @@ extension EMRServerless {
         public let updatedAt: Date
 
         @inlinable
-        public init(applicationId: String, arn: String, attempt: Int? = nil, createdAt: Date, createdBy: String, executionRole: String, id: String, jobCreatedAt: Date, mode: JobRunMode? = nil, name: String? = nil, releaseLabel: String, state: JobRunState, stateDetails: String, type: String? = nil, updatedAt: Date) {
+        public init(applicationId: String, arn: String, attempt: Int? = nil, createdAt: Date, createdBy: String, executionRole: String, flexExecution: FlexExecution? = nil, id: String, jobCreatedAt: Date, mode: JobRunMode? = nil, name: String? = nil, releaseLabel: String, state: JobRunState, stateDetails: String, type: String? = nil, updatedAt: Date) {
             self.applicationId = applicationId
             self.arn = arn
             self.attempt = attempt
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.executionRole = executionRole
+            self.flexExecution = flexExecution
             self.id = id
             self.jobCreatedAt = jobCreatedAt
             self.mode = mode
@@ -1380,6 +1405,7 @@ extension EMRServerless {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case executionRole = "executionRole"
+            case flexExecution = "flexExecution"
             case id = "id"
             case jobCreatedAt = "jobCreatedAt"
             case mode = "mode"
@@ -1439,6 +1465,8 @@ extension EMRServerless {
         public let createdBy: String
         /// The execution role ARN of the job run.
         public let executionRole: String
+        /// The Amazon EMR Serverless Flex settings for the job run.
+        public let flexExecution: FlexExecution?
         /// The ID of the job run.
         public let id: String
         /// The mode of the job run.
@@ -1457,7 +1485,7 @@ extension EMRServerless {
         public let updatedAt: Date
 
         @inlinable
-        public init(applicationId: String, arn: String, attempt: Int? = nil, attemptCreatedAt: Date? = nil, attemptUpdatedAt: Date? = nil, createdAt: Date, createdBy: String, executionRole: String, id: String, mode: JobRunMode? = nil, name: String? = nil, releaseLabel: String, state: JobRunState, stateDetails: String, type: String? = nil, updatedAt: Date) {
+        public init(applicationId: String, arn: String, attempt: Int? = nil, attemptCreatedAt: Date? = nil, attemptUpdatedAt: Date? = nil, createdAt: Date, createdBy: String, executionRole: String, flexExecution: FlexExecution? = nil, id: String, mode: JobRunMode? = nil, name: String? = nil, releaseLabel: String, state: JobRunState, stateDetails: String, type: String? = nil, updatedAt: Date) {
             self.applicationId = applicationId
             self.arn = arn
             self.attempt = attempt
@@ -1466,6 +1494,7 @@ extension EMRServerless {
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.executionRole = executionRole
+            self.flexExecution = flexExecution
             self.id = id
             self.mode = mode
             self.name = name
@@ -1485,6 +1514,7 @@ extension EMRServerless {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case executionRole = "executionRole"
+            case flexExecution = "flexExecution"
             case id = "id"
             case mode = "mode"
             case name = "name"
@@ -1763,7 +1793,7 @@ extension EMRServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1024)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 60)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+|\\/sessions\\/[0-9a-zA-Z]+)?$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2256,8 +2286,10 @@ extension EMRServerless {
         public let executionIamPolicy: JobRunExecutionIamPolicy?
         /// The execution role ARN for the job run.
         public let executionRoleArn: String
-        /// The maximum duration for the job run to run. If the job run runs beyond this duration, it will be automatically cancelled.
+        /// The maximum duration, in minutes, for the job run. If the job run exceeds this duration, Amazon EMR Serverless cancels it automatically. For BATCH mode job runs, the maximum value is 10080 minutes (7 days) starting with Amazon EMR release 7.11. Setting a value of 0 to disable the timeout is no longer supported for BATCH mode job runs.
         public let executionTimeoutMinutes: Int64?
+        /// The Amazon EMR Serverless Flex settings for the job run. If you don't specify these settings, the job run doesn't use Flex capacity.
+        public let flexExecution: FlexExecution?
         /// The job driver for the job run.
         public let jobDriver: JobDriver?
         /// The mode of the job run when it starts.
@@ -2270,13 +2302,14 @@ extension EMRServerless {
         public let tags: [String: String]?
 
         @inlinable
-        public init(applicationId: String, clientToken: String = StartJobRunRequest.idempotencyToken(), configurationOverrides: ConfigurationOverrides? = nil, executionIamPolicy: JobRunExecutionIamPolicy? = nil, executionRoleArn: String, executionTimeoutMinutes: Int64? = nil, jobDriver: JobDriver? = nil, mode: JobRunMode? = nil, name: String? = nil, retryPolicy: RetryPolicy? = nil, tags: [String: String]? = nil) {
+        public init(applicationId: String, clientToken: String = StartJobRunRequest.idempotencyToken(), configurationOverrides: ConfigurationOverrides? = nil, executionIamPolicy: JobRunExecutionIamPolicy? = nil, executionRoleArn: String, executionTimeoutMinutes: Int64? = nil, flexExecution: FlexExecution? = nil, jobDriver: JobDriver? = nil, mode: JobRunMode? = nil, name: String? = nil, retryPolicy: RetryPolicy? = nil, tags: [String: String]? = nil) {
             self.applicationId = applicationId
             self.clientToken = clientToken
             self.configurationOverrides = configurationOverrides
             self.executionIamPolicy = executionIamPolicy
             self.executionRoleArn = executionRoleArn
             self.executionTimeoutMinutes = executionTimeoutMinutes
+            self.flexExecution = flexExecution
             self.jobDriver = jobDriver
             self.mode = mode
             self.name = name
@@ -2293,6 +2326,7 @@ extension EMRServerless {
             try container.encodeIfPresent(self.executionIamPolicy, forKey: .executionIamPolicy)
             try container.encode(self.executionRoleArn, forKey: .executionRoleArn)
             try container.encodeIfPresent(self.executionTimeoutMinutes, forKey: .executionTimeoutMinutes)
+            try container.encodeIfPresent(self.flexExecution, forKey: .flexExecution)
             try container.encodeIfPresent(self.jobDriver, forKey: .jobDriver)
             try container.encodeIfPresent(self.mode, forKey: .mode)
             try container.encodeIfPresent(self.name, forKey: .name)
@@ -2335,6 +2369,7 @@ extension EMRServerless {
             case executionIamPolicy = "executionIamPolicy"
             case executionRoleArn = "executionRoleArn"
             case executionTimeoutMinutes = "executionTimeoutMinutes"
+            case flexExecution = "flexExecution"
             case jobDriver = "jobDriver"
             case mode = "mode"
             case name = "name"
@@ -2512,7 +2547,7 @@ extension EMRServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1024)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 60)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+|\\/sessions\\/[0-9a-zA-Z]+)?$")
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -2625,7 +2660,7 @@ extension EMRServerless {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1024)
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 60)
-            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+)?$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(aws[a-zA-Z0-9-]*):emr-serverless:.+:(\\d{12}):\\/applications\\/[0-9a-zA-Z]+(\\/jobruns\\/[0-9a-zA-Z]+|\\/sessions\\/[0-9a-zA-Z]+)?$")
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)

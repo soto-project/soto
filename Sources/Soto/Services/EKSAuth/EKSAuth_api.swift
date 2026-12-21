@@ -152,6 +152,7 @@ public struct EKSAuth: AWSService {
             "me-south-1": "eks-auth-fips.me-south-1.api.aws",
             "mx-central-1": "eks-auth-fips.mx-central-1.api.aws",
             "sa-east-1": "eks-auth-fips.sa-east-1.api.aws",
+            "sa-west-1": "eks-auth-fips.sa-west-1.api.aws",
             "us-east-1": "eks-auth-fips.us-east-1.api.aws",
             "us-east-2": "eks-auth-fips.us-east-2.api.aws",
             "us-gov-east-1": "eks-auth-fips.us-gov-east-1.api.aws",
@@ -208,7 +209,7 @@ public struct EKSAuth: AWSService {
 extension EKSAuth {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: EKSAuth, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

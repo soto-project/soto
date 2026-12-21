@@ -260,18 +260,21 @@ public struct Resiliencehubv2: AWSService {
     ///   - clientToken: 
     ///   - reportType: The type of report to generate.
     ///   - serviceArn: 
+    ///   - testRunId: The identifier of the test run to generate the report for. Required when reportType is TESTING, and not supported for other report types.
     ///   - logger: Logger use during operation
     @inlinable
     public func createReport(
         clientToken: String? = CreateReportRequest.idempotencyToken(),
         reportType: ReportType,
         serviceArn: String,
+        testRunId: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateReportResponse {
         let input = CreateReportRequest(
             clientToken: clientToken, 
             reportType: reportType, 
-            serviceArn: serviceArn
+            serviceArn: serviceArn, 
+            testRunId: testRunId
         )
         return try await self.createReport(input, logger: logger)
     }
@@ -296,6 +299,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - clientToken: 
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to apply to the new service. If you omit this field, the new service has no DevOps Agent integration.
     ///   - kmsKeyId: 
     ///   - name: 
     ///   - permissionModel: The permission model for the service.
@@ -310,6 +314,7 @@ public struct Resiliencehubv2: AWSService {
         clientToken: String? = CreateServiceRequest.idempotencyToken(),
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         kmsKeyId: String? = nil,
         name: String,
         permissionModel: PermissionModel,
@@ -324,6 +329,7 @@ public struct Resiliencehubv2: AWSService {
             clientToken: clientToken, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             kmsKeyId: kmsKeyId, 
             name: name, 
             permissionModel: permissionModel, 
@@ -477,6 +483,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - serviceArn: The ARN of the service to create the test for.
     ///   - stopConditions: The stop conditions for the test.
     ///   - testTemplateArn: The ARN of the test template to configure.
+    ///   - testTemplateVersion: The version of a custom test template to create the test from. If you don't specify a version, the test uses the latest version. Member accounts can use only the latest version of a shared test template, and recommended test templates have only version 1.
     ///   - logger: Logger use during operation
     @inlinable
     public func createTest(
@@ -486,6 +493,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         stopConditions: [StopCondition]? = nil,
         testTemplateArn: String,
+        testTemplateVersion: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateTestResponse {
         let input = CreateTestRequest(
@@ -494,9 +502,101 @@ public struct Resiliencehubv2: AWSService {
             roleName: roleName, 
             serviceArn: serviceArn, 
             stopConditions: stopConditions, 
-            testTemplateArn: testTemplateArn
+            testTemplateArn: testTemplateArn, 
+            testTemplateVersion: testTemplateVersion
         )
         return try await self.createTest(input, logger: logger)
+    }
+
+    /// The CreateTestTemplate operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1. You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a ServiceQuotaExceededException.
+    @Sendable
+    @inlinable
+    public func createTestTemplate(_ input: CreateTestTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestTemplateResponse {
+        try await self.client.execute(
+            operation: "CreateTestTemplate", 
+            path: "/v2/create-test-template", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// The CreateTestTemplate operation creates a custom test template in AWS Resilience Hub. A custom test template defines the fault actions to run, the order to run them in, the test boundary, and the evaluation criteria. You can then create tests for your services from the template. The new template starts at version 1. You don't specify a test duration. The maximum duration of a test run is the duration of the longest chain of actions in the template, up to 720 minutes. Each account has a quota of 100 test templates. If you exceed this quota, the operation fails with a ServiceQuotaExceededException.
+    ///
+    /// Parameters:
+    ///   - actions: The fault actions that the test template runs. A template can have up to 10 actions, including wait actions.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error, and returns the test template that the first request created.
+    ///   - description: A description of the test template. You must provide a description, and it can't be blank.
+    ///   - evaluationCriteria: How AWS Resilience Hub evaluates the runs of tests that you create from this template.
+    ///   - name: The name of the test template. The name must meet the following requirements:   Contains 2-60 letters, numbers, hyphens, or underscores, and starts with a letter or number.   Doesn't start with aws, in any combination of uppercase and lowercase letters.   Is unique among the test templates in your account and Region.   You can't change the name after you create the template.
+    ///   - sharingEnabled: Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization. The default is false.
+    ///   - tags: The tags to add to the test template.
+    ///   - testBoundary: The scope of the disruption that the test template simulates. You can't change the test boundary after you create the template.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createTestTemplate(
+        actions: [TestTemplateActionInput],
+        clientToken: String? = CreateTestTemplateRequest.idempotencyToken(),
+        description: String,
+        evaluationCriteria: TestTemplateEvaluationCriteria,
+        name: String,
+        sharingEnabled: Bool? = nil,
+        tags: [String: String]? = nil,
+        testBoundary: TestTemplateTestBoundary,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateTestTemplateResponse {
+        let input = CreateTestTemplateRequest(
+            actions: actions, 
+            clientToken: clientToken, 
+            description: description, 
+            evaluationCriteria: evaluationCriteria, 
+            name: name, 
+            sharingEnabled: sharingEnabled, 
+            tags: tags, 
+            testBoundary: testBoundary
+        )
+        return try await self.createTestTemplate(input, logger: logger)
+    }
+
+    /// Creates a new version of a custom test template. You must specify at least one of evaluationCriteria, actions, or versionDescription. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version. Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.
+    @Sendable
+    @inlinable
+    public func createTestTemplateVersion(_ input: CreateTestTemplateVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateTestTemplateVersionResponse {
+        try await self.client.execute(
+            operation: "CreateTestTemplateVersion", 
+            path: "/v2/create-test-template-version", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new version of a custom test template. You must specify at least one of evaluationCriteria, actions, or versionDescription. Every request creates a new version, even if it matches the previous version. The new version becomes the latest version of the template, and fields that you don't specify keep their values from the previous latest version. Tests that you pinned to an earlier version keep using that version until you update them. You can't create versions of recommended test templates.
+    ///
+    /// Parameters:
+    ///   - actions: The fault actions for the new version. When specified, this list replaces all of the actions of the previous version.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If this token matches a previous request, AWS Resilience Hub ignores the request, but doesn't return an error.
+    ///   - evaluationCriteria: How AWS Resilience Hub evaluates the runs of tests that use this version.
+    ///   - testTemplateArn: The ARN of the test template to create a version of.
+    ///   - versionDescription: A description of the changes in this version.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createTestTemplateVersion(
+        actions: [TestTemplateActionInput]? = nil,
+        clientToken: String? = CreateTestTemplateVersionRequest.idempotencyToken(),
+        evaluationCriteria: TestTemplateEvaluationCriteria? = nil,
+        testTemplateArn: String,
+        versionDescription: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateTestTemplateVersionResponse {
+        let input = CreateTestTemplateVersionRequest(
+            actions: actions, 
+            clientToken: clientToken, 
+            evaluationCriteria: evaluationCriteria, 
+            testTemplateArn: testTemplateArn, 
+            versionDescription: versionDescription
+        )
+        return try await self.createTestTemplateVersion(input, logger: logger)
     }
 
     /// Creates a user journey within a system.
@@ -825,6 +925,35 @@ public struct Resiliencehubv2: AWSService {
         return try await self.deleteTestSources(input, logger: logger)
     }
 
+    /// Deletes a custom test template and all of its versions. You can't delete recommended test templates.
+    @Sendable
+    @inlinable
+    public func deleteTestTemplate(_ input: DeleteTestTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTestTemplateResponse {
+        try await self.client.execute(
+            operation: "DeleteTestTemplate", 
+            path: "/v2/delete-test-template", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a custom test template and all of its versions. You can't delete recommended test templates.
+    ///
+    /// Parameters:
+    ///   - testTemplateArn: The ARN of the test template to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteTestTemplate(
+        testTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteTestTemplateResponse {
+        let input = DeleteTestTemplateRequest(
+            testTemplateArn: testTemplateArn
+        )
+        return try await self.deleteTestTemplate(input, logger: logger)
+    }
+
     /// Deletes a user journey.
     @Sendable
     @inlinable
@@ -945,6 +1074,67 @@ public struct Resiliencehubv2: AWSService {
             policyArn: policyArn
         )
         return try await self.getPolicy(input, logger: logger)
+    }
+
+    /// Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.
+    @Sendable
+    @inlinable
+    public func getResilienceScore(_ input: GetResilienceScoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResilienceScoreResponse {
+        try await self.client.execute(
+            operation: "GetResilienceScore", 
+            path: "/v2/get-resilience-score", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the resilience score of a service, or previews it under a proposed scoring configuration.
+    ///
+    /// Parameters:
+    ///   - scoreThresholds: The score thresholds of a proposed scoring configuration to preview.
+    ///   - serviceArn: The ARN of the service to retrieve the score for.
+    ///   - signals: The signal settings of a proposed scoring configuration to preview.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getResilienceScore(
+        scoreThresholds: ScoreThresholds? = nil,
+        serviceArn: String,
+        signals: ScoringSignals? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetResilienceScoreResponse {
+        let input = GetResilienceScoreRequest(
+            scoreThresholds: scoreThresholds, 
+            serviceArn: serviceArn, 
+            signals: signals
+        )
+        return try await self.getResilienceScore(input, logger: logger)
+    }
+
+    /// Retrieves the active resilience scoring configuration for your account.
+    @Sendable
+    @inlinable
+    public func getScoringConfiguration(_ input: GetScoringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetScoringConfigurationResponse {
+        try await self.client.execute(
+            operation: "GetScoringConfiguration", 
+            path: "/v2/get-scoring-configuration", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the active resilience scoring configuration for your account.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getScoringConfiguration(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetScoringConfigurationResponse {
+        let input = GetScoringConfigurationRequest(
+        )
+        return try await self.getScoringConfiguration(input, logger: logger)
     }
 
     /// Retrieves a service by ARN.
@@ -1086,14 +1276,17 @@ public struct Resiliencehubv2: AWSService {
     ///
     /// Parameters:
     ///   - testTemplateArn: The ARN of the test template to retrieve.
+    ///   - testTemplateVersion: The version of the test template to retrieve. If you don't specify a version, the operation returns the latest version.
     ///   - logger: Logger use during operation
     @inlinable
     public func getTestTemplate(
         testTemplateArn: String,
+        testTemplateVersion: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetTestTemplateResponse {
         let input = GetTestTemplateRequest(
-            testTemplateArn: testTemplateArn
+            testTemplateArn: testTemplateArn, 
+            testTemplateVersion: testTemplateVersion
         )
         return try await self.getTestTemplate(input, logger: logger)
     }
@@ -1722,6 +1915,47 @@ public struct Resiliencehubv2: AWSService {
         return try await self.listServiceFunctions(input, logger: logger)
     }
 
+    /// Lists score events for a service.
+    @Sendable
+    @inlinable
+    public func listServiceScoreEvents(_ input: ListServiceScoreEventsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListServiceScoreEventsResponse {
+        try await self.client.execute(
+            operation: "ListServiceScoreEvents", 
+            path: "/v2/list-service-score-events", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists score events for a service.
+    ///
+    /// Parameters:
+    ///   - endTime: The end time for filtering events.
+    ///   - maxResults: The maximum number of events to return, from 1 to 100. The default is 100.
+    ///   - nextToken: The token for the next page of results.
+    ///   - serviceArn: The ARN of the service to list score events for.
+    ///   - startTime: The start time for filtering events.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listServiceScoreEvents(
+        endTime: Date? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        serviceArn: String,
+        startTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListServiceScoreEventsResponse {
+        let input = ListServiceScoreEventsRequest(
+            endTime: endTime, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            serviceArn: serviceArn, 
+            startTime: startTime
+        )
+        return try await self.listServiceScoreEvents(input, logger: logger)
+    }
+
     /// Lists topology edges for a service.
     @Sendable
     @inlinable
@@ -2158,6 +2392,41 @@ public struct Resiliencehubv2: AWSService {
         return try await self.listTestSources(input, logger: logger)
     }
 
+    /// Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func listTestTemplateVersions(_ input: ListTestTemplateVersionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTestTemplateVersionsResponse {
+        try await self.client.execute(
+            operation: "ListTestTemplateVersions", 
+            path: "/v2/list-test-template-versions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the versions of a test template. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return in a single call. The default is 100.
+    ///   - nextToken: The token for the next page of results.
+    ///   - testTemplateArn: The ARN of the test template to list versions for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTestTemplateVersions(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        testTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTestTemplateVersionsResponse {
+        let input = ListTestTemplateVersionsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            testTemplateArn: testTemplateArn
+        )
+        return try await self.listTestTemplateVersions(input, logger: logger)
+    }
+
     /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
     @Sendable
     @inlinable
@@ -2174,12 +2443,21 @@ public struct Resiliencehubv2: AWSService {
     /// Lists the available resilience test templates. A test template is a pre-configured, AWS recommended test that defines which resilience capability to validate.
     ///
     /// Parameters:
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - source: Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTestTemplates(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        source: TestTemplateSource? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListTestTemplatesResponse {
         let input = ListTestTemplatesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            source: source
         )
         return try await self.listTestTemplates(input, logger: logger)
     }
@@ -2252,6 +2530,44 @@ public struct Resiliencehubv2: AWSService {
             systemArn: systemArn
         )
         return try await self.listUserJourneys(input, logger: logger)
+    }
+
+    /// Sets the resilience scoring configuration for your account.
+    @Sendable
+    @inlinable
+    public func putScoringConfiguration(_ input: PutScoringConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutScoringConfigurationResponse {
+        try await self.client.execute(
+            operation: "PutScoringConfiguration", 
+            path: "/v2/put-scoring-configuration", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the resilience scoring configuration for your account.
+    ///
+    /// Parameters:
+    ///   - scope: The scope of the scoring configuration.
+    ///   - scoreThresholds: The score thresholds that define the score bands.
+    ///   - signals: The settings of the signals that contribute to the resilience score.
+    ///   - status: The enablement status of scoring for your account.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putScoringConfiguration(
+        scope: ScoringConfigurationScope,
+        scoreThresholds: ScoreThresholds? = nil,
+        signals: ScoringSignals? = nil,
+        status: EnablementStatus,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutScoringConfigurationResponse {
+        let input = PutScoringConfigurationRequest(
+            scope: scope, 
+            scoreThresholds: scoreThresholds, 
+            signals: signals, 
+            status: status
+        )
+        return try await self.putScoringConfiguration(input, logger: logger)
     }
 
     /// Adds or updates the monitoring sources on a test. The operation is transactional — either every source is written or the call fails and nothing is written.
@@ -2658,6 +2974,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - associatedSystems: The updated systems to associate with the service.
     ///   - dependencyDiscovery: 
     ///   - description: 
+    ///   - devOpsAgentConfiguration: The optional DevOps Agent integration configuration to set, replace, or disconnect for the service. If you omit this field, the existing DevOps Agent linkage stays unchanged.
     ///   - permissionModel: The updated permission model for the service.
     ///   - policyArn: 
     ///   - regions: The updated AWS Regions where the service operates.
@@ -2669,6 +2986,7 @@ public struct Resiliencehubv2: AWSService {
         associatedSystems: [AssociatedSystem]? = nil,
         dependencyDiscovery: DependencyDiscoveryInput? = nil,
         description: String? = nil,
+        devOpsAgentConfiguration: DevOpsAgentConfiguration? = nil,
         permissionModel: PermissionModel? = nil,
         policyArn: String? = nil,
         regions: [String]? = nil,
@@ -2680,6 +2998,7 @@ public struct Resiliencehubv2: AWSService {
             associatedSystems: associatedSystems, 
             dependencyDiscovery: dependencyDiscovery, 
             description: description, 
+            devOpsAgentConfiguration: devOpsAgentConfiguration, 
             permissionModel: permissionModel, 
             policyArn: policyArn, 
             regions: regions, 
@@ -2787,6 +3106,7 @@ public struct Resiliencehubv2: AWSService {
     ///   - serviceArn: The ARN of the service the test belongs to.
     ///   - stopConditions: The updated stop conditions for the test.
     ///   - testId: The identifier of the test to update.
+    ///   - testTemplateVersion: The version of the custom test template to pin the test to. The test takes the actions, evaluation criteria, and duration of that version. Member accounts can use only the latest version of a shared test template. You can't change the version of a test that you created from a recommended test template. AWS Resilience Hub checks the test boundary and RTO again for the new version. If the version can't be used, the operation fails with the message Version N can't be used for this test, followed by the reason.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateTest(
@@ -2796,6 +3116,7 @@ public struct Resiliencehubv2: AWSService {
         serviceArn: String,
         stopConditions: [StopCondition]? = nil,
         testId: String,
+        testTemplateVersion: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateTestResponse {
         let input = UpdateTestRequest(
@@ -2804,9 +3125,45 @@ public struct Resiliencehubv2: AWSService {
             roleName: roleName, 
             serviceArn: serviceArn, 
             stopConditions: stopConditions, 
-            testId: testId
+            testId: testId, 
+            testTemplateVersion: testTemplateVersion
         )
         return try await self.updateTest(input, logger: logger)
+    }
+
+    /// Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use CreateTestTemplateVersion.
+    @Sendable
+    @inlinable
+    public func updateTestTemplate(_ input: UpdateTestTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateTestTemplateResponse {
+        try await self.client.execute(
+            operation: "UpdateTestTemplate", 
+            path: "/v2/update-test-template", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the description and organization sharing of a custom test template. These settings apply to the template as a whole and don't create a new version. To change the actions or evaluation criteria, use CreateTestTemplateVersion.
+    ///
+    /// Parameters:
+    ///   - description: The new description of the test template.
+    ///   - sharingEnabled: Specifies whether you share the test template with your organization. To enable sharing, you must be the delegated administrator or the management account of your organization.
+    ///   - testTemplateArn: The Amazon Resource Name (ARN) of the test template to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateTestTemplate(
+        description: String? = nil,
+        sharingEnabled: Bool? = nil,
+        testTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateTestTemplateResponse {
+        let input = UpdateTestTemplateRequest(
+            description: description, 
+            sharingEnabled: sharingEnabled, 
+            testTemplateArn: testTemplateArn
+        )
+        return try await self.updateTestTemplate(input, logger: logger)
     }
 
     /// Updates an existing user journey.
@@ -2854,7 +3211,7 @@ public struct Resiliencehubv2: AWSService {
 extension Resiliencehubv2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Resiliencehubv2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3386,6 +3743,49 @@ extension Resiliencehubv2 {
         return self.listServiceFunctionsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listServiceScoreEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listServiceScoreEventsPaginator(
+        _ input: ListServiceScoreEventsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListServiceScoreEventsRequest, ListServiceScoreEventsResponse> {
+        return .init(
+            input: input,
+            command: self.listServiceScoreEvents,
+            inputKey: \ListServiceScoreEventsRequest.nextToken,
+            outputKey: \ListServiceScoreEventsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listServiceScoreEvents(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - endTime: The end time for filtering events.
+    ///   - maxResults: The maximum number of events to return, from 1 to 100. The default is 100.
+    ///   - serviceArn: The ARN of the service to list score events for.
+    ///   - startTime: The start time for filtering events.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listServiceScoreEventsPaginator(
+        endTime: Date? = nil,
+        maxResults: Int? = nil,
+        serviceArn: String,
+        startTime: Date? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListServiceScoreEventsRequest, ListServiceScoreEventsResponse> {
+        let input = ListServiceScoreEventsRequest(
+            endTime: endTime, 
+            maxResults: maxResults, 
+            serviceArn: serviceArn, 
+            startTime: startTime
+        )
+        return self.listServiceScoreEventsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listServiceTopologyEdges(_:logger:)``.
     ///
     /// - Parameters:
@@ -3813,6 +4213,80 @@ extension Resiliencehubv2 {
         return self.listTestSourcesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listTestTemplateVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplateVersionsPaginator(
+        _ input: ListTestTemplateVersionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTestTemplateVersionsRequest, ListTestTemplateVersionsResponse> {
+        return .init(
+            input: input,
+            command: self.listTestTemplateVersions,
+            inputKey: \ListTestTemplateVersionsRequest.nextToken,
+            outputKey: \ListTestTemplateVersionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTestTemplateVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return in a single call. The default is 100.
+    ///   - testTemplateArn: The ARN of the test template to list versions for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplateVersionsPaginator(
+        maxResults: Int? = nil,
+        testTemplateArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTestTemplateVersionsRequest, ListTestTemplateVersionsResponse> {
+        let input = ListTestTemplateVersionsRequest(
+            maxResults: maxResults, 
+            testTemplateArn: testTemplateArn
+        )
+        return self.listTestTemplateVersionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        _ input: ListTestTemplatesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        return .init(
+            input: input,
+            command: self.listTestTemplates,
+            inputKey: \ListTestTemplatesRequest.nextToken,
+            outputKey: \ListTestTemplatesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTestTemplates(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: 
+    ///   - source: Filters the test templates by where they come from. If you don't specify a source, the operation returns test templates from all sources.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTestTemplatesPaginator(
+        maxResults: Int? = nil,
+        source: TestTemplateSource? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTestTemplatesRequest, ListTestTemplatesResponse> {
+        let input = ListTestTemplatesRequest(
+            maxResults: maxResults, 
+            source: source
+        )
+        return self.listTestTemplatesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTests(_:logger:)``.
     ///
     /// - Parameters:
@@ -4046,6 +4520,19 @@ extension Resiliencehubv2.ListServiceFunctionsRequest: AWSPaginateToken {
     }
 }
 
+extension Resiliencehubv2.ListServiceScoreEventsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceScoreEventsRequest {
+        return .init(
+            endTime: self.endTime,
+            maxResults: self.maxResults,
+            nextToken: token,
+            serviceArn: self.serviceArn,
+            startTime: self.startTime
+        )
+    }
+}
+
 extension Resiliencehubv2.ListServiceTopologyEdgesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListServiceTopologyEdgesRequest {
@@ -4171,6 +4658,28 @@ extension Resiliencehubv2.ListTestSourcesRequest: AWSPaginateToken {
             serviceArn: self.serviceArn,
             testId: self.testId,
             type: self.type
+        )
+    }
+}
+
+extension Resiliencehubv2.ListTestTemplateVersionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestTemplateVersionsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            testTemplateArn: self.testTemplateArn
+        )
+    }
+}
+
+extension Resiliencehubv2.ListTestTemplatesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Resiliencehubv2.ListTestTemplatesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            source: self.source
         )
     }
 }

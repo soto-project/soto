@@ -33,7 +33,11 @@ extension ACMPCA {
     }
 
     public enum ActionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case createCertificateAuthorityAssociation = "CreateCertificateAuthorityAssociation"
+        case deleteCertificateAuthorityAssociation = "DeleteCertificateAuthorityAssociation"
+        case describeCertificateAuthority = "DescribeCertificateAuthority"
         case getCertificate = "GetCertificate"
+        case getCertificateAuthorityCertificate = "GetCertificateAuthorityCertificate"
         case issueCertificate = "IssueCertificate"
         case listPermissions = "ListPermissions"
         public var description: String { return self.rawValue }
@@ -71,6 +75,8 @@ extension ACMPCA {
 
     public enum CertificateAuthorityUsageMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case generalPurpose = "GENERAL_PURPOSE"
+        /// Only the Amazon Web Services service that the CA is affiliated with can issue certificates from it, on behalf of its resources.
+        case serviceAffiliated = "SERVICE_AFFILIATED"
         case shortLivedCertificate = "SHORT_LIVED_CERTIFICATE"
         public var description: String { return self.rawValue }
     }
@@ -101,6 +107,12 @@ extension ACMPCA {
         public var description: String { return self.rawValue }
     }
 
+    public enum IssueCertificateReturnValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case arn = "ARN"
+        case certificate = "CERTIFICATE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum KeyAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ecPrime256V1 = "EC_prime256v1"
         case ecSecp384R1 = "EC_secp384r1"
@@ -122,8 +134,24 @@ extension ACMPCA {
         public var description: String { return self.rawValue }
     }
 
+    public enum MultiRegionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case primary = "PRIMARY"
+        case replica = "REPLICA"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PolicyQualifierId: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case cps = "CPS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ReplicaFailureReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case conflict = "CONFLICT"
+        case invalidTag = "INVALID_TAG"
+        case limitExceeded = "LIMIT_EXCEEDED"
+        case other = "OTHER"
+        case requestInProgress = "REQUEST_IN_PROGRESS"
+        case requestTimedOut = "REQUEST_TIMED_OUT"
         public var description: String { return self.rawValue }
     }
 
@@ -343,6 +371,111 @@ extension ACMPCA {
         }
     }
 
+    public struct Association: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services resource associated with the private CA.
+        public let associatedResourceArn: String?
+        /// The Amazon Resource Name (ARN) of the service-affiliated private CA.
+        public let certificateAuthorityArn: String?
+        /// The date and time at which the association was created.
+        public let createdAt: Date?
+
+        @inlinable
+        public init(associatedResourceArn: String? = nil, certificateAuthorityArn: String? = nil, createdAt: Date? = nil) {
+            self.associatedResourceArn = associatedResourceArn
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.createdAt = createdAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedResourceArn = "AssociatedResourceArn"
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case createdAt = "CreatedAt"
+        }
+    }
+
+    public struct BatchCreateCertificateAuthorityReplicaRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+        public let certificateAuthorityArn: String
+        /// The replicas to create, one entry for each replica Region. You can specify up to 20 entries.
+        public let replicas: [BatchCreateCertificateAuthorityReplicaRequestEntry]
+
+        @inlinable
+        public init(certificateAuthorityArn: String, replicas: [BatchCreateCertificateAuthorityReplicaRequestEntry]) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.replicas = replicas
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+            try self.replicas.forEach {
+                try $0.validate(name: "\(name).replicas[]")
+            }
+            try self.validate(self.replicas, name: "replicas", parent: name, max: 20)
+            try self.validate(self.replicas, name: "replicas", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case replicas = "Replicas"
+        }
+    }
+
+    public struct BatchCreateCertificateAuthorityReplicaRequestEntry: AWSEncodableShape {
+        /// A unique, case-sensitive string that ensures the BatchCreateCertificateAuthorityReplica request for this Region completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one.
+        public let idempotencyToken: String
+        /// The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.
+        public let replicaRegion: String
+        /// The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(idempotencyToken: String, replicaRegion: String, tags: [Tag]? = nil) {
+            self.idempotencyToken = idempotencyToken
+            self.replicaRegion = replicaRegion
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, max: 64)
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, min: 1)
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, max: 64)
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, min: 1)
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, pattern: "^([a-z]+-){2,3}\\d+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case idempotencyToken = "IdempotencyToken"
+            case replicaRegion = "ReplicaRegion"
+            case tags = "Tags"
+        }
+    }
+
+    public struct BatchCreateCertificateAuthorityReplicaResponse: AWSDecodableShape {
+        /// The replica Regions where the request failed, with the reason for each failure.
+        public let failed: [FailedReplica]?
+        /// The replicas that Amazon Web Services Private CA started to create. A new replica has the status CREATING. If you retry an entry with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.
+        public let successful: [Replica]?
+
+        @inlinable
+        public init(failed: [FailedReplica]? = nil, successful: [Replica]? = nil) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
     public struct CertificateAuthority: AWSDecodableShape {
         /// Amazon Resource Name (ARN) for your private certificate authority (CA). The format is  12345678-1234-1234-1234-123456789012 .
         public let arn: String?
@@ -356,6 +489,8 @@ extension ACMPCA {
         public let keyStorageSecurityStandard: KeyStorageSecurityStandard?
         /// Date and time at which your private CA was last updated.
         public let lastStateChangeAt: Date?
+        /// The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.
+        public let multiRegionConfiguration: MultiRegionConfiguration?
         /// Date and time after which your private CA certificate is not valid.
         public let notAfter: Date?
         /// Date and time before which your private CA certificate is not valid.
@@ -368,27 +503,31 @@ extension ACMPCA {
         public let revocationConfiguration: RevocationConfiguration?
         /// Serial number of your private CA.
         public let serial: String?
+        /// Service-affiliation details for the CA. Present only when the CA is service-affiliated.
+        public let serviceAffiliation: ServiceAffiliation?
         /// Status of your private CA.
         public let status: CertificateAuthorityStatus?
         /// Type of your private CA.
         public let type: CertificateAuthorityType?
-        /// Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days. The default value is GENERAL_PURPOSE.
+        /// Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For SERVICE_AFFILIATED, you must also specify ServiceAffiliation. You can't change the usage mode after you create the CA. The default value is GENERAL_PURPOSE.
         public let usageMode: CertificateAuthorityUsageMode?
 
         @inlinable
-        public init(arn: String? = nil, certificateAuthorityConfiguration: CertificateAuthorityConfiguration? = nil, createdAt: Date? = nil, failureReason: FailureReason? = nil, keyStorageSecurityStandard: KeyStorageSecurityStandard? = nil, lastStateChangeAt: Date? = nil, notAfter: Date? = nil, notBefore: Date? = nil, ownerAccount: String? = nil, restorableUntil: Date? = nil, revocationConfiguration: RevocationConfiguration? = nil, serial: String? = nil, status: CertificateAuthorityStatus? = nil, type: CertificateAuthorityType? = nil, usageMode: CertificateAuthorityUsageMode? = nil) {
+        public init(arn: String? = nil, certificateAuthorityConfiguration: CertificateAuthorityConfiguration? = nil, createdAt: Date? = nil, failureReason: FailureReason? = nil, keyStorageSecurityStandard: KeyStorageSecurityStandard? = nil, lastStateChangeAt: Date? = nil, multiRegionConfiguration: MultiRegionConfiguration? = nil, notAfter: Date? = nil, notBefore: Date? = nil, ownerAccount: String? = nil, restorableUntil: Date? = nil, revocationConfiguration: RevocationConfiguration? = nil, serial: String? = nil, serviceAffiliation: ServiceAffiliation? = nil, status: CertificateAuthorityStatus? = nil, type: CertificateAuthorityType? = nil, usageMode: CertificateAuthorityUsageMode? = nil) {
             self.arn = arn
             self.certificateAuthorityConfiguration = certificateAuthorityConfiguration
             self.createdAt = createdAt
             self.failureReason = failureReason
             self.keyStorageSecurityStandard = keyStorageSecurityStandard
             self.lastStateChangeAt = lastStateChangeAt
+            self.multiRegionConfiguration = multiRegionConfiguration
             self.notAfter = notAfter
             self.notBefore = notBefore
             self.ownerAccount = ownerAccount
             self.restorableUntil = restorableUntil
             self.revocationConfiguration = revocationConfiguration
             self.serial = serial
+            self.serviceAffiliation = serviceAffiliation
             self.status = status
             self.type = type
             self.usageMode = usageMode
@@ -401,12 +540,14 @@ extension ACMPCA {
             case failureReason = "FailureReason"
             case keyStorageSecurityStandard = "KeyStorageSecurityStandard"
             case lastStateChangeAt = "LastStateChangeAt"
+            case multiRegionConfiguration = "MultiRegionConfiguration"
             case notAfter = "NotAfter"
             case notBefore = "NotBefore"
             case ownerAccount = "OwnerAccount"
             case restorableUntil = "RestorableUntil"
             case revocationConfiguration = "RevocationConfiguration"
             case serial = "Serial"
+            case serviceAffiliation = "ServiceAffiliation"
             case status = "Status"
             case type = "Type"
             case usageMode = "UsageMode"
@@ -441,6 +582,50 @@ extension ACMPCA {
             case keyAlgorithm = "KeyAlgorithm"
             case signingAlgorithm = "SigningAlgorithm"
             case subject = "Subject"
+        }
+    }
+
+    public struct ConflictException: AWSErrorShape {
+        public let message: String
+        /// The identifier of the resource involved in the conflict.
+        public let resourceId: String
+
+        @inlinable
+        public init(message: String, resourceId: String) {
+            self.message = message
+            self.resourceId = resourceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case resourceId = "resourceId"
+        }
+    }
+
+    public struct CreateCertificateAuthorityAssociationRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services resource to associate with the private CA.
+        public let associatedResourceArn: String
+        /// The Amazon Resource Name (ARN) of the service-affiliated private CA to associate the resource with.
+        public let certificateAuthorityArn: String
+
+        @inlinable
+        public init(associatedResourceArn: String, certificateAuthorityArn: String) {
+            self.associatedResourceArn = associatedResourceArn
+            self.certificateAuthorityArn = certificateAuthorityArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, max: 256)
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, min: 5)
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, pattern: "^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$")
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedResourceArn = "AssociatedResourceArn"
+            case certificateAuthorityArn = "CertificateAuthorityArn"
         }
     }
 
@@ -492,6 +677,63 @@ extension ACMPCA {
         }
     }
 
+    public struct CreateCertificateAuthorityReplicaRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the primary CA to replicate. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+        public let certificateAuthorityArn: String
+        /// A unique, case-sensitive string that ensures the request completes no more than one time. If this token matches a previous request, Amazon Web Services Private CA returns the same replica instead of creating another one. If you don't specify an idempotency token, the Amazon Web Services SDK generates one for you.
+        public let idempotencyToken: String?
+        /// The Amazon Web Services Region in which to create the replica. Specify a Region other than the Region of the primary CA. If the Region is an opt-in Region, you must enable it for your account first.
+        public let replicaRegion: String
+        /// The key-value pairs to attach to the replica. You can attach up to 50 tags to a private CA. Amazon Web Services Private CA doesn't copy the tags of the primary CA to the replica.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(certificateAuthorityArn: String, idempotencyToken: String? = CreateCertificateAuthorityReplicaRequest.idempotencyToken(), replicaRegion: String, tags: [Tag]? = nil) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.idempotencyToken = idempotencyToken
+            self.replicaRegion = replicaRegion
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, max: 64)
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, min: 1)
+            try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, pattern: "^[!-~]+$")
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, max: 64)
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, min: 1)
+            try self.validate(self.replicaRegion, name: "replicaRegion", parent: name, pattern: "^([a-z]+-){2,3}\\d+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case idempotencyToken = "IdempotencyToken"
+            case replicaRegion = "ReplicaRegion"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateCertificateAuthorityReplicaResponse: AWSDecodableShape {
+        /// The replica that Amazon Web Services Private CA started to create. A new replica has the status CREATING. If you retry the request with the same idempotency token, Amazon Web Services Private CA returns the replica from the original request.
+        public let replica: Replica?
+
+        @inlinable
+        public init(replica: Replica? = nil) {
+            self.replica = replica
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case replica = "Replica"
+        }
+    }
+
     public struct CreateCertificateAuthorityRequest: AWSEncodableShape {
         /// Name and bit size of the private key algorithm, the name of the signing algorithm, and X.500 certificate subject information.
         public let certificateAuthorityConfiguration: CertificateAuthorityConfiguration
@@ -503,18 +745,21 @@ extension ACMPCA {
         public let keyStorageSecurityStandard: KeyStorageSecurityStandard?
         /// Contains information to enable support for Online Certificate Status Protocol (OCSP), certificate revocation list (CRL), both protocols, or neither. By default, both certificate validation mechanisms are disabled. The following requirements apply to revocation configurations.   A configuration disabling CRLs or OCSP must contain only the Enabled=False parameter, and will fail if other parameters such as CustomCname or ExpirationInDays are included.   In a CRL configuration, the S3BucketName parameter must conform to Amazon S3 bucket naming rules.   A configuration containing a custom Canonical Name (CNAME) parameter for CRLs or OCSP must conform to RFC2396 restrictions on the use of special characters in a CNAME.    In a CRL or OCSP configuration, the value of a CNAME parameter must not include a protocol prefix such as "http://" or "https://".    For more information, see the OcspConfiguration and CrlConfiguration types.
         public let revocationConfiguration: RevocationConfiguration?
+        /// Specifies the Amazon Web Services service that can issue certificates from the new private CA. Specify this parameter when you set UsageMode to SERVICE_AFFILIATED. You can't change the service affiliation after you create the CA.
+        public let serviceAffiliation: ServiceAffiliation?
         /// Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see Controlling Access Using IAM Tags.
         public let tags: [Tag]?
-        /// Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days. The default value is GENERAL_PURPOSE.
+        /// Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated Amazon Web Services service can issue. Short-lived certificate validity is limited to seven days. For SERVICE_AFFILIATED, you must also specify ServiceAffiliation. You can't change the usage mode after you create the CA. The default value is GENERAL_PURPOSE.
         public let usageMode: CertificateAuthorityUsageMode?
 
         @inlinable
-        public init(certificateAuthorityConfiguration: CertificateAuthorityConfiguration, certificateAuthorityType: CertificateAuthorityType, idempotencyToken: String? = nil, keyStorageSecurityStandard: KeyStorageSecurityStandard? = nil, revocationConfiguration: RevocationConfiguration? = nil, tags: [Tag]? = nil, usageMode: CertificateAuthorityUsageMode? = nil) {
+        public init(certificateAuthorityConfiguration: CertificateAuthorityConfiguration, certificateAuthorityType: CertificateAuthorityType, idempotencyToken: String? = nil, keyStorageSecurityStandard: KeyStorageSecurityStandard? = nil, revocationConfiguration: RevocationConfiguration? = nil, serviceAffiliation: ServiceAffiliation? = nil, tags: [Tag]? = nil, usageMode: CertificateAuthorityUsageMode? = nil) {
             self.certificateAuthorityConfiguration = certificateAuthorityConfiguration
             self.certificateAuthorityType = certificateAuthorityType
             self.idempotencyToken = idempotencyToken
             self.keyStorageSecurityStandard = keyStorageSecurityStandard
             self.revocationConfiguration = revocationConfiguration
+            self.serviceAffiliation = serviceAffiliation
             self.tags = tags
             self.usageMode = usageMode
         }
@@ -525,6 +770,7 @@ extension ACMPCA {
             try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, min: 1)
             try self.validate(self.idempotencyToken, name: "idempotencyToken", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]*$")
             try self.revocationConfiguration?.validate(name: "\(name).revocationConfiguration")
+            try self.serviceAffiliation?.validate(name: "\(name).serviceAffiliation")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -538,6 +784,7 @@ extension ACMPCA {
             case idempotencyToken = "IdempotencyToken"
             case keyStorageSecurityStandard = "KeyStorageSecurityStandard"
             case revocationConfiguration = "RevocationConfiguration"
+            case serviceAffiliation = "ServiceAffiliation"
             case tags = "Tags"
             case usageMode = "UsageMode"
         }
@@ -576,7 +823,7 @@ extension ACMPCA {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.actions, name: "actions", parent: name, max: 3)
+            try self.validate(self.actions, name: "actions", parent: name, max: 4)
             try self.validate(self.actions, name: "actions", parent: name, min: 1)
             try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
             try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
@@ -740,6 +987,33 @@ extension ACMPCA {
             case critical = "Critical"
             case objectIdentifier = "ObjectIdentifier"
             case value = "Value"
+        }
+    }
+
+    public struct DeleteCertificateAuthorityAssociationRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the associated Amazon Web Services resource to remove.
+        public let associatedResourceArn: String
+        /// The Amazon Resource Name (ARN) of the service-affiliated private CA whose association you want to remove.
+        public let certificateAuthorityArn: String
+
+        @inlinable
+        public init(associatedResourceArn: String, certificateAuthorityArn: String) {
+            self.associatedResourceArn = associatedResourceArn
+            self.certificateAuthorityArn = certificateAuthorityArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, max: 256)
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, min: 5)
+            try self.validate(self.associatedResourceArn, name: "associatedResourceArn", parent: name, pattern: "^arn:[a-z0-9][a-z0-9-]*:[a-z0-9-]+:[a-z0-9-]*:([0-9]{0,12}|o-[a-z0-9]{10,32}):.+$")
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedResourceArn = "AssociatedResourceArn"
+            case certificateAuthorityArn = "CertificateAuthorityArn"
         }
     }
 
@@ -1007,6 +1281,28 @@ extension ACMPCA {
         }
     }
 
+    public struct FailedReplica: AWSDecodableShape {
+        /// The reason Amazon Web Services Private CA could not create the replica. Valid values:    CONFLICT – The Region already has a replica of the CA. You don't need to retry this Region.    INVALID_TAG – A tag for the replica is not valid. Fix the tag, and then retry the Region.    LIMIT_EXCEEDED – The Region is at its quota for CAs. Delete a CA in the Region or request a quota increase, and then retry the Region.    OTHER – The request failed for another reason. For details, see Message.    REQUEST_IN_PROGRESS – An earlier request with the same idempotency token hasn't finished. Retry the Region later.    REQUEST_TIMED_OUT – The request for the Region didn't finish in time. Retry the Region.
+        public let failureReason: ReplicaFailureReason
+        /// A description of the failure.
+        public let message: String
+        /// The replica Region where the request failed.
+        public let region: String
+
+        @inlinable
+        public init(failureReason: ReplicaFailureReason, message: String, region: String) {
+            self.failureReason = failureReason
+            self.message = message
+            self.region = region
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureReason = "FailureReason"
+            case message = "Message"
+            case region = "Region"
+        }
+    }
+
     public struct GeneralName: AWSEncodableShape & AWSDecodableShape {
         public let directoryName: ASN1Subject?
         /// Represents GeneralName as a DNS name.
@@ -1251,6 +1547,8 @@ extension ACMPCA {
         public let csr: AWSBase64Data
         /// Alphanumeric string that can be used to distinguish between calls to the IssueCertificate action. Idempotency tokens for IssueCertificate time out after five minutes. Therefore, if you call IssueCertificate multiple times with the same idempotency token within five minutes, Amazon Web Services Private CA recognizes that you are requesting only one certificate and will issue only one. If you change the idempotency token for each call, Amazon Web Services Private CA recognizes that you are requesting multiple certificates.
         public let idempotencyToken: String?
+        /// Specifies what the response contains. With ARN, the default, the response contains only the ARN of the issued certificate. With CERTIFICATE, the response also contains the issued certificate and its certificate chain. To use CERTIFICATE, you must have the acm-pca:GetCertificate permission on the private CA.
+        public let returnValues: IssueCertificateReturnValue?
         /// The name of the algorithm that will be used to sign the certificate to be issued.  This parameter should not be confused with the SigningAlgorithm parameter used to sign a CSR in the CreateCertificateAuthority action.  The specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.
         public let signingAlgorithm: SigningAlgorithm
         /// Specifies a custom configuration template to use when issuing a certificate. If this parameter is not provided, Amazon Web Services Private CA defaults to the EndEntityCertificate/V1 template. For CA certificates, you should choose the shortest path length that meets your needs. The path length is indicated by the PathLenN portion of the ARN, where N is the CA depth. Note: The CA depth configured on a subordinate CA certificate must not exceed the limit set by its parents in the CA hierarchy. For a list of TemplateArn values supported by Amazon Web Services Private CA, see Understanding Certificate Templates.
@@ -1261,11 +1559,12 @@ extension ACMPCA {
         public let validityNotBefore: Validity?
 
         @inlinable
-        public init(apiPassthrough: ApiPassthrough? = nil, certificateAuthorityArn: String, csr: AWSBase64Data, idempotencyToken: String? = nil, signingAlgorithm: SigningAlgorithm, templateArn: String? = nil, validity: Validity, validityNotBefore: Validity? = nil) {
+        public init(apiPassthrough: ApiPassthrough? = nil, certificateAuthorityArn: String, csr: AWSBase64Data, idempotencyToken: String? = nil, returnValues: IssueCertificateReturnValue? = nil, signingAlgorithm: SigningAlgorithm, templateArn: String? = nil, validity: Validity, validityNotBefore: Validity? = nil) {
             self.apiPassthrough = apiPassthrough
             self.certificateAuthorityArn = certificateAuthorityArn
             self.csr = csr
             self.idempotencyToken = idempotencyToken
+            self.returnValues = returnValues
             self.signingAlgorithm = signingAlgorithm
             self.templateArn = templateArn
             self.validity = validity
@@ -1294,6 +1593,7 @@ extension ACMPCA {
             case certificateAuthorityArn = "CertificateAuthorityArn"
             case csr = "Csr"
             case idempotencyToken = "IdempotencyToken"
+            case returnValues = "ReturnValues"
             case signingAlgorithm = "SigningAlgorithm"
             case templateArn = "TemplateArn"
             case validity = "Validity"
@@ -1302,16 +1602,24 @@ extension ACMPCA {
     }
 
     public struct IssueCertificateResponse: AWSDecodableShape {
+        /// The base64 PEM-encoded issued certificate. This field is present only when the ReturnValues parameter is CERTIFICATE.
+        public let certificate: String?
         /// The Amazon Resource Name (ARN) of the issued certificate and the certificate serial number. This is of the form:  arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012/certificate/286535153982981100925020015808220737245
         public let certificateArn: String?
+        /// The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the ReturnValues parameter is CERTIFICATE.
+        public let certificateChain: String?
 
         @inlinable
-        public init(certificateArn: String? = nil) {
+        public init(certificate: String? = nil, certificateArn: String? = nil, certificateChain: String? = nil) {
+            self.certificate = certificate
             self.certificateArn = certificateArn
+            self.certificateChain = certificateChain
         }
 
         private enum CodingKeys: String, CodingKey {
+            case certificate = "Certificate"
             case certificateArn = "CertificateArn"
+            case certificateChain = "CertificateChain"
         }
     }
 
@@ -1405,6 +1713,110 @@ extension ACMPCA {
         private enum CodingKeys: String, CodingKey {
             case certificateAuthorities = "CertificateAuthorities"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCertificateAuthorityAssociationsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the service-affiliated private CA whose associations you want to list.
+        public let certificateAuthorityArn: String
+        /// Use this parameter when paginating results to specify the maximum number of associations to return in the response on each page. If additional associations exist beyond the number you specify, the NextToken element is sent in the response. Use this NextToken value in a subsequent request to retrieve additional associations.
+        public let maxResults: Int?
+        /// Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.
+        public let nextToken: String?
+
+        @inlinable
+        public init(certificateAuthorityArn: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 43739)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCertificateAuthorityAssociationsResponse: AWSDecodableShape {
+        /// Summary information about each Amazon Web Services resource associated with the private CA.
+        public let associations: [Association]?
+        /// When the list is truncated, this value is present and should be used for the NextToken parameter in a subsequent pagination request.
+        public let nextToken: String?
+        /// Service-affiliation details for the CA whose associations are listed. Present only when the CA is service-affiliated.
+        public let serviceAffiliation: ServiceAffiliation?
+
+        @inlinable
+        public init(associations: [Association]? = nil, nextToken: String? = nil, serviceAffiliation: ServiceAffiliation? = nil) {
+            self.associations = associations
+            self.nextToken = nextToken
+            self.serviceAffiliation = serviceAffiliation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associations = "Associations"
+            case nextToken = "NextToken"
+            case serviceAffiliation = "ServiceAffiliation"
+        }
+    }
+
+    public struct ListCertificateAuthorityReplicasRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the primary CA whose replicas you want to list. This must be of the form:  arn:aws:acm-pca:region:account:certificate-authority/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+        public let certificateAuthorityArn: String
+        /// The maximum number of replicas to return on each page. If more replicas exist, the response includes a NextToken value that you can use in a subsequent request to retrieve them.
+        public let maxResults: Int?
+        /// Use this parameter when paginating results in a subsequent request after you receive a response with truncated results. Set it to the value of the NextToken parameter from the response you just received.
+        public let nextToken: String?
+
+        @inlinable
+        public init(certificateAuthorityArn: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.certificateAuthorityArn = certificateAuthorityArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, max: 200)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, min: 5)
+            try self.validate(self.certificateAuthorityArn, name: "certificateAuthorityArn", parent: name, pattern: "^arn:[\\w+=/,.@-]+:acm-pca:[\\w+=/,.@-]*:[0-9]*:[\\w+=,.@-]+(/[\\w+=,.@-]+)*$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 43739)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateAuthorityArn = "CertificateAuthorityArn"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCertificateAuthorityReplicasResponse: AWSDecodableShape {
+        /// When the list is truncated, the response includes this value. To retrieve the next page, pass it as the NextToken parameter in a subsequent request.
+        public let nextToken: String?
+        /// Summary information about each replica of the primary CA.
+        public let replicas: [Replica]?
+
+        @inlinable
+        public init(nextToken: String? = nil, replicas: [Replica]? = nil) {
+            self.nextToken = nextToken
+            self.replicas = replicas
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case replicas = "Replicas"
         }
     }
 
@@ -1505,6 +1917,20 @@ extension ACMPCA {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case tags = "Tags"
+        }
+    }
+
+    public struct MultiRegionConfiguration: AWSDecodableShape {
+        /// Whether the private CA is the primary (PRIMARY) or a replica (REPLICA) of a multi-Region CA.
+        public let multiRegionType: MultiRegionType?
+
+        @inlinable
+        public init(multiRegionType: MultiRegionType? = nil) {
+            self.multiRegionType = multiRegionType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case multiRegionType = "MultiRegionType"
         }
     }
 
@@ -1684,6 +2110,32 @@ extension ACMPCA {
         }
     }
 
+    public struct Replica: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the replica.
+        public let arn: String?
+        /// The reason Amazon Web Services Private CA could not create the replica.
+        public let failureReason: FailureReason?
+        /// The Amazon Web Services Region of the replica.
+        public let region: String?
+        /// The status of the replica. Valid values:    CREATING – Amazon Web Services Private CA is creating the replica.    ACTIVE – The replica is active.    DISABLED – The replica is disabled.    FAILED – Amazon Web Services Private CA could not create the replica. For the cause, see FailureReason.
+        public let status: CertificateAuthorityStatus?
+
+        @inlinable
+        public init(arn: String? = nil, failureReason: FailureReason? = nil, region: String? = nil, status: CertificateAuthorityStatus? = nil) {
+            self.arn = arn
+            self.failureReason = failureReason
+            self.region = region
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case failureReason = "FailureReason"
+            case region = "Region"
+            case status = "Status"
+        }
+    }
+
     public struct RestoreCertificateAuthorityRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that was returned when you called the CreateCertificateAuthority action. This must be of the form:   arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012
         public let certificateAuthorityArn: String
@@ -1753,6 +2205,26 @@ extension ACMPCA {
             case certificateAuthorityArn = "CertificateAuthorityArn"
             case certificateSerial = "CertificateSerial"
             case revocationReason = "RevocationReason"
+        }
+    }
+
+    public struct ServiceAffiliation: AWSEncodableShape & AWSDecodableShape {
+        /// A code identifying the Amazon Web Services service that the private CA is affiliated with.
+        public let serviceAffiliationCode: String
+
+        @inlinable
+        public init(serviceAffiliationCode: String) {
+            self.serviceAffiliationCode = serviceAffiliationCode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.serviceAffiliationCode, name: "serviceAffiliationCode", parent: name, max: 128)
+            try self.validate(self.serviceAffiliationCode, name: "serviceAffiliationCode", parent: name, min: 1)
+            try self.validate(self.serviceAffiliationCode, name: "serviceAffiliationCode", parent: name, pattern: "^[A-Z][A-Z0-9_]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case serviceAffiliationCode = "ServiceAffiliationCode"
         }
     }
 
@@ -1899,6 +2371,7 @@ public struct ACMPCAErrorType: AWSErrorType {
     enum Code: String {
         case certificateMismatchException = "CertificateMismatchException"
         case concurrentModificationException = "ConcurrentModificationException"
+        case conflictException = "ConflictException"
         case invalidArgsException = "InvalidArgsException"
         case invalidArnException = "InvalidArnException"
         case invalidNextTokenException = "InvalidNextTokenException"
@@ -1914,6 +2387,7 @@ public struct ACMPCAErrorType: AWSErrorType {
         case requestAlreadyProcessedException = "RequestAlreadyProcessedException"
         case requestFailedException = "RequestFailedException"
         case requestInProgressException = "RequestInProgressException"
+        case resourceInUseException = "ResourceInUseException"
         case resourceNotFoundException = "ResourceNotFoundException"
         case tooManyTagsException = "TooManyTagsException"
     }
@@ -1940,6 +2414,8 @@ public struct ACMPCAErrorType: AWSErrorType {
     public static var certificateMismatchException: Self { .init(.certificateMismatchException) }
     /// A previous update to your private CA is still ongoing.
     public static var concurrentModificationException: Self { .init(.concurrentModificationException) }
+    /// The request was rejected because it conflicts with the current state of the specified resource.
+    public static var conflictException: Self { .init(.conflictException) }
     /// One or more of the specified arguments was not valid.
     public static var invalidArgsException: Self { .init(.invalidArgsException) }
     /// The requested Amazon Resource Name (ARN) does not refer to an existing resource.
@@ -1970,10 +2446,18 @@ public struct ACMPCAErrorType: AWSErrorType {
     public static var requestFailedException: Self { .init(.requestFailedException) }
     /// Your request is already in progress.
     public static var requestInProgressException: Self { .init(.requestInProgressException) }
+    /// The requested resource can not be deleted or modified because it is currently in use.
+    public static var resourceInUseException: Self { .init(.resourceInUseException) }
     /// A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     /// You can associate up to 50 tags with a private CA. Exception information is contained in the exception message field.
     public static var tooManyTagsException: Self { .init(.tooManyTagsException) }
+}
+
+extension ACMPCAErrorType: AWSServiceErrorType {
+    public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ConflictException": ACMPCA.ConflictException.self
+    ]
 }
 
 extension ACMPCAErrorType: Equatable {

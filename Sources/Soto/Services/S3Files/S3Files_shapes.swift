@@ -44,7 +44,14 @@ extension S3Files {
         case deleted = "deleted"
         case deleting = "deleting"
         case error = "error"
+        case misconfigured = "misconfigured"
         case updating = "updating"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsNetwork = "AWS_NETWORK"
+        case externalNetwork = "EXTERNAL_NETWORK"
         public var description: String { return self.rawValue }
     }
 
@@ -245,7 +252,7 @@ extension S3Files {
         public let prefix: String?
         /// The ARN of the IAM role used for S3 access.
         public let roleArn: String?
-        /// The lifecycle state of the file system. Valid values are: AVAILABLE (the file system is available for use), CREATING (the file system is being created), DELETING (the file system is being deleted), DELETED (the file system has been deleted), ERROR (the file system is in an error state), or UPDATING (the file system is being updated).
+        /// The lifecycle state of the file system. Valid values are: AVAILABLE (the file system is available for use), CREATING (the file system is being created), DELETING (the file system is being deleted), DELETED (the file system has been deleted), ERROR (the file system is in an error state), MISCONFIGURED (the file system has a misconfiguration), or UPDATING (the file system is being updated).
         public let status: LifeCycleState?
         /// Additional information about the file system status. This field provides more details when the status is ERROR, or during state transitions.
         public let statusMessage: String?
@@ -283,6 +290,62 @@ extension S3Files {
             case status = "status"
             case statusMessage = "statusMessage"
             case tags = "tags"
+        }
+    }
+
+    public struct CreateMountSessionRequest: AWSEncodableShape {
+        /// The ID of the S3 File System for which to create the mount session.
+        public let fileSystemId: String
+        /// Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (AWS_NETWORK). External network (EXTERNAL_NETWORK) connections are not supported.
+        public let networkOrigin: NetworkOrigin?
+        /// The ID of the Availability Zone (for example, use1-az1) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if an endpoint in the preferred Availability Zone isn't available, endpoints in another Availability Zone are returned instead of failing the request. If you don't specify a value, endpoints are returned without an Availability Zone preference.
+        public let preferredAvailabilityZoneId: String?
+
+        @inlinable
+        public init(fileSystemId: String, networkOrigin: NetworkOrigin? = nil, preferredAvailabilityZoneId: String? = nil) {
+            self.fileSystemId = fileSystemId
+            self.networkOrigin = networkOrigin
+            self.preferredAvailabilityZoneId = preferredAvailabilityZoneId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.fileSystemId, key: "fileSystemId")
+            try container.encodeIfPresent(self.networkOrigin, forKey: .networkOrigin)
+            try container.encodeIfPresent(self.preferredAvailabilityZoneId, forKey: .preferredAvailabilityZoneId)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, max: 128)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, pattern: "^(arn:aws[-a-z]*:s3files:[0-9a-z-:]+:file-system/fs-[0-9a-f]{17,40}|fs-[0-9a-f]{17,40})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkOrigin = "networkOrigin"
+            case preferredAvailabilityZoneId = "preferredAvailabilityZoneId"
+        }
+    }
+
+    public struct CreateMountSessionResponse: AWSDecodableShape {
+        /// The endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token.
+        public let endpoints: [MountSessionEndpoint]?
+        /// The ID of the S3 File System that the mount session applies to.
+        public let fileSystemId: String?
+        /// The ID of the preferred Availability Zone that was specified in the request, if any. The Availability Zone of an individual endpoint can differ from this value.
+        public let preferredAvailabilityZoneId: String?
+
+        @inlinable
+        public init(endpoints: [MountSessionEndpoint]? = nil, fileSystemId: String? = nil, preferredAvailabilityZoneId: String? = nil) {
+            self.endpoints = endpoints
+            self.fileSystemId = fileSystemId
+            self.preferredAvailabilityZoneId = preferredAvailabilityZoneId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoints = "endpoints"
+            case fileSystemId = "fileSystemId"
+            case preferredAvailabilityZoneId = "preferredAvailabilityZoneId"
         }
     }
 
@@ -1248,6 +1311,40 @@ extension S3Files {
         }
     }
 
+    public struct MountSessionEndpoint: AWSDecodableShape {
+        /// The ID of the Availability Zone in which the endpoint is located.
+        public let availabilityZoneId: String?
+        /// The IPv4 address to connect to for this endpoint.
+        public let ipv4Address: String?
+        /// The IPv6 address to connect to for this endpoint.
+        public let ipv6Address: String?
+        /// The time at which this endpoint was issued.
+        public let issuedAt: Date?
+        /// An opaque token that the client presents when it connects to this endpoint to mount the file system. Treat the mount token as a credential and keep it secret.
+        public let mountToken: String?
+        /// The port to connect to for this endpoint.
+        public let port: Int?
+
+        @inlinable
+        public init(availabilityZoneId: String? = nil, ipv4Address: String? = nil, ipv6Address: String? = nil, issuedAt: Date? = nil, mountToken: String? = nil, port: Int? = nil) {
+            self.availabilityZoneId = availabilityZoneId
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.issuedAt = issuedAt
+            self.mountToken = mountToken
+            self.port = port
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneId = "availabilityZoneId"
+            case ipv4Address = "ipv4Address"
+            case ipv6Address = "ipv6Address"
+            case issuedAt = "issuedAt"
+            case mountToken = "mountToken"
+            case port = "port"
+        }
+    }
+
     public struct PosixUser: AWSEncodableShape & AWSDecodableShape {
         /// The POSIX group ID.
         public let gid: Int64
@@ -1270,6 +1367,7 @@ extension S3Files {
                 try validate($0, name: "secondaryGids[]", parent: name, max: 4294967295)
                 try validate($0, name: "secondaryGids[]", parent: name, min: 0)
             }
+            try self.validate(self.secondaryGids, name: "secondaryGids", parent: name, max: 16)
             try self.validate(self.uid, name: "uid", parent: name, max: 4294967295)
             try self.validate(self.uid, name: "uid", parent: name, min: 0)
         }

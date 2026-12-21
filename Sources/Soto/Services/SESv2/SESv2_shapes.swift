@@ -25,6 +25,12 @@ import Foundation
 extension SESv2 {
     // MARK: Enums
 
+    public enum AccountSharedPoolDeliveryMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case global = "GLOBAL"
+        case regional = "REGIONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AttachmentContentDisposition: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case attachment = "ATTACHMENT"
         case inline = "INLINE"
@@ -69,6 +75,67 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum ConfigurationSetFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case configurationSetNameContains = "CONFIGURATION_SET_NAME_CONTAINS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeBooleanOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case isFalse = "IS_FALSE"
+        case isTrue = "IS_TRUE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeDateOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case after = "AFTER"
+        case before = "BEFORE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeExistenceOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case exists = "EXISTS"
+        case notExists = "NOT_EXISTS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeLogicalOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case and = "AND"
+        case or = "OR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeNumberOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case equals = "EQUALS"
+        case greaterThan = "GREATER_THAN"
+        case greaterThanOrEqual = "GREATER_THAN_OR_EQUAL"
+        case lessThan = "LESS_THAN"
+        case lessThanOrEqual = "LESS_THAN_OR_EQUAL"
+        case notEquals = "NOT_EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeStringOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case contains = "CONTAINS"
+        case equals = "EQUALS"
+        case notContains = "NOT_CONTAINS"
+        case notEquals = "NOT_EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case boolean = "BOOLEAN"
+        case date = "DATE"
+        case number = "NUMBER"
+        case string = "STRING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactAttributesSchemaStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ContactLanguage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case en = "EN"
         case ja = "JA"
@@ -84,6 +151,12 @@ extension SESv2 {
     public enum DataFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case csv = "CSV"
         case json = "JSON"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DefaultContactSubscriptionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case inherit = "INHERIT"
+        case optOut = "OPT_OUT"
         public var description: String { return self.rawValue }
     }
 
@@ -167,9 +240,30 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum DnsSetupRecordsOutcome: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case included = "INCLUDED"
+        case skipped = "SKIPPED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DnsSetupSkipReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case conflict = "CONFLICT"
+        case existingRecord = "EXISTING_RECORD"
+        case externalKey = "EXTERNAL_KEY"
+        case notConfigured = "NOT_CONFIGURED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EmailAddressInsightsConfidenceVerdict: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case high = "HIGH"
         case low = "LOW"
+        case medium = "MEDIUM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EmailAddressValidationConfidenceVerdictThreshold: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case high = "HIGH"
+        case managed = "MANAGED"
         case medium = "MEDIUM"
         public var description: String { return self.rawValue }
     }
@@ -206,6 +300,31 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum HealthStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case healthy = "HEALTHY"
+        case info = "INFO"
+        case insufficientData = "INSUFFICIENT_DATA"
+        case warning = "WARNING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HealthStatusReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notApplicable = "NOT_APPLICABLE"
+        case pending = "PENDING"
+        case probation = "PROBATION"
+        case shutdown = "SHUTDOWN"
+        case stale = "STALE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum HealthVitalName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case delivery = "DELIVERY"
+        case engagement = "ENGAGEMENT"
+        case readiness = "READINESS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum HttpsPolicy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case optional = "OPTIONAL"
         case require = "REQUIRE"
@@ -219,6 +338,13 @@ extension SESv2 {
         case failed = "FAILED"
         case inactive = "INACTIVE"
         case provisioning = "PROVISIONING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IdentityFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case identityNameContains = "IDENTITY_NAME_CONTAINS"
+        case identityType = "IDENTITY_TYPE"
+        case verificationStatus = "VERIFICATION_STATUS"
         public var description: String { return self.rawValue }
     }
 
@@ -249,11 +375,18 @@ extension SESv2 {
         case resourceArn = "RESOURCE_ARN"
         case status = "STATUS"
         case type = "TYPE"
+        case vital = "VITAL"
         public var description: String { return self.rawValue }
     }
 
     public enum ListTenantResourcesFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case resourceType = "RESOURCE_TYPE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ListTenantsFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case sendingStatus = "SENDING_STATUS"
+        case tenantNameContains = "TENANT_NAME_CONTAINS"
         public var description: String { return self.rawValue }
     }
 
@@ -318,15 +451,63 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum RecommendationActionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case auto = "AUTO"
+        case manual = "MANUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RecommendationActionReversibility: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case notReversible = "NOT_REVERSIBLE"
+        case reversible = "REVERSIBLE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RecommendationActionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case pending = "PENDING"
+        case success = "SUCCESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RecommendationActionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customerManaged = "CUSTOMER_MANAGED"
+        case sesManaged = "SES_MANAGED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RecommendationDecision: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accepted = "ACCEPTED"
+        case rejected = "REJECTED"
+        case reverted = "REVERTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum RecommendationEventType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case action = "ACTION"
+        case evidence = "EVIDENCE"
+        case outcome = "OUTCOME"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RecommendationImpact: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case critical = "CRITICAL"
         case high = "HIGH"
         case low = "LOW"
+        case medium = "MEDIUM"
+        case none = "NONE"
         public var description: String { return self.rawValue }
     }
 
     public enum RecommendationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accepted = "ACCEPTED"
         case fixed = "FIXED"
+        case monitoring = "MONITORING"
         case open = "OPEN"
+        case pendingReview = "PENDING_REVIEW"
+        case rejected = "REJECTED"
+        case reverted = "REVERTED"
         public var description: String { return self.rawValue }
     }
 
@@ -383,8 +564,21 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum SharedPoolDeliveryMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case global = "GLOBAL"
+        case regional = "REGIONAL"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SignatureFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case detached = "DETACHED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ascending = "ASCENDING"
+        case descending = "DESCENDING"
         public var description: String { return self.rawValue }
     }
 
@@ -463,6 +657,99 @@ extension SESv2 {
         public var description: String { return self.rawValue }
     }
 
+    public enum ContactAttributeExpression: AWSEncodableShape, Sendable {
+        /// An expression on an attribute of type BOOLEAN.
+        case booleanExpression(ContactAttributeBooleanExpression)
+        /// An expression on an attribute of type DATE.
+        case dateExpression(ContactAttributeDateExpression)
+        /// An expression that tests whether a contact has an attribute, for an attribute of any type.
+        case existenceExpression(ContactAttributeExistenceExpression)
+        /// An expression on an attribute of type NUMBER.
+        case numberExpression(ContactAttributeNumberExpression)
+        /// An expression on an attribute of type STRING.
+        case stringExpression(ContactAttributeStringExpression)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .booleanExpression(let value):
+                try container.encode(value, forKey: .booleanExpression)
+            case .dateExpression(let value):
+                try container.encode(value, forKey: .dateExpression)
+            case .existenceExpression(let value):
+                try container.encode(value, forKey: .existenceExpression)
+            case .numberExpression(let value):
+                try container.encode(value, forKey: .numberExpression)
+            case .stringExpression(let value):
+                try container.encode(value, forKey: .stringExpression)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .booleanExpression(let value):
+                try value.validate(name: "\(name).booleanExpression")
+            case .dateExpression(let value):
+                try value.validate(name: "\(name).dateExpression")
+            case .existenceExpression(let value):
+                try value.validate(name: "\(name).existenceExpression")
+            case .numberExpression(let value):
+                try value.validate(name: "\(name).numberExpression")
+            case .stringExpression(let value):
+                try value.validate(name: "\(name).stringExpression")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case booleanExpression = "BooleanExpression"
+            case dateExpression = "DateExpression"
+            case existenceExpression = "ExistenceExpression"
+            case numberExpression = "NumberExpression"
+            case stringExpression = "StringExpression"
+        }
+    }
+
+    public enum ContactListOptions: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The contact list, and optionally the topic, to apply to emails that you send using the configuration set.
+        case listManagementOptions(ConfigurationSetListManagementOptions)
+        /// Specifies that Amazon SES applies no contact list or topic to emails that you send using the configuration set.
+        case noContactListOptions(NoContactListOptions)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .listManagementOptions:
+                let value = try container.decode(ConfigurationSetListManagementOptions.self, forKey: .listManagementOptions)
+                self = .listManagementOptions(value)
+            case .noContactListOptions:
+                let value = try container.decode(NoContactListOptions.self, forKey: .noContactListOptions)
+                self = .noContactListOptions(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .listManagementOptions(let value):
+                try container.encode(value, forKey: .listManagementOptions)
+            case .noContactListOptions(let value):
+                try container.encode(value, forKey: .noContactListOptions)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case listManagementOptions = "ListManagementOptions"
+            case noContactListOptions = "NoContactListOptions"
+        }
+    }
+
     public enum SigningScheme: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Use the default signing behavior. When you select this option, Amazon SES API v2 doesn't add an S/MIME signature to messages sent with the configuration set.
         case defaultScheme(DefaultSigningScheme)
@@ -509,7 +796,7 @@ extension SESv2 {
     public struct AccountDetails: AWSDecodableShape {
         /// Additional email addresses where updates are sent about your account review process.
         public let additionalContactEmailAddresses: [String]?
-        /// The language you would prefer for the case. The contact language can be one of ENGLISH or JAPANESE.
+        /// The language you would prefer for the case. The contact language can be one of EN or JA.
         public let contactLanguage: ContactLanguage?
         /// The type of email your account is sending. The mail type can be one of the following:    MARKETING – Most of your sending traffic is to keep your customers informed of your latest offering.    TRANSACTIONAL – Most of your sending traffic is to communicate during a transaction with a customer.
         public let mailType: MailType?
@@ -808,7 +1095,7 @@ extension SESv2 {
         public let replacementEmailContent: ReplacementEmailContent?
         /// The list of message headers associated with the BulkEmailEntry data type.   Headers Not Present in BulkEmailEntry: If a header is specified in  Template but not in BulkEmailEntry, the header from Template will be added to the outgoing email.   Headers Present in BulkEmailEntry: If a header is specified in BulkEmailEntry, it takes precedence over any header of the same name specified in  Template :   If the header is also defined within Template, the value from BulkEmailEntry will replace the header's value in the email.   If the header is not defined within Template, it will simply be added to the email as specified in BulkEmailEntry.
         public let replacementHeaders: [MessageHeader]?
-        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkTemplatedEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
         public let replacementTags: [MessageTag]?
 
         @inlinable
@@ -836,11 +1123,11 @@ extension SESv2 {
     }
 
     public struct BulkEmailEntryResult: AWSDecodableShape {
-        /// A description of an error that prevented a message being sent using the SendBulkTemplatedEmail operation.
+        /// A description of an error that prevented a message being sent using the SendBulkEmail operation.
         public let error: String?
-        /// The unique message identifier returned from the SendBulkTemplatedEmail operation.
+        /// The unique message identifier returned from the SendBulkEmail operation.
         public let messageId: String?
-        /// The status of a message sent using the SendBulkTemplatedEmail operation. Possible values for this parameter include:   SUCCESS: Amazon SES accepted the message, and will attempt to deliver it to the recipients.   MESSAGE_REJECTED: The message was rejected because it contained a virus.   MAIL_FROM_DOMAIN_NOT_VERIFIED: The sender's email address or domain was not verified.   CONFIGURATION_SET_DOES_NOT_EXIST: The configuration set you specified does not exist.   TEMPLATE_DOES_NOT_EXIST: The template you specified does not exist.   ACCOUNT_SUSPENDED: Your account has been shut down because of issues related to your email sending practices.   ACCOUNT_THROTTLED: The number of emails you can send has been reduced because your account has exceeded its allocated sending limit.   ACCOUNT_DAILY_QUOTA_EXCEEDED: You have reached or exceeded the maximum number of emails you can send from your account in a 24-hour period.   INVALID_SENDING_POOL_NAME: The configuration set you specified refers to an IP pool that does not exist.   ACCOUNT_SENDING_PAUSED: Email sending for the Amazon SES account was disabled using the UpdateAccountSendingEnabled operation.   CONFIGURATION_SET_SENDING_PAUSED: Email sending for this configuration set was disabled using the UpdateConfigurationSetSendingEnabled operation.   INVALID_PARAMETER_VALUE: One or more of the parameters you specified when calling this operation was invalid. See the error message for additional information.   TRANSIENT_FAILURE: Amazon SES was unable to process your request because of a temporary issue.   FAILED: Amazon SES was unable to process your request. See the error message for additional information.
+        /// The status of a message sent using the SendBulkEmail operation. Possible values for this parameter include:    SUCCESS – Amazon SES accepted the message, and will attempt to deliver it to the recipients.    MESSAGE_REJECTED – The message was rejected because it contained a virus.    MAIL_FROM_DOMAIN_NOT_VERIFIED – The sender's email address or domain was not verified.    CONFIGURATION_SET_NOT_FOUND – The configuration set you specified does not exist.    TEMPLATE_NOT_FOUND – The template you specified does not exist.    ACCOUNT_SUSPENDED – Your account has been shut down because of issues related to your email sending practices.    ACCOUNT_THROTTLED – The number of emails you can send has been reduced because your account has exceeded its allocated sending limit.    ACCOUNT_DAILY_QUOTA_EXCEEDED – You have reached or exceeded the maximum number of emails you can send from your account in a 24-hour period.    INVALID_SENDING_POOL_NAME – The configuration set you specified refers to an IP pool that does not exist.    ACCOUNT_SENDING_PAUSED – Email sending for the Amazon SES account was disabled using the PutAccountSendingAttributes operation.    CONFIGURATION_SET_SENDING_PAUSED – Email sending for this configuration set was disabled using the PutConfigurationSetSendingOptions operation.    INVALID_PARAMETER – One or more of the parameters you specified when calling this operation was invalid. See the error message for additional information.    TRANSIENT_FAILURE – Amazon SES was unable to process your request because of a temporary issue.    FAILED – Amazon SES was unable to process your request. See the error message for additional information.
         public let status: BulkEmailStatus?
 
         @inlinable
@@ -902,7 +1189,7 @@ extension SESv2 {
         public let defaultDimensionValue: String
         /// The name of an Amazon CloudWatch dimension associated with an email sending metric. The name has to meet the following criteria:   It can only contain ASCII letters (a–z, A–Z), numbers (0–9), underscores (_), or dashes (-).   It can contain no more than 255 characters.
         public let dimensionName: String
-        /// The location where the Amazon SES API v2 finds the value of a dimension to publish to Amazon CloudWatch. To use the message tags that you specify using an X-SES-MESSAGE-TAGS header or a parameter to the SendEmail or SendRawEmail API, choose messageTag. To use your own email headers, choose emailHeader. To use link tags, choose linkTags.
+        /// The location where the Amazon SES API v2 finds the value of a dimension to publish to Amazon CloudWatch. To use the message tags that you specify using an X-SES-MESSAGE-TAGS header or a parameter to the SendEmail or SendBulkEmail operation, choose MESSAGE_TAG. To use your own email headers, choose EMAIL_HEADER. To use link tags, choose LINK_TAG.
         public let dimensionValueSource: DimensionValueSource
 
         @inlinable
@@ -951,20 +1238,47 @@ extension SESv2 {
         }
     }
 
+    public struct ConfigurationSetListManagementOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the contact list.
+        public let contactListName: String
+        /// The name of the topic.
+        public let topicName: String?
+
+        @inlinable
+        public init(contactListName: String, topicName: String? = nil) {
+            self.contactListName = contactListName
+            self.topicName = topicName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contactListName = "ContactListName"
+            case topicName = "TopicName"
+        }
+    }
+
     public struct Contact: AWSDecodableShape {
+        /// The attribute data attached to the contact. In a ListContacts response, this value contains only the attributes that the request names in AttributesToGet. Without AttributesToGet, ListContacts doesn't return attribute data, even if the request contains an AttributeFilter.
+        public let attributesData: String?
+        /// The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set DefaultSubscriptionStatus to INHERIT. ListContacts can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call GetContact.
+        public let contactExpiryTime: Date?
+        /// The default subscription status of the contact. ListContacts can omit this value. A missing value means that the value isn't known. It doesn't mean INHERIT.
+        public let defaultSubscriptionStatus: DefaultContactSubscriptionStatus?
         /// The contact's email address.
         public let emailAddress: String?
         /// A timestamp noting the last time the contact's information was updated.
         public let lastUpdatedTimestamp: Date?
-        /// The default topic preferences applied to the contact.
+        /// The default topic preferences applied to the contact. This list doesn't include topics whose SubscriptionManagement is DISABLED.
         public let topicDefaultPreferences: [TopicPreference]?
-        /// The contact's preference for being opted-in to or opted-out of a topic.
+        /// The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose SubscriptionManagement is DISABLED.
         public let topicPreferences: [TopicPreference]?
         /// A boolean value status noting if the contact is unsubscribed from all contact list topics.
         public let unsubscribeAll: Bool?
 
         @inlinable
-        public init(emailAddress: String? = nil, lastUpdatedTimestamp: Date? = nil, topicDefaultPreferences: [TopicPreference]? = nil, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
+        public init(attributesData: String? = nil, contactExpiryTime: Date? = nil, defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil, emailAddress: String? = nil, lastUpdatedTimestamp: Date? = nil, topicDefaultPreferences: [TopicPreference]? = nil, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
+            self.attributesData = attributesData
+            self.contactExpiryTime = contactExpiryTime
+            self.defaultSubscriptionStatus = defaultSubscriptionStatus
             self.emailAddress = emailAddress
             self.lastUpdatedTimestamp = lastUpdatedTimestamp
             self.topicDefaultPreferences = topicDefaultPreferences
@@ -973,11 +1287,228 @@ extension SESv2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case attributesData = "AttributesData"
+            case contactExpiryTime = "ContactExpiryTime"
+            case defaultSubscriptionStatus = "DefaultSubscriptionStatus"
             case emailAddress = "EmailAddress"
             case lastUpdatedTimestamp = "LastUpdatedTimestamp"
             case topicDefaultPreferences = "TopicDefaultPreferences"
             case topicPreferences = "TopicPreferences"
             case unsubscribeAll = "UnsubscribeAll"
+        }
+    }
+
+    public struct ContactAttributeBooleanExpression: AWSEncodableShape {
+        /// The name of the attribute.
+        public let attributeName: String
+        /// The operator to apply. IS_TRUE matches contacts whose attribute is true. IS_FALSE matches contacts that have the attribute and whose attribute is false.
+        public let `operator`: ContactAttributeBooleanOperator
+
+        @inlinable
+        public init(attributeName: String, operator: ContactAttributeBooleanOperator) {
+            self.attributeName = attributeName
+            self.`operator` = `operator`
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeName, name: "attributeName", parent: name, max: 64)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, min: 1)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case `operator` = "Operator"
+        }
+    }
+
+    public struct ContactAttributeDateExpression: AWSEncodableShape {
+        /// The name of the attribute.
+        public let attributeName: String
+        /// The operator to apply. BEFORE matches contacts whose attribute is before Value. AFTER matches contacts whose attribute is after Value.
+        public let `operator`: ContactAttributeDateOperator
+        /// The timestamp to compare the attribute with.
+        public let value: Date
+
+        @inlinable
+        public init(attributeName: String, operator: ContactAttributeDateOperator, value: Date) {
+            self.attributeName = attributeName
+            self.`operator` = `operator`
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeName, name: "attributeName", parent: name, max: 64)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, min: 1)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case `operator` = "Operator"
+            case value = "Value"
+        }
+    }
+
+    public struct ContactAttributeExistenceExpression: AWSEncodableShape {
+        /// The name of the attribute.
+        public let attributeName: String
+        /// The operator to apply. EXISTS matches contacts that have the attribute. NOT_EXISTS matches contacts that don't have the attribute.
+        public let `operator`: ContactAttributeExistenceOperator
+
+        @inlinable
+        public init(attributeName: String, operator: ContactAttributeExistenceOperator) {
+            self.attributeName = attributeName
+            self.`operator` = `operator`
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeName, name: "attributeName", parent: name, max: 64)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, min: 1)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case `operator` = "Operator"
+        }
+    }
+
+    public struct ContactAttributeFilter: AWSEncodableShape {
+        /// The filter groups of the filter. You can specify from 1 to 5 filter groups.
+        public let filterGroups: [ContactAttributeFilterGroup]
+        /// The operator that combines the filter groups. If the value is AND, a contact must match every filter group. If the value is OR, a contact must match at least one filter group.
+        public let logicalOperator: ContactAttributeLogicalOperator
+
+        @inlinable
+        public init(filterGroups: [ContactAttributeFilterGroup], logicalOperator: ContactAttributeLogicalOperator) {
+            self.filterGroups = filterGroups
+            self.logicalOperator = logicalOperator
+        }
+
+        public func validate(name: String) throws {
+            try self.filterGroups.forEach {
+                try $0.validate(name: "\(name).filterGroups[]")
+            }
+            try self.validate(self.filterGroups, name: "filterGroups", parent: name, max: 5)
+            try self.validate(self.filterGroups, name: "filterGroups", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filterGroups = "FilterGroups"
+            case logicalOperator = "LogicalOperator"
+        }
+    }
+
+    public struct ContactAttributeFilterGroup: AWSEncodableShape {
+        /// The expressions of the filter group. You can specify from 1 to 30 expressions. The filter can have at most 30 expressions across all of its filter groups.
+        public let expressions: [ContactAttributeExpression]
+        /// The operator that combines the expressions of the filter group. If the value is AND, a contact must match every expression. If the value is OR, a contact must match at least one expression.
+        public let logicalOperator: ContactAttributeLogicalOperator
+
+        @inlinable
+        public init(expressions: [ContactAttributeExpression], logicalOperator: ContactAttributeLogicalOperator) {
+            self.expressions = expressions
+            self.logicalOperator = logicalOperator
+        }
+
+        public func validate(name: String) throws {
+            try self.expressions.forEach {
+                try $0.validate(name: "\(name).expressions[]")
+            }
+            try self.validate(self.expressions, name: "expressions", parent: name, max: 30)
+            try self.validate(self.expressions, name: "expressions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expressions = "Expressions"
+            case logicalOperator = "LogicalOperator"
+        }
+    }
+
+    public struct ContactAttributeNumberExpression: AWSEncodableShape {
+        /// The name of the attribute.
+        public let attributeName: String
+        /// The operator to apply. The following are the possible values:    EQUALS – The attribute equals at least one of the Values.    NOT_EQUALS – The contact has the attribute, and the attribute equals none of the Values.    GREATER_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN, and LESS_THAN_OR_EQUAL – The attribute is greater than, greater than or equal to, less than, or less than or equal to Value, respectively.
+        public let `operator`: ContactAttributeNumberOperator
+        /// The value to compare the attribute with, for the GREATER_THAN, GREATER_THAN_OR_EQUAL, LESS_THAN, and LESS_THAN_OR_EQUAL operators.
+        public let value: Double?
+        /// The values to compare the attribute with, for the EQUALS and NOT_EQUALS operators. You can specify from 1 to 10 values.
+        public let values: [Double]?
+
+        @inlinable
+        public init(attributeName: String, operator: ContactAttributeNumberOperator, value: Double? = nil, values: [Double]? = nil) {
+            self.attributeName = attributeName
+            self.`operator` = `operator`
+            self.value = value
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeName, name: "attributeName", parent: name, max: 64)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, min: 1)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+            try self.validate(self.values, name: "values", parent: name, max: 10)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case `operator` = "Operator"
+            case value = "Value"
+            case values = "Values"
+        }
+    }
+
+    public struct ContactAttributeStringExpression: AWSEncodableShape {
+        /// The name of the attribute.
+        public let attributeName: String
+        /// The operator to apply. The following are the possible values:    EQUALS – The attribute equals at least one of the values.    NOT_EQUALS – The contact has the attribute, and the attribute equals none of the values.    CONTAINS – The attribute contains at least one of the values. Each value must have at least 3 characters, or Amazon SES API v2 rejects the request with a BadRequestException.    NOT_CONTAINS – The contact has the attribute, and the attribute contains none of the values.
+        public let `operator`: ContactAttributeStringOperator
+        /// The values to compare the attribute with. You can specify from 1 to 10 values, and each value can have from 1 to 256 characters.
+        public let values: [String]
+
+        @inlinable
+        public init(attributeName: String, operator: ContactAttributeStringOperator, values: [String]) {
+            self.attributeName = attributeName
+            self.`operator` = `operator`
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attributeName, name: "attributeName", parent: name, max: 64)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, min: 1)
+            try self.validate(self.attributeName, name: "attributeName", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+            try self.values.forEach {
+                try validate($0, name: "values[]", parent: name, max: 256)
+                try validate($0, name: "values[]", parent: name, min: 1)
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 10)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case `operator` = "Operator"
+            case values = "Values"
+        }
+    }
+
+    public struct ContactAttributesSchemaDetail: AWSDecodableShape {
+        /// The status of the attribute. The following are the possible values:    PENDING – Amazon SES API v2 is indexing the existing contacts of the contact list for this attribute. You can't filter contacts by the attribute yet.    ACTIVE – You can filter contacts by the attribute.
+        public let status: ContactAttributesSchemaStatus
+        /// The type of the attribute: STRING, NUMBER, BOOLEAN, or DATE.
+        public let type: ContactAttributeType
+
+        @inlinable
+        public init(status: ContactAttributesSchemaStatus, type: ContactAttributeType) {
+            self.status = status
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+            case type = "Type"
         }
     }
 
@@ -1004,16 +1535,20 @@ extension SESv2 {
         public let contactListImportAction: ContactListImportAction
         /// The name of the contact list.
         public let contactListName: String
+        /// The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a confidence threshold. You can specify these options only when ContactListImportAction is PUT. Otherwise, Amazon SES API v2 rejects the request with a BadRequestException.
+        public let emailAddressValidation: EmailAddressValidation?
 
         @inlinable
-        public init(contactListImportAction: ContactListImportAction, contactListName: String) {
+        public init(contactListImportAction: ContactListImportAction, contactListName: String, emailAddressValidation: EmailAddressValidation? = nil) {
             self.contactListImportAction = contactListImportAction
             self.contactListName = contactListName
+            self.emailAddressValidation = emailAddressValidation
         }
 
         private enum CodingKeys: String, CodingKey {
             case contactListImportAction = "ContactListImportAction"
             case contactListName = "ContactListName"
+            case emailAddressValidation = "EmailAddressValidation"
         }
     }
 
@@ -1077,6 +1612,8 @@ extension SESv2 {
         public let archivingOptions: ArchivingOptions?
         /// The name of the configuration set. The name can contain up to 64 alphanumeric characters, including letters, numbers, hyphens (-) and underscores (_) only.
         public let configurationSetName: String
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If the contact list or the topic that you specify doesn't exist, the request fails with a NotFoundException. When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow ses:CreateConfigurationSet on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an AccessDeniedException.
+        public let contactListOptions: ContactListOptions?
         /// An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.
         public let deliveryOptions: DeliveryOptions?
         /// The message security options to apply to the configuration set, such as the signing scheme used for messages that you send with the configuration set.
@@ -1095,9 +1632,10 @@ extension SESv2 {
         public let vdmOptions: VdmOptions?
 
         @inlinable
-        public init(archivingOptions: ArchivingOptions? = nil, configurationSetName: String, deliveryOptions: DeliveryOptions? = nil, messageSecurityOptions: MessageSecurityOptions? = nil, reputationOptions: ReputationOptions? = nil, sendingOptions: SendingOptions? = nil, suppressionOptions: SuppressionOptions? = nil, tags: [Tag]? = nil, trackingOptions: TrackingOptions? = nil, vdmOptions: VdmOptions? = nil) {
+        public init(archivingOptions: ArchivingOptions? = nil, configurationSetName: String, contactListOptions: ContactListOptions? = nil, deliveryOptions: DeliveryOptions? = nil, messageSecurityOptions: MessageSecurityOptions? = nil, reputationOptions: ReputationOptions? = nil, sendingOptions: SendingOptions? = nil, suppressionOptions: SuppressionOptions? = nil, tags: [Tag]? = nil, trackingOptions: TrackingOptions? = nil, vdmOptions: VdmOptions? = nil) {
             self.archivingOptions = archivingOptions
             self.configurationSetName = configurationSetName
+            self.contactListOptions = contactListOptions
             self.deliveryOptions = deliveryOptions
             self.messageSecurityOptions = messageSecurityOptions
             self.reputationOptions = reputationOptions
@@ -1111,11 +1649,13 @@ extension SESv2 {
         public func validate(name: String) throws {
             try self.archivingOptions?.validate(name: "\(name).archivingOptions")
             try self.deliveryOptions?.validate(name: "\(name).deliveryOptions")
+            try self.trackingOptions?.validate(name: "\(name).trackingOptions")
         }
 
         private enum CodingKeys: String, CodingKey {
             case archivingOptions = "ArchivingOptions"
             case configurationSetName = "ConfigurationSetName"
+            case contactListOptions = "ContactListOptions"
             case deliveryOptions = "DeliveryOptions"
             case messageSecurityOptions = "MessageSecurityOptions"
             case reputationOptions = "ReputationOptions"
@@ -1132,6 +1672,8 @@ extension SESv2 {
     }
 
     public struct CreateContactListRequest: AWSEncodableShape {
+        /// The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or you specify an empty map, the contact list has no schema. Each attribute that you declare is ACTIVE as soon as the contact list is created. The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with ses:. An attribute can't be named *, because ListContacts reserves that name in AttributesToGet. Each type must be STRING, NUMBER, BOOLEAN, or DATE. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a BadRequestException. In an attribute name, a period (.) separates nesting levels. For example, address.city names the city value inside address, written as {"address": {"city": ...}}. A name can have at most 5 levels, a level can't be empty or contain [, ], or \, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as address together with address.city.
+        public let attributesSchema: [String: ContactAttributeType]?
         /// The name of the contact list.
         public let contactListName: String
         /// A description of what the contact list is about.
@@ -1142,14 +1684,25 @@ extension SESv2 {
         public let topics: [Topic]?
 
         @inlinable
-        public init(contactListName: String, description: String? = nil, tags: [Tag]? = nil, topics: [Topic]? = nil) {
+        public init(attributesSchema: [String: ContactAttributeType]? = nil, contactListName: String, description: String? = nil, tags: [Tag]? = nil, topics: [Topic]? = nil) {
+            self.attributesSchema = attributesSchema
             self.contactListName = contactListName
             self.description = description
             self.tags = tags
             self.topics = topics
         }
 
+        public func validate(name: String) throws {
+            try self.attributesSchema?.forEach {
+                try validate($0.key, name: "attributesSchema.key", parent: name, max: 64)
+                try validate($0.key, name: "attributesSchema.key", parent: name, min: 1)
+                try validate($0.key, name: "attributesSchema.key", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+            }
+            try self.validate(self.attributesSchema, name: "attributesSchema", parent: name, max: 20)
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case attributesSchema = "AttributesSchema"
             case contactListName = "ContactListName"
             case description = "Description"
             case tags = "Tags"
@@ -1162,10 +1715,12 @@ extension SESv2 {
     }
 
     public struct CreateContactRequest: AWSEncodableShape {
-        /// The attribute data attached to a contact.
+        /// The attribute data attached to a contact. The value can have a maximum of 1,000 characters. If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a BadRequestException and doesn't create the contact in any of the following cases:   The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.   The attribute data has a key, at any nesting level, that isn't in the schema.   A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.   A nested schema attribute is sent as one dotted key, such as {"address.city": "Seattle"} instead of {"address": {"city": "Seattle"}}.   Schema attributes are optional, and a null value counts as an absent attribute.
         public let attributesData: String?
         /// The name of the contact list to which the contact should be added.
         public let contactListName: String
+        /// The default subscription status of the contact. If you don't specify a value, the contact uses INHERIT.
+        public let defaultSubscriptionStatus: DefaultContactSubscriptionStatus?
         /// The contact's email address.
         public let emailAddress: String
         /// The contact's preferences for being opted-in to or opted-out of topics.
@@ -1174,9 +1729,10 @@ extension SESv2 {
         public let unsubscribeAll: Bool?
 
         @inlinable
-        public init(attributesData: String? = nil, contactListName: String, emailAddress: String, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
+        public init(attributesData: String? = nil, contactListName: String, defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil, emailAddress: String, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
             self.attributesData = attributesData
             self.contactListName = contactListName
+            self.defaultSubscriptionStatus = defaultSubscriptionStatus
             self.emailAddress = emailAddress
             self.topicPreferences = topicPreferences
             self.unsubscribeAll = unsubscribeAll
@@ -1187,13 +1743,19 @@ extension SESv2 {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
             request.encodePath(self.contactListName, key: "ContactListName")
+            try container.encodeIfPresent(self.defaultSubscriptionStatus, forKey: .defaultSubscriptionStatus)
             try container.encode(self.emailAddress, forKey: .emailAddress)
             try container.encodeIfPresent(self.topicPreferences, forKey: .topicPreferences)
             try container.encodeIfPresent(self.unsubscribeAll, forKey: .unsubscribeAll)
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.attributesData, name: "attributesData", parent: name, max: 1000)
+        }
+
         private enum CodingKeys: String, CodingKey {
             case attributesData = "AttributesData"
+            case defaultSubscriptionStatus = "DefaultSubscriptionStatus"
             case emailAddress = "EmailAddress"
             case topicPreferences = "TopicPreferences"
             case unsubscribeAll = "UnsubscribeAll"
@@ -1307,7 +1869,7 @@ extension SESv2 {
     }
 
     public struct CreateDeliverabilityTestReportResponse: AWSDecodableShape {
-        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETE, then the test is finished, and you can use the GetDeliverabilityTestReport to view the results of the test.
+        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETED, then the test is finished, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
         public let deliverabilityTestStatus: DeliverabilityTestStatus
         /// A unique string that identifies the predictive inbox placement test.
         public let reportId: String
@@ -1321,6 +1883,78 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case deliverabilityTestStatus = "DeliverabilityTestStatus"
             case reportId = "ReportId"
+        }
+    }
+
+    public struct CreateDnsSetupUrlRequest: AWSEncodableShape {
+        /// Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at default._bimi below the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's organizational domain.
+        public let bimi: DnsSetupBimi?
+        /// Include this block to request the Easy DKIM CNAME records for the identity.
+        public let dkim: DnsSetupDkim?
+        /// Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.
+        public let dmarc: DnsSetupDmarc?
+        /// The domain identity that the DNS records apply to. This must be a domain identity in your account.
+        public let emailIdentity: String
+        /// Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.
+        public let mailFrom: DnsSetupMailFrom?
+        /// Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.
+        public let tracking: DnsSetupTracking?
+
+        @inlinable
+        public init(bimi: DnsSetupBimi? = nil, dkim: DnsSetupDkim? = nil, dmarc: DnsSetupDmarc? = nil, emailIdentity: String, mailFrom: DnsSetupMailFrom? = nil, tracking: DnsSetupTracking? = nil) {
+            self.bimi = bimi
+            self.dkim = dkim
+            self.dmarc = dmarc
+            self.emailIdentity = emailIdentity
+            self.mailFrom = mailFrom
+            self.tracking = tracking
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.bimi, forKey: .bimi)
+            try container.encodeIfPresent(self.dkim, forKey: .dkim)
+            try container.encodeIfPresent(self.dmarc, forKey: .dmarc)
+            request.encodePath(self.emailIdentity, key: "EmailIdentity")
+            try container.encodeIfPresent(self.mailFrom, forKey: .mailFrom)
+            try container.encodeIfPresent(self.tracking, forKey: .tracking)
+        }
+
+        public func validate(name: String) throws {
+            try self.bimi?.validate(name: "\(name).bimi")
+            try self.validate(self.emailIdentity, name: "emailIdentity", parent: name, min: 1)
+            try self.tracking?.validate(name: "\(name).tracking")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bimi = "Bimi"
+            case dkim = "Dkim"
+            case dmarc = "Dmarc"
+            case mailFrom = "MailFrom"
+            case tracking = "Tracking"
+        }
+    }
+
+    public struct CreateDnsSetupUrlResponse: AWSDecodableShape {
+        /// This field contains the name of the DNS provider that Amazon SES identified for the domain.
+        public let dnsProvider: String?
+        /// The outcome for each requested record set. There is one entry for each block that you supplied in the request.
+        public let setupRecords: DnsSetupRecords
+        /// The setup URL to open at the DNS provider to approve the record updates. This field is present only when at least one requested record set is INCLUDED.
+        public let setupUrl: String?
+
+        @inlinable
+        public init(dnsProvider: String? = nil, setupRecords: DnsSetupRecords, setupUrl: String? = nil) {
+            self.dnsProvider = dnsProvider
+            self.setupRecords = setupRecords
+            self.setupUrl = setupUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dnsProvider = "DnsProvider"
+            case setupRecords = "SetupRecords"
+            case setupUrl = "SetupUrl"
         }
     }
 
@@ -1449,7 +2083,7 @@ extension SESv2 {
     public struct CreateExportJobRequest: AWSEncodableShape {
         /// The data source for the export job.
         public let exportDataSource: ExportDataSource
-        /// The destination for the export job.
+        /// The destination for the export job. Specify only DataFormat. Do not include S3Url in this request. SES writes the export file to a location that it manages and returns the download URL in GetExportJob.
         public let exportDestination: ExportDestination
 
         @inlinable
@@ -2131,7 +2765,7 @@ extension SESv2 {
     public struct DeliverabilityTestReport: AWSDecodableShape {
         /// The date and time when the predictive inbox placement test was created.
         public let createDate: Date?
-        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETE, then the test is finished, and you can use the GetDeliverabilityTestReport to view the results of the test.
+        /// The status of the predictive inbox placement test. If the status is IN_PROGRESS, then the predictive inbox placement test is currently running. Predictive inbox placement tests are usually complete within 24 hours of creating the test. If the status is COMPLETED, then the test is finished, and you can use the GetDeliverabilityTestReport operation to view the results of the test.
         public let deliverabilityTestStatus: DeliverabilityTestStatus?
         /// The sender address that you specified for the predictive inbox placement test.
         public let fromEmailAddress: String?
@@ -2162,18 +2796,35 @@ extension SESv2 {
         }
     }
 
+    public struct DeliveryAttributes: AWSDecodableShape {
+        /// The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.   Accounts that start sending in a Region on or after the launch of Global Shared Delivery use GLOBAL in that Region.
+        public let sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode?
+
+        @inlinable
+        public init(sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode? = nil) {
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
+        }
+    }
+
     public struct DeliveryOptions: AWSEncodableShape & AWSDecodableShape {
         /// The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
         public let maxDeliverySeconds: Int64?
         /// The name of the dedicated IP pool to associate with the configuration set.
         public let sendingPoolName: String?
-        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+        /// The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the configuration set uses the shared pool delivery mode of your account.
+        public let sharedPoolDeliveryMode: SharedPoolDeliveryMode?
+        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
         public let tlsPolicy: TlsPolicy?
 
         @inlinable
-        public init(maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, tlsPolicy: TlsPolicy? = nil) {
+        public init(maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil, tlsPolicy: TlsPolicy? = nil) {
             self.maxDeliverySeconds = maxDeliverySeconds
             self.sendingPoolName = sendingPoolName
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
             self.tlsPolicy = tlsPolicy
         }
 
@@ -2185,6 +2836,7 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case maxDeliverySeconds = "MaxDeliverySeconds"
             case sendingPoolName = "SendingPoolName"
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
             case tlsPolicy = "TlsPolicy"
         }
     }
@@ -2258,7 +2910,7 @@ extension SESv2 {
         public let lastKeyGenerationTimestamp: Date?
         /// [Easy DKIM] The key length of the future DKIM key pair to be generated. This can be changed at most once per day.
         public let nextSigningKeyLength: DkimSigningKeyLength?
-        /// A string that indicates how DKIM was configured for the identity. These are the possible values:    AWS_SES – Indicates that DKIM was configured for the identity by using Easy DKIM.    EXTERNAL – Indicates that DKIM was configured for the identity by using Bring Your Own DKIM (BYODKIM).    AWS_SES_AF_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Africa (Cape Town) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_NORTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Stockholm) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Mumbai) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Hyderabad) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Paris) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (London) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Milan) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Ireland) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Osaka) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Seoul) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Middle East (UAE) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_SOUTH_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Middle East (Bahrain) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Tokyo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_IL_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Israel (Tel Aviv) region using Deterministic Easy-DKIM (DEED).     AWS_SES_SA_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in South America (São Paulo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Canada (Central) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Canada (Calgary) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Singapore) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Sydney) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_3 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Jakarta) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_5 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Asia Pacific (Malaysia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Frankfurt) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in Europe (Zurich) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US East (N. Virginia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US East (Ohio) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US West (N. California) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_2 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in US West (Oregon) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_EAST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in AWS GovCloud (US-East) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_WEST_1 – Indicates that DKIM was configured for the identity by replicating signing attributes from a parent identity in AWS GovCloud (US-West) region using Deterministic Easy-DKIM (DEED).
+        /// A string that indicates how DKIM was configured for the identity. These are the possible values:    AWS_SES – Indicates that DKIM was configured for the identity by using Easy DKIM.    EXTERNAL – Indicates that DKIM was configured for the identity by using Bring Your Own DKIM (BYODKIM).    AWS_SES_ – Indicates that DKIM was configured for the identity by replicating the signing attributes of a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED).  is the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore. Amazon SES uses this format for every Amazon Web Services Region in which it supports DEED. For example, a parent identity in us-east-1 is reported as AWS_SES_US_EAST_1.
         public let signingAttributesOrigin: DkimSigningAttributesOrigin?
         /// If the value is true, then the messages that you send from the identity are signed using DKIM. If the value is false, then the messages that you send from the identity aren't DKIM-signed.
         public let signingEnabled: Bool?
@@ -2294,7 +2946,7 @@ extension SESv2 {
     }
 
     public struct DkimSigningAttributes: AWSEncodableShape {
-        /// The attribute to use for configuring DKIM for the identity depends on the operation:    For PutEmailIdentityDkimSigningAttributes:    None of the values are allowed - use the  SigningAttributesOrigin  parameter instead      For CreateEmailIdentity when replicating a parent identity's DKIM configuration:    Allowed values: All values except AWS_SES and EXTERNAL         AWS_SES – Configure DKIM for the identity by using Easy DKIM.     EXTERNAL – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).     AWS_SES_AF_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Africa (Cape Town) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_NORTH_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Stockholm) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Mumbai) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTH_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Hyderabad) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_3 – Configure DKIM for the identity by replicating from a parent identity in Europe (Paris) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_2 – Configure DKIM for the identity by replicating from a parent identity in Europe (London) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Milan) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Ireland) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_3 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Osaka) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Seoul) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Middle East (UAE) region using Deterministic Easy-DKIM (DEED).     AWS_SES_ME_SOUTH_1 – Configure DKIM for the identity by replicating from a parent identity in Middle East (Bahrain) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_NORTHEAST_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Tokyo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_IL_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Israel (Tel Aviv) region using Deterministic Easy-DKIM (DEED).     AWS_SES_SA_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in South America (São Paulo) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Canada (Central) region using Deterministic Easy-DKIM (DEED).     AWS_SES_CA_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in Canada (Calgary) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_1 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Singapore) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_2 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Sydney) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_3 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Jakarta) region using Deterministic Easy-DKIM (DEED).     AWS_SES_AP_SOUTHEAST_5 – Configure DKIM for the identity by replicating from a parent identity in Asia Pacific (Malaysia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_1 – Configure DKIM for the identity by replicating from a parent identity in Europe (Frankfurt) region using Deterministic Easy-DKIM (DEED).     AWS_SES_EU_CENTRAL_2 – Configure DKIM for the identity by replicating from a parent identity in Europe (Zurich) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in US East (N. Virginia) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_EAST_2 – Configure DKIM for the identity by replicating from a parent identity in US East (Ohio) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in US West (N. California) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_WEST_2 – Configure DKIM for the identity by replicating from a parent identity in US West (Oregon) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_EAST_1 – Configure DKIM for the identity by replicating from a parent identity in AWS GovCloud (US-East) region using Deterministic Easy-DKIM (DEED).     AWS_SES_US_GOV_WEST_1 – Configure DKIM for the identity by replicating from a parent identity in AWS GovCloud (US-West) region using Deterministic Easy-DKIM (DEED).
+        /// The attribute to use for configuring DKIM for the identity depends on the operation:    For PutEmailIdentityDkimSigningAttributes:    None of the values are allowed - use the  SigningAttributesOrigin  parameter instead      For CreateEmailIdentity when replicating a parent identity's DKIM configuration:    Allowed values: All values except AWS_SES and EXTERNAL         AWS_SES – Configure DKIM for the identity by using Easy DKIM.     EXTERNAL – Configure DKIM for the identity by using Bring Your Own DKIM (BYODKIM).     AWS_SES_ – Configure DKIM for the identity by replicating the signing attributes of a parent identity in another Amazon Web Services Region, using Deterministic Easy-DKIM (DEED). Replace  with the Amazon Web Services Region of the parent identity, in uppercase with each hyphen replaced by an underscore. You can specify any Amazon Web Services Region in which Amazon SES supports DEED. For example, to replicate from a parent identity in us-east-1, specify AWS_SES_US_EAST_1.  The parent identity must already exist in the specified Amazon Web Services Region and have Easy DKIM configured.
         public let domainSigningAttributesOrigin: DkimSigningAttributesOrigin?
         /// [Bring Your Own DKIM] A private key that's used to generate a DKIM signature. The private key must use 1024 or 2048-bit RSA encryption, and must be encoded using base64 encoding.
         public let domainSigningPrivateKey: String?
@@ -2325,6 +2977,111 @@ extension SESv2 {
             case domainSigningPrivateKey = "DomainSigningPrivateKey"
             case domainSigningSelector = "DomainSigningSelector"
             case nextSigningKeyLength = "NextSigningKeyLength"
+        }
+    }
+
+    public struct DnsSetupBimi: AWSEncodableShape {
+        /// The HTTPS URL of the Verified Mark Certificate (VMC) to reference in the BIMI record. This value is optional.
+        public let certificateUrl: String?
+        /// The HTTPS URL of the brand logo to reference in the BIMI record. This value is required when you request a BIMI record.
+        public let logoUrl: String
+
+        @inlinable
+        public init(certificateUrl: String? = nil, logoUrl: String) {
+            self.certificateUrl = certificateUrl
+            self.logoUrl = logoUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.certificateUrl, name: "certificateUrl", parent: name, max: 512)
+            try self.validate(self.certificateUrl, name: "certificateUrl", parent: name, min: 1)
+            try self.validate(self.logoUrl, name: "logoUrl", parent: name, max: 512)
+            try self.validate(self.logoUrl, name: "logoUrl", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case certificateUrl = "CertificateUrl"
+            case logoUrl = "LogoUrl"
+        }
+    }
+
+    public struct DnsSetupDkim: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct DnsSetupDmarc: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct DnsSetupMailFrom: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct DnsSetupRecords: AWSDecodableShape {
+        /// The outcome for the BIMI record set. This entry is present only when you request BIMI. The value can be one of the following:    INCLUDED – No BIMI record exists at default._bimi below the identity or inherited from its organizational domain.    SKIPPED with the reason EXISTING_RECORD – A BIMI record already exists there.    SKIPPED with the reason CONFLICT – Amazon SES can't resolve the DNS name.
+        public let bimi: DnsSetupRecordsResult?
+        /// The outcome for the Easy DKIM record set. This entry is present only when you request DKIM. The value can be one of the following:    INCLUDED – The identity uses Easy DKIM.    SKIPPED with the reason EXTERNAL_KEY – The identity doesn't use Easy DKIM for signing.    SKIPPED with the reason NOT_CONFIGURED – The identity has no DKIM configured.
+        public let dkim: DnsSetupRecordsResult?
+        /// The outcome for the DMARC record set. This entry is present only when you request DMARC. The value can be one of the following:    INCLUDED – No DMARC record exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.    SKIPPED with the reason EXISTING_RECORD – A DMARC record already exists there.    SKIPPED with the reason CONFLICT – Amazon SES can't resolve the DNS name.
+        public let dmarc: DnsSetupRecordsResult?
+        /// The outcome for the custom MAIL FROM record set. This entry is present only when you request MAIL FROM. The value can be one of the following:    INCLUDED – The identity has a custom MAIL FROM domain below the identity.    SKIPPED with the reason NOT_CONFIGURED – The identity has no custom MAIL FROM domain.    SKIPPED with the reason CONFLICT – The custom MAIL FROM domain isn't below the identity.
+        public let mailFrom: DnsSetupRecordsResult?
+        /// The outcome for the open and click tracking record set. This entry is present only when you request tracking. The value can be one of the following:    INCLUDED – The tracking subdomain holds no record.    SKIPPED with the reason EXISTING_RECORD – The tracking subdomain already holds a record.    SKIPPED with the reason CONFLICT – The tracking subdomain is the same as the custom MAIL FROM domain, or Amazon SES can't resolve the DNS name.
+        public let tracking: DnsSetupRecordsResult?
+
+        @inlinable
+        public init(bimi: DnsSetupRecordsResult? = nil, dkim: DnsSetupRecordsResult? = nil, dmarc: DnsSetupRecordsResult? = nil, mailFrom: DnsSetupRecordsResult? = nil, tracking: DnsSetupRecordsResult? = nil) {
+            self.bimi = bimi
+            self.dkim = dkim
+            self.dmarc = dmarc
+            self.mailFrom = mailFrom
+            self.tracking = tracking
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bimi = "Bimi"
+            case dkim = "Dkim"
+            case dmarc = "Dmarc"
+            case mailFrom = "MailFrom"
+            case tracking = "Tracking"
+        }
+    }
+
+    public struct DnsSetupRecordsResult: AWSDecodableShape {
+        /// Specifies whether the records for this set are included in the URL.
+        public let outcome: DnsSetupRecordsOutcome
+        /// The reason the record set was skipped. This field is present only when Outcome is SKIPPED.
+        public let reason: DnsSetupSkipReason?
+
+        @inlinable
+        public init(outcome: DnsSetupRecordsOutcome, reason: DnsSetupSkipReason? = nil) {
+            self.outcome = outcome
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case outcome = "Outcome"
+            case reason = "Reason"
+        }
+    }
+
+    public struct DnsSetupTracking: AWSEncodableShape {
+        /// The subdomain where the open and click tracking record is published, below the domain identity.
+        public let subdomainPrefix: String
+
+        @inlinable
+        public init(subdomainPrefix: String) {
+            self.subdomainPrefix = subdomainPrefix
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.subdomainPrefix, name: "subdomainPrefix", parent: name, max: 253)
+            try self.validate(self.subdomainPrefix, name: "subdomainPrefix", parent: name, min: 1)
+            try self.validate(self.subdomainPrefix, name: "subdomainPrefix", parent: name, pattern: "^\\A[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*\\z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case subdomainPrefix = "SubdomainPrefix"
         }
     }
 
@@ -2491,6 +3248,24 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case confidenceVerdict = "ConfidenceVerdict"
+        }
+    }
+
+    public struct EmailAddressValidation: AWSEncodableShape & AWSDecodableShape {
+        /// The lowest email address validation confidence for which Amazon SES imports a contact. If you don't specify a value, Amazon SES uses MANAGED.
+        public let confidenceVerdictThreshold: EmailAddressValidationConfidenceVerdictThreshold?
+        /// Specifies whether Amazon SES validates the email addresses of the import job. If the value is ENABLED, Amazon SES validates each email address before it imports the contact. If the value is DISABLED, Amazon SES imports the contacts without validation and ignores ConfidenceVerdictThreshold.
+        public let status: FeatureStatus
+
+        @inlinable
+        public init(confidenceVerdictThreshold: EmailAddressValidationConfidenceVerdictThreshold? = nil, status: FeatureStatus) {
+            self.confidenceVerdictThreshold = confidenceVerdictThreshold
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case confidenceVerdictThreshold = "ConfidenceVerdictThreshold"
+            case status = "Status"
         }
     }
 
@@ -2730,7 +3505,7 @@ extension SESv2 {
     public struct ExportDestination: AWSEncodableShape & AWSDecodableShape {
         /// The data format of the final export job file, can be one of the following:    CSV - A comma-separated values file.    JSON - A Json file.
         public let dataFormat: DataFormat
-        /// An Amazon S3 pre-signed URL that points to the generated export file.
+        /// An Amazon S3 pre-signed URL that points to the generated export file. SES sets this value. It's returned only in the GetExportJob response, after the export job status is COMPLETED. The URL expires five minutes after GetExportJob returns it. Call GetExportJob again to get a new URL. If you include this field in a CreateExportJob request, the request fails with a BadRequestException.
         public let s3Url: String?
 
         @inlinable
@@ -2838,6 +3613,8 @@ extension SESv2 {
     public struct GetAccountResponse: AWSDecodableShape {
         /// Indicates whether or not the automatic warm-up feature is enabled for dedicated IP addresses that are associated with your account.
         public let dedicatedIpAutoWarmupEnabled: Bool?
+        /// The delivery attributes that apply to your Amazon SES account in the current Amazon Web Services Region.
+        public let deliveryAttributes: DeliveryAttributes?
         /// An object that defines your account details.
         public let details: AccountDetails?
         /// The reputation status of your Amazon SES account. The status can be one of the following:    HEALTHY – There are no reputation-related issues that currently impact your account.    PROBATION – We've identified potential issues with your Amazon SES account. We're placing your account under review while you work on correcting these issues.    SHUTDOWN – Your account's ability to send email is currently paused because of an issue with the email sent from your account. When you correct the issue, you can contact us and request that your account's ability to send email is resumed.
@@ -2856,8 +3633,9 @@ extension SESv2 {
         public let vdmAttributes: VdmAttributes?
 
         @inlinable
-        public init(dedicatedIpAutoWarmupEnabled: Bool? = nil, details: AccountDetails? = nil, enforcementStatus: String? = nil, pricingAttributes: PricingAttributes? = nil, productionAccessEnabled: Bool? = nil, sendingEnabled: Bool? = nil, sendQuota: SendQuota? = nil, suppressionAttributes: SuppressionAttributes? = nil, vdmAttributes: VdmAttributes? = nil) {
+        public init(dedicatedIpAutoWarmupEnabled: Bool? = nil, deliveryAttributes: DeliveryAttributes? = nil, details: AccountDetails? = nil, enforcementStatus: String? = nil, pricingAttributes: PricingAttributes? = nil, productionAccessEnabled: Bool? = nil, sendingEnabled: Bool? = nil, sendQuota: SendQuota? = nil, suppressionAttributes: SuppressionAttributes? = nil, vdmAttributes: VdmAttributes? = nil) {
             self.dedicatedIpAutoWarmupEnabled = dedicatedIpAutoWarmupEnabled
+            self.deliveryAttributes = deliveryAttributes
             self.details = details
             self.enforcementStatus = enforcementStatus
             self.pricingAttributes = pricingAttributes
@@ -2870,6 +3648,7 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case dedicatedIpAutoWarmupEnabled = "DedicatedIpAutoWarmupEnabled"
+            case deliveryAttributes = "DeliveryAttributes"
             case details = "Details"
             case enforcementStatus = "EnforcementStatus"
             case pricingAttributes = "PricingAttributes"
@@ -2968,6 +3747,8 @@ extension SESv2 {
         public let archivingOptions: ArchivingOptions?
         /// The name of the configuration set.
         public let configurationSetName: String?
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set.
+        public let contactListOptions: ContactListOptions?
         /// An object that defines the dedicated IP pool that is used to send emails that you send using the configuration set.
         public let deliveryOptions: DeliveryOptions?
         /// The message security options that are applied to the configuration set, such as the signing scheme used for messages that you send with the configuration set.
@@ -2986,9 +3767,10 @@ extension SESv2 {
         public let vdmOptions: VdmOptions?
 
         @inlinable
-        public init(archivingOptions: ArchivingOptions? = nil, configurationSetName: String? = nil, deliveryOptions: DeliveryOptions? = nil, messageSecurityOptions: MessageSecurityOptions? = nil, reputationOptions: ReputationOptions? = nil, sendingOptions: SendingOptions? = nil, suppressionOptions: SuppressionOptions? = nil, tags: [Tag]? = nil, trackingOptions: TrackingOptions? = nil, vdmOptions: VdmOptions? = nil) {
+        public init(archivingOptions: ArchivingOptions? = nil, configurationSetName: String? = nil, contactListOptions: ContactListOptions? = nil, deliveryOptions: DeliveryOptions? = nil, messageSecurityOptions: MessageSecurityOptions? = nil, reputationOptions: ReputationOptions? = nil, sendingOptions: SendingOptions? = nil, suppressionOptions: SuppressionOptions? = nil, tags: [Tag]? = nil, trackingOptions: TrackingOptions? = nil, vdmOptions: VdmOptions? = nil) {
             self.archivingOptions = archivingOptions
             self.configurationSetName = configurationSetName
+            self.contactListOptions = contactListOptions
             self.deliveryOptions = deliveryOptions
             self.messageSecurityOptions = messageSecurityOptions
             self.reputationOptions = reputationOptions
@@ -3002,6 +3784,7 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case archivingOptions = "ArchivingOptions"
             case configurationSetName = "ConfigurationSetName"
+            case contactListOptions = "ContactListOptions"
             case deliveryOptions = "DeliveryOptions"
             case messageSecurityOptions = "MessageSecurityOptions"
             case reputationOptions = "ReputationOptions"
@@ -3032,6 +3815,8 @@ extension SESv2 {
     }
 
     public struct GetContactListResponse: AWSDecodableShape {
+        /// The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.
+        public let attributesSchemaDetails: [String: ContactAttributesSchemaDetail]?
         /// The name of the contact list.
         public let contactListName: String?
         /// A timestamp noting when the contact list was created.
@@ -3046,7 +3831,8 @@ extension SESv2 {
         public let topics: [Topic]?
 
         @inlinable
-        public init(contactListName: String? = nil, createdTimestamp: Date? = nil, description: String? = nil, lastUpdatedTimestamp: Date? = nil, tags: [Tag]? = nil, topics: [Topic]? = nil) {
+        public init(attributesSchemaDetails: [String: ContactAttributesSchemaDetail]? = nil, contactListName: String? = nil, createdTimestamp: Date? = nil, description: String? = nil, lastUpdatedTimestamp: Date? = nil, tags: [Tag]? = nil, topics: [Topic]? = nil) {
+            self.attributesSchemaDetails = attributesSchemaDetails
             self.contactListName = contactListName
             self.createdTimestamp = createdTimestamp
             self.description = description
@@ -3056,6 +3842,7 @@ extension SESv2 {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case attributesSchemaDetails = "AttributesSchemaDetails"
             case contactListName = "ContactListName"
             case createdTimestamp = "CreatedTimestamp"
             case description = "Description"
@@ -3090,26 +3877,32 @@ extension SESv2 {
     public struct GetContactResponse: AWSDecodableShape {
         /// The attribute data attached to a contact.
         public let attributesData: String?
+        /// The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set DefaultSubscriptionStatus to INHERIT. If this value is absent, Amazon SES doesn't delete the contact.
+        public let contactExpiryTime: Date?
         /// The name of the contact list to which the contact belongs.
         public let contactListName: String?
         /// A timestamp noting when the contact was created.
         public let createdTimestamp: Date?
+        /// The default subscription status of the contact.
+        public let defaultSubscriptionStatus: DefaultContactSubscriptionStatus?
         /// The contact's email address.
         public let emailAddress: String?
         /// A timestamp noting the last time the contact's information was updated.
         public let lastUpdatedTimestamp: Date?
-        /// The default topic preferences applied to the contact.
+        /// The default topic preferences applied to the contact. This list doesn't include topics whose SubscriptionManagement is DISABLED.
         public let topicDefaultPreferences: [TopicPreference]?
-        /// The contact's preference for being opted-in to or opted-out of a topic.>
+        /// The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose SubscriptionManagement is DISABLED.
         public let topicPreferences: [TopicPreference]?
         /// A boolean value status noting if the contact is unsubscribed from all contact list topics.
         public let unsubscribeAll: Bool?
 
         @inlinable
-        public init(attributesData: String? = nil, contactListName: String? = nil, createdTimestamp: Date? = nil, emailAddress: String? = nil, lastUpdatedTimestamp: Date? = nil, topicDefaultPreferences: [TopicPreference]? = nil, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
+        public init(attributesData: String? = nil, contactExpiryTime: Date? = nil, contactListName: String? = nil, createdTimestamp: Date? = nil, defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil, emailAddress: String? = nil, lastUpdatedTimestamp: Date? = nil, topicDefaultPreferences: [TopicPreference]? = nil, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
             self.attributesData = attributesData
+            self.contactExpiryTime = contactExpiryTime
             self.contactListName = contactListName
             self.createdTimestamp = createdTimestamp
+            self.defaultSubscriptionStatus = defaultSubscriptionStatus
             self.emailAddress = emailAddress
             self.lastUpdatedTimestamp = lastUpdatedTimestamp
             self.topicDefaultPreferences = topicDefaultPreferences
@@ -3119,8 +3912,10 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case attributesData = "AttributesData"
+            case contactExpiryTime = "ContactExpiryTime"
             case contactListName = "ContactListName"
             case createdTimestamp = "CreatedTimestamp"
+            case defaultSubscriptionStatus = "DefaultSubscriptionStatus"
             case emailAddress = "EmailAddress"
             case lastUpdatedTimestamp = "LastUpdatedTimestamp"
             case topicDefaultPreferences = "TopicDefaultPreferences"
@@ -3668,7 +4463,7 @@ extension SESv2 {
         public let createdTimestamp: Date?
         /// The data source of the export job.
         public let exportDataSource: ExportDataSource?
-        /// The destination of the export job.
+        /// The destination of the export job. When JobStatus is COMPLETED, this object includes S3Url, a pre-signed URL that you use to download the export file.
         public let exportDestination: ExportDestination?
         /// The type of source of the export job.
         public let exportSourceType: ExportSourceType?
@@ -3704,6 +4499,36 @@ extension SESv2 {
             case jobId = "JobId"
             case jobStatus = "JobStatus"
             case statistics = "Statistics"
+        }
+    }
+
+    public struct GetHealthRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetHealthResponse: AWSDecodableShape {
+        /// The time when Amazon SES last updated the health of the account.
+        public let lastUpdatedTimestamp: Date?
+        /// The health score, out of 100. It is the sum of the vitals' scores, and the vitals' MaxScore values add up to 100 when fully scored. Absent when Amazon SES has no account health score to report.
+        public let score: Int?
+        /// The account health status. Amazon SES returns HEALTHY, INFO, WARNING, or INSUFFICIENT_DATA.
+        public let status: HealthStatus
+        /// The deliverability categories that make up your account health score.
+        public let vitals: [HealthVital]
+
+        @inlinable
+        public init(lastUpdatedTimestamp: Date? = nil, score: Int? = nil, status: HealthStatus, vitals: [HealthVital]) {
+            self.lastUpdatedTimestamp = lastUpdatedTimestamp
+            self.score = score
+            self.status = status
+            self.vitals = vitals
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lastUpdatedTimestamp = "LastUpdatedTimestamp"
+            case score = "Score"
+            case status = "Status"
+            case vitals = "Vitals"
         }
     }
 
@@ -3881,6 +4706,43 @@ extension SESv2 {
         }
     }
 
+    public struct GetRecommendationRequest: AWSEncodableShape {
+        /// The ID of the recommendation to retrieve.
+        public let recommendationId: String
+
+        @inlinable
+        public init(recommendationId: String) {
+            self.recommendationId = recommendationId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.recommendationId, key: "RecommendationId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, max: 64)
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetRecommendationResponse: AWSDecodableShape {
+        /// The details of the requested recommendation.
+        public let recommendation: RecommendationDetails
+
+        @inlinable
+        public init(recommendation: RecommendationDetails) {
+            self.recommendation = recommendation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case recommendation = "Recommendation"
+        }
+    }
+
     public struct GetReputationEntityRequest: AWSEncodableShape {
         /// The unique identifier for the reputation entity. For resource-type entities,  this is the Amazon Resource Name (ARN) of the resource.
         public let reputationEntityReference: String
@@ -3994,15 +4856,19 @@ extension SESv2 {
     }
 
     public struct GuardianAttributes: AWSEncodableShape & AWSDecodableShape {
+        /// Eligible accounts can set the action mode for recommendations.    MANUAL – Every change waits for you to accept it.    AUTO – Amazon SES applies eligible changes itself.   The default for eligible accounts is MANUAL.
+        public let actionMode: RecommendationActionMode?
         /// Specifies the status of your VDM optimized shared delivery. Can be one of the following:    ENABLED – Amazon SES enables optimized shared delivery for your account.    DISABLED – Amazon SES disables optimized shared delivery for your account.
         public let optimizedSharedDelivery: FeatureStatus?
 
         @inlinable
-        public init(optimizedSharedDelivery: FeatureStatus? = nil) {
+        public init(actionMode: RecommendationActionMode? = nil, optimizedSharedDelivery: FeatureStatus? = nil) {
+            self.actionMode = actionMode
             self.optimizedSharedDelivery = optimizedSharedDelivery
         }
 
         private enum CodingKeys: String, CodingKey {
+            case actionMode = "ActionMode"
             case optimizedSharedDelivery = "OptimizedSharedDelivery"
         }
     }
@@ -4018,6 +4884,62 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case optimizedSharedDelivery = "OptimizedSharedDelivery"
+        }
+    }
+
+    public struct HealthIssue: AWSDecodableShape {
+        /// The number of points this issue deducts from the vital's score.
+        public let points: Int
+        /// Up to 100 IDs of the recommendations that address this problem, one for each affected resource. ListRecommendations with the VITAL and STATUS filters returns all matching recommendations for the vital, including recommendations for other issues.
+        public let recommendationIds: [String]
+        /// The problem, in one line.
+        public let title: String
+
+        @inlinable
+        public init(points: Int, recommendationIds: [String], title: String) {
+            self.points = points
+            self.recommendationIds = recommendationIds
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case points = "Points"
+            case recommendationIds = "RecommendationIds"
+            case title = "Title"
+        }
+    }
+
+    public struct HealthVital: AWSDecodableShape {
+        /// The issues that lower the vital, one entry for each problem.
+        public let issues: [HealthIssue]
+        /// The maximum possible score for this vital. For a scored vital, the difference between MaxScore and Score is the total points deducted by its issues.
+        public let maxScore: Int?
+        /// When present, explains why the vital has the status INSUFFICIENT_DATA.
+        public let reason: HealthStatusReason?
+        /// The current score for this vital. Absent when Status is INSUFFICIENT_DATA.
+        public let score: Int?
+        /// The status of the vital. Amazon SES returns HEALTHY, WARNING, or INSUFFICIENT_DATA.
+        public let status: HealthStatus
+        /// The name of the vital: READINESS, DELIVERY, or ENGAGEMENT.
+        public let vitalName: HealthVitalName
+
+        @inlinable
+        public init(issues: [HealthIssue], maxScore: Int? = nil, reason: HealthStatusReason? = nil, score: Int? = nil, status: HealthStatus, vitalName: HealthVitalName) {
+            self.issues = issues
+            self.maxScore = maxScore
+            self.reason = reason
+            self.score = score
+            self.status = status
+            self.vitalName = vitalName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case issues = "Issues"
+            case maxScore = "MaxScore"
+            case reason = "Reason"
+            case score = "Score"
+            case status = "Status"
+            case vitalName = "VitalName"
         }
     }
 
@@ -4226,25 +5148,31 @@ extension SESv2 {
     }
 
     public struct ListConfigurationSetsRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing configuration sets. You can filter by a substring of the configuration set name.
+        public let filter: [ConfigurationSetFilterKey: String]?
         /// A token returned from a previous call to ListConfigurationSets to indicate the position in the list of configuration sets.
         public let nextToken: String?
         /// The number of results to show in a single call to ListConfigurationSets. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [ConfigurationSetFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodeQuery(self.nextToken, key: "NextToken")
-            request.encodeQuery(self.pageSize, key: "PageSize")
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case nextToken = "NextToken"
+            case pageSize = "PageSize"
+        }
     }
 
     public struct ListConfigurationSetsResponse: AWSDecodableShape {
@@ -4306,24 +5234,34 @@ extension SESv2 {
     }
 
     public struct ListContactsFilter: AWSEncodableShape {
+        /// The filter that selects contacts by the values of their contact attributes. You can't use this filter together with FilteredStatus or TopicFilter. If you do, Amazon SES API v2 rejects the request with a BadRequestException. This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A ListContacts request that contains this filter therefore also requires permission for ses:GetContact on the contact list, in addition to ses:ListContacts. Without that permission, the request fails with an AccessDeniedException. This filter doesn't return attribute data. To return attributes, use AttributesToGet.
+        public let attributeFilter: ContactAttributeFilter?
         /// The status by which you are filtering: OPT_IN or OPT_OUT.
         public let filteredStatus: SubscriptionStatus?
         /// Used for filtering by a specific topic preference.
         public let topicFilter: TopicFilter?
 
         @inlinable
-        public init(filteredStatus: SubscriptionStatus? = nil, topicFilter: TopicFilter? = nil) {
+        public init(attributeFilter: ContactAttributeFilter? = nil, filteredStatus: SubscriptionStatus? = nil, topicFilter: TopicFilter? = nil) {
+            self.attributeFilter = attributeFilter
             self.filteredStatus = filteredStatus
             self.topicFilter = topicFilter
         }
 
+        public func validate(name: String) throws {
+            try self.attributeFilter?.validate(name: "\(name).attributeFilter")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case attributeFilter = "AttributeFilter"
             case filteredStatus = "FilteredStatus"
             case topicFilter = "TopicFilter"
         }
     }
 
     public struct ListContactsRequest: AWSEncodableShape {
+        /// The names of the contact attributes to return in the AttributesData of each contact. You can specify up to 20 names. You can use this parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, ListContacts doesn't return attribute data. To return every attribute in the contact attributes schema of the contact list, specify * as the only name in the list. If the list contains * and any other name, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has a contact attributes schema, each name other than * must be an attribute in the schema. Otherwise, Amazon SES API v2 rejects the request with a BadRequestException. If the contact list has no schema, each name other than * must still be a valid attribute path, or Amazon SES API v2 rejects the request with a BadRequestException. A period (.) separates nesting levels, so address.city names the city value inside address, never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain [, ], or \, or have whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in AttributesData, and * returns every top-level key of each contact. A stored key that itself contains a period can be returned only with *. A request that specifies one or more names also requires permission for ses:GetContact on the contact list, in addition to ses:ListContacts. Without that permission, the request fails with an AccessDeniedException.
+        public let attributesToGet: [String]?
         /// The name of the contact list.
         public let contactListName: String
         /// A filter that can be applied to a list of contacts.
@@ -4334,7 +5272,8 @@ extension SESv2 {
         public let pageSize: Int?
 
         @inlinable
-        public init(contactListName: String, filter: ListContactsFilter? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(attributesToGet: [String]? = nil, contactListName: String, filter: ListContactsFilter? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.attributesToGet = attributesToGet
             self.contactListName = contactListName
             self.filter = filter
             self.nextToken = nextToken
@@ -4344,13 +5283,25 @@ extension SESv2 {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.attributesToGet, forKey: .attributesToGet)
             request.encodePath(self.contactListName, key: "ContactListName")
             try container.encodeIfPresent(self.filter, forKey: .filter)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
             try container.encodeIfPresent(self.pageSize, forKey: .pageSize)
         }
 
+        public func validate(name: String) throws {
+            try self.attributesToGet?.forEach {
+                try validate($0, name: "attributesToGet[]", parent: name, max: 64)
+                try validate($0, name: "attributesToGet[]", parent: name, min: 1)
+                try validate($0, name: "attributesToGet[]", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+            }
+            try self.validate(self.attributesToGet, name: "attributesToGet", parent: name, max: 20)
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case attributesToGet = "AttributesToGet"
             case filter = "Filter"
             case nextToken = "NextToken"
             case pageSize = "PageSize"
@@ -4548,25 +5499,31 @@ extension SESv2 {
     }
 
     public struct ListEmailIdentitiesRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing email identities. You can filter by a substring of the identity name, by identity type, or by verification status.
+        public let filter: [IdentityFilterKey: String]?
         /// A token returned from a previous call to ListEmailIdentities to indicate the position in the list of identities.
         public let nextToken: String?
         /// The number of results to show in a single call to ListEmailIdentities. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results. The value you specify has to be at least 0, and can be no more than 1000.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [IdentityFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
-        public func encode(to encoder: Encoder) throws {
-            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
-            _ = encoder.container(keyedBy: CodingKeys.self)
-            request.encodeQuery(self.nextToken, key: "NextToken")
-            request.encodeQuery(self.pageSize, key: "PageSize")
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
         }
 
-        private enum CodingKeys: CodingKey {}
+        private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
+            case nextToken = "NextToken"
+            case pageSize = "PageSize"
+        }
     }
 
     public struct ListEmailIdentitiesResponse: AWSDecodableShape {
@@ -4821,8 +5778,70 @@ extension SESv2 {
         }
     }
 
+    public struct ListRecommendationEventsRequest: AWSEncodableShape {
+        /// A token returned from a previous call to ListRecommendationEvents to indicate the position in the list of events.
+        public let nextToken: String?
+        /// The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a NextToken, use it to continue listing events.
+        public let pageSize: Int?
+        /// The ID of the recommendation whose history you want to list.
+        public let recommendationId: String
+        /// The order of the events by Timestamp. The default is DESCENDING, which lists the newest event first.
+        public let sortOrder: SortOrder?
+        /// Lists only the events of this type. Without it, the list has every type.
+        public let type: RecommendationEventType?
+
+        @inlinable
+        public init(nextToken: String? = nil, pageSize: Int? = nil, recommendationId: String, sortOrder: SortOrder? = nil, type: RecommendationEventType? = nil) {
+            self.nextToken = nextToken
+            self.pageSize = pageSize
+            self.recommendationId = recommendationId
+            self.sortOrder = sortOrder
+            self.type = type
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
+            try container.encodeIfPresent(self.pageSize, forKey: .pageSize)
+            request.encodePath(self.recommendationId, key: "RecommendationId")
+            try container.encodeIfPresent(self.sortOrder, forKey: .sortOrder)
+            try container.encodeIfPresent(self.type, forKey: .type)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, max: 64)
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case pageSize = "PageSize"
+            case sortOrder = "SortOrder"
+            case type = "Type"
+        }
+    }
+
+    public struct ListRecommendationEventsResponse: AWSDecodableShape {
+        /// The events on this page. An empty page can still include a NextToken.
+        public let events: [RecommendationEvent]
+        /// A token that indicates that there are additional events to list. To view additional events, issue another request to ListRecommendationEvents, and pass this token in the NextToken parameter. A page can contain fewer events than the page size, or none, and still include a token. The last page has no token.
+        public let nextToken: String?
+
+        @inlinable
+        public init(events: [RecommendationEvent], nextToken: String? = nil) {
+            self.events = events
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case events = "Events"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListRecommendationsRequest: AWSEncodableShape {
-        /// Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of STATUS and IMPACT or STATUS and TYPE
+        /// Use a single filter, or combine STATUS with IMPACT or TYPE. See ListRecommendationsFilterKey for the filter keys and their values. Eligible accounts can combine the listed filter keys and use comma-separated STATUS values to match any of the specified statuses. The filter {"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"} matches delivery recommendations with either status.
         public let filter: [ListRecommendationsFilterKey: String]?
         /// A token returned from a previous call to ListRecommendations to indicate the position in the list of recommendations.
         public let nextToken: String?
@@ -5110,18 +6129,28 @@ extension SESv2 {
     }
 
     public struct ListTenantsRequest: AWSEncodableShape {
+        /// An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
+        public let filter: [ListTenantsFilterKey: String]?
         /// A token returned from a previous call to ListTenants to indicate the position in the list of tenants.
         public let nextToken: String?
         /// The number of results to show in a single call to ListTenants. If the number of results is larger than the number you specified in this parameter, then the response includes a NextToken element, which you can use to obtain additional results.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [ListTenantsFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
+        public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
             case nextToken = "NextToken"
             case pageSize = "PageSize"
         }
@@ -5146,7 +6175,7 @@ extension SESv2 {
     }
 
     public struct MailFromAttributes: AWSDecodableShape {
-        /// The action to take if the required MX record can't be found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+        /// The action to take if the required MX record can't be found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
         public let behaviorOnMxFailure: BehaviorOnMxFailure
         /// The name of a domain that an email identity uses as a custom MAIL FROM domain.
         public let mailFromDomain: String
@@ -5380,6 +6409,42 @@ extension SESv2 {
         }
     }
 
+    public struct MessageThreading: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Mail Manager rule set that processes the replies to your emails. The rule set must exist in your account, in the same Amazon Web Services Region and partition as the configuration set. For example, arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-wpdy6onuostm2jc5eluoqv61. You must specify this value when you create a configuration set that uses message threading.
+        public let replyRuleSetArn: String?
+        /// The display name that Amazon SES API v2 adds to the Reply-To header of your emails. Email clients show this name next to the reply address. For example, the display name Example Support results in the header Reply-To: Example Support . The display name can have a maximum of 64 characters. It cannot contain carriage returns, line feeds, double quotes ("), or backslashes (\). An empty value, or no value, means that Amazon SES API v2 does not add a display name.
+        public let replyToDisplayName: String?
+        /// The prefix of the local part of the Reply-To address that Amazon SES API v2 adds to your emails. Amazon SES API v2 adds a hyphen and a unique token after the prefix. For example, the prefix support results in a local part such as support-kNq7z3xQ1FbTvY8m_cPqRs2LwXaHdEuJgVoTiZbK. The prefix can have a maximum of 16 characters. It can contain letters (A-Z, a-z), digits (0-9), hyphens (-), and underscores (_). It must start and end with a letter or a digit. An empty value, or no value, means that the local part has the token only.
+        public let replyToLocalPartPrefix: String?
+        /// Specifies whether message threading is enabled for the configuration set. If the value is ENABLED, Amazon SES API v2 applies message threading to the emails that you send using the configuration set. If the value is DISABLED, Amazon SES API v2 does not apply message threading, and removes any X-SES-CONVERSATION-ID header from your emails. You must specify this value when you create a configuration set that uses message threading.
+        public let status: FeatureStatus?
+
+        @inlinable
+        public init(replyRuleSetArn: String? = nil, replyToDisplayName: String? = nil, replyToLocalPartPrefix: String? = nil, status: FeatureStatus? = nil) {
+            self.replyRuleSetArn = replyRuleSetArn
+            self.replyToDisplayName = replyToDisplayName
+            self.replyToLocalPartPrefix = replyToLocalPartPrefix
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.replyRuleSetArn, name: "replyRuleSetArn", parent: name, max: 1011)
+            try self.validate(self.replyRuleSetArn, name: "replyRuleSetArn", parent: name, min: 20)
+            try self.validate(self.replyRuleSetArn, name: "replyRuleSetArn", parent: name, pattern: "^arn:(aws|aws-[a-z-]+):ses:[a-z]{2,4}-[a-z-]+-[0-9]:[0-9]{1,20}:mailmanager-rule-set/rs-[a-z0-9]{24,62}$")
+            try self.validate(self.replyToDisplayName, name: "replyToDisplayName", parent: name, max: 64)
+            try self.validate(self.replyToDisplayName, name: "replyToDisplayName", parent: name, pattern: "^\\A[^\\r\\n\"\\\\]*\\z$")
+            try self.validate(self.replyToLocalPartPrefix, name: "replyToLocalPartPrefix", parent: name, max: 16)
+            try self.validate(self.replyToLocalPartPrefix, name: "replyToLocalPartPrefix", parent: name, pattern: "^\\A([A-Za-z0-9]([A-Za-z0-9_-]*[A-Za-z0-9])?)?\\z$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case replyRuleSetArn = "ReplyRuleSetArn"
+            case replyToDisplayName = "ReplyToDisplayName"
+            case replyToLocalPartPrefix = "ReplyToLocalPartPrefix"
+            case status = "Status"
+        }
+    }
+
     public struct MetricDataError: AWSDecodableShape {
         /// The query error code. Can be one of:    INTERNAL_FAILURE – Amazon SES has failed to process one of the queries.    ACCESS_DENIED – You have insufficient access to retrieve metrics based on the given query.
         public let code: QueryErrorCode?
@@ -5499,6 +6564,10 @@ extension SESv2 {
         }
     }
 
+    public struct NoContactListOptions: AWSEncodableShape & AWSDecodableShape {
+        public init() {}
+    }
+
     public struct OverallVolume: AWSDecodableShape {
         /// An object that contains inbox and junk mail placement metrics for individual email providers.
         public let domainIspPlacements: [DomainIspPlacement]?
@@ -5605,10 +6674,28 @@ extension SESv2 {
         public init() {}
     }
 
+    public struct PutAccountDeliveryAttributesRequest: AWSEncodableShape {
+        /// The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that you send from shared IP addresses. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.
+        public let sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode
+
+        @inlinable
+        public init(sharedPoolDeliveryMode: AccountSharedPoolDeliveryMode) {
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
+        }
+    }
+
+    public struct PutAccountDeliveryAttributesResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct PutAccountDetailsRequest: AWSEncodableShape {
         /// Additional email addresses that you would like to be notified regarding Amazon SES matters.
         public let additionalContactEmailAddresses: [String]?
-        /// The language you would prefer to be contacted with.
+        /// The language you would prefer to be contacted with. The contact language can be one of EN or JA.
         public let contactLanguage: ContactLanguage?
         /// The type of email your account will send.
         public let mailType: MailType
@@ -5768,20 +6855,23 @@ extension SESv2 {
     }
 
     public struct PutConfigurationSetDeliveryOptionsRequest: AWSEncodableShape {
-        /// The name of the configuration set to associate with a dedicated IP pool.
+        /// The name of the configuration set to change the delivery options for.
         public let configurationSetName: String
         /// The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
         public let maxDeliverySeconds: Int64?
         /// The name of the dedicated IP pool to associate with the configuration set.
         public let sendingPoolName: String?
-        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is Require, messages are only delivered if a TLS connection can be established. If the value is Optional, messages can be delivered in plain text if a TLS connection can't be established.
+        /// The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the shared pool delivery mode of your account. Can be one of the following:    GLOBAL – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.    REGIONAL – Amazon SES delivers your email only from shared IP addresses in your sending Region.    ACCOUNT – The configuration set uses the shared pool delivery mode of your account.   If you don't specify a value, the current value doesn't change.
+        public let sharedPoolDeliveryMode: SharedPoolDeliveryMode?
+        /// Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is REQUIRE, messages are only delivered if a TLS connection can be established. If the value is OPTIONAL, messages can be delivered in plain text if a TLS connection can't be established.
         public let tlsPolicy: TlsPolicy?
 
         @inlinable
-        public init(configurationSetName: String, maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, tlsPolicy: TlsPolicy? = nil) {
+        public init(configurationSetName: String, maxDeliverySeconds: Int64? = nil, sendingPoolName: String? = nil, sharedPoolDeliveryMode: SharedPoolDeliveryMode? = nil, tlsPolicy: TlsPolicy? = nil) {
             self.configurationSetName = configurationSetName
             self.maxDeliverySeconds = maxDeliverySeconds
             self.sendingPoolName = sendingPoolName
+            self.sharedPoolDeliveryMode = sharedPoolDeliveryMode
             self.tlsPolicy = tlsPolicy
         }
 
@@ -5791,6 +6881,7 @@ extension SESv2 {
             request.encodePath(self.configurationSetName, key: "ConfigurationSetName")
             try container.encodeIfPresent(self.maxDeliverySeconds, forKey: .maxDeliverySeconds)
             try container.encodeIfPresent(self.sendingPoolName, forKey: .sendingPoolName)
+            try container.encodeIfPresent(self.sharedPoolDeliveryMode, forKey: .sharedPoolDeliveryMode)
             try container.encodeIfPresent(self.tlsPolicy, forKey: .tlsPolicy)
         }
 
@@ -5802,6 +6893,7 @@ extension SESv2 {
         private enum CodingKeys: String, CodingKey {
             case maxDeliverySeconds = "MaxDeliverySeconds"
             case sendingPoolName = "SendingPoolName"
+            case sharedPoolDeliveryMode = "SharedPoolDeliveryMode"
             case tlsPolicy = "TlsPolicy"
         }
     }
@@ -6223,7 +7315,7 @@ extension SESv2 {
     }
 
     public struct PutEmailIdentityMailFromAttributesRequest: AWSEncodableShape {
-        /// The action to take if the required MX record isn't found when you send an email. When you set this value to UseDefaultValue, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to RejectMessage, the Amazon SES API v2 returns a MailFromDomainNotVerified error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the Pending, Failed, and TemporaryFailure states.
+        /// The action to take if the required MX record isn't found when you send an email. When you set this value to USE_DEFAULT_VALUE, the mail is sent using amazonses.com as the MAIL FROM domain. When you set this value to REJECT_MESSAGE, the Amazon SES API v2 returns a MailFromDomainNotVerifiedException error, and doesn't attempt to deliver the email. These behaviors are taken when the custom MAIL FROM domain configuration is in the PENDING, FAILED, and TEMPORARY_FAILURE states.
         public let behaviorOnMxFailure: BehaviorOnMxFailure?
         /// The verified email identity.
         public let emailIdentity: String
@@ -6336,28 +7428,37 @@ extension SESv2 {
     public struct Recommendation: AWSDecodableShape {
         /// The first time this issue was encountered and the recommendation was generated.
         public let createdTimestamp: Date?
-        /// The recommendation description / disambiguator - e.g. DKIM1 and DKIM2 are different recommendations about your DKIM setup.
+        /// A description of the problem or a code identifying the specific issue, such as DKIM1 or DKIM2.
         public let description: String?
-        /// The recommendation impact, with values like HIGH or LOW.
+        /// How much the recommendation affects your sending. Possible values are NONE, LOW, MEDIUM, HIGH, and CRITICAL.
         public let impact: RecommendationImpact?
         /// The last time the recommendation was updated.
         public let lastUpdatedTimestamp: Date?
-        /// The resource affected by the recommendation, with values like arn:aws:ses:us-east-1:123456789012:identity/example.com.
+        /// The ID of the recommendation, when available. Use an ID returned by Amazon SES to call GetRecommendation, UpdateRecommendation, and ListRecommendationEvents. GetHealth also returns IDs for recommendations associated with a health issue. The recommendation ID is the only identifier these operations accept.
+        public let recommendationId: String?
+        /// The optional ARN of the resource affected by the recommendation, for example arn:aws:ses:us-east-1:123456789012:identity/example.com.
         public let resourceArn: String?
-        /// The recommendation status, with values like OPEN or FIXED.
+        /// The status of the recommendation. See RecommendationStatus for possible values.
         public let status: RecommendationStatus?
+        /// A one-line summary of the recommendation.
+        public let title: String?
         /// The recommendation type, with values like DKIM, SPF, DMARC, BIMI, or COMPLAINT.
         public let type: RecommendationType?
+        /// The aspect of email deliverability that the recommendation concerns: READINESS, DELIVERY, or ENGAGEMENT.
+        public let vital: HealthVitalName?
 
         @inlinable
-        public init(createdTimestamp: Date? = nil, description: String? = nil, impact: RecommendationImpact? = nil, lastUpdatedTimestamp: Date? = nil, resourceArn: String? = nil, status: RecommendationStatus? = nil, type: RecommendationType? = nil) {
+        public init(createdTimestamp: Date? = nil, description: String? = nil, impact: RecommendationImpact? = nil, lastUpdatedTimestamp: Date? = nil, recommendationId: String? = nil, resourceArn: String? = nil, status: RecommendationStatus? = nil, title: String? = nil, type: RecommendationType? = nil, vital: HealthVitalName? = nil) {
             self.createdTimestamp = createdTimestamp
             self.description = description
             self.impact = impact
             self.lastUpdatedTimestamp = lastUpdatedTimestamp
+            self.recommendationId = recommendationId
             self.resourceArn = resourceArn
             self.status = status
+            self.title = title
             self.type = type
+            self.vital = vital
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -6365,8 +7466,125 @@ extension SESv2 {
             case description = "Description"
             case impact = "Impact"
             case lastUpdatedTimestamp = "LastUpdatedTimestamp"
+            case recommendationId = "RecommendationId"
             case resourceArn = "ResourceArn"
             case status = "Status"
+            case title = "Title"
+            case type = "Type"
+            case vital = "Vital"
+        }
+    }
+
+    public struct RecommendationAction: AWSDecodableShape {
+        /// Amazon SES returns SES_MANAGED for changes it can make. CUSTOMER_MANAGED is reserved.
+        public let actionType: RecommendationActionType
+        /// A description of the proposed change.
+        public let description: String
+        /// Whether the change itself is reversible. Undo through UpdateRecommendation is unavailable, including for actions marked REVERSIBLE.
+        public let reversibility: RecommendationActionReversibility?
+        /// The execution status of the action. Amazon SES returns PENDING, IN_PROGRESS, or SUCCESS. FAILED is reserved. SUCCESS means the action completed. The recommendation becomes FIXED when its success condition is met. The recommendation's status reflects its lifecycle, including any decision you record.
+        public let status: RecommendationActionStatus
+
+        @inlinable
+        public init(actionType: RecommendationActionType, description: String, reversibility: RecommendationActionReversibility? = nil, status: RecommendationActionStatus) {
+            self.actionType = actionType
+            self.description = description
+            self.reversibility = reversibility
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionType = "ActionType"
+            case description = "Description"
+            case reversibility = "Reversibility"
+            case status = "Status"
+        }
+    }
+
+    public struct RecommendationDetails: AWSDecodableShape {
+        /// The optional change that Amazon SES proposes to fix the recommendation.
+        public let action: RecommendationAction?
+        /// The time when Amazon SES first found the problem.
+        public let createdTimestamp: Date?
+        /// A description of the problem and how to address it.
+        public let description: String?
+        /// How much the problem affects your sending: NONE, LOW, MEDIUM, HIGH, or CRITICAL.
+        public let impact: RecommendationImpact?
+        /// The time when the recommendation last changed.
+        public let lastUpdatedTimestamp: Date?
+        /// The ID of the recommendation.
+        public let recommendationId: String
+        /// The optional ARN of the resource affected by the recommendation.
+        public let resourceArn: String?
+        /// The status of the recommendation.
+        public let status: RecommendationStatus
+        /// The condition that must be met for Amazon SES to mark the recommendation FIXED.
+        public let successCondition: String?
+        /// A one-line summary of the recommendation.
+        public let title: String?
+        /// The recommendation type.
+        public let type: RecommendationType?
+        /// The aspect of email deliverability that the recommendation concerns: READINESS, DELIVERY, or ENGAGEMENT.
+        public let vital: HealthVitalName?
+
+        @inlinable
+        public init(action: RecommendationAction? = nil, createdTimestamp: Date? = nil, description: String? = nil, impact: RecommendationImpact? = nil, lastUpdatedTimestamp: Date? = nil, recommendationId: String, resourceArn: String? = nil, status: RecommendationStatus, successCondition: String? = nil, title: String? = nil, type: RecommendationType? = nil, vital: HealthVitalName? = nil) {
+            self.action = action
+            self.createdTimestamp = createdTimestamp
+            self.description = description
+            self.impact = impact
+            self.lastUpdatedTimestamp = lastUpdatedTimestamp
+            self.recommendationId = recommendationId
+            self.resourceArn = resourceArn
+            self.status = status
+            self.successCondition = successCondition
+            self.title = title
+            self.type = type
+            self.vital = vital
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case createdTimestamp = "CreatedTimestamp"
+            case description = "Description"
+            case impact = "Impact"
+            case lastUpdatedTimestamp = "LastUpdatedTimestamp"
+            case recommendationId = "RecommendationId"
+            case resourceArn = "ResourceArn"
+            case status = "Status"
+            case successCondition = "SuccessCondition"
+            case title = "Title"
+            case type = "Type"
+            case vital = "Vital"
+        }
+    }
+
+    public struct RecommendationEvent: AWSDecodableShape {
+        /// A sentence that describes the event.
+        public let description: String
+        /// The ID of the event.
+        public let eventId: String
+        /// Data about the event that depends on the recommendation type, such as the email addresses or message IDs in the evidence. Each name has one or more values.
+        public let metadata: [String: [String]]?
+        /// The time when the event occurred.
+        public let timestamp: Date
+        /// The type of the event: EVIDENCE, ACTION, or OUTCOME.
+        public let type: RecommendationEventType
+
+        @inlinable
+        public init(description: String, eventId: String, metadata: [String: [String]]? = nil, timestamp: Date, type: RecommendationEventType) {
+            self.description = description
+            self.eventId = eventId
+            self.metadata = metadata
+            self.timestamp = timestamp
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case eventId = "EventId"
+            case metadata = "Metadata"
+            case timestamp = "Timestamp"
             case type = "Type"
         }
     }
@@ -6566,7 +7784,7 @@ extension SESv2 {
         public let configurationSetName: String?
         /// An object that contains the body of the message. You can specify a template message.
         public let defaultContent: BulkEmailContent
-        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
+        /// A list of tags, in the form of name/value pairs, to apply to an email that you send using the SendBulkEmail operation. Tags correspond to characteristics of the email that you define, so that you can publish email sending events.
         public let defaultEmailTags: [MessageTag]?
         /// The ID of the multi-region endpoint (global-endpoint).
         public let endpointId: String?
@@ -6700,7 +7918,7 @@ extension SESv2 {
         public let fromEmailAddress: String?
         /// This parameter is used only for sending authorization. It is the ARN of the identity that is associated with the sending authorization policy that permits you to use the email address specified in the FromEmailAddress parameter. For example, if the owner of example.com (which has ARN arn:aws:ses:us-east-1:123456789012:identity/example.com) attaches a policy to it that authorizes you to use sender@example.com, then you would specify the FromEmailAddressIdentityArn to be arn:aws:ses:us-east-1:123456789012:identity/example.com, and the FromEmailAddress to be sender@example.com. For more information about sending authorization, see the Amazon SES Developer Guide. For Raw emails, the FromEmailAddressIdentityArn value overrides the X-SES-SOURCE-ARN and X-SES-FROM-ARN headers specified in raw email message content.
         public let fromEmailAddressIdentityArn: String?
-        /// An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe.
+        /// An object used to specify a list or topic to which an email belongs, which will be used when a contact chooses to unsubscribe. If the configuration set that the email uses specifies ContactListOptions, this value overrides it for this email.
         public let listManagementOptions: ListManagementOptions?
         /// The "Reply-to" email addresses for the message. When the recipient replies to the message, each Reply-to address receives the reply.
         public let replyToAddresses: [String]?
@@ -7128,7 +8346,7 @@ extension SESv2 {
     public struct Tenant: AWSDecodableShape {
         /// The date and time when the tenant was created.
         public let createdTimestamp: Date?
-        /// The status of sending capability for the tenant.
+        /// The status of sending capability for the tenant:    ENABLED – Sending is allowed for the tenant.    DISABLED – Sending is prevented for the tenant.    REINSTATED – Sending is allowed even if there are active reputation findings.
         public let sendingStatus: SendingStatus?
         /// An object that contains information about the suppression list preferences for the tenant.
         public let suppressionAttributes: TenantSuppressionAttributes?
@@ -7166,6 +8384,8 @@ extension SESv2 {
     public struct TenantInfo: AWSDecodableShape {
         /// The date and time when the tenant was created.
         public let createdTimestamp: Date?
+        /// The status of sending capability for the tenant:    ENABLED – Sending is allowed for the tenant.    DISABLED – Sending is prevented for the tenant.    REINSTATED – Sending is allowed even if there are active reputation findings.
+        public let sendingStatus: SendingStatus?
         /// The Amazon Resource Name (ARN) of the tenant.
         public let tenantArn: String?
         /// A unique identifier for the tenant.
@@ -7174,8 +8394,9 @@ extension SESv2 {
         public let tenantName: String?
 
         @inlinable
-        public init(createdTimestamp: Date? = nil, tenantArn: String? = nil, tenantId: String? = nil, tenantName: String? = nil) {
+        public init(createdTimestamp: Date? = nil, sendingStatus: SendingStatus? = nil, tenantArn: String? = nil, tenantId: String? = nil, tenantName: String? = nil) {
             self.createdTimestamp = createdTimestamp
+            self.sendingStatus = sendingStatus
             self.tenantArn = tenantArn
             self.tenantId = tenantId
             self.tenantName = tenantName
@@ -7183,6 +8404,7 @@ extension SESv2 {
 
         private enum CodingKeys: String, CodingKey {
             case createdTimestamp = "CreatedTimestamp"
+            case sendingStatus = "SendingStatus"
             case tenantArn = "TenantArn"
             case tenantId = "TenantId"
             case tenantName = "TenantName"
@@ -7275,14 +8497,17 @@ extension SESv2 {
         public let description: String?
         /// The name of the topic the contact will see.
         public let displayName: String
+        /// Specifies whether Amazon SES manages subscriptions for the topic. If the value is DISABLED, Amazon SES doesn't add an unsubscribe link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't specify a value, the topic uses ENABLED. You set this value when you create the topic. An UpdateContactList request that specifies a different value for an existing topic fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change. A topic whose value is DISABLED isn't in TopicDefaultPreferences, and isn't in the TopicPreferences of a GetContact or ListContacts response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.
+        public let subscriptionManagement: FeatureStatus?
         /// The name of the topic.
         public let topicName: String
 
         @inlinable
-        public init(defaultSubscriptionStatus: SubscriptionStatus, description: String? = nil, displayName: String, topicName: String) {
+        public init(defaultSubscriptionStatus: SubscriptionStatus, description: String? = nil, displayName: String, subscriptionManagement: FeatureStatus? = nil, topicName: String) {
             self.defaultSubscriptionStatus = defaultSubscriptionStatus
             self.description = description
             self.displayName = displayName
+            self.subscriptionManagement = subscriptionManagement
             self.topicName = topicName
         }
 
@@ -7290,6 +8515,7 @@ extension SESv2 {
             case defaultSubscriptionStatus = "DefaultSubscriptionStatus"
             case description = "Description"
             case displayName = "DisplayName"
+            case subscriptionManagement = "SubscriptionManagement"
             case topicName = "TopicName"
         }
     }
@@ -7349,20 +8575,28 @@ extension SESv2 {
     }
 
     public struct TrackingOptions: AWSEncodableShape & AWSDecodableShape {
-        /// The domain to use for tracking open and click events.
-        public let customRedirectDomain: String
+        /// The domain to use for tracking open and click events. This value is optional when you specify MessageThreading.
+        public let customRedirectDomain: String?
         /// The https policy to use for tracking open and click events.
         public let httpsPolicy: HttpsPolicy?
+        /// An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a Reply-To header and an X-SES-CONVERSATION-ID header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.
+        public let messageThreading: MessageThreading?
 
         @inlinable
-        public init(customRedirectDomain: String, httpsPolicy: HttpsPolicy? = nil) {
+        public init(customRedirectDomain: String? = nil, httpsPolicy: HttpsPolicy? = nil, messageThreading: MessageThreading? = nil) {
             self.customRedirectDomain = customRedirectDomain
             self.httpsPolicy = httpsPolicy
+            self.messageThreading = messageThreading
+        }
+
+        public func validate(name: String) throws {
+            try self.messageThreading?.validate(name: "\(name).messageThreading")
         }
 
         private enum CodingKeys: String, CodingKey {
             case customRedirectDomain = "CustomRedirectDomain"
             case httpsPolicy = "HttpsPolicy"
+            case messageThreading = "MessageThreading"
         }
     }
 
@@ -7435,18 +8669,30 @@ extension SESv2 {
     public struct UpdateConfigurationSetRequest: AWSEncodableShape {
         /// The name of the configuration set to update.
         public let configurationSetName: String
+        /// An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the configuration set. If you specify this value, it replaces the stored value. To stop applying a contact list or topic, specify NoContactListOptions. If the contact list or the topic that you specify doesn't exist, the request fails with a NotFoundException. When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your IAM policy must allow ses:UpdateConfigurationSet on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the request fails with an AccessDeniedException.
+        public let contactListOptions: ContactListOptions?
         /// The security options that apply to the MIME message itself for messages sent with the configuration set.
         public let messageSecurityOptions: MessageSecurityOptions?
+        /// The tracking options to update for the configuration set. Use the MessageThreading member to change the message threading options. You can specify only the message threading members that you want to change. Amazon SES API v2 does not change the members that you omit. To change the custom tracking domain, use PutConfigurationSetTrackingOptions.
+        public let trackingOptions: TrackingOptions?
 
         @inlinable
-        public init(configurationSetName: String, messageSecurityOptions: MessageSecurityOptions? = nil) {
+        public init(configurationSetName: String, contactListOptions: ContactListOptions? = nil, messageSecurityOptions: MessageSecurityOptions? = nil, trackingOptions: TrackingOptions? = nil) {
             self.configurationSetName = configurationSetName
+            self.contactListOptions = contactListOptions
             self.messageSecurityOptions = messageSecurityOptions
+            self.trackingOptions = trackingOptions
+        }
+
+        public func validate(name: String) throws {
+            try self.trackingOptions?.validate(name: "\(name).trackingOptions")
         }
 
         private enum CodingKeys: String, CodingKey {
             case configurationSetName = "ConfigurationSetName"
+            case contactListOptions = "ContactListOptions"
             case messageSecurityOptions = "MessageSecurityOptions"
+            case trackingOptions = "TrackingOptions"
         }
     }
 
@@ -7455,6 +8701,8 @@ extension SESv2 {
     }
 
     public struct UpdateContactListRequest: AWSEncodableShape {
+        /// The contact attributes schema of the contact list. The schema maps each attribute name to its type.   If you don't specify this value, Amazon SES API v2 doesn't change the schema.   If you specify a map, it replaces the schema of the contact list. A map with the same names and types as the current schema doesn't change the schema.   If you specify an empty map, Amazon SES API v2 removes the schema from the contact list.   An attribute that you add, or whose type you change, is PENDING until Amazon SES API v2 indexes the existing contacts of the contact list. You can't use a PENDING attribute in a ListContacts filter. While any attribute is PENDING, a request that changes the schema fails with a ConcurrentModificationException. Adding a schema to a contact list that already has contacts doesn't change those contacts. The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with ses:. An attribute can't be named *, because ListContacts reserves that name in AttributesToGet. Each type must be STRING, NUMBER, BOOLEAN, or DATE. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a BadRequestException. In an attribute name, a period (.) separates nesting levels. For example, address.city names the city value inside address, written as {"address": {"city": ...}}. A name can have at most 5 levels, a level can't be empty or contain [, ], or \, and a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as address together with address.city.
+        public let attributesSchema: [String: ContactAttributeType]?
         /// The name of the contact list.
         public let contactListName: String
         /// A description of what the contact list is about.
@@ -7463,7 +8711,8 @@ extension SESv2 {
         public let topics: [Topic]?
 
         @inlinable
-        public init(contactListName: String, description: String? = nil, topics: [Topic]? = nil) {
+        public init(attributesSchema: [String: ContactAttributeType]? = nil, contactListName: String, description: String? = nil, topics: [Topic]? = nil) {
+            self.attributesSchema = attributesSchema
             self.contactListName = contactListName
             self.description = description
             self.topics = topics
@@ -7472,12 +8721,23 @@ extension SESv2 {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.attributesSchema, forKey: .attributesSchema)
             request.encodePath(self.contactListName, key: "ContactListName")
             try container.encodeIfPresent(self.description, forKey: .description)
             try container.encodeIfPresent(self.topics, forKey: .topics)
         }
 
+        public func validate(name: String) throws {
+            try self.attributesSchema?.forEach {
+                try validate($0.key, name: "attributesSchema.key", parent: name, max: 64)
+                try validate($0.key, name: "attributesSchema.key", parent: name, min: 1)
+                try validate($0.key, name: "attributesSchema.key", parent: name, pattern: "^\\A[^\\p{C}\\p{Z}$]+\\z$")
+            }
+            try self.validate(self.attributesSchema, name: "attributesSchema", parent: name, max: 20)
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case attributesSchema = "AttributesSchema"
             case description = "Description"
             case topics = "Topics"
         }
@@ -7488,10 +8748,12 @@ extension SESv2 {
     }
 
     public struct UpdateContactRequest: AWSEncodableShape {
-        /// The attribute data attached to a contact.
+        /// The attribute data attached to a contact. The value can have a maximum of 1,000 characters. If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a BadRequestException and doesn't change the contact in any of the following cases:   The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.   The attribute data has a key, at any nesting level, that isn't in the schema.   A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate attributes.   A nested schema attribute is sent as one dotted key, such as {"address.city": "Seattle"} instead of {"address": {"city": "Seattle"}}.   Schema attributes are optional, and a null value counts as an absent attribute.
         public let attributesData: String?
         /// The name of the contact list.
         public let contactListName: String
+        /// The default subscription status of the contact. If you don't specify a value, the stored value doesn't change.
+        public let defaultSubscriptionStatus: DefaultContactSubscriptionStatus?
         /// The contact's email address.
         public let emailAddress: String
         /// The contact's preference for being opted-in to or opted-out of a topic.
@@ -7500,9 +8762,10 @@ extension SESv2 {
         public let unsubscribeAll: Bool?
 
         @inlinable
-        public init(attributesData: String? = nil, contactListName: String, emailAddress: String, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
+        public init(attributesData: String? = nil, contactListName: String, defaultSubscriptionStatus: DefaultContactSubscriptionStatus? = nil, emailAddress: String, topicPreferences: [TopicPreference]? = nil, unsubscribeAll: Bool? = nil) {
             self.attributesData = attributesData
             self.contactListName = contactListName
+            self.defaultSubscriptionStatus = defaultSubscriptionStatus
             self.emailAddress = emailAddress
             self.topicPreferences = topicPreferences
             self.unsubscribeAll = unsubscribeAll
@@ -7513,13 +8776,19 @@ extension SESv2 {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.attributesData, forKey: .attributesData)
             request.encodePath(self.contactListName, key: "ContactListName")
+            try container.encodeIfPresent(self.defaultSubscriptionStatus, forKey: .defaultSubscriptionStatus)
             request.encodePath(self.emailAddress, key: "EmailAddress")
             try container.encodeIfPresent(self.topicPreferences, forKey: .topicPreferences)
             try container.encodeIfPresent(self.unsubscribeAll, forKey: .unsubscribeAll)
         }
 
+        public func validate(name: String) throws {
+            try self.validate(self.attributesData, name: "attributesData", parent: name, max: 1000)
+        }
+
         private enum CodingKeys: String, CodingKey {
             case attributesData = "AttributesData"
+            case defaultSubscriptionStatus = "DefaultSubscriptionStatus"
             case topicPreferences = "TopicPreferences"
             case unsubscribeAll = "UnsubscribeAll"
         }
@@ -7649,6 +8918,39 @@ extension SESv2 {
     }
 
     public struct UpdateEmailTemplateResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct UpdateRecommendationRequest: AWSEncodableShape {
+        /// The ID of the recommendation that you decide on.
+        public let recommendationId: String
+        /// Your decision. Specify ACCEPTED or REJECTED. Omitting Status returns BadRequestException.  REVERTED is reserved. Sending it for an existing action returns ConflictException.
+        public let status: RecommendationDecision?
+
+        @inlinable
+        public init(recommendationId: String, status: RecommendationDecision? = nil) {
+            self.recommendationId = recommendationId
+            self.status = status
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.recommendationId, key: "RecommendationId")
+            try container.encodeIfPresent(self.status, forKey: .status)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, max: 64)
+            try self.validate(self.recommendationId, name: "recommendationId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "Status"
+        }
+    }
+
+    public struct UpdateRecommendationResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -7828,6 +9130,7 @@ public struct SESv2ErrorType: AWSErrorType {
         case badRequestException = "BadRequestException"
         case concurrentModificationException = "ConcurrentModificationException"
         case conflictException = "ConflictException"
+        case dnsSetupNotSupportedException = "DnsSetupNotSupportedException"
         case internalServiceErrorException = "InternalServiceErrorException"
         case invalidNextTokenException = "InvalidNextTokenException"
         case limitExceededException = "LimitExceededException"
@@ -7866,6 +9169,8 @@ public struct SESv2ErrorType: AWSErrorType {
     public static var concurrentModificationException: Self { .init(.concurrentModificationException) }
     /// If there is already an ongoing account details update under review.
     public static var conflictException: Self { .init(.conflictException) }
+    /// The DNS provider of the domain doesn't support automatic setup. This can happen because Amazon SES couldn't identify a provider that offers automatic setup for the domain, or the provider it found isn't one Amazon SES supports.
+    public static var dnsSetupNotSupportedException: Self { .init(.dnsSetupNotSupportedException) }
     /// The request couldn't be processed because an error occurred with the Amazon SES API v2.
     public static var internalServiceErrorException: Self { .init(.internalServiceErrorException) }
     /// The specified request includes an invalid or expired token.

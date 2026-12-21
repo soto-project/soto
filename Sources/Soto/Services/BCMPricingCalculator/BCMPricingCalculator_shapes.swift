@@ -98,6 +98,14 @@ extension BCMPricingCalculator {
         public var description: String { return self.rawValue }
     }
 
+    public enum GetUsageLinesEstimatedCostErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case badRequest = "BAD_REQUEST"
+        case conflict = "CONFLICT"
+        case internalServerError = "INTERNAL_SERVER_ERROR"
+        case notFound = "NOT_FOUND"
+        public var description: String { return self.rawValue }
+    }
+
     public enum GroupSharingPreferenceEnum: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case open = "OPEN"
         case prioritized = "PRIORITIZED"
@@ -167,6 +175,16 @@ extension BCMPricingCalculator {
         case afterDiscounts = "AFTER_DISCOUNTS"
         case afterDiscountsAndCommitments = "AFTER_DISCOUNTS_AND_COMMITMENTS"
         case beforeDiscounts = "BEFORE_DISCOUNTS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ValidationExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cannotParse = "cannotParse"
+        case disallowedRate = "disallowedRate"
+        case fieldValidationFailed = "fieldValidationFailed"
+        case invalidRequestFromMember = "invalidRequestFromMember"
+        case other = "other"
+        case unknownOperation = "unknownOperation"
         public var description: String { return self.rawValue }
     }
 
@@ -298,7 +316,7 @@ extension BCMPricingCalculator {
     }
 
     public struct AddSavingsPlanAction: AWSEncodableShape & AWSDecodableShape {
-        ///  The hourly commitment, in the same currency of the savingsPlanOfferingId. This is a value between 0.001 and 1 million. You cannot specify more than five digits after the decimal point.
+        ///  The hourly commitment, in the same currency of the savingsPlanOfferingId. This is a value between 0.001 and 1 million. You can't specify more than five digits after the decimal point.
         public let commitment: Double?
         ///  The ID of the Savings Plan offering to add. For more information, see  DescribeSavingsPlansOfferings.
         public let savingsPlanOfferingId: String?
@@ -456,7 +474,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchCreateBillScenarioCommitmentModificationResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the commitment item keys that cannot be created in the Bill Scenario.
+        ///  Returns the list of errors reason and the commitment item keys that can't be created in the Bill Scenario.
         public let errors: [BatchCreateBillScenarioCommitmentModificationError]?
         ///  Returns the list of successful commitment line items that were created for the Bill Scenario.
         public let items: [BatchCreateBillScenarioCommitmentModificationItem]?
@@ -658,7 +676,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchCreateBillScenarioUsageModificationResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the usage item keys that cannot be created in the Bill Scenario.
+        ///  Returns the list of errors reason and the usage item keys that can't be created in the Bill Scenario.
         public let errors: [BatchCreateBillScenarioUsageModificationError]?
         ///  Returns the list of successful usage line items that were created for the Bill Scenario.
         public let items: [BatchCreateBillScenarioUsageModificationItem]?
@@ -862,7 +880,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchCreateWorkloadEstimateUsageResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the usage item keys that cannot be created in the Workload estimate.
+        ///  Returns the list of errors reason and the usage item keys that can't be created in the Workload estimate.
         public let errors: [BatchCreateWorkloadEstimateUsageError]?
         ///  Returns the list of successful usage line items that were created for the Workload estimate.
         public let items: [BatchCreateWorkloadEstimateUsageItem]?
@@ -933,7 +951,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchDeleteBillScenarioCommitmentModificationResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the commitment item keys that cannot be deleted from the Bill Scenario.
+        ///  Returns the list of errors reason and the commitment item keys that can't be deleted from the Bill Scenario.
         public let errors: [BatchDeleteBillScenarioCommitmentModificationError]?
 
         @inlinable
@@ -1000,7 +1018,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchDeleteBillScenarioUsageModificationResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the usage item keys that cannot be deleted from the Bill Scenario.
+        ///  Returns the list of errors reason and the usage item keys that can't be deleted from the Bill Scenario.
         public let errors: [BatchDeleteBillScenarioUsageModificationError]?
 
         @inlinable
@@ -1067,7 +1085,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchDeleteWorkloadEstimateUsageResponse: AWSDecodableShape {
-        ///  Returns the list of errors reason and the usage item keys that cannot be deleted from the Workload estimate.
+        ///  Returns the list of errors reason and the usage item keys that can't be deleted from the Workload estimate.
         public let errors: [BatchDeleteWorkloadEstimateUsageError]?
 
         @inlinable
@@ -1158,7 +1176,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchUpdateBillScenarioCommitmentModificationResponse: AWSDecodableShape {
-        ///  Returns the list of error reasons and commitment line item IDs that could not be updated for the Bill Scenario.
+        ///  Returns the list of error reasons and commitment line item IDs that couldn't be updated for the Bill Scenario.
         public let errors: [BatchUpdateBillScenarioCommitmentModificationError]?
         ///  Returns the list of successful commitment line items that were updated for a Bill Scenario.
         public let items: [BillScenarioCommitmentModificationItem]?
@@ -1257,7 +1275,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchUpdateBillScenarioUsageModificationResponse: AWSDecodableShape {
-        ///  Returns the list of error reasons and usage line item IDs that could not be updated for the Bill Scenario.
+        ///  Returns the list of error reasons and usage line item IDs that couldn't be updated for the Bill Scenario.
         public let errors: [BatchUpdateBillScenarioUsageModificationError]?
         ///  Returns the list of successful usage line items that were updated for a Bill Scenario.
         public let items: [BillScenarioUsageModificationItem]?
@@ -1356,7 +1374,7 @@ extension BCMPricingCalculator {
     }
 
     public struct BatchUpdateWorkloadEstimateUsageResponse: AWSDecodableShape {
-        ///  Returns the list of error reasons and usage line item IDs that could not be updated for the Workload estimate.
+        ///  Returns the list of error reasons and usage line item IDs that couldn't be updated for the Workload estimate.
         public let errors: [BatchUpdateWorkloadEstimateUsageError]?
         ///  Returns the list of successful usage line items that were updated for a Workload estimate.
         public let items: [WorkloadEstimateUsageItem]?
@@ -1759,9 +1777,9 @@ extension BCMPricingCalculator {
 
     public struct ConflictException: AWSErrorShape {
         public let message: String
-        ///  The identifier of the resource that was not found.
+        ///  The identifier of the resource that is in a conflicting state.
         public let resourceId: String
-        ///  The type of the resource that was not found.
+        ///  The type of the resource that is in a conflicting state.
         public let resourceType: String
 
         @inlinable
@@ -1882,7 +1900,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  This attribute provides the reason if a Bill estimate result generation fails.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of your newly created Bill estimate.
         public let id: String
@@ -1926,7 +1944,7 @@ extension BCMPricingCalculator {
         public let clientToken: String?
         /// The arn of the cost category used in the reserved and prioritized group sharing.
         public let costCategoryGroupSharingPreferenceArn: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  A descriptive name for the bill scenario.
         public let name: String
@@ -1990,7 +2008,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  An error message if the bill scenario creation failed.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier for the created bill scenario.
         public let id: String
@@ -2030,7 +2048,7 @@ extension BCMPricingCalculator {
         public let clientToken: String?
         ///  A descriptive name for the workload estimate.
         public let name: String
-        ///  The type of pricing rates to use for the estimate.
+        ///  The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS.
         public let rateType: WorkloadEstimateRateType?
         ///  The tags to apply to the workload estimate.
         public let tags: [String: String]?
@@ -2306,7 +2324,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  An error message if the bill estimate retrieval failed.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of the retrieved bill estimate.
         public let id: String
@@ -2376,7 +2394,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  An error message if the bill scenario retrieval failed.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of the retrieved bill scenario.
         public let id: String
@@ -2434,6 +2452,192 @@ extension BCMPricingCalculator {
             case managementAccountRateTypeSelections = "managementAccountRateTypeSelections"
             case memberAccountRateTypeSelections = "memberAccountRateTypeSelections"
             case standaloneAccountRateTypeSelections = "standaloneAccountRateTypeSelections"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostError: AWSDecodableShape {
+        ///  The code associated with the error.
+        public let errorCode: GetUsageLinesEstimatedCostErrorCode
+        ///  The message that describes the error.
+        public let errorMessage: String
+        ///  The key of the usage line in the request that couldn't be priced.
+        public let key: String
+        ///  The operation of the usage line that couldn't be priced.
+        public let operation: String
+        ///  The Amazon Web Services service code of the usage line that couldn't be priced.
+        public let serviceCode: String
+        ///  The usage type of the usage line that couldn't be priced.
+        public let usageType: String
+
+        @inlinable
+        public init(errorCode: GetUsageLinesEstimatedCostErrorCode, errorMessage: String, key: String, operation: String, serviceCode: String, usageType: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.key = key
+            self.operation = operation
+            self.serviceCode = serviceCode
+            self.usageType = usageType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+            case key = "key"
+            case operation = "operation"
+            case serviceCode = "serviceCode"
+            case usageType = "usageType"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostEstimatedCost: AWSDecodableShape {
+        ///  The estimated cost for the given usage amount.
+        public let cost: Double?
+        ///  The currency of the estimated cost.
+        public let currency: CurrencyCode?
+        ///  The usage amount that was priced.
+        public let usageAmount: Double?
+        ///  The unit of the usage amount, for example Hrs or GB-Mo.
+        public let usageUnit: String?
+
+        @inlinable
+        public init(cost: Double? = nil, currency: CurrencyCode? = nil, usageAmount: Double? = nil, usageUnit: String? = nil) {
+            self.cost = cost
+            self.currency = currency
+            self.usageAmount = usageAmount
+            self.usageUnit = usageUnit
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cost = "cost"
+            case currency = "currency"
+            case usageAmount = "usageAmount"
+            case usageUnit = "usageUnit"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostInput: AWSEncodableShape {
+        ///  The usage amount to price for the usage line in the usage type's pricing unit. This value must be 0 or greater.
+        public let amount: Double
+        ///  A unique identifier for the usage line in the request. Use the key to match the usage line with its result in lineItems or errors in the response.
+        public let key: String
+        ///  The operation of the usage line, for example RunInstances.
+        public let operation: String
+        ///  The Amazon Web Services service code of the usage line, for example AmazonEC2.
+        public let serviceCode: String
+        ///  The usage type of the usage line, for example BoxUsage:t3.micro.
+        public let usageType: String
+
+        @inlinable
+        public init(amount: Double, key: String, operation: String, serviceCode: String, usageType: String) {
+            self.amount = amount
+            self.key = key
+            self.operation = operation
+            self.serviceCode = serviceCode
+            self.usageType = usageType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.amount, name: "amount", parent: name, min: 0.0)
+            try self.validate(self.key, name: "key", parent: name, max: 10)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[a-zA-Z0-9]*$")
+            try self.validate(self.operation, name: "operation", parent: name, max: 32)
+            try self.validate(self.operation, name: "operation", parent: name, pattern: "^[-a-zA-Z0-9\\.\\-_:, \\/()]*$")
+            try self.validate(self.serviceCode, name: "serviceCode", parent: name, max: 32)
+            try self.validate(self.serviceCode, name: "serviceCode", parent: name, pattern: "^[-a-zA-Z0-9\\.\\-_:, \\/()]*$")
+            try self.validate(self.usageType, name: "usageType", parent: name, max: 128)
+            try self.validate(self.usageType, name: "usageType", parent: name, pattern: "^[-a-zA-Z0-9\\.\\-_:, \\/()]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amount = "amount"
+            case key = "key"
+            case operation = "operation"
+            case serviceCode = "serviceCode"
+            case usageType = "usageType"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostLineItem: AWSDecodableShape {
+        ///  The estimated cost of the usage amount in the request.
+        public let estimatedCost: GetUsageLinesEstimatedCostEstimatedCost?
+        ///  The key of the usage line in the request.
+        public let key: String
+        ///  The operation of the usage line.
+        public let operation: String?
+        ///  The Amazon Web Services service code of the usage line.
+        public let serviceCode: String?
+        ///  The usage type of the usage line.
+        public let usageType: String?
+
+        @inlinable
+        public init(estimatedCost: GetUsageLinesEstimatedCostEstimatedCost? = nil, key: String, operation: String? = nil, serviceCode: String? = nil, usageType: String? = nil) {
+            self.estimatedCost = estimatedCost
+            self.key = key
+            self.operation = operation
+            self.serviceCode = serviceCode
+            self.usageType = usageType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case estimatedCost = "estimatedCost"
+            case key = "key"
+            case operation = "operation"
+            case serviceCode = "serviceCode"
+            case usageType = "usageType"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostRequest: AWSEncodableShape {
+        ///  The type of pricing rates to use to estimate the cost of the usage lines. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE_DISCOUNTS
+        public let rateType: RateType
+        ///  The usage lines that you want to estimate. You can include up to 500 usage lines in a request.
+        public let usage: [GetUsageLinesEstimatedCostInput]
+
+        @inlinable
+        public init(rateType: RateType, usage: [GetUsageLinesEstimatedCostInput]) {
+            self.rateType = rateType
+            self.usage = usage
+        }
+
+        public func validate(name: String) throws {
+            try self.usage.forEach {
+                try $0.validate(name: "\(name).usage[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case rateType = "rateType"
+            case usage = "usage"
+        }
+    }
+
+    public struct GetUsageLinesEstimatedCostResponse: AWSDecodableShape {
+        ///  The currency of the costs in the response.
+        public let currency: CurrencyCode?
+        ///  The usage lines that couldn't be priced, and the reason that each one couldn't be priced.
+        public let errors: [GetUsageLinesEstimatedCostError]?
+        ///  The estimated cost of each usage line that was priced.
+        public let lineItems: [GetUsageLinesEstimatedCostLineItem]?
+        ///  The type of pricing rates used to estimate the cost of the usage lines.
+        public let rateType: RateType?
+        ///  The sum of the estimated costs of all usage lines that were priced. Usage lines returned in errors aren't included.
+        public let totalCost: Double?
+
+        @inlinable
+        public init(currency: CurrencyCode? = nil, errors: [GetUsageLinesEstimatedCostError]? = nil, lineItems: [GetUsageLinesEstimatedCostLineItem]? = nil, rateType: RateType? = nil, totalCost: Double? = nil) {
+            self.currency = currency
+            self.errors = errors
+            self.lineItems = lineItems
+            self.rateType = rateType
+            self.totalCost = totalCost
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case currency = "currency"
+            case errors = "errors"
+            case lineItems = "lineItems"
+            case rateType = "rateType"
+            case totalCost = "totalCost"
         }
     }
 
@@ -2554,6 +2758,29 @@ extension BCMPricingCalculator {
             case serviceCode = "serviceCode"
             case usageAccountId = "usageAccountId"
             case usageType = "usageType"
+        }
+    }
+
+    public struct InternalServerException: AWSErrorShape {
+        public let message: String
+        ///  An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
+        public let retryAfterSeconds: Int?
+
+        @inlinable
+        public init(message: String, retryAfterSeconds: Int? = nil) {
+            self.message = message
+            self.retryAfterSeconds = retryAfterSeconds
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.message = try container.decode(String.self, forKey: .message)
+            self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
         }
     }
 
@@ -3274,9 +3501,9 @@ extension BCMPricingCalculator {
 
     public struct ResourceNotFoundException: AWSErrorShape {
         public let message: String
-        ///  The identifier of the resource that was not found.
+        ///  The identifier of the resource that wasn't found.
         public let resourceId: String
-        ///  The type of the resource that was not found.
+        ///  The type of the resource that wasn't found.
         public let resourceType: String
 
         @inlinable
@@ -3358,6 +3585,39 @@ extension BCMPricingCalculator {
         public init() {}
     }
 
+    public struct ThrottlingException: AWSErrorShape {
+        public let message: String
+        /// The quota code that exceeded the throttling limit.
+        public let quotaCode: String?
+        /// The service code that exceeded the throttling limit. Retry your request, but if the problem persists, contact Amazon Web Services support.
+        public let retryAfterSeconds: Int?
+        /// The service code that exceeded the throttling limit.
+        public let serviceCode: String?
+
+        @inlinable
+        public init(message: String, quotaCode: String? = nil, retryAfterSeconds: Int? = nil, serviceCode: String? = nil) {
+            self.message = message
+            self.quotaCode = quotaCode
+            self.retryAfterSeconds = retryAfterSeconds
+            self.serviceCode = serviceCode
+        }
+
+        public init(from decoder: Decoder) throws {
+            let response = decoder.userInfo[.awsResponse]! as! ResponseDecodingContainer
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            self.message = try container.decode(String.self, forKey: .message)
+            self.quotaCode = try container.decodeIfPresent(String.self, forKey: .quotaCode)
+            self.retryAfterSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Retry-After")
+            self.serviceCode = try container.decodeIfPresent(String.self, forKey: .serviceCode)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case quotaCode = "quotaCode"
+            case serviceCode = "serviceCode"
+        }
+    }
+
     public struct UntagResourceRequest: AWSEncodableShape {
         ///  The Amazon Resource Name (ARN) of the resource to remove tags from.
         public let arn: String
@@ -3437,7 +3697,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  An error message if the bill estimate update failed.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of the updated bill estimate.
         public let id: String
@@ -3481,7 +3741,7 @@ extension BCMPricingCalculator {
         public let costCategoryGroupSharingPreferenceArn: String?
         ///  The new expiration date for the bill scenario.
         public let expiresAt: Date?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of the bill scenario to update.
         public let identifier: String
@@ -3528,7 +3788,7 @@ extension BCMPricingCalculator {
         public let expiresAt: Date?
         ///  An error message if the bill scenario update failed.
         public let failureMessage: String?
-        /// The setting for the reserved instance and savings plan group sharing used in this estimate.
+        /// The setting for the reserved instance and savings plans group sharing used in this estimate.
         public let groupSharingPreference: GroupSharingPreferenceEnum?
         ///  The unique identifier of the updated bill scenario.
         public let id: String
@@ -3754,6 +4014,45 @@ extension BCMPricingCalculator {
         }
     }
 
+    public struct ValidationException: AWSErrorShape {
+        ///  The list of fields that are invalid.
+        public let fieldList: [ValidationExceptionField]?
+        public let message: String
+        ///  The reason for the validation exception.
+        public let reason: ValidationExceptionReason?
+
+        @inlinable
+        public init(fieldList: [ValidationExceptionField]? = nil, message: String, reason: ValidationExceptionReason? = nil) {
+            self.fieldList = fieldList
+            self.message = message
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldList = "fieldList"
+            case message = "message"
+            case reason = "reason"
+        }
+    }
+
+    public struct ValidationExceptionField: AWSDecodableShape {
+        ///  The error message describing why the field failed validation.
+        public let message: String
+        ///  The name of the field that failed validation.
+        public let name: String
+
+        @inlinable
+        public init(message: String, name: String) {
+            self.message = message
+            self.name = name
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+            case name = "name"
+        }
+    }
+
     public struct WorkloadEstimateSummary: AWSDecodableShape {
         ///  The currency of the estimated cost.
         public let costCurrency: CurrencyCode?
@@ -3914,15 +4213,15 @@ public struct BCMPricingCalculatorErrorType: AWSErrorType {
     /// return error code string
     public var errorCode: String { self.error.rawValue }
 
-    ///  You do not have sufficient access to perform this action.
+    ///  The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
-    ///  The request could not be processed because of conflict in the current state of the resource.
+    ///  The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request.
     public static var conflictException: Self { .init(.conflictException) }
     ///  The requested data is currently unavailable.
     public static var dataUnavailableException: Self { .init(.dataUnavailableException) }
     ///  An internal error has occurred. Retry your request, but if the problem persists, contact Amazon Web Services support.
     public static var internalServerException: Self { .init(.internalServerException) }
-    ///  The specified resource was not found.
+    ///  The specified resource wasn't found.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
     ///  The request would cause you to exceed your service quota.
     public static var serviceQuotaExceededException: Self { .init(.serviceQuotaExceededException) }
@@ -3935,8 +4234,11 @@ public struct BCMPricingCalculatorErrorType: AWSErrorType {
 extension BCMPricingCalculatorErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
         "ConflictException": BCMPricingCalculator.ConflictException.self,
+        "InternalServerException": BCMPricingCalculator.InternalServerException.self,
         "ResourceNotFoundException": BCMPricingCalculator.ResourceNotFoundException.self,
-        "ServiceQuotaExceededException": BCMPricingCalculator.ServiceQuotaExceededException.self
+        "ServiceQuotaExceededException": BCMPricingCalculator.ServiceQuotaExceededException.self,
+        "ThrottlingException": BCMPricingCalculator.ThrottlingException.self,
+        "ValidationException": BCMPricingCalculator.ValidationException.self
     ]
 }
 

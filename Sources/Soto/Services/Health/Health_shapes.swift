@@ -25,6 +25,11 @@ import Foundation
 extension Health {
     // MARK: Enums
 
+    public enum AccountTagType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accountResourceTag = "ACCOUNT_RESOURCE_TAG"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EntityStatusCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case impaired = "IMPAIRED"
         case pending = "PENDING"
@@ -89,7 +94,49 @@ extension Health {
         public var description: String { return self.rawValue }
     }
 
+    public enum OrganizationTagType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case organizationAccountTag = "ORGANIZATION_ACCOUNT_TAG"
+        case organizationResourceTag = "ORGANIZATION_RESOURCE_TAG"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TagKeyStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TagsOnboardingStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TagsOnboardingStatusForOrganization: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     // MARK: Shapes
+
+    public struct AccountEntity: AWSDecodableShape {
+        /// The 12-digit Amazon Web Services account numbers that contains the affected entities.
+        public let accountId: String?
+        /// A map of tag key-value pairs attached to the affected account.
+        public let accountTags: [String: String]?
+
+        @inlinable
+        public init(accountId: String? = nil, accountTags: [String: String]? = nil) {
+            self.accountId = accountId
+            self.accountTags = accountTags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case accountTags = "accountTags"
+        }
+    }
 
     public struct AccountEntityAggregate: AWSDecodableShape {
         /// The 12-digit Amazon Web Services account numbers that contains the affected entities.
@@ -113,7 +160,64 @@ extension Health {
         }
     }
 
+    public struct AccountTag: AWSDecodableShape {
+        /// The tag key.
+        public let key: String?
+        /// The type of tag (resource tag or account tag).
+        public let type: AccountTagType?
+        /// The tag value.
+        public let value: String?
+
+        @inlinable
+        public init(key: String? = nil, type: AccountTagType? = nil, value: String? = nil) {
+            self.key = key
+            self.type = type
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case type = "type"
+            case value = "value"
+        }
+    }
+
+    public struct AffectedAccountFilter: AWSEncodableShape {
+        /// The unique identifier for the event. The event ARN has the
+        /// arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
+        /// format. For example, an event ARN might look like the following:  arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-DEF456
+        public let eventArn: String?
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. Matching is case sensitive, and the filter matches when at least one key in the map matches. An account is returned when its own tags, or the tags of one of its affected resources, match.
+        public let tags: [String: [String]]?
+
+        @inlinable
+        public init(eventArn: String? = nil, tags: [String: [String]]? = nil) {
+            self.eventArn = eventArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.eventArn, name: "eventArn", parent: name, max: 1600)
+            try self.validate(self.eventArn, name: "eventArn", parent: name, pattern: "^arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:/[\\w-]+){3}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventArn = "eventArn"
+            case tags = "tags"
+        }
+    }
+
     public struct AffectedEntity: AWSDecodableShape {
+        /// A map of account tag key-value pairs for the account that owns the affected entity. This field is returned only by DescribeAffectedEntitiesForOrganization and is not populated by DescribeAffectedEntities.
+        public let accountTags: [String: String]?
         /// The 12-digit Amazon Web Services account number that contains the affected entity.
         public let awsAccountId: String?
         /// The unique identifier for the entity. Format: arn:aws:health:entity-region:aws-account:entity/entity-id . Example: arn:aws:health:us-east-1:111222333444:entity/AVh5GGT7ul1arKr1sE1K
@@ -130,13 +234,14 @@ extension Health {
         public let eventArn: String?
         /// The most recent time that the entity was updated.
         public let lastUpdatedTime: Date?
+        /// A map of resource tag key-value pairs attached to the affected entity.
+        public let resourceTags: [String: String]?
         /// The most recent status of the entity affected by the event. The possible values are IMPAIRED, UNIMPAIRED, UNKNOWN, PENDING, and RESOLVED.
         public let statusCode: EntityStatusCode?
-        /// A map of entity tags attached to the affected entity.  Currently, the tags property isn't supported.
-        public let tags: [String: String]?
 
         @inlinable
-        public init(awsAccountId: String? = nil, entityArn: String? = nil, entityMetadata: [String: String]? = nil, entityUrl: String? = nil, entityValue: String? = nil, eventArn: String? = nil, lastUpdatedTime: Date? = nil, statusCode: EntityStatusCode? = nil, tags: [String: String]? = nil) {
+        public init(accountTags: [String: String]? = nil, awsAccountId: String? = nil, entityArn: String? = nil, entityMetadata: [String: String]? = nil, entityUrl: String? = nil, entityValue: String? = nil, eventArn: String? = nil, lastUpdatedTime: Date? = nil, resourceTags: [String: String]? = nil, statusCode: EntityStatusCode? = nil) {
+            self.accountTags = accountTags
             self.awsAccountId = awsAccountId
             self.entityArn = entityArn
             self.entityMetadata = entityMetadata
@@ -144,11 +249,12 @@ extension Health {
             self.entityValue = entityValue
             self.eventArn = eventArn
             self.lastUpdatedTime = lastUpdatedTime
+            self.resourceTags = resourceTags
             self.statusCode = statusCode
-            self.tags = tags
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accountTags = "accountTags"
             case awsAccountId = "awsAccountId"
             case entityArn = "entityArn"
             case entityMetadata = "entityMetadata"
@@ -156,8 +262,104 @@ extension Health {
             case entityValue = "entityValue"
             case eventArn = "eventArn"
             case lastUpdatedTime = "lastUpdatedTime"
+            case resourceTags = "resourceTags"
             case statusCode = "statusCode"
-            case tags = "tags"
+        }
+    }
+
+    public struct ConfigureTagsForOrganizationRequest: AWSEncodableShape {
+        /// The list of tag keys to configure for Health event tracking across the organization.
+        public let tagKeys: [TagKeyForOrganization]
+
+        @inlinable
+        public init(tagKeys: [TagKeyForOrganization]) {
+            self.tagKeys = tagKeys
+        }
+
+        public func validate(name: String) throws {
+            try self.tagKeys.forEach {
+                try $0.validate(name: "\(name).tagKeys[]")
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 10)
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagKeys = "tagKeys"
+        }
+    }
+
+    public struct ConfigureTagsForOrganizationResponse: AWSDecodableShape {
+        /// The list of tag keys that were successfully configured for the organization, with the current status of each tag key.
+        public let configuredTagKeys: [OrganizationTagKey]?
+
+        @inlinable
+        public init(configuredTagKeys: [OrganizationTagKey]? = nil) {
+            self.configuredTagKeys = configuredTagKeys
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuredTagKeys = "configuredTagKeys"
+        }
+    }
+
+    public struct ConfigureTagsRequest: AWSEncodableShape {
+        /// The list of resource tag keys to configure for Health event tracking.
+        public let tagKeys: [ConfigureTagsTagKey]
+
+        @inlinable
+        public init(tagKeys: [ConfigureTagsTagKey]) {
+            self.tagKeys = tagKeys
+        }
+
+        public func validate(name: String) throws {
+            try self.tagKeys.forEach {
+                try $0.validate(name: "\(name).tagKeys[]")
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 10)
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagKeys = "tagKeys"
+        }
+    }
+
+    public struct ConfigureTagsResponse: AWSDecodableShape {
+        /// The list of resource tag keys that were successfully configured.
+        public let configuredTagKeys: [ResourceTagKey]?
+
+        @inlinable
+        public init(configuredTagKeys: [ResourceTagKey]? = nil) {
+            self.configuredTagKeys = configuredTagKeys
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case configuredTagKeys = "configuredTagKeys"
+        }
+    }
+
+    public struct ConfigureTagsTagKey: AWSEncodableShape {
+        /// Whether this tag key is enabled for EventBridge notifications.
+        public let enabledForEventBridge: Bool?
+        /// The tag key name.
+        public let key: String
+
+        @inlinable
+        public init(enabledForEventBridge: Bool? = nil, key: String) {
+            self.enabledForEventBridge = enabledForEventBridge
+            self.key = key
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 127)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledForEventBridge = "enabledForEventBridge"
+            case key = "key"
         }
     }
 
@@ -184,6 +386,8 @@ extension Health {
         /// arn:aws:health:event-region::event/SERVICE/EVENT_TYPE_CODE/EVENT_TYPE_PLUS_ID
         /// format. For example, an event ARN might look like the following:  arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-DEF456
         public let eventArn: String
+        /// Values to narrow the results returned.
+        public let filter: AffectedAccountFilter?
         /// The maximum number of items to return in one batch, between 10 and 100, inclusive.
         public let maxResults: Int?
         /// If the results of a search are large, only a portion of the
@@ -193,8 +397,9 @@ extension Health {
         public let nextToken: String?
 
         @inlinable
-        public init(eventArn: String, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(eventArn: String, filter: AffectedAccountFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.eventArn = eventArn
+            self.filter = filter
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -202,6 +407,7 @@ extension Health {
         public func validate(name: String) throws {
             try self.validate(self.eventArn, name: "eventArn", parent: name, max: 1600)
             try self.validate(self.eventArn, name: "eventArn", parent: name, pattern: "^arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:/[\\w-]+){3}$")
+            try self.filter?.validate(name: "\(name).filter")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 10)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 10000)
@@ -211,12 +417,15 @@ extension Health {
 
         private enum CodingKeys: String, CodingKey {
             case eventArn = "eventArn"
+            case filter = "filter"
             case maxResults = "maxResults"
             case nextToken = "nextToken"
         }
     }
 
     public struct DescribeAffectedAccountsForOrganizationResponse: AWSDecodableShape {
+        /// The list of affected account entities, including account IDs and their associated tags.
+        public let affectedAccountEntities: [AccountEntity]?
         /// A JSON set of elements of the affected accounts.
         public let affectedAccounts: [String]?
         /// This parameter specifies if the Health event is a public Amazon Web Services service event or an account-specific event.   If the eventScopeCode value is PUBLIC, then the affectedAccounts value is always empty.   If the eventScopeCode value is ACCOUNT_SPECIFIC, then the affectedAccounts value lists the affected Amazon Web Services accounts in your organization. For example, if an event affects a service such as Amazon Elastic Compute Cloud and you have Amazon Web Services accounts that use that service, those account IDs appear in the response.   If the eventScopeCode value is NONE, then the eventArn that you specified in the request is invalid or doesn't exist.
@@ -228,13 +437,15 @@ extension Health {
         public let nextToken: String?
 
         @inlinable
-        public init(affectedAccounts: [String]? = nil, eventScopeCode: EventScopeCode? = nil, nextToken: String? = nil) {
+        public init(affectedAccountEntities: [AccountEntity]? = nil, affectedAccounts: [String]? = nil, eventScopeCode: EventScopeCode? = nil, nextToken: String? = nil) {
+            self.affectedAccountEntities = affectedAccountEntities
             self.affectedAccounts = affectedAccounts
             self.eventScopeCode = eventScopeCode
             self.nextToken = nextToken
         }
 
         private enum CodingKeys: String, CodingKey {
+            case affectedAccountEntities = "affectedAccountEntities"
             case affectedAccounts = "affectedAccounts"
             case eventScopeCode = "eventScopeCode"
             case nextToken = "nextToken"
@@ -397,11 +608,14 @@ extension Health {
         public let awsAccountIds: [String]?
         /// A list of event ARNs (unique identifiers). For example: "arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"
         public let eventArns: [String]
+        /// Values to narrow the results returned.
+        public let filter: OrganizationEntityAggregateFilter?
 
         @inlinable
-        public init(awsAccountIds: [String]? = nil, eventArns: [String]) {
+        public init(awsAccountIds: [String]? = nil, eventArns: [String], filter: OrganizationEntityAggregateFilter? = nil) {
             self.awsAccountIds = awsAccountIds
             self.eventArns = eventArns
+            self.filter = filter
         }
 
         public func validate(name: String) throws {
@@ -417,11 +631,13 @@ extension Health {
             }
             try self.validate(self.eventArns, name: "eventArns", parent: name, max: 25)
             try self.validate(self.eventArns, name: "eventArns", parent: name, min: 1)
+            try self.filter?.validate(name: "\(name).filter")
         }
 
         private enum CodingKeys: String, CodingKey {
             case awsAccountIds = "awsAccountIds"
             case eventArns = "eventArns"
+            case filter = "filter"
         }
     }
 
@@ -442,10 +658,13 @@ extension Health {
     public struct DescribeEntityAggregatesRequest: AWSEncodableShape {
         /// A list of event ARNs (unique identifiers). For example: "arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"
         public let eventArns: [String]?
+        /// Values to narrow the results returned.
+        public let filter: EntityAggregateFilter?
 
         @inlinable
-        public init(eventArns: [String]? = nil) {
+        public init(eventArns: [String]? = nil, filter: EntityAggregateFilter? = nil) {
             self.eventArns = eventArns
+            self.filter = filter
         }
 
         public func validate(name: String) throws {
@@ -455,10 +674,12 @@ extension Health {
             }
             try self.validate(self.eventArns, name: "eventArns", parent: name, max: 50)
             try self.validate(self.eventArns, name: "eventArns", parent: name, min: 1)
+            try self.filter?.validate(name: "\(name).filter")
         }
 
         private enum CodingKeys: String, CodingKey {
             case eventArns = "eventArns"
+            case filter = "filter"
         }
     }
 
@@ -830,6 +1051,241 @@ extension Health {
         }
     }
 
+    public struct DescribeServiceLifecycleRequest: AWSEncodableShape {
+        /// Values to narrow the results returned.
+        public let filter: ServiceLifecycleFilter?
+        /// The maximum number of items to return in one batch, between 10 and 100, inclusive.
+        public let maxResults: Int?
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filter: ServiceLifecycleFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 20)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 10000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 4)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9=/+_.-]{4,10000}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "filter"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeServiceLifecycleResponse: AWSDecodableShape {
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+        /// The list of service lifecycle entries matching the filter criteria.
+        public let serviceLifecycles: [ServiceLifecycle]?
+
+        @inlinable
+        public init(nextToken: String? = nil, serviceLifecycles: [ServiceLifecycle]? = nil) {
+            self.nextToken = nextToken
+            self.serviceLifecycles = serviceLifecycles
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case serviceLifecycles = "serviceLifecycles"
+        }
+    }
+
+    public struct DescribeTagKeysForOrganizationResponse: AWSDecodableShape {
+        /// The list of configured tag keys for the organization and their status.
+        public let keys: [OrganizationTagKey]?
+
+        @inlinable
+        public init(keys: [OrganizationTagKey]? = nil) {
+            self.keys = keys
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keys = "keys"
+        }
+    }
+
+    public struct DescribeTagKeysResponse: AWSDecodableShape {
+        /// The list of configured resource tag keys and their status.
+        public let keys: [ResourceTagKey]?
+
+        @inlinable
+        public init(keys: [ResourceTagKey]? = nil) {
+            self.keys = keys
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keys = "keys"
+        }
+    }
+
+    public struct DescribeTagsForOrganizationFilter: AWSEncodableShape {
+        /// The types of tags to include in the results.
+        public let tagTypes: [OrganizationTagType]?
+
+        @inlinable
+        public init(tagTypes: [OrganizationTagType]? = nil) {
+            self.tagTypes = tagTypes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tagTypes, name: "tagTypes", parent: name, max: 2)
+            try self.validate(self.tagTypes, name: "tagTypes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagTypes = "tagTypes"
+        }
+    }
+
+    public struct DescribeTagsForOrganizationRequest: AWSEncodableShape {
+        /// Values to narrow the results returned.
+        public let filter: DescribeTagsForOrganizationFilter?
+        /// The maximum number of items to return in one batch, between 10 and 100, inclusive.
+        public let maxResults: Int?
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+
+        @inlinable
+        public init(filter: DescribeTagsForOrganizationFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 10000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 4)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9=/+_.-]{4,10000}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filter = "filter"
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeTagsForOrganizationResponse: AWSDecodableShape {
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+        /// The list of tags associated with Health events across the organization.
+        public let tags: [OrganizationTag]?
+
+        @inlinable
+        public init(nextToken: String? = nil, tags: [OrganizationTag]? = nil) {
+            self.nextToken = nextToken
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case tags = "tags"
+        }
+    }
+
+    public struct DescribeTagsOnboardingStatusForOrganizationResponse: AWSDecodableShape {
+        /// The current onboarding status of the tags feature for the organization.
+        public let status: TagsOnboardingStatusForOrganization?
+
+        @inlinable
+        public init(status: TagsOnboardingStatusForOrganization? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+        }
+    }
+
+    public struct DescribeTagsOnboardingStatusResponse: AWSDecodableShape {
+        /// The current onboarding status of the tags feature for the account.
+        public let status: TagsOnboardingStatus?
+
+        @inlinable
+        public init(status: TagsOnboardingStatus? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+        }
+    }
+
+    public struct DescribeTagsRequest: AWSEncodableShape {
+        /// The maximum number of items to return in one batch, between 10 and 100, inclusive.
+        public let maxResults: Int?
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 10000)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 4)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[a-zA-Z0-9=/+_.-]{4,10000}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct DescribeTagsResponse: AWSDecodableShape {
+        /// If the results of a search are large, only a portion of the
+        /// results are returned, and a nextToken pagination token is returned in the response. To
+        /// retrieve the next batch of results, reissue the search request and include the returned token.
+        /// When all results have been returned, the response does not contain a pagination token value.
+        public let nextToken: String?
+        /// The list of resource tags associated with Health events.
+        public let tags: [AccountTag]?
+
+        @inlinable
+        public init(nextToken: String? = nil, tags: [AccountTag]? = nil) {
+            self.nextToken = nextToken
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case tags = "tags"
+        }
+    }
+
     public struct EntityAccountFilter: AWSEncodableShape {
         /// The 12-digit Amazon Web Services account numbers that contains the affected entities.
         public let awsAccountId: String?
@@ -839,12 +1295,15 @@ extension Health {
         public let eventArn: String
         /// A list of entity status codes.
         public let statusCodes: [EntityStatusCode]?
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. Matching is case sensitive, and the filter matches when at least one key in the map matches. An entity is returned when the tags of the resource, or of the account it belongs to, match. When you specify several filters in organizationEntityAccountFilters, the tags must be identical in every filter.
+        public let tags: [String: [String]]?
 
         @inlinable
-        public init(awsAccountId: String? = nil, eventArn: String, statusCodes: [EntityStatusCode]? = nil) {
+        public init(awsAccountId: String? = nil, eventArn: String, statusCodes: [EntityStatusCode]? = nil, tags: [String: [String]]? = nil) {
             self.awsAccountId = awsAccountId
             self.eventArn = eventArn
             self.statusCodes = statusCodes
+            self.tags = tags
         }
 
         public func validate(name: String) throws {
@@ -854,12 +1313,21 @@ extension Health {
             try self.validate(self.eventArn, name: "eventArn", parent: name, pattern: "^arn:aws(-[a-z]+(-[a-z]+)?)?:health:[^:]*:[^:]*:event(?:/[\\w-]+){3}$")
             try self.validate(self.statusCodes, name: "statusCodes", parent: name, max: 5)
             try self.validate(self.statusCodes, name: "statusCodes", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
         }
 
         private enum CodingKeys: String, CodingKey {
             case awsAccountId = "awsAccountId"
             case eventArn = "eventArn"
             case statusCodes = "statusCodes"
+            case tags = "tags"
         }
     }
 
@@ -887,6 +1355,31 @@ extension Health {
         }
     }
 
+    public struct EntityAggregateFilter: AWSEncodableShape {
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. Matching is case sensitive, and the filter matches when at least one key in the map matches. Only entities whose tags match are included in the aggregates.
+        public let tags: [String: [String]]?
+
+        @inlinable
+        public init(tags: [String: [String]]? = nil) {
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
+        }
+    }
+
     public struct EntityFilter: AWSEncodableShape {
         /// A list of entity ARNs (unique identifiers).
         public let entityArns: [String]?
@@ -898,11 +1391,11 @@ extension Health {
         public let lastUpdatedTimes: [DateTimeRange]?
         /// A list of entity status codes (IMPAIRED, UNIMPAIRED, or UNKNOWN).
         public let statusCodes: [EntityStatusCode]?
-        /// A map of entity tags attached to the affected entity.  Currently, the tags property isn't supported.
-        public let tags: [[String: String]]?
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. The filter matches when at least one key in the map matches.
+        public let tags: [String: [String]]?
 
         @inlinable
-        public init(entityArns: [String]? = nil, entityValues: [String]? = nil, eventArns: [String], lastUpdatedTimes: [DateTimeRange]? = nil, statusCodes: [EntityStatusCode]? = nil, tags: [[String: String]]? = nil) {
+        public init(entityArns: [String]? = nil, entityValues: [String]? = nil, eventArns: [String], lastUpdatedTimes: [DateTimeRange]? = nil, statusCodes: [EntityStatusCode]? = nil, tags: [String: [String]]? = nil) {
             self.entityArns = entityArns
             self.entityValues = entityValues
             self.eventArns = eventArns
@@ -935,9 +1428,13 @@ extension Health {
             try self.validate(self.statusCodes, name: "statusCodes", parent: name, max: 5)
             try self.validate(self.statusCodes, name: "statusCodes", parent: name, min: 1)
             try self.tags?.forEach {
-                try validate($0, name: "tags[]", parent: name, max: 50)
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
             }
-            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1153,11 +1650,11 @@ extension Health {
         public let services: [String]?
         /// A list of dates and times that the event began.
         public let startTimes: [DateTimeRange]?
-        /// A map of entity tags attached to the affected entity.  Currently, the tags property isn't supported.
-        public let tags: [[String: String]]?
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. The filter matches when at least one key in the map matches.
+        public let tags: [String: [String]]?
 
         @inlinable
-        public init(actionabilities: [EventActionability]? = nil, availabilityZones: [String]? = nil, endTimes: [DateTimeRange]? = nil, entityArns: [String]? = nil, entityValues: [String]? = nil, eventArns: [String]? = nil, eventStatusCodes: [EventStatusCode]? = nil, eventTypeCategories: [EventTypeCategory]? = nil, eventTypeCodes: [String]? = nil, lastUpdatedTimes: [DateTimeRange]? = nil, personas: [EventPersona]? = nil, regions: [String]? = nil, services: [String]? = nil, startTimes: [DateTimeRange]? = nil, tags: [[String: String]]? = nil) {
+        public init(actionabilities: [EventActionability]? = nil, availabilityZones: [String]? = nil, endTimes: [DateTimeRange]? = nil, entityArns: [String]? = nil, entityValues: [String]? = nil, eventArns: [String]? = nil, eventStatusCodes: [EventStatusCode]? = nil, eventTypeCategories: [EventTypeCategory]? = nil, eventTypeCodes: [String]? = nil, lastUpdatedTimes: [DateTimeRange]? = nil, personas: [EventPersona]? = nil, regions: [String]? = nil, services: [String]? = nil, startTimes: [DateTimeRange]? = nil, tags: [String: [String]]? = nil) {
             self.actionabilities = actionabilities
             self.availabilityZones = availabilityZones
             self.endTimes = endTimes
@@ -1235,9 +1732,13 @@ extension Health {
             try self.validate(self.startTimes, name: "startTimes", parent: name, max: 10)
             try self.validate(self.startTimes, name: "startTimes", parent: name, min: 1)
             try self.tags?.forEach {
-                try validate($0, name: "tags[]", parent: name, max: 50)
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
             }
-            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1347,6 +1848,36 @@ extension Health {
         }
     }
 
+    public struct LifecycleEvent: AWSDecodableShape {
+        /// The date of the lifecycle event.
+        public let date: Date?
+        /// A description of the lifecycle event.
+        public let description: String?
+        /// The potential impact risks associated with this lifecycle event.
+        public let impactRisks: [String]?
+        /// The type of lifecycle event (for example, end-of-support, end-of-life).
+        public let lifecycleEventType: String?
+        /// The Amazon Web Services Regions affected by this lifecycle event.
+        public let regions: [String]?
+
+        @inlinable
+        public init(date: Date? = nil, description: String? = nil, impactRisks: [String]? = nil, lifecycleEventType: String? = nil, regions: [String]? = nil) {
+            self.date = date
+            self.description = description
+            self.impactRisks = impactRisks
+            self.lifecycleEventType = lifecycleEventType
+            self.regions = regions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case date = "date"
+            case description = "description"
+            case impactRisks = "impactRisks"
+            case lifecycleEventType = "lifecycleEventType"
+            case regions = "regions"
+        }
+    }
+
     public struct OrganizationAffectedEntitiesErrorItem: AWSDecodableShape {
         /// The 12-digit Amazon Web Services account numbers that contains the affected entities.
         public let awsAccountId: String?
@@ -1398,6 +1929,31 @@ extension Health {
             case count = "count"
             case eventArn = "eventArn"
             case statuses = "statuses"
+        }
+    }
+
+    public struct OrganizationEntityAggregateFilter: AWSEncodableShape {
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. Matching is case sensitive, and the filter matches when at least one key in the map matches. Only entities whose tags match are included in the aggregates.
+        public let tags: [String: [String]]?
+
+        @inlinable
+        public init(tags: [String: [String]]? = nil) {
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
         }
     }
 
@@ -1492,7 +2048,7 @@ extension Health {
         /// Error information returned when a DescribeEventDetailsForOrganization operation can't find a specified event.
         public let awsAccountId: String?
         /// A message that describes the error. If you call the DescribeEventDetailsForOrganization operation and receive one of the following errors, follow the recommendations in the message:   We couldn't find a public event that matches your request. To find an event that is account specific, you must enter an Amazon Web Services account ID in the request.   We couldn't find an account specific event for the specified Amazon Web Services account. To find an event that is public, you must enter a null value for the Amazon Web Services account ID in the request.   Your Amazon Web Services account doesn't include the Amazon Web Services Support plan required to use the
-        /// Health API. You must have either a Business, Enterprise On-Ramp, or Enterprise Support plan.
+        /// Health API. You must have either a Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan.
         public let errorMessage: String?
         /// The name of the error.
         public let errorName: String?
@@ -1543,9 +2099,11 @@ extension Health {
         /// The Amazon Web Services services associated with the event. For example, EC2, RDS.
         public let services: [String]?
         public let startTime: DateTimeRange?
+        /// A map of tag keys to lists of tag values. A tag matches when its key is in the map and its value is one of the values listed for that key. Matching is case sensitive, and the filter matches when at least one key in the map matches. An event is returned when one of its affected accounts, or one of the entities of those accounts, has tags that match.
+        public let tags: [String: [String]]?
 
         @inlinable
-        public init(actionabilities: [EventActionability]? = nil, awsAccountIds: [String]? = nil, endTime: DateTimeRange? = nil, entityArns: [String]? = nil, entityValues: [String]? = nil, eventStatusCodes: [EventStatusCode]? = nil, eventTypeCategories: [EventTypeCategory]? = nil, eventTypeCodes: [String]? = nil, lastUpdatedTime: DateTimeRange? = nil, personas: [EventPersona]? = nil, regions: [String]? = nil, services: [String]? = nil, startTime: DateTimeRange? = nil) {
+        public init(actionabilities: [EventActionability]? = nil, awsAccountIds: [String]? = nil, endTime: DateTimeRange? = nil, entityArns: [String]? = nil, entityValues: [String]? = nil, eventStatusCodes: [EventStatusCode]? = nil, eventTypeCategories: [EventTypeCategory]? = nil, eventTypeCodes: [String]? = nil, lastUpdatedTime: DateTimeRange? = nil, personas: [EventPersona]? = nil, regions: [String]? = nil, services: [String]? = nil, startTime: DateTimeRange? = nil, tags: [String: [String]]? = nil) {
             self.actionabilities = actionabilities
             self.awsAccountIds = awsAccountIds
             self.endTime = endTime
@@ -1559,6 +2117,7 @@ extension Health {
             self.regions = regions
             self.services = services
             self.startTime = startTime
+            self.tags = tags
         }
 
         public func validate(name: String) throws {
@@ -1609,6 +2168,14 @@ extension Health {
             }
             try self.validate(self.services, name: "services", parent: name, max: 10)
             try self.validate(self.services, name: "services", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 127)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z0-9 _.:\\/=+\\-@]{1,127}$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 50)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 10)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1625,6 +2192,147 @@ extension Health {
             case regions = "regions"
             case services = "services"
             case startTime = "startTime"
+            case tags = "tags"
+        }
+    }
+
+    public struct OrganizationTag: AWSDecodableShape {
+        /// The tag key.
+        public let key: String?
+        /// The type of organization tag.
+        public let type: OrganizationTagType?
+        /// The tag value.
+        public let value: String?
+
+        @inlinable
+        public init(key: String? = nil, type: OrganizationTagType? = nil, value: String? = nil) {
+            self.key = key
+            self.type = type
+            self.value = value
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case type = "type"
+            case value = "value"
+        }
+    }
+
+    public struct OrganizationTagKey: AWSDecodableShape {
+        /// Whether this tag key is enabled for EventBridge notifications.
+        public let enabledForEventBridge: Bool?
+        /// The tag key name.
+        public let key: String?
+        /// The current status of the tag key configuration.
+        public let status: TagKeyStatus?
+
+        @inlinable
+        public init(enabledForEventBridge: Bool? = nil, key: String? = nil, status: TagKeyStatus? = nil) {
+            self.enabledForEventBridge = enabledForEventBridge
+            self.key = key
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledForEventBridge = "enabledForEventBridge"
+            case key = "key"
+            case status = "status"
+        }
+    }
+
+    public struct ResourceTagKey: AWSDecodableShape {
+        /// Whether this tag key is enabled for EventBridge notifications.
+        public let enabledForEventBridge: Bool?
+        /// The tag key name.
+        public let key: String?
+        /// The current status of the tag key configuration.
+        public let status: TagKeyStatus?
+
+        @inlinable
+        public init(enabledForEventBridge: Bool? = nil, key: String? = nil, status: TagKeyStatus? = nil) {
+            self.enabledForEventBridge = enabledForEventBridge
+            self.key = key
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledForEventBridge = "enabledForEventBridge"
+            case key = "key"
+            case status = "status"
+        }
+    }
+
+    public struct ServiceLifecycle: AWSDecodableShape {
+        /// The list of lifecycle events for this service version.
+        public let lifecycleEvents: [LifecycleEvent]?
+        /// The recommended version to upgrade to.
+        public let recommendedVersion: String?
+        /// The name of the Amazon Web Services service.
+        public let service: String?
+        /// A human-readable title for the lifecycle entry.
+        public let title: String?
+        /// The version of the service.
+        public let version: String?
+
+        @inlinable
+        public init(lifecycleEvents: [LifecycleEvent]? = nil, recommendedVersion: String? = nil, service: String? = nil, title: String? = nil, version: String? = nil) {
+            self.lifecycleEvents = lifecycleEvents
+            self.recommendedVersion = recommendedVersion
+            self.service = service
+            self.title = title
+            self.version = version
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lifecycleEvents = "lifecycleEvents"
+            case recommendedVersion = "recommendedVersion"
+            case service = "service"
+            case title = "title"
+            case version = "version"
+        }
+    }
+
+    public struct ServiceLifecycleFilter: AWSEncodableShape {
+        /// The Amazon Web Services service name to filter by.
+        public let service: String?
+
+        @inlinable
+        public init(service: String? = nil) {
+            self.service = service
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.service, name: "service", parent: name, max: 30)
+            try self.validate(self.service, name: "service", parent: name, min: 2)
+            try self.validate(self.service, name: "service", parent: name, pattern: "^[^:/]{2,30}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case service = "service"
+        }
+    }
+
+    public struct TagKeyForOrganization: AWSEncodableShape {
+        /// Whether this tag key is enabled for EventBridge notifications.
+        public let enabledForEventBridge: Bool?
+        /// The tag key name.
+        public let key: String
+
+        @inlinable
+        public init(enabledForEventBridge: Bool? = nil, key: String) {
+            self.enabledForEventBridge = enabledForEventBridge
+            self.key = key
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 127)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+\\-@]{1,127}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabledForEventBridge = "enabledForEventBridge"
+            case key = "key"
         }
     }
 }

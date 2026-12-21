@@ -46,6 +46,7 @@ extension FSx {
         case storageOptimization = "STORAGE_OPTIMIZATION"
         case storageTypeOptimization = "STORAGE_TYPE_OPTIMIZATION"
         case throughputOptimization = "THROUGHPUT_OPTIMIZATION"
+        case volumeCloneSplit = "VOLUME_CLONE_SPLIT"
         case volumeInitializeWithSnapshot = "VOLUME_INITIALIZE_WITH_SNAPSHOT"
         case volumeRestore = "VOLUME_RESTORE"
         case volumeUpdate = "VOLUME_UPDATE"
@@ -59,6 +60,13 @@ extension FSx {
         case creating = "CREATING"
         case deleteFailed = "DELETE_FAILED"
         case deleting = "DELETING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AllowedSvmMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case all = "ALL"
+        case none = "NONE"
+        case specified = "SPECIFIED"
         public var description: String { return self.rawValue }
     }
 
@@ -95,6 +103,24 @@ extension FSx {
         case automatic = "AUTOMATIC"
         case awsBackup = "AWS_BACKUP"
         case userInitiated = "USER_INITIATED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CloneSplitAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case start = "START"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ClusterPeerFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fileSystemId = "file-system-id"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ClusterPeerLifecycle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case created = "CREATED"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
         public var description: String { return self.rawValue }
     }
 
@@ -280,8 +306,10 @@ extension FSx {
     public enum OntapDeploymentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case multiAz1 = "MULTI_AZ_1"
         case multiAz2 = "MULTI_AZ_2"
+        case multiAz3 = "MULTI_AZ_3"
         case singleAz1 = "SINGLE_AZ_1"
         case singleAz2 = "SINGLE_AZ_2"
+        case singleAz3 = "SINGLE_AZ_3"
         public var description: String { return self.rawValue }
     }
 
@@ -430,6 +458,56 @@ extension FSx {
         public var description: String { return self.rawValue }
     }
 
+    public enum SnapmirrorPolicyFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fileSystemId = "file-system-id"
+        case storageVirtualMachineId = "storage-virtual-machine-id"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorPolicyLifecycle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case created = "CREATED"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorPolicyScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case filesystem = "FILESYSTEM"
+        case svm = "SVM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorPolicySnapshotCopyMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case copyAllSourceSnapshots = "COPY_ALL_SOURCE_SNAPSHOTS"
+        case copyLatestSourceSnapshot = "COPY_LATEST_SOURCE_SNAPSHOT"
+        case noCreateSnapshotOnSource = "NO_CREATE_SNAPSHOT_ON_SOURCE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorRelationshipFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case destinationVolumeId = "destination-volume-id"
+        case fileSystemId = "file-system-id"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorRelationshipLifecycle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case created = "CREATED"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapmirrorRelationshipState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case brokenOff = "BROKEN_OFF"
+        case paused = "PAUSED"
+        case snapmirrored = "SNAPMIRRORED"
+        case transferring = "TRANSFERRING"
+        case uninitialized = "UNINITIALIZED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SnapshotFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case fileSystemId = "file-system-id"
         case volumeId = "volume-id"
@@ -440,7 +518,45 @@ extension FSx {
         case available = "AVAILABLE"
         case creating = "CREATING"
         case deleting = "DELETING"
+        case failed = "FAILED"
         case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapshotPolicyFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fileSystemId = "file-system-id"
+        case storageVirtualMachineId = "storage-virtual-machine-id"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapshotPolicyLifecycle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case created = "CREATED"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapshotPolicyRetentionPeriodType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case days = "DAYS"
+        case hours = "HOURS"
+        case infinite = "INFINITE"
+        case minutes = "MINUTES"
+        case months = "MONTHS"
+        case seconds = "SECONDS"
+        case years = "YEARS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapshotPolicyScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case filesystem = "FILESYSTEM"
+        case svm = "SVM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SnapshotType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case ontap = "ONTAP"
+        case openzfs = "OPENZFS"
         public var description: String { return self.rawValue }
     }
 
@@ -478,6 +594,45 @@ extension FSx {
         public var description: String { return self.rawValue }
     }
 
+    public enum StorageVirtualMachinePeerApplication: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fileCopy = "FILE_COPY"
+        case flexcache = "FLEXCACHE"
+        case lunCopy = "LUN_COPY"
+        case snapmirror = "SNAPMIRROR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageVirtualMachinePeerFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case fileSystemId = "file-system-id"
+        case storageVirtualMachineId = "storage-virtual-machine-id"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageVirtualMachinePeerLifecycle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case created = "CREATED"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageVirtualMachinePeerState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case initializing = "INITIALIZING"
+        case initiated = "INITIATED"
+        case peered = "PEERED"
+        case pending = "PENDING"
+        case rejected = "REJECTED"
+        case suspended = "SUSPENDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StorageVirtualMachinePeerUpdateState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case peered = "PEERED"
+        case rejected = "REJECTED"
+        case suspended = "SUSPENDED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum StorageVirtualMachineRootVolumeSecurityStyle: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case mixed = "MIXED"
         case ntfs = "NTFS"
@@ -503,6 +658,13 @@ extension FSx {
 
     public enum Unit: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case days = "DAYS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum UpdatableSnapmirrorRelationshipState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case brokenOff = "BROKEN_OFF"
+        case paused = "PAUSED"
+        case snapmirrored = "SNAPMIRRORED"
         public var description: String { return self.rawValue }
     }
 
@@ -622,13 +784,13 @@ extension FSx {
         public let administrativeActionType: AdministrativeActionType?
         public let failureDetails: AdministrativeActionFailureDetails?
         public let message: String?
-        /// The percentage-complete status of a STORAGE_OPTIMIZATION  or DOWNLOAD_DATA_FROM_BACKUP administrative action. Does not apply to any other administrative action type.
+        /// The percentage-complete status of a STORAGE_OPTIMIZATION, DOWNLOAD_DATA_FROM_BACKUP, or VOLUME_CLONE_SPLIT administrative action. Does not apply to any other administrative action type.
         public let progressPercent: Int?
         /// The remaining bytes to transfer for the FSx for OpenZFS snapshot that you're copying.
         public let remainingTransferBytes: Int64?
         /// The time that the administrative action request was received.
         public let requestTime: Date?
-        /// The status of the administrative action, as follows:    FAILED - Amazon FSx failed to process the administrative action successfully.    IN_PROGRESS - Amazon FSx is processing the administrative action.    PENDING - Amazon FSx is waiting to process the administrative action.    COMPLETED - Amazon FSx has finished processing the administrative task. For a backup restore to a second-generation FSx for ONTAP file system,  indicates that all data has been downloaded to the volume, and clients now have read-write access to volume.    UPDATED_OPTIMIZING - For a storage-capacity increase update, Amazon FSx has updated the file system with the new storage capacity, and is now performing the storage-optimization process.    PENDING - For a backup restore to a second-generation FSx for ONTAP file system,  indicates that the file metadata is being downloaded onto the volume. The volume's Lifecycle state is CREATING.    IN_PROGRESS - For a backup restore to a second-generation FSx for ONTAP file system,  indicates that all metadata has been downloaded to the new volume and client can access data with read-only access  while Amazon FSx downloads the file data to the volume. Track the progress of this process with the ProgressPercent element.
+        /// The status of the administrative action, as follows:    FAILED - Amazon FSx failed to process the administrative action successfully.    IN_PROGRESS - Amazon FSx is processing the administrative action.    PENDING - Amazon FSx is waiting to process the administrative action.    COMPLETED - Amazon FSx has finished processing the administrative task. For a backup restore to a second-generation or third-generation FSx for ONTAP file system,  indicates that all data has been downloaded to the volume, and clients now have read-write access to volume.    UPDATED_OPTIMIZING - For a storage-capacity increase update, Amazon FSx has updated the file system with the new storage capacity, and is now performing the storage-optimization process.    PENDING - For a backup restore to a second-generation or third-generation FSx for ONTAP file system,  indicates that the file metadata is being downloaded onto the volume. The volume's Lifecycle state is CREATING.    IN_PROGRESS - For a backup restore to a second-generation or third-generation FSx for ONTAP file system,  indicates that all metadata has been downloaded to the new volume and client can access data with read-only access  while Amazon FSx downloads the file data to the volume. Track the progress of this process with the ProgressPercent element.
         public let status: Status?
         /// The target value for the administration action, provided in the UpdateFileSystem operation. Returned for FILE_SYSTEM_UPDATE administrative actions.
         public let targetFileSystemValues: FileSystem?
@@ -985,12 +1147,139 @@ extension FSx {
         }
     }
 
+    public struct CloneConfiguration: AWSDecodableShape {
+        /// The ID of the parent volume that the clone was created from.
+        public let parentVolumeId: String?
+        /// The ID of the snapshot of the parent volume that the clone was created from, if you specified one when you created the clone.
+        public let snapshotId: String?
+
+        @inlinable
+        public init(parentVolumeId: String? = nil, snapshotId: String? = nil) {
+            self.parentVolumeId = parentVolumeId
+            self.snapshotId = snapshotId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case parentVolumeId = "ParentVolumeId"
+            case snapshotId = "SnapshotId"
+        }
+    }
+
+    public struct ClusterPeer: AWSDecodableShape {
+        /// The IDs of the SVMs on the file system that are preauthorized for SVM peering with the peer cluster, if AllowedSvmMode is SPECIFIED.
+        public let allowedSvmIds: [String]?
+        /// Indicates which SVMs on the file system are preauthorized for SVM peering with the peer cluster.
+        public let allowedSvmMode: AllowedSvmMode?
+        /// The authentication status of the cluster peer relationship.
+        public let authenticationStatus: ClusterPeerAuthenticationStatus?
+        /// The system-generated, unique ID of the cluster peer.
+        public let clusterPeerId: String?
+        /// The globally unique ID of the file system, assigned by Amazon FSx.
+        public let fileSystemId: String?
+        /// The lifecycle status of the cluster peer can be one of the following:    CREATED – The cluster peer is fully available for use.    CREATING – Amazon FSx is creating the cluster peer.    DELETING – Amazon FSx is deleting the cluster peer.    FAILED – Amazon FSx was unable to create the cluster peer.
+        public let lifecycle: ClusterPeerLifecycle?
+        /// The reason why the cluster peer lifecycle status changed.
+        public let lifecycleTransitionReason: LifecycleTransitionReason?
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the cluster peering passphrase.
+        public let passphraseSecretArn: String?
+        /// The IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster.
+        public let peerAddresses: [String]?
+        /// The name that the file system uses to identify the peer cluster.
+        public let peerClusterName: String?
+        public let resourceARN: String?
+        /// The status of the connection to the peer cluster.
+        public let status: String?
+        public let tags: [Tag]?
+        /// The cluster peer's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(allowedSvmIds: [String]? = nil, allowedSvmMode: AllowedSvmMode? = nil, authenticationStatus: ClusterPeerAuthenticationStatus? = nil, clusterPeerId: String? = nil, fileSystemId: String? = nil, lifecycle: ClusterPeerLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, passphraseSecretArn: String? = nil, peerAddresses: [String]? = nil, peerClusterName: String? = nil, resourceARN: String? = nil, status: String? = nil, tags: [Tag]? = nil, uuid: String? = nil) {
+            self.allowedSvmIds = allowedSvmIds
+            self.allowedSvmMode = allowedSvmMode
+            self.authenticationStatus = authenticationStatus
+            self.clusterPeerId = clusterPeerId
+            self.fileSystemId = fileSystemId
+            self.lifecycle = lifecycle
+            self.lifecycleTransitionReason = lifecycleTransitionReason
+            self.passphraseSecretArn = passphraseSecretArn
+            self.peerAddresses = peerAddresses
+            self.peerClusterName = peerClusterName
+            self.resourceARN = resourceARN
+            self.status = status
+            self.tags = tags
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowedSvmIds = "AllowedSvmIds"
+            case allowedSvmMode = "AllowedSvmMode"
+            case authenticationStatus = "AuthenticationStatus"
+            case clusterPeerId = "ClusterPeerId"
+            case fileSystemId = "FileSystemId"
+            case lifecycle = "Lifecycle"
+            case lifecycleTransitionReason = "LifecycleTransitionReason"
+            case passphraseSecretArn = "PassphraseSecretArn"
+            case peerAddresses = "PeerAddresses"
+            case peerClusterName = "PeerClusterName"
+            case resourceARN = "ResourceARN"
+            case status = "Status"
+            case tags = "Tags"
+            case uuid = "UUID"
+        }
+    }
+
+    public struct ClusterPeerAuthenticationStatus: AWSDecodableShape {
+        /// The status of the authentication that the cluster peer relationship is using.
+        public let inUse: String?
+        /// The authentication state of the cluster peer relationship.
+        public let state: String?
+
+        @inlinable
+        public init(inUse: String? = nil, state: String? = nil) {
+            self.inUse = inUse
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inUse = "InUse"
+            case state = "State"
+        }
+    }
+
+    public struct ClusterPeerFilter: AWSEncodableShape {
+        /// The name for this filter.
+        public let name: ClusterPeerFilterName?
+        /// The values of the filter. These are all the values for any of the applied filters.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: ClusterPeerFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 128)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
     public struct CompletionReport: AWSEncodableShape & AWSDecodableShape {
         /// Set Enabled to True to generate a CompletionReport when the task completes.  If set to true, then you need to provide a report Scope, Path, and Format.  Set Enabled to False if you do not want a CompletionReport generated when the task completes.
         public let enabled: Bool?
         /// Required if Enabled is set to true. Specifies the format of the CompletionReport. REPORT_CSV_20191124 is the only format currently supported. When Format is set to REPORT_CSV_20191124, the CompletionReport is provided in CSV format, and is delivered to {path}/task-{id}/failures.csv.
         public let format: ReportFormat?
-        /// Required if Enabled is set to true. Specifies the location of the report on the file system's linked S3 data repository. An absolute path that defines where the completion report will be stored in the destination location.  The Path you provide must be located within the file system’s ExportPath.  An example Path value is "s3://amzn-s3-demo-bucket/myExportPath/optionalPrefix". The report provides the following information for each file in the report: FilePath, FileStatus, and ErrorCode.
+        /// Required if Enabled is set to true. Specifies the location of the report on the file system's linked S3 data repository. An absolute path that defines where the completion report will be stored in the destination location. The Path you provide must be within the Amazon S3 location that the file system is linked to. That location depends on how the file system is configured:   The DataRepositoryPath of one of the associations, if the file system has data repository associations   The ExportPath, if the file system was created with an ImportPath and an ExportPath    For example, if an association links to s3://amzn-s3-demo-bucket/myPrefix, then s3://amzn-s3-demo-bucket/myPrefix/reports is valid. The path s3://amzn-s3-demo-bucket/reports is not. The report provides the following information for each file in the report: FilePath, FileStatus, and ErrorCode.
         public let path: String?
         /// Required if Enabled is set to true. Specifies the scope of the CompletionReport; FAILED_FILES_ONLY is the only scope currently supported.  When Scope is set to FAILED_FILES_ONLY, the CompletionReport only contains information about files that the data repository task failed to process.
         public let scope: ReportScope?
@@ -1231,7 +1520,7 @@ extension FSx {
         public let openZFSConfiguration: CreateAndAttachS3AccessPointOpenZFSConfiguration?
         /// Specifies the virtual private cloud (VPC) configuration if you're creating an access point that is restricted to a VPC.  For more information, see Creating access points restricted to a virtual private cloud.
         public let s3AccessPoint: CreateAndAttachS3AccessPointS3Configuration?
-        /// The type of S3 access point you want to create. Only OpenZFS is supported.
+        /// The type of S3 access point you want to create. Valid values are OPENZFS and ONTAP.
         public let type: S3AccessPointAttachmentType?
 
         @inlinable
@@ -1361,6 +1650,120 @@ extension FSx {
         }
     }
 
+    public struct CreateCloneConfiguration: AWSEncodableShape {
+        /// Specifies the ID of the volume to clone.
+        public let parentVolumeId: String?
+        /// Specifies the ID of a snapshot of the parent volume to create the clone from. The snapshot's lifecycle state must be AVAILABLE. If you don't specify a snapshot, ONTAP creates a new snapshot of the parent volume and creates the clone from it.
+        public let snapshotId: String?
+
+        @inlinable
+        public init(parentVolumeId: String? = nil, snapshotId: String? = nil) {
+            self.parentVolumeId = parentVolumeId
+            self.snapshotId = snapshotId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.parentVolumeId, name: "parentVolumeId", parent: name, max: 23)
+            try self.validate(self.parentVolumeId, name: "parentVolumeId", parent: name, min: 23)
+            try self.validate(self.parentVolumeId, name: "parentVolumeId", parent: name, pattern: "^(fsvol-[0-9a-f]{17,})$")
+            try self.validate(self.snapshotId, name: "snapshotId", parent: name, max: 28)
+            try self.validate(self.snapshotId, name: "snapshotId", parent: name, min: 11)
+            try self.validate(self.snapshotId, name: "snapshotId", parent: name, pattern: "^((fs)?volsnap-[0-9a-f]{8,})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case parentVolumeId = "ParentVolumeId"
+            case snapshotId = "SnapshotId"
+        }
+    }
+
+    public struct CreateClusterPeerRequest: AWSEncodableShape {
+        /// Specifies the IDs of the SVMs on the file system that are preauthorized for SVM peering with the peer cluster. You can specify AllowedSvmIds only when AllowedSvmMode is SPECIFIED.
+        public let allowedSvmIds: [String]?
+        /// Specifies which SVMs on the file system are preauthorized for SVM peering with the peer cluster.    ALL – All SVMs on the file system are preauthorized. You can't specify AllowedSvmIds along with this property.    NONE – No SVMs on the file system are preauthorized. You can't specify AllowedSvmIds along with this property.    SPECIFIED – Only the SVMs in AllowedSvmIds are preauthorized. You must specify AllowedSvmIds along with this property.
+        public let allowedSvmMode: AllowedSvmMode?
+        public let clientRequestToken: String?
+        /// Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the cluster peer relationship.
+        public let fileSystemId: String?
+        /// Specifies the Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the cluster peering passphrase. Store the passphrase as a plaintext secret value, not as a key-value pair. The secret must be in the same Amazon Web Services Region as the file system. You must use the same passphrase when you create the cluster peer relationship on the peer cluster.
+        public let passphraseSecretArn: String?
+        /// Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster.
+        public let peerAddresses: [String]?
+        /// Specifies the name that the file system uses to identify the peer cluster.
+        public let peerClusterName: String?
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(allowedSvmIds: [String]? = nil, allowedSvmMode: AllowedSvmMode? = nil, clientRequestToken: String? = CreateClusterPeerRequest.idempotencyToken(), fileSystemId: String? = nil, passphraseSecretArn: String? = nil, peerAddresses: [String]? = nil, peerClusterName: String? = nil, tags: [Tag]? = nil) {
+            self.allowedSvmIds = allowedSvmIds
+            self.allowedSvmMode = allowedSvmMode
+            self.clientRequestToken = clientRequestToken
+            self.fileSystemId = fileSystemId
+            self.passphraseSecretArn = passphraseSecretArn
+            self.peerAddresses = peerAddresses
+            self.peerClusterName = peerClusterName
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.allowedSvmIds?.forEach {
+                try validate($0, name: "allowedSvmIds[]", parent: name, max: 21)
+                try validate($0, name: "allowedSvmIds[]", parent: name, min: 21)
+                try validate($0, name: "allowedSvmIds[]", parent: name, pattern: "^(svm-[0-9a-f]{17,})$")
+            }
+            try self.validate(self.allowedSvmIds, name: "allowedSvmIds", parent: name, max: 24)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, max: 21)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, min: 11)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, pattern: "^(fs-[0-9a-f]{8,})$")
+            try self.validate(self.passphraseSecretArn, name: "passphraseSecretArn", parent: name, max: 1024)
+            try self.validate(self.passphraseSecretArn, name: "passphraseSecretArn", parent: name, min: 64)
+            try self.validate(self.passphraseSecretArn, name: "passphraseSecretArn", parent: name, pattern: "^arn:[^:]{1,63}:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[a-zA-Z0-9/_+=.@-]+-[a-zA-Z0-9]{6}$")
+            try self.peerAddresses?.forEach {
+                try validate($0, name: "peerAddresses[]", parent: name, max: 45)
+                try validate($0, name: "peerAddresses[]", parent: name, min: 1)
+                try validate($0, name: "peerAddresses[]", parent: name, pattern: "^(^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$|^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$)$")
+            }
+            try self.validate(self.peerAddresses, name: "peerAddresses", parent: name, max: 288)
+            try self.validate(self.peerAddresses, name: "peerAddresses", parent: name, min: 1)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, max: 44)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, min: 1)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,44}$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowedSvmIds = "AllowedSvmIds"
+            case allowedSvmMode = "AllowedSvmMode"
+            case clientRequestToken = "ClientRequestToken"
+            case fileSystemId = "FileSystemId"
+            case passphraseSecretArn = "PassphraseSecretArn"
+            case peerAddresses = "PeerAddresses"
+            case peerClusterName = "PeerClusterName"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateClusterPeerResponse: AWSDecodableShape {
+        /// A description of the cluster peer.
+        public let clusterPeer: ClusterPeer?
+
+        @inlinable
+        public init(clusterPeer: ClusterPeer? = nil) {
+            self.clusterPeer = clusterPeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterPeer = "ClusterPeer"
+        }
+    }
+
     public struct CreateDataRepositoryAssociationRequest: AWSEncodableShape {
         /// Set to true to run an import data repository task to import metadata from the data repository to the file system after the data repository association is created. Default is false.
         public let batchImportMetaDataOnCreate: Bool?
@@ -1368,7 +1771,7 @@ extension FSx {
         /// The path to the Amazon S3 data repository that will be linked to the file system. The path can be an S3 bucket or prefix in the format s3://bucket-name/prefix/ (where prefix is optional). This path specifies where in the S3 data repository files will be imported from or exported to.
         public let dataRepositoryPath: String?
         public let fileSystemId: String?
-        /// A path on the file system that points to a high-level directory (such as /ns1/) or subdirectory (such as /ns1/subdir/) that will be mapped 1-1 with DataRepositoryPath. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path /ns1/, then you cannot link another data repository with file system path /ns1/ns2. This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.  If you specify only a forward slash (/) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.
+        /// A path on the file system that points to a high-level directory (such as /ns1/) or subdirectory (such as /ns1/subdir/) that will be mapped 1-1 with DataRepositoryPath. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path /ns1/, then you cannot link another data repository with file system path /ns1/ns2. You must specify this path when you create a data repository association. There is no default value; a request that omits it fails with a BadRequest error. This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.  If you specify only a forward slash (/) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.
         public let fileSystemPath: String?
         /// For files imported from a data repository, this value determines the stripe count and maximum amount of data per file (in MiB) stored on a single physical disk. The maximum number of disks that a single file can be striped across is limited by the total number of disks that make up the file system. The default chunk size is 1,024 MiB (1 GiB) and can go as high as 512,000 MiB (500 GiB). Amazon S3 objects have a maximum size of 5 TB.
         public let importedFileChunkSize: Int?
@@ -1775,7 +2178,7 @@ extension FSx {
         public let deploymentType: LustreDeploymentType?
         /// The type of drive cache used by PERSISTENT_1 file systems that are provisioned with HDD storage devices. This parameter is required when storage type is HDD. Set this property to READ to improve the performance for frequently accessed files by caching up to 20% of the total storage capacity of the file system. This parameter is required when StorageType is set to HDD.
         public let driveCacheType: DriveCacheType?
-        /// (Optional) Specifies whether Elastic Fabric Adapter (EFA) and GPUDirect Storage (GDS) support is enabled for the Amazon FSx for Lustre file system. (Default = false)
+        /// (Optional) Specifies whether Elastic Fabric Adapter (EFA) and GPUDirect Storage (GDS) support is enabled for the Amazon FSx for Lustre file system. On file systems that use the Intelligent-Tiering storage class, you can enable EFA only when ThroughputCapacity is 4000 MBps or a multiple of 4000 MBps. (Default = false)
         public let efaEnabled: Bool?
         /// (Optional) Specifies the path in the Amazon S3 bucket where the root of your Amazon FSx file system is exported. The path must use the same Amazon S3 bucket as specified in ImportPath. You can provide an optional prefix to which new and changed data is to be exported from your Amazon FSx for Lustre file system. If an ExportPath value is not provided, Amazon FSx sets a default export path, s3://import-bucket/FSxLustre[creation-timestamp]. The timestamp is in UTC format, for example s3://import-bucket/FSxLustre20181105T222312Z. The Amazon S3 export bucket must be the same as the import bucket specified by ImportPath. If you specify only a bucket name, such as s3://import-bucket, you get a 1:1 mapping of file system objects to S3 bucket objects. This mapping means that the input data in S3 is overwritten on export. If you provide a custom prefix in the export path, such as s3://import-bucket/[custom-optional-prefix], Amazon FSx exports the contents of your file  system to that export prefix in the Amazon S3 bucket.  This parameter is not supported for file systems with a data repository association.
         public let exportPath: String?
@@ -1791,7 +2194,7 @@ extension FSx {
         public let perUnitStorageThroughput: Int?
         /// The Lustre root squash configuration used when creating an Amazon FSx for Lustre file system. When enabled, root squash restricts root-level access from clients that try to access your file system as a root user.
         public let rootSquashConfiguration: LustreRootSquashConfiguration?
-        /// Specifies the throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class, measured in megabytes per second (MBps). Valid values are 4000 MBps or multiples of 4000 MBps. You pay for the amount of throughput that you provision.
+        /// Specifies the throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class, measured in megabytes per second (MBps). Valid values are 1000 MBps, 2000 MBps, and multiples of 4000 MBps, up to a maximum of 2000000 MBps. You pay for the amount of throughput that you provision.
         public let throughputCapacity: Int?
         /// (Optional) The preferred start time to perform weekly maintenance, formatted d:HH:MM in the UTC time zone, where d is the weekday number, from 1 through 7, beginning with Monday and ending with Sunday.
         public let weeklyMaintenanceStartTime: String?
@@ -1868,9 +2271,9 @@ extension FSx {
     }
 
     public struct CreateFileSystemLustreMetadataConfiguration: AWSEncodableShape {
-        /// (USER_PROVISIONED mode only) Specifies the number of Metadata IOPS to provision for the file system. This parameter sets the maximum rate of metadata disk IOPS supported by the file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 6000 and 12000.     Iops doesn’t have a default value. If you're using USER_PROVISIONED mode, you can choose to specify a valid value. If you're using AUTOMATIC mode, you cannot specify a value because FSx for Lustre automatically sets the value based on your file system storage capacity.
+        /// (USER_PROVISIONED mode only) Specifies the number of Metadata IOPS to provision for the file system. This parameter sets the maximum rate of metadata disk IOPS supported by the file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   You can't provision fewer Metadata IOPS than AUTOMATIC mode provisions for your file system.   Iops doesn’t have a default value. If you're using USER_PROVISIONED mode, you can choose to specify a valid value. If you're using AUTOMATIC mode, you cannot specify a value because FSx for Lustre automatically sets the value based on your file system's storage capacity for SSD file systems, and on throughput capacity for Intelligent-Tiering file systems.
         public let iops: Int?
-        /// The metadata configuration mode for provisioning Metadata IOPS for an FSx for Lustre file system using a PERSISTENT_2 deployment type.   In AUTOMATIC mode (supported only on SSD file systems), FSx for Lustre automatically provisions and scales the number of Metadata IOPS for your file system based on your file system storage capacity.   In USER_PROVISIONED mode, you specify the number of Metadata IOPS to provision for your file system.
+        /// The metadata configuration mode for provisioning Metadata IOPS for an FSx for Lustre file system using a PERSISTENT_2 deployment type.   In AUTOMATIC mode, FSx for Lustre provisions and scales Metadata IOPS for you. For SSD file systems, the number is based on storage capacity. For Intelligent-Tiering file systems, it is based on throughput capacity.   In USER_PROVISIONED mode, you specify the number of Metadata IOPS to provision for your file system.
         public let mode: MetadataConfigurationMode?
 
         @inlinable
@@ -1891,9 +2294,10 @@ extension FSx {
     }
 
     public struct CreateFileSystemOntapConfiguration: AWSEncodableShape {
+        /// The number of days to retain automatic backups. Setting this property to 0 disables automatic backups and deletes all existing automatic backups for the file system's volumes. You can retain automatic backups for a maximum of 90 days. The default is 30.
         public let automaticBackupRetentionDays: Int?
         public let dailyAutomaticBackupStartTime: String?
-        /// Specifies the FSx for ONTAP file system deployment type to use in creating the file system.      MULTI_AZ_1 - A high availability file system configured for Multi-AZ redundancy to tolerate temporary Availability Zone (AZ) unavailability. This is a first-generation FSx for ONTAP file system.    MULTI_AZ_2 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a second-generation FSx for ONTAP file system.    SINGLE_AZ_1 - A file system configured for Single-AZ redundancy. This is a first-generation FSx for ONTAP file system.    SINGLE_AZ_2 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a second-generation FSx for ONTAP file system.   For information about the use cases for Multi-AZ and Single-AZ deployments, refer to Choosing a file system deployment type.
+        /// Specifies the FSx for ONTAP file system deployment type to use in creating the file system.      MULTI_AZ_1 - A high availability file system configured for Multi-AZ redundancy to tolerate temporary Availability Zone (AZ) unavailability. This is a first-generation FSx for ONTAP file system.    MULTI_AZ_2 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a second-generation FSx for ONTAP file system.    SINGLE_AZ_1 - A file system configured for Single-AZ redundancy. This is a first-generation FSx for ONTAP file system.    SINGLE_AZ_2 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a second-generation FSx for ONTAP file system.    MULTI_AZ_3 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a third-generation FSx for ONTAP file system.    SINGLE_AZ_3 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a third-generation FSx for ONTAP file system.   For information about the use cases for Multi-AZ and Single-AZ deployments, refer to Choosing a file system deployment type.
         public let deploymentType: OntapDeploymentType?
         /// The SSD IOPS configuration for the FSx for ONTAP file system.
         public let diskIopsConfiguration: DiskIopsConfiguration?
@@ -1903,15 +2307,15 @@ extension FSx {
         public let endpointIpv6AddressRange: String?
         /// The ONTAP administrative password for the fsxadmin user with which you administer your file system using the NetApp ONTAP CLI and REST API.
         public let fsxAdminPassword: String?
-        /// Specifies how many high-availability (HA) pairs of file servers will power your file system. First-generation file systems are powered by 1 HA pair. Second-generation multi-AZ file systems are powered by 1 HA pair. Second generation single-AZ file systems are powered by up to 12 HA pairs. The default value is 1.  The value of this property affects the values of StorageCapacity,  Iops, and ThroughputCapacity. For more information, see  High-availability (HA) pairs in the FSx for ONTAP user guide. Block storage protocol support  (iSCSI and NVMe over TCP) is disabled on file systems with more than 6 HA pairs. For more information, see  Using block storage protocols.  Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of HAPairs is less than 1 or greater than 12.   The value of HAPairs is greater than 1 and the value of DeploymentType is SINGLE_AZ_1, MULTI_AZ_1, or MULTI_AZ_2.
+        /// Specifies how many high-availability (HA) pairs of file servers will power your file system. First-generation file systems are powered by 1 HA pair. Second-generation and third-generation multi-AZ file systems are powered by 1 HA pair. Second-generation and third-generation single-AZ file systems are powered by up to 12 HA pairs. The default value is 1.  The value of this property affects the values of StorageCapacity,  Iops, and ThroughputCapacity. For more information, see  High-availability (HA) pairs in the FSx for ONTAP user guide. Block storage protocol support  (iSCSI and NVMe over TCP) is disabled on file systems with more than 6 HA pairs. For more information, see  Using block storage protocols.  Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of HAPairs is less than 1 or greater than 12.   The value of HAPairs is greater than 1 and the value of DeploymentType is SINGLE_AZ_1, MULTI_AZ_1, MULTI_AZ_2, or MULTI_AZ_3.
         public let haPairs: Int?
-        /// Required when DeploymentType is set to MULTI_AZ_1 or MULTI_AZ_2. This specifies the subnet in which you want the preferred file server to be located.
+        /// Required when DeploymentType is set to MULTI_AZ_1, MULTI_AZ_2, or MULTI_AZ_3. This specifies the subnet in which you want the preferred file server to be located.
         public let preferredSubnetId: String?
         /// (Multi-AZ only) Specifies the route tables in which Amazon FSx  creates the rules for routing traffic to the correct file server. You should specify all virtual private cloud (VPC) route tables associated with the subnets in which your clients are located. By default, Amazon FSx  selects your VPC's default route table.  Amazon FSx manages these route tables for Multi-AZ file systems using tag-based authentication.  These route tables are tagged with Key: AmazonFSx; Value: ManagedByAmazonFSx.  When creating FSx for ONTAP Multi-AZ file systems using CloudFormation we recommend that you add the  Key: AmazonFSx; Value: ManagedByAmazonFSx tag manually.
         public let routeTableIds: [String]?
         /// Sets the throughput capacity for the file system that you're creating in megabytes per second (MBps). For more information, see  Managing throughput capacity  in the FSx for ONTAP User Guide. Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value.   The value of ThroughputCapacity when divided by the value of HAPairs is outside of the valid range for ThroughputCapacity.
         public let throughputCapacity: Int?
-        /// Use to choose the throughput capacity per HA pair, rather than the total throughput for the file system.  You can define either the ThroughputCapacityPerHAPair or the ThroughputCapacity when creating a file system, but not both. This field and ThroughputCapacity are the same for file systems powered by one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value for file systems with one HA pair.   The value of deployment type is SINGLE_AZ_2 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
+        /// Use to choose the throughput capacity per HA pair, rather than the total throughput for the file system.  You can define either the ThroughputCapacityPerHAPair or the ThroughputCapacity when creating a file system, but not both. This field and ThroughputCapacity are the same for file systems powered by one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   For SINGLE_AZ_3, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.   For MULTI_AZ_3, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value for file systems with one HA pair.   The value of deployment type is SINGLE_AZ_2 or SINGLE_AZ_3 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
         public let throughputCapacityPerHAPair: Int?
         public let weeklyMaintenanceStartTime: String?
 
@@ -2280,9 +2684,37 @@ extension FSx {
         }
     }
 
+    public struct CreateOntapSnapshotConfiguration: AWSEncodableShape {
+        /// Specifies the date and time when the snapshot expires. You can't delete the snapshot before this time.
+        public let expiryTime: Date?
+        /// Specifies the date and time until which the snapshot is locked. This setting takes effect only if snapshot locking is enabled on the volume. Snapshot locking is separate from SnapLock, and enabling SnapLock on a volume doesn't enable snapshot locking. You can't delete the snapshot before this time.
+        public let snaplockExpiryTime: Date?
+        /// Specifies the SnapMirror label to assign to the snapshot. SnapMirror policies use labels to select which snapshots to replicate to a destination volume.
+        public let snapmirrorLabel: String?
+
+        @inlinable
+        public init(expiryTime: Date? = nil, snaplockExpiryTime: Date? = nil, snapmirrorLabel: String? = nil) {
+            self.expiryTime = expiryTime
+            self.snaplockExpiryTime = snaplockExpiryTime
+            self.snapmirrorLabel = snapmirrorLabel
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.snapmirrorLabel, name: "snapmirrorLabel", parent: name, max: 31)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiryTime = "ExpiryTime"
+            case snaplockExpiryTime = "SnaplockExpiryTime"
+            case snapmirrorLabel = "SnapmirrorLabel"
+        }
+    }
+
     public struct CreateOntapVolumeConfiguration: AWSEncodableShape {
         /// Use to specify configuration options for a volume’s storage aggregate or aggregates.
         public let aggregateConfiguration: CreateAggregateConfiguration?
+        /// Specifies the configuration to use when creating the volume as a clone of another FSx for ONTAP volume. A clone is a writable, point-in-time copy of its parent volume.
+        public let cloneConfiguration: CreateCloneConfiguration?
         /// A boolean flag indicating whether tags for the volume should be copied to backups. This value defaults to false. If it's set to true, all tags for the volume are copied to all automatic and user-initiated backups where the user doesn't specify tags. If this value is true, and you specify one or more tags, only the specified tags are copied to backups. If you specify one or more tags when creating a user-initiated backup, no tags are copied from the volume, regardless of this value.
         public let copyTagsToBackups: Bool?
         /// Specifies the location in the SVM's namespace where the volume is mounted. This parameter is required. The JunctionPath must have a leading forward slash, such as /vol3.
@@ -2308,8 +2740,9 @@ extension FSx {
         public let volumeStyle: VolumeStyle?
 
         @inlinable
-        public init(aggregateConfiguration: CreateAggregateConfiguration? = nil, copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, ontapVolumeType: InputOntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, snaplockConfiguration: CreateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, tieringPolicy: TieringPolicy? = nil, volumeStyle: VolumeStyle? = nil) {
+        public init(aggregateConfiguration: CreateAggregateConfiguration? = nil, cloneConfiguration: CreateCloneConfiguration? = nil, copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, ontapVolumeType: InputOntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, snaplockConfiguration: CreateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, tieringPolicy: TieringPolicy? = nil, volumeStyle: VolumeStyle? = nil) {
             self.aggregateConfiguration = aggregateConfiguration
+            self.cloneConfiguration = cloneConfiguration
             self.copyTagsToBackups = copyTagsToBackups
             self.junctionPath = junctionPath
             self.ontapVolumeType = ontapVolumeType
@@ -2326,8 +2759,9 @@ extension FSx {
 
         @available(*, deprecated, message: "Members sizeInMegabytes have been deprecated")
         @inlinable
-        public init(aggregateConfiguration: CreateAggregateConfiguration? = nil, copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, ontapVolumeType: InputOntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: CreateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, tieringPolicy: TieringPolicy? = nil, volumeStyle: VolumeStyle? = nil) {
+        public init(aggregateConfiguration: CreateAggregateConfiguration? = nil, cloneConfiguration: CreateCloneConfiguration? = nil, copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, ontapVolumeType: InputOntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: CreateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, tieringPolicy: TieringPolicy? = nil, volumeStyle: VolumeStyle? = nil) {
             self.aggregateConfiguration = aggregateConfiguration
+            self.cloneConfiguration = cloneConfiguration
             self.copyTagsToBackups = copyTagsToBackups
             self.junctionPath = junctionPath
             self.ontapVolumeType = ontapVolumeType
@@ -2344,6 +2778,7 @@ extension FSx {
 
         public func validate(name: String) throws {
             try self.aggregateConfiguration?.validate(name: "\(name).aggregateConfiguration")
+            try self.cloneConfiguration?.validate(name: "\(name).cloneConfiguration")
             try self.validate(self.junctionPath, name: "junctionPath", parent: name, max: 255)
             try self.validate(self.junctionPath, name: "junctionPath", parent: name, min: 1)
             try self.validate(self.junctionPath, name: "junctionPath", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,255}$")
@@ -2362,6 +2797,7 @@ extension FSx {
 
         private enum CodingKeys: String, CodingKey {
             case aggregateConfiguration = "AggregateConfiguration"
+            case cloneConfiguration = "CloneConfiguration"
             case copyTagsToBackups = "CopyTagsToBackups"
             case junctionPath = "JunctionPath"
             case ontapVolumeType = "OntapVolumeType"
@@ -2510,18 +2946,290 @@ extension FSx {
         }
     }
 
+    public struct CreateSnapmirrorDestination: AWSEncodableShape {
+        /// Specifies the ID of the destination volume.
+        public let volumeId: String?
+
+        @inlinable
+        public init(volumeId: String? = nil) {
+            self.volumeId = volumeId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.volumeId, name: "volumeId", parent: name, max: 23)
+            try self.validate(self.volumeId, name: "volumeId", parent: name, min: 23)
+            try self.validate(self.volumeId, name: "volumeId", parent: name, pattern: "^(fsvol-[0-9a-f]{17,})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case volumeId = "VolumeId"
+        }
+    }
+
+    public struct CreateSnapmirrorPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the SnapMirror policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+        public let fileSystemId: String?
+        /// Specifies the name of the SnapMirror policy.
+        public let name: String?
+        /// Specifies whether SnapMirror compresses data when it transfers the data over the network. This value defaults to false.
+        public let networkCompressionEnabled: Bool?
+        /// Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels.
+        public let retentionRules: [SnapmirrorPolicyRetentionRule]?
+        /// Specifies which snapshots SnapMirror transfers to the destination volume:    COPY_ALL_SOURCE_SNAPSHOTS – SnapMirror copies all snapshots of the source volume to the destination volume on a transfer. You can't specify RetentionRules along with this property.    COPY_LATEST_SOURCE_SNAPSHOT – SnapMirror copies the latest snapshot of the source volume to the destination volume on a transfer. You can't specify RetentionRules along with this property.    NO_CREATE_SNAPSHOT_ON_SOURCE – SnapMirror doesn't create a snapshot on the source volume at beginning of an update or resync operation. You must specify RetentionRules along with this property.   If you don't specify a SnapshotCopyMode, SnapMirror creates a new snapshot of the source volume and copies it, along with any snapshots that match RetentionRules, to the destination volume on a transfer. RetentionRules is optional.
+        public let snapshotCopyMode: SnapmirrorPolicySnapshotCopyMode?
+        /// Specifies the ID of the SVM on which to create the SnapMirror policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+        public let storageVirtualMachineId: String?
+        public let tags: [Tag]?
+        /// Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of 0 means that the bandwidth is unlimited.
+        public let throttleInKbps: Int64?
+        /// Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data.
+        public let transferSchedule: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = CreateSnapmirrorPolicyRequest.idempotencyToken(), fileSystemId: String? = nil, name: String? = nil, networkCompressionEnabled: Bool? = nil, retentionRules: [SnapmirrorPolicyRetentionRule]? = nil, snapshotCopyMode: SnapmirrorPolicySnapshotCopyMode? = nil, storageVirtualMachineId: String? = nil, tags: [Tag]? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.fileSystemId = fileSystemId
+            self.name = name
+            self.networkCompressionEnabled = networkCompressionEnabled
+            self.retentionRules = retentionRules
+            self.snapshotCopyMode = snapshotCopyMode
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.tags = tags
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, max: 21)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, min: 11)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, pattern: "^(fs-[0-9a-f]{8,})$")
+            try self.validate(self.name, name: "name", parent: name, max: 256)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.retentionRules?.forEach {
+                try $0.validate(name: "\(name).retentionRules[]")
+            }
+            try self.validate(self.retentionRules, name: "retentionRules", parent: name, max: 10)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, max: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, min: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, pattern: "^(svm-[0-9a-f]{17,})$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.validate(self.throttleInKbps, name: "throttleInKbps", parent: name, min: 0)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, max: 256)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, pattern: "^[a-zA-Z0-9_:.-]{0,256}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case fileSystemId = "FileSystemId"
+            case name = "Name"
+            case networkCompressionEnabled = "NetworkCompressionEnabled"
+            case retentionRules = "RetentionRules"
+            case snapshotCopyMode = "SnapshotCopyMode"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case tags = "Tags"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+        }
+    }
+
+    public struct CreateSnapmirrorPolicyResponse: AWSDecodableShape {
+        /// A description of the SnapMirror policy.
+        public let snapmirrorPolicy: SnapmirrorPolicy?
+
+        @inlinable
+        public init(snapmirrorPolicy: SnapmirrorPolicy? = nil) {
+            self.snapmirrorPolicy = snapmirrorPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapmirrorPolicy = "SnapmirrorPolicy"
+        }
+    }
+
+    public struct CreateSnapmirrorRelationshipRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies the destination endpoint of the SnapMirror relationship.
+        public let destination: CreateSnapmirrorDestination?
+        /// Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.
+        public let policyId: String?
+        /// Specifies the source endpoint of the SnapMirror relationship.
+        public let source: CreateSnapmirrorSource?
+        public let tags: [Tag]?
+        /// Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of 0 means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.
+        public let throttleInKbps: Int64?
+        /// Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.
+        public let transferSchedule: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = CreateSnapmirrorRelationshipRequest.idempotencyToken(), destination: CreateSnapmirrorDestination? = nil, policyId: String? = nil, source: CreateSnapmirrorSource? = nil, tags: [Tag]? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.destination = destination
+            self.policyId = policyId
+            self.source = source
+            self.tags = tags
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.destination?.validate(name: "\(name).destination")
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^(snapmirrorpol-[0-9a-f]{17})$")
+            try self.source?.validate(name: "\(name).source")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+            try self.validate(self.throttleInKbps, name: "throttleInKbps", parent: name, min: 0)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, max: 256)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, pattern: "^[a-zA-Z0-9_:.-]{0,256}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case destination = "Destination"
+            case policyId = "PolicyId"
+            case source = "Source"
+            case tags = "Tags"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+        }
+    }
+
+    public struct CreateSnapmirrorRelationshipResponse: AWSDecodableShape {
+        /// A description of the SnapMirror relationship.
+        public let snapmirrorRelationship: SnapmirrorRelationship?
+
+        @inlinable
+        public init(snapmirrorRelationship: SnapmirrorRelationship? = nil) {
+            self.snapmirrorRelationship = snapmirrorRelationship
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapmirrorRelationship = "SnapmirrorRelationship"
+        }
+    }
+
+    public struct CreateSnapmirrorSource: AWSEncodableShape {
+        /// Specifies the path of the source volume, in the format svm_name:volume_name.
+        public let path: String?
+
+        @inlinable
+        public init(path: String? = nil) {
+            self.path = path
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.path, name: "path", parent: name, max: 512)
+            try self.validate(self.path, name: "path", parent: name, min: 1)
+            try self.validate(self.path, name: "path", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,512}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case path = "Path"
+        }
+    }
+
+    public struct CreateSnapshotPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies whether the snapshot policy is enabled. This value defaults to true.
+        public let enabled: Bool?
+        /// Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the snapshot policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+        public let fileSystemId: String?
+        /// Specifies the name of the snapshot policy.
+        public let name: String?
+        /// Specifies the schedules on which ONTAP creates snapshots for the snapshot policy.
+        public let schedules: [SnapshotPolicySchedule]?
+        /// Specifies the ID of the SVM on which to create the snapshot policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+        public let storageVirtualMachineId: String?
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientRequestToken: String? = CreateSnapshotPolicyRequest.idempotencyToken(), enabled: Bool? = nil, fileSystemId: String? = nil, name: String? = nil, schedules: [SnapshotPolicySchedule]? = nil, storageVirtualMachineId: String? = nil, tags: [Tag]? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.enabled = enabled
+            self.fileSystemId = fileSystemId
+            self.name = name
+            self.schedules = schedules
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, max: 21)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, min: 11)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, pattern: "^(fs-[0-9a-f]{8,})$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.schedules?.forEach {
+                try $0.validate(name: "\(name).schedules[]")
+            }
+            try self.validate(self.schedules, name: "schedules", parent: name, max: 5)
+            try self.validate(self.schedules, name: "schedules", parent: name, min: 1)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, max: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, min: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, pattern: "^(svm-[0-9a-f]{17,})$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case enabled = "Enabled"
+            case fileSystemId = "FileSystemId"
+            case name = "Name"
+            case schedules = "Schedules"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateSnapshotPolicyResponse: AWSDecodableShape {
+        /// A description of the snapshot policy.
+        public let snapshotPolicy: SnapshotPolicy?
+
+        @inlinable
+        public init(snapshotPolicy: SnapshotPolicy? = nil) {
+            self.snapshotPolicy = snapshotPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapshotPolicy = "SnapshotPolicy"
+        }
+    }
+
     public struct CreateSnapshotRequest: AWSEncodableShape {
         public let clientRequestToken: String?
         /// The name of the snapshot.
         public let name: String?
+        /// Specifies the configuration to use when creating the ONTAP snapshot.
+        public let ontapConfiguration: CreateOntapSnapshotConfiguration?
         public let tags: [Tag]?
         /// The ID of the volume that you are taking a snapshot of.
         public let volumeId: String?
 
         @inlinable
-        public init(clientRequestToken: String? = CreateSnapshotRequest.idempotencyToken(), name: String? = nil, tags: [Tag]? = nil, volumeId: String? = nil) {
+        public init(clientRequestToken: String? = CreateSnapshotRequest.idempotencyToken(), name: String? = nil, ontapConfiguration: CreateOntapSnapshotConfiguration? = nil, tags: [Tag]? = nil, volumeId: String? = nil) {
             self.clientRequestToken = clientRequestToken
             self.name = name
+            self.ontapConfiguration = ontapConfiguration
             self.tags = tags
             self.volumeId = volumeId
         }
@@ -2533,6 +3241,7 @@ extension FSx {
             try self.validate(self.name, name: "name", parent: name, max: 203)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9_:.-]{1,203}$")
+            try self.ontapConfiguration?.validate(name: "\(name).ontapConfiguration")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -2546,6 +3255,7 @@ extension FSx {
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
             case name = "Name"
+            case ontapConfiguration = "OntapConfiguration"
             case tags = "Tags"
             case volumeId = "VolumeId"
         }
@@ -2562,6 +3272,81 @@ extension FSx {
 
         private enum CodingKeys: String, CodingKey {
             case snapshot = "Snapshot"
+        }
+    }
+
+    public struct CreateStorageVirtualMachinePeerRequest: AWSEncodableShape {
+        /// Specifies the applications that the SVM peer relationship authorizes.
+        public let applications: [StorageVirtualMachinePeerApplication]?
+        public let clientRequestToken: String?
+        /// Specifies the name of the peer cluster that the peer SVM is on.
+        public let peerClusterName: String?
+        /// Specifies the name that the local cluster uses to identify the peer SVM.
+        public let peerSvmAlias: String?
+        /// Specifies the name of the SVM to peer with.
+        public let peerSvmName: String?
+        /// Specifies the ID of the SVM on which to create the SVM peer relationship.
+        public let storageVirtualMachineId: String?
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(applications: [StorageVirtualMachinePeerApplication]? = nil, clientRequestToken: String? = CreateStorageVirtualMachinePeerRequest.idempotencyToken(), peerClusterName: String? = nil, peerSvmAlias: String? = nil, peerSvmName: String? = nil, storageVirtualMachineId: String? = nil, tags: [Tag]? = nil) {
+            self.applications = applications
+            self.clientRequestToken = clientRequestToken
+            self.peerClusterName = peerClusterName
+            self.peerSvmAlias = peerSvmAlias
+            self.peerSvmName = peerSvmName
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applications, name: "applications", parent: name, max: 4)
+            try self.validate(self.applications, name: "applications", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, max: 44)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, min: 1)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,44}$")
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, max: 41)
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, min: 1)
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,41}$")
+            try self.validate(self.peerSvmName, name: "peerSvmName", parent: name, max: 47)
+            try self.validate(self.peerSvmName, name: "peerSvmName", parent: name, min: 1)
+            try self.validate(self.peerSvmName, name: "peerSvmName", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,47}$")
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, max: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, min: 21)
+            try self.validate(self.storageVirtualMachineId, name: "storageVirtualMachineId", parent: name, pattern: "^(svm-[0-9a-f]{17,})$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applications = "Applications"
+            case clientRequestToken = "ClientRequestToken"
+            case peerClusterName = "PeerClusterName"
+            case peerSvmAlias = "PeerSvmAlias"
+            case peerSvmName = "PeerSvmName"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateStorageVirtualMachinePeerResponse: AWSDecodableShape {
+        /// A description of the SVM peer.
+        public let storageVirtualMachinePeer: StorageVirtualMachinePeer?
+
+        @inlinable
+        public init(storageVirtualMachinePeer: StorageVirtualMachinePeer? = nil) {
+            self.storageVirtualMachinePeer = storageVirtualMachinePeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageVirtualMachinePeer = "StorageVirtualMachinePeer"
         }
     }
 
@@ -3080,6 +3865,48 @@ extension FSx {
         }
     }
 
+    public struct DeleteClusterPeerRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the cluster peer that you are deleting.
+        public let clusterPeerId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = DeleteClusterPeerRequest.idempotencyToken(), clusterPeerId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.clusterPeerId = clusterPeerId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.clusterPeerId, name: "clusterPeerId", parent: name, pattern: "^(clusterpeer-[0-9a-f]{17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case clusterPeerId = "ClusterPeerId"
+        }
+    }
+
+    public struct DeleteClusterPeerResponse: AWSDecodableShape {
+        /// The ID of the cluster peer that's being deleted.
+        public let clusterPeerId: String?
+        /// The lifecycle state of the cluster peer being deleted. If the DeleteClusterPeer operation is successful, this value is DELETING.
+        public let lifecycle: ClusterPeerLifecycle?
+
+        @inlinable
+        public init(clusterPeerId: String? = nil, lifecycle: ClusterPeerLifecycle? = nil) {
+            self.clusterPeerId = clusterPeerId
+            self.lifecycle = lifecycle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterPeerId = "ClusterPeerId"
+            case lifecycle = "Lifecycle"
+        }
+    }
+
     public struct DeleteDataRepositoryAssociationRequest: AWSEncodableShape {
         /// The ID of the data repository association that you want to delete.
         public let associationId: String?
@@ -3379,6 +4206,134 @@ extension FSx {
         }
     }
 
+    public struct DeleteSnapmirrorPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the SnapMirror policy that you are deleting.
+        public let snapmirrorPolicyId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = DeleteSnapmirrorPolicyRequest.idempotencyToken(), snapmirrorPolicyId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.snapmirrorPolicyId = snapmirrorPolicyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.snapmirrorPolicyId, name: "snapmirrorPolicyId", parent: name, pattern: "^(snapmirrorpol-[0-9a-f]{17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case snapmirrorPolicyId = "SnapmirrorPolicyId"
+        }
+    }
+
+    public struct DeleteSnapmirrorPolicyResponse: AWSDecodableShape {
+        /// The lifecycle state of the SnapMirror policy being deleted. If the DeleteSnapmirrorPolicy operation is successful, this value is DELETING.
+        public let lifecycle: SnapmirrorPolicyLifecycle?
+        /// The ID of the SnapMirror policy that's being deleted.
+        public let snapmirrorPolicyId: String?
+
+        @inlinable
+        public init(lifecycle: SnapmirrorPolicyLifecycle? = nil, snapmirrorPolicyId: String? = nil) {
+            self.lifecycle = lifecycle
+            self.snapmirrorPolicyId = snapmirrorPolicyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lifecycle = "Lifecycle"
+            case snapmirrorPolicyId = "SnapmirrorPolicyId"
+        }
+    }
+
+    public struct DeleteSnapmirrorRelationshipRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the SnapMirror relationship that you are deleting.
+        public let snapmirrorRelationshipId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = DeleteSnapmirrorRelationshipRequest.idempotencyToken(), snapmirrorRelationshipId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.snapmirrorRelationshipId = snapmirrorRelationshipId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.snapmirrorRelationshipId, name: "snapmirrorRelationshipId", parent: name, pattern: "^(snapmirror-[0-9a-f]{17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case snapmirrorRelationshipId = "SnapmirrorRelationshipId"
+        }
+    }
+
+    public struct DeleteSnapmirrorRelationshipResponse: AWSDecodableShape {
+        /// The lifecycle state of the SnapMirror relationship being deleted. If the DeleteSnapmirrorRelationship operation is successful, this value is DELETING.
+        public let lifecycle: SnapmirrorRelationshipLifecycle?
+        /// The ID of the SnapMirror relationship that's being deleted.
+        public let snapmirrorRelationshipId: String?
+
+        @inlinable
+        public init(lifecycle: SnapmirrorRelationshipLifecycle? = nil, snapmirrorRelationshipId: String? = nil) {
+            self.lifecycle = lifecycle
+            self.snapmirrorRelationshipId = snapmirrorRelationshipId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lifecycle = "Lifecycle"
+            case snapmirrorRelationshipId = "SnapmirrorRelationshipId"
+        }
+    }
+
+    public struct DeleteSnapshotPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the snapshot policy that you are deleting.
+        public let snapshotPolicyId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = DeleteSnapshotPolicyRequest.idempotencyToken(), snapshotPolicyId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.snapshotPolicyId = snapshotPolicyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, max: 29)
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, min: 29)
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, pattern: "^snapshotpol-[0-9a-f]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case snapshotPolicyId = "SnapshotPolicyId"
+        }
+    }
+
+    public struct DeleteSnapshotPolicyResponse: AWSDecodableShape {
+        /// The lifecycle state of the snapshot policy being deleted. If the DeleteSnapshotPolicy operation is successful, this value is DELETING.
+        public let lifecycle: SnapshotPolicyLifecycle?
+        /// The ID of the snapshot policy that's being deleted.
+        public let snapshotPolicyId: String?
+
+        @inlinable
+        public init(lifecycle: SnapshotPolicyLifecycle? = nil, snapshotPolicyId: String? = nil) {
+            self.lifecycle = lifecycle
+            self.snapshotPolicyId = snapshotPolicyId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lifecycle = "Lifecycle"
+            case snapshotPolicyId = "SnapshotPolicyId"
+        }
+    }
+
     public struct DeleteSnapshotRequest: AWSEncodableShape {
         public let clientRequestToken: String?
         /// The ID of the snapshot that you want to delete.
@@ -3420,6 +4375,48 @@ extension FSx {
         private enum CodingKeys: String, CodingKey {
             case lifecycle = "Lifecycle"
             case snapshotId = "SnapshotId"
+        }
+    }
+
+    public struct DeleteStorageVirtualMachinePeerRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the SVM peer that you are deleting.
+        public let storageVirtualMachinePeerId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = DeleteStorageVirtualMachinePeerRequest.idempotencyToken(), storageVirtualMachinePeerId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.storageVirtualMachinePeerId = storageVirtualMachinePeerId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.storageVirtualMachinePeerId, name: "storageVirtualMachinePeerId", parent: name, pattern: "^(svmpeer-[0-9a-f]{17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case storageVirtualMachinePeerId = "StorageVirtualMachinePeerId"
+        }
+    }
+
+    public struct DeleteStorageVirtualMachinePeerResponse: AWSDecodableShape {
+        /// The lifecycle state of the SVM peer being deleted. If the DeleteStorageVirtualMachinePeer operation is successful, this value is DELETING.
+        public let lifecycle: StorageVirtualMachinePeerLifecycle?
+        /// The ID of the SVM peer that's being deleted.
+        public let storageVirtualMachinePeerId: String?
+
+        @inlinable
+        public init(lifecycle: StorageVirtualMachinePeerLifecycle? = nil, storageVirtualMachinePeerId: String? = nil) {
+            self.lifecycle = lifecycle
+            self.storageVirtualMachinePeerId = storageVirtualMachinePeerId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lifecycle = "Lifecycle"
+            case storageVirtualMachinePeerId = "StorageVirtualMachinePeerId"
         }
     }
 
@@ -3646,6 +4643,63 @@ extension FSx {
 
         private enum CodingKeys: String, CodingKey {
             case backups = "Backups"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeClusterPeersRequest: AWSEncodableShape {
+        /// The IDs of the cluster peers that you want to retrieve. If you also specify Filters, only cluster peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a ClusterPeerNotFound error occurs.
+        public let clusterPeerIds: [String]?
+        /// The filters structure. The supported name is file-system-id.
+        public let filters: [ClusterPeerFilter]?
+        public let maxResults: Int?
+        public let nextToken: String?
+
+        @inlinable
+        public init(clusterPeerIds: [String]? = nil, filters: [ClusterPeerFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.clusterPeerIds = clusterPeerIds
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.clusterPeerIds?.forEach {
+                try validate($0, name: "clusterPeerIds[]", parent: name, pattern: "^(clusterpeer-[0-9a-f]{17})$")
+            }
+            try self.validate(self.clusterPeerIds, name: "clusterPeerIds", parent: name, max: 50)
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 2147483647)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 255)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterPeerIds = "ClusterPeerIds"
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeClusterPeersResponse: AWSDecodableShape {
+        /// Describes each cluster peer returned by the DescribeClusterPeers operation.
+        public let clusterPeers: [ClusterPeer]?
+        public let nextToken: String?
+
+        @inlinable
+        public init(clusterPeers: [ClusterPeer]? = nil, nextToken: String? = nil) {
+            self.clusterPeers = clusterPeers
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterPeers = "ClusterPeers"
             case nextToken = "NextToken"
         }
     }
@@ -4007,6 +5061,179 @@ extension FSx {
         }
     }
 
+    public struct DescribeSnapmirrorPoliciesRequest: AWSEncodableShape {
+        /// The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+        public let filters: [SnapmirrorPolicyFilter]?
+        public let maxResults: Int?
+        public let nextToken: String?
+        /// The IDs of the SnapMirror policies that you want to retrieve. If you also specify Filters, only SnapMirror policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorPolicyNotFound error occurs.
+        public let snapmirrorPolicyIds: [String]?
+
+        @inlinable
+        public init(filters: [SnapmirrorPolicyFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, snapmirrorPolicyIds: [String]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.snapmirrorPolicyIds = snapmirrorPolicyIds
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 2147483647)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 255)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$")
+            try self.snapmirrorPolicyIds?.forEach {
+                try validate($0, name: "snapmirrorPolicyIds[]", parent: name, pattern: "^(snapmirrorpol-[0-9a-f]{17})$")
+            }
+            try self.validate(self.snapmirrorPolicyIds, name: "snapmirrorPolicyIds", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case snapmirrorPolicyIds = "SnapmirrorPolicyIds"
+        }
+    }
+
+    public struct DescribeSnapmirrorPoliciesResponse: AWSDecodableShape {
+        public let nextToken: String?
+        /// Describes each SnapMirror policy returned by the DescribeSnapmirrorPolicies operation.
+        public let snapmirrorPolicies: [SnapmirrorPolicy]?
+
+        @inlinable
+        public init(nextToken: String? = nil, snapmirrorPolicies: [SnapmirrorPolicy]? = nil) {
+            self.nextToken = nextToken
+            self.snapmirrorPolicies = snapmirrorPolicies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case snapmirrorPolicies = "SnapmirrorPolicies"
+        }
+    }
+
+    public struct DescribeSnapmirrorRelationshipsRequest: AWSEncodableShape {
+        /// The filters structure. The supported names are file-system-id or destination-volume-id.
+        public let filters: [SnapmirrorRelationshipFilter]?
+        public let maxResults: Int?
+        public let nextToken: String?
+        /// The IDs of the SnapMirror relationships that you want to retrieve. If you also specify Filters, only SnapMirror relationships that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorRelationshipNotFound error occurs.
+        public let snapmirrorRelationshipIds: [String]?
+
+        @inlinable
+        public init(filters: [SnapmirrorRelationshipFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, snapmirrorRelationshipIds: [String]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.snapmirrorRelationshipIds = snapmirrorRelationshipIds
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 2147483647)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 255)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$")
+            try self.snapmirrorRelationshipIds?.forEach {
+                try validate($0, name: "snapmirrorRelationshipIds[]", parent: name, pattern: "^(snapmirror-[0-9a-f]{17})$")
+            }
+            try self.validate(self.snapmirrorRelationshipIds, name: "snapmirrorRelationshipIds", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case snapmirrorRelationshipIds = "SnapmirrorRelationshipIds"
+        }
+    }
+
+    public struct DescribeSnapmirrorRelationshipsResponse: AWSDecodableShape {
+        public let nextToken: String?
+        /// Describes each SnapMirror relationship returned by the DescribeSnapmirrorRelationships operation.
+        public let snapmirrorRelationships: [SnapmirrorRelationship]?
+
+        @inlinable
+        public init(nextToken: String? = nil, snapmirrorRelationships: [SnapmirrorRelationship]? = nil) {
+            self.nextToken = nextToken
+            self.snapmirrorRelationships = snapmirrorRelationships
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case snapmirrorRelationships = "SnapmirrorRelationships"
+        }
+    }
+
+    public struct DescribeSnapshotPoliciesRequest: AWSEncodableShape {
+        /// The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+        public let filters: [SnapshotPolicyFilter]?
+        public let maxResults: Int?
+        public let nextToken: String?
+        /// The IDs of the snapshot policies that you want to retrieve. If you also specify Filters, only snapshot policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotPolicyNotFound error occurs.
+        public let snapshotPolicyIds: [String]?
+
+        @inlinable
+        public init(filters: [SnapshotPolicyFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, snapshotPolicyIds: [String]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.snapshotPolicyIds = snapshotPolicyIds
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 2147483647)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 255)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$")
+            try self.snapshotPolicyIds?.forEach {
+                try validate($0, name: "snapshotPolicyIds[]", parent: name, max: 29)
+                try validate($0, name: "snapshotPolicyIds[]", parent: name, min: 29)
+                try validate($0, name: "snapshotPolicyIds[]", parent: name, pattern: "^snapshotpol-[0-9a-f]{17}$")
+            }
+            try self.validate(self.snapshotPolicyIds, name: "snapshotPolicyIds", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case snapshotPolicyIds = "SnapshotPolicyIds"
+        }
+    }
+
+    public struct DescribeSnapshotPoliciesResponse: AWSDecodableShape {
+        public let nextToken: String?
+        /// Describes each snapshot policy returned by the DescribeSnapshotPolicies operation.
+        public let snapshotPolicies: [SnapshotPolicy]?
+
+        @inlinable
+        public init(nextToken: String? = nil, snapshotPolicies: [SnapshotPolicy]? = nil) {
+            self.nextToken = nextToken
+            self.snapshotPolicies = snapshotPolicies
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case snapshotPolicies = "SnapshotPolicies"
+        }
+    }
+
     public struct DescribeSnapshotsRequest: AWSEncodableShape {
         /// The filters structure. The supported names are file-system-id or volume-id.
         public let filters: [SnapshotFilter]?
@@ -4014,7 +5241,7 @@ extension FSx {
         public let includeShared: Bool?
         public let maxResults: Int?
         public let nextToken: String?
-        /// The IDs of the snapshots that you want to retrieve. This parameter value overrides any filters. If any IDs aren't found, a SnapshotNotFound error occurs.
+        /// The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you also specify Filters, only snapshots that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotNotFound error occurs.
         public let snapshotIds: [String]?
 
         @inlinable
@@ -4067,6 +5294,63 @@ extension FSx {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case snapshots = "Snapshots"
+        }
+    }
+
+    public struct DescribeStorageVirtualMachinePeersRequest: AWSEncodableShape {
+        /// The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+        public let filters: [StorageVirtualMachinePeerFilter]?
+        public let maxResults: Int?
+        public let nextToken: String?
+        /// The IDs of the SVM peers that you want to retrieve. If you also specify Filters, only SVM peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a StorageVirtualMachinePeerNotFound error occurs.
+        public let storageVirtualMachinePeerIds: [String]?
+
+        @inlinable
+        public init(filters: [StorageVirtualMachinePeerFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, storageVirtualMachinePeerIds: [String]? = nil) {
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.storageVirtualMachinePeerIds = storageVirtualMachinePeerIds
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.forEach {
+                try $0.validate(name: "\(name).filters[]")
+            }
+            try self.validate(self.filters, name: "filters", parent: name, max: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 2147483647)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 255)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^(?:[A-Za-z0-9+\\/]{4})*(?:[A-Za-z0-9+\\/]{2}==|[A-Za-z0-9+\\/]{3}=)?$")
+            try self.storageVirtualMachinePeerIds?.forEach {
+                try validate($0, name: "storageVirtualMachinePeerIds[]", parent: name, pattern: "^(svmpeer-[0-9a-f]{17})$")
+            }
+            try self.validate(self.storageVirtualMachinePeerIds, name: "storageVirtualMachinePeerIds", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case storageVirtualMachinePeerIds = "StorageVirtualMachinePeerIds"
+        }
+    }
+
+    public struct DescribeStorageVirtualMachinePeersResponse: AWSDecodableShape {
+        public let nextToken: String?
+        /// Describes each SVM peer returned by the DescribeStorageVirtualMachinePeers operation.
+        public let storageVirtualMachinePeers: [StorageVirtualMachinePeer]?
+
+        @inlinable
+        public init(nextToken: String? = nil, storageVirtualMachinePeers: [StorageVirtualMachinePeer]? = nil) {
+            self.nextToken = nextToken
+            self.storageVirtualMachinePeers = storageVirtualMachinePeers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case storageVirtualMachinePeers = "StorageVirtualMachinePeers"
         }
     }
 
@@ -4755,9 +6039,9 @@ extension FSx {
     }
 
     public struct FileSystemLustreMetadataConfiguration: AWSDecodableShape {
-        /// The number of Metadata IOPS provisioned for the file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 6000 and 12000.
+        /// The number of Metadata IOPS provisioned for the file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.
         public let iops: Int?
-        /// The metadata configuration mode for provisioning Metadata IOPS for the file system.   In AUTOMATIC mode (supported only on SSD file systems), FSx for Lustre automatically provisions and scales the number of Metadata IOPS on your file system based on your file system storage capacity.   In USER_PROVISIONED mode, you can choose to specify the number of Metadata IOPS to provision for your file system.
+        /// The metadata configuration mode for provisioning Metadata IOPS for the file system.   In AUTOMATIC mode, FSx for Lustre provisions and scales Metadata IOPS for you. For SSD file systems, the number is based on storage capacity. For Intelligent-Tiering file systems, it is based on throughput capacity.   In USER_PROVISIONED mode, you can choose to specify the number of Metadata IOPS to provision for your file system.
         public let mode: MetadataConfigurationMode?
 
         @inlinable
@@ -4878,14 +6162,18 @@ extension FSx {
 
     public struct LifecycleTransitionReason: AWSDecodableShape {
         public let message: String?
+        /// The error returned by ONTAP when an operation on the resource fails. Returned only for certain FSx for ONTAP resources.
+        public let ontapError: OntapError?
 
         @inlinable
-        public init(message: String? = nil) {
+        public init(message: String? = nil, ontapError: OntapError? = nil) {
             self.message = message
+            self.ontapError = ontapError
         }
 
         private enum CodingKeys: String, CodingKey {
             case message = "Message"
+            case ontapError = "OntapError"
         }
     }
 
@@ -5054,7 +6342,7 @@ extension FSx {
     }
 
     public struct LustreReadCacheConfiguration: AWSEncodableShape & AWSDecodableShape {
-        ///  Required if SizingMode is set to USER_PROVISIONED. Specifies the size of the file system's SSD read cache, in gibibytes (GiB).  The SSD read cache size is distributed across provisioned file servers in your file system. Intelligent-Tiering file systems support a minimum of 32 GiB and maximum of 131072 GiB for SSD read cache size for every 4,000 MB/s of throughput capacity provisioned.
+        ///  Required if SizingMode is set to USER_PROVISIONED. Specifies the size of the file system's SSD read cache, in gibibytes (GiB).  The SSD read cache size is distributed across provisioned file servers in your file system. Intelligent-Tiering file systems support a minimum of 8 GiB and maximum of 32768 GiB for SSD read cache size for every 1000 MBps of throughput capacity provisioned.
         public let sizeGiB: Int?
         ///  Specifies how the provisioned SSD read cache is sized, as follows:    Set to NO_CACHE if you do not want to use an SSD read cache with your Intelligent-Tiering file system.   Set to USER_PROVISIONED to specify the exact size of your SSD read cache.   Set to PROPORTIONAL_TO_THROUGHPUT_CAPACITY to have your SSD read cache automatically sized based on your throughput capacity.
         public let sizingMode: LustreReadCacheSizingMode?
@@ -5145,10 +6433,29 @@ extension FSx {
         }
     }
 
+    public struct OntapError: AWSDecodableShape {
+        /// The error code returned by ONTAP.
+        public let code: String?
+        /// The error message returned by ONTAP.
+        public let message: String?
+
+        @inlinable
+        public init(code: String? = nil, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
     public struct OntapFileSystemConfiguration: AWSDecodableShape {
+        /// The number of days to retain automatic backups. Setting this property to 0 disables automatic backups and deletes all existing automatic backups for the file system's volumes. You can retain automatic backups for a maximum of 90 days. The default is 30.
         public let automaticBackupRetentionDays: Int?
         public let dailyAutomaticBackupStartTime: String?
-        /// Specifies the FSx for ONTAP file system deployment type in use in the file system.     MULTI_AZ_1 - A high availability file system configured for Multi-AZ redundancy to tolerate temporary Availability Zone (AZ) unavailability. This is a first-generation FSx for ONTAP file system.    MULTI_AZ_2 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a second-generation FSx for ONTAP file system.    SINGLE_AZ_1 - A file system configured for Single-AZ redundancy. This is a first-generation FSx for ONTAP file system.    SINGLE_AZ_2 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a second-generation FSx for ONTAP file system.   For information about the use cases for Multi-AZ and Single-AZ deployments, refer to Choosing Multi-AZ or Single-AZ file system deployment.
+        /// Specifies the FSx for ONTAP file system deployment type in use in the file system.     MULTI_AZ_1 - A high availability file system configured for Multi-AZ redundancy to tolerate temporary Availability Zone (AZ) unavailability. This is a first-generation FSx for ONTAP file system.    MULTI_AZ_2 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a second-generation FSx for ONTAP file system.    SINGLE_AZ_1 - A file system configured for Single-AZ redundancy. This is a first-generation FSx for ONTAP file system.    SINGLE_AZ_2 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a second-generation FSx for ONTAP file system.    MULTI_AZ_3 - A high availability file system configured for Multi-AZ redundancy to tolerate  temporary AZ unavailability. This is a third-generation FSx for ONTAP file system.    SINGLE_AZ_3 - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.  This is a third-generation FSx for ONTAP file system.   For information about the use cases for Multi-AZ and Single-AZ deployments, refer to Choosing Multi-AZ or Single-AZ file system deployment.
         public let deploymentType: OntapDeploymentType?
         /// The SSD IOPS configuration for the ONTAP file system, specifying the number of provisioned IOPS and the provision mode.
         public let diskIopsConfiguration: DiskIopsConfiguration?
@@ -5160,13 +6467,13 @@ extension FSx {
         public let endpoints: FileSystemEndpoints?
         /// You can use the fsxadmin user account to access the NetApp ONTAP CLI and  REST API. The password value is always redacted in the response.
         public let fsxAdminPassword: String?
-        /// Specifies how many high-availability (HA) file server pairs the file system will have. The default value is 1. The value of this property affects the values of StorageCapacity,  Iops, and ThroughputCapacity. For more information, see High-availability (HA) pairs in the FSx for ONTAP user guide. Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of HAPairs is less than 1 or greater than 12.   The value of HAPairs is greater than 1 and the value of DeploymentType is SINGLE_AZ_1, MULTI_AZ_1, or MULTI_AZ_2.
+        /// Specifies how many high-availability (HA) file server pairs the file system will have. The default value is 1. The value of this property affects the values of StorageCapacity,  Iops, and ThroughputCapacity. For more information, see High-availability (HA) pairs in the FSx for ONTAP user guide. Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of HAPairs is less than 1 or greater than 12.   The value of HAPairs is greater than 1 and the value of DeploymentType is SINGLE_AZ_1, MULTI_AZ_1, MULTI_AZ_2, or MULTI_AZ_3.
         public let haPairs: Int?
         public let preferredSubnetId: String?
         /// (Multi-AZ only) The VPC route tables in which your file system's endpoints are created.
         public let routeTableIds: [String]?
         public let throughputCapacity: Int?
-        /// Use to choose the throughput capacity per HA pair. When the value of HAPairs is equal to 1, the value of ThroughputCapacityPerHAPair is the total throughput for the file system. This field and ThroughputCapacity cannot be defined in the same API call, but one is required. This field and ThroughputCapacity are the same for file systems with one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value.   The value of deployment type is SINGLE_AZ_2 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
+        /// Use to choose the throughput capacity per HA pair. When the value of HAPairs is equal to 1, the value of ThroughputCapacityPerHAPair is the total throughput for the file system. This field and ThroughputCapacity cannot be defined in the same API call, but one is required. This field and ThroughputCapacity are the same for file systems with one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   For SINGLE_AZ_3, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.   For MULTI_AZ_3, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value.   The value of deployment type is SINGLE_AZ_2 or SINGLE_AZ_3 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
         public let throughputCapacityPerHAPair: Int?
         public let weeklyMaintenanceStartTime: String?
 
@@ -5233,6 +6540,36 @@ extension FSx {
         }
     }
 
+    public struct OntapSnapshotConfiguration: AWSDecodableShape {
+        /// The date and time when the snapshot expires. You can't delete the snapshot before this time.
+        public let expiryTime: Date?
+        /// The configured size of the snapshot, in megabytes (MBs).
+        public let sizeInMegabytes: Int64?
+        /// The date and time until which the snapshot is locked. This setting takes effect only if snapshot locking is enabled on the volume. Snapshot locking is separate from SnapLock, and enabling SnapLock on a volume doesn't enable snapshot locking. You can't delete the snapshot before this time.
+        public let snaplockExpiryTime: Date?
+        /// The SnapMirror label of the snapshot. SnapMirror policies use labels to select which snapshots to replicate to a destination volume.
+        public let snapmirrorLabel: String?
+        /// The snapshot's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(expiryTime: Date? = nil, sizeInMegabytes: Int64? = nil, snaplockExpiryTime: Date? = nil, snapmirrorLabel: String? = nil, uuid: String? = nil) {
+            self.expiryTime = expiryTime
+            self.sizeInMegabytes = sizeInMegabytes
+            self.snaplockExpiryTime = snaplockExpiryTime
+            self.snapmirrorLabel = snapmirrorLabel
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiryTime = "ExpiryTime"
+            case sizeInMegabytes = "SizeInMegabytes"
+            case snaplockExpiryTime = "SnaplockExpiryTime"
+            case snapmirrorLabel = "SnapmirrorLabel"
+            case uuid = "UUID"
+        }
+    }
+
     public struct OntapUnixFileSystemUser: AWSEncodableShape & AWSDecodableShape {
         /// The name of the UNIX user. The name can be up to 256 characters long.
         public let name: String?
@@ -5256,6 +6593,8 @@ extension FSx {
     public struct OntapVolumeConfiguration: AWSDecodableShape {
         /// This structure specifies configuration options for a volume’s storage aggregate or aggregates.
         public let aggregateConfiguration: AggregateConfiguration?
+        /// The clone configuration of the volume, if the volume is a clone. This property doesn't appear for a volume that isn't a clone, or for a clone that has been split from its parent volume.
+        public let cloneConfiguration: CloneConfiguration?
         /// A boolean flag indicating whether tags for the volume should be copied to backups. This value defaults to false. If it's set to true, all tags for the volume are copied to all automatic and user-initiated backups where the user doesn't specify tags. If this value is true, and you specify one or more tags, only the specified tags are copied to backups. If you specify one or more tags when creating a user-initiated backup, no tags are copied from the volume, regardless of this value.
         public let copyTagsToBackups: Bool?
         /// Specifies the FlexCache endpoint type of the volume. Valid values are the following:    NONE specifies that the volume doesn't have a FlexCache configuration. NONE is the default.    ORIGIN specifies that the volume is the origin volume for a FlexCache volume.    CACHE specifies that the volume is a FlexCache volume.
@@ -5288,8 +6627,9 @@ extension FSx {
         public let volumeStyle: VolumeStyle?
 
         @inlinable
-        public init(aggregateConfiguration: AggregateConfiguration? = nil, copyTagsToBackups: Bool? = nil, flexCacheEndpointType: FlexCacheEndpointType? = nil, junctionPath: String? = nil, ontapVolumeType: OntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: SnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, storageVirtualMachineRoot: Bool? = nil, tieringPolicy: TieringPolicy? = nil, uuid: String? = nil, volumeStyle: VolumeStyle? = nil) {
+        public init(aggregateConfiguration: AggregateConfiguration? = nil, cloneConfiguration: CloneConfiguration? = nil, copyTagsToBackups: Bool? = nil, flexCacheEndpointType: FlexCacheEndpointType? = nil, junctionPath: String? = nil, ontapVolumeType: OntapVolumeType? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: SnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, storageVirtualMachineId: String? = nil, storageVirtualMachineRoot: Bool? = nil, tieringPolicy: TieringPolicy? = nil, uuid: String? = nil, volumeStyle: VolumeStyle? = nil) {
             self.aggregateConfiguration = aggregateConfiguration
+            self.cloneConfiguration = cloneConfiguration
             self.copyTagsToBackups = copyTagsToBackups
             self.flexCacheEndpointType = flexCacheEndpointType
             self.junctionPath = junctionPath
@@ -5309,6 +6649,7 @@ extension FSx {
 
         private enum CodingKeys: String, CodingKey {
             case aggregateConfiguration = "AggregateConfiguration"
+            case cloneConfiguration = "CloneConfiguration"
             case copyTagsToBackups = "CopyTagsToBackups"
             case flexCacheEndpointType = "FlexCacheEndpointType"
             case junctionPath = "JunctionPath"
@@ -5919,7 +7260,7 @@ extension FSx {
 
     public struct S3AccessPointAttachment: AWSDecodableShape {
         public let creationTime: Date?
-        /// The lifecycle status of the S3 access point attachment. The lifecycle can have the following values:   AVAILABLE - the S3 access point attachment is available for use   CREATING - Amazon FSx is creating the S3 access point and attachment   DELETING - Amazon FSx is deleting the S3 access point and attachment   FAILED - The S3 access point attachment is in a failed state. Delete and detach the S3 access  point attachment, and create a new one.   UPDATING - Amazon FSx is updating the S3 access point attachment
+        /// The lifecycle status of the S3 access point attachment. The lifecycle can have the following values:   AVAILABLE - the S3 access point attachment is available for use   CREATING - Amazon FSx is creating the S3 access point and attachment   DELETING - Amazon FSx is deleting the S3 access point and attachment   FAILED - The S3 access point attachment is in a failed state. Delete and detach the S3 access  point attachment, and create a new one.   MISCONFIGURED - The S3 access point attachment has a configuration issue that prevents it from serving requests. Amazon FSx periodically checks for this condition and automatically returns the access point to AVAILABLE when the issue is resolved.   UPDATING - Amazon FSx is updating the S3 access point attachment
         public let lifecycle: S3AccessPointAttachmentLifecycle?
         public let lifecycleTransitionReason: LifecycleTransitionReason?
         /// The name of the S3 access point attachment; also used for the name of the S3 access point.
@@ -6064,7 +7405,7 @@ extension FSx {
     }
 
     public struct SelfManagedActiveDirectoryAttributes: AWSDecodableShape {
-        /// A list of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
+        /// A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.
         public let dnsIps: [String]?
         /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the service account credentials used to join the file system to your self-managed Active Directory domain.
         public let domainJoinServiceAccountSecret: String?
@@ -6098,7 +7439,7 @@ extension FSx {
     }
 
     public struct SelfManagedActiveDirectoryConfiguration: AWSEncodableShape {
-        /// A list of up to three IP addresses of DNS servers or domain controllers in the self-managed AD directory.
+        /// A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.
         public let dnsIps: [String]?
         /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the self-managed Active Directory domain join service account credentials.  When provided, Amazon FSx uses the credentials stored in this secret to join the file system to your self-managed Active Directory domain. The secret must contain two key-value pairs:    CUSTOMER_MANAGED_ACTIVE_DIRECTORY_USERNAME - The username for the service account    CUSTOMER_MANAGED_ACTIVE_DIRECTORY_PASSWORD - The password for the service account   For more information, see   Using Amazon FSx for Windows with your self-managed Microsoft Active Directory or   Using Amazon FSx for ONTAP with your self-managed Microsoft Active Directory.
         public let domainJoinServiceAccountSecret: String?
@@ -6164,7 +7505,7 @@ extension FSx {
     }
 
     public struct SelfManagedActiveDirectoryConfigurationUpdates: AWSEncodableShape {
-        /// A list of up to three DNS server or domain controller IP addresses in your self-managed Active Directory domain.
+        /// A list of IP addresses of DNS servers or domain controllers in the self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.
         public let dnsIps: [String]?
         /// Specifies the updated Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the self-managed Active Directory domain join service account credentials.  Amazon FSx uses this account to join to your self-managed Active Directory domain.
         public let domainJoinServiceAccountSecret: String?
@@ -6308,31 +7649,369 @@ extension FSx {
         }
     }
 
+    public struct SnapmirrorDestination: AWSDecodableShape {
+        /// The path of the destination volume, in the format svm_name:volume_name.
+        public let path: String?
+        /// The ID of the destination volume.
+        public let volumeId: String?
+
+        @inlinable
+        public init(path: String? = nil, volumeId: String? = nil) {
+            self.path = path
+            self.volumeId = volumeId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case path = "Path"
+            case volumeId = "VolumeId"
+        }
+    }
+
+    public struct SnapmirrorExportedSnapshot: AWSDecodableShape {
+        /// The ID of the snapshot, if Amazon FSx manages the snapshot.
+        public let snapshotId: String?
+        /// The name of the snapshot in ONTAP.
+        public let snapshotName: String?
+
+        @inlinable
+        public init(snapshotId: String? = nil, snapshotName: String? = nil) {
+            self.snapshotId = snapshotId
+            self.snapshotName = snapshotName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapshotId = "SnapshotId"
+            case snapshotName = "SnapshotName"
+        }
+    }
+
+    public struct SnapmirrorPolicy: AWSDecodableShape {
+        /// The globally unique ID of the file system, assigned by Amazon FSx.
+        public let fileSystemId: String?
+        /// The lifecycle status of the SnapMirror policy can be one of the following:    CREATED – The SnapMirror policy is fully available for use.    CREATING – Amazon FSx is creating the SnapMirror policy.    DELETING – Amazon FSx is deleting the SnapMirror policy.    FAILED – Amazon FSx was unable to create the SnapMirror policy.
+        public let lifecycle: SnapmirrorPolicyLifecycle?
+        /// The reason why the SnapMirror policy lifecycle status changed.
+        public let lifecycleTransitionReason: LifecycleTransitionReason?
+        /// The name of the SnapMirror policy.
+        public let name: String?
+        /// Specifies whether SnapMirror compresses data when it transfers the data over the network. This value defaults to false.
+        public let networkCompressionEnabled: Bool?
+        public let resourceARN: String?
+        /// The rules that determine which snapshots SnapMirror retains on the destination volume.
+        public let retentionRules: [SnapmirrorPolicyRetentionRule]?
+        /// The scope of the SnapMirror policy can be one of the following:    FILESYSTEM – The SnapMirror policy was created on the file system.    SVM – The SnapMirror policy was created on an SVM.
+        public let scope: SnapmirrorPolicyScope?
+        /// The system-generated, unique ID of the SnapMirror policy.
+        public let snapmirrorPolicyId: String?
+        /// The snapshot copy mode of the SnapMirror policy, which determines which snapshots SnapMirror transfers to the destination volume.
+        public let snapshotCopyMode: SnapmirrorPolicySnapshotCopyMode?
+        /// The ID of the SnapMirror policy's storage virtual machine, if you created the SnapMirror policy on a storage virtual machine.
+        public let storageVirtualMachineId: String?
+        public let tags: [Tag]?
+        /// The maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of 0 means that the bandwidth is unlimited.
+        public let throttleInKbps: Int64?
+        /// The name of the ONTAP schedule that determines when SnapMirror transfers data.
+        public let transferSchedule: String?
+        /// The SnapMirror policy's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(fileSystemId: String? = nil, lifecycle: SnapmirrorPolicyLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, name: String? = nil, networkCompressionEnabled: Bool? = nil, resourceARN: String? = nil, retentionRules: [SnapmirrorPolicyRetentionRule]? = nil, scope: SnapmirrorPolicyScope? = nil, snapmirrorPolicyId: String? = nil, snapshotCopyMode: SnapmirrorPolicySnapshotCopyMode? = nil, storageVirtualMachineId: String? = nil, tags: [Tag]? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil, uuid: String? = nil) {
+            self.fileSystemId = fileSystemId
+            self.lifecycle = lifecycle
+            self.lifecycleTransitionReason = lifecycleTransitionReason
+            self.name = name
+            self.networkCompressionEnabled = networkCompressionEnabled
+            self.resourceARN = resourceARN
+            self.retentionRules = retentionRules
+            self.scope = scope
+            self.snapmirrorPolicyId = snapmirrorPolicyId
+            self.snapshotCopyMode = snapshotCopyMode
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.tags = tags
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fileSystemId = "FileSystemId"
+            case lifecycle = "Lifecycle"
+            case lifecycleTransitionReason = "LifecycleTransitionReason"
+            case name = "Name"
+            case networkCompressionEnabled = "NetworkCompressionEnabled"
+            case resourceARN = "ResourceARN"
+            case retentionRules = "RetentionRules"
+            case scope = "Scope"
+            case snapmirrorPolicyId = "SnapmirrorPolicyId"
+            case snapshotCopyMode = "SnapshotCopyMode"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case tags = "Tags"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+            case uuid = "UUID"
+        }
+    }
+
+    public struct SnapmirrorPolicyFilter: AWSEncodableShape {
+        /// The name for this filter.
+        public let name: SnapmirrorPolicyFilterName?
+        /// The values of the filter. These are all the values for any of the applied filters.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: SnapmirrorPolicyFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 128)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
+    public struct SnapmirrorPolicyRetentionRule: AWSEncodableShape & AWSDecodableShape {
+        /// The number of snapshots with the label to retain on the destination volume.
+        public let count: Int?
+        /// The name of the ONTAP schedule on which SnapMirror creates snapshots with the label directly on the destination volume.
+        public let creationSchedule: String?
+        /// The SnapMirror label of the snapshots that the rule applies to.
+        public let label: String?
+
+        @inlinable
+        public init(count: Int? = nil, creationSchedule: String? = nil, label: String? = nil) {
+            self.count = count
+            self.creationSchedule = creationSchedule
+            self.label = label
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.count, name: "count", parent: name, max: 1019)
+            try self.validate(self.count, name: "count", parent: name, min: 1)
+            try self.validate(self.creationSchedule, name: "creationSchedule", parent: name, max: 256)
+            try self.validate(self.creationSchedule, name: "creationSchedule", parent: name, min: 1)
+            try self.validate(self.creationSchedule, name: "creationSchedule", parent: name, pattern: "^[a-zA-Z0-9_:.-]{1,256}$")
+            try self.validate(self.label, name: "label", parent: name, max: 31)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "Count"
+            case creationSchedule = "CreationSchedule"
+            case label = "Label"
+        }
+    }
+
+    public struct SnapmirrorRelationship: AWSDecodableShape {
+        /// The destination endpoint of the SnapMirror relationship.
+        public let destination: SnapmirrorDestination?
+        /// The latest snapshot that SnapMirror transferred to the destination volume.
+        public let exportedSnapshot: SnapmirrorExportedSnapshot?
+        /// The globally unique ID of the file system that the destination volume is on, assigned by Amazon FSx.
+        public let fileSystemId: String?
+        /// Indicates whether ONTAP reports the SnapMirror relationship as healthy.
+        public let healthy: Bool?
+        /// The time, in minutes, since ONTAP created the latest snapshot that SnapMirror transferred to the destination volume.
+        public let lagTimeInMinutes: Int64?
+        /// The lifecycle status of the SnapMirror relationship can be one of the following:    CREATED – The SnapMirror relationship is fully available for use.    CREATING – Amazon FSx is creating the SnapMirror relationship.    DELETING – Amazon FSx is deleting the SnapMirror relationship.    FAILED – Amazon FSx was unable to create the SnapMirror relationship.
+        public let lifecycle: SnapmirrorRelationshipLifecycle?
+        /// The reason why the SnapMirror relationship lifecycle status changed.
+        public let lifecycleTransitionReason: LifecycleTransitionReason?
+        public let resourceARN: String?
+        /// The SnapMirror policy that the SnapMirror relationship uses.
+        public let snapmirrorPolicy: SnapmirrorRelationshipPolicy?
+        /// The system-generated, unique ID of the SnapMirror relationship.
+        public let snapmirrorRelationshipId: String?
+        /// The source endpoint of the SnapMirror relationship.
+        public let source: SnapmirrorSource?
+        /// The state of the SnapMirror relationship in ONTAP can be one of the following:    UNINITIALIZED – SnapMirror hasn't transferred the baseline copy of the source volume to the destination volume.    TRANSFERRING – SnapMirror is transferring data to the destination volume.    SNAPMIRRORED – SnapMirror transferred the baseline copy, and the destination volume receives updates from the source volume.    PAUSED – SnapMirror transfers for the relationship are paused.    BROKEN_OFF – The relationship is broken off, and the destination volume is writable. SnapMirror doesn't transfer data to the destination volume.
+        public let state: SnapmirrorRelationshipState?
+        public let tags: [Tag]?
+        /// The maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of 0 means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.
+        public let throttleInKbps: Int64?
+        /// The name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.
+        public let transferSchedule: String?
+        /// The latest SnapMirror transfer for the relationship. If a transfer is in progress, this is the in-progress transfer. Otherwise, it's the most recently completed transfer.
+        public let transferState: SnapmirrorTransferState?
+        /// The reason that ONTAP reports for why the SnapMirror relationship is unhealthy, if Healthy is false.
+        public let unhealthyReason: String?
+        /// The SnapMirror relationship's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(destination: SnapmirrorDestination? = nil, exportedSnapshot: SnapmirrorExportedSnapshot? = nil, fileSystemId: String? = nil, healthy: Bool? = nil, lagTimeInMinutes: Int64? = nil, lifecycle: SnapmirrorRelationshipLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, resourceARN: String? = nil, snapmirrorPolicy: SnapmirrorRelationshipPolicy? = nil, snapmirrorRelationshipId: String? = nil, source: SnapmirrorSource? = nil, state: SnapmirrorRelationshipState? = nil, tags: [Tag]? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil, transferState: SnapmirrorTransferState? = nil, unhealthyReason: String? = nil, uuid: String? = nil) {
+            self.destination = destination
+            self.exportedSnapshot = exportedSnapshot
+            self.fileSystemId = fileSystemId
+            self.healthy = healthy
+            self.lagTimeInMinutes = lagTimeInMinutes
+            self.lifecycle = lifecycle
+            self.lifecycleTransitionReason = lifecycleTransitionReason
+            self.resourceARN = resourceARN
+            self.snapmirrorPolicy = snapmirrorPolicy
+            self.snapmirrorRelationshipId = snapmirrorRelationshipId
+            self.source = source
+            self.state = state
+            self.tags = tags
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+            self.transferState = transferState
+            self.unhealthyReason = unhealthyReason
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "Destination"
+            case exportedSnapshot = "ExportedSnapshot"
+            case fileSystemId = "FileSystemId"
+            case healthy = "Healthy"
+            case lagTimeInMinutes = "LagTimeInMinutes"
+            case lifecycle = "Lifecycle"
+            case lifecycleTransitionReason = "LifecycleTransitionReason"
+            case resourceARN = "ResourceARN"
+            case snapmirrorPolicy = "SnapmirrorPolicy"
+            case snapmirrorRelationshipId = "SnapmirrorRelationshipId"
+            case source = "Source"
+            case state = "State"
+            case tags = "Tags"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+            case transferState = "TransferState"
+            case unhealthyReason = "UnhealthyReason"
+            case uuid = "UUID"
+        }
+    }
+
+    public struct SnapmirrorRelationshipFilter: AWSEncodableShape {
+        /// The name for this filter.
+        public let name: SnapmirrorRelationshipFilterName?
+        /// The values of the filter. These are all the values for any of the applied filters.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: SnapmirrorRelationshipFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 128)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
+    public struct SnapmirrorRelationshipPolicy: AWSDecodableShape {
+        /// The ID of the SnapMirror policy.
+        public let policyId: String?
+        /// The name of the SnapMirror policy in ONTAP.
+        public let policyName: String?
+
+        @inlinable
+        public init(policyId: String? = nil, policyName: String? = nil) {
+            self.policyId = policyId
+            self.policyName = policyName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policyId = "PolicyId"
+            case policyName = "PolicyName"
+        }
+    }
+
+    public struct SnapmirrorSource: AWSDecodableShape {
+        /// The path of the source volume, in the format svm_name:volume_name.
+        public let path: String?
+
+        @inlinable
+        public init(path: String? = nil) {
+            self.path = path
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case path = "Path"
+        }
+    }
+
+    public struct SnapmirrorTransferState: AWSDecodableShape {
+        /// The number of bytes that the transfer transferred.
+        public let bytesTransferred: Int64?
+        /// The duration of the transfer, in ISO 8601 duration format.
+        public let duration: String?
+        /// The time that the transfer ended.
+        public let endTime: Date?
+        /// The state of the transfer that ONTAP reports.
+        public let state: String?
+        /// The type of the transfer that ONTAP reports.
+        public let type: String?
+
+        @inlinable
+        public init(bytesTransferred: Int64? = nil, duration: String? = nil, endTime: Date? = nil, state: String? = nil, type: String? = nil) {
+            self.bytesTransferred = bytesTransferred
+            self.duration = duration
+            self.endTime = endTime
+            self.state = state
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bytesTransferred = "BytesTransferred"
+            case duration = "Duration"
+            case endTime = "EndTime"
+            case state = "State"
+            case type = "Type"
+        }
+    }
+
     public struct Snapshot: AWSDecodableShape {
         /// A list of administrative actions for the file system that are in process or waiting to be processed. Administrative actions describe changes to the Amazon FSx system.
         public let administrativeActions: [AdministrativeAction]?
         public let creationTime: Date?
-        /// The lifecycle status of the snapshot.    PENDING - Amazon FSx hasn't started creating the snapshot.    CREATING - Amazon FSx is creating the snapshot.    DELETING - Amazon FSx is deleting the snapshot.    AVAILABLE - The snapshot is fully available.
+        /// The lifecycle status of the snapshot.    PENDING - Amazon FSx hasn't started creating the snapshot.    CREATING - Amazon FSx is creating the snapshot.    DELETING - Amazon FSx is deleting the snapshot.    AVAILABLE - The snapshot is fully available.    FAILED - Amazon FSx was unable to create the snapshot.
         public let lifecycle: SnapshotLifecycle?
+        /// The reason why the snapshot lifecycle status changed.
         public let lifecycleTransitionReason: LifecycleTransitionReason?
         /// The name of the snapshot.
         public let name: String?
+        /// The configuration of an Amazon FSx for NetApp ONTAP snapshot.
+        public let ontapConfiguration: OntapSnapshotConfiguration?
         public let resourceARN: String?
         /// The ID of the snapshot.
         public let snapshotId: String?
+        /// The type of the snapshot.
+        public let snapshotType: SnapshotType?
         public let tags: [Tag]?
         /// The ID of the volume that the snapshot is of.
         public let volumeId: String?
 
         @inlinable
-        public init(administrativeActions: [AdministrativeAction]? = nil, creationTime: Date? = nil, lifecycle: SnapshotLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, name: String? = nil, resourceARN: String? = nil, snapshotId: String? = nil, tags: [Tag]? = nil, volumeId: String? = nil) {
+        public init(administrativeActions: [AdministrativeAction]? = nil, creationTime: Date? = nil, lifecycle: SnapshotLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, name: String? = nil, ontapConfiguration: OntapSnapshotConfiguration? = nil, resourceARN: String? = nil, snapshotId: String? = nil, snapshotType: SnapshotType? = nil, tags: [Tag]? = nil, volumeId: String? = nil) {
             self.administrativeActions = administrativeActions
             self.creationTime = creationTime
             self.lifecycle = lifecycle
             self.lifecycleTransitionReason = lifecycleTransitionReason
             self.name = name
+            self.ontapConfiguration = ontapConfiguration
             self.resourceARN = resourceARN
             self.snapshotId = snapshotId
+            self.snapshotType = snapshotType
             self.tags = tags
             self.volumeId = volumeId
         }
@@ -6343,8 +8022,10 @@ extension FSx {
             case lifecycle = "Lifecycle"
             case lifecycleTransitionReason = "LifecycleTransitionReason"
             case name = "Name"
+            case ontapConfiguration = "OntapConfiguration"
             case resourceARN = "ResourceARN"
             case snapshotId = "SnapshotId"
+            case snapshotType = "SnapshotType"
             case tags = "Tags"
             case volumeId = "VolumeId"
         }
@@ -6374,6 +8055,153 @@ extension FSx {
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
             case values = "Values"
+        }
+    }
+
+    public struct SnapshotPolicy: AWSDecodableShape {
+        /// Specifies whether the snapshot policy is enabled. This value defaults to true.
+        public let enabled: Bool?
+        /// The globally unique ID of the file system, assigned by Amazon FSx.
+        public let fileSystemId: String?
+        /// The lifecycle status of the snapshot policy can be one of the following:    CREATED – The snapshot policy is fully available for use.    CREATING – Amazon FSx is creating the snapshot policy.    DELETING – Amazon FSx is deleting the snapshot policy.    FAILED – Amazon FSx was unable to create the snapshot policy.
+        public let lifecycle: SnapshotPolicyLifecycle?
+        /// The reason why the snapshot policy lifecycle status changed.
+        public let lifecycleTransitionReason: LifecycleTransitionReason?
+        /// The name of the snapshot policy.
+        public let name: String?
+        public let resourceARN: String?
+        /// The schedules on which ONTAP creates snapshots for the snapshot policy.
+        public let schedules: [SnapshotPolicySchedule]?
+        /// The scope of the snapshot policy can be one of the following:    FILESYSTEM – The snapshot policy was created on the file system.    SVM – The snapshot policy was created on an SVM.
+        public let scope: SnapshotPolicyScope?
+        /// The system-generated, unique ID of the snapshot policy.
+        public let snapshotPolicyId: String?
+        /// The ID of the snapshot policy's storage virtual machine, if you created the snapshot policy on a storage virtual machine.
+        public let storageVirtualMachineId: String?
+        public let tags: [Tag]?
+        /// The snapshot policy's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(enabled: Bool? = nil, fileSystemId: String? = nil, lifecycle: SnapshotPolicyLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, name: String? = nil, resourceARN: String? = nil, schedules: [SnapshotPolicySchedule]? = nil, scope: SnapshotPolicyScope? = nil, snapshotPolicyId: String? = nil, storageVirtualMachineId: String? = nil, tags: [Tag]? = nil, uuid: String? = nil) {
+            self.enabled = enabled
+            self.fileSystemId = fileSystemId
+            self.lifecycle = lifecycle
+            self.lifecycleTransitionReason = lifecycleTransitionReason
+            self.name = name
+            self.resourceARN = resourceARN
+            self.schedules = schedules
+            self.scope = scope
+            self.snapshotPolicyId = snapshotPolicyId
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.tags = tags
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "Enabled"
+            case fileSystemId = "FileSystemId"
+            case lifecycle = "Lifecycle"
+            case lifecycleTransitionReason = "LifecycleTransitionReason"
+            case name = "Name"
+            case resourceARN = "ResourceARN"
+            case schedules = "Schedules"
+            case scope = "Scope"
+            case snapshotPolicyId = "SnapshotPolicyId"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case tags = "Tags"
+            case uuid = "UUID"
+        }
+    }
+
+    public struct SnapshotPolicyFilter: AWSEncodableShape {
+        /// The name for this filter.
+        public let name: SnapshotPolicyFilterName?
+        /// The values of the filter. These are all the values for any of the applied filters.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: SnapshotPolicyFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 128)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
+    public struct SnapshotPolicyRetentionPeriod: AWSEncodableShape & AWSDecodableShape {
+        /// The unit of time for the retention period. If you set it to INFINITE, the snapshots are retained forever.
+        public let type: SnapshotPolicyRetentionPeriodType?
+        /// Defines the amount of time for the retention period. You can't set a value for INFINITE.
+        public let value: Int?
+
+        @inlinable
+        public init(type: SnapshotPolicyRetentionPeriodType? = nil, value: Int? = nil) {
+            self.type = type
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.value, name: "value", parent: name, max: 65535)
+            try self.validate(self.value, name: "value", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case type = "Type"
+            case value = "Value"
+        }
+    }
+
+    public struct SnapshotPolicySchedule: AWSEncodableShape & AWSDecodableShape {
+        /// The number of snapshots to retain for the schedule.
+        public let count: Int?
+        /// The name of the ONTAP schedule that determines when snapshots are created.
+        public let name: String?
+        /// The prefix for the schedule to use when creating snapshots.
+        public let prefix: String?
+        /// The length of time that the snapshots that the schedule creates are locked. This setting applies only to volumes that have snapshot locking enabled.
+        public let retentionPeriod: SnapshotPolicyRetentionPeriod?
+        /// The SnapMirror label to assign to the snapshots that the schedule creates. SnapMirror policies use labels to select which snapshots to replicate to a destination volume.
+        public let snapmirrorLabel: String?
+
+        @inlinable
+        public init(count: Int? = nil, name: String? = nil, prefix: String? = nil, retentionPeriod: SnapshotPolicyRetentionPeriod? = nil, snapmirrorLabel: String? = nil) {
+            self.count = count
+            self.name = name
+            self.prefix = prefix
+            self.retentionPeriod = retentionPeriod
+            self.snapmirrorLabel = snapmirrorLabel
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.count, name: "count", parent: name, max: 1023)
+            try self.validate(self.count, name: "count", parent: name, min: 0)
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.prefix, name: "prefix", parent: name, max: 255)
+            try self.validate(self.prefix, name: "prefix", parent: name, min: 1)
+            try self.retentionPeriod?.validate(name: "\(name).retentionPeriod")
+            try self.validate(self.snapmirrorLabel, name: "snapmirrorLabel", parent: name, max: 31)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "Count"
+            case name = "Name"
+            case prefix = "Prefix"
+            case retentionPeriod = "RetentionPeriod"
+            case snapmirrorLabel = "SnapmirrorLabel"
         }
     }
 
@@ -6497,6 +8325,93 @@ extension FSx {
 
         @inlinable
         public init(name: StorageVirtualMachineFilterName? = nil, values: [String]? = nil) {
+            self.name = name
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 128)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[0-9a-zA-Z\\*\\.\\\\/\\?\\-\\_]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case values = "Values"
+        }
+    }
+
+    public struct StorageVirtualMachinePeer: AWSDecodableShape {
+        /// The applications that the SVM peer relationship authorizes. The applications can be one or more of the following:    SNAPMIRROR – SnapMirror replication.    FILE_COPY – File copy.    LUN_COPY – LUN copy.    FLEXCACHE – FlexCache.
+        public let applications: [StorageVirtualMachinePeerApplication]?
+        /// The globally unique ID of the file system, assigned by Amazon FSx.
+        public let fileSystemId: String?
+        /// The lifecycle status of the SVM peer can be one of the following:    CREATED – The SVM peer is fully available for use.    CREATING – Amazon FSx is creating the SVM peer.    DELETING – Amazon FSx is deleting the SVM peer.    FAILED – Amazon FSx was unable to create the SVM peer.
+        public let lifecycle: StorageVirtualMachinePeerLifecycle?
+        /// The reason why the SVM peer lifecycle status changed.
+        public let lifecycleTransitionReason: LifecycleTransitionReason?
+        /// The name of the peer cluster that the peer SVM is on.
+        public let peerClusterName: String?
+        /// The name that the local cluster uses to identify the peer SVM.
+        public let peerSvmAlias: String?
+        /// The name of the SVM on the peer cluster.
+        public let peerSvmName: String?
+        public let resourceARN: String?
+        /// The state of the SVM peer relationship in ONTAP can be one of the following:    PEERED – The SVM peer relationship is established.    INITIATED – The local cluster sent a peering request to the peer SVM.    PENDING – A peering request from the peer SVM is waiting for acceptance.    INITIALIZING – ONTAP is setting up the SVM peer relationship.    SUSPENDED – The SVM peer relationship is suspended.    REJECTED – The peering request was rejected.
+        public let state: StorageVirtualMachinePeerState?
+        /// The ID of the SVM on the file system that the SVM peer relationship belongs to.
+        public let storageVirtualMachineId: String?
+        /// The system-generated, unique ID of the SVM peer.
+        public let storageVirtualMachinePeerId: String?
+        public let tags: [Tag]?
+        /// The SVM peer's universally unique identifier (UUID).
+        public let uuid: String?
+
+        @inlinable
+        public init(applications: [StorageVirtualMachinePeerApplication]? = nil, fileSystemId: String? = nil, lifecycle: StorageVirtualMachinePeerLifecycle? = nil, lifecycleTransitionReason: LifecycleTransitionReason? = nil, peerClusterName: String? = nil, peerSvmAlias: String? = nil, peerSvmName: String? = nil, resourceARN: String? = nil, state: StorageVirtualMachinePeerState? = nil, storageVirtualMachineId: String? = nil, storageVirtualMachinePeerId: String? = nil, tags: [Tag]? = nil, uuid: String? = nil) {
+            self.applications = applications
+            self.fileSystemId = fileSystemId
+            self.lifecycle = lifecycle
+            self.lifecycleTransitionReason = lifecycleTransitionReason
+            self.peerClusterName = peerClusterName
+            self.peerSvmAlias = peerSvmAlias
+            self.peerSvmName = peerSvmName
+            self.resourceARN = resourceARN
+            self.state = state
+            self.storageVirtualMachineId = storageVirtualMachineId
+            self.storageVirtualMachinePeerId = storageVirtualMachinePeerId
+            self.tags = tags
+            self.uuid = uuid
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applications = "Applications"
+            case fileSystemId = "FileSystemId"
+            case lifecycle = "Lifecycle"
+            case lifecycleTransitionReason = "LifecycleTransitionReason"
+            case peerClusterName = "PeerClusterName"
+            case peerSvmAlias = "PeerSvmAlias"
+            case peerSvmName = "PeerSvmName"
+            case resourceARN = "ResourceARN"
+            case state = "State"
+            case storageVirtualMachineId = "StorageVirtualMachineId"
+            case storageVirtualMachinePeerId = "StorageVirtualMachinePeerId"
+            case tags = "Tags"
+            case uuid = "UUID"
+        }
+    }
+
+    public struct StorageVirtualMachinePeerFilter: AWSEncodableShape {
+        /// The name for this filter.
+        public let name: StorageVirtualMachinePeerFilterName?
+        /// The values of the filter. These are all the values for any of the applied filters.
+        public let values: [String]?
+
+        @inlinable
+        public init(name: StorageVirtualMachinePeerFilterName? = nil, values: [String]? = nil) {
             self.name = name
             self.values = values
         }
@@ -6714,6 +8629,76 @@ extension FSx {
         public init() {}
     }
 
+    public struct UpdateCloneConfiguration: AWSEncodableShape {
+        /// Set to START to split the clone from its parent volume. Splitting copies the data that the clone shares with the parent volume, so that the clone becomes an independent volume that no longer depends on the parent. After the split, the volume uses storage for all of its data. When you split a clone, keep the following in mind:    SplitAction must be the only property that you change in the UpdateVolume request.   You can't split a data protection (DP) clone.   The split fails if the clone has locked snapshots, such as snapshots that a SnapMirror relationship uses or that a retention period protects, or if a backup of the clone is in progress. To allow the split, Amazon FSx deletes the snapshots that it created for backups of the clone, so the next backup transfers more data. Amazon FSx doesn't delete snapshots that you created.   The split runs in the background. To monitor its progress, use the VOLUME_CLONE_SPLIT administrative action in the volume's AdministrativeActions. When the split completes, the volume no longer has a CloneConfiguration.
+        public let splitAction: CloneSplitAction?
+
+        @inlinable
+        public init(splitAction: CloneSplitAction? = nil) {
+            self.splitAction = splitAction
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case splitAction = "SplitAction"
+        }
+    }
+
+    public struct UpdateClusterPeerRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// The ID of the cluster peer that you want to update.
+        public let clusterPeerId: String?
+        /// Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster. The addresses that you specify replace the existing peer addresses.
+        public let peerAddresses: [String]?
+        /// Specifies the name that the file system uses to identify the peer cluster.
+        public let peerClusterName: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = UpdateClusterPeerRequest.idempotencyToken(), clusterPeerId: String? = nil, peerAddresses: [String]? = nil, peerClusterName: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.clusterPeerId = clusterPeerId
+            self.peerAddresses = peerAddresses
+            self.peerClusterName = peerClusterName
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.clusterPeerId, name: "clusterPeerId", parent: name, pattern: "^(clusterpeer-[0-9a-f]{17})$")
+            try self.peerAddresses?.forEach {
+                try validate($0, name: "peerAddresses[]", parent: name, max: 45)
+                try validate($0, name: "peerAddresses[]", parent: name, min: 1)
+                try validate($0, name: "peerAddresses[]", parent: name, pattern: "^(^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$|^(([0-9a-fA-F]{1,4}:){7,7}[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,7}:|([0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{1,4}|([0-9a-fA-F]{1,4}:){1,5}(:[0-9a-fA-F]{1,4}){1,2}|([0-9a-fA-F]{1,4}:){1,4}(:[0-9a-fA-F]{1,4}){1,3}|([0-9a-fA-F]{1,4}:){1,3}(:[0-9a-fA-F]{1,4}){1,4}|([0-9a-fA-F]{1,4}:){1,2}(:[0-9a-fA-F]{1,4}){1,5}|[0-9a-fA-F]{1,4}:((:[0-9a-fA-F]{1,4}){1,6})|:((:[0-9a-fA-F]{1,4}){1,7}|:)|fe80:(:[0-9a-fA-F]{0,4}){0,4}%[0-9a-zA-Z]{1,}|::(ffff(:0{1,4}){0,1}:){0,1}((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])|([0-9a-fA-F]{1,4}:){1,4}:((25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9])\\.){3,3}(25[0-5]|(2[0-4]|1{0,1}[0-9]){0,1}[0-9]))$)$")
+            }
+            try self.validate(self.peerAddresses, name: "peerAddresses", parent: name, max: 288)
+            try self.validate(self.peerAddresses, name: "peerAddresses", parent: name, min: 1)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, max: 44)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, min: 1)
+            try self.validate(self.peerClusterName, name: "peerClusterName", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,44}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case clusterPeerId = "ClusterPeerId"
+            case peerAddresses = "PeerAddresses"
+            case peerClusterName = "PeerClusterName"
+        }
+    }
+
+    public struct UpdateClusterPeerResponse: AWSDecodableShape {
+        /// A description of the cluster peer that was just updated.
+        public let clusterPeer: ClusterPeer?
+
+        @inlinable
+        public init(clusterPeer: ClusterPeer? = nil) {
+            self.clusterPeer = clusterPeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterPeer = "ClusterPeer"
+        }
+    }
+
     public struct UpdateDataRepositoryAssociationRequest: AWSEncodableShape {
         /// The ID of the data repository association that you are updating.
         public let associationId: String?
@@ -6847,7 +8832,7 @@ extension FSx {
         public let perUnitStorageThroughput: Int?
         /// The Lustre root squash configuration used when updating an Amazon FSx for Lustre file system. When enabled, root squash restricts root-level access from clients that try to access your file system as a root user.
         public let rootSquashConfiguration: LustreRootSquashConfiguration?
-        /// The throughput of an Amazon FSx for Lustre file system using an Intelligent-Tiering storage class, measured in megabytes per second (MBps). You can only increase your file system's throughput. Valid values are 4000 MBps or multiples of 4000 MBps.
+        /// The throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class, measured in megabytes per second (MBps). You can only increase your file system's throughput capacity. Valid values are 1000 MBps, 2000 MBps, and multiples of 4000 MBps, up to a maximum of 2000000 MBps.
         public let throughputCapacity: Int?
         /// (Optional) The preferred start time to perform weekly maintenance, formatted d:HH:MM in the UTC time zone. d is the weekday number, from 1 through 7, beginning with Monday and ending with Sunday.
         public let weeklyMaintenanceStartTime: String?
@@ -6902,9 +8887,9 @@ extension FSx {
     }
 
     public struct UpdateFileSystemLustreMetadataConfiguration: AWSEncodableShape {
-        /// (USER_PROVISIONED mode only) Specifies the number of Metadata IOPS to provision for your file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 6000 and 12000.   The value you provide must be greater than or equal to the current number of Metadata IOPS provisioned for the file system.
+        /// (USER_PROVISIONED mode only) Specifies the number of Metadata IOPS to provision for your file system.   For SSD file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   For Intelligent-Tiering file systems, valid values are 1500, 3000, 6000, 12000, and multiples of 12000 up to a maximum of 192000.   The value you provide must be greater than or equal to the current number of Metadata IOPS provisioned for the file system. You can't provision fewer Metadata IOPS than AUTOMATIC mode provisions for your file system.
         public let iops: Int?
-        /// The metadata configuration mode for provisioning Metadata IOPS for an FSx for Lustre file system using a PERSISTENT_2 deployment type.   To increase the Metadata IOPS or to switch an SSD file system from AUTOMATIC, specify USER_PROVISIONED as the value for this parameter. Then use the Iops parameter to provide a Metadata IOPS value that is greater than or equal to the current number of Metadata IOPS provisioned for the file system.   To switch from USER_PROVISIONED mode on an SSD file system, specify AUTOMATIC as the value for this parameter, but do not input a value for Iops.    If you request to switch from USER_PROVISIONED to AUTOMATIC mode and the current Metadata IOPS value is greater than the automated default, FSx for Lustre rejects the request because downscaling Metadata IOPS is not supported.   AUTOMATIC mode is not supported on Intelligent-Tiering file systems. For Intelligent-Tiering file systems, use USER_PROVISIONED mode.
+        /// The metadata configuration mode for provisioning Metadata IOPS for an FSx for Lustre file system using a PERSISTENT_2 deployment type.   To increase the Metadata IOPS or to switch from AUTOMATIC mode, specify USER_PROVISIONED as the value for this parameter. Then use the Iops parameter to provide a Metadata IOPS value that is greater than or equal to the current number of Metadata IOPS provisioned for the file system.   To switch from USER_PROVISIONED mode, specify AUTOMATIC as the value for this parameter, but do not input a value for Iops.    FSx for Lustre rejects a switch to AUTOMATIC mode when your current Metadata IOPS value is greater than what AUTOMATIC mode provisions, because decreasing Metadata IOPS is not supported. To unblock the switch, increase storage capacity for SSD file systems, or throughput capacity for Intelligent-Tiering file systems, until AUTOMATIC mode provisions at least your current Metadata IOPS.
         public let mode: MetadataConfigurationMode?
 
         @inlinable
@@ -6927,6 +8912,7 @@ extension FSx {
     public struct UpdateFileSystemOntapConfiguration: AWSEncodableShape {
         /// (Multi-AZ only) A list of IDs of new virtual private cloud (VPC) route tables to associate (add) with your Amazon FSx for NetApp ONTAP file system.
         public let addRouteTableIds: [String]?
+        /// The number of days to retain automatic backups. Setting this property to 0 disables automatic backups and deletes all existing automatic backups for the file system's volumes. You can retain automatic backups for a maximum of 90 days. The default is 30.
         public let automaticBackupRetentionDays: Int?
         public let dailyAutomaticBackupStartTime: String?
         /// The SSD IOPS (input output operations per second) configuration for an Amazon FSx for NetApp ONTAP file system. The default is 3 IOPS per GB of storage capacity, but you can provision additional IOPS per GB of storage. The configuration consists of an IOPS mode (AUTOMATIC or USER_PROVISIONED), and in the case of USER_PROVISIONED IOPS, the total number of SSD IOPS provisioned.  For more information, see  File system storage capacity and IOPS.
@@ -6935,13 +8921,13 @@ extension FSx {
         public let endpointIpv6AddressRange: String?
         /// Update the password for the fsxadmin user by entering a new password.  You use the fsxadmin user to access the NetApp ONTAP CLI and REST API to manage your file system resources.  For more information, see  Managing resources using NetApp Application.
         public let fsxAdminPassword: String?
-        /// Use to update the number of high-availability (HA) pairs for a second-generation single-AZ file system.  If you increase the number of HA pairs for your file system, you must specify proportional increases for StorageCapacity,  Iops, and ThroughputCapacity. For more information, see  High-availability (HA) pairs in the FSx for ONTAP user guide. Block storage protocol support  (iSCSI and NVMe over TCP) is disabled on file systems with more than 6 HA pairs. For more information, see  Using block storage protocols.
+        /// Use to update the number of high-availability (HA) pairs for a second-generation or third-generation single-AZ file system.  If you increase the number of HA pairs for your file system, you must specify proportional increases for StorageCapacity,  Iops, and ThroughputCapacity. For more information, see  High-availability (HA) pairs in the FSx for ONTAP user guide. Block storage protocol support  (iSCSI and NVMe over TCP) is disabled on file systems with more than 6 HA pairs. For more information, see  Using block storage protocols.
         public let haPairs: Int?
         /// (Multi-AZ only) A list of IDs of existing virtual private cloud (VPC) route tables to disassociate (remove) from your Amazon FSx for NetApp ONTAP file system. You can use the  API operation to retrieve the list of VPC route table IDs for a file system.
         public let removeRouteTableIds: [String]?
         /// Enter a new value to change the amount of throughput capacity for the file system in megabytes per second (MBps). For more information, see  Managing throughput capacity  in the FSx for ONTAP User Guide. Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value.   The value of ThroughputCapacity when divided by the value of HAPairs is outside of the valid range for ThroughputCapacity.
         public let throughputCapacity: Int?
-        /// Use to choose the throughput capacity per HA pair, rather than the total throughput for the file system.  This field and ThroughputCapacity cannot be defined in the same API call, but one is required. This field and ThroughputCapacity are the same for file systems with one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value for file systems with one HA pair.   The value of deployment type is SINGLE_AZ_2 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
+        /// Use to choose the throughput capacity per HA pair, rather than the total throughput for the file system.  This field and ThroughputCapacity cannot be defined in the same API call, but one is required. This field and ThroughputCapacity are the same for file systems with one HA pair.   For SINGLE_AZ_1 and MULTI_AZ_1 file systems, valid values are 128, 256, 512, 1024, 2048, or 4096 MBps.   For SINGLE_AZ_2, valid values are 1536, 3072, or 6144 MBps.   For MULTI_AZ_2, valid values are 384, 768, 1536, 3072, or 6144 MBps.   For SINGLE_AZ_3, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.   For MULTI_AZ_3, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.   Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:   The value of ThroughputCapacity and ThroughputCapacityPerHAPair are not the same value for file systems with one HA pair.   The value of deployment type is SINGLE_AZ_2 or SINGLE_AZ_3 and ThroughputCapacity / ThroughputCapacityPerHAPair is not a valid HA pair (a value between 1 and 12).   The value of ThroughputCapacityPerHAPair is not a valid value.
         public let throughputCapacityPerHAPair: Int?
         public let weeklyMaintenanceStartTime: String?
 
@@ -7104,7 +9090,7 @@ extension FSx {
         public let ontapConfiguration: UpdateFileSystemOntapConfiguration?
         /// The configuration updates for an FSx for OpenZFS file system.
         public let openZFSConfiguration: UpdateFileSystemOpenZFSConfiguration?
-        /// Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating.   You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.  For Lustre file systems, the storage capacity target value can be the following:   For SCRATCH_2, PERSISTENT_1, and PERSISTENT_2 SSD deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.   For PERSISTENT HDD file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.   For SCRATCH_1 file systems, you can't increase the storage capacity.   For more information, see Managing storage and throughput capacity in the FSx for Lustre User Guide. For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see Managing storage capacity in the FSx for OpenZFS User Guide. For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see Managing storage capacity in the Amazon FSxfor Windows File Server User Guide. For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. When decreasing storage capacity on second-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see File system storage capacity and IOPS in the Amazon FSx for NetApp ONTAP User Guide.
+        /// Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation and third-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating.   You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.  For Lustre file systems, the storage capacity target value can be the following:   For SCRATCH_2, PERSISTENT_1, and PERSISTENT_2 SSD deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.   For PERSISTENT HDD file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.   For SCRATCH_1 file systems, you can't increase the storage capacity.   For more information, see Managing storage and throughput capacity in the FSx for Lustre User Guide. For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see Managing storage capacity in the FSx for OpenZFS User Guide. For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see Managing storage capacity in the Amazon FSxfor Windows File Server User Guide. For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. If that increase would reach or exceed the maximum SSD storage capacity for your file system's configuration, you can specify any greater value up to that maximum. When decreasing storage capacity on second-generation and third-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see File system storage capacity and IOPS in the Amazon FSx for NetApp ONTAP User Guide.
         public let storageCapacity: Int?
         public let storageType: StorageType?
         /// The configuration updates for an Amazon FSx for Windows File Server file system.
@@ -7229,7 +9215,35 @@ extension FSx {
         }
     }
 
+    public struct UpdateOntapSnapshotConfiguration: AWSEncodableShape {
+        /// Specifies the date and time when the snapshot expires. You can't delete the snapshot before this time.
+        public let expiryTime: Date?
+        /// Specifies the date and time until which the snapshot is locked. This setting takes effect only if snapshot locking is enabled on the volume. Snapshot locking is separate from SnapLock, and enabling SnapLock on a volume doesn't enable snapshot locking. You can't delete the snapshot before this time.
+        public let snaplockExpiryTime: Date?
+        /// Specifies the SnapMirror label for the snapshot. SnapMirror policies use labels to select which snapshots to replicate to a destination volume.
+        public let snapmirrorLabel: String?
+
+        @inlinable
+        public init(expiryTime: Date? = nil, snaplockExpiryTime: Date? = nil, snapmirrorLabel: String? = nil) {
+            self.expiryTime = expiryTime
+            self.snaplockExpiryTime = snaplockExpiryTime
+            self.snapmirrorLabel = snapmirrorLabel
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.snapmirrorLabel, name: "snapmirrorLabel", parent: name, max: 31)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiryTime = "ExpiryTime"
+            case snaplockExpiryTime = "SnaplockExpiryTime"
+            case snapmirrorLabel = "SnapmirrorLabel"
+        }
+    }
+
     public struct UpdateOntapVolumeConfiguration: AWSEncodableShape {
+        /// Specifies the clone configuration changes to make to the volume. Use this property to split a clone from its parent volume.
+        public let cloneConfiguration: UpdateCloneConfiguration?
         /// A boolean flag indicating whether tags for the volume should be copied to backups. This value defaults to false. If it's set to true, all tags for the volume are copied to all automatic and user-initiated backups where the user doesn't specify tags. If this value is true, and you specify one or more tags, only the specified tags are copied to backups. If you specify one or more tags when creating a user-initiated backup, no tags are copied from the volume, regardless of this value.
         public let copyTagsToBackups: Bool?
         /// Specifies the location in the SVM's namespace where the volume is mounted.  The JunctionPath must have a leading forward slash, such as /vol3.
@@ -7250,7 +9264,8 @@ extension FSx {
         public let tieringPolicy: TieringPolicy?
 
         @inlinable
-        public init(copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: UpdateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, tieringPolicy: TieringPolicy? = nil) {
+        public init(cloneConfiguration: UpdateCloneConfiguration? = nil, copyTagsToBackups: Bool? = nil, junctionPath: String? = nil, securityStyle: SecurityStyle? = nil, sizeInBytes: Int64? = nil, sizeInMegabytes: Int? = nil, snaplockConfiguration: UpdateSnaplockConfiguration? = nil, snapshotPolicy: String? = nil, storageEfficiencyEnabled: Bool? = nil, tieringPolicy: TieringPolicy? = nil) {
+            self.cloneConfiguration = cloneConfiguration
             self.copyTagsToBackups = copyTagsToBackups
             self.junctionPath = junctionPath
             self.securityStyle = securityStyle
@@ -7277,6 +9292,7 @@ extension FSx {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case cloneConfiguration = "CloneConfiguration"
             case copyTagsToBackups = "CopyTagsToBackups"
             case junctionPath = "JunctionPath"
             case securityStyle = "SecurityStyle"
@@ -7419,17 +9435,183 @@ extension FSx {
         }
     }
 
+    public struct UpdateSnapmirrorPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies whether SnapMirror compresses data when it transfers the data over the network.
+        public let networkCompressionEnabled: Bool?
+        /// Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels. The rules that you specify replace all the SnapMirror policy's existing retention rules. To keep an existing rule, include it in the list. To remove all retention rules, specify an empty list.
+        public let retentionRules: [SnapmirrorPolicyRetentionRule]?
+        /// The ID of the SnapMirror policy that you want to update.
+        public let snapmirrorPolicyId: String?
+        /// Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of 0 means that the bandwidth is unlimited.
+        public let throttleInKbps: Int64?
+        /// Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data. To remove the transfer schedule, specify an empty string.
+        public let transferSchedule: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = UpdateSnapmirrorPolicyRequest.idempotencyToken(), networkCompressionEnabled: Bool? = nil, retentionRules: [SnapmirrorPolicyRetentionRule]? = nil, snapmirrorPolicyId: String? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.networkCompressionEnabled = networkCompressionEnabled
+            self.retentionRules = retentionRules
+            self.snapmirrorPolicyId = snapmirrorPolicyId
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.retentionRules?.forEach {
+                try $0.validate(name: "\(name).retentionRules[]")
+            }
+            try self.validate(self.retentionRules, name: "retentionRules", parent: name, max: 10)
+            try self.validate(self.snapmirrorPolicyId, name: "snapmirrorPolicyId", parent: name, pattern: "^(snapmirrorpol-[0-9a-f]{17})$")
+            try self.validate(self.throttleInKbps, name: "throttleInKbps", parent: name, min: 0)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, max: 256)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, pattern: "^[a-zA-Z0-9_:.-]{0,256}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case networkCompressionEnabled = "NetworkCompressionEnabled"
+            case retentionRules = "RetentionRules"
+            case snapmirrorPolicyId = "SnapmirrorPolicyId"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+        }
+    }
+
+    public struct UpdateSnapmirrorPolicyResponse: AWSDecodableShape {
+        /// A description of the SnapMirror policy that was just updated.
+        public let snapmirrorPolicy: SnapmirrorPolicy?
+
+        @inlinable
+        public init(snapmirrorPolicy: SnapmirrorPolicy? = nil) {
+            self.snapmirrorPolicy = snapmirrorPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapmirrorPolicy = "SnapmirrorPolicy"
+        }
+    }
+
+    public struct UpdateSnapmirrorRelationshipRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.
+        public let policyId: String?
+        /// The ID of the SnapMirror relationship that you want to update.
+        public let snapmirrorRelationshipId: String?
+        /// Specifies the state to set for the SnapMirror relationship:    SNAPMIRRORED – Resumes a paused SnapMirror relationship, or resynchronizes a broken-off SnapMirror relationship.    PAUSED – Pauses SnapMirror transfers for the relationship.    BROKEN_OFF – Breaks off the SnapMirror relationship, which makes the destination volume writable.    Setting State to SNAPMIRRORED on a relationship that is BROKEN_OFF might resynchronize the relationship. A resync overwrites the destination volume with data from the source volume, and discards any data written to the destination volume that isn't present on the source volume. Use caution when you resynchronize a relationship.
+        public let state: UpdatableSnapmirrorRelationshipState?
+        /// Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of 0 means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.
+        public let throttleInKbps: Int64?
+        /// Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.
+        public let transferSchedule: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = UpdateSnapmirrorRelationshipRequest.idempotencyToken(), policyId: String? = nil, snapmirrorRelationshipId: String? = nil, state: UpdatableSnapmirrorRelationshipState? = nil, throttleInKbps: Int64? = nil, transferSchedule: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.policyId = policyId
+            self.snapmirrorRelationshipId = snapmirrorRelationshipId
+            self.state = state
+            self.throttleInKbps = throttleInKbps
+            self.transferSchedule = transferSchedule
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.policyId, name: "policyId", parent: name, pattern: "^(snapmirrorpol-[0-9a-f]{17})$")
+            try self.validate(self.snapmirrorRelationshipId, name: "snapmirrorRelationshipId", parent: name, pattern: "^(snapmirror-[0-9a-f]{17})$")
+            try self.validate(self.throttleInKbps, name: "throttleInKbps", parent: name, min: 0)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, max: 256)
+            try self.validate(self.transferSchedule, name: "transferSchedule", parent: name, pattern: "^[a-zA-Z0-9_:.-]{0,256}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case policyId = "PolicyId"
+            case snapmirrorRelationshipId = "SnapmirrorRelationshipId"
+            case state = "State"
+            case throttleInKbps = "ThrottleInKbps"
+            case transferSchedule = "TransferSchedule"
+        }
+    }
+
+    public struct UpdateSnapmirrorRelationshipResponse: AWSDecodableShape {
+        /// A description of the SnapMirror relationship that was just updated.
+        public let snapmirrorRelationship: SnapmirrorRelationship?
+
+        @inlinable
+        public init(snapmirrorRelationship: SnapmirrorRelationship? = nil) {
+            self.snapmirrorRelationship = snapmirrorRelationship
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapmirrorRelationship = "SnapmirrorRelationship"
+        }
+    }
+
+    public struct UpdateSnapshotPolicyRequest: AWSEncodableShape {
+        public let clientRequestToken: String?
+        /// Specifies whether the snapshot policy is enabled.
+        public let enabled: Bool?
+        /// The ID of the snapshot policy that you want to update.
+        public let snapshotPolicyId: String?
+
+        @inlinable
+        public init(clientRequestToken: String? = UpdateSnapshotPolicyRequest.idempotencyToken(), enabled: Bool? = nil, snapshotPolicyId: String? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.enabled = enabled
+            self.snapshotPolicyId = snapshotPolicyId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, max: 29)
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, min: 29)
+            try self.validate(self.snapshotPolicyId, name: "snapshotPolicyId", parent: name, pattern: "^snapshotpol-[0-9a-f]{17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case enabled = "Enabled"
+            case snapshotPolicyId = "SnapshotPolicyId"
+        }
+    }
+
+    public struct UpdateSnapshotPolicyResponse: AWSDecodableShape {
+        /// A description of the snapshot policy that was just updated.
+        public let snapshotPolicy: SnapshotPolicy?
+
+        @inlinable
+        public init(snapshotPolicy: SnapshotPolicy? = nil) {
+            self.snapshotPolicy = snapshotPolicy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case snapshotPolicy = "SnapshotPolicy"
+        }
+    }
+
     public struct UpdateSnapshotRequest: AWSEncodableShape {
         public let clientRequestToken: String?
         /// The name of the snapshot to update.
         public let name: String?
+        /// The configuration of the ONTAP snapshot that you are updating.
+        public let ontapConfiguration: UpdateOntapSnapshotConfiguration?
         /// The ID of the snapshot that you want to update, in the format fsvolsnap-0123456789abcdef0.
         public let snapshotId: String?
 
         @inlinable
-        public init(clientRequestToken: String? = UpdateSnapshotRequest.idempotencyToken(), name: String? = nil, snapshotId: String? = nil) {
+        public init(clientRequestToken: String? = UpdateSnapshotRequest.idempotencyToken(), name: String? = nil, ontapConfiguration: UpdateOntapSnapshotConfiguration? = nil, snapshotId: String? = nil) {
             self.clientRequestToken = clientRequestToken
             self.name = name
+            self.ontapConfiguration = ontapConfiguration
             self.snapshotId = snapshotId
         }
 
@@ -7440,6 +9622,7 @@ extension FSx {
             try self.validate(self.name, name: "name", parent: name, max: 203)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9_:.-]{1,203}$")
+            try self.ontapConfiguration?.validate(name: "\(name).ontapConfiguration")
             try self.validate(self.snapshotId, name: "snapshotId", parent: name, max: 28)
             try self.validate(self.snapshotId, name: "snapshotId", parent: name, min: 11)
             try self.validate(self.snapshotId, name: "snapshotId", parent: name, pattern: "^((fs)?volsnap-[0-9a-f]{8,})$")
@@ -7448,6 +9631,7 @@ extension FSx {
         private enum CodingKeys: String, CodingKey {
             case clientRequestToken = "ClientRequestToken"
             case name = "Name"
+            case ontapConfiguration = "OntapConfiguration"
             case snapshotId = "SnapshotId"
         }
     }
@@ -7463,6 +9647,61 @@ extension FSx {
 
         private enum CodingKeys: String, CodingKey {
             case snapshot = "Snapshot"
+        }
+    }
+
+    public struct UpdateStorageVirtualMachinePeerRequest: AWSEncodableShape {
+        /// Specifies the applications that the SVM peer relationship authorizes. The applications that you specify replace the existing applications.
+        public let applications: [StorageVirtualMachinePeerApplication]?
+        public let clientRequestToken: String?
+        /// Specifies the name that the local cluster uses to identify the peer SVM.
+        public let peerSvmAlias: String?
+        /// Specifies the state to set for the SVM peer relationship:    PEERED – Accepts a pending peering request, or resumes a suspended SVM peer relationship.    SUSPENDED – Suspends the SVM peer relationship.    REJECTED – Rejects a pending peering request.
+        public let state: StorageVirtualMachinePeerUpdateState?
+        /// The ID of the SVM peer that you want to update.
+        public let storageVirtualMachinePeerId: String?
+
+        @inlinable
+        public init(applications: [StorageVirtualMachinePeerApplication]? = nil, clientRequestToken: String? = UpdateStorageVirtualMachinePeerRequest.idempotencyToken(), peerSvmAlias: String? = nil, state: StorageVirtualMachinePeerUpdateState? = nil, storageVirtualMachinePeerId: String? = nil) {
+            self.applications = applications
+            self.clientRequestToken = clientRequestToken
+            self.peerSvmAlias = peerSvmAlias
+            self.state = state
+            self.storageVirtualMachinePeerId = storageVirtualMachinePeerId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.applications, name: "applications", parent: name, max: 4)
+            try self.validate(self.applications, name: "applications", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 63)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[A-za-z0-9_.-]{0,63}$")
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, max: 41)
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, min: 1)
+            try self.validate(self.peerSvmAlias, name: "peerSvmAlias", parent: name, pattern: "^[^\\u0000\\u0085\\u2028\\u2029\\r\\n]{1,41}$")
+            try self.validate(self.storageVirtualMachinePeerId, name: "storageVirtualMachinePeerId", parent: name, pattern: "^(svmpeer-[0-9a-f]{17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case applications = "Applications"
+            case clientRequestToken = "ClientRequestToken"
+            case peerSvmAlias = "PeerSvmAlias"
+            case state = "State"
+            case storageVirtualMachinePeerId = "StorageVirtualMachinePeerId"
+        }
+    }
+
+    public struct UpdateStorageVirtualMachinePeerResponse: AWSDecodableShape {
+        /// A description of the SVM peer that was just updated.
+        public let storageVirtualMachinePeer: StorageVirtualMachinePeer?
+
+        @inlinable
+        public init(storageVirtualMachinePeer: StorageVirtualMachinePeer? = nil) {
+            self.storageVirtualMachinePeer = storageVirtualMachinePeer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case storageVirtualMachinePeer = "StorageVirtualMachinePeer"
         }
     }
 
@@ -7841,6 +10080,7 @@ public struct FSxErrorType: AWSErrorType {
         case backupNotFound = "BackupNotFound"
         case backupRestoring = "BackupRestoring"
         case badRequest = "BadRequest"
+        case clusterPeerNotFound = "ClusterPeerNotFound"
         case dataRepositoryAssociationNotFound = "DataRepositoryAssociationNotFound"
         case dataRepositoryTaskEnded = "DataRepositoryTaskEnded"
         case dataRepositoryTaskExecuting = "DataRepositoryTaskExecuting"
@@ -7868,9 +10108,13 @@ public struct FSxErrorType: AWSErrorType {
         case resourceNotFound = "ResourceNotFound"
         case s3AccessPointAttachmentNotFound = "S3AccessPointAttachmentNotFound"
         case serviceLimitExceeded = "ServiceLimitExceeded"
+        case snapmirrorPolicyNotFound = "SnapmirrorPolicyNotFound"
+        case snapmirrorRelationshipNotFound = "SnapmirrorRelationshipNotFound"
         case snapshotNotFound = "SnapshotNotFound"
+        case snapshotPolicyNotFound = "SnapshotPolicyNotFound"
         case sourceBackupUnavailable = "SourceBackupUnavailable"
         case storageVirtualMachineNotFound = "StorageVirtualMachineNotFound"
+        case storageVirtualMachinePeerNotFound = "StorageVirtualMachinePeerNotFound"
         case tooManyAccessPoints = "TooManyAccessPoints"
         case unsupportedOperation = "UnsupportedOperation"
         case volumeNotFound = "VolumeNotFound"
@@ -7908,6 +10152,8 @@ public struct FSxErrorType: AWSErrorType {
     public static var backupRestoring: Self { .init(.backupRestoring) }
     /// A generic error indicating a failure with a client request.
     public static var badRequest: Self { .init(.badRequest) }
+    /// No Amazon FSx cluster peers were found based on the supplied parameters.
+    public static var clusterPeerNotFound: Self { .init(.clusterPeerNotFound) }
     /// No data repository associations were found based upon the supplied parameters.
     public static var dataRepositoryAssociationNotFound: Self { .init(.dataRepositoryAssociationNotFound) }
     /// The data repository task could not be canceled because the task has already ended.
@@ -7962,12 +10208,20 @@ public struct FSxErrorType: AWSErrorType {
     public static var s3AccessPointAttachmentNotFound: Self { .init(.s3AccessPointAttachmentNotFound) }
     /// An error indicating that a particular service limit was exceeded. You can increase some service limits by contacting Amazon Web Services Support.
     public static var serviceLimitExceeded: Self { .init(.serviceLimitExceeded) }
+    /// No Amazon FSx SnapMirror policies were found based on the supplied parameters.
+    public static var snapmirrorPolicyNotFound: Self { .init(.snapmirrorPolicyNotFound) }
+    /// No Amazon FSx SnapMirror relationships were found based on the supplied parameters.
+    public static var snapmirrorRelationshipNotFound: Self { .init(.snapmirrorRelationshipNotFound) }
     /// No Amazon FSx snapshots were found based on the supplied parameters.
     public static var snapshotNotFound: Self { .init(.snapshotNotFound) }
+    /// No Amazon FSx snapshot policies were found based on the supplied parameters.
+    public static var snapshotPolicyNotFound: Self { .init(.snapshotPolicyNotFound) }
     /// The request was rejected because the lifecycle status of the source backup isn't AVAILABLE.
     public static var sourceBackupUnavailable: Self { .init(.sourceBackupUnavailable) }
     /// No FSx for ONTAP SVMs were found based upon the supplied parameters.
     public static var storageVirtualMachineNotFound: Self { .init(.storageVirtualMachineNotFound) }
+    /// No Amazon FSx storage virtual machine (SVM) peers were found based on the supplied parameters.
+    public static var storageVirtualMachinePeerNotFound: Self { .init(.storageVirtualMachinePeerNotFound) }
     /// You have reached the maximum number of S3 access points attachments allowed for your account in this Amazon Web Services Region, or for the file system. For more information, or to request an increase,  see Service quotas on FSx resources in the FSx for OpenZFS User Guide.
     public static var tooManyAccessPoints: Self { .init(.tooManyAccessPoints) }
     /// The requested operation is not supported for this resource or API.

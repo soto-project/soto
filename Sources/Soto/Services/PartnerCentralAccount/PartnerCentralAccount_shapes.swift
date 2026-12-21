@@ -28,6 +28,7 @@ extension PartnerCentralAccount {
     public enum AccessDeniedExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case accessDenied = "ACCESS_DENIED"
         case incompatibleBenefitAwsPartnerState = "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"
+        case incompatiblePartnerState = "INCOMPATIBLE_PARTNER_STATE"
         public var description: String { return self.rawValue }
     }
 
@@ -38,30 +39,413 @@ extension PartnerCentralAccount {
         public var description: String { return self.rawValue }
     }
 
+    public enum AttachmentSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aws = "AWS"
+        case partner = "PARTNER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AwsEngagement: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanAttachmentImportTaskStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case canceled = "CANCELED"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanHistoryAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case create = "CREATE"
+        case delete = "DELETE"
+        case update = "UPDATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanHistoryChangeActor: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aws = "AWS"
+        case partner = "PARTNER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanHistoryScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case item = "ITEM"
+        case plan = "PLAN"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanItemStage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case build = "BUILD"
+        case market = "MARKET"
+        case onboard = "ONBOARD"
+        case sell = "SELL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanItemStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case atRisk = "AT_RISK"
+        case completed = "COMPLETED"
+        case dropped = "DROPPED"
+        case missed = "MISSED"
+        case notComplete = "NOT_COMPLETE"
+        case notStarted = "NOT_STARTED"
+        case onTrack = "ON_TRACK"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanItemType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activity = "ACTIVITY"
+        case goal = "GOAL"
+        case initiative = "INITIATIVE"
+        case kpi = "KPI"
+        case partnershipGoal = "PARTNERSHIP_GOAL"
+        case strategicGoal = "STRATEGIC_GOAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanLocation: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `as` = "AS"
+        case `do` = "DO"
+        case `in` = "IN"
+        case `is` = "IS"
+        case ad = "AD"
+        case ae = "AE"
+        case af = "AF"
+        case ag = "AG"
+        case ai = "AI"
+        case al = "AL"
+        case am = "AM"
+        case ao = "AO"
+        case aq = "AQ"
+        case ar = "AR"
+        case asiaPacificAndJapan = "ASIA_PACIFIC_AND_JAPAN"
+        case at = "AT"
+        case au = "AU"
+        case australiaAndNewZealand = "AUSTRALIA_AND_NEW_ZEALAND"
+        case aw = "AW"
+        case ax = "AX"
+        case az = "AZ"
+        case ba = "BA"
+        case bb = "BB"
+        case bd = "BD"
+        case be = "BE"
+        case bf = "BF"
+        case bg = "BG"
+        case bh = "BH"
+        case bi = "BI"
+        case bj = "BJ"
+        case bl = "BL"
+        case bm = "BM"
+        case bn = "BN"
+        case bo = "BO"
+        case bq = "BQ"
+        case br = "BR"
+        case brazilSubRegion = "BRAZIL_SUB_REGION"
+        case bs = "BS"
+        case bt = "BT"
+        case bv = "BV"
+        case bw = "BW"
+        case by = "BY"
+        case bz = "BZ"
+        case ca = "CA"
+        case canadaSubRegion = "CANADA_SUB_REGION"
+        case cd = "CD"
+        case cf = "CF"
+        case cg = "CG"
+        case ch = "CH"
+        case chinaMainlandAndHongKong = "CHINA_MAINLAND_AND_HONG_KONG"
+        case ci = "CI"
+        case cl = "CL"
+        case cm = "CM"
+        case cn = "CN"
+        case co = "CO"
+        case cr = "CR"
+        case cu = "CU"
+        case cv = "CV"
+        case cw = "CW"
+        case cy = "CY"
+        case cz = "CZ"
+        case de = "DE"
+        case dj = "DJ"
+        case dk = "DK"
+        case dm = "DM"
+        case dz = "DZ"
+        case ec = "EC"
+        case ee = "EE"
+        case eg = "EG"
+        case eh = "EH"
+        case er = "ER"
+        case es = "ES"
+        case et = "ET"
+        case europeCentral = "EUROPE_CENTRAL"
+        case europeMiddleEastAndAfrica = "EUROPE_MIDDLE_EAST_AND_AFRICA"
+        case europeNorth = "EUROPE_NORTH"
+        case europeSouth = "EUROPE_SOUTH"
+        case fi = "FI"
+        case fj = "FJ"
+        case fk = "FK"
+        case fm = "FM"
+        case fo = "FO"
+        case fr = "FR"
+        case franceSubRegion = "FRANCE_SUB_REGION"
+        case ga = "GA"
+        case gb = "GB"
+        case gd = "GD"
+        case ge = "GE"
+        case germanySubRegion = "GERMANY_SUB_REGION"
+        case gf = "GF"
+        case gg = "GG"
+        case gh = "GH"
+        case gi = "GI"
+        case gl = "GL"
+        case global = "GLOBAL"
+        case gm = "GM"
+        case gn = "GN"
+        case gp = "GP"
+        case gq = "GQ"
+        case gr = "GR"
+        case greaterChina = "GREATER_CHINA"
+        case gs = "GS"
+        case gt = "GT"
+        case gu = "GU"
+        case gw = "GW"
+        case gy = "GY"
+        case hk = "HK"
+        case hn = "HN"
+        case hr = "HR"
+        case ht = "HT"
+        case hu = "HU"
+        case id = "ID"
+        case ie = "IE"
+        case il = "IL"
+        case im = "IM"
+        case indiaSubRegion = "INDIA_SUB_REGION"
+        case io = "IO"
+        case iq = "IQ"
+        case ir = "IR"
+        case israelSubRegion = "ISRAEL_SUB_REGION"
+        case it = "IT"
+        case japanSubRegion = "JAPAN_SUB_REGION"
+        case je = "JE"
+        case jm = "JM"
+        case jo = "JO"
+        case jp = "JP"
+        case ke = "KE"
+        case kg = "KG"
+        case kh = "KH"
+        case ki = "KI"
+        case km = "KM"
+        case kn = "KN"
+        case koreaSubRegion = "KOREA_SUB_REGION"
+        case kr = "KR"
+        case kw = "KW"
+        case ky = "KY"
+        case kz = "KZ"
+        case la = "LA"
+        case latinAmerica = "LATIN_AMERICA"
+        case lb = "LB"
+        case lc = "LC"
+        case li = "LI"
+        case lk = "LK"
+        case lr = "LR"
+        case ls = "LS"
+        case lt = "LT"
+        case lu = "LU"
+        case lv = "LV"
+        case ly = "LY"
+        case ma = "MA"
+        case mc = "MC"
+        case md = "MD"
+        case me = "ME"
+        case mexicoSubRegion = "MEXICO_SUB_REGION"
+        case mf = "MF"
+        case mg = "MG"
+        case mh = "MH"
+        case middleEastNorthAfricaAndTurkey = "MIDDLE_EAST_NORTH_AFRICA_AND_TURKEY"
+        case mk = "MK"
+        case ml = "ML"
+        case mm = "MM"
+        case mn = "MN"
+        case mo = "MO"
+        case mp = "MP"
+        case mq = "MQ"
+        case mr = "MR"
+        case ms = "MS"
+        case mt = "MT"
+        case mu = "MU"
+        case mv = "MV"
+        case mw = "MW"
+        case mx = "MX"
+        case my = "MY"
+        case mz = "MZ"
+        case na = "NA"
+        case nc = "NC"
+        case ne = "NE"
+        case nf = "NF"
+        case ng = "NG"
+        case ni = "NI"
+        case nl = "NL"
+        case no = "NO"
+        case northAmerica = "NORTH_AMERICA"
+        case northernLatinAmerica = "NORTHERN_LATIN_AMERICA"
+        case np = "NP"
+        case nr = "NR"
+        case nu = "NU"
+        case nz = "NZ"
+        case om = "OM"
+        case pa = "PA"
+        case pe = "PE"
+        case pf = "PF"
+        case pg = "PG"
+        case ph = "PH"
+        case pk = "PK"
+        case pl = "PL"
+        case pm = "PM"
+        case pn = "PN"
+        case pr = "PR"
+        case ps = "PS"
+        case pt = "PT"
+        case pw = "PW"
+        case py = "PY"
+        case qa = "QA"
+        case re = "RE"
+        case ro = "RO"
+        case rs = "RS"
+        case ru = "RU"
+        case rw = "RW"
+        case sa = "SA"
+        case sb = "SB"
+        case sc = "SC"
+        case sd = "SD"
+        case se = "SE"
+        case sg = "SG"
+        case sh = "SH"
+        case si = "SI"
+        case sk = "SK"
+        case sl = "SL"
+        case sm = "SM"
+        case sn = "SN"
+        case so = "SO"
+        case southeastAsia = "SOUTHEAST_ASIA"
+        case southernLatinAmerica = "SOUTHERN_LATIN_AMERICA"
+        case sr = "SR"
+        case ss = "SS"
+        case st = "ST"
+        case subSaharanAfrica = "SUB_SAHARAN_AFRICA"
+        case sv = "SV"
+        case sx = "SX"
+        case sy = "SY"
+        case sz = "SZ"
+        case taiwanSubRegion = "TAIWAN_SUB_REGION"
+        case tc = "TC"
+        case td = "TD"
+        case tf = "TF"
+        case tg = "TG"
+        case th = "TH"
+        case tj = "TJ"
+        case tk = "TK"
+        case tl = "TL"
+        case tm = "TM"
+        case tn = "TN"
+        case to = "TO"
+        case tr = "TR"
+        case tt = "TT"
+        case tv = "TV"
+        case tw = "TW"
+        case tz = "TZ"
+        case ua = "UA"
+        case ug = "UG"
+        case um = "UM"
+        case unitedKingdomAndIreland = "UNITED_KINGDOM_AND_IRELAND"
+        case unitedStatesSubRegion = "UNITED_STATES_SUB_REGION"
+        case us = "US"
+        case uy = "UY"
+        case uz = "UZ"
+        case va = "VA"
+        case vc = "VC"
+        case ve = "VE"
+        case vg = "VG"
+        case vi = "VI"
+        case vn = "VN"
+        case vu = "VU"
+        case wf = "WF"
+        case xk = "XK"
+        case ye = "YE"
+        case yt = "YT"
+        case za = "ZA"
+        case zm = "ZM"
+        case zw = "ZW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case canceled = "CANCELED"
+        case completed = "COMPLETED"
+        case draft = "DRAFT"
+        case inReview = "IN_REVIEW"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BusinessPlanSubmissionTaskStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case canceled = "CANCELED"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum BusinessValidationCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case incompatibleAnalysisDocument = "INCOMPATIBLE_ANALYSIS_DOCUMENT"
+        case incompatibleAssociationResource = "INCOMPATIBLE_ASSOCIATION_RESOURCE"
+        case incompatibleBusinessPlanAssociation = "INCOMPATIBLE_BUSINESS_PLAN_ASSOCIATION"
+        case incompatibleBusinessPlanDate = "INCOMPATIBLE_BUSINESS_PLAN_DATE"
+        case incompatibleBusinessPlanItem = "INCOMPATIBLE_BUSINESS_PLAN_ITEM"
+        case incompatibleBusinessPlanLinkedItem = "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"
+        case incompatibleBusinessPlanParentItem = "INCOMPATIBLE_BUSINESS_PLAN_PARENT_ITEM"
+        case incompatibleCatalog = "INCOMPATIBLE_CATALOG"
         case incompatibleConnectionInvitationRequest = "INCOMPATIBLE_CONNECTION_INVITATION_REQUEST"
         case incompatibleDomain = "INCOMPATIBLE_DOMAIN"
         case incompatibleIdentityVerificationStatus = "INCOMPATIBLE_IDENTITY_VERIFICATION_STATUS"
         case incompatibleKnowYourBusinessStatus = "INCOMPATIBLE_KNOW_YOUR_BUSINESS_STATUS"
         case incompatibleLegalName = "INCOMPATIBLE_LEGAL_NAME"
+        case incompatibleLocation = "INCOMPATIBLE_LOCATION"
         case incompatiblePrimaryPartner = "INCOMPATIBLE_PRIMARY_PARTNER"
+        case incompatibleSubsidiaryAuthorization = "INCOMPATIBLE_SUBSIDIARY_AUTHORIZATION"
         case incompatibleSubsidiaryConnection = "INCOMPATIBLE_SUBSIDIARY_CONNECTION"
         case ineligibleAccountTier = "INELIGIBLE_ACCOUNT_TIER"
+        case internalProcessingError = "INTERNAL_PROCESSING_ERROR"
         case invalidAccountLinkingStatus = "INVALID_ACCOUNT_LINKING_STATUS"
         case invalidAccountState = "INVALID_ACCOUNT_STATE"
+        case invalidValue = "INVALID_VALUE"
         case missingActiveSubsidiaryConnection = "MISSING_ACTIVE_SUBSIDIARY_CONNECTION"
         case qualificationsAssociationExists = "QUALIFICATIONS_ASSOCIATION_EXISTS"
         case qualificationsAssociationLimitExceeded = "QUALIFICATIONS_ASSOCIATION_LIMIT_EXCEEDED"
         case qualificationsAssociationNotFound = "QUALIFICATIONS_ASSOCIATION_NOT_FOUND"
+        case reworkNeeded = "REWORK_NEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum CompletionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case didNotMeet = "DID_NOT_MEET"
         public var description: String { return self.rawValue }
     }
 
     public enum ConflictExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case accountAlreadyVerified = "ACCOUNT_ALREADY_VERIFIED"
         case conflictClientToken = "CONFLICT_CLIENT_TOKEN"
+        case duplicateBusinessPlanName = "DUPLICATE_BUSINESS_PLAN_NAME"
         case duplicateConnection = "DUPLICATE_CONNECTION"
         case duplicateConnectionInvitation = "DUPLICATE_CONNECTION_INVITATION"
+        case duplicateMetricName = "DUPLICATE_METRIC_NAME"
         case duplicatePartner = "DUPLICATE_PARTNER"
+        case incompatibleBusinessPlanLinkedItem = "INCOMPATIBLE_BUSINESS_PLAN_LINKED_ITEM"
+        case incompatibleBusinessPlanState = "INCOMPATIBLE_BUSINESS_PLAN_STATE"
         case incompatibleConnectionInvitationReceiver = "INCOMPATIBLE_CONNECTION_INVITATION_RECEIVER"
         case incompatibleConnectionInvitationState = "INCOMPATIBLE_CONNECTION_INVITATION_STATE"
         case incompatibleConnectionPreferencesRevision = "INCOMPATIBLE_CONNECTION_PREFERENCES_REVISION"
@@ -69,6 +453,7 @@ extension PartnerCentralAccount {
         case incompatiblePartnerProfileTaskState = "INCOMPATIBLE_PARTNER_PROFILE_TASK_STATE"
         case incompatibleProfileState = "INCOMPATIBLE_PROFILE_STATE"
         case incompatibleQualificationsAssociationTaskState = "INCOMPATIBLE_QUALIFICATIONS_ASSOCIATION_TASK_STATE"
+        case incompatibleTaskState = "INCOMPATIBLE_TASK_STATE"
         case verificationAlreadyInProgress = "VERIFICATION_ALREADY_IN_PROGRESS"
         public var description: String { return self.rawValue }
     }
@@ -88,6 +473,7 @@ extension PartnerCentralAccount {
     public enum FieldValidationCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case actionNotPermitted = "ACTION_NOT_PERMITTED"
         case duplicateValue = "DUPLICATE_VALUE"
+        case invalidDateRange = "INVALID_DATE_RANGE"
         case invalidEnumValue = "INVALID_ENUM_VALUE"
         case invalidStringFormat = "INVALID_STRING_FORMAT"
         case invalidValue = "INVALID_VALUE"
@@ -208,6 +594,11 @@ extension PartnerCentralAccount {
     }
 
     public enum ResourceNotFoundExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case businessPlanAttachmentImportTaskNotFound = "BUSINESS_PLAN_ATTACHMENT_IMPORT_TASK_NOT_FOUND"
+        case businessPlanAttachmentNotFound = "BUSINESS_PLAN_ATTACHMENT_NOT_FOUND"
+        case businessPlanItemNotFound = "BUSINESS_PLAN_ITEM_NOT_FOUND"
+        case businessPlanNotFound = "BUSINESS_PLAN_NOT_FOUND"
+        case businessPlanSubmissionTaskNotFound = "BUSINESS_PLAN_SUBMISSION_TASK_NOT_FOUND"
         case connectionInvitationNotFound = "CONNECTION_INVITATION_NOT_FOUND"
         case connectionNotFound = "CONNECTION_NOT_FOUND"
         case partnerDomainNotFound = "PARTNER_DOMAIN_NOT_FOUND"
@@ -224,9 +615,12 @@ extension PartnerCentralAccount {
 
     public enum ServiceQuotaExceededExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case limitExceededNumberOfActiveConnection = "LIMIT_EXCEEDED_NUMBER_OF_ACTIVE_CONNECTION"
+        case limitExceededNumberOfAttachmentPerBusinessPlan = "LIMIT_EXCEEDED_NUMBER_OF_ATTACHMENT_PER_BUSINESS_PLAN"
+        case limitExceededNumberOfBusinessPlanPerYear = "LIMIT_EXCEEDED_NUMBER_OF_BUSINESS_PLAN_PER_YEAR"
         case limitExceededNumberOfConnectionInvitationPerDay = "LIMIT_EXCEEDED_NUMBER_OF_CONNECTION_INVITATION_PER_DAY"
         case limitExceededNumberOfDomain = "LIMIT_EXCEEDED_NUMBER_OF_DOMAIN"
         case limitExceededNumberOfEmail = "LIMIT_EXCEEDED_NUMBER_OF_EMAIL"
+        case limitExceededNumberOfItemPerBusinessPlan = "LIMIT_EXCEEDED_NUMBER_OF_ITEM_PER_BUSINESS_PLAN"
         case limitExceededNumberOfOpenConnectionInvitation = "LIMIT_EXCEEDED_NUMBER_OF_OPEN_CONNECTION_INVITATION"
         case limitExceededNumberOfProfileUpdatePerDay = "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_UPDATE_PER_DAY"
         case limitExceededNumberOfProfileVisibilityUpdatePerDay = "LIMIT_EXCEEDED_NUMBER_OF_PROFILE_VISIBILITY_UPDATE_PER_DAY"
@@ -556,6 +950,470 @@ extension PartnerCentralAccount {
         public init() {}
     }
 
+    public struct AssociateBusinessPlanRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the opportunity or campaign to link to the item. Its catalog must match Catalog.
+        public let associationResourceIdentifier: String
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the business plan item to link.
+        public let planItemId: String
+
+        @inlinable
+        public init(associationResourceIdentifier: String, catalog: String, planIdentifier: String, planItemId: String) {
+            self.associationResourceIdentifier = associationResourceIdentifier
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, max: 200)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, min: 1)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/(AWS|Sandbox)/(campaign/[A-Za-z0-9-]{1,64}|opportunity/O[0-9]{1,19})$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationResourceIdentifier = "AssociationResourceIdentifier"
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct AssociateBusinessPlanResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct AssociationSummary: AWSDecodableShape {
+        /// The date and time of the first association between the item and the resource, in ISO 8601 format (UTC). Associating them again doesn't change this value.
+        @CustomCoding<ISO8601DateCoder>
+        public var associatedAt: Date
+        /// The Amazon Resource Name (ARN) of the associated opportunity or campaign.
+        public let associationResourceArn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The ID of the business plan that contains the item.
+        public let planId: String
+        /// The ID of the business plan item that the association links.
+        public let planItemId: String
+
+        @inlinable
+        public init(associatedAt: Date, associationResourceArn: String, catalog: String, planId: String, planItemId: String) {
+            self.associatedAt = associatedAt
+            self.associationResourceArn = associationResourceArn
+            self.catalog = catalog
+            self.planId = planId
+            self.planItemId = planItemId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associatedAt = "AssociatedAt"
+            case associationResourceArn = "AssociationResourceArn"
+            case catalog = "Catalog"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct AttachmentDetail: AWSDecodableShape {
+        /// The media type of the file, detected when the file was scanned.
+        public let contentType: String?
+        /// The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The file name of the attachment, which identifies it in the plan.
+        public let fileName: String
+        /// The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.
+        public let planItemId: String?
+        /// The size of the file, in bytes.
+        public let sizeBytes: Int64?
+        /// Indicates who added the attachment: you (PARTNER) or AWS (AWS).
+        public let source: AttachmentSource
+
+        @inlinable
+        public init(contentType: String? = nil, createdAt: Date, fileName: String, planItemId: String? = nil, sizeBytes: Int64? = nil, source: AttachmentSource) {
+            self.contentType = contentType
+            self.createdAt = createdAt
+            self.fileName = fileName
+            self.planItemId = planItemId
+            self.sizeBytes = sizeBytes
+            self.source = source
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contentType = "ContentType"
+            case createdAt = "CreatedAt"
+            case fileName = "FileName"
+            case planItemId = "PlanItemId"
+            case sizeBytes = "SizeBytes"
+            case source = "Source"
+        }
+    }
+
+    public struct AttachmentSummary: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String?
+        /// The media type of the file, detected when the file was scanned.
+        public let contentType: String?
+        /// The date and time when the attachment was added or last replaced, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The file name of the attachment, which identifies it in the plan.
+        public let fileName: String
+        /// The Amazon Resource Name (ARN) of the business plan that contains the attachment.
+        public let planArn: String?
+        /// The ID of the business plan that contains the attachment.
+        public let planId: String?
+        /// The ID of the business plan item that the attachment relates to. The response doesn't include this field if the attachment relates to the whole plan.
+        public let planItemId: String?
+        /// The size of the file, in bytes.
+        public let sizeBytes: Int64?
+        /// Indicates who added the attachment: you (PARTNER) or AWS (AWS).
+        public let source: AttachmentSource
+
+        @inlinable
+        public init(catalog: String? = nil, contentType: String? = nil, createdAt: Date, fileName: String, planArn: String? = nil, planId: String? = nil, planItemId: String? = nil, sizeBytes: Int64? = nil, source: AttachmentSource) {
+            self.catalog = catalog
+            self.contentType = contentType
+            self.createdAt = createdAt
+            self.fileName = fileName
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.sizeBytes = sizeBytes
+            self.source = source
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case contentType = "ContentType"
+            case createdAt = "CreatedAt"
+            case fileName = "FileName"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case sizeBytes = "SizeBytes"
+            case source = "Source"
+        }
+    }
+
+    public struct BusinessPlanAttachmentImportTask: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reasons that the task failed. The response includes this field only when Status is FAILED.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The file name of the attachment, taken from the last segment of the FileUrl path.
+        public let fileName: String
+        /// The ID of the business plan to attach the file to. The task's own ID is TaskId.
+        public let id: String
+        /// The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.
+        public let planItemId: String?
+        /// The date and time when the task started, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the attachment import task. An import task has one of the following statuses:    IN_PROGRESS - The file isn't attached yet.    SUCCEEDED - The file passed the malware and file type checks and is attached.    FAILED - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. ErrorDetailList gives each reason. To try again, start a new attachment import task.    CANCELED - Attachment import tasks don't use this status.
+        public let status: BusinessPlanAttachmentImportTaskStatus
+        /// The ID of the attachment import task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, fileName: String, id: String, planItemId: String? = nil, startedAt: Date, status: BusinessPlanAttachmentImportTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.fileName = fileName
+            self.id = id
+            self.planItemId = planItemId
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case fileName = "FileName"
+            case id = "Id"
+            case planItemId = "PlanItemId"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct BusinessPlanErrorDetail: AWSDecodableShape {
+        /// A description of the failure.
+        public let message: String
+        /// The name of the request field that caused the failure, such as FileUrl. The response doesn't include this field if the failure isn't about one field.
+        public let name: String?
+        /// The reason code for the failure.
+        public let reason: BusinessValidationCode
+
+        @inlinable
+        public init(message: String, name: String? = nil, reason: BusinessValidationCode) {
+            self.message = message
+            self.name = name
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case name = "Name"
+            case reason = "Reason"
+        }
+    }
+
+    public struct BusinessPlanHistoryAttributeChange: AWSDecodableShape {
+        /// The name of the attribute that changed. Fields in an item's Detail start with Detail., for example Detail.Priority.
+        public let attributeName: String
+        /// The value after the change. The response doesn't include this field if the change removed the value.
+        public let newValue: AWSDocument?
+        /// The value before the change. The response doesn't include this field if the entry records a creation, or if the attribute had no value.
+        public let oldValue: AWSDocument?
+
+        @inlinable
+        public init(attributeName: String, newValue: AWSDocument? = nil, oldValue: AWSDocument? = nil) {
+            self.attributeName = attributeName
+            self.newValue = newValue
+            self.oldValue = oldValue
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attributeName = "AttributeName"
+            case newValue = "NewValue"
+            case oldValue = "OldValue"
+        }
+    }
+
+    public struct BusinessPlanHistoryEntry: AWSDecodableShape {
+        /// The kind of change: CREATE, UPDATE, or DELETE.
+        public let action: BusinessPlanHistoryAction
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the change was made, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var changedAt: Date
+        /// Indicates who made the change: you (PARTNER) or AWS (AWS).
+        public let changedBy: BusinessPlanHistoryChangeActor
+        /// The attributes that the change modified. An UPDATE entry lists only the attributes whose values changed.
+        public let changes: [BusinessPlanHistoryAttributeChange]
+        /// The ID of the history entry.
+        public let id: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let planArn: String
+        /// The ID of the business plan.
+        public let planId: String
+        /// The ID of the item that changed. The response includes this field only when Scope is ITEM.
+        public let planItemId: String?
+        /// Indicates whether the entry records a change to the plan (PLAN) or to one of its items (ITEM).
+        public let scope: BusinessPlanHistoryScope
+        /// The type of the item that changed. The response includes this field only when Scope is ITEM.
+        public let type: BusinessPlanItemType?
+
+        @inlinable
+        public init(action: BusinessPlanHistoryAction, catalog: String, changedAt: Date, changedBy: BusinessPlanHistoryChangeActor, changes: [BusinessPlanHistoryAttributeChange], id: String, planArn: String, planId: String, planItemId: String? = nil, scope: BusinessPlanHistoryScope, type: BusinessPlanItemType? = nil) {
+            self.action = action
+            self.catalog = catalog
+            self.changedAt = changedAt
+            self.changedBy = changedBy
+            self.changes = changes
+            self.id = id
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.scope = scope
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "Action"
+            case catalog = "Catalog"
+            case changedAt = "ChangedAt"
+            case changedBy = "ChangedBy"
+            case changes = "Changes"
+            case id = "Id"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case scope = "Scope"
+            case type = "Type"
+        }
+    }
+
+    public struct BusinessPlanItemSummary: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The name of the item, taken from its Detail: the metric name of a goal or key performance indicator (KPI), or the name of an initiative or activity. The response doesn't include this field if the Detail doesn't include one.
+        public let displayName: String?
+        /// The location of the item. The response doesn't include this field if the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        public let name: String?
+        /// The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+        public let owner: String?
+        /// For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+        public let parentItemId: String?
+        /// The Amazon Resource Name (ARN) of the business plan that contains the item.
+        public let planArn: String
+        /// The ID of the business plan that contains the item.
+        public let planId: String
+        /// The ID of the item.
+        public let planItemId: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. An item has one of the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.   You set Status. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in CompletionStatus.
+        public let status: BusinessPlanItemStatus
+        /// The type of the item. An item has one of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.    PARTNERSHIP_GOAL - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.    STRATEGIC_GOAL - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.
+        public let type: BusinessPlanItemType
+        /// The date and time when the item was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(catalog: String, displayName: String? = nil, location: BusinessPlanLocation? = nil, name: String? = nil, owner: String? = nil, parentItemId: String? = nil, planArn: String, planId: String, planItemId: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus, type: BusinessPlanItemType, updatedAt: Date) {
+            self.catalog = catalog
+            self.displayName = displayName
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.stage = stage
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case displayName = "DisplayName"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct BusinessPlanSubmissionTask: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reason that the task failed. The response includes this field only when Status is FAILED. If the reason is REWORK_NEEDED, AWS asked for changes: update the plan and submit it again. If the reason is INTERNAL_PROCESSING_ERROR, AWS Partner Central couldn't process the submission: submit the plan again.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The ID of the business plan that the task submitted. The task's own ID is TaskId.
+        public let id: String
+        /// The date and time when the plan was submitted, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:    IN_PROGRESS - AWS is reviewing the plan.    SUCCEEDED - AWS approved the plan, and the plan is ACTIVE.    FAILED - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in DRAFT status.    CANCELED - CancelBusinessPlanSubmissionTask or CancelBusinessPlan canceled the submission.
+        public let status: BusinessPlanSubmissionTaskStatus
+        /// The ID of the submission task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, id: String, startedAt: Date, status: BusinessPlanSubmissionTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.id = id
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case id = "Id"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct BusinessPlanSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the business plan was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The end date of the business plan. Its UTC calendar year is the plan year.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The ID of the business plan.
+        public let id: String
+        /// The location that the business plan covers.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan.
+        public let name: String
+        /// The status of the business plan.
+        public let status: BusinessPlanStatus
+        /// The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(arn: String, catalog: String, createdAt: Date, endedAt: Date? = nil, id: String, location: BusinessPlanLocation, name: String, status: BusinessPlanStatus, updatedAt: Date) {
+            self.arn = arn
+            self.catalog = catalog
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.id = id
+            self.location = location
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdAt = "CreatedAt"
+            case endedAt = "EndedAt"
+            case id = "Id"
+            case location = "Location"
+            case name = "Name"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct BusinessValidationError: AWSDecodableShape {
         /// A code identifying the specific business validation error.
         public let code: BusinessValidationCode
@@ -635,6 +1493,178 @@ extension PartnerCentralAccount {
             case businessVerificationDetails = "BusinessVerificationDetails"
             case completionUrl = "CompletionUrl"
             case completionUrlExpiresAt = "CompletionUrlExpiresAt"
+        }
+    }
+
+    public struct CancelBusinessPlanRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = CancelBusinessPlanRequest.idempotencyToken(), identifier: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 200)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct CancelBusinessPlanResponse: AWSDecodableShape {
+        /// The narrative of the business plan, as Markdown text.
+        public let analysisDocument: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the business plan was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The end date of the business plan. Its UTC calendar year is the plan year.
+        @CustomCoding<ISO8601DateCoder>
+        public var endedAt: Date
+        /// The ID of the business plan.
+        public let id: String
+        /// The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan.
+        public let name: String
+        /// The status of the business plan. A plan has one of the following statuses:    DRAFT - A new plan, or a plan that AWS asked you to change.    IN_REVIEW - You submitted the plan, and AWS is reviewing it.    ACTIVE - AWS approved the plan.    CANCELED - You or AWS canceled the plan. This status is final.    COMPLETED - The plan's end date passed while the plan was ACTIVE. This status is final.
+        public let status: BusinessPlanStatus
+        /// The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(analysisDocument: String, arn: String, catalog: String, createdAt: Date, endedAt: Date, id: String, location: BusinessPlanLocation, name: String, status: BusinessPlanStatus, updatedAt: Date) {
+            self.analysisDocument = analysisDocument
+            self.arn = arn
+            self.catalog = catalog
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.id = id
+            self.location = location
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdAt = "CreatedAt"
+            case endedAt = "EndedAt"
+            case id = "Id"
+            case location = "Location"
+            case name = "Name"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct CancelBusinessPlanSubmissionTaskRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the submission task to cancel. It must be the plan's most recent submission task, and its status must be IN_PROGRESS.
+        public let taskId: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = CancelBusinessPlanSubmissionTaskRequest.idempotencyToken(), planIdentifier: String, taskId: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.planIdentifier = planIdentifier
+            self.taskId = taskId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.taskId, name: "taskId", parent: name, max: 80)
+            try self.validate(self.taskId, name: "taskId", parent: name, min: 1)
+            try self.validate(self.taskId, name: "taskId", parent: name, pattern: "^bptask-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case planIdentifier = "PlanIdentifier"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct CancelBusinessPlanSubmissionTaskResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reason that the task failed. The response includes this field only when Status is FAILED. If the reason is REWORK_NEEDED, AWS asked for changes: update the plan and submit it again. If the reason is INTERNAL_PROCESSING_ERROR, AWS Partner Central couldn't process the submission: submit the plan again.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The ID of the business plan that the task submitted. The task's own ID is TaskId.
+        public let id: String
+        /// The date and time when the plan was submitted, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:    IN_PROGRESS - AWS is reviewing the plan.    SUCCEEDED - AWS approved the plan, and the plan is ACTIVE.    FAILED - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in DRAFT status.    CANCELED - CancelBusinessPlanSubmissionTask or CancelBusinessPlan canceled the submission.
+        public let status: BusinessPlanSubmissionTaskStatus
+        /// The ID of the submission task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, id: String, startedAt: Date, status: BusinessPlanSubmissionTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.id = id
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case id = "Id"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
         }
     }
 
@@ -1105,6 +2135,300 @@ extension PartnerCentralAccount {
         }
     }
 
+    public struct CreateBusinessPlanItemRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs. When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+        public let contributesToItemIds: [String]?
+        /// The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage. To get the schema, call GetBusinessPlanItemSchema.
+        public let detail: AWSDocument
+        /// The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var dueAt: Date?
+        /// Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.
+        public let keywords: [String]?
+        /// The location of the item. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is NORTH_AMERICA, an item can use NORTH_AMERICA, CANADA_SUB_REGION, or CA, but not GLOBAL or EUROPE_NORTH. If you don't provide a location when you create an item, the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        /// The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.
+        public let name: String
+        /// The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.
+        public let owner: String?
+        /// The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.
+        public let parentItemId: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD. If an activity's stage is MARKET, its Detail must follow the MARKETING_ACTIVITY entry of the plan's item schema.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. If you don't provide a status when you create an item, the status is NOT_STARTED. You can use the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.
+        public let status: BusinessPlanItemStatus?
+        /// The type of the item. You can create items of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.   You can't create PARTNERSHIP_GOAL or STRATEGIC_GOAL items.
+        public let type: BusinessPlanItemType
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = CreateBusinessPlanItemRequest.idempotencyToken(), contributesToItemIds: [String]? = nil, detail: AWSDocument, dueAt: Date? = nil, keywords: [String]? = nil, location: BusinessPlanLocation? = nil, name: String, owner: String? = nil, parentItemId: String? = nil, planIdentifier: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus? = nil, type: BusinessPlanItemType) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.contributesToItemIds = contributesToItemIds
+            self.detail = detail
+            self.dueAt = dueAt
+            self.keywords = keywords
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planIdentifier = planIdentifier
+            self.stage = stage
+            self.status = status
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.contributesToItemIds?.forEach {
+                try validate($0, name: "contributesToItemIds[]", parent: name, max: 64)
+                try validate($0, name: "contributesToItemIds[]", parent: name, min: 1)
+                try validate($0, name: "contributesToItemIds[]", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            }
+            try self.validate(self.contributesToItemIds, name: "contributesToItemIds", parent: name, max: 20)
+            try self.keywords?.forEach {
+                try validate($0, name: "keywords[]", parent: name, max: 64)
+                try validate($0, name: "keywords[]", parent: name, min: 1)
+                try validate($0, name: "keywords[]", parent: name, pattern: "^[^\\p{C}]+$")
+            }
+            try self.validate(self.keywords, name: "keywords", parent: name, max: 20)
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\p{C}]+$")
+            try self.validate(self.owner, name: "owner", parent: name, max: 255)
+            try self.validate(self.owner, name: "owner", parent: name, min: 1)
+            try self.validate(self.owner, name: "owner", parent: name, pattern: "^[^\\p{C}]+$")
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, max: 64)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, min: 1)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case contributesToItemIds = "ContributesToItemIds"
+            case detail = "Detail"
+            case dueAt = "DueAt"
+            case keywords = "Keywords"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planIdentifier = "PlanIdentifier"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
+    public struct CreateBusinessPlanItemResponse: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// Indicates whether a goal or key performance indicator (KPI) met its target: COMPLETED or DID_NOT_MEET. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.
+        public let completionStatus: CompletionStatus?
+        /// For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links. To get the types and names of these items, call ListBusinessPlanItems with ContributionByItemId set to this item's ID.
+        public let contributesToItemIds: [String]?
+        /// The date and time when the item was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage.
+        public let detail: AWSDocument
+        /// The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var dueAt: Date?
+        /// The keywords of the item.
+        public let keywords: [String]?
+        /// The location of the item. If the response doesn't include this field, the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        public let name: String?
+        /// The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+        public let owner: String?
+        /// For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+        public let parentItemId: String?
+        /// The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+        public let planArn: String
+        /// The ID of the business plan that contains the item.
+        public let planId: String
+        /// The ID of the item.
+        public let planItemId: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. An item has one of the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.   You set Status. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in CompletionStatus.
+        public let status: BusinessPlanItemStatus
+        /// The type of the item. An item has one of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.    PARTNERSHIP_GOAL - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.    STRATEGIC_GOAL - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.
+        public let type: BusinessPlanItemType
+        /// The date and time when the item was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(catalog: String, completionStatus: CompletionStatus? = nil, contributesToItemIds: [String]? = nil, createdAt: Date, detail: AWSDocument, dueAt: Date? = nil, keywords: [String]? = nil, location: BusinessPlanLocation? = nil, name: String? = nil, owner: String? = nil, parentItemId: String? = nil, planArn: String, planId: String, planItemId: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus, type: BusinessPlanItemType, updatedAt: Date) {
+            self.catalog = catalog
+            self.completionStatus = completionStatus
+            self.contributesToItemIds = contributesToItemIds
+            self.createdAt = createdAt
+            self.detail = detail
+            self.dueAt = dueAt
+            self.keywords = keywords
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.stage = stage
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case completionStatus = "CompletionStatus"
+            case contributesToItemIds = "ContributesToItemIds"
+            case createdAt = "CreatedAt"
+            case detail = "Detail"
+            case dueAt = "DueAt"
+            case keywords = "Keywords"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct CreateBusinessPlanRequest: AWSEncodableShape {
+        /// The narrative of the business plan, as Markdown text. If you don't provide it, the plan starts with a narrative template.
+        public let analysisDocument: String?
+        /// The catalog to create the business plan in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The end date of the business plan. You must provide this value. Its UTC calendar year is the plan year, which must be the current year or the next year.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan. It must be unique among your business plans in the catalog, including canceled and completed plans.
+        public let name: String
+        /// The tags to add to the business plan. Business plan responses don't include tags. To get a plan's tags, call ListTagsForResource.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(analysisDocument: String? = nil, catalog: String, clientToken: String? = CreateBusinessPlanRequest.idempotencyToken(), endedAt: Date? = nil, location: BusinessPlanLocation, name: String, tags: [Tag]? = nil) {
+            self.analysisDocument = analysisDocument
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.endedAt = endedAt
+            self.location = location
+            self.name = name
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisDocument, name: "analysisDocument", parent: name, max: 51200)
+            try self.validate(self.analysisDocument, name: "analysisDocument", parent: name, pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F\\uFFFE\\uFFFF]*$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD]+$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case endedAt = "EndedAt"
+            case location = "Location"
+            case name = "Name"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateBusinessPlanResponse: AWSDecodableShape {
+        /// The narrative of the business plan, as Markdown text.
+        public let analysisDocument: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the business plan was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The end date of the business plan. Its UTC calendar year is the plan year.
+        @CustomCoding<ISO8601DateCoder>
+        public var endedAt: Date
+        /// The ID of the business plan.
+        public let id: String
+        /// The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan.
+        public let name: String
+        /// The status of the business plan. A plan has one of the following statuses:    DRAFT - A new plan, or a plan that AWS asked you to change.    IN_REVIEW - You submitted the plan, and AWS is reviewing it.    ACTIVE - AWS approved the plan.    CANCELED - You or AWS canceled the plan. This status is final.    COMPLETED - The plan's end date passed while the plan was ACTIVE. This status is final.
+        public let status: BusinessPlanStatus
+        /// The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(analysisDocument: String, arn: String, catalog: String, createdAt: Date, endedAt: Date, id: String, location: BusinessPlanLocation, name: String, status: BusinessPlanStatus, updatedAt: Date) {
+            self.analysisDocument = analysisDocument
+            self.arn = arn
+            self.catalog = catalog
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.id = id
+            self.location = location
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdAt = "CreatedAt"
+            case endedAt = "EndedAt"
+            case id = "Id"
+            case location = "Location"
+            case name = "Name"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct CreateConnectionInvitationRequest: AWSEncodableShape {
         /// The catalog identifier where the connection invitation will be created.
         public let catalog: String
@@ -1334,6 +2658,111 @@ extension PartnerCentralAccount {
         }
     }
 
+    public struct DeleteBusinessPlanAttachmentRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The file name of the attachment to delete. To find it, call ListBusinessPlanAttachments or GetBusinessPlanAttachmentImportTask.
+        public let fileName: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = DeleteBusinessPlanAttachmentRequest.idempotencyToken(), fileName: String, planIdentifier: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.fileName = fileName
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.fileName, name: "fileName", parent: name, max: 255)
+            try self.validate(self.fileName, name: "fileName", parent: name, min: 1)
+            try self.validate(self.fileName, name: "fileName", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case fileName = "FileName"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct DeleteBusinessPlanAttachmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The details of the deleted attachment.
+        public let attachment: AttachmentSummary
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The ID of the business plan.
+        public let id: String
+
+        @inlinable
+        public init(arn: String, attachment: AttachmentSummary, catalog: String, id: String) {
+            self.arn = arn
+            self.attachment = attachment
+            self.catalog = catalog
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case attachment = "Attachment"
+            case catalog = "Catalog"
+            case id = "Id"
+        }
+    }
+
+    public struct DeleteBusinessPlanItemRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the item to delete.
+        public let planItemId: String
+
+        @inlinable
+        public init(catalog: String, planIdentifier: String, planItemId: String) {
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct DeleteBusinessPlanItemResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DisassociateAwsTrainingCertificationEmailDomainRequest: AWSEncodableShape {
         /// The catalog identifier for the partner account.
         public let catalog: String
@@ -1376,6 +2805,51 @@ extension PartnerCentralAccount {
     }
 
     public struct DisassociateAwsTrainingCertificationEmailDomainResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DisassociateBusinessPlanRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the opportunity or campaign to unlink from the item.
+        public let associationResourceIdentifier: String
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the business plan item to unlink.
+        public let planItemId: String
+
+        @inlinable
+        public init(associationResourceIdentifier: String, catalog: String, planIdentifier: String, planItemId: String) {
+            self.associationResourceIdentifier = associationResourceIdentifier
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, max: 200)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, min: 1)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/(AWS|Sandbox)/(campaign/[A-Za-z0-9-]{1,64}|opportunity/O[0-9]{1,19})$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationResourceIdentifier = "AssociationResourceIdentifier"
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct DisassociateBusinessPlanResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -1473,6 +2947,524 @@ extension PartnerCentralAccount {
             case arn = "Arn"
             case catalog = "Catalog"
             case id = "Id"
+        }
+    }
+
+    public struct GetBusinessPlanAttachmentImportTaskRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the attachment import task. The task must belong to the plan in PlanIdentifier.
+        public let taskId: String
+
+        @inlinable
+        public init(catalog: String, planIdentifier: String, taskId: String) {
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.taskId = taskId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.taskId, name: "taskId", parent: name, max: 80)
+            try self.validate(self.taskId, name: "taskId", parent: name, min: 1)
+            try self.validate(self.taskId, name: "taskId", parent: name, pattern: "^bptask-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct GetBusinessPlanAttachmentImportTaskResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reasons that the task failed. The response includes this field only when Status is FAILED.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The file name of the attachment, taken from the last segment of the FileUrl path.
+        public let fileName: String
+        /// The ID of the business plan to attach the file to. The task's own ID is TaskId.
+        public let id: String
+        /// The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.
+        public let planItemId: String?
+        /// The date and time when the task started, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the attachment import task. An import task has one of the following statuses:    IN_PROGRESS - The file isn't attached yet.    SUCCEEDED - The file passed the malware and file type checks and is attached.    FAILED - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. ErrorDetailList gives each reason. To try again, start a new attachment import task.    CANCELED - Attachment import tasks don't use this status.
+        public let status: BusinessPlanAttachmentImportTaskStatus
+        /// The ID of the attachment import task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, fileName: String, id: String, planItemId: String? = nil, startedAt: Date, status: BusinessPlanAttachmentImportTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.fileName = fileName
+            self.id = id
+            self.planItemId = planItemId
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case fileName = "FileName"
+            case id = "Id"
+            case planItemId = "PlanItemId"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct GetBusinessPlanAttachmentRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The file name of the attachment. To find it, call ListBusinessPlanAttachments or GetBusinessPlanAttachmentImportTask.
+        public let fileName: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, fileName: String, planIdentifier: String) {
+            self.catalog = catalog
+            self.fileName = fileName
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.fileName, name: "fileName", parent: name, max: 255)
+            try self.validate(self.fileName, name: "fileName", parent: name, min: 1)
+            try self.validate(self.fileName, name: "fileName", parent: name, pattern: "^[a-zA-Z0-9._-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case fileName = "FileName"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct GetBusinessPlanAttachmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The details of the attachment.
+        public let attachment: AttachmentDetail
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// A presigned URL that you can use to download the file. The URL expires after 15 minutes. To get a new URL, call GetBusinessPlanAttachment again.
+        public let downloadUrl: String
+        /// The ID of the business plan.
+        public let id: String
+
+        @inlinable
+        public init(arn: String, attachment: AttachmentDetail, catalog: String, downloadUrl: String, id: String) {
+            self.arn = arn
+            self.attachment = attachment
+            self.catalog = catalog
+            self.downloadUrl = downloadUrl
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case attachment = "Attachment"
+            case catalog = "Catalog"
+            case downloadUrl = "DownloadUrl"
+            case id = "Id"
+        }
+    }
+
+    public struct GetBusinessPlanItemRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the item.
+        public let planItemId: String
+
+        @inlinable
+        public init(catalog: String, planIdentifier: String, planItemId: String) {
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct GetBusinessPlanItemResponse: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// Indicates whether a goal or key performance indicator (KPI) met its target: COMPLETED or DID_NOT_MEET. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.
+        public let completionStatus: CompletionStatus?
+        /// For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links. To get the types and names of these items, call ListBusinessPlanItems with ContributionByItemId set to this item's ID.
+        public let contributesToItemIds: [String]?
+        /// The date and time when the item was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage.
+        public let detail: AWSDocument
+        /// The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var dueAt: Date?
+        /// The keywords of the item.
+        public let keywords: [String]?
+        /// The location of the item. If the response doesn't include this field, the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        public let name: String?
+        /// The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+        public let owner: String?
+        /// For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+        public let parentItemId: String?
+        /// The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+        public let planArn: String
+        /// The ID of the business plan that contains the item.
+        public let planId: String
+        /// The ID of the item.
+        public let planItemId: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. An item has one of the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.   You set Status. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in CompletionStatus.
+        public let status: BusinessPlanItemStatus
+        /// The type of the item. An item has one of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.    PARTNERSHIP_GOAL - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.    STRATEGIC_GOAL - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.
+        public let type: BusinessPlanItemType
+        /// The date and time when the item was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(catalog: String, completionStatus: CompletionStatus? = nil, contributesToItemIds: [String]? = nil, createdAt: Date, detail: AWSDocument, dueAt: Date? = nil, keywords: [String]? = nil, location: BusinessPlanLocation? = nil, name: String? = nil, owner: String? = nil, parentItemId: String? = nil, planArn: String, planId: String, planItemId: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus, type: BusinessPlanItemType, updatedAt: Date) {
+            self.catalog = catalog
+            self.completionStatus = completionStatus
+            self.contributesToItemIds = contributesToItemIds
+            self.createdAt = createdAt
+            self.detail = detail
+            self.dueAt = dueAt
+            self.keywords = keywords
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.stage = stage
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case completionStatus = "CompletionStatus"
+            case contributesToItemIds = "ContributesToItemIds"
+            case createdAt = "CreatedAt"
+            case detail = "Detail"
+            case dueAt = "DueAt"
+            case keywords = "Keywords"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct GetBusinessPlanItemSchemaRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, planIdentifier: String) {
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct GetBusinessPlanItemSchemaResponse: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let planArn: String
+        /// The ID of the business plan.
+        public let planId: String
+        /// The JSON Schema (draft-07) document that describes the Detail of each item type in the plan.
+        public let schema: AWSDocument
+
+        @inlinable
+        public init(catalog: String, planArn: String, planId: String, schema: AWSDocument) {
+            self.catalog = catalog
+            self.planArn = planArn
+            self.planId = planId
+            self.schema = schema
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case schema = "Schema"
+        }
+    }
+
+    public struct GetBusinessPlanRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, identifier: String) {
+            self.catalog = catalog
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 200)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct GetBusinessPlanResponse: AWSDecodableShape {
+        /// The narrative of the business plan, as Markdown text.
+        public let analysisDocument: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the business plan was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The end date of the business plan. Its UTC calendar year is the plan year.
+        @CustomCoding<ISO8601DateCoder>
+        public var endedAt: Date
+        /// The ID of the business plan.
+        public let id: String
+        /// The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan.
+        public let name: String
+        /// The status of the business plan. A plan has one of the following statuses:    DRAFT - A new plan, or a plan that AWS asked you to change.    IN_REVIEW - You submitted the plan, and AWS is reviewing it.    ACTIVE - AWS approved the plan.    CANCELED - You or AWS canceled the plan. This status is final.    COMPLETED - The plan's end date passed while the plan was ACTIVE. This status is final.
+        public let status: BusinessPlanStatus
+        /// The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(analysisDocument: String, arn: String, catalog: String, createdAt: Date, endedAt: Date, id: String, location: BusinessPlanLocation, name: String, status: BusinessPlanStatus, updatedAt: Date) {
+            self.analysisDocument = analysisDocument
+            self.arn = arn
+            self.catalog = catalog
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.id = id
+            self.location = location
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdAt = "CreatedAt"
+            case endedAt = "EndedAt"
+            case id = "Id"
+            case location = "Location"
+            case name = "Name"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct GetBusinessPlanSettingsRequest: AWSEncodableShape {
+        /// The catalog to get the settings for. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+
+        @inlinable
+        public init(catalog: String) {
+            self.catalog = catalog
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+        }
+    }
+
+    public struct GetBusinessPlanSettingsResponse: AWSDecodableShape {
+        /// Indicates whether you allow AWS to make changes to your business plans in the catalog. The value is DISABLED if you have never turned on AWS engagement in the catalog.
+        public let allowAwsEngagement: AwsEngagement
+        /// The date and time when the setting last changed, in ISO 8601 format (UTC). The response doesn't include this field if you have never turned on AWS engagement in the catalog.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(allowAwsEngagement: AwsEngagement, updatedAt: Date? = nil) {
+            self.allowAwsEngagement = allowAwsEngagement
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowAwsEngagement = "AllowAwsEngagement"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct GetBusinessPlanSubmissionTaskRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the submission task. The task must belong to the plan in PlanIdentifier.
+        public let taskId: String
+
+        @inlinable
+        public init(catalog: String, planIdentifier: String, taskId: String) {
+            self.catalog = catalog
+            self.planIdentifier = planIdentifier
+            self.taskId = taskId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.taskId, name: "taskId", parent: name, max: 80)
+            try self.validate(self.taskId, name: "taskId", parent: name, min: 1)
+            try self.validate(self.taskId, name: "taskId", parent: name, pattern: "^bptask-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case planIdentifier = "PlanIdentifier"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct GetBusinessPlanSubmissionTaskResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reason that the task failed. The response includes this field only when Status is FAILED. If the reason is REWORK_NEEDED, AWS asked for changes: update the plan and submit it again. If the reason is INTERNAL_PROCESSING_ERROR, AWS Partner Central couldn't process the submission: submit the plan again.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The ID of the business plan that the task submitted. The task's own ID is TaskId.
+        public let id: String
+        /// The date and time when the plan was submitted, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:    IN_PROGRESS - AWS is reviewing the plan.    SUCCEEDED - AWS approved the plan, and the plan is ACTIVE.    FAILED - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in DRAFT status.    CANCELED - CancelBusinessPlanSubmissionTask or CancelBusinessPlan canceled the submission.
+        public let status: BusinessPlanSubmissionTaskStatus
+        /// The ID of the submission task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, id: String, startedAt: Date, status: BusinessPlanSubmissionTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.id = id
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case id = "Id"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
         }
     }
 
@@ -2168,6 +4160,492 @@ extension PartnerCentralAccount {
         }
     }
 
+    public struct ListBusinessPlanAssociationsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of an opportunity or campaign, to list only its associations.
+        public let associationResourceIdentifier: String?
+        /// The catalog to list associations in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The business plan, to list only that plan's associations. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String?
+
+        @inlinable
+        public init(associationResourceIdentifier: String? = nil, catalog: String, maxResults: Int? = nil, nextToken: String? = nil, planIdentifier: String? = nil) {
+            self.associationResourceIdentifier = associationResourceIdentifier
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, max: 200)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, min: 1)
+            try self.validate(self.associationResourceIdentifier, name: "associationResourceIdentifier", parent: name, pattern: "^arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/(AWS|Sandbox)/(campaign/[A-Za-z0-9-]{1,64}|opportunity/O[0-9]{1,19})$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associationResourceIdentifier = "AssociationResourceIdentifier"
+            case catalog = "Catalog"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct ListBusinessPlanAssociationsResponse: AWSDecodableShape {
+        /// The associations on this page. A page can be empty while more results remain.
+        public let associations: [AssociationSummary]
+        /// The token for the next page of results. A page can contain fewer results than MaxResults, or none, while more results remain. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(associations: [AssociationSummary], nextToken: String? = nil) {
+            self.associations = associations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case associations = "Associations"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListBusinessPlanAttachmentImportTasksRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, maxResults: Int? = nil, nextToken: String? = nil, planIdentifier: String) {
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct ListBusinessPlanAttachmentImportTasksResponse: AWSDecodableShape {
+        /// The token for the next page of results. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+        /// The attachment import tasks of the plan, newest first. The list is empty if the plan has no import tasks.
+        public let tasks: [BusinessPlanAttachmentImportTask]
+
+        @inlinable
+        public init(nextToken: String? = nil, tasks: [BusinessPlanAttachmentImportTask]) {
+            self.nextToken = nextToken
+            self.tasks = tasks
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case tasks = "Tasks"
+        }
+    }
+
+    public struct ListBusinessPlanAttachmentsRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The maximum number of results to return in one page. The default is 25. If you specify a value greater than 50, a page contains at most 50 attachments.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of a business plan item, to list only the attachments that relate to it.
+        public let planItemId: String?
+
+        @inlinable
+        public init(catalog: String, maxResults: Int? = nil, nextToken: String? = nil, planIdentifier: String, planItemId: String? = nil) {
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct ListBusinessPlanAttachmentsResponse: AWSDecodableShape {
+        /// The attachments on this page, in file name order. A page can contain fewer results than MaxResults, or none, while more results remain.
+        public let attachmentSummaryList: [AttachmentSummary]
+        /// The token for the next page of results. A page can contain fewer results than MaxResults, or none, while more results remain. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(attachmentSummaryList: [AttachmentSummary], nextToken: String? = nil) {
+            self.attachmentSummaryList = attachmentSummaryList
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentSummaryList = "AttachmentSummaryList"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListBusinessPlanHistoryRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of an item, to list only the changes to that item. The history of a deleted item remains available.
+        public let planItemId: String?
+        /// Lists only changes to the plan (PLAN) or only changes to its items (ITEM). You can't use PLAN with PlanItemId or Type.
+        public let scope: BusinessPlanHistoryScope?
+        /// An item type, to list only the changes to items of that type.
+        public let type: BusinessPlanItemType?
+
+        @inlinable
+        public init(catalog: String, maxResults: Int? = nil, nextToken: String? = nil, planIdentifier: String, planItemId: String? = nil, scope: BusinessPlanHistoryScope? = nil, type: BusinessPlanItemType? = nil) {
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+            self.scope = scope
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+            case scope = "Scope"
+            case type = "Type"
+        }
+    }
+
+    public struct ListBusinessPlanHistoryResponse: AWSDecodableShape {
+        /// The history entries on this page, newest first. The list is empty if no entry matches the request.
+        public let entries: [BusinessPlanHistoryEntry]
+        /// The token for the next page of results. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(entries: [BusinessPlanHistoryEntry], nextToken: String? = nil) {
+            self.entries = entries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListBusinessPlanItemsRequest: AWSEncodableShape {
+        /// The catalog to list items in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The ID of an initiative or activity, to list the goals and key performance indicators (KPIs) that it contributes to. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionToItemId.
+        public let contributionByItemId: String?
+        /// The ID of a goal or key performance indicator (KPI), to list the initiatives and activities that contribute to it. The results list the most recent contribution link first. Requires PlanIdentifier. You can't use it with ContributionByItemId.
+        public let contributionToItemId: String?
+        /// Lists only items with exactly this location. A geographic region such as NORTH_AMERICA doesn't match items whose location is a sub-region or country in that region.
+        public let location: BusinessPlanLocation?
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The ID of an initiative, to list its activities.
+        public let parentItemId: String?
+        /// The business plan, to list only that plan's items. If you don't provide it, the operation lists the items of all your plans in the catalog. Required when you use ContributionByItemId or ContributionToItemId. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String?
+        /// Lists only items with this status.
+        public let status: BusinessPlanItemStatus?
+        /// Lists only items of this type.
+        public let type: BusinessPlanItemType?
+
+        @inlinable
+        public init(catalog: String, contributionByItemId: String? = nil, contributionToItemId: String? = nil, location: BusinessPlanLocation? = nil, maxResults: Int? = nil, nextToken: String? = nil, parentItemId: String? = nil, planIdentifier: String? = nil, status: BusinessPlanItemStatus? = nil, type: BusinessPlanItemType? = nil) {
+            self.catalog = catalog
+            self.contributionByItemId = contributionByItemId
+            self.contributionToItemId = contributionToItemId
+            self.location = location
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.parentItemId = parentItemId
+            self.planIdentifier = planIdentifier
+            self.status = status
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.contributionByItemId, name: "contributionByItemId", parent: name, max: 64)
+            try self.validate(self.contributionByItemId, name: "contributionByItemId", parent: name, min: 1)
+            try self.validate(self.contributionByItemId, name: "contributionByItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            try self.validate(self.contributionToItemId, name: "contributionToItemId", parent: name, max: 64)
+            try self.validate(self.contributionToItemId, name: "contributionToItemId", parent: name, min: 1)
+            try self.validate(self.contributionToItemId, name: "contributionToItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, max: 64)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, min: 1)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case contributionByItemId = "ContributionByItemId"
+            case contributionToItemId = "ContributionToItemId"
+            case location = "Location"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case parentItemId = "ParentItemId"
+            case planIdentifier = "PlanIdentifier"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
+    public struct ListBusinessPlanItemsResponse: AWSDecodableShape {
+        /// The items on this page.
+        public let businessPlanItemSummaryList: [BusinessPlanItemSummary]
+        /// The token for the next page of results. A page can contain fewer results than MaxResults, or none, while more results remain. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(businessPlanItemSummaryList: [BusinessPlanItemSummary], nextToken: String? = nil) {
+            self.businessPlanItemSummaryList = businessPlanItemSummaryList
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case businessPlanItemSummaryList = "BusinessPlanItemSummaryList"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListBusinessPlanSubmissionTasksRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, maxResults: Int? = nil, nextToken: String? = nil, planIdentifier: String) {
+            self.catalog = catalog
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct ListBusinessPlanSubmissionTasksResponse: AWSDecodableShape {
+        /// The token for the next page of results. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+        /// The submission tasks of the plan, newest first. The list is empty if the plan has never been submitted.
+        public let tasks: [BusinessPlanSubmissionTask]
+
+        @inlinable
+        public init(nextToken: String? = nil, tasks: [BusinessPlanSubmissionTask]) {
+            self.nextToken = nextToken
+            self.tasks = tasks
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case tasks = "Tasks"
+        }
+    }
+
+    public struct ListBusinessPlansRequest: AWSEncodableShape {
+        /// The catalog to list business plans in. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// Lists only plans whose end date is on or after this date and time.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAfter: Date?
+        /// Lists only plans whose end date is before this date and time.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedBefore: Date?
+        /// Lists only plans with exactly this location. A geographic region such as NORTH_AMERICA doesn't match plans whose location is a sub-region or country in that region.
+        public let location: BusinessPlanLocation?
+        /// The maximum number of results to return in one page. The default is 25.
+        public let maxResults: Int?
+        /// Lists only plans whose name contains this text. The match isn't case sensitive.
+        public let name: String?
+        /// The token for the next page of results, from a previous response.
+        public let nextToken: String?
+        /// Lists only plans with this status.
+        public let status: BusinessPlanStatus?
+
+        @inlinable
+        public init(catalog: String, endedAfter: Date? = nil, endedBefore: Date? = nil, location: BusinessPlanLocation? = nil, maxResults: Int? = nil, name: String? = nil, nextToken: String? = nil, status: BusinessPlanStatus? = nil) {
+            self.catalog = catalog
+            self.endedAfter = endedAfter
+            self.endedBefore = endedBefore
+            self.location = location
+            self.maxResults = maxResults
+            self.name = name
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD]+$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\S]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case endedAfter = "EndedAfter"
+            case endedBefore = "EndedBefore"
+            case location = "Location"
+            case maxResults = "MaxResults"
+            case name = "Name"
+            case nextToken = "NextToken"
+            case status = "Status"
+        }
+    }
+
+    public struct ListBusinessPlansResponse: AWSDecodableShape {
+        /// The business plans on this page, most recently updated first.
+        public let businessPlanSummaryList: [BusinessPlanSummary]
+        /// The token for the next page of results. A page can contain fewer results than MaxResults, or none, while more results remain. The response doesn't include this field when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(businessPlanSummaryList: [BusinessPlanSummary], nextToken: String? = nil) {
+            self.businessPlanSummaryList = businessPlanSummaryList
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case businessPlanSummaryList = "BusinessPlanSummaryList"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListConnectionInvitationsRequest: AWSEncodableShape {
         /// The catalog identifier for the partner account.
         public let catalog: String
@@ -2619,6 +5097,56 @@ extension PartnerCentralAccount {
         }
     }
 
+    public struct PutBusinessPlanSettingsRequest: AWSEncodableShape {
+        /// Specifies whether you allow AWS to make changes to your business plans in the catalog. If you don't provide a value, the current value doesn't change.
+        public let allowAwsEngagement: AwsEngagement?
+        /// The catalog to update the settings for. The setting applies only to this catalog. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+
+        @inlinable
+        public init(allowAwsEngagement: AwsEngagement? = nil, catalog: String, clientToken: String? = PutBusinessPlanSettingsRequest.idempotencyToken()) {
+            self.allowAwsEngagement = allowAwsEngagement
+            self.catalog = catalog
+            self.clientToken = clientToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowAwsEngagement = "AllowAwsEngagement"
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+        }
+    }
+
+    public struct PutBusinessPlanSettingsResponse: AWSDecodableShape {
+        /// Indicates whether you allow AWS to make changes to your business plans in the catalog.
+        public let allowAwsEngagement: AwsEngagement
+        /// The date and time when the setting last changed, in ISO 8601 format (UTC). If the request didn't change the setting, this is the time of the earlier change. The response doesn't include this field if the setting has never been set in the catalog.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(allowAwsEngagement: AwsEngagement, updatedAt: Date? = nil) {
+            self.allowAwsEngagement = allowAwsEngagement
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case allowAwsEngagement = "AllowAwsEngagement"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct PutProfileVisibilityRequest: AWSEncodableShape {
         /// The catalog identifier for the partner account.
         public let catalog: String
@@ -2913,6 +5441,184 @@ extension PartnerCentralAccount {
         private enum CodingKeys: String, CodingKey {
             case message = "Message"
             case reason = "Reason"
+        }
+    }
+
+    public struct StartBusinessPlanAttachmentImportTaskRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The HTTPS URL of the file to attach. AWS Partner Central must be able to download the file from this URL without credentials, for example from a presigned Amazon S3 URL. Responses don't include this value. The file must be a PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), PNG, JPEG, or CSV file, and it can be up to 25 MB. The file's content, not its extension, determines its type. The file name of the attachment is the last segment of the URL path.
+        public let fileUrl: String
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the business plan item that the attachment relates to. If you don't provide it, the attachment relates to the whole plan.
+        public let planItemId: String?
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = StartBusinessPlanAttachmentImportTaskRequest.idempotencyToken(), fileUrl: String, planIdentifier: String, planItemId: String? = nil) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.fileUrl = fileUrl
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.fileUrl, name: "fileUrl", parent: name, max: 2048)
+            try self.validate(self.fileUrl, name: "fileUrl", parent: name, min: 1)
+            try self.validate(self.fileUrl, name: "fileUrl", parent: name, pattern: "^(arn:[a-z-]+:s3:::|https://)[\\s\\S]*$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case fileUrl = "FileUrl"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+        }
+    }
+
+    public struct StartBusinessPlanAttachmentImportTaskResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reasons that the task failed. The response includes this field only when Status is FAILED.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The file name of the attachment, taken from the last segment of the FileUrl path.
+        public let fileName: String
+        /// The ID of the business plan to attach the file to. The task's own ID is TaskId.
+        public let id: String
+        /// The ID of the business plan item that the attachment relates to. The response includes this field only if you provided one when you started the task.
+        public let planItemId: String?
+        /// The date and time when the task started, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the attachment import task. An import task has one of the following statuses:    IN_PROGRESS - The file isn't attached yet.    SUCCEEDED - The file passed the malware and file type checks and is attached.    FAILED - AWS Partner Central rejected the file, couldn't read it, or couldn't finish checking it in time. ErrorDetailList gives each reason. To try again, start a new attachment import task.    CANCELED - Attachment import tasks don't use this status.
+        public let status: BusinessPlanAttachmentImportTaskStatus
+        /// The ID of the attachment import task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, fileName: String, id: String, planItemId: String? = nil, startedAt: Date, status: BusinessPlanAttachmentImportTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.fileName = fileName
+            self.id = id
+            self.planItemId = planItemId
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case fileName = "FileName"
+            case id = "Id"
+            case planItemId = "PlanItemId"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
+        }
+    }
+
+    public struct StartBusinessPlanSubmissionTaskRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same parameters, the operation doesn't make the change again and returns the result of the first request. If you use the same token with different parameters, the operation returns a ConflictException. If you use an AWS SDK and don't provide a token, the SDK generates one.
+        public let clientToken: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String? = StartBusinessPlanSubmissionTaskRequest.idempotencyToken(), planIdentifier: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.planIdentifier = planIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[A-Za-z0-9-_]+$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case planIdentifier = "PlanIdentifier"
+        }
+    }
+
+    public struct StartBusinessPlanSubmissionTaskResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the business plan. Tasks don't have ARNs.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the task finished, in ISO 8601 format (UTC). The response doesn't include this field while the task is IN_PROGRESS.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The reason that the task failed. The response includes this field only when Status is FAILED. If the reason is REWORK_NEEDED, AWS asked for changes: update the plan and submit it again. If the reason is INTERNAL_PROCESSING_ERROR, AWS Partner Central couldn't process the submission: submit the plan again.
+        public let errorDetailList: [BusinessPlanErrorDetail]?
+        /// The ID of the business plan that the task submitted. The task's own ID is TaskId.
+        public let id: String
+        /// The date and time when the plan was submitted, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var startedAt: Date
+        /// The status of the submission task, which is separate from the plan's status. A submission task has one of the following statuses:    IN_PROGRESS - AWS is reviewing the plan.    SUCCEEDED - AWS approved the plan, and the plan is ACTIVE.    FAILED - AWS asked for changes, or AWS Partner Central couldn't process the submission. The plan is back in DRAFT status.    CANCELED - CancelBusinessPlanSubmissionTask or CancelBusinessPlan canceled the submission.
+        public let status: BusinessPlanSubmissionTaskStatus
+        /// The ID of the submission task.
+        public let taskId: String
+
+        @inlinable
+        public init(arn: String, catalog: String, endedAt: Date? = nil, errorDetailList: [BusinessPlanErrorDetail]? = nil, id: String, startedAt: Date, status: BusinessPlanSubmissionTaskStatus, taskId: String) {
+            self.arn = arn
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.errorDetailList = errorDetailList
+            self.id = id
+            self.startedAt = startedAt
+            self.status = status
+            self.taskId = taskId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case errorDetailList = "ErrorDetailList"
+            case id = "Id"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case taskId = "TaskId"
         }
     }
 
@@ -3397,6 +6103,292 @@ extension PartnerCentralAccount {
 
     public struct UntagResourceResponse: AWSDecodableShape {
         public init() {}
+    }
+
+    public struct UpdateBusinessPlanItemRequest: AWSEncodableShape {
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The IDs of the goals and key performance indicators (KPIs) in the same plan that the item contributes to. Applies only to initiatives and activities. You can list up to 10 goals and 10 KPIs. When you update an item, the list that you provide replaces the current list, and an empty list removes all contribution links. If you send two updates to the same item at the same time, the update that AWS Partner Central processes last takes effect.
+        public let contributesToItemIds: [String]?
+        /// The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage. To get the schema, call GetBusinessPlanItemSchema. Required when you create an item.
+        public let detail: AWSDocument?
+        /// The date and time when the item is due, in ISO 8601 format (UTC). Applies only to initiatives and activities. After you set a due date, you can change it but not remove it.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var dueAt: Date?
+        /// Keywords for the item, up to 20. When you update an item, the list that you provide replaces the current list, and an empty list removes all keywords.
+        public let keywords: [String]?
+        /// The location of the item. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it. The item's location must be the same as, or within, the location of the plan and of the item's parent initiative. For example, in a plan whose location is NORTH_AMERICA, an item can use NORTH_AMERICA, CANADA_SUB_REGION, or CA, but not GLOBAL or EUROPE_NORTH. If you don't provide a location when you create an item, the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        /// The name that you give the item. Required when you create or update an item of any type. When you update an item, the name that you provide replaces the current name.
+        public let name: String
+        /// The person in your organization who owns the item. If you don't provide an owner when you create an item, the item has no owner. When you update an item, the owner doesn't change if you don't provide one.
+        public let owner: String?
+        /// The ID of the initiative that contains the activity. The initiative must be in the same plan. Required for activities and not allowed for other item types.
+        public let parentItemId: String?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let planIdentifier: String
+        /// The ID of the item to update.
+        public let planItemId: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD. If an activity's stage is MARKET, its Detail must follow the MARKETING_ACTIVITY entry of the plan's item schema.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. If you don't provide a status when you create an item, the status is NOT_STARTED. You can use the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.
+        public let status: BusinessPlanItemStatus?
+        /// The type of the item. You can create items of type GOAL, KPI, INITIATIVE, and ACTIVITY. PARTNERSHIP_GOAL and STRATEGIC_GOAL items come from business plans that AWS migrated to AWS Partner Central. You can't create items of these types. Required when you create an item. When you update an item, the value must match the item's current type.
+        public let type: BusinessPlanItemType?
+
+        @inlinable
+        public init(catalog: String, contributesToItemIds: [String]? = nil, detail: AWSDocument? = nil, dueAt: Date? = nil, keywords: [String]? = nil, location: BusinessPlanLocation? = nil, name: String, owner: String? = nil, parentItemId: String? = nil, planIdentifier: String, planItemId: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus? = nil, type: BusinessPlanItemType? = nil) {
+            self.catalog = catalog
+            self.contributesToItemIds = contributesToItemIds
+            self.detail = detail
+            self.dueAt = dueAt
+            self.keywords = keywords
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planIdentifier = planIdentifier
+            self.planItemId = planItemId
+            self.stage = stage
+            self.status = status
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.contributesToItemIds?.forEach {
+                try validate($0, name: "contributesToItemIds[]", parent: name, max: 64)
+                try validate($0, name: "contributesToItemIds[]", parent: name, min: 1)
+                try validate($0, name: "contributesToItemIds[]", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            }
+            try self.validate(self.contributesToItemIds, name: "contributesToItemIds", parent: name, max: 20)
+            try self.keywords?.forEach {
+                try validate($0, name: "keywords[]", parent: name, max: 64)
+                try validate($0, name: "keywords[]", parent: name, min: 1)
+                try validate($0, name: "keywords[]", parent: name, pattern: "^[^\\p{C}]+$")
+            }
+            try self.validate(self.keywords, name: "keywords", parent: name, max: 20)
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[^\\p{C}]+$")
+            try self.validate(self.owner, name: "owner", parent: name, max: 255)
+            try self.validate(self.owner, name: "owner", parent: name, min: 1)
+            try self.validate(self.owner, name: "owner", parent: name, pattern: "^[^\\p{C}]+$")
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, max: 64)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, min: 1)
+            try self.validate(self.parentItemId, name: "parentItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, max: 200)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, min: 1)
+            try self.validate(self.planIdentifier, name: "planIdentifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.planItemId, name: "planItemId", parent: name, max: 64)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, min: 1)
+            try self.validate(self.planItemId, name: "planItemId", parent: name, pattern: "^bpitem-[A-Za-z0-9]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case contributesToItemIds = "ContributesToItemIds"
+            case detail = "Detail"
+            case dueAt = "DueAt"
+            case keywords = "Keywords"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planIdentifier = "PlanIdentifier"
+            case planItemId = "PlanItemId"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+        }
+    }
+
+    public struct UpdateBusinessPlanItemResponse: AWSDecodableShape {
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// Indicates whether a goal or key performance indicator (KPI) met its target: COMPLETED or DID_NOT_MEET. AWS Partner Central sets this value from the item's results, and you can't change it. The response doesn't include this field for other item types, or until the outcome is known.
+        public let completionStatus: CompletionStatus?
+        /// For an initiative or activity, the IDs of the goals and key performance indicators (KPIs) that it contributes to. The response doesn't include this field for other item types, or if the item has no contribution links. To get the types and names of these items, call ListBusinessPlanItems with ContributionByItemId set to this item's ID.
+        public let contributesToItemIds: [String]?
+        /// The date and time when the item was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The content of the item, as a JSON document that follows the plan's item schema. Its structure depends on the item's Type and, for an activity, its Stage.
+        public let detail: AWSDocument
+        /// The date and time when the initiative or activity is due, in ISO 8601 format (UTC). The response doesn't include this field for other item types, or if no due date is set.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var dueAt: Date?
+        /// The keywords of the item.
+        public let keywords: [String]?
+        /// The location of the item. If the response doesn't include this field, the item has the plan's location.
+        public let location: BusinessPlanLocation?
+        public let name: String?
+        /// The person in your organization who owns the item. The response doesn't include this field if the item has no owner.
+        public let owner: String?
+        /// For an activity, the ID of the initiative that contains it. The response doesn't include this field for other item types.
+        public let parentItemId: String?
+        /// The Amazon Resource Name (ARN) of the business plan that contains the item. Items don't have ARNs.
+        public let planArn: String
+        /// The ID of the business plan that contains the item.
+        public let planId: String
+        /// The ID of the item.
+        public let planItemId: String
+        /// The stage that the item belongs to: BUILD, MARKET, SELL, or ONBOARD.
+        public let stage: BusinessPlanItemStage?
+        /// The progress status of the item. An item has one of the following statuses:    NOT_STARTED - Work on the item hasn't started.    ON_TRACK - The item is on track.    AT_RISK - The item is at risk.    DROPPED - You stopped working on the item. You can change the status again later.    COMPLETED - The item is complete.    MISSED - The item didn't meet its target. Applies only to GOAL, KPI, PARTNERSHIP_GOAL, and STRATEGIC_GOAL items.    NOT_COMPLETE - The item wasn't completed. Applies only to INITIATIVE and ACTIVITY items.   You set Status. For goals and key performance indicators (KPIs), AWS Partner Central also reports whether the item met its target in CompletionStatus.
+        public let status: BusinessPlanItemStatus
+        /// The type of the item. An item has one of the following types:    GOAL - A revenue objective for the plan year, with a target.    KPI - A key performance indicator (KPI) that measures one of the predefined business plan metrics.    INITIATIVE - A program that you run during the plan year.    ACTIVITY - A task in an initiative.    PARTNERSHIP_GOAL - A partnership goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.    STRATEGIC_GOAL - A strategic goal from a business plan that AWS migrated to AWS Partner Central. You can't create items of this type.
+        public let type: BusinessPlanItemType
+        /// The date and time when the item was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(catalog: String, completionStatus: CompletionStatus? = nil, contributesToItemIds: [String]? = nil, createdAt: Date, detail: AWSDocument, dueAt: Date? = nil, keywords: [String]? = nil, location: BusinessPlanLocation? = nil, name: String? = nil, owner: String? = nil, parentItemId: String? = nil, planArn: String, planId: String, planItemId: String, stage: BusinessPlanItemStage? = nil, status: BusinessPlanItemStatus, type: BusinessPlanItemType, updatedAt: Date) {
+            self.catalog = catalog
+            self.completionStatus = completionStatus
+            self.contributesToItemIds = contributesToItemIds
+            self.createdAt = createdAt
+            self.detail = detail
+            self.dueAt = dueAt
+            self.keywords = keywords
+            self.location = location
+            self.name = name
+            self.owner = owner
+            self.parentItemId = parentItemId
+            self.planArn = planArn
+            self.planId = planId
+            self.planItemId = planItemId
+            self.stage = stage
+            self.status = status
+            self.type = type
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case completionStatus = "CompletionStatus"
+            case contributesToItemIds = "ContributesToItemIds"
+            case createdAt = "CreatedAt"
+            case detail = "Detail"
+            case dueAt = "DueAt"
+            case keywords = "Keywords"
+            case location = "Location"
+            case name = "Name"
+            case owner = "Owner"
+            case parentItemId = "ParentItemId"
+            case planArn = "PlanArn"
+            case planId = "PlanId"
+            case planItemId = "PlanItemId"
+            case stage = "Stage"
+            case status = "Status"
+            case type = "Type"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct UpdateBusinessPlanRequest: AWSEncodableShape {
+        /// The new narrative of the business plan, as Markdown text. It replaces the current narrative.
+        public let analysisDocument: String?
+        /// The catalog of the business plan. Use one of the following values:    AWS - For production.    Sandbox - For testing.
+        public let catalog: String
+        /// The new end date of the business plan. It must be in the same UTC calendar year as the current end date.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var endedAt: Date?
+        /// The business plan. Specify one of the following:   The plan ID, for example bp-a1b2c3d4e5f6g.   The plan's Amazon Resource Name (ARN). Its catalog must match Catalog.
+        public let identifier: String
+        /// The new location of the business plan. It must be the same as, or contain, the location of every item in the plan. For example, if an item's location is CANADA_SUB_REGION, the plan's location must be CANADA_SUB_REGION, NORTH_AMERICA, or GLOBAL.
+        public let location: BusinessPlanLocation?
+        /// The new name of the business plan. It must be unique among your business plans in the catalog.
+        public let name: String?
+
+        @inlinable
+        public init(analysisDocument: String? = nil, catalog: String, endedAt: Date? = nil, identifier: String, location: BusinessPlanLocation? = nil, name: String? = nil) {
+            self.analysisDocument = analysisDocument
+            self.catalog = catalog
+            self.endedAt = endedAt
+            self.identifier = identifier
+            self.location = location
+            self.name = name
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.analysisDocument, name: "analysisDocument", parent: name, max: 51200)
+            try self.validate(self.analysisDocument, name: "analysisDocument", parent: name, pattern: "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F\\uFFFE\\uFFFF]*$")
+            try self.validate(self.catalog, name: "catalog", parent: name, max: 64)
+            try self.validate(self.catalog, name: "catalog", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z0-9-]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, max: 200)
+            try self.validate(self.identifier, name: "identifier", parent: name, min: 1)
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(bp-[A-Za-z0-9]{13}|arn:[a-z-]+:partnercentral:[a-z0-9-]+:[0-9]{12}:catalog/[A-Za-z-_]+/business-plan/bp-[A-Za-z0-9]{13})$")
+            try self.validate(self.name, name: "name", parent: name, max: 255)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\u0020-\\u007E\\u00A0-\\uD7FF\\uE000-\\uFFFD]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case catalog = "Catalog"
+            case endedAt = "EndedAt"
+            case identifier = "Identifier"
+            case location = "Location"
+            case name = "Name"
+        }
+    }
+
+    public struct UpdateBusinessPlanResponse: AWSDecodableShape {
+        /// The narrative of the business plan, as Markdown text.
+        public let analysisDocument: String
+        /// The Amazon Resource Name (ARN) of the business plan.
+        public let arn: String
+        /// The catalog of the business plan: AWS for production or Sandbox for testing.
+        public let catalog: String
+        /// The date and time when the business plan was created, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The end date of the business plan. Its UTC calendar year is the plan year.
+        @CustomCoding<ISO8601DateCoder>
+        public var endedAt: Date
+        /// The ID of the business plan.
+        public let id: String
+        /// The location that the business plan covers. Locations have four levels: GLOBAL, a geographic region such as NORTH_AMERICA, a sub-region such as CANADA_SUB_REGION, and a country, as an ISO 3166-1 alpha-2 code such as CA. Each level contains the levels below it.
+        public let location: BusinessPlanLocation
+        /// The name of the business plan.
+        public let name: String
+        /// The status of the business plan. A plan has one of the following statuses:    DRAFT - A new plan, or a plan that AWS asked you to change.    IN_REVIEW - You submitted the plan, and AWS is reviewing it.    ACTIVE - AWS approved the plan.    CANCELED - You or AWS canceled the plan. This status is final.    COMPLETED - The plan's end date passed while the plan was ACTIVE. This status is final.
+        public let status: BusinessPlanStatus
+        /// The date and time when the business plan was last updated, in ISO 8601 format (UTC).
+        @CustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date
+
+        @inlinable
+        public init(analysisDocument: String, arn: String, catalog: String, createdAt: Date, endedAt: Date, id: String, location: BusinessPlanLocation, name: String, status: BusinessPlanStatus, updatedAt: Date) {
+            self.analysisDocument = analysisDocument
+            self.arn = arn
+            self.catalog = catalog
+            self.createdAt = createdAt
+            self.endedAt = endedAt
+            self.id = id
+            self.location = location
+            self.name = name
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case analysisDocument = "AnalysisDocument"
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdAt = "CreatedAt"
+            case endedAt = "EndedAt"
+            case id = "Id"
+            case location = "Location"
+            case name = "Name"
+            case status = "Status"
+            case updatedAt = "UpdatedAt"
+        }
     }
 
     public struct UpdateConnectionPreferencesRequest: AWSEncodableShape {

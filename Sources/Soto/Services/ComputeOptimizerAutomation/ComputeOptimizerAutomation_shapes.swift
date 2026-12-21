@@ -25,6 +25,12 @@ import Foundation
 extension ComputeOptimizerAutomation {
     // MARK: Enums
 
+    public enum AutoEnrollMemberAccounts: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case all = "All"
+        case none = "None"
+        public var description: String { return self.rawValue }
+    }
+
     public enum AutomationEventFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case accountId = "AccountId"
         case eventStatus = "EventStatus"
@@ -98,9 +104,34 @@ extension ComputeOptimizerAutomation {
         public var description: String { return self.rawValue }
     }
 
+    public enum OrganizationEnrollmentConfigurationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "Active"
+        case inactive = "Inactive"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OrganizationEnrollmentConfigurationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case organizationRuleMode = "OrganizationRuleMode"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OrganizationRuleMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case anyAllowed = "AnyAllowed"
         case noneAllowed = "NoneAllowed"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OrganizationRuleModeSourceType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `default` = "Default"
+        case applied = "Applied"
+        case direct = "Direct"
+        case inherited = "Inherited"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OrganizationTargetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "Account"
+        case organizationalUnit = "OrganizationalUnit"
         public var description: String { return self.rawValue }
     }
 
@@ -173,6 +204,39 @@ extension ComputeOptimizerAutomation {
         public var description: String { return self.rawValue }
     }
 
+    public enum OrganizationTarget: AWSEncodableShape, Sendable {
+        /// The ID of the member account to target. You can't specify the management account.
+        case accountId(String)
+        /// The ID of the organizational unit (OU) or organization root to target.
+        case organizationalUnitId(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .accountId(let value):
+                try container.encode(value, forKey: .accountId)
+            case .organizationalUnitId(let value):
+                try container.encode(value, forKey: .organizationalUnitId)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .accountId(let value):
+                try self.validate(value, name: "accountId", parent: name, pattern: "^[0-9]{12}$")
+            case .organizationalUnitId(let value):
+                try self.validate(value, name: "organizationalUnitId", parent: name, max: 68)
+                try self.validate(value, name: "organizationalUnitId", parent: name, min: 1)
+                try self.validate(value, name: "organizationalUnitId", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case organizationalUnitId = "organizationalUnitId"
+        }
+    }
+
     // MARK: Shapes
 
     public struct AccountInfo: AWSDecodableShape {
@@ -182,16 +246,19 @@ extension ComputeOptimizerAutomation {
         public let lastUpdatedTimestamp: Date
         /// Specifies whether the management account can create Automation rules that implement optimization actions for this account.
         public let organizationRuleMode: OrganizationRuleMode
+        /// Information about the source of the account's effective organization rule mode.
+        public let organizationRuleModeSource: OrganizationRuleModeSource?
         ///  The enrollment status of the account: Active, Inactive, Pending, or Failed.
         public let status: EnrollmentStatus
         /// The reason for the current Automation enrollment status.
         public let statusReason: String?
 
         @inlinable
-        public init(accountId: String, lastUpdatedTimestamp: Date, organizationRuleMode: OrganizationRuleMode, status: EnrollmentStatus, statusReason: String? = nil) {
+        public init(accountId: String, lastUpdatedTimestamp: Date, organizationRuleMode: OrganizationRuleMode, organizationRuleModeSource: OrganizationRuleModeSource? = nil, status: EnrollmentStatus, statusReason: String? = nil) {
             self.accountId = accountId
             self.lastUpdatedTimestamp = lastUpdatedTimestamp
             self.organizationRuleMode = organizationRuleMode
+            self.organizationRuleModeSource = organizationRuleModeSource
             self.status = status
             self.statusReason = statusReason
         }
@@ -200,6 +267,7 @@ extension ComputeOptimizerAutomation {
             case accountId = "accountId"
             case lastUpdatedTimestamp = "lastUpdatedTimestamp"
             case organizationRuleMode = "organizationRuleMode"
+            case organizationRuleModeSource = "organizationRuleModeSource"
             case status = "status"
             case statusReason = "statusReason"
         }
@@ -208,7 +276,7 @@ extension ComputeOptimizerAutomation {
     public struct AssociateAccountsRequest: AWSEncodableShape {
         ///  The IDs of the member accounts to associate. You can specify up to 50 account IDs.
         public let accountIds: [String]
-        ///  A unique identifier to ensure idempotency of the request. Valid for 24 hours after creation.
+        ///  A unique identifier to ensure idempotency of the request. Valid for 30 minutes after creation.
         public let clientToken: String?
 
         @inlinable
@@ -321,7 +389,7 @@ extension ComputeOptimizerAutomation {
     public struct AutomationEventFilter: AWSEncodableShape {
         ///  The name of the filter to apply.
         public let name: AutomationEventFilterName
-        ///  The values to use for the specified filter.
+        ///  The values to use for the specified filter. For the ResourceType, EventType, and EventStatus filters, the value that you specify must exactly match the corresponding field of the automation event, including case. For example, specify Complete, not complete. Wildcards aren't supported. An asterisk (*) or a question mark (?) in a value matches only that literal character.   Valid values for the EventStatus filter are Ready, InProgress, Complete, Failed, Cancelled, RollbackReady, RollbackInProgress, RollbackComplete, and RollbackFailed.
         public let values: [String]
 
         @inlinable
@@ -625,7 +693,7 @@ extension ComputeOptimizerAutomation {
         public let resourceArn: [StringCriteriaCondition]?
         /// Filter criteria for resource tags, allowing filtering by tag key and value combinations.
         public let resourceTag: [ResourceTagsCriteriaCondition]?
-        /// Filter criteria indicating whether the recommended action requires a resource restart.
+        /// Filter criteria indicating whether the recommended action requires a resource restart. Valid values are true and false. Values are case-sensitive unless you use an IgnoreCase comparison operator. For example, StringEquals with the value False matches no recommended actions.
         public let restartNeeded: [StringCriteriaCondition]?
 
         @inlinable
@@ -701,6 +769,39 @@ extension ComputeOptimizerAutomation {
         public init() {}
     }
 
+    public struct DeleteOrganizationEnrollmentConfigurationRequest: AWSEncodableShape {
+        ///  A unique identifier to ensure idempotency of the request.
+        public let clientToken: String?
+        ///  The organization enrollment configuration types to delete from the target.
+        public let configurationTypes: [OrganizationEnrollmentConfigurationType]
+        ///  The account, organizational unit (OU), or organization root whose organization enrollment configuration you want to delete.
+        public let target: OrganizationTarget
+
+        @inlinable
+        public init(clientToken: String? = DeleteOrganizationEnrollmentConfigurationRequest.idempotencyToken(), configurationTypes: [OrganizationEnrollmentConfigurationType], target: OrganizationTarget) {
+            self.clientToken = clientToken
+            self.configurationTypes = configurationTypes
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9_-]{1,64}$")
+            try self.validate(self.configurationTypes, name: "configurationTypes", parent: name, max: 1)
+            try self.validate(self.configurationTypes, name: "configurationTypes", parent: name, min: 1)
+            try self.target.validate(name: "\(name).target")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case configurationTypes = "configurationTypes"
+            case target = "target"
+        }
+    }
+
+    public struct DeleteOrganizationEnrollmentConfigurationResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DisassociateAccountsRequest: AWSEncodableShape {
         ///  The IDs of the member accounts to disassociate.
         public let accountIds: [String]
@@ -745,7 +846,7 @@ extension ComputeOptimizerAutomation {
     }
 
     public struct DoubleCriteriaCondition: AWSEncodableShape & AWSDecodableShape {
-        /// The comparison operator used to evaluate the attribute against the specified values.
+        /// The comparison operator used to evaluate the attribute against the specified values. Only operators that begin with Numeric are valid. Any other operator returns an InvalidParameterValueException.
         public let comparison: ComparisonOperator?
         /// The list of double values to compare against using the specified comparison operator.
         public let values: [Double]?
@@ -1037,6 +1138,8 @@ extension ComputeOptimizerAutomation {
     public struct GetEnrollmentConfigurationResponse: AWSDecodableShape {
         ///  The timestamp of the last update to the enrollment configuration.
         public let lastUpdatedTimestamp: Date?
+        ///  Specifies whether an organization enrollment configuration on your account, or inherited from a parent OU or the organization root, enables Automation for your member account. Associations made using AssociateAccounts don't affect this status. This field is returned for organization member accounts, including delegated administrators. It's omitted for management accounts and accounts that aren't in an organization.
+        public let organizationEnrollmentConfigurationStatus: OrganizationEnrollmentConfigurationStatus?
         /// Specifies whether the management account can create Automation rules that implement optimization actions for this account.
         public let organizationRuleMode: OrganizationRuleMode?
         ///  The current enrollment status.
@@ -1045,8 +1148,9 @@ extension ComputeOptimizerAutomation {
         public let statusReason: String?
 
         @inlinable
-        public init(lastUpdatedTimestamp: Date? = nil, organizationRuleMode: OrganizationRuleMode? = nil, status: EnrollmentStatus, statusReason: String? = nil) {
+        public init(lastUpdatedTimestamp: Date? = nil, organizationEnrollmentConfigurationStatus: OrganizationEnrollmentConfigurationStatus? = nil, organizationRuleMode: OrganizationRuleMode? = nil, status: EnrollmentStatus, statusReason: String? = nil) {
             self.lastUpdatedTimestamp = lastUpdatedTimestamp
+            self.organizationEnrollmentConfigurationStatus = organizationEnrollmentConfigurationStatus
             self.organizationRuleMode = organizationRuleMode
             self.status = status
             self.statusReason = statusReason
@@ -1054,6 +1158,7 @@ extension ComputeOptimizerAutomation {
 
         private enum CodingKeys: String, CodingKey {
             case lastUpdatedTimestamp = "lastUpdatedTimestamp"
+            case organizationEnrollmentConfigurationStatus = "organizationEnrollmentConfigurationStatus"
             case organizationRuleMode = "organizationRuleMode"
             case status = "status"
             case statusReason = "statusReason"
@@ -1061,7 +1166,7 @@ extension ComputeOptimizerAutomation {
     }
 
     public struct IntegerCriteriaCondition: AWSEncodableShape & AWSDecodableShape {
-        /// The comparison operator used to evaluate the attribute against the specified values.
+        /// The comparison operator used to evaluate the attribute against the specified values. Only operators that begin with Numeric are valid. Any other operator returns an InvalidParameterValueException.
         public let comparison: ComparisonOperator?
         /// The list of integer values to compare against using the specified comparison operator.
         public let values: [Int]?
@@ -1121,7 +1226,7 @@ extension ComputeOptimizerAutomation {
     public struct ListAutomationEventStepsRequest: AWSEncodableShape {
         ///  The ID of the automation event.
         public let eventId: String
-        /// The maximum number of automation event steps to return in a single response. Valid range is 1-1000.
+        /// The maximum number of automation event steps to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
@@ -1168,19 +1273,22 @@ extension ComputeOptimizerAutomation {
         public let endDateExclusive: String?
         ///  The filters to apply to the list of automation event summaries.
         public let filters: [AutomationEventFilter]?
-        /// The maximum number of automation event summaries to return in a single response. Valid range is 1-1000.
+        /// The maximum number of automation event summaries to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
+        ///  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes event summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
+        public let organizationalUnitIds: [String]?
         /// The start date for filtering automation event summaries, inclusive. Events created on or after this date will be included.
         public let startDateInclusive: String?
 
         @inlinable
-        public init(endDateExclusive: String? = nil, filters: [AutomationEventFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, startDateInclusive: String? = nil) {
+        public init(endDateExclusive: String? = nil, filters: [AutomationEventFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, organizationalUnitIds: [String]? = nil, startDateInclusive: String? = nil) {
             self.endDateExclusive = endDateExclusive
             self.filters = filters
             self.maxResults = maxResults
             self.nextToken = nextToken
+            self.organizationalUnitIds = organizationalUnitIds
             self.startDateInclusive = startDateInclusive
         }
 
@@ -1189,6 +1297,13 @@ extension ComputeOptimizerAutomation {
                 try $0.validate(name: "\(name).filters[]")
             }
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 50)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1196,6 +1311,7 @@ extension ComputeOptimizerAutomation {
             case filters = "filters"
             case maxResults = "maxResults"
             case nextToken = "nextToken"
+            case organizationalUnitIds = "organizationalUnitIds"
             case startDateInclusive = "startDateInclusive"
         }
     }
@@ -1223,19 +1339,22 @@ extension ComputeOptimizerAutomation {
         public let endTimeExclusive: Date?
         ///  The filters to apply to the list of automation events.
         public let filters: [AutomationEventFilter]?
-        ///  The maximum number of results to return in a single call.
+        ///  The maximum number of automation events to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         ///  The token for the next page of results.
         public let nextToken: String?
+        ///  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes events for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
+        public let organizationalUnitIds: [String]?
         ///  The start of the time range to query for events.
         public let startTimeInclusive: Date?
 
         @inlinable
-        public init(endTimeExclusive: Date? = nil, filters: [AutomationEventFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, startTimeInclusive: Date? = nil) {
+        public init(endTimeExclusive: Date? = nil, filters: [AutomationEventFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, organizationalUnitIds: [String]? = nil, startTimeInclusive: Date? = nil) {
             self.endTimeExclusive = endTimeExclusive
             self.filters = filters
             self.maxResults = maxResults
             self.nextToken = nextToken
+            self.organizationalUnitIds = organizationalUnitIds
             self.startTimeInclusive = startTimeInclusive
         }
 
@@ -1244,6 +1363,13 @@ extension ComputeOptimizerAutomation {
                 try $0.validate(name: "\(name).filters[]")
             }
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 50)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1251,6 +1377,7 @@ extension ComputeOptimizerAutomation {
             case filters = "filters"
             case maxResults = "maxResults"
             case nextToken = "nextToken"
+            case organizationalUnitIds = "organizationalUnitIds"
             case startTimeInclusive = "startTimeInclusive"
         }
     }
@@ -1276,11 +1403,11 @@ extension ComputeOptimizerAutomation {
     public struct ListAutomationRulePreviewRequest: AWSEncodableShape {
         /// A set of conditions that specify which recommended action qualify for implementation. When a rule is active and a recommended action matches these criteria, Compute Optimizer implements the action at the scheduled run time.
         public let criteria: Criteria?
-        /// The maximum number of automation rule preview results to return in a single response. Valid range is 1-1000.
+        /// The maximum number of automation rule preview results to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
-        ///  The organizational scope for the rule preview.
+        ///  The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
         public let organizationScope: OrganizationScope?
         ///  The types of recommended actions to include in the preview.
         public let recommendedActionTypes: [RecommendedActionType]
@@ -1333,11 +1460,11 @@ extension ComputeOptimizerAutomation {
 
     public struct ListAutomationRulePreviewSummariesRequest: AWSEncodableShape {
         public let criteria: Criteria?
-        /// The maximum number of automation rule preview summaries to return in a single response. Valid range is 1-1000.
+        /// The maximum number of automation rule preview summaries to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
-        /// The organizational scope for the rule preview.
+        /// The organizational scope for the rule preview. This parameter is required when ruleType is OrganizationRule. Don't specify it when ruleType is AccountRule.
         public let organizationScope: OrganizationScope?
         /// The types of recommended actions to include in the preview.
         public let recommendedActionTypes: [RecommendedActionType]
@@ -1391,7 +1518,7 @@ extension ComputeOptimizerAutomation {
     public struct ListAutomationRulesRequest: AWSEncodableShape {
         ///  The filters to apply to the list of automation rules.
         public let filters: [Filter]?
-        /// The maximum number of automation rules to return in a single response. Valid range is 1-1000.
+        /// The maximum number of automation rules to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
@@ -1435,19 +1562,117 @@ extension ComputeOptimizerAutomation {
         }
     }
 
+    public struct ListOrganizationEnrollmentConfigurationsRequest: AWSEncodableShape {
+        ///  The maximum number of organization enrollment configurations to return in a single response. If you don't specify a value, the default is 1,000.
+        public let maxResults: Int?
+        ///  The token to use to retrieve the next page of results.
+        public let nextToken: String?
+        ///  The target type to use to filter the results. If you specify OrganizationalUnit, the results also include configurations stored on the organization root. If you don't specify a target type, the operation returns configurations for every target type.
+        public let targetType: OrganizationTargetType?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, targetType: OrganizationTargetType? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.targetType = targetType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case targetType = "targetType"
+        }
+    }
+
+    public struct ListOrganizationEnrollmentConfigurationsResponse: AWSDecodableShape {
+        ///  The token to use to retrieve the next page of results.
+        public let nextToken: String?
+        ///  The organization enrollment configurations stored on each target in this page of results.
+        public let organizationEnrollmentConfigurations: [OrganizationEnrollmentConfiguration]
+
+        @inlinable
+        public init(nextToken: String? = nil, organizationEnrollmentConfigurations: [OrganizationEnrollmentConfiguration]) {
+            self.nextToken = nextToken
+            self.organizationEnrollmentConfigurations = organizationEnrollmentConfigurations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case organizationEnrollmentConfigurations = "organizationEnrollmentConfigurations"
+        }
+    }
+
+    public struct ListOrganizationalUnitsRequest: AWSEncodableShape {
+        ///  The maximum number of organizational units to return in a single response. If you don't specify a value, the default is 1,000.
+        public let maxResults: Int?
+        ///  The token to use to retrieve the next page of results.
+        public let nextToken: String?
+        ///  The organizational unit (OU) or organization root IDs to return. If you don't specify this parameter, the operation returns the organization root and every OU.
+        public let organizationalUnitIds: [String]?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, organizationalUnitIds: [String]? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.organizationalUnitIds = organizationalUnitIds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 50)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case organizationalUnitIds = "organizationalUnitIds"
+        }
+    }
+
+    public struct ListOrganizationalUnitsResponse: AWSDecodableShape {
+        ///  The token to use to retrieve the next page of results.
+        public let nextToken: String?
+        ///  The organizational units and organization root returned in this page of results, including the organization rule mode that applies to each.
+        public let organizationalUnits: [OrganizationalUnitInfo]
+
+        @inlinable
+        public init(nextToken: String? = nil, organizationalUnits: [OrganizationalUnitInfo]) {
+            self.nextToken = nextToken
+            self.organizationalUnits = organizationalUnits
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case organizationalUnits = "organizationalUnits"
+        }
+    }
+
     public struct ListRecommendedActionSummariesRequest: AWSEncodableShape {
         /// A list of filters to apply when retrieving recommended action summaries. Filters can be based on resource type, action type, account ID, and other criteria.
         public let filters: [RecommendedActionFilter]?
-        /// The maximum number of recommended action summaries to return in a single response. Valid range is 1-1000.
+        /// The maximum number of recommended action summaries to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
+        ///  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended action summaries for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
+        public let organizationalUnitIds: [String]?
 
         @inlinable
-        public init(filters: [RecommendedActionFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(filters: [RecommendedActionFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, organizationalUnitIds: [String]? = nil) {
             self.filters = filters
             self.maxResults = maxResults
             self.nextToken = nextToken
+            self.organizationalUnitIds = organizationalUnitIds
         }
 
         public func validate(name: String) throws {
@@ -1455,12 +1680,20 @@ extension ComputeOptimizerAutomation {
                 try $0.validate(name: "\(name).filters[]")
             }
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 50)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case filters = "filters"
             case maxResults = "maxResults"
             case nextToken = "nextToken"
+            case organizationalUnitIds = "organizationalUnitIds"
         }
     }
 
@@ -1485,16 +1718,19 @@ extension ComputeOptimizerAutomation {
     public struct ListRecommendedActionsRequest: AWSEncodableShape {
         ///  The filters to apply to the list of recommended actions.
         public let filters: [RecommendedActionFilter]?
-        /// The maximum number of recommended actions to return in a single response. Valid range is 1-1000.
+        /// The maximum number of recommended actions to return in a single response. If you don't specify a value, the default is 100.
         public let maxResults: Int?
         /// A token used for pagination to retrieve the next set of results when the response is truncated.
         public let nextToken: String?
+        ///  The organizational unit (OU) or organization root IDs to use to filter the results. The response includes recommended actions for accounts in the specified OUs and their child OUs. Only the management account or a delegated administrator can specify this parameter.
+        public let organizationalUnitIds: [String]?
 
         @inlinable
-        public init(filters: [RecommendedActionFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(filters: [RecommendedActionFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil, organizationalUnitIds: [String]? = nil) {
             self.filters = filters
             self.maxResults = maxResults
             self.nextToken = nextToken
+            self.organizationalUnitIds = organizationalUnitIds
         }
 
         public func validate(name: String) throws {
@@ -1502,12 +1738,20 @@ extension ComputeOptimizerAutomation {
                 try $0.validate(name: "\(name).filters[]")
             }
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=]+$")
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 50)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case filters = "filters"
             case maxResults = "maxResults"
             case nextToken = "nextToken"
+            case organizationalUnitIds = "organizationalUnitIds"
         }
     }
 
@@ -1562,14 +1806,23 @@ extension ComputeOptimizerAutomation {
     }
 
     public struct OrganizationConfiguration: AWSEncodableShape & AWSDecodableShape {
-        /// List of specific Amazon Web Services account IDs where the organization rule should be applied.
+        /// The specific Amazon Web Services account IDs where the organization rule should be applied. You can specify up to 50 account IDs.
         public let accountIds: [String]?
+        /// The Amazon Web Services account IDs to exclude from the organization rule scope. You can specify up to 50 account IDs. An excluded account remains excluded even if it is in an included OU.
+        public let excludedAccountIds: [String]?
+        /// The organizational unit (OU) or organization root IDs to exclude from the organization rule scope. The rule doesn't apply to accounts in the specified OUs or their child OUs. You can specify up to 150 IDs.
+        public let excludedOrganizationalUnitIds: [String]?
+        /// The organizational unit (OU) or organization root IDs to include in the organization rule scope. The rule applies to accounts in the specified OUs and their child OUs. You can specify up to 150 IDs.
+        public let organizationalUnitIds: [String]?
         /// Specifies when organization rules should be applied relative to account rules.
         public let ruleApplyOrder: RuleApplyOrder?
 
         @inlinable
-        public init(accountIds: [String]? = nil, ruleApplyOrder: RuleApplyOrder? = nil) {
+        public init(accountIds: [String]? = nil, excludedAccountIds: [String]? = nil, excludedOrganizationalUnitIds: [String]? = nil, organizationalUnitIds: [String]? = nil, ruleApplyOrder: RuleApplyOrder? = nil) {
             self.accountIds = accountIds
+            self.excludedAccountIds = excludedAccountIds
+            self.excludedOrganizationalUnitIds = excludedOrganizationalUnitIds
+            self.organizationalUnitIds = organizationalUnitIds
             self.ruleApplyOrder = ruleApplyOrder
         }
 
@@ -1579,21 +1832,92 @@ extension ComputeOptimizerAutomation {
             }
             try self.validate(self.accountIds, name: "accountIds", parent: name, max: 50)
             try self.validate(self.accountIds, name: "accountIds", parent: name, min: 1)
+            try self.excludedAccountIds?.forEach {
+                try validate($0, name: "excludedAccountIds[]", parent: name, pattern: "^[0-9]{12}$")
+            }
+            try self.validate(self.excludedAccountIds, name: "excludedAccountIds", parent: name, max: 50)
+            try self.validate(self.excludedAccountIds, name: "excludedAccountIds", parent: name, min: 1)
+            try self.excludedOrganizationalUnitIds?.forEach {
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.excludedOrganizationalUnitIds, name: "excludedOrganizationalUnitIds", parent: name, max: 150)
+            try self.validate(self.excludedOrganizationalUnitIds, name: "excludedOrganizationalUnitIds", parent: name, min: 1)
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 150)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountIds = "accountIds"
+            case excludedAccountIds = "excludedAccountIds"
+            case excludedOrganizationalUnitIds = "excludedOrganizationalUnitIds"
+            case organizationalUnitIds = "organizationalUnitIds"
             case ruleApplyOrder = "ruleApplyOrder"
+        }
+    }
+
+    public struct OrganizationEnrollmentConfiguration: AWSDecodableShape {
+        /// The organization rule mode set on the target by the organization enrollment configuration.
+        public let organizationRuleMode: OrganizationRuleMode?
+        /// The ID of the account, organizational unit (OU), or organization root on which the configuration is stored.
+        public let targetId: String
+        /// The type of target on which the configuration is stored.
+        public let targetType: OrganizationTargetType
+
+        @inlinable
+        public init(organizationRuleMode: OrganizationRuleMode? = nil, targetId: String, targetType: OrganizationTargetType) {
+            self.organizationRuleMode = organizationRuleMode
+            self.targetId = targetId
+            self.targetType = targetType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case organizationRuleMode = "organizationRuleMode"
+            case targetId = "targetId"
+            case targetType = "targetType"
+        }
+    }
+
+    public struct OrganizationRuleModeSource: AWSDecodableShape {
+        /// The ID of the account, organizational unit (OU), or organization root that has the organization enrollment configuration. This field is omitted when sourceType is Direct or Default.
+        public let sourceTargetId: String?
+        /// How the effective organization rule mode is supplied.    Applied - An organization enrollment configuration is on this organizational unit or account.    Inherited - The organization enrollment configuration is on the parent organizational unit or root.    Direct - The organization rule mode is set on the account itself, with no organization enrollment configuration applied.    Default - No organization enrollment configuration applies, so the organization rule mode is None allowed.
+        public let sourceType: OrganizationRuleModeSourceType
+
+        @inlinable
+        public init(sourceTargetId: String? = nil, sourceType: OrganizationRuleModeSourceType) {
+            self.sourceTargetId = sourceTargetId
+            self.sourceType = sourceType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceTargetId = "sourceTargetId"
+            case sourceType = "sourceType"
         }
     }
 
     public struct OrganizationScope: AWSEncodableShape {
         /// List of Amazon Web Services account IDs to include in the organization scope.
         public let accountIds: [String]?
+        /// The Amazon Web Services account IDs to exclude from the preview scope.
+        public let excludedAccountIds: [String]?
+        /// The organizational unit (OU) or organization root IDs to exclude from the preview scope. The preview doesn't include accounts in the specified OUs or their child OUs.
+        public let excludedOrganizationalUnitIds: [String]?
+        /// The organizational unit (OU) or organization root IDs to include in the preview scope. The preview includes accounts in the specified OUs and their child OUs.
+        public let organizationalUnitIds: [String]?
 
         @inlinable
-        public init(accountIds: [String]? = nil) {
+        public init(accountIds: [String]? = nil, excludedAccountIds: [String]? = nil, excludedOrganizationalUnitIds: [String]? = nil, organizationalUnitIds: [String]? = nil) {
             self.accountIds = accountIds
+            self.excludedAccountIds = excludedAccountIds
+            self.excludedOrganizationalUnitIds = excludedOrganizationalUnitIds
+            self.organizationalUnitIds = organizationalUnitIds
         }
 
         public func validate(name: String) throws {
@@ -1602,10 +1926,58 @@ extension ComputeOptimizerAutomation {
             }
             try self.validate(self.accountIds, name: "accountIds", parent: name, max: 50)
             try self.validate(self.accountIds, name: "accountIds", parent: name, min: 1)
+            try self.excludedAccountIds?.forEach {
+                try validate($0, name: "excludedAccountIds[]", parent: name, pattern: "^[0-9]{12}$")
+            }
+            try self.validate(self.excludedAccountIds, name: "excludedAccountIds", parent: name, max: 50)
+            try self.validate(self.excludedAccountIds, name: "excludedAccountIds", parent: name, min: 1)
+            try self.excludedOrganizationalUnitIds?.forEach {
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "excludedOrganizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.excludedOrganizationalUnitIds, name: "excludedOrganizationalUnitIds", parent: name, max: 150)
+            try self.validate(self.excludedOrganizationalUnitIds, name: "excludedOrganizationalUnitIds", parent: name, min: 1)
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, max: 68)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, min: 1)
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^(r-[0-9a-z]{4,32}|ou-[0-9a-z]{4,32}-[a-z0-9]{8,32})$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 150)
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, min: 1)
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountIds = "accountIds"
+            case excludedAccountIds = "excludedAccountIds"
+            case excludedOrganizationalUnitIds = "excludedOrganizationalUnitIds"
+            case organizationalUnitIds = "organizationalUnitIds"
+        }
+    }
+
+    public struct OrganizationalUnitInfo: AWSDecodableShape {
+        /// Whether an applicable organization enrollment configuration enables Automation for eligible member accounts beneath the organizational unit (OU) or organization root.    All - An organization enrollment configuration applies and enables Automation for affected member accounts, including accounts that join later. This value applies to configurations with either AnyAllowed or NoneAllowed.    None - No organization enrollment configuration applies, so Automation isn't enabled by an organization enrollment configuration.
+        public let autoEnrollMemberAccounts: AutoEnrollMemberAccounts
+        /// The ID of the organizational unit (OU) or organization root.
+        public let organizationalUnitId: String
+        /// The effective organization rule mode for the organizational unit or organization root.
+        public let organizationRuleMode: OrganizationRuleMode
+        /// Information about the source of the effective organization rule mode.
+        public let organizationRuleModeSource: OrganizationRuleModeSource
+
+        @inlinable
+        public init(autoEnrollMemberAccounts: AutoEnrollMemberAccounts, organizationalUnitId: String, organizationRuleMode: OrganizationRuleMode, organizationRuleModeSource: OrganizationRuleModeSource) {
+            self.autoEnrollMemberAccounts = autoEnrollMemberAccounts
+            self.organizationalUnitId = organizationalUnitId
+            self.organizationRuleMode = organizationRuleMode
+            self.organizationRuleModeSource = organizationRuleModeSource
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoEnrollMemberAccounts = "autoEnrollMemberAccounts"
+            case organizationalUnitId = "organizationalUnitId"
+            case organizationRuleMode = "organizationRuleMode"
+            case organizationRuleModeSource = "organizationRuleModeSource"
         }
     }
 
@@ -1693,6 +2065,37 @@ extension ComputeOptimizerAutomation {
         }
     }
 
+    public struct PutOrganizationEnrollmentConfigurationRequest: AWSEncodableShape {
+        ///  A unique identifier to ensure idempotency of the request.
+        public let clientToken: String?
+        ///  The organization rule mode to set on the target. An organization enrollment configuration with either AnyAllowed or NoneAllowed enables Automation for affected member accounts. AnyAllowed permits organization rules to apply to those accounts, while NoneAllowed doesn't.
+        public let organizationRuleMode: OrganizationRuleMode?
+        ///  The account, organizational unit (OU), or organization root on which to create or update the organization enrollment configuration. You can't specify the management account.
+        public let target: OrganizationTarget
+
+        @inlinable
+        public init(clientToken: String? = PutOrganizationEnrollmentConfigurationRequest.idempotencyToken(), organizationRuleMode: OrganizationRuleMode? = nil, target: OrganizationTarget) {
+            self.clientToken = clientToken
+            self.organizationRuleMode = organizationRuleMode
+            self.target = target
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9_-]{1,64}$")
+            try self.target.validate(name: "\(name).target")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case organizationRuleMode = "organizationRuleMode"
+            case target = "target"
+        }
+    }
+
+    public struct PutOrganizationEnrollmentConfigurationResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct RecommendedAction: AWSDecodableShape {
         /// The Amazon Web Services account ID that owns the resource.
         public let accountId: String?
@@ -1763,7 +2166,7 @@ extension ComputeOptimizerAutomation {
     public struct RecommendedActionFilter: AWSEncodableShape {
         /// The name of the filter field to apply.
         public let name: RecommendedActionFilterName
-        /// List of filter values to match against the specified filter name. Used to narrow down recommended actions based on specific criteria.
+        /// The list of values to filter by for the specified filter name. Wildcards aren't supported. An asterisk (*) or a question mark (?) in a value matches only that literal character. How a value is matched depends on the filter name:  ResourceType, RecommendedActionType, ResourceId, and AccountId  The value that you specify must exactly match the corresponding field of the recommended action, including case. For example, specify EbsVolume, not ebsvolume.  CurrentResourceDetailsEbsVolumeType  Matches when the value appears anywhere in the current resource details of the recommended action, which include the volume type, size, IOPS, and throughput. Matching is case sensitive, and a partial value also matches. For example, gp matches both gp2 and gp3 volumes, and 100 matches any volume whose size, IOPS, or throughput contains 100. To filter by volume type, specify the complete volume type, such as gp3 or io2.  ResourceTagsKey and ResourceTagsValue  Matches when the value appears anywhere in the tags of the resource. Both filter names search every tag key and tag value. Matching is case sensitive, and a partial value also matches. For example, a ResourceTagsKey value of test matches a resource that has a tag value of test.  LookBackPeriodInDays  Matches when the lookback period of the recommended action equals the value. Specify a number of days, such as 14.  RestartNeeded  Matches recommended actions based on whether implementing them requires a resource restart. Specify true or false.
         public let values: [String]
 
         @inlinable
@@ -1822,7 +2225,7 @@ extension ComputeOptimizerAutomation {
     }
 
     public struct ResourceTagsCriteriaCondition: AWSEncodableShape & AWSDecodableShape {
-        /// The comparison operator used to evaluate the attribute against the specified values.
+        /// The comparison operator used to evaluate the attribute against the specified values. Only operators that begin with String are valid. Any other operator returns an InvalidParameterValueException.
         public let comparison: ComparisonOperator?
         /// The tag key to use for comparison when filtering resources.
         public let key: String?
@@ -1980,7 +2383,7 @@ extension ComputeOptimizerAutomation {
     }
 
     public struct StringCriteriaCondition: AWSEncodableShape & AWSDecodableShape {
-        /// The comparison operator used to evaluate the attribute against the specified values.
+        /// The comparison operator used to evaluate the attribute against the specified values. Only operators that begin with String are valid. Any other operator returns an InvalidParameterValueException.
         public let comparison: ComparisonOperator?
         /// List of string values to compare against when applying the criteria condition.
         public let values: [String]?
@@ -2290,7 +2693,7 @@ extension ComputeOptimizerAutomation {
     public struct UpdateEnrollmentConfigurationRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. Must be 1-64 characters long and contain only alphanumeric characters, underscores, and hyphens.
         public let clientToken: String?
-        /// The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options cannot be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, your account must be disassociated from your organization’s management account before you can disable Automation. Contact your administrator to make this change.
+        /// The desired enrollment status.    Active - Enables the Automation feature for your account.   Inactive - Disables the Automation feature for your account and stops all of your automation rules. If you opt in again later, all rules will be inactive, and you must enable the rules you want to run. You must wait at least 24 hours after opting out to opt in again.    The Pending and Failed options can't be used to update the enrollment status of an account. They are returned in the response of a request to update the enrollment status of an account. If you are a member account, you can't disable Automation while an organization enrollment configuration applies. If no organization enrollment configuration applies, you also can't disable Automation while your organization rule mode is AnyAllowed. Ask your administrator to delete the organization enrollment configuration or disassociate your account, as applicable.
         public let status: EnrollmentStatus
 
         @inlinable
@@ -2352,6 +2755,7 @@ extension ComputeOptimizerAutomation {
 public struct ComputeOptimizerAutomationErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
+        case conflictException = "ConflictException"
         case forbiddenException = "ForbiddenException"
         case idempotencyTokenInUseException = "IdempotencyTokenInUseException"
         case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
@@ -2385,6 +2789,8 @@ public struct ComputeOptimizerAutomationErrorType: AWSErrorType {
 
     ///  You do not have sufficient permissions to perform this action.
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
+    ///  The request conflicts with a concurrent change to the same resource. Retry the request.
+    public static var conflictException: Self { .init(.conflictException) }
     ///  You are not authorized to perform this action.
     public static var forbiddenException: Self { .init(.forbiddenException) }
     ///  The specified client token is already in use.
@@ -2395,7 +2801,7 @@ public struct ComputeOptimizerAutomationErrorType: AWSErrorType {
     public static var internalServerException: Self { .init(.internalServerException) }
     ///  One or more parameter values are not valid.
     public static var invalidParameterValueException: Self { .init(.invalidParameterValueException) }
-    ///  The operation can only be performed by a management account.
+    ///  The operation can only be performed by an organization's management account or a delegated administrator.
     public static var notManagementAccountException: Self { .init(.notManagementAccountException) }
     ///  The account must be opted in to Compute Optimizer Automation before performing this action.
     public static var optInRequiredException: Self { .init(.optInRequiredException) }

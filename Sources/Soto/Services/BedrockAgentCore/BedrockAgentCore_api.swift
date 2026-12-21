@@ -79,6 +79,50 @@ public struct BedrockAgentCore: AWSService {
 
     // MARK: API Calls
 
+    /// Authorizes a payment intent with its payment connector. For the FUTURE capture strategy, the funds are held and the payment intent moves to AUTHORIZED. For the INSTANT capture strategy, the funds are captured and the payment intent moves to CAPTURED. For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.
+    @Sendable
+    @inlinable
+    public func authorizePaymentIntent(_ input: AuthorizePaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AuthorizePaymentIntentResponse {
+        try await self.client.execute(
+            operation: "AuthorizePaymentIntent", 
+            path: "/payments/authorizePaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Authorizes a payment intent with its payment connector. For the FUTURE capture strategy, the funds are held and the payment intent moves to AUTHORIZED. For the INSTANT capture strategy, the funds are captured and the payment intent moves to CAPTURED. For Stripe, this operation verifies the authorization that the buyer confirmed in the browser. For PayPal and Amazon Pay, this operation creates the authorization with the payment provider.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - partnerCallbackResult: The result that the payment provider returns after the buyer completes the provider's checkout. The content depends on the payment provider:   Amazon Pay - Required. The Amazon Pay checkout session ID.   PayPal - Not required.   Stripe - Not required. The buyer confirms the payment in the browser.
+    ///   - paymentIntentId: The ID of the payment intent to authorize. The payment intent must be in the INITIATED status.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func authorizePaymentIntent(
+        agentName: String? = nil,
+        clientToken: String? = AuthorizePaymentIntentRequest.idempotencyToken(),
+        partnerCallbackResult: String? = nil,
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AuthorizePaymentIntentResponse {
+        let input = AuthorizePaymentIntentRequest(
+            agentName: agentName, 
+            clientToken: clientToken, 
+            partnerCallbackResult: partnerCallbackResult, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.authorizePaymentIntent(input, logger: logger)
+    }
+
     /// Creates multiple memory records in a single batch operation for the specified memory with custom content.
     @Sendable
     @inlinable
@@ -97,18 +141,21 @@ public struct BedrockAgentCore: AWSService {
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier to ensure idempotent processing of the batch request.
     ///   - memoryId: The unique ID of the memory resource where records will be created.
+    ///   - recordExpirySpecification: The record expiry (long-term memory time-to-live) applied to every record created by this request. Set recordExpiryDurationDays to the number of days after which the records expire. Only the expiry provided here is applied; the records' strategy association has no effect on their expiry. If you do not provide this value, the records do not expire. The REMOVE action does not apply when creating records.
     ///   - records: A list of memory record creation inputs to be processed in the batch operation.
     ///   - logger: Logger use during operation
     @inlinable
     public func batchCreateMemoryRecords(
         clientToken: String? = BatchCreateMemoryRecordsInput.idempotencyToken(),
         memoryId: String,
+        recordExpirySpecification: RecordExpirySpecification? = nil,
         records: [MemoryRecordCreateInput],
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> BatchCreateMemoryRecordsOutput {
         let input = BatchCreateMemoryRecordsInput(
             clientToken: clientToken, 
             memoryId: memoryId, 
+            recordExpirySpecification: recordExpirySpecification, 
             records: records
         )
         return try await self.batchCreateMemoryRecords(input, logger: logger)
@@ -163,19 +210,107 @@ public struct BedrockAgentCore: AWSService {
     ///
     /// Parameters:
     ///   - memoryId: The unique ID of the memory resource where records will be updated.
+    ///   - recordExpirySpecification: The record expiry (long-term memory time-to-live) applied to every record updated by this request. Set recordExpiryDurationDays to configure or overwrite the number of days after which the records expire, or set action to REMOVE to clear a previously configured expiry so that the records no longer expire. When you do not provide this value, the service determines each record's expiry from its current state:   If the record already has an expiry configured, the service resets and reapplies the expiry based on the last applied recordExpiryDurationDays.   If the record does not have an expiry configured, no expiry is applied and the record remains non-expiring. This is the outcome regardless of whether the record's strategy configures an expiry.   Providing an explicit recordExpiryDurationDays always takes precedence: it overwrites an existing expiry, or sets one on a record that previously had none.
     ///   - records: A list of memory record update inputs to be processed in the batch operation.
     ///   - logger: Logger use during operation
     @inlinable
     public func batchUpdateMemoryRecords(
         memoryId: String,
+        recordExpirySpecification: RecordExpirySpecification? = nil,
         records: [MemoryRecordUpdateInput],
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> BatchUpdateMemoryRecordsOutput {
         let input = BatchUpdateMemoryRecordsInput(
             memoryId: memoryId, 
+            recordExpirySpecification: recordExpirySpecification, 
             records: records
         )
         return try await self.batchUpdateMemoryRecords(input, logger: logger)
+    }
+
+    /// Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the CREATED, INITIATED, or AUTHORIZED status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to CANCELLED. Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the SETUP capture strategy, cancellation is supported for Stripe only.
+    @Sendable
+    @inlinable
+    public func cancelPaymentIntent(_ input: CancelPaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelPaymentIntentResponse {
+        try await self.client.execute(
+            operation: "CancelPaymentIntent", 
+            path: "/payments/cancelPaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a payment intent that hasn't been captured. You can cancel a payment intent in the CREATED, INITIATED, or AUTHORIZED status. A payment intent that the payment provider has authorized has its authorization released (voided). The payment intent moves to CANCELLED. Supported for Stripe, PayPal, and Amazon Pay payment connectors. For the SETUP capture strategy, cancellation is supported for Stripe only.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - paymentIntentId: The ID of the payment intent to cancel.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelPaymentIntent(
+        agentName: String? = nil,
+        clientToken: String? = CancelPaymentIntentRequest.idempotencyToken(),
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CancelPaymentIntentResponse {
+        let input = CancelPaymentIntentRequest(
+            agentName: agentName, 
+            clientToken: clientToken, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.cancelPaymentIntent(input, logger: logger)
+    }
+
+    /// Captures funds for a payment intent. For the FUTURE capture strategy, this operation captures funds that were held at authorization. For the SETUP capture strategy, it charges the saved payment method off-session. You don't call this operation for the INSTANT capture strategy, which captures the funds at authorization. The payment intent moves to CAPTURED when the full amount is captured, or to PARTIALLY_CAPTURED when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization. If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status PENDING, the capture is returned with the status CAPTURE_PENDING. A pending capture isn't counted in the payment intent's capturedAmount, and the payment intent status doesn't change. Don't retry with a new clientToken, because the capture already exists with the payment provider. Later CapturePaymentIntent calls refresh pending captures, and GetPaymentIntent lists them.
+    @Sendable
+    @inlinable
+    public func capturePaymentIntent(_ input: CapturePaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CapturePaymentIntentResponse {
+        try await self.client.execute(
+            operation: "CapturePaymentIntent", 
+            path: "/payments/capturePaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Captures funds for a payment intent. For the FUTURE capture strategy, this operation captures funds that were held at authorization. For the SETUP capture strategy, it charges the saved payment method off-session. You don't call this operation for the INSTANT capture strategy, which captures the funds at authorization. The payment intent moves to CAPTURED when the full amount is captured, or to PARTIALLY_CAPTURED when part of it is. Supported for Stripe, PayPal, and Amazon Pay payment connectors. Amazon Pay supports one capture per authorization. If the payment provider accepts the capture but hasn't settled it yet, for example a PayPal capture with the status PENDING, the capture is returned with the status CAPTURE_PENDING. A pending capture isn't counted in the payment intent's capturedAmount, and the payment intent status doesn't change. Don't retry with a new clientToken, because the capture already exists with the payment provider. Later CapturePaymentIntent calls refresh pending captures, and GetPaymentIntent lists them.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - captureAmount: The amount to capture. If you omit it, the service captures the remaining authorized amount, or, for the SETUP capture strategy, charges the rest of the total amount.
+    ///   - clientToken: A unique, case-sensitive identifier for this capture. The Amazon Web Services SDKs and the Amazon Web Services CLI generate one automatically. Because you can capture a payment intent more than once, the token is what distinguishes a retry from a new capture. To retry a capture, use the same clientToken: the original result is returned, and the payment provider doesn't charge the buyer again. A new clientToken always requests a new capture.
+    ///   - paymentIntentId: The ID of the payment intent to capture. The payment intent must be in the AUTHORIZED or PARTIALLY_CAPTURED status, or, for the SETUP capture strategy, in the SAVED status.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func capturePaymentIntent(
+        agentName: String? = nil,
+        captureAmount: PaymentIntentAmount? = nil,
+        clientToken: String? = CapturePaymentIntentRequest.idempotencyToken(),
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CapturePaymentIntentResponse {
+        let input = CapturePaymentIntentRequest(
+            agentName: agentName, 
+            captureAmount: captureAmount, 
+            clientToken: clientToken, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.capturePaymentIntent(input, logger: logger)
     }
 
     /// Confirms the user authentication session for obtaining OAuth2.0 tokens for a resource.
@@ -264,6 +399,50 @@ public struct BedrockAgentCore: AWSService {
             variants: variants
         )
         return try await self.createABTest(input, logger: logger)
+    }
+
+    /// Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in expiresAt.
+    @Sendable
+    @inlinable
+    public func createBuyerApprovalUrl(_ input: CreateBuyerApprovalUrlRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateBuyerApprovalUrlResponse {
+        try await self.client.execute(
+            operation: "CreateBuyerApprovalUrl", 
+            path: "/payments/createBuyerApprovalUrl", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a URL that the buyer opens to approve the current version of a payment intent. The URL is opaque, and it must first be opened before the time in expiresAt.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. A retry with the same token returns the original URL.
+    ///   - parentOrigin: The exact origin of the web page that is permitted to embed the buyer approval widget.
+    ///   - paymentIntentId: The ID of the payment intent whose current version the buyer approves.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createBuyerApprovalUrl(
+        agentName: String? = nil,
+        clientToken: String? = CreateBuyerApprovalUrlRequest.idempotencyToken(),
+        parentOrigin: String,
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateBuyerApprovalUrlResponse {
+        let input = CreateBuyerApprovalUrlRequest(
+            agentName: agentName, 
+            clientToken: clientToken, 
+            parentOrigin: parentOrigin, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.createBuyerApprovalUrl(input, logger: logger)
     }
 
     /// Creates an event in an AgentCore Memory resource. Events represent interactions or activities that occur within a session and are associated with specific actors. To use this operation, you must have the bedrock-agentcore:CreateEvent permission. This operation is subject to request rate limiting.
@@ -367,6 +546,53 @@ public struct BedrockAgentCore: AWSService {
             userId: userId
         )
         return try await self.createPaymentInstrument(input, logger: logger)
+    }
+
+    /// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. CreatePaymentIntent creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment. Before the payment can proceed, the buyer approves the payment intent through the URL that CreateBuyerApprovalUrl returns.
+    @Sendable
+    @inlinable
+    public func createPaymentIntent(_ input: CreatePaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePaymentIntentResponse {
+        try await self.client.execute(
+            operation: "CreatePaymentIntent", 
+            path: "/payments/createPaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Amazon Bedrock AgentCore Payments (AgentCore Payments) lets you create and manage payment intents, which represent a buyer's intention to pay a merchant. CreatePaymentIntent creates a payment intent that records the checkout details, such as the line items, the total amount, and the return URL, and the payment connector that processes the payment. Before the payment can proceed, the buyer approves the payment intent through the URL that CreateBuyerApprovalUrl returns.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - captureStrategy: When the funds are captured. Valid values:    INSTANT - Captures the funds when the payment intent is authorized.    FUTURE - Holds the funds when the payment intent is authorized, so that you can capture them later with CapturePaymentIntent.    SETUP - Saves a payment method without charging it. The service starts a Stripe-hosted Checkout Session in setup mode. Later CapturePaymentIntent calls charge the saved payment method off-session, one or more times, until the charges reach the total amount. Use it with the UPTO amount mode. Supported for Stripe payment connectors only.
+    ///   - checkoutDetails: The checkout details for this payment intent, including the line items and the total amount.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - paymentConnectorId: The ID of the payment connector that processes this payment intent.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createPaymentIntent(
+        agentName: String? = nil,
+        captureStrategy: CaptureStrategy,
+        checkoutDetails: PaymentIntentCheckoutDetails,
+        clientToken: String? = CreatePaymentIntentRequest.idempotencyToken(),
+        paymentConnectorId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreatePaymentIntentResponse {
+        let input = CreatePaymentIntentRequest(
+            agentName: agentName, 
+            captureStrategy: captureStrategy, 
+            checkoutDetails: checkoutDetails, 
+            clientToken: clientToken, 
+            paymentConnectorId: paymentConnectorId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.createPaymentIntent(input, logger: logger)
     }
 
     /// Create a new payment session.
@@ -501,6 +727,38 @@ public struct BedrockAgentCore: AWSService {
             sessionId: sessionId
         )
         return try await self.deleteCapacityProviderSession(input, logger: logger)
+    }
+
+    /// Deletes the record of a dataset generation. The examples the generation added stay in the dataset's draft. To remove them, find them with the generationIds filter of ListDatasetExamples, then call DeleteDatasetExamples.
+    @Sendable
+    @inlinable
+    public func deleteDatasetGeneration(_ input: DeleteDatasetGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDatasetGenerationResponse {
+        try await self.client.execute(
+            operation: "DeleteDatasetGeneration", 
+            path: "/datasets/{datasetId}/generations/{generationId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the record of a dataset generation. The examples the generation added stay in the dataset's draft. To remove them, find them with the generationIds filter of ListDatasetExamples, then call DeleteDatasetExamples.
+    ///
+    /// Parameters:
+    ///   - datasetId: The unique identifier of the dataset.
+    ///   - generationId: The unique identifier of the dataset generation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDatasetGeneration(
+        datasetId: String,
+        generationId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDatasetGenerationResponse {
+        let input = DeleteDatasetGenerationRequest(
+            datasetId: datasetId, 
+            generationId: generationId
+        )
+        return try await self.deleteDatasetGeneration(input, logger: logger)
     }
 
     /// Deletes an event from an AgentCore Memory resource. When you delete an event, it is permanently removed. To use this operation, you must have the bedrock-agentcore:DeleteEvent permission.
@@ -780,6 +1038,38 @@ public struct BedrockAgentCore: AWSService {
         return try await self.getAgentCard(input, logger: logger)
     }
 
+    /// Amazon Bedrock AgentCore Agent Insights identifies patterns detected across your agent sessions. Use Agent Insights to identify recurring issues and prioritize fixes. Retrieves detailed information about an Amazon Bedrock AgentCore Agent Insight, including its archive status, affected sessions, and, when applicable, the batch evaluation that produced it.
+    @Sendable
+    @inlinable
+    public func getAgentInsight(_ input: GetAgentInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentInsightResponse {
+        try await self.client.execute(
+            operation: "GetAgentInsight", 
+            path: "/agentinsights/{agentInsightId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Amazon Bedrock AgentCore Agent Insights identifies patterns detected across your agent sessions. Use Agent Insights to identify recurring issues and prioritize fixes. Retrieves detailed information about an Amazon Bedrock AgentCore Agent Insight, including its archive status, affected sessions, and, when applicable, the batch evaluation that produced it.
+    ///
+    /// Parameters:
+    ///   - agentInsightId: The unique identifier of the Agent Insight to retrieve.
+    ///   - applicationName: The application that the Agent Insight belongs to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentInsight(
+        agentInsightId: String,
+        applicationName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentInsightResponse {
+        let input = GetAgentInsightRequest(
+            agentInsightId: agentInsightId, 
+            applicationName: applicationName
+        )
+        return try await self.getAgentInsight(input, logger: logger)
+    }
+
     /// Retrieves detailed information about a batch evaluation, including its status, configuration, results, and any error details.
     @Sendable
     @inlinable
@@ -871,6 +1161,38 @@ public struct BedrockAgentCore: AWSService {
             sessionId: sessionId
         )
         return try await self.getCodeInterpreterSession(input, logger: logger)
+    }
+
+    /// Gets a dataset generation, including its status, the request it was started with, its progress counts, its redaction summary and its errors. Call this operation to track a generation that you started with StartDatasetGeneration.
+    @Sendable
+    @inlinable
+    public func getDatasetGeneration(_ input: GetDatasetGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDatasetGenerationResponse {
+        try await self.client.execute(
+            operation: "GetDatasetGeneration", 
+            path: "/datasets/{datasetId}/generations/{generationId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets a dataset generation, including its status, the request it was started with, its progress counts, its redaction summary and its errors. Call this operation to track a generation that you started with StartDatasetGeneration.
+    ///
+    /// Parameters:
+    ///   - datasetId: The unique identifier of the dataset.
+    ///   - generationId: The unique identifier of the dataset generation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDatasetGeneration(
+        datasetId: String,
+        generationId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDatasetGenerationResponse {
+        let input = GetDatasetGenerationRequest(
+            datasetId: datasetId, 
+            generationId: generationId
+        )
+        return try await self.getDatasetGeneration(input, logger: logger)
     }
 
     /// Retrieves information about a specific event in an AgentCore Memory resource. To use this operation, you must have the bedrock-agentcore:GetEvent permission.
@@ -1032,6 +1354,44 @@ public struct BedrockAgentCore: AWSService {
             userId: userId
         )
         return try await self.getPaymentInstrumentBalance(input, logger: logger)
+    }
+
+    /// Gets a payment intent, including its checkout details, status, and captures.
+    @Sendable
+    @inlinable
+    public func getPaymentIntent(_ input: GetPaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPaymentIntentResponse {
+        try await self.client.execute(
+            operation: "GetPaymentIntent", 
+            path: "/payments/getPaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets a payment intent, including its checkout details, status, and captures.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - paymentIntentId: The ID of the payment intent to get.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPaymentIntent(
+        agentName: String? = nil,
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPaymentIntentResponse {
+        let input = GetPaymentIntentRequest(
+            agentName: agentName, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.getPaymentIntent(input, logger: logger)
     }
 
     /// Get a payment session.
@@ -1370,6 +1730,47 @@ public struct BedrockAgentCore: AWSService {
         return try await self.ingestData(input, logger: logger)
     }
 
+    /// Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.
+    @Sendable
+    @inlinable
+    public func initiatePaymentIntent(_ input: InitiatePaymentIntentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> InitiatePaymentIntentResponse {
+        try await self.client.execute(
+            operation: "InitiatePaymentIntent", 
+            path: "/payments/initiatePaymentIntent", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Initiates a payment intent with its payment connector after the buyer approves it. This operation creates a payment session with the payment provider, and it succeeds only after buyer approval is confirmed for the current version of the payment intent. The payment connector is the one that you specified when you created the payment intent.
+    ///
+    /// Parameters:
+    ///   - agentName: The agent name associated with this request, used for observability.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - paymentIntentId: The ID of the payment intent to initiate.
+    ///   - paymentManagerArn: The ARN of the payment manager that owns this payment intent.
+    ///   - userId: The user ID associated with this payment intent.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func initiatePaymentIntent(
+        agentName: String? = nil,
+        clientToken: String? = InitiatePaymentIntentRequest.idempotencyToken(),
+        paymentIntentId: String,
+        paymentManagerArn: String,
+        userId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> InitiatePaymentIntentResponse {
+        let input = InitiatePaymentIntentRequest(
+            agentName: agentName, 
+            clientToken: clientToken, 
+            paymentIntentId: paymentIntentId, 
+            paymentManagerArn: paymentManagerArn, 
+            userId: userId
+        )
+        return try await self.initiatePaymentIntent(input, logger: logger)
+    }
+
     /// Sends a request to an agent or tool hosted in an Amazon Bedrock AgentCore Runtime and receives responses in real-time.  To invoke an agent, you can specify either the AgentCore Runtime ARN or the agent ID with an account ID, and provide a payload containing your request. When you use the agent ID instead of the full ARN, you don't need to URL-encode the identifier. You can optionally specify a qualifier to target a specific endpoint of the agent. This operation supports streaming responses, allowing you to receive partial responses as they become available. We recommend using pagination to ensure that the operation returns quickly and successfully when processing large responses. For example code, see Invoke an AgentCore Runtime agent.  If you're integrating your agent with OAuth, you can't use the Amazon Web Services SDK to call InvokeAgentRuntime. Instead, make a HTTPS request to InvokeAgentRuntime. For an example, see Authenticate and authorize with Inbound Auth and Outbound Auth. To use this operation, you must have the bedrock-agentcore:InvokeAgentRuntime permission. If you are making a call to InvokeAgentRuntime on behalf of a user ID with the X-Amzn-Bedrock-AgentCore-Runtime-User-Id header, You require permissions to both actions (bedrock-agentcore:InvokeAgentRuntime and bedrock-agentcore:InvokeAgentRuntimeForUser).
     @Sendable
     @inlinable
@@ -1662,6 +2063,47 @@ public struct BedrockAgentCore: AWSService {
         return try await self.invokeHarness(input, logger: logger)
     }
 
+    /// Searches the web and returns a ranked list of results. Each result includes a text extract from the page. You can filter the results by domain and by publication date. To use this operation, you must have the bedrock-agentcore:InvokeWebSearch permission on the resource arn:${Partition}:bedrock-agentcore:${Region}:aws:tool/web-search.v1.
+    @Sendable
+    @inlinable
+    public func invokeWebSearch(_ input: InvokeWebSearchInput, logger: Logger = AWSClient.loggingDisabled) async throws -> InvokeWebSearchOutput {
+        try await self.client.execute(
+            operation: "InvokeWebSearch", 
+            path: "/web-search/{webSearchId}/invoke", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Searches the web and returns a ranked list of results. Each result includes a text extract from the page. You can filter the results by domain and by publication date. To use this operation, you must have the bedrock-agentcore:InvokeWebSearch permission on the resource arn:${Partition}:bedrock-agentcore:${Region}:aws:tool/web-search.v1.
+    ///
+    /// Parameters:
+    ///   - filters: The filters to apply to the search results.
+    ///   - maxResults: The maximum number of results to return. Defaults to 25.
+    ///   - searchQuery: The text to search for.
+    ///   - userLocation:  userLocation may allow for Web Search results to be refined for that location. This is done by supplying a country. The field is optional. The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as UK and XK, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to en_US.
+    ///   - webSearchId: The identifier of the web search tool to invoke. The Amazon Web Services-managed web search tool is web-search.v1.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func invokeWebSearch(
+        filters: WebSearchFilters? = nil,
+        maxResults: Int? = nil,
+        searchQuery: String,
+        userLocation: WebSearchUserLocation? = nil,
+        webSearchId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> InvokeWebSearchOutput {
+        let input = InvokeWebSearchInput(
+            filters: filters, 
+            maxResults: maxResults, 
+            searchQuery: searchQuery, 
+            userLocation: userLocation, 
+            webSearchId: webSearchId
+        )
+        return try await self.invokeWebSearch(input, logger: logger)
+    }
+
     /// Lists all A/B tests in the account.
     @Sendable
     @inlinable
@@ -1727,6 +2169,47 @@ public struct BedrockAgentCore: AWSService {
             nextToken: nextToken
         )
         return try await self.listActors(input, logger: logger)
+    }
+
+    /// Lists Amazon Bedrock AgentCore Agent Insight summaries in your account and Region. Use this operation to review patterns across sessions before you investigate or archive an insight. The response paginates the results. Use the nextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listAgentInsights(_ input: ListAgentInsightsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentInsightsResponse {
+        try await self.client.execute(
+            operation: "ListAgentInsights", 
+            path: "/agentinsights", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists Amazon Bedrock AgentCore Agent Insight summaries in your account and Region. Use this operation to review patterns across sessions before you investigate or archive an insight. The response paginates the results. Use the nextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - applicationName: Filters the results to Agent Insights for an application.
+    ///   - archiveStatus: Filters the results by archive status.
+    ///   - batchEvaluationId: Filters the results to Agent Insights produced by a batch evaluation.
+    ///   - maxResults: The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.
+    ///   - nextToken: A token to specify where to start paginating the results. This token is returned in a previous response.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgentInsights(
+        applicationName: String? = nil,
+        archiveStatus: AgentInsightArchiveStatus? = nil,
+        batchEvaluationId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgentInsightsResponse {
+        let input = ListAgentInsightsRequest(
+            applicationName: applicationName, 
+            archiveStatus: archiveStatus, 
+            batchEvaluationId: batchEvaluationId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAgentInsights(input, logger: logger)
     }
 
     /// Lists all batch evaluations in the account, providing summary information about each evaluation's status and configuration.
@@ -1837,6 +2320,41 @@ public struct BedrockAgentCore: AWSService {
         return try await self.listCodeInterpreterSessions(input, logger: logger)
     }
 
+    /// Lists the generations for a dataset. AgentCore keeps a generation until you delete it with DeleteDatasetGeneration or delete the dataset. To get a generation's counts and the request it was started with, call GetDatasetGeneration.
+    @Sendable
+    @inlinable
+    public func listDatasetGenerations(_ input: ListDatasetGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDatasetGenerationsResponse {
+        try await self.client.execute(
+            operation: "ListDatasetGenerations", 
+            path: "/datasets/{datasetId}/generations", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the generations for a dataset. AgentCore keeps a generation until you delete it with DeleteDatasetGeneration or delete the dataset. To get a generation's counts and the request it was started with, call GetDatasetGeneration.
+    ///
+    /// Parameters:
+    ///   - datasetId: The unique identifier of the dataset.
+    ///   - maxResults: The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
+    ///   - nextToken: If the total number of results is greater than the maxResults value provided in the request, enter the token returned in the nextToken field in the response in this field to return the next batch of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDatasetGenerations(
+        datasetId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListDatasetGenerationsResponse {
+        let input = ListDatasetGenerationsRequest(
+            datasetId: datasetId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listDatasetGenerations(input, logger: logger)
+    }
+
     /// Lists events in an AgentCore Memory resource based on specified criteria. We recommend using pagination to ensure that the operation returns quickly and successfully. To use this operation, you must have the bedrock-agentcore:ListEvents permission.
     @Sendable
     @inlinable
@@ -1942,7 +2460,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - memoryId: The identifier of the AgentCore Memory resource for which to list memory records.
     ///   - memoryStrategyId: The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.
     ///   - metadataFilters: A list of metadata filter expressions to scope the returned memory records.
-    ///   - namespace: The namespace prefix to filter memory records by. Returns all memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+    ///   - namespace: The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either namespace or namespacePath is required.
     ///   - namespacePath: Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
     ///   - nextToken: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
     ///   - logger: Logger use during operation
@@ -2149,7 +2667,7 @@ public struct BedrockAgentCore: AWSService {
     ///   - agentName: The agent name associated with this request, used for observability.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
     ///   - paymentInput: The payment input details specific to the payment type.
-    ///   - paymentInstrumentId: The ID of the payment instrument to use.
+    ///   - paymentInstrumentId: The ID of the payment instrument to use. For the CRYPTO_X402 and MPP payment types, specify the ID of a payment instrument that you created. For the AWS_BILLING_X402 payment type, specify the service-managed instrument ID aws.agentcorepayments.awsbilling.v1. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.
     ///   - paymentManagerArn: The ARN of the payment manager.
     ///   - paymentSessionId: The ID of the payment session.
     ///   - paymentType: The type of payment to process.
@@ -2198,7 +2716,7 @@ public struct BedrockAgentCore: AWSService {
     /// Parameters:
     ///   - maxResults: The maximum number of results to return in a single call. The default value is 20.
     ///   - memoryId: The identifier of the AgentCore Memory resource from which to retrieve memory records.
-    ///   - namespace: The namespace prefix to filter memory records by. Searches for memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+    ///   - namespace: The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either namespace or namespacePath is required.
     ///   - namespacePath: Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
     ///   - nextToken: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
     ///   - searchCriteria: The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.
@@ -2324,6 +2842,7 @@ public struct BedrockAgentCore: AWSService {
     /// Parameters:
     ///   - batchEvaluationName: The name of the batch evaluation. Must be unique within your account.
     ///   - clientToken: A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+    ///   - datasetExecutionConfig: The configuration for running the scenarios in a dataset against an agent before evaluating the resulting sessions. When you specify this field, the batch evaluation runs each scenario in the dataset against the agent. It then evaluates the sessions that the agent produces. You must also specify evaluators and a dataSourceConfig that uses cloudWatchLogs. Configure cloudWatchLogs with the service name and log groups that the agent uses for its traces. You can't specify insights or an onlineEvaluationConfigSource data source with this field.
     ///   - dataSourceConfig: The data source configuration that specifies where to pull agent session traces from for evaluation.
     ///   - description: The description of the batch evaluation.
     ///   - evaluationMetadata: Optional metadata for the evaluation, including session-specific ground truth data and test scenario identifiers.
@@ -2337,6 +2856,7 @@ public struct BedrockAgentCore: AWSService {
     public func startBatchEvaluation(
         batchEvaluationName: String,
         clientToken: String? = StartBatchEvaluationRequest.idempotencyToken(),
+        datasetExecutionConfig: DatasetExecutionConfig? = nil,
         dataSourceConfig: DataSourceConfig,
         description: String? = nil,
         evaluationMetadata: EvaluationMetadata? = nil,
@@ -2350,6 +2870,7 @@ public struct BedrockAgentCore: AWSService {
         let input = StartBatchEvaluationRequest(
             batchEvaluationName: batchEvaluationName, 
             clientToken: clientToken, 
+            datasetExecutionConfig: datasetExecutionConfig, 
             dataSourceConfig: dataSourceConfig, 
             description: description, 
             evaluationMetadata: evaluationMetadata, 
@@ -2475,6 +2996,50 @@ public struct BedrockAgentCore: AWSService {
             traceParent: traceParent
         )
         return try await self.startCodeInterpreterSession(input, logger: logger)
+    }
+
+    /// Starts a dataset generation, which creates examples for an existing dataset from your agent's traces. The dataset must be ACTIVE. Each generation produces one scenario type, set by scenarioType. When the generation finishes, AgentCore adds the examples to the dataset's draft. Examples that duplicate each other, or that duplicate examples already in the draft, are left out. A dataset can have only one generation in progress at a time. While it runs, requests that change the dataset's draft or publish a version are rejected with a ConflictException. AgentCore reads the traces with your credentials, so you need read access to the trace log groups, and to the dataset's KMS key if the dataset uses a customer managed key. The draft can hold at most 1,000 examples, including the examples this generation can add (maxScenarios). The operation returns immediately. To track progress, call GetDatasetGeneration.
+    @Sendable
+    @inlinable
+    public func startDatasetGeneration(_ input: StartDatasetGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDatasetGenerationResponse {
+        try await self.client.execute(
+            operation: "StartDatasetGeneration", 
+            path: "/datasets/{datasetId}/generations", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a dataset generation, which creates examples for an existing dataset from your agent's traces. The dataset must be ACTIVE. Each generation produces one scenario type, set by scenarioType. When the generation finishes, AgentCore adds the examples to the dataset's draft. Examples that duplicate each other, or that duplicate examples already in the draft, are left out. A dataset can have only one generation in progress at a time. While it runs, requests that change the dataset's draft or publish a version are rejected with a ConflictException. AgentCore reads the traces with your credentials, so you need read access to the trace log groups, and to the dataset's KMS key if the dataset uses a customer managed key. The draft can hold at most 1,000 examples, including the examples this generation can add (maxScenarios). The operation returns immediately. To track progress, call GetDatasetGeneration.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If this token matches a previous request, the service ignores the request, but does not return an error.
+    ///   - datasetId: The unique identifier of the dataset to add the generated examples to. The dataset must be ACTIVE.
+    ///   - description: A description of the dataset generation.
+    ///   - name: The name of the dataset generation. The generation ID starts with this name.
+    ///   - scenarioType: The type of scenario to generate. If you don't specify a value, the generation produces DYNAMIC scenarios.
+    ///   - source: Where the generation reads sessions from, and how it selects, samples, labels and redacts them.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startDatasetGeneration(
+        clientToken: String? = StartDatasetGenerationRequest.idempotencyToken(),
+        datasetId: String,
+        description: String? = nil,
+        name: String,
+        scenarioType: ScenarioType? = nil,
+        source: GenerationSource,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartDatasetGenerationResponse {
+        let input = StartDatasetGenerationRequest(
+            clientToken: clientToken, 
+            datasetId: datasetId, 
+            description: description, 
+            name: name, 
+            scenarioType: scenarioType, 
+            source: source
+        )
+        return try await self.startDatasetGeneration(input, logger: logger)
     }
 
     ///  Starts a memory extraction job that processes events that failed extraction previously in an AgentCore Memory resource and produces structured memory records. When earlier extraction attempts have left events unprocessed, this job will pick up and extract those as well.  To use this operation, you must have the bedrock-agentcore:StartMemoryExtractionJob permission.
@@ -2761,6 +3326,41 @@ public struct BedrockAgentCore: AWSService {
         return try await self.updateABTest(input, logger: logger)
     }
 
+    /// Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.
+    @Sendable
+    @inlinable
+    public func updateAgentInsight(_ input: UpdateAgentInsightRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentInsightResponse {
+        try await self.client.execute(
+            operation: "UpdateAgentInsight", 
+            path: "/agentinsights/{agentInsightId}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the archive status of an Amazon Bedrock AgentCore Agent Insight.
+    ///
+    /// Parameters:
+    ///   - agentInsightId: The unique identifier of the Agent Insight to update.
+    ///   - applicationName: The application that the Agent Insight belongs to.
+    ///   - archiveStatus: The archive status to apply to the Agent Insight. Valid values:    ACTIVE - Marks the insight as active.    ARCHIVED - Marks the insight as archived.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAgentInsight(
+        agentInsightId: String,
+        applicationName: String,
+        archiveStatus: AgentInsightArchiveStatus,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAgentInsightResponse {
+        let input = UpdateAgentInsightRequest(
+            agentInsightId: agentInsightId, 
+            applicationName: applicationName, 
+            archiveStatus: archiveStatus
+        )
+        return try await self.updateAgentInsight(input, logger: logger)
+    }
+
     /// Updates a browser stream. To use this operation, you must have permissions to perform the bedrock:UpdateBrowserStream action.
     @Sendable
     @inlinable
@@ -2803,7 +3403,7 @@ public struct BedrockAgentCore: AWSService {
 extension BedrockAgentCore {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: BedrockAgentCore, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2884,6 +3484,49 @@ extension BedrockAgentCore {
         return self.listActorsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listAgentInsights(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentInsightsPaginator(
+        _ input: ListAgentInsightsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgentInsightsRequest, ListAgentInsightsResponse> {
+        return .init(
+            input: input,
+            command: self.listAgentInsights,
+            inputKey: \ListAgentInsightsRequest.nextToken,
+            outputKey: \ListAgentInsightsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgentInsights(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - applicationName: Filters the results to Agent Insights for an application.
+    ///   - archiveStatus: Filters the results by archive status.
+    ///   - batchEvaluationId: Filters the results to Agent Insights produced by a batch evaluation.
+    ///   - maxResults: The maximum number of Agent Insight summaries to return in one response. If you don't specify a value, the operation returns up to 50 summaries.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentInsightsPaginator(
+        applicationName: String? = nil,
+        archiveStatus: AgentInsightArchiveStatus? = nil,
+        batchEvaluationId: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgentInsightsRequest, ListAgentInsightsResponse> {
+        let input = ListAgentInsightsRequest(
+            applicationName: applicationName, 
+            archiveStatus: archiveStatus, 
+            batchEvaluationId: batchEvaluationId, 
+            maxResults: maxResults
+        )
+        return self.listAgentInsightsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listBatchEvaluations(_:logger:)``.
     ///
     /// - Parameters:
@@ -2916,6 +3559,43 @@ extension BedrockAgentCore {
             maxResults: maxResults
         )
         return self.listBatchEvaluationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listDatasetGenerations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDatasetGenerationsPaginator(
+        _ input: ListDatasetGenerationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListDatasetGenerationsRequest, ListDatasetGenerationsResponse> {
+        return .init(
+            input: input,
+            command: self.listDatasetGenerations,
+            inputKey: \ListDatasetGenerationsRequest.nextToken,
+            outputKey: \ListDatasetGenerationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDatasetGenerations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - datasetId: The unique identifier of the dataset.
+    ///   - maxResults: The maximum number of results to return in the response. The default is 20. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDatasetGenerationsPaginator(
+        datasetId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListDatasetGenerationsRequest, ListDatasetGenerationsResponse> {
+        let input = ListDatasetGenerationsRequest(
+            datasetId: datasetId, 
+            maxResults: maxResults
+        )
+        return self.listDatasetGenerationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listEvents(_:logger:)``.
@@ -3032,7 +3712,7 @@ extension BedrockAgentCore {
     ///   - memoryId: The identifier of the AgentCore Memory resource for which to list memory records.
     ///   - memoryStrategyId: The memory strategy identifier to filter memory records by. If specified, only memory records with this strategy ID are returned.
     ///   - metadataFilters: A list of metadata filter expressions to scope the returned memory records.
-    ///   - namespace: The namespace prefix to filter memory records by. Returns all memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+    ///   - namespace: The exact namespace to filter memory records by. Returns all memory records that matches the provided namespace. Either namespace or namespacePath is required.
     ///   - namespacePath: Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
     ///   - logger: Logger used for logging
     @inlinable
@@ -3248,7 +3928,7 @@ extension BedrockAgentCore {
     /// - Parameters:
     ///   - maxResults: The maximum number of results to return in a single call. The default value is 20.
     ///   - memoryId: The identifier of the AgentCore Memory resource from which to retrieve memory records.
-    ///   - namespace: The namespace prefix to filter memory records by. Searches for memory records in namespaces that start with the provided prefix. Either namespace or namespacePath is required.
+    ///   - namespace: The exact namespace to filter memory records by. Searches for memory records that matches the provided namespace value. Either namespace or namespacePath is required.
     ///   - namespacePath: Use namespacePath for hierarchical retrievals. Return all memory records where namespace falls under the same parent hierarchy. Either namespace or namespacePath is required.
     ///   - searchCriteria: The search criteria to use for finding relevant memory records. This includes the search query, memory strategy ID, and other search parameters.
     ///   - logger: Logger used for logging
@@ -3293,10 +3973,34 @@ extension BedrockAgentCore.ListActorsInput: AWSPaginateToken {
     }
 }
 
+extension BedrockAgentCore.ListAgentInsightsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListAgentInsightsRequest {
+        return .init(
+            applicationName: self.applicationName,
+            archiveStatus: self.archiveStatus,
+            batchEvaluationId: self.batchEvaluationId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension BedrockAgentCore.ListBatchEvaluationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListBatchEvaluationsRequest {
         return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension BedrockAgentCore.ListDatasetGenerationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> BedrockAgentCore.ListDatasetGenerationsRequest {
+        return .init(
+            datasetId: self.datasetId,
             maxResults: self.maxResults,
             nextToken: token
         )

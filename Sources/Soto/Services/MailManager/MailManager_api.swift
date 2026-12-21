@@ -1501,16 +1501,19 @@ public struct MailManager: AWSService {
     /// List rule sets for this account.
     ///
     /// Parameters:
+    ///   - filter: The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is CONTAINS_ACTION_TYPE. For example, the key CONTAINS_ACTION_TYPE with the value REPLY returns only the rule sets that contain at least one Reply action.
     ///   - nextToken: If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.
     ///   - pageSize: The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.
     ///   - logger: Logger use during operation
     @inlinable
     public func listRuleSets(
+        filter: [RuleSetFilterKey: String]? = nil,
         nextToken: String? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListRuleSetsResponse {
         let input = ListRuleSetsRequest(
+            filter: filter, 
             nextToken: nextToken, 
             pageSize: pageSize
         )
@@ -2081,7 +2084,7 @@ public struct MailManager: AWSService {
 extension MailManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MailManager, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2467,14 +2470,17 @@ extension MailManager {
     /// Return PaginatorSequence for operation ``listRuleSets(_:logger:)``.
     ///
     /// - Parameters:
+    ///   - filter: The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is CONTAINS_ACTION_TYPE. For example, the key CONTAINS_ACTION_TYPE with the value REPLY returns only the rule sets that contain at least one Reply action.
     ///   - pageSize: The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.
     ///   - logger: Logger used for logging
     @inlinable
     public func listRuleSetsPaginator(
+        filter: [RuleSetFilterKey: String]? = nil,
         pageSize: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListRuleSetsRequest, ListRuleSetsResponse> {
         let input = ListRuleSetsRequest(
+            filter: filter, 
             pageSize: pageSize
         )
         return self.listRuleSetsPaginator(input, logger: logger)
@@ -2624,6 +2630,7 @@ extension MailManager.ListRuleSetsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MailManager.ListRuleSetsRequest {
         return .init(
+            filter: self.filter,
             nextToken: token,
             pageSize: self.pageSize
         )

@@ -26,19 +26,25 @@ extension NetworkManager {
     // MARK: Enums
 
     public enum AttachmentErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case creationFailed = "CREATION_FAILED"
+        case deletionFailed = "DELETION_FAILED"
         case directConnectGatewayExistingAttachments = "DIRECT_CONNECT_GATEWAY_EXISTING_ATTACHMENTS"
         case directConnectGatewayNoPrivateVif = "DIRECT_CONNECT_GATEWAY_NO_PRIVATE_VIF"
         case directConnectGatewayNotFound = "DIRECT_CONNECT_GATEWAY_NOT_FOUND"
+        case directConnectGatewayTopologyRestrictions = "DIRECT_CONNECT_GATEWAY_TOPOLOGY_RESTRICTIONS"
         case maximumNoEncapLimitExceeded = "MAXIMUM_NO_ENCAP_LIMIT_EXCEEDED"
+        case securityGroupReferencingUnsupportedAvailabilityZone = "SECURITY_GROUP_REFERENCING_UNSUPPORTED_AVAILABILITY_ZONE"
         case subnetDuplicatedInAvailabilityZone = "SUBNET_DUPLICATED_IN_AVAILABILITY_ZONE"
         case subnetNoFreeAddresses = "SUBNET_NO_FREE_ADDRESSES"
         case subnetNoIpv6Cidrs = "SUBNET_NO_IPV6_CIDRS"
         case subnetNotFound = "SUBNET_NOT_FOUND"
         case subnetUnsupportedAvailabilityZone = "SUBNET_UNSUPPORTED_AVAILABILITY_ZONE"
+        case updateFailed = "UPDATE_FAILED"
         case vpcNotFound = "VPC_NOT_FOUND"
         case vpcUnsupportedFeatures = "VPC_UNSUPPORTED_FEATURES"
         case vpnConnectionNotFound = "VPN_CONNECTION_NOT_FOUND"
         case vpnExistingAssociations = "VPN_EXISTING_ASSOCIATIONS"
+        case vpnStaticRoutesNatUnsupported = "VPN_STATIC_ROUTES_NAT_UNSUPPORTED"
         public var description: String { return self.rawValue }
     }
 
@@ -116,6 +122,8 @@ extension NetworkManager {
     }
 
     public enum ConnectPeerErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case creationFailed = "CREATION_FAILED"
+        case deletionFailed = "DELETION_FAILED"
         case edgeLocationNoFreeIps = "EDGE_LOCATION_NO_FREE_IPS"
         case edgeLocationPeerDuplicate = "EDGE_LOCATION_PEER_DUPLICATE"
         case invalidInsideCidrBlock = "INVALID_INSIDE_CIDR_BLOCK"
@@ -153,6 +161,29 @@ extension NetworkManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum ContextChangeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case added = "ADDED"
+        case removed = "REMOVED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContextStoreAssociationState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case associated = "ASSOCIATED"
+        case associating = "ASSOCIATING"
+        case disassociating = "DISASSOCIATING"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContextStoreState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case deleted = "DELETED"
+        case deleting = "DELETING"
+        case pending = "PENDING"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum CoreNetworkPolicyAlias: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case latest = "LATEST"
         case live = "LIVE"
@@ -183,6 +214,34 @@ extension NetworkManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum DryRunChangeState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case added = "ADDED"
+        case noChanges = "NO_CHANGES"
+        case removed = "REMOVED"
+        case updated = "UPDATED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DryRunState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case failed = "FAILED"
+        case pending = "PENDING"
+        case stale = "STALE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ErrorReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case networkManagerServiceAccessNotEnabled = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+        case networkManagerServiceLinkedRoleNotAssumable = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+        case networkSecurityAnalysisPolicyManagementNotDelegated = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+        case networkSecurityAnalysisPolicyTypeNotEnabled = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+        case networkSecurityAnalysisServiceAccessNotEnabled = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+        case notInOwnerOrganization = "NOT_IN_OWNER_ORGANIZATION"
+        case scopeOwnerNotNetworkManagerDelegatedAdministrator = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+        case scopeOwnerNotOrganizationMember = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+        public var description: String { return self.rawValue }
+    }
+
     public enum GlobalNetworkState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case available = "AVAILABLE"
         case deleting = "DELETING"
@@ -207,11 +266,99 @@ extension NetworkManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum MultipathResilienceMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bestEffort = "best-effort"
+        case disabled = "disabled"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NatGatewaySupportState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case disabling = "DISABLING"
+        case enabled = "ENABLED"
+        case enabling = "ENABLING"
+        case pendingAttachmentAcceptance = "PENDING_ATTACHMENT_ACCEPTANCE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NatGatewaySupportValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disable = "DISABLE"
+        case enable = "ENABLE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NatRuleState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case activated = "ACTIVATED"
+        case activating = "ACTIVATING"
+        case creating = "CREATING"
+        case deactivated = "DEACTIVATED"
+        case deactivating = "DEACTIVATING"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case modifying = "MODIFYING"
+        case pendingAttachmentAcceptance = "PENDING_ATTACHMENT_ACCEPTANCE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkScopeAccessMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accounts = "ACCOUNTS"
+        case organizations = "ORGANIZATIONS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkScopePrincipalState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case associated = "ASSOCIATED"
+        case associating = "ASSOCIATING"
+        case disassociated = "DISASSOCIATED"
+        case disassociating = "DISASSOCIATING"
+        case failed = "FAILED"
+        case inactive = "INACTIVE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkScopePrincipalStateReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case networkManagerServiceAccessNotEnabled = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+        case networkManagerServiceLinkedRoleNotAssumable = "NETWORK_MANAGER_SERVICE_LINKED_ROLE_NOT_ASSUMABLE"
+        case networkSecurityAnalysisPolicyAttachmentLimitExceeded = "NETWORK_SECURITY_ANALYSIS_POLICY_ATTACHMENT_LIMIT_EXCEEDED"
+        case networkSecurityAnalysisPolicyManagementNotDelegated = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+        case notInOwnerOrganization = "NOT_IN_OWNER_ORGANIZATION"
+        case organizationAccessLost = "ORGANIZATION_ACCESS_LOST"
+        case organizationalUnitDeleted = "ORGANIZATIONAL_UNIT_DELETED"
+        case regionNotEnabled = "REGION_NOT_ENABLED"
+        case scopeOwnerNotNetworkManagerDelegatedAdministrator = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+        case scopeOwnerNotOrganizationMember = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkScopeState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case deleted = "DELETED"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case pending = "PENDING"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum NetworkScopeStateReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case networkManagerServiceAccessNotEnabled = "NETWORK_MANAGER_SERVICE_ACCESS_NOT_ENABLED"
+        case networkSecurityAnalysisPolicyManagementNotDelegated = "NETWORK_SECURITY_ANALYSIS_POLICY_MANAGEMENT_NOT_DELEGATED"
+        case networkSecurityAnalysisPolicyTypeNotEnabled = "NETWORK_SECURITY_ANALYSIS_POLICY_TYPE_NOT_ENABLED"
+        case networkSecurityAnalysisServiceAccessNotEnabled = "NETWORK_SECURITY_ANALYSIS_SERVICE_ACCESS_NOT_ENABLED"
+        case principalsNotFullyCovered = "PRINCIPALS_NOT_FULLY_COVERED"
+        case scopeOwnerNotNetworkManagerDelegatedAdministrator = "SCOPE_OWNER_NOT_NETWORK_MANAGER_DELEGATED_ADMINISTRATOR"
+        case scopeOwnerNotOrganizationMember = "SCOPE_OWNER_NOT_ORGANIZATION_MEMBER"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PeeringErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case creationFailed = "CREATION_FAILED"
+        case deletionFailed = "DELETION_FAILED"
         case edgeLocationPeerDuplicate = "EDGE_LOCATION_PEER_DUPLICATE"
         case internalError = "INTERNAL_ERROR"
         case invalidTransitGatewayState = "INVALID_TRANSIT_GATEWAY_STATE"
         case missingRequiredPermissions = "MISSING_PERMISSIONS"
+        case transitGatewayEncryptionNotSupported = "TRANSIT_GATEWAY_ENCRYPTION_NOT_SUPPORTED"
         case transitGatewayNotFound = "TRANSIT_GATEWAY_NOT_FOUND"
         case transitGatewayPeersLimitExceeded = "TRANSIT_GATEWAY_PEERS_LIMIT_EXCEEDED"
         public var description: String { return self.rawValue }
@@ -261,6 +408,7 @@ extension NetworkManager {
     public enum RouteState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case blackhole = "BLACKHOLE"
+        case pendingDeployment = "PENDING_DEPLOYMENT"
         public var description: String { return self.rawValue }
     }
 
@@ -274,6 +422,7 @@ extension NetworkManager {
     public enum RouteType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `static` = "STATIC"
         case propagated = "PROPAGATED"
+        case system = "SYSTEM"
         public var description: String { return self.rawValue }
     }
 
@@ -300,6 +449,64 @@ extension NetworkManager {
         case deleting = "DELETING"
         case pending = "PENDING"
         case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectPartnerLinkStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case linked = "LINKED"
+        case notLinked = "NOT_LINKED"
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectPeerHealthStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case healthy = "HEALTHY"
+        case unhealthy = "UNHEALTHY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectRouteSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case attachedNetwork = "ATTACHED_NETWORK"
+        case sse = "SSE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case creating = "CREATING"
+        case deleted = "DELETED"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectTransitGatewayAttachmentState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case available = "AVAILABLE"
+        case creating = "CREATING"
+        case deleted = "DELETED"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case pendingAttachmentAcceptance = "PENDING_ATTACHMENT_ACCEPTANCE"
+        case rejected = "REJECTED"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseConnectTransitGatewayAttachmentStateReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case transitGatewayOwnerRejected = "TRANSIT_GATEWAY_OWNER_REJECTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseLicenseModel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsMarketplace = "AWS_MARKETPLACE"
+        case bringYourOwnLicense = "BRING_YOUR_OWN_LICENSE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SseRouteType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `default` = "DEFAULT"
+        case snat = "SNAT"
         public var description: String { return self.rawValue }
     }
 
@@ -398,6 +605,23 @@ extension NetworkManager {
         }
     }
 
+    public struct AccessDeniedException: AWSErrorShape {
+        public let message: String
+        /// A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on Message. These are the same codes that a network scope and a network scope principal carry in StateReason, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
+        public let reasonCode: ErrorReasonCode?
+
+        @inlinable
+        public init(message: String, reasonCode: ErrorReasonCode? = nil) {
+            self.message = message
+            self.reasonCode = reasonCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case reasonCode = "ReasonCode"
+        }
+    }
+
     public struct AccountStatus: AWSDecodableShape {
         /// The ID of an account within the Amazon Web Services Organization.
         public let accountId: String?
@@ -472,6 +696,51 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case connectPeerAssociation = "ConnectPeerAssociation"
+        }
+    }
+
+    public struct AssociateContextStoreRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.
+        public let transitGatewayArn: String?
+
+        @inlinable
+        public init(contextStoreId: String, transitGatewayArn: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.transitGatewayArn = transitGatewayArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            try container.encodeIfPresent(self.transitGatewayArn, forKey: .transitGatewayArn)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, max: 500)
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case transitGatewayArn = "TransitGatewayArn"
+        }
+    }
+
+    public struct AssociateContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store association.
+        public let contextStoreAssociation: ContextStoreAssociation?
+
+        @inlinable
+        public init(contextStoreAssociation: ContextStoreAssociation? = nil) {
+            self.contextStoreAssociation = contextStoreAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreAssociation = "ContextStoreAssociation"
         }
     }
 
@@ -586,6 +855,69 @@ extension NetworkManager {
         }
     }
 
+    public struct AssociateNetworkScopePrincipalRequest: AWSEncodableShape {
+        /// The ID of the network scope to associate the principal with.
+        public let networkScopeId: String
+        /// The 12-digit ID of the AWS account to associate with the network scope.
+        public let principal: String
+
+        @inlinable
+        public init(networkScopeId: String, principal: String) {
+            self.networkScopeId = networkScopeId
+            self.principal = principal
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+            try container.encode(self.principal, forKey: .principal)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.principal, name: "principal", parent: name, max: 68)
+            try self.validate(self.principal, name: "principal", parent: name, min: 1)
+            try self.validate(self.principal, name: "principal", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case principal = "Principal"
+        }
+    }
+
+    public struct AssociateNetworkScopePrincipalResponse: AWSDecodableShape {
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The principal.
+        public let principal: String
+        /// The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. To see whether the account is covered in each Region, call ListNetworkScopePrincipals.
+        public let principalRegions: [String]
+        /// The state of the principal, which is ASSOCIATING while the association is being applied.
+        public let state: NetworkScopePrincipalState
+        /// The reason for the current state of the principal, if a reason applies.
+        public let stateReason: NetworkScopePrincipalStateReason?
+
+        @inlinable
+        public init(networkScopeId: String, principal: String, principalRegions: [String], state: NetworkScopePrincipalState, stateReason: NetworkScopePrincipalStateReason? = nil) {
+            self.networkScopeId = networkScopeId
+            self.principal = principal
+            self.principalRegions = principalRegions
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScopeId = "NetworkScopeId"
+            case principal = "Principal"
+            case principalRegions = "PrincipalRegions"
+            case state = "State"
+            case stateReason = "StateReason"
+        }
+    }
+
     public struct AssociateTransitGatewayConnectPeerRequest: AWSEncodableShape {
         /// The ID of the device.
         public let deviceId: String
@@ -664,6 +996,10 @@ extension NetworkManager {
         public let edgeLocations: [String]?
         /// Describes the error associated with the attachment request.
         public let lastModificationErrors: [AttachmentError]?
+        /// The state of NAT gateway support on the attachment. This is returned only to the core network owner for attachment types that support NAT.
+        public let natGatewaySupport: NatGatewaySupportState?
+        /// Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. This is returned only to the core network owner for attachment types that support NAT.
+        public let natSystemRouteSupport: Bool?
         /// The name of the network function group.
         public let networkFunctionGroupName: String?
         /// The ID of the attachment account owner.
@@ -684,7 +1020,7 @@ extension NetworkManager {
         public let updatedAt: Date?
 
         @inlinable
-        public init(attachmentId: String? = nil, attachmentPolicyRuleNumber: Int? = nil, attachmentType: AttachmentType? = nil, coreNetworkArn: String? = nil, coreNetworkId: String? = nil, createdAt: Date? = nil, edgeLocation: String? = nil, edgeLocations: [String]? = nil, lastModificationErrors: [AttachmentError]? = nil, networkFunctionGroupName: String? = nil, ownerAccountId: String? = nil, proposedNetworkFunctionGroupChange: ProposedNetworkFunctionGroupChange? = nil, proposedSegmentChange: ProposedSegmentChange? = nil, resourceArn: String? = nil, segmentName: String? = nil, state: AttachmentState? = nil, tags: [Tag]? = nil, updatedAt: Date? = nil) {
+        public init(attachmentId: String? = nil, attachmentPolicyRuleNumber: Int? = nil, attachmentType: AttachmentType? = nil, coreNetworkArn: String? = nil, coreNetworkId: String? = nil, createdAt: Date? = nil, edgeLocation: String? = nil, edgeLocations: [String]? = nil, lastModificationErrors: [AttachmentError]? = nil, natGatewaySupport: NatGatewaySupportState? = nil, natSystemRouteSupport: Bool? = nil, networkFunctionGroupName: String? = nil, ownerAccountId: String? = nil, proposedNetworkFunctionGroupChange: ProposedNetworkFunctionGroupChange? = nil, proposedSegmentChange: ProposedSegmentChange? = nil, resourceArn: String? = nil, segmentName: String? = nil, state: AttachmentState? = nil, tags: [Tag]? = nil, updatedAt: Date? = nil) {
             self.attachmentId = attachmentId
             self.attachmentPolicyRuleNumber = attachmentPolicyRuleNumber
             self.attachmentType = attachmentType
@@ -694,6 +1030,8 @@ extension NetworkManager {
             self.edgeLocation = edgeLocation
             self.edgeLocations = edgeLocations
             self.lastModificationErrors = lastModificationErrors
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
             self.networkFunctionGroupName = networkFunctionGroupName
             self.ownerAccountId = ownerAccountId
             self.proposedNetworkFunctionGroupChange = proposedNetworkFunctionGroupChange
@@ -715,6 +1053,8 @@ extension NetworkManager {
             case edgeLocation = "EdgeLocation"
             case edgeLocations = "EdgeLocations"
             case lastModificationErrors = "LastModificationErrors"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
             case networkFunctionGroupName = "NetworkFunctionGroupName"
             case ownerAccountId = "OwnerAccountId"
             case proposedNetworkFunctionGroupChange = "ProposedNetworkFunctionGroupChange"
@@ -750,6 +1090,32 @@ extension NetworkManager {
             case message = "Message"
             case requestId = "RequestId"
             case resourceArn = "ResourceArn"
+        }
+    }
+
+    public struct AttachmentNatConfiguration: AWSDecodableShape {
+        /// The ID of the attachment.
+        public let attachmentId: String?
+        /// The NAT rules of the attachment.
+        public let natGatewayRules: [NatRule]?
+        /// The state of NAT gateway support on the attachment.
+        public let natGatewaySupport: NatGatewaySupportState?
+        /// Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules.
+        public let natSystemRouteSupport: Bool?
+
+        @inlinable
+        public init(attachmentId: String? = nil, natGatewayRules: [NatRule]? = nil, natGatewaySupport: NatGatewaySupportState? = nil, natSystemRouteSupport: Bool? = nil) {
+            self.attachmentId = attachmentId
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentId = "AttachmentId"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
         }
     }
 
@@ -1148,6 +1514,126 @@ extension NetworkManager {
         }
     }
 
+    public struct ContextChange: AWSDecodableShape {
+        /// The type of change. The possible values are the following:    ADDED: The context entry was added to the context store.    REMOVED: The context entry was removed from the context store.
+        public let changeType: ContextChangeType?
+        /// The context entry that was added or removed.
+        public let context: ContextEntry?
+
+        @inlinable
+        public init(changeType: ContextChangeType? = nil, context: ContextEntry? = nil) {
+            self.changeType = changeType
+            self.context = context
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case changeType = "ChangeType"
+            case context = "Context"
+        }
+    }
+
+    public struct ContextEntry: AWSDecodableShape {
+        /// The type of the attachment, for example VPC. Network Manager returns this value only when the context type is Attachment.
+        public let attachmentType: String?
+        /// The ID of the Availability Zone of the resource, for example use1-az2. Network Manager returns this value only when the context type is Subnet.
+        public let availabilityZone: String?
+        /// The ID of the context entry.
+        public let contextId: String?
+        /// The type of the context entry, for example SegmentId, Subnet, or Attachment.
+        public let contextType: String?
+        /// The ID of the resource, for example a security group ID, subnet ID, or transit gateway attachment ID.
+        public let publicId: String?
+        /// The Amazon Web Services Region of the resource.
+        public let region: String?
+        /// The type of the segment, for example SecurityGroup. Network Manager returns this value only when the context type is SegmentId.
+        public let segmentType: String?
+
+        @inlinable
+        public init(attachmentType: String? = nil, availabilityZone: String? = nil, contextId: String? = nil, contextType: String? = nil, publicId: String? = nil, region: String? = nil, segmentType: String? = nil) {
+            self.attachmentType = attachmentType
+            self.availabilityZone = availabilityZone
+            self.contextId = contextId
+            self.contextType = contextType
+            self.publicId = publicId
+            self.region = region
+            self.segmentType = segmentType
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentType = "AttachmentType"
+            case availabilityZone = "AvailabilityZone"
+            case contextId = "ContextId"
+            case contextType = "ContextType"
+            case publicId = "PublicId"
+            case region = "Region"
+            case segmentType = "SegmentType"
+        }
+    }
+
+    public struct ContextStore: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the context store.
+        public let contextStoreArn: String?
+        /// The ID of the context store.
+        public let contextStoreId: String?
+        /// The date and time that the context store was created.
+        public let createdAt: Date?
+        /// The description of the context store.
+        public let description: String?
+        /// The ID of the global network that the context store belongs to.
+        public let globalNetworkId: String?
+        /// The state of the context store. The possible values are the following:    PENDING: The context store is being created.    AVAILABLE: The context store is ready to use.    UPDATING: The context store is being updated.    DELETING: The context store is being deleted.    DELETED: The context store is deleted.
+        public let state: ContextStoreState?
+        /// The tags associated with the context store.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(contextStoreArn: String? = nil, contextStoreId: String? = nil, createdAt: Date? = nil, description: String? = nil, globalNetworkId: String? = nil, state: ContextStoreState? = nil, tags: [Tag]? = nil) {
+            self.contextStoreArn = contextStoreArn
+            self.contextStoreId = contextStoreId
+            self.createdAt = createdAt
+            self.description = description
+            self.globalNetworkId = globalNetworkId
+            self.state = state
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreArn = "ContextStoreArn"
+            case contextStoreId = "ContextStoreId"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case globalNetworkId = "GlobalNetworkId"
+            case state = "State"
+            case tags = "Tags"
+        }
+    }
+
+    public struct ContextStoreAssociation: AWSDecodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String?
+        /// The date and time that the association was created.
+        public let createdAt: Date?
+        /// The state of the association. The possible values are the following:    ASSOCIATING: The transit gateway is being associated with the context store.    ASSOCIATED: The transit gateway is associated with the context store.    DISASSOCIATING: The transit gateway is being disassociated from the context store.    FAILED: The association failed. To remove it, disassociate the transit gateway.
+        public let state: ContextStoreAssociationState?
+        /// The Amazon Resource Name (ARN) of the transit gateway.
+        public let transitGatewayArn: String?
+
+        @inlinable
+        public init(contextStoreId: String? = nil, createdAt: Date? = nil, state: ContextStoreAssociationState? = nil, transitGatewayArn: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.createdAt = createdAt
+            self.state = state
+            self.transitGatewayArn = transitGatewayArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreId = "ContextStoreId"
+            case createdAt = "CreatedAt"
+            case state = "State"
+            case transitGatewayArn = "TransitGatewayArn"
+        }
+    }
+
     public struct CoreNetwork: AWSDecodableShape {
         /// The ARN of a core network.
         public let coreNetworkArn: String?
@@ -1277,7 +1763,7 @@ extension NetworkManager {
         public let networkFunctionGroupName: String?
         /// The edge location of the peer in a core network change event.
         public let peerEdgeLocation: String?
-        /// The names of the routing policies and other association details in the core network change values.
+        /// The names of the routing policies and other association details in a core network change event.
         public let routingPolicyAssociationDetails: [RoutingPolicyAssociationDetail]?
         /// The routing policy direction (inbound/outbound) in a core network change event.
         public let routingPolicyDirection: RoutingPolicyDirection?
@@ -1323,6 +1809,8 @@ extension NetworkManager {
         public let edgeLocations: [String]?
         /// The inside IP addresses used for core network change values.
         public let insideCidrBlocks: [String]?
+        /// The change in multipath resilience configuration in the core network change values.
+        public let multipathResilience: MultipathResilienceChangeValues?
         /// The network function group name if the change event is associated with a network function group.
         public let networkFunctionGroupName: String?
         /// The edge locations of peers in the core network change values.
@@ -1331,7 +1819,7 @@ extension NetworkManager {
         public let routingPolicy: String?
         /// The names of the routing policies and other association details in the core network change values.
         public let routingPolicyAssociationDetails: [RoutingPolicyAssociationDetail]?
-        /// The routing policy direction (inbound/outbound) in a core network change event.
+        /// The routing policy direction (inbound/outbound) in the core network change values.
         public let routingPolicyDirection: RoutingPolicyDirection?
         /// Indicates whether security group referencing is enabled for the core network.
         public let securityGroupReferencingSupport: Bool?
@@ -1345,7 +1833,7 @@ extension NetworkManager {
         public let vpnEcmpSupport: Bool?
 
         @inlinable
-        public init(asn: Int64? = nil, attachmentId: String? = nil, cidr: String? = nil, destinationIdentifier: String? = nil, dnsSupport: Bool? = nil, edgeLocations: [String]? = nil, insideCidrBlocks: [String]? = nil, networkFunctionGroupName: String? = nil, peerEdgeLocations: [String]? = nil, routingPolicy: String? = nil, routingPolicyAssociationDetails: [RoutingPolicyAssociationDetail]? = nil, routingPolicyDirection: RoutingPolicyDirection? = nil, securityGroupReferencingSupport: Bool? = nil, segmentName: String? = nil, serviceInsertionActions: [ServiceInsertionAction]? = nil, sharedSegments: [String]? = nil, vpnEcmpSupport: Bool? = nil) {
+        public init(asn: Int64? = nil, attachmentId: String? = nil, cidr: String? = nil, destinationIdentifier: String? = nil, dnsSupport: Bool? = nil, edgeLocations: [String]? = nil, insideCidrBlocks: [String]? = nil, multipathResilience: MultipathResilienceChangeValues? = nil, networkFunctionGroupName: String? = nil, peerEdgeLocations: [String]? = nil, routingPolicy: String? = nil, routingPolicyAssociationDetails: [RoutingPolicyAssociationDetail]? = nil, routingPolicyDirection: RoutingPolicyDirection? = nil, securityGroupReferencingSupport: Bool? = nil, segmentName: String? = nil, serviceInsertionActions: [ServiceInsertionAction]? = nil, sharedSegments: [String]? = nil, vpnEcmpSupport: Bool? = nil) {
             self.asn = asn
             self.attachmentId = attachmentId
             self.cidr = cidr
@@ -1353,6 +1841,7 @@ extension NetworkManager {
             self.dnsSupport = dnsSupport
             self.edgeLocations = edgeLocations
             self.insideCidrBlocks = insideCidrBlocks
+            self.multipathResilience = multipathResilience
             self.networkFunctionGroupName = networkFunctionGroupName
             self.peerEdgeLocations = peerEdgeLocations
             self.routingPolicy = routingPolicy
@@ -1373,6 +1862,7 @@ extension NetworkManager {
             case dnsSupport = "DnsSupport"
             case edgeLocations = "EdgeLocations"
             case insideCidrBlocks = "InsideCidrBlocks"
+            case multipathResilience = "MultipathResilience"
             case networkFunctionGroupName = "NetworkFunctionGroupName"
             case peerEdgeLocations = "PeerEdgeLocations"
             case routingPolicy = "RoutingPolicy"
@@ -1430,7 +1920,7 @@ extension NetworkManager {
         }
     }
 
-    public struct CoreNetworkNetworkFunctionGroupIdentifier: AWSEncodableShape {
+    public struct CoreNetworkNetworkFunctionGroupIdentifier: AWSEncodableShape & AWSDecodableShape {
         /// The ID of the core network.
         public let coreNetworkId: String?
         /// The location for the core network edge.
@@ -1473,6 +1963,12 @@ extension NetworkManager {
         public let createdAt: Date?
         /// The description of a core network policy.
         public let description: String?
+        /// The reason that the dry run failed. The service returns this value only when DryRunState is FAILED.
+        public let dryRunFailureReason: String?
+        /// The state of the dry run for the policy version. Possible values:  PENDING - The dry run is in progress.  AVAILABLE - The dry run results are ready.  STALE - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.  FAILED - The dry run failed. For the reason, see DryRunFailureReason.
+        public let dryRunState: DryRunState?
+        /// The timestamp when the dry run state of the policy version was last updated.
+        public let dryRunUpdatedAt: Date?
         /// Describes a core network policy.
         public let policyDocument: String?
         /// Describes any errors in a core network policy.
@@ -1481,12 +1977,15 @@ extension NetworkManager {
         public let policyVersionId: Int?
 
         @inlinable
-        public init(alias: CoreNetworkPolicyAlias? = nil, changeSetState: ChangeSetState? = nil, coreNetworkId: String? = nil, createdAt: Date? = nil, description: String? = nil, policyDocument: String? = nil, policyErrors: [CoreNetworkPolicyError]? = nil, policyVersionId: Int? = nil) {
+        public init(alias: CoreNetworkPolicyAlias? = nil, changeSetState: ChangeSetState? = nil, coreNetworkId: String? = nil, createdAt: Date? = nil, description: String? = nil, dryRunFailureReason: String? = nil, dryRunState: DryRunState? = nil, dryRunUpdatedAt: Date? = nil, policyDocument: String? = nil, policyErrors: [CoreNetworkPolicyError]? = nil, policyVersionId: Int? = nil) {
             self.alias = alias
             self.changeSetState = changeSetState
             self.coreNetworkId = coreNetworkId
             self.createdAt = createdAt
             self.description = description
+            self.dryRunFailureReason = dryRunFailureReason
+            self.dryRunState = dryRunState
+            self.dryRunUpdatedAt = dryRunUpdatedAt
             self.policyDocument = policyDocument
             self.policyErrors = policyErrors
             self.policyVersionId = policyVersionId
@@ -1498,6 +1997,9 @@ extension NetworkManager {
             case coreNetworkId = "CoreNetworkId"
             case createdAt = "CreatedAt"
             case description = "Description"
+            case dryRunFailureReason = "DryRunFailureReason"
+            case dryRunState = "DryRunState"
+            case dryRunUpdatedAt = "DryRunUpdatedAt"
             case policyDocument = "PolicyDocument"
             case policyErrors = "PolicyErrors"
             case policyVersionId = "PolicyVersionId"
@@ -1710,6 +2212,10 @@ extension NetworkManager {
         public let coreNetworkId: String
         /// The Region where the edge is located.
         public let edgeLocation: String
+        /// The NAT rules for the Connect attachment, up to 50 rules.
+        public let natGatewayRules: [NatRuleRequest]?
+        /// Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+        public let natGatewaySupport: NatGatewaySupportValue?
         /// Options for creating an attachment.
         public let options: ConnectAttachmentOptions
         /// The routing policy label to apply to the Connect attachment for traffic routing decisions.
@@ -1720,10 +2226,12 @@ extension NetworkManager {
         public let transportAttachmentId: String
 
         @inlinable
-        public init(clientToken: String? = CreateConnectAttachmentRequest.idempotencyToken(), coreNetworkId: String, edgeLocation: String, options: ConnectAttachmentOptions, routingPolicyLabel: String? = nil, tags: [Tag]? = nil, transportAttachmentId: String) {
+        public init(clientToken: String? = CreateConnectAttachmentRequest.idempotencyToken(), coreNetworkId: String, edgeLocation: String, natGatewayRules: [NatRuleRequest]? = nil, natGatewaySupport: NatGatewaySupportValue? = nil, options: ConnectAttachmentOptions, routingPolicyLabel: String? = nil, tags: [Tag]? = nil, transportAttachmentId: String) {
             self.clientToken = clientToken
             self.coreNetworkId = coreNetworkId
             self.edgeLocation = edgeLocation
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
             self.options = options
             self.routingPolicyLabel = routingPolicyLabel
             self.tags = tags
@@ -1738,6 +2246,10 @@ extension NetworkManager {
             try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, max: 63)
             try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, min: 1)
             try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, pattern: "^[\\s\\S]*$")
+            try self.natGatewayRules?.forEach {
+                try $0.validate(name: "\(name).natGatewayRules[]")
+            }
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, max: 256)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, pattern: "^[\\s\\S]*$")
             try self.tags?.forEach {
@@ -1751,6 +2263,8 @@ extension NetworkManager {
             case clientToken = "ClientToken"
             case coreNetworkId = "CoreNetworkId"
             case edgeLocation = "EdgeLocation"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
             case options = "Options"
             case routingPolicyLabel = "RoutingPolicyLabel"
             case tags = "Tags"
@@ -1928,6 +2442,66 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case connection = "Connection"
+        }
+    }
+
+    public struct CreateContextStoreRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// A description of the context store. Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.
+        public let description: String?
+        /// The ID of the global network to create the context store in.
+        public let globalNetworkId: String
+        /// The tags to apply to the context store during creation.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateContextStoreRequest.idempotencyToken(), description: String? = nil, globalNetworkId: String, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.globalNetworkId = globalNetworkId
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.globalNetworkId, name: "globalNetworkId", parent: name, max: 50)
+            try self.validate(self.globalNetworkId, name: "globalNetworkId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store.
+        public let contextStore: ContextStore?
+
+        @inlinable
+        public init(contextStore: ContextStore? = nil) {
+            self.contextStore = contextStore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStore = "ContextStore"
         }
     }
 
@@ -2157,17 +2731,26 @@ extension NetworkManager {
         public let directConnectGatewayArn: String
         /// One or more core network edge locations that the Direct Connect gateway attachment is associated with.
         public let edgeLocations: [String]
+        /// The NAT rules for the Direct Connect gateway attachment, up to 50 rules.
+        public let natGatewayRules: [NatRuleRequest]?
+        /// Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+        public let natGatewaySupport: NatGatewaySupportValue?
+        /// Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. The default is true.
+        public let natSystemRouteSupport: Bool?
         /// The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.
         public let routingPolicyLabel: String?
         /// The key value tags to apply to the Direct Connect gateway attachment during creation.
         public let tags: [Tag]?
 
         @inlinable
-        public init(clientToken: String? = CreateDirectConnectGatewayAttachmentRequest.idempotencyToken(), coreNetworkId: String, directConnectGatewayArn: String, edgeLocations: [String], routingPolicyLabel: String? = nil, tags: [Tag]? = nil) {
+        public init(clientToken: String? = CreateDirectConnectGatewayAttachmentRequest.idempotencyToken(), coreNetworkId: String, directConnectGatewayArn: String, edgeLocations: [String], natGatewayRules: [NatRuleRequest]? = nil, natGatewaySupport: NatGatewaySupportValue? = nil, natSystemRouteSupport: Bool? = nil, routingPolicyLabel: String? = nil, tags: [Tag]? = nil) {
             self.clientToken = clientToken
             self.coreNetworkId = coreNetworkId
             self.directConnectGatewayArn = directConnectGatewayArn
             self.edgeLocations = edgeLocations
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
             self.routingPolicyLabel = routingPolicyLabel
             self.tags = tags
         }
@@ -2184,6 +2767,10 @@ extension NetworkManager {
                 try validate($0, name: "edgeLocations[]", parent: name, min: 1)
                 try validate($0, name: "edgeLocations[]", parent: name, pattern: "^[\\s\\S]*$")
             }
+            try self.natGatewayRules?.forEach {
+                try $0.validate(name: "\(name).natGatewayRules[]")
+            }
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, max: 256)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, pattern: "^[\\s\\S]*$")
             try self.tags?.forEach {
@@ -2196,6 +2783,9 @@ extension NetworkManager {
             case coreNetworkId = "CoreNetworkId"
             case directConnectGatewayArn = "DirectConnectGatewayArn"
             case edgeLocations = "EdgeLocations"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
             case routingPolicyLabel = "RoutingPolicyLabel"
             case tags = "Tags"
         }
@@ -2334,6 +2924,68 @@ extension NetworkManager {
         }
     }
 
+    public struct CreateNetworkScopeRequest: AWSEncodableShape {
+        /// How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS, the account can be any AWS account. With ORGANIZATIONS, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.
+        public let accessMode: NetworkScopeAccessMode
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns ConflictException, and you need a new client token. If you reuse a client token with different parameters, the operation returns ValidationException. If you don't specify a client token, the AWS SDK generates one.
+        public let clientToken: String?
+        /// The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -
+        public let name: String
+        /// The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.
+        public let networkScopeRegions: [String]
+        /// The tags to apply to the resource during creation.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(accessMode: NetworkScopeAccessMode, clientToken: String? = CreateNetworkScopeRequest.idempotencyToken(), name: String, networkScopeRegions: [String], tags: [Tag]? = nil) {
+            self.accessMode = accessMode
+            self.clientToken = clientToken
+            self.name = name
+            self.networkScopeRegions = networkScopeRegions
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\s\\S]*$")
+            try self.networkScopeRegions.forEach {
+                try validate($0, name: "networkScopeRegions[]", parent: name, max: 63)
+                try validate($0, name: "networkScopeRegions[]", parent: name, min: 1)
+                try validate($0, name: "networkScopeRegions[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.networkScopeRegions, name: "networkScopeRegions", parent: name, max: 50)
+            try self.validate(self.networkScopeRegions, name: "networkScopeRegions", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessMode = "AccessMode"
+            case clientToken = "ClientToken"
+            case name = "Name"
+            case networkScopeRegions = "NetworkScopeRegions"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateNetworkScopeResponse: AWSDecodableShape {
+        /// Information about the network scope.
+        public let networkScope: NetworkScope
+
+        @inlinable
+        public init(networkScope: NetworkScope) {
+            self.networkScope = networkScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScope = "NetworkScope"
+        }
+    }
+
     public struct CreateSiteRequest: AWSEncodableShape {
         /// A description of your site. Constraints: Maximum length of 256 characters.
         public let description: String?
@@ -2398,6 +3050,12 @@ extension NetworkManager {
         public let clientToken: String?
         /// The ID of a core network where you're creating a site-to-site VPN attachment.
         public let coreNetworkId: String
+        /// The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.
+        public let natGatewayRules: [NatRuleRequest]?
+        /// Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+        public let natGatewaySupport: NatGatewaySupportValue?
+        /// Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. The default is true for VPN connections that use BGP and false for VPN connections that use static routing. If the VPN connection uses static routing, you must specify false or omit this parameter.
+        public let natSystemRouteSupport: Bool?
         /// The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.
         public let routingPolicyLabel: String?
         /// The tags associated with the request.
@@ -2406,9 +3064,12 @@ extension NetworkManager {
         public let vpnConnectionArn: String
 
         @inlinable
-        public init(clientToken: String? = CreateSiteToSiteVpnAttachmentRequest.idempotencyToken(), coreNetworkId: String, routingPolicyLabel: String? = nil, tags: [Tag]? = nil, vpnConnectionArn: String) {
+        public init(clientToken: String? = CreateSiteToSiteVpnAttachmentRequest.idempotencyToken(), coreNetworkId: String, natGatewayRules: [NatRuleRequest]? = nil, natGatewaySupport: NatGatewaySupportValue? = nil, natSystemRouteSupport: Bool? = nil, routingPolicyLabel: String? = nil, tags: [Tag]? = nil, vpnConnectionArn: String) {
             self.clientToken = clientToken
             self.coreNetworkId = coreNetworkId
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
             self.routingPolicyLabel = routingPolicyLabel
             self.tags = tags
             self.vpnConnectionArn = vpnConnectionArn
@@ -2419,6 +3080,10 @@ extension NetworkManager {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
             try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
             try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+            try self.natGatewayRules?.forEach {
+                try $0.validate(name: "\(name).natGatewayRules[]")
+            }
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, max: 256)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, pattern: "^[\\s\\S]*$")
             try self.tags?.forEach {
@@ -2431,6 +3096,9 @@ extension NetworkManager {
         private enum CodingKeys: String, CodingKey {
             case clientToken = "ClientToken"
             case coreNetworkId = "CoreNetworkId"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
             case routingPolicyLabel = "RoutingPolicyLabel"
             case tags = "Tags"
             case vpnConnectionArn = "VpnConnectionArn"
@@ -2448,6 +3116,187 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case siteToSiteVpnAttachment = "SiteToSiteVpnAttachment"
+        }
+    }
+
+    public struct CreateSseConnectAttachmentRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+        public let clientToken: String?
+        /// The ID of the core network to attach to the SSE connect.
+        public let coreNetworkId: String
+        /// The ARN of the SSE connect.
+        public let sseConnectArn: String
+        /// The tags to apply to the attachment.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateSseConnectAttachmentRequest.idempotencyToken(), coreNetworkId: String, sseConnectArn: String, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.coreNetworkId = coreNetworkId
+            self.sseConnectArn = sseConnectArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+            try self.validate(self.sseConnectArn, name: "sseConnectArn", parent: name, max: 500)
+            try self.validate(self.sseConnectArn, name: "sseConnectArn", parent: name, min: 1)
+            try self.validate(self.sseConnectArn, name: "sseConnectArn", parent: name, pattern: "^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect/sse-connect-[0-9a-f]{8,17}$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case coreNetworkId = "CoreNetworkId"
+            case sseConnectArn = "SseConnectArn"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateSseConnectAttachmentResponse: AWSDecodableShape {
+        /// Information about the SSE connect core network attachment.
+        public let sseConnectAttachment: SseConnectAttachment?
+
+        @inlinable
+        public init(sseConnectAttachment: SseConnectAttachment? = nil) {
+            self.sseConnectAttachment = sseConnectAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectAttachment = "SseConnectAttachment"
+        }
+    }
+
+    public struct CreateSseConnectRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+        public let clientToken: String?
+        /// A description of the SSE connect.
+        public let description: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+        public let dryRun: Bool?
+        /// How you subscribe to the SSE provider. Valid values:    BRING_YOUR_OWN_LICENSE – You have an agreement directly with the SSE provider. This is the default.    AWS_MARKETPLACE – You subscribed to the SSE provider through Amazon Web Services Marketplace.
+        public let sseLicenseModel: SseLicenseModel?
+        /// The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.
+        public let sseRegions: [String]
+        /// The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.
+        public let sseVendor: String
+        /// The tags to apply to the SSE connect.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(clientToken: String? = CreateSseConnectRequest.idempotencyToken(), description: String? = nil, dryRun: Bool? = nil, sseLicenseModel: SseLicenseModel? = nil, sseRegions: [String], sseVendor: String, tags: [Tag]? = nil) {
+            self.clientToken = clientToken
+            self.description = description
+            self.dryRun = dryRun
+            self.sseLicenseModel = sseLicenseModel
+            self.sseRegions = sseRegions
+            self.sseVendor = sseVendor
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]*$")
+            try self.sseRegions.forEach {
+                try validate($0, name: "sseRegions[]", parent: name, max: 63)
+                try validate($0, name: "sseRegions[]", parent: name, min: 1)
+                try validate($0, name: "sseRegions[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.sseRegions, name: "sseRegions", parent: name, max: 30)
+            try self.validate(self.sseRegions, name: "sseRegions", parent: name, min: 2)
+            try self.validate(self.sseVendor, name: "sseVendor", parent: name, max: 64)
+            try self.validate(self.sseVendor, name: "sseVendor", parent: name, min: 1)
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case description = "Description"
+            case dryRun = "DryRun"
+            case sseLicenseModel = "SseLicenseModel"
+            case sseRegions = "SseRegions"
+            case sseVendor = "SseVendor"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateSseConnectResponse: AWSDecodableShape {
+        /// Information about the SSE connect.
+        public let sseConnect: SseConnect?
+
+        @inlinable
+        public init(sseConnect: SseConnect? = nil) {
+            self.sseConnect = sseConnect
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnect = "SseConnect"
+        }
+    }
+
+    public struct CreateSseConnectTransitGatewayAttachmentRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+        public let clientToken: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+        public let dryRun: Bool?
+        /// The ID of the SSE connect.
+        public let sseConnectId: String
+        /// The tags to apply to the attachment.
+        public let tags: [Tag]?
+        /// The ARN of the transit gateway to attach.
+        public let transitGatewayArn: String
+
+        @inlinable
+        public init(clientToken: String? = CreateSseConnectTransitGatewayAttachmentRequest.idempotencyToken(), dryRun: Bool? = nil, sseConnectId: String, tags: [Tag]? = nil, transitGatewayArn: String) {
+            self.clientToken = clientToken
+            self.dryRun = dryRun
+            self.sseConnectId = sseConnectId
+            self.tags = tags
+            self.transitGatewayArn = transitGatewayArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, max: 500)
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case dryRun = "DryRun"
+            case sseConnectId = "SseConnectId"
+            case tags = "Tags"
+            case transitGatewayArn = "TransitGatewayArn"
+        }
+    }
+
+    public struct CreateSseConnectTransitGatewayAttachmentResponse: AWSDecodableShape {
+        /// Information about the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment?
+
+        @inlinable
+        public init(sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment? = nil) {
+            self.sseConnectTransitGatewayAttachment = sseConnectTransitGatewayAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectTransitGatewayAttachment = "SseConnectTransitGatewayAttachment"
         }
     }
 
@@ -2566,6 +3415,10 @@ extension NetworkManager {
         public let clientToken: String?
         /// The ID of a core network for the VPC attachment.
         public let coreNetworkId: String
+        /// The NAT rules for the VPC attachment, up to 50 rules.
+        public let natGatewayRules: [NatRuleRequest]?
+        /// Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+        public let natGatewaySupport: NatGatewaySupportValue?
         /// Options for the VPC attachment.
         public let options: VpcOptions?
         /// The routing policy label to apply to the VPC attachment for traffic routing decisions.
@@ -2578,9 +3431,11 @@ extension NetworkManager {
         public let vpcArn: String
 
         @inlinable
-        public init(clientToken: String? = CreateVpcAttachmentRequest.idempotencyToken(), coreNetworkId: String, options: VpcOptions? = nil, routingPolicyLabel: String? = nil, subnetArns: [String], tags: [Tag]? = nil, vpcArn: String) {
+        public init(clientToken: String? = CreateVpcAttachmentRequest.idempotencyToken(), coreNetworkId: String, natGatewayRules: [NatRuleRequest]? = nil, natGatewaySupport: NatGatewaySupportValue? = nil, options: VpcOptions? = nil, routingPolicyLabel: String? = nil, subnetArns: [String], tags: [Tag]? = nil, vpcArn: String) {
             self.clientToken = clientToken
             self.coreNetworkId = coreNetworkId
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
             self.options = options
             self.routingPolicyLabel = routingPolicyLabel
             self.subnetArns = subnetArns
@@ -2593,6 +3448,10 @@ extension NetworkManager {
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
             try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
             try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+            try self.natGatewayRules?.forEach {
+                try $0.validate(name: "\(name).natGatewayRules[]")
+            }
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, max: 256)
             try self.validate(self.routingPolicyLabel, name: "routingPolicyLabel", parent: name, pattern: "^[\\s\\S]*$")
             try self.subnetArns.forEach {
@@ -2609,6 +3468,8 @@ extension NetworkManager {
         private enum CodingKeys: String, CodingKey {
             case clientToken = "ClientToken"
             case coreNetworkId = "CoreNetworkId"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
             case options = "Options"
             case routingPolicyLabel = "RoutingPolicyLabel"
             case subnetArns = "SubnetArns"
@@ -2775,6 +3636,43 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case connection = "Connection"
+        }
+    }
+
+    public struct DeleteContextStoreRequest: AWSEncodableShape {
+        /// The ID of the context store to delete.
+        public let contextStoreId: String
+
+        @inlinable
+        public init(contextStoreId: String) {
+            self.contextStoreId = contextStoreId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store.
+        public let contextStore: ContextStore?
+
+        @inlinable
+        public init(contextStore: ContextStore? = nil) {
+            self.contextStore = contextStore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStore = "ContextStore"
         }
     }
 
@@ -3026,6 +3924,44 @@ extension NetworkManager {
         }
     }
 
+    public struct DeleteNetworkScopeRequest: AWSEncodableShape {
+        /// The ID of the network scope to delete.
+        public let networkScopeId: String
+
+        @inlinable
+        public init(networkScopeId: String) {
+            self.networkScopeId = networkScopeId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteNetworkScopeResponse: AWSDecodableShape {
+        /// Information about the network scope.
+        public let networkScope: NetworkScope
+
+        @inlinable
+        public init(networkScope: NetworkScope) {
+            self.networkScope = networkScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScope = "NetworkScope"
+        }
+    }
+
     public struct DeletePeeringRequest: AWSEncodableShape {
         /// The ID of the peering connection to delete.
         public let peeringId: String
@@ -3130,6 +4066,90 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case site = "Site"
+        }
+    }
+
+    public struct DeleteSseConnectRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+        public let dryRun: Bool?
+        /// The ID of the SSE connect to delete.
+        public let sseConnectId: String
+
+        @inlinable
+        public init(dryRun: Bool? = nil, sseConnectId: String) {
+            self.dryRun = dryRun
+            self.sseConnectId = sseConnectId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.dryRun, key: "dryRun")
+            request.encodePath(self.sseConnectId, key: "SseConnectId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteSseConnectResponse: AWSDecodableShape {
+        /// Information about the SSE connect.
+        public let sseConnect: SseConnect?
+
+        @inlinable
+        public init(sseConnect: SseConnect? = nil) {
+            self.sseConnect = sseConnect
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnect = "SseConnect"
+        }
+    }
+
+    public struct DeleteSseConnectTransitGatewayAttachmentRequest: AWSEncodableShape {
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+        public let dryRun: Bool?
+        /// The ID of the SSE connect transit gateway attachment to delete.
+        public let sseConnectTransitGatewayAttachmentId: String
+
+        @inlinable
+        public init(dryRun: Bool? = nil, sseConnectTransitGatewayAttachmentId: String) {
+            self.dryRun = dryRun
+            self.sseConnectTransitGatewayAttachmentId = sseConnectTransitGatewayAttachmentId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.dryRun, key: "dryRun")
+            request.encodePath(self.sseConnectTransitGatewayAttachmentId, key: "SseConnectTransitGatewayAttachmentId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, max: 50)
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, min: 1)
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, pattern: "^sse-connect-tgw-attach-[0-9a-f]{17}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteSseConnectTransitGatewayAttachmentResponse: AWSDecodableShape {
+        /// Information about the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment?
+
+        @inlinable
+        public init(sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment? = nil) {
+            self.sseConnectTransitGatewayAttachment = sseConnectTransitGatewayAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectTransitGatewayAttachment = "SseConnectTransitGatewayAttachment"
         }
     }
 
@@ -3357,6 +4377,49 @@ extension NetworkManager {
         }
     }
 
+    public struct DisassociateContextStoreRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.
+        public let transitGatewayArn: String
+
+        @inlinable
+        public init(contextStoreId: String, transitGatewayArn: String) {
+            self.contextStoreId = contextStoreId
+            self.transitGatewayArn = transitGatewayArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            request.encodePath(self.transitGatewayArn, key: "TransitGatewayArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, max: 500)
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DisassociateContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store association.
+        public let contextStoreAssociation: ContextStoreAssociation?
+
+        @inlinable
+        public init(contextStoreAssociation: ContextStoreAssociation? = nil) {
+            self.contextStoreAssociation = contextStoreAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreAssociation = "ContextStoreAssociation"
+        }
+    }
+
     public struct DisassociateCustomerGatewayRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the customer gateway.
         public let customerGatewayArn: String
@@ -3446,6 +4509,63 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case linkAssociation = "LinkAssociation"
+        }
+    }
+
+    public struct DisassociateNetworkScopePrincipalRequest: AWSEncodableShape {
+        /// The ID of the network scope to disassociate the principal from.
+        public let networkScopeId: String
+        /// The principal to disassociate.
+        public let principal: String
+
+        @inlinable
+        public init(networkScopeId: String, principal: String) {
+            self.networkScopeId = networkScopeId
+            self.principal = principal
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+            request.encodePath(self.principal, key: "Principal")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.principal, name: "principal", parent: name, max: 68)
+            try self.validate(self.principal, name: "principal", parent: name, min: 1)
+            try self.validate(self.principal, name: "principal", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DisassociateNetworkScopePrincipalResponse: AWSDecodableShape {
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The principal.
+        public let principal: String
+        /// The state of the principal, which is DISASSOCIATING while the principal is being removed.
+        public let state: NetworkScopePrincipalState
+        /// The reason for the current state of the principal, if a reason applies. A reason is included only when the removal has already started and is blocked by a prerequisite that you must complete.
+        public let stateReason: NetworkScopePrincipalStateReason?
+
+        @inlinable
+        public init(networkScopeId: String, principal: String, state: NetworkScopePrincipalState, stateReason: NetworkScopePrincipalStateReason? = nil) {
+            self.networkScopeId = networkScopeId
+            self.principal = principal
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScopeId = "NetworkScopeId"
+            case principal = "Principal"
+            case state = "State"
+            case stateReason = "StateReason"
         }
     }
 
@@ -3740,6 +4860,123 @@ extension NetworkManager {
         private enum CodingKeys: String, CodingKey {
             case connections = "Connections"
             case nextToken = "NextToken"
+        }
+    }
+
+    public struct GetContextStoreAssociationRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The Amazon Resource Name (ARN) of the transit gateway.
+        public let transitGatewayArn: String
+
+        @inlinable
+        public init(contextStoreId: String, transitGatewayArn: String) {
+            self.contextStoreId = contextStoreId
+            self.transitGatewayArn = transitGatewayArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            request.encodePath(self.transitGatewayArn, key: "TransitGatewayArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, max: 500)
+            try self.validate(self.transitGatewayArn, name: "transitGatewayArn", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetContextStoreAssociationResponse: AWSDecodableShape {
+        /// Information about the context store association.
+        public let contextStoreAssociation: ContextStoreAssociation?
+
+        @inlinable
+        public init(contextStoreAssociation: ContextStoreAssociation? = nil) {
+            self.contextStoreAssociation = contextStoreAssociation
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreAssociation = "ContextStoreAssociation"
+        }
+    }
+
+    public struct GetContextStoreRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+
+        @inlinable
+        public init(contextStoreId: String) {
+            self.contextStoreId = contextStoreId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store.
+        public let contextStore: ContextStore?
+
+        @inlinable
+        public init(contextStore: ContextStore? = nil) {
+            self.contextStore = contextStore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStore = "ContextStore"
+        }
+    }
+
+    public struct GetContextVersionRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+
+        @inlinable
+        public init(contextStoreId: String) {
+            self.contextStoreId = contextStoreId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetContextVersionResponse: AWSDecodableShape {
+        /// The current version of the context entries.
+        public let versionId: String?
+
+        @inlinable
+        public init(versionId: String? = nil) {
+            self.versionId = versionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case versionId = "VersionId"
         }
     }
 
@@ -4498,6 +5735,10 @@ extension NetworkManager {
         public let globalNetworkId: String
         /// The most specific route that matches the traffic (longest prefix match).
         public let longestPrefixMatches: [String]?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
         /// The IDs of the prefix lists.
         public let prefixListIds: [String]?
         /// The ID of the route table.
@@ -4512,11 +5753,13 @@ extension NetworkManager {
         public let types: [RouteType]?
 
         @inlinable
-        public init(destinationFilters: [String: [String]]? = nil, exactCidrMatches: [String]? = nil, globalNetworkId: String, longestPrefixMatches: [String]? = nil, prefixListIds: [String]? = nil, routeTableIdentifier: RouteTableIdentifier, states: [RouteState]? = nil, subnetOfMatches: [String]? = nil, supernetOfMatches: [String]? = nil, types: [RouteType]? = nil) {
+        public init(destinationFilters: [String: [String]]? = nil, exactCidrMatches: [String]? = nil, globalNetworkId: String, longestPrefixMatches: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, prefixListIds: [String]? = nil, routeTableIdentifier: RouteTableIdentifier, states: [RouteState]? = nil, subnetOfMatches: [String]? = nil, supernetOfMatches: [String]? = nil, types: [RouteType]? = nil) {
             self.destinationFilters = destinationFilters
             self.exactCidrMatches = exactCidrMatches
             self.globalNetworkId = globalNetworkId
             self.longestPrefixMatches = longestPrefixMatches
+            self.maxResults = maxResults
+            self.nextToken = nextToken
             self.prefixListIds = prefixListIds
             self.routeTableIdentifier = routeTableIdentifier
             self.states = states
@@ -4532,6 +5775,8 @@ extension NetworkManager {
             try container.encodeIfPresent(self.exactCidrMatches, forKey: .exactCidrMatches)
             request.encodePath(self.globalNetworkId, key: "GlobalNetworkId")
             try container.encodeIfPresent(self.longestPrefixMatches, forKey: .longestPrefixMatches)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
             try container.encodeIfPresent(self.prefixListIds, forKey: .prefixListIds)
             try container.encode(self.routeTableIdentifier, forKey: .routeTableIdentifier)
             try container.encodeIfPresent(self.states, forKey: .states)
@@ -4555,6 +5800,10 @@ extension NetworkManager {
                 try validate($0, name: "longestPrefixMatches[]", parent: name, max: 256)
                 try validate($0, name: "longestPrefixMatches[]", parent: name, pattern: "^[\\s\\S]*$")
             }
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
             try self.prefixListIds?.forEach {
                 try validate($0, name: "prefixListIds[]", parent: name, max: 256)
                 try validate($0, name: "prefixListIds[]", parent: name, pattern: "^[\\s\\S]*$")
@@ -4574,6 +5823,8 @@ extension NetworkManager {
             case destinationFilters = "DestinationFilters"
             case exactCidrMatches = "ExactCidrMatches"
             case longestPrefixMatches = "LongestPrefixMatches"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
             case prefixListIds = "PrefixListIds"
             case routeTableIdentifier = "RouteTableIdentifier"
             case states = "States"
@@ -4584,32 +5835,78 @@ extension NetworkManager {
     }
 
     public struct GetNetworkRoutesResponse: AWSDecodableShape {
+        /// Describes the network function group route table that the routes are from. This field is present only when you specify CoreNetworkNetworkFunctionGroup in RouteTableIdentifier.
+        public let coreNetworkNetworkFunctionGroup: CoreNetworkNetworkFunctionGroupIdentifier?
         /// Describes a core network segment edge.
         public let coreNetworkSegmentEdge: CoreNetworkSegmentEdgeIdentifier?
         /// The network routes.
         public let networkRoutes: [NetworkRoute]?
+        /// The token for the next page of results.
+        public let nextToken: String?
         /// The ARN of the route table.
         public let routeTableArn: String?
-        /// The route table creation time.
+        /// The time when Network Manager last collected the routes in the route table.
         public let routeTableTimestamp: Date?
         /// The route table type.
         public let routeTableType: RouteTableType?
 
         @inlinable
-        public init(coreNetworkSegmentEdge: CoreNetworkSegmentEdgeIdentifier? = nil, networkRoutes: [NetworkRoute]? = nil, routeTableArn: String? = nil, routeTableTimestamp: Date? = nil, routeTableType: RouteTableType? = nil) {
+        public init(coreNetworkNetworkFunctionGroup: CoreNetworkNetworkFunctionGroupIdentifier? = nil, coreNetworkSegmentEdge: CoreNetworkSegmentEdgeIdentifier? = nil, networkRoutes: [NetworkRoute]? = nil, nextToken: String? = nil, routeTableArn: String? = nil, routeTableTimestamp: Date? = nil, routeTableType: RouteTableType? = nil) {
+            self.coreNetworkNetworkFunctionGroup = coreNetworkNetworkFunctionGroup
             self.coreNetworkSegmentEdge = coreNetworkSegmentEdge
             self.networkRoutes = networkRoutes
+            self.nextToken = nextToken
             self.routeTableArn = routeTableArn
             self.routeTableTimestamp = routeTableTimestamp
             self.routeTableType = routeTableType
         }
 
         private enum CodingKeys: String, CodingKey {
+            case coreNetworkNetworkFunctionGroup = "CoreNetworkNetworkFunctionGroup"
             case coreNetworkSegmentEdge = "CoreNetworkSegmentEdge"
             case networkRoutes = "NetworkRoutes"
+            case nextToken = "NextToken"
             case routeTableArn = "RouteTableArn"
             case routeTableTimestamp = "RouteTableTimestamp"
             case routeTableType = "RouteTableType"
+        }
+    }
+
+    public struct GetNetworkScopeRequest: AWSEncodableShape {
+        /// The ID of the network scope to describe.
+        public let networkScopeId: String
+
+        @inlinable
+        public init(networkScopeId: String) {
+            self.networkScopeId = networkScopeId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetNetworkScopeResponse: AWSDecodableShape {
+        /// Information about the network scope.
+        public let networkScope: NetworkScope
+
+        @inlinable
+        public init(networkScope: NetworkScope) {
+            self.networkScope = networkScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScope = "NetworkScope"
         }
     }
 
@@ -4879,6 +6176,205 @@ extension NetworkManager {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "NextToken"
             case sites = "Sites"
+        }
+    }
+
+    public struct GetSseConnectAttachmentRequest: AWSEncodableShape {
+        /// The ID of the attachment.
+        public let attachmentId: String
+
+        @inlinable
+        public init(attachmentId: String) {
+            self.attachmentId = attachmentId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.attachmentId, key: "AttachmentId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, max: 50)
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, pattern: "^attachment-([0-9a-f]{8,17})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetSseConnectAttachmentResponse: AWSDecodableShape {
+        /// Information about the SSE connect core network attachment.
+        public let sseConnectAttachment: SseConnectAttachment?
+
+        @inlinable
+        public init(sseConnectAttachment: SseConnectAttachment? = nil) {
+            self.sseConnectAttachment = sseConnectAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectAttachment = "SseConnectAttachment"
+        }
+    }
+
+    public struct GetSseConnectRequest: AWSEncodableShape {
+        /// The ID of the SSE connect.
+        public let sseConnectId: String
+
+        @inlinable
+        public init(sseConnectId: String) {
+            self.sseConnectId = sseConnectId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sseConnectId, key: "SseConnectId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetSseConnectResponse: AWSDecodableShape {
+        /// Information about the SSE connect.
+        public let sseConnect: SseConnect?
+
+        @inlinable
+        public init(sseConnect: SseConnect? = nil) {
+            self.sseConnect = sseConnect
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnect = "SseConnect"
+        }
+    }
+
+    public struct GetSseConnectRoutesRequest: AWSEncodableShape {
+        /// Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:    sse-connect-transit-gateway-attachment-id – The ID of an SSE connect transit gateway attachment.    sse-connect-core-network-attachment-id – The ID of an SSE connect core network attachment.    sse-region – The Region of the SSE provider destination.    sse-vendor – The SSE provider of the destination.    sse-route-type – The type of SSE provider route, DEFAULT or SNAT.
+        public let destinationFilters: [String: [String]]?
+        /// Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.
+        public let exactCidrMatches: [String]?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.
+        public let regionName: String
+        /// The ID of the SSE connect.
+        public let sseConnectId: String
+
+        @inlinable
+        public init(destinationFilters: [String: [String]]? = nil, exactCidrMatches: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, regionName: String, sseConnectId: String) {
+            self.destinationFilters = destinationFilters
+            self.exactCidrMatches = exactCidrMatches
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.regionName = regionName
+            self.sseConnectId = sseConnectId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.destinationFilters, forKey: .destinationFilters)
+            try container.encodeIfPresent(self.exactCidrMatches, forKey: .exactCidrMatches)
+            try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
+            try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
+            try container.encode(self.regionName, forKey: .regionName)
+            request.encodePath(self.sseConnectId, key: "SseConnectId")
+        }
+
+        public func validate(name: String) throws {
+            try self.destinationFilters?.forEach {
+                try validate($0.key, name: "destinationFilters.key", parent: name, max: 128)
+                try validate($0.key, name: "destinationFilters.key", parent: name, pattern: "^[0-9a-zA-Z\\.-]*$")
+                try validate($0.value, name: "destinationFilters[\"\($0.key)\"]", parent: name, max: 20)
+            }
+            try self.validate(self.destinationFilters, name: "destinationFilters", parent: name, max: 20)
+            try self.exactCidrMatches?.forEach {
+                try validate($0, name: "exactCidrMatches[]", parent: name, max: 256)
+                try validate($0, name: "exactCidrMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.exactCidrMatches, name: "exactCidrMatches", parent: name, max: 10)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.regionName, name: "regionName", parent: name, max: 63)
+            try self.validate(self.regionName, name: "regionName", parent: name, min: 1)
+            try self.validate(self.regionName, name: "regionName", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destinationFilters = "DestinationFilters"
+            case exactCidrMatches = "ExactCidrMatches"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case regionName = "RegionName"
+        }
+    }
+
+    public struct GetSseConnectRoutesResponse: AWSDecodableShape {
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The routes.
+        public let routes: [SseConnectRoute]
+
+        @inlinable
+        public init(nextToken: String? = nil, routes: [SseConnectRoute]) {
+            self.nextToken = nextToken
+            self.routes = routes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case routes = "Routes"
+        }
+    }
+
+    public struct GetSseConnectTransitGatewayAttachmentRequest: AWSEncodableShape {
+        /// The ID of the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachmentId: String
+
+        @inlinable
+        public init(sseConnectTransitGatewayAttachmentId: String) {
+            self.sseConnectTransitGatewayAttachmentId = sseConnectTransitGatewayAttachmentId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.sseConnectTransitGatewayAttachmentId, key: "SseConnectTransitGatewayAttachmentId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, max: 50)
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, min: 1)
+            try self.validate(self.sseConnectTransitGatewayAttachmentId, name: "sseConnectTransitGatewayAttachmentId", parent: name, pattern: "^sse-connect-tgw-attach-[0-9a-f]{17}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetSseConnectTransitGatewayAttachmentResponse: AWSDecodableShape {
+        /// Information about the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment?
+
+        @inlinable
+        public init(sseConnectTransitGatewayAttachment: SseConnectTransitGatewayAttachment? = nil) {
+            self.sseConnectTransitGatewayAttachment = sseConnectTransitGatewayAttachment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectTransitGatewayAttachment = "SseConnectTransitGatewayAttachment"
         }
     }
 
@@ -5252,6 +6748,69 @@ extension NetworkManager {
         }
     }
 
+    public struct ListAttachmentNatConfigurationsRequest: AWSEncodableShape {
+        /// The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.
+        public let attachmentId: String?
+        /// The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.
+        public let coreNetworkId: String?
+        /// The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:    nat-gateway-support: The state of NAT gateway support on the attachment, for example ENABLED.    nat-system-route-support: Whether system routes are installed for the attachment, true or false.    rule-number: The rule number of a NAT rule.    match-source-cidr: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-cidr: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-rule-state: The state of a NAT rule, for example ACTIVATED.
+        public let filters: [String: [String]]?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(attachmentId: String? = nil, coreNetworkId: String? = nil, filters: [String: [String]]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.attachmentId = attachmentId
+            self.coreNetworkId = coreNetworkId
+            self.filters = filters
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, max: 50)
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, pattern: "^attachment-([0-9a-f]{8,17})$")
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+            try self.filters?.forEach {
+                try validate($0.key, name: "filters.key", parent: name, max: 128)
+                try validate($0.key, name: "filters.key", parent: name, pattern: "^[0-9a-zA-Z\\.-]*$")
+            }
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentId = "AttachmentId"
+            case coreNetworkId = "CoreNetworkId"
+            case filters = "Filters"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListAttachmentNatConfigurationsResponse: AWSDecodableShape {
+        /// The NAT configurations of the attachments.
+        public let attachmentNatConfigurations: [AttachmentNatConfiguration]
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(attachmentNatConfigurations: [AttachmentNatConfiguration], nextToken: String? = nil) {
+            self.attachmentNatConfigurations = attachmentNatConfigurations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentNatConfigurations = "AttachmentNatConfigurations"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListAttachmentRoutingPolicyAssociationsRequest: AWSEncodableShape {
         /// The ID of a specific attachment to filter the routing policy associations.
         public let attachmentId: String?
@@ -5438,6 +6997,401 @@ extension NetworkManager {
         }
     }
 
+    public struct ListContextChangesRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The version to return changes from. Specify a version returned by ListContexts, GetContextVersion, or the ToVersionId of a previous ListContextChanges request. If the version is no longer available, the request fails, and you must call ListContexts to get the current context entries.
+        public let fromVersionId: String
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextStoreId: String, fromVersionId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.fromVersionId = fromVersionId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            request.encodeQuery(self.fromVersionId, key: "fromVersionId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.fromVersionId, name: "fromVersionId", parent: name, max: 256)
+            try self.validate(self.fromVersionId, name: "fromVersionId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListContextChangesResponse: AWSDecodableShape {
+        /// The context entries that were added or removed.
+        public let contextChanges: [ContextChange]?
+        /// The version that the changes start from.
+        public let fromVersionId: String?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The version that the changes bring the context entries up to. To get later changes, specify this value as FromVersionId in your next request. All pages of the same request return the same version.
+        public let toVersionId: String?
+
+        @inlinable
+        public init(contextChanges: [ContextChange]? = nil, fromVersionId: String? = nil, nextToken: String? = nil, toVersionId: String? = nil) {
+            self.contextChanges = contextChanges
+            self.fromVersionId = fromVersionId
+            self.nextToken = nextToken
+            self.toVersionId = toVersionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextChanges = "ContextChanges"
+            case fromVersionId = "FromVersionId"
+            case nextToken = "NextToken"
+            case toVersionId = "ToVersionId"
+        }
+    }
+
+    public struct ListContextStoreAssociationsRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextStoreId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListContextStoreAssociationsResponse: AWSDecodableShape {
+        /// The context store associations.
+        public let contextStoreAssociations: [ContextStoreAssociation]?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextStoreAssociations: [ContextStoreAssociation]? = nil, nextToken: String? = nil) {
+            self.contextStoreAssociations = contextStoreAssociations
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStoreAssociations = "ContextStoreAssociations"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListContextStoresRequest: AWSEncodableShape {
+        /// The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.
+        public let globalNetworkId: String?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(globalNetworkId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.globalNetworkId = globalNetworkId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.globalNetworkId, key: "globalNetworkId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.globalNetworkId, name: "globalNetworkId", parent: name, max: 50)
+            try self.validate(self.globalNetworkId, name: "globalNetworkId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListContextStoresResponse: AWSDecodableShape {
+        /// The context stores.
+        public let contextStores: [ContextStore]?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextStores: [ContextStore]? = nil, nextToken: String? = nil) {
+            self.contextStores = contextStores
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStores = "ContextStores"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListContextsRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(contextStoreId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListContextsResponse: AWSDecodableShape {
+        /// The context entries.
+        public let contexts: [ContextEntry]?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The version of the returned context entries. All pages of the same request return the same version.
+        public let versionId: String?
+
+        @inlinable
+        public init(contexts: [ContextEntry]? = nil, nextToken: String? = nil, versionId: String? = nil) {
+            self.contexts = contexts
+            self.nextToken = nextToken
+            self.versionId = versionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contexts = "Contexts"
+            case nextToken = "NextToken"
+            case versionId = "VersionId"
+        }
+    }
+
+    public struct ListCoreNetworkDryRunRoutesRequest: AWSEncodableShape {
+        /// The ID of the core network.
+        public let coreNetworkId: String
+        /// Filters the routes by destination. Possible values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE. You can specify up to 20 filters, with up to 20 values for each filter.
+        public let destinationFilters: [String: [String]]?
+        /// The change states that the routes must have. For a description of each change state, see NetworkRoute$DryRunChangeState.
+        public let dryRunChangeStates: [DryRunChangeState]?
+        /// The edge location to return routes for.
+        public let edgeLocation: String
+        /// The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.
+        public let exactCidrMatches: [String]?
+        /// Specifies whether to return only overlapping routes.
+        public let isOverlappingRoute: Bool?
+        /// The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.
+        public let longestPrefixMatches: [String]?
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The name of the network function group to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+        public let networkFunctionGroupName: String?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ID of the policy version that the dry run was started for.
+        public let policyVersionId: Int
+        /// The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.
+        public let prefixListIds: [String]?
+        /// The name of the segment to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+        public let segmentName: String?
+        /// The states of the routes to return. You can specify up to 10 values.
+        public let states: [RouteState]?
+        /// The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.
+        public let subnetOfMatches: [String]?
+        /// The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.
+        public let supernetOfMatches: [String]?
+        /// The types of the routes to return. You can specify up to 10 values.
+        public let types: [RouteType]?
+
+        @inlinable
+        public init(coreNetworkId: String, destinationFilters: [String: [String]]? = nil, dryRunChangeStates: [DryRunChangeState]? = nil, edgeLocation: String, exactCidrMatches: [String]? = nil, isOverlappingRoute: Bool? = nil, longestPrefixMatches: [String]? = nil, maxResults: Int? = nil, networkFunctionGroupName: String? = nil, nextToken: String? = nil, policyVersionId: Int, prefixListIds: [String]? = nil, segmentName: String? = nil, states: [RouteState]? = nil, subnetOfMatches: [String]? = nil, supernetOfMatches: [String]? = nil, types: [RouteType]? = nil) {
+            self.coreNetworkId = coreNetworkId
+            self.destinationFilters = destinationFilters
+            self.dryRunChangeStates = dryRunChangeStates
+            self.edgeLocation = edgeLocation
+            self.exactCidrMatches = exactCidrMatches
+            self.isOverlappingRoute = isOverlappingRoute
+            self.longestPrefixMatches = longestPrefixMatches
+            self.maxResults = maxResults
+            self.networkFunctionGroupName = networkFunctionGroupName
+            self.nextToken = nextToken
+            self.policyVersionId = policyVersionId
+            self.prefixListIds = prefixListIds
+            self.segmentName = segmentName
+            self.states = states
+            self.subnetOfMatches = subnetOfMatches
+            self.supernetOfMatches = supernetOfMatches
+            self.types = types
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
+            try container.encodeIfPresent(self.destinationFilters, forKey: .destinationFilters)
+            try container.encodeIfPresent(self.dryRunChangeStates, forKey: .dryRunChangeStates)
+            try container.encode(self.edgeLocation, forKey: .edgeLocation)
+            try container.encodeIfPresent(self.exactCidrMatches, forKey: .exactCidrMatches)
+            try container.encodeIfPresent(self.isOverlappingRoute, forKey: .isOverlappingRoute)
+            try container.encodeIfPresent(self.longestPrefixMatches, forKey: .longestPrefixMatches)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            try container.encodeIfPresent(self.networkFunctionGroupName, forKey: .networkFunctionGroupName)
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            try container.encode(self.policyVersionId, forKey: .policyVersionId)
+            try container.encodeIfPresent(self.prefixListIds, forKey: .prefixListIds)
+            try container.encodeIfPresent(self.segmentName, forKey: .segmentName)
+            try container.encodeIfPresent(self.states, forKey: .states)
+            try container.encodeIfPresent(self.subnetOfMatches, forKey: .subnetOfMatches)
+            try container.encodeIfPresent(self.supernetOfMatches, forKey: .supernetOfMatches)
+            try container.encodeIfPresent(self.types, forKey: .types)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+            try self.destinationFilters?.forEach {
+                try validate($0.key, name: "destinationFilters.key", parent: name, max: 128)
+                try validate($0.key, name: "destinationFilters.key", parent: name, pattern: "^[0-9a-zA-Z\\.-]*$")
+                try validate($0.value, name: "destinationFilters[\"\($0.key)\"]", parent: name, max: 20)
+            }
+            try self.validate(self.destinationFilters, name: "destinationFilters", parent: name, max: 20)
+            try self.validate(self.dryRunChangeStates, name: "dryRunChangeStates", parent: name, max: 4)
+            try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, max: 63)
+            try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, min: 1)
+            try self.validate(self.edgeLocation, name: "edgeLocation", parent: name, pattern: "^[\\s\\S]*$")
+            try self.exactCidrMatches?.forEach {
+                try validate($0, name: "exactCidrMatches[]", parent: name, max: 256)
+                try validate($0, name: "exactCidrMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.exactCidrMatches, name: "exactCidrMatches", parent: name, max: 10)
+            try self.longestPrefixMatches?.forEach {
+                try validate($0, name: "longestPrefixMatches[]", parent: name, max: 256)
+                try validate($0, name: "longestPrefixMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.longestPrefixMatches, name: "longestPrefixMatches", parent: name, max: 10)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.networkFunctionGroupName, name: "networkFunctionGroupName", parent: name, max: 256)
+            try self.validate(self.networkFunctionGroupName, name: "networkFunctionGroupName", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.prefixListIds?.forEach {
+                try validate($0, name: "prefixListIds[]", parent: name, max: 256)
+                try validate($0, name: "prefixListIds[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.prefixListIds, name: "prefixListIds", parent: name, max: 10)
+            try self.validate(self.segmentName, name: "segmentName", parent: name, max: 256)
+            try self.validate(self.segmentName, name: "segmentName", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.states, name: "states", parent: name, max: 10)
+            try self.subnetOfMatches?.forEach {
+                try validate($0, name: "subnetOfMatches[]", parent: name, max: 256)
+                try validate($0, name: "subnetOfMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.subnetOfMatches, name: "subnetOfMatches", parent: name, max: 10)
+            try self.supernetOfMatches?.forEach {
+                try validate($0, name: "supernetOfMatches[]", parent: name, max: 256)
+                try validate($0, name: "supernetOfMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.supernetOfMatches, name: "supernetOfMatches", parent: name, max: 10)
+            try self.validate(self.types, name: "types", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destinationFilters = "DestinationFilters"
+            case dryRunChangeStates = "DryRunChangeStates"
+            case edgeLocation = "EdgeLocation"
+            case exactCidrMatches = "ExactCidrMatches"
+            case isOverlappingRoute = "IsOverlappingRoute"
+            case longestPrefixMatches = "LongestPrefixMatches"
+            case networkFunctionGroupName = "NetworkFunctionGroupName"
+            case policyVersionId = "PolicyVersionId"
+            case prefixListIds = "PrefixListIds"
+            case segmentName = "SegmentName"
+            case states = "States"
+            case subnetOfMatches = "SubnetOfMatches"
+            case supernetOfMatches = "SupernetOfMatches"
+            case types = "Types"
+        }
+    }
+
+    public struct ListCoreNetworkDryRunRoutesResponse: AWSDecodableShape {
+        /// The routes that the policy version produces.
+        public let networkRoutes: [NetworkRoute]?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(networkRoutes: [NetworkRoute]? = nil, nextToken: String? = nil) {
+            self.networkRoutes = networkRoutes
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkRoutes = "NetworkRoutes"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListCoreNetworkPolicyVersionsRequest: AWSEncodableShape {
         /// The ID of a core network.
         public let coreNetworkId: String
@@ -5559,31 +7513,43 @@ extension NetworkManager {
         public let edgeLocation: String
         /// Exact AS path values to match when filtering routing information.
         public let exactAsPathMatches: [String]?
+        /// Exact prefix values to match when filtering routing information.
+        public let exactPrefixMatches: [String]?
         /// Local preference values to match when filtering routing information.
         public let localPreferenceMatches: [String]?
+        /// Filters routing information based on the longest prefix that matches each provided IP address.
+        public let longestPrefixMatches: [String]?
         /// The maximum number of routing information entries to return in a single page.
         public let maxResults: Int?
         /// Multi-Exit Discriminator (MED) values to match when filtering routing information.
         public let medMatches: [String]?
-        /// Filters to apply based on next hop information.
+        /// Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:    core-network-attachment-id: The ID of the core network attachment for the next hop, for example attachment-0123456789abcdef0.    segment-name: The name of the segment for the next hop.    edge-location: The edge location for the next hop, for example us-east-1.    resource-id: The ID of the resource for the next hop.    resource-type: The type of resource for the next hop. The possible values are vpc, vpn, connect-peer, direct-connect-gateway, transit-gateway-route-table, attachment, and blackhole.    ip-address: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.   You can specify up to 10 filter values in total across NextHopFilters and the other match parameters in the request. Each filter value can be up to 256 characters.
         public let nextHopFilters: [String: [String]]?
         /// The token for the next page of results.
         public let nextToken: String?
         /// The name of the segment to filter routing information by.
         public let segmentName: String
+        /// Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.
+        public let subnetOfMatches: [String]?
+        /// Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.
+        public let supernetOfMatches: [String]?
 
         @inlinable
-        public init(communityMatches: [String]? = nil, coreNetworkId: String, edgeLocation: String, exactAsPathMatches: [String]? = nil, localPreferenceMatches: [String]? = nil, maxResults: Int? = nil, medMatches: [String]? = nil, nextHopFilters: [String: [String]]? = nil, nextToken: String? = nil, segmentName: String) {
+        public init(communityMatches: [String]? = nil, coreNetworkId: String, edgeLocation: String, exactAsPathMatches: [String]? = nil, exactPrefixMatches: [String]? = nil, localPreferenceMatches: [String]? = nil, longestPrefixMatches: [String]? = nil, maxResults: Int? = nil, medMatches: [String]? = nil, nextHopFilters: [String: [String]]? = nil, nextToken: String? = nil, segmentName: String, subnetOfMatches: [String]? = nil, supernetOfMatches: [String]? = nil) {
             self.communityMatches = communityMatches
             self.coreNetworkId = coreNetworkId
             self.edgeLocation = edgeLocation
             self.exactAsPathMatches = exactAsPathMatches
+            self.exactPrefixMatches = exactPrefixMatches
             self.localPreferenceMatches = localPreferenceMatches
+            self.longestPrefixMatches = longestPrefixMatches
             self.maxResults = maxResults
             self.medMatches = medMatches
             self.nextHopFilters = nextHopFilters
             self.nextToken = nextToken
             self.segmentName = segmentName
+            self.subnetOfMatches = subnetOfMatches
+            self.supernetOfMatches = supernetOfMatches
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -5593,12 +7559,16 @@ extension NetworkManager {
             request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
             try container.encode(self.edgeLocation, forKey: .edgeLocation)
             try container.encodeIfPresent(self.exactAsPathMatches, forKey: .exactAsPathMatches)
+            try container.encodeIfPresent(self.exactPrefixMatches, forKey: .exactPrefixMatches)
             try container.encodeIfPresent(self.localPreferenceMatches, forKey: .localPreferenceMatches)
+            try container.encodeIfPresent(self.longestPrefixMatches, forKey: .longestPrefixMatches)
             request.encodeQuery(self.maxResults, key: "maxResults")
             try container.encodeIfPresent(self.medMatches, forKey: .medMatches)
             try container.encodeIfPresent(self.nextHopFilters, forKey: .nextHopFilters)
             request.encodeQuery(self.nextToken, key: "nextToken")
             try container.encode(self.segmentName, forKey: .segmentName)
+            try container.encodeIfPresent(self.subnetOfMatches, forKey: .subnetOfMatches)
+            try container.encodeIfPresent(self.supernetOfMatches, forKey: .supernetOfMatches)
         }
 
         public func validate(name: String) throws {
@@ -5615,9 +7585,17 @@ extension NetworkManager {
                 try validate($0, name: "exactAsPathMatches[]", parent: name, max: 256)
                 try validate($0, name: "exactAsPathMatches[]", parent: name, pattern: "^[\\s\\S]*$")
             }
+            try self.exactPrefixMatches?.forEach {
+                try validate($0, name: "exactPrefixMatches[]", parent: name, max: 256)
+                try validate($0, name: "exactPrefixMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
             try self.localPreferenceMatches?.forEach {
                 try validate($0, name: "localPreferenceMatches[]", parent: name, max: 256)
                 try validate($0, name: "localPreferenceMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.longestPrefixMatches?.forEach {
+                try validate($0, name: "longestPrefixMatches[]", parent: name, max: 256)
+                try validate($0, name: "longestPrefixMatches[]", parent: name, pattern: "^[\\s\\S]*$")
             }
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
@@ -5633,16 +7611,28 @@ extension NetworkManager {
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
             try self.validate(self.segmentName, name: "segmentName", parent: name, max: 256)
             try self.validate(self.segmentName, name: "segmentName", parent: name, pattern: "^[\\s\\S]*$")
+            try self.subnetOfMatches?.forEach {
+                try validate($0, name: "subnetOfMatches[]", parent: name, max: 256)
+                try validate($0, name: "subnetOfMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.supernetOfMatches?.forEach {
+                try validate($0, name: "supernetOfMatches[]", parent: name, max: 256)
+                try validate($0, name: "supernetOfMatches[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
         }
 
         private enum CodingKeys: String, CodingKey {
             case communityMatches = "CommunityMatches"
             case edgeLocation = "EdgeLocation"
             case exactAsPathMatches = "ExactAsPathMatches"
+            case exactPrefixMatches = "ExactPrefixMatches"
             case localPreferenceMatches = "LocalPreferenceMatches"
+            case longestPrefixMatches = "LongestPrefixMatches"
             case medMatches = "MedMatches"
             case nextHopFilters = "NextHopFilters"
             case segmentName = "SegmentName"
+            case subnetOfMatches = "SubnetOfMatches"
+            case supernetOfMatches = "SupernetOfMatches"
         }
     }
 
@@ -5707,6 +7697,118 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case coreNetworks = "CoreNetworks"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListNetworkScopePrincipalsRequest: AWSEncodableShape {
+        /// The maximum number of results to return. Valid values are from 1 to 500.
+        public let maxResults: Int?
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than MaxResults principals and still include a NextToken. You can specify from 1 to 100 principals.
+        public let principals: [String]?
+
+        @inlinable
+        public init(maxResults: Int? = nil, networkScopeId: String, nextToken: String? = nil, principals: [String]? = nil) {
+            self.maxResults = maxResults
+            self.networkScopeId = networkScopeId
+            self.nextToken = nextToken
+            self.principals = principals
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.principals, key: "principals")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.principals?.forEach {
+                try validate($0, name: "principals[]", parent: name, max: 68)
+                try validate($0, name: "principals[]", parent: name, min: 1)
+                try validate($0, name: "principals[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.principals, name: "principals", parent: name, max: 100)
+            try self.validate(self.principals, name: "principals", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListNetworkScopePrincipalsResponse: AWSDecodableShape {
+        /// Information about the principals.
+        public let networkScopePrincipals: [NetworkScopePrincipal]
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(networkScopePrincipals: [NetworkScopePrincipal], nextToken: String? = nil) {
+            self.networkScopePrincipals = networkScopePrincipals
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScopePrincipals = "NetworkScopePrincipals"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListNetworkScopesRequest: AWSEncodableShape {
+        /// The maximum number of results to return. Valid values are from 1 to 500.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListNetworkScopesResponse: AWSDecodableShape {
+        /// Information about the network scopes.
+        public let networkScopes: [NetworkScopeSummary]
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(networkScopes: [NetworkScopeSummary], nextToken: String? = nil) {
+            self.networkScopes = networkScopes
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScopes = "NetworkScopes"
             case nextToken = "NextToken"
         }
     }
@@ -5826,6 +7928,160 @@ extension NetworkManager {
         }
     }
 
+    public struct ListSSERegionsRequest: AWSEncodableShape {
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The SSE provider.
+        public let sseVendor: String
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, sseVendor: String) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sseVendor = sseVendor
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.sseVendor, key: "sseVendor")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.sseVendor, name: "sseVendor", parent: name, max: 64)
+            try self.validate(self.sseVendor, name: "sseVendor", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListSSERegionsResponse: AWSDecodableShape {
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The Regions where the SSE provider is available.
+        public let regions: [String]
+
+        @inlinable
+        public init(nextToken: String? = nil, regions: [String]) {
+            self.nextToken = nextToken
+            self.regions = regions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case regions = "Regions"
+        }
+    }
+
+    public struct ListSseConnectTransitGatewayAttachmentsRequest: AWSEncodableShape {
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.
+        public let sseConnectId: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, sseConnectId: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sseConnectId = sseConnectId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.sseConnectId, key: "sseConnectId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListSseConnectTransitGatewayAttachmentsResponse: AWSDecodableShape {
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The SSE connect transit gateway attachments.
+        public let sseConnectTransitGatewayAttachments: [SseConnectTransitGatewayAttachment]
+
+        @inlinable
+        public init(nextToken: String? = nil, sseConnectTransitGatewayAttachments: [SseConnectTransitGatewayAttachment]) {
+            self.nextToken = nextToken
+            self.sseConnectTransitGatewayAttachments = sseConnectTransitGatewayAttachments
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case sseConnectTransitGatewayAttachments = "SseConnectTransitGatewayAttachments"
+        }
+    }
+
+    public struct ListSseConnectsRequest: AWSEncodableShape {
+        /// The maximum number of results to return.
+        public let maxResults: Int?
+        /// The token for the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListSseConnectsResponse: AWSDecodableShape {
+        /// The token for the next page of results.
+        public let nextToken: String?
+        /// The SSE connects.
+        public let sseConnects: [SseConnect]
+
+        @inlinable
+        public init(nextToken: String? = nil, sseConnects: [SseConnect]) {
+            self.nextToken = nextToken
+            self.sseConnects = sseConnects
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case sseConnects = "SseConnects"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the resource.
         public let resourceArn: String
@@ -5891,6 +8147,83 @@ extension NetworkManager {
             case address = "Address"
             case latitude = "Latitude"
             case longitude = "Longitude"
+        }
+    }
+
+    public struct MultipathResilienceChangeValues: AWSDecodableShape {
+        /// A set of two edge locations.
+        public let edgeSets: [[String]]?
+        /// The mode (best-effort/disabled) of multipath resilience.
+        public let mode: MultipathResilienceMode?
+
+        @inlinable
+        public init(edgeSets: [[String]]? = nil, mode: MultipathResilienceMode? = nil) {
+            self.edgeSets = edgeSets
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case edgeSets = "EdgeSets"
+            case mode = "Mode"
+        }
+    }
+
+    public struct NatRule: AWSDecodableShape {
+        /// The source CIDR block that the rule matches for traffic from the attachment.
+        public let matchSourceCidr: String?
+        /// The CIDR block that matching source addresses are translated to.
+        public let natCidr: String?
+        /// The rule number. Rule numbers identify the rules of an attachment and don't set the order in which rules are evaluated.
+        public let ruleNumber: Int?
+        /// The state of the NAT rule. The possible values are the following:    CREATING: The rule is being created.    MODIFYING: The rule is being modified.    DELETING: The rule is being deleted.    ACTIVATING: NAT gateway support is being enabled, and the rule is being applied.    ACTIVATED: NAT gateway support is enabled, and the rule is applied.    DEACTIVATING: NAT gateway support is being disabled, and the rule is being removed from use.    DEACTIVATED: NAT gateway support is disabled, and the rule isn't applied.    FAILED: The attachment failed to be created, and the rule isn't applied.    PENDING_ATTACHMENT_ACCEPTANCE: The attachment is pending acceptance. The rule is applied after the attachment is accepted.
+        public let state: NatRuleState?
+
+        @inlinable
+        public init(matchSourceCidr: String? = nil, natCidr: String? = nil, ruleNumber: Int? = nil, state: NatRuleState? = nil) {
+            self.matchSourceCidr = matchSourceCidr
+            self.natCidr = natCidr
+            self.ruleNumber = ruleNumber
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case matchSourceCidr = "MatchSourceCidr"
+            case natCidr = "NatCidr"
+            case ruleNumber = "RuleNumber"
+            case state = "State"
+        }
+    }
+
+    public struct NatRuleRequest: AWSEncodableShape {
+        /// The IPv4 CIDR block to match against the source address of traffic from the attachment. The CIDR block can't overlap with the multicast range (224.0.0.0/4).
+        public let matchSourceCidr: String
+        /// The IPv4 CIDR block to translate matching source addresses to. The prefix length must be the same as the prefix length of MatchSourceCidr. The CIDR block must be within a private (RFC 1918) or shared address space (RFC 6598) range. The CIDR blocks of the NAT rules of an attachment can't overlap with each other.
+        public let natCidr: String
+        /// The rule number, from 1 to 32766. Each rule number must be unique for the attachment.
+        public let ruleNumber: Int
+
+        @inlinable
+        public init(matchSourceCidr: String, natCidr: String, ruleNumber: Int) {
+            self.matchSourceCidr = matchSourceCidr
+            self.natCidr = natCidr
+            self.ruleNumber = ruleNumber
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.matchSourceCidr, name: "matchSourceCidr", parent: name, max: 50)
+            try self.validate(self.matchSourceCidr, name: "matchSourceCidr", parent: name, min: 1)
+            try self.validate(self.matchSourceCidr, name: "matchSourceCidr", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.natCidr, name: "natCidr", parent: name, max: 50)
+            try self.validate(self.natCidr, name: "natCidr", parent: name, min: 1)
+            try self.validate(self.natCidr, name: "natCidr", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.ruleNumber, name: "ruleNumber", parent: name, max: 32766)
+            try self.validate(self.ruleNumber, name: "ruleNumber", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case matchSourceCidr = "MatchSourceCidr"
+            case natCidr = "NatCidr"
+            case ruleNumber = "RuleNumber"
         }
     }
 
@@ -6019,17 +8352,23 @@ extension NetworkManager {
         public let destinationCidrBlock: String?
         /// The destinations.
         public let destinations: [NetworkRouteDestination]?
+        /// How the route changes when the policy version is applied, compared to the current routes of the core network. Only ListCoreNetworkDryRunRoutes returns this value. Possible values:  ADDED - The policy version adds the route.  REMOVED - The policy version removes the route.  UPDATED - The policy version changes the route.  NO_CHANGES - The policy version doesn't change the route.
+        public let dryRunChangeState: DryRunChangeState?
+        /// Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only ListCoreNetworkDryRunRoutes returns this value.
+        public let isOverlappingRoute: Bool?
         /// The ID of the prefix list.
         public let prefixListId: String?
-        /// The route state. The possible values are active and blackhole.
+        /// The route state. The possible values are ACTIVE, BLACKHOLE, and PENDING_DEPLOYMENT.  PENDING_DEPLOYMENT - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only ListCoreNetworkDryRunRoutes returns this value.
         public let state: RouteState?
-        /// The route type. The possible values are propagated and static.
+        /// The route type. The possible values are PROPAGATED, STATIC, and SYSTEM. A SYSTEM route is installed by the core network for the NAT CIDR block of an attachment's NAT rule.
         public let type: RouteType?
 
         @inlinable
-        public init(destinationCidrBlock: String? = nil, destinations: [NetworkRouteDestination]? = nil, prefixListId: String? = nil, state: RouteState? = nil, type: RouteType? = nil) {
+        public init(destinationCidrBlock: String? = nil, destinations: [NetworkRouteDestination]? = nil, dryRunChangeState: DryRunChangeState? = nil, isOverlappingRoute: Bool? = nil, prefixListId: String? = nil, state: RouteState? = nil, type: RouteType? = nil) {
             self.destinationCidrBlock = destinationCidrBlock
             self.destinations = destinations
+            self.dryRunChangeState = dryRunChangeState
+            self.isOverlappingRoute = isOverlappingRoute
             self.prefixListId = prefixListId
             self.state = state
             self.type = type
@@ -6038,6 +8377,8 @@ extension NetworkManager {
         private enum CodingKeys: String, CodingKey {
             case destinationCidrBlock = "DestinationCidrBlock"
             case destinations = "Destinations"
+            case dryRunChangeState = "DryRunChangeState"
+            case isOverlappingRoute = "IsOverlappingRoute"
             case prefixListId = "PrefixListId"
             case state = "State"
             case type = "Type"
@@ -6079,6 +8420,152 @@ extension NetworkManager {
             case resourceType = "ResourceType"
             case segmentName = "SegmentName"
             case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+        }
+    }
+
+    public struct NetworkScope: AWSDecodableShape {
+        /// How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS, the account can be any AWS account. With ORGANIZATIONS, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.
+        public let accessMode: NetworkScopeAccessMode
+        /// The date and time that the network scope was created.
+        public let createdAt: Date
+        /// The name of the network scope.
+        public let name: String
+        /// The Amazon Resource Name (ARN) of the network scope.
+        public let networkScopeArn: String
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The AWS Regions that the network scope covers.
+        public let networkScopeRegions: [String]
+        /// The state of the network scope. The possible values are the following:    PENDING: The network scope is being created.    AVAILABLE: The network scope is ready to use.    UPDATING: A change to the Regions of the network scope is being applied.    DELETING: The network scope is being deleted.    DELETED: The network scope is deleted. GetNetworkScope and ListNetworkScopes return it for 2 hours.    FAILED: A prerequisite that you must complete blocked the creation or the deletion of the network scope. The network scope isn't in use, StateReason describes what to complete, and deleting the network scope is the only way to leave this state. A change that's blocked by a prerequisite that you must complete leaves the network scope AVAILABLE with a StateReason. If a change fails for another reason, the network scope stays UPDATING while the change is retried.
+        public let state: NetworkScopeState
+        /// The reason for the current state of the network scope. A FAILED network scope always has a reason. An AVAILABLE network scope has a reason when there's a prerequisite that you must complete. For an AVAILABLE network scope, the reason clears after you resolve the cause and the network scope is next checked. A FAILED network scope keeps its reason until you delete it.
+        public let stateReason: NetworkScopeStateReason?
+
+        @inlinable
+        public init(accessMode: NetworkScopeAccessMode, createdAt: Date, name: String, networkScopeArn: String, networkScopeId: String, networkScopeRegions: [String], state: NetworkScopeState, stateReason: NetworkScopeStateReason? = nil) {
+            self.accessMode = accessMode
+            self.createdAt = createdAt
+            self.name = name
+            self.networkScopeArn = networkScopeArn
+            self.networkScopeId = networkScopeId
+            self.networkScopeRegions = networkScopeRegions
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessMode = "AccessMode"
+            case createdAt = "CreatedAt"
+            case name = "Name"
+            case networkScopeArn = "NetworkScopeArn"
+            case networkScopeId = "NetworkScopeId"
+            case networkScopeRegions = "NetworkScopeRegions"
+            case state = "State"
+            case stateReason = "StateReason"
+        }
+    }
+
+    public struct NetworkScopePrincipal: AWSDecodableShape {
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The principal.
+        public let principal: String
+        /// The AWS Regions of the network scope. A principal always has all of the Regions of the network scope. If the account isn't covered in a Region for a reason that you must fix, StateReason says so.
+        public let principalRegions: [String]
+        /// The state of the principal. The possible values are the following:    ASSOCIATING: The principal is being associated with the network scope.    ASSOCIATED: The principal is associated with the network scope.    FAILED: The principal isn't covered in any Region of the network scope. If you must fix the cause, StateReason describes it. The association is retried, and the principal becomes ASSOCIATED when it's covered in at least one Region.    DISASSOCIATING: The principal is being disassociated from the network scope.    DISASSOCIATED: The principal is disassociated from the network scope. The network scope then removes the principal, so ListNetworkScopePrincipals no longer returns it.    INACTIVE: The principal no longer qualifies for the network scope, because the account left the organization or the network scope's owner lost its standing in the organization. The network scope keeps the principal but doesn't cover it, and StateReason describes the cause. The principal returns to ASSOCIATING when the cause is resolved. This state applies only to network scopes with the ORGANIZATIONS access mode.
+        public let state: NetworkScopePrincipalState
+        /// The reason for the current state of the principal. A reason is always returned for a principal in the INACTIVE state. For a principal in the FAILED state, or in the ASSOCIATED state when it covers only some of the Regions of the network scope, a reason is returned when the cause is one that you must fix. A reason is also returned for a principal in the DISASSOCIATING state when you must complete a prerequisite to finish removing it.
+        public let stateReason: NetworkScopePrincipalStateReason?
+
+        @inlinable
+        public init(networkScopeId: String, principal: String, principalRegions: [String], state: NetworkScopePrincipalState, stateReason: NetworkScopePrincipalStateReason? = nil) {
+            self.networkScopeId = networkScopeId
+            self.principal = principal
+            self.principalRegions = principalRegions
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScopeId = "NetworkScopeId"
+            case principal = "Principal"
+            case principalRegions = "PrincipalRegions"
+            case state = "State"
+            case stateReason = "StateReason"
+        }
+    }
+
+    public struct NetworkScopePrincipalStateReason: AWSDecodableShape {
+        /// A stable code that identifies why the resource is in its current state. Branch on this value rather than on Message.
+        public let code: NetworkScopePrincipalStateReasonCode?
+        /// A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.
+        public let message: String?
+
+        @inlinable
+        public init(code: NetworkScopePrincipalStateReasonCode? = nil, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
+    public struct NetworkScopeStateReason: AWSDecodableShape {
+        /// A stable code that identifies why the resource is in its current state. Branch on this value rather than on Message.
+        public let code: NetworkScopeStateReasonCode?
+        /// A human-readable description of the reason, including details such as the action that was denied, the account, or the Region. Don't parse this value to determine state.
+        public let message: String?
+
+        @inlinable
+        public init(code: NetworkScopeStateReasonCode? = nil, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
+    public struct NetworkScopeSummary: AWSDecodableShape {
+        /// How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS, the account can be any AWS account. With ORGANIZATIONS, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.
+        public let accessMode: NetworkScopeAccessMode
+        /// The date and time that the network scope was created.
+        public let createdAt: Date
+        /// The name of the network scope.
+        public let name: String
+        /// The Amazon Resource Name (ARN) of the network scope.
+        public let networkScopeArn: String
+        /// The ID of the network scope.
+        public let networkScopeId: String
+        /// The state of the network scope. To see the Regions of the network scope, call GetNetworkScope.
+        public let state: NetworkScopeState
+        /// The reason for the current state of the network scope, if a reason applies.
+        public let stateReason: NetworkScopeStateReason?
+
+        @inlinable
+        public init(accessMode: NetworkScopeAccessMode, createdAt: Date, name: String, networkScopeArn: String, networkScopeId: String, state: NetworkScopeState, stateReason: NetworkScopeStateReason? = nil) {
+            self.accessMode = accessMode
+            self.createdAt = createdAt
+            self.name = name
+            self.networkScopeArn = networkScopeArn
+            self.networkScopeId = networkScopeId
+            self.state = state
+            self.stateReason = stateReason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accessMode = "AccessMode"
+            case createdAt = "CreatedAt"
+            case name = "Name"
+            case networkScopeArn = "NetworkScopeArn"
+            case networkScopeId = "NetworkScopeId"
+            case state = "State"
+            case stateReason = "StateReason"
         }
     }
 
@@ -6185,7 +8672,7 @@ extension NetworkManager {
         public let createdAt: Date?
         /// The edge location for the peer.
         public let edgeLocation: String?
-        /// Describes the error associated with the Connect peer request.
+        /// Describes the error associated with the peering request.
         public let lastModificationErrors: [PeeringError]?
         /// The ID of the account owner.
         public let ownerAccountId: String?
@@ -6275,7 +8762,7 @@ extension NetworkManager {
     }
 
     public struct PrefixListAssociation: AWSDecodableShape {
-        /// The core network id in the association.
+        /// The ID of the core network in the association.
         public let coreNetworkId: String?
         /// The alias of the prefix list in the association.
         public let prefixListAlias: String?
@@ -7072,6 +9559,333 @@ extension NetworkManager {
         }
     }
 
+    public struct SseConnect: AWSDecodableShape {
+        /// The Regions where the SSE connect has attachments.
+        public let attachmentRegions: [SseConnectAttachmentRegion]?
+        /// The timestamp when the SSE connect was created.
+        public let createdAt: Date?
+        /// The description of the SSE connect.
+        public let description: String?
+        /// The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of the SSE connect. Link the SSE connect before you add attachments.    PENDING – Account linking is in progress.    LINKED – Account linking is complete.    NOT_LINKED – The SSE connect isn't linked to an account with the SSE provider.
+        public let partnerLinkStatus: SseConnectPartnerLinkStatus?
+        /// The ARN of the SSE connect.
+        public let sseConnectArn: String?
+        /// The ID of the SSE connect.
+        public let sseConnectId: String?
+        /// The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.
+        public let sseRegions: [SseConnectSseRegion]?
+        /// The SSE provider.
+        public let sseVendor: String?
+        /// The state of the SSE connect. Valid values:    CREATING – The SSE connect is being created.    AVAILABLE – The SSE connect is available for use.    UPDATING – An update is in progress.    FAILED – The operation didn't complete.    DELETING – The SSE connect is being deleted.    DELETED – The SSE connect was deleted.
+        public let state: SseConnectState?
+        /// The tags associated with the SSE connect.
+        public let tags: [Tag]?
+        /// The timestamp when the SSE connect was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(attachmentRegions: [SseConnectAttachmentRegion]? = nil, createdAt: Date? = nil, description: String? = nil, partnerLinkStatus: SseConnectPartnerLinkStatus? = nil, sseConnectArn: String? = nil, sseConnectId: String? = nil, sseRegions: [SseConnectSseRegion]? = nil, sseVendor: String? = nil, state: SseConnectState? = nil, tags: [Tag]? = nil, updatedAt: Date? = nil) {
+            self.attachmentRegions = attachmentRegions
+            self.createdAt = createdAt
+            self.description = description
+            self.partnerLinkStatus = partnerLinkStatus
+            self.sseConnectArn = sseConnectArn
+            self.sseConnectId = sseConnectId
+            self.sseRegions = sseRegions
+            self.sseVendor = sseVendor
+            self.state = state
+            self.tags = tags
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentRegions = "AttachmentRegions"
+            case createdAt = "CreatedAt"
+            case description = "Description"
+            case partnerLinkStatus = "PartnerLinkStatus"
+            case sseConnectArn = "SseConnectArn"
+            case sseConnectId = "SseConnectId"
+            case sseRegions = "SseRegions"
+            case sseVendor = "SseVendor"
+            case state = "State"
+            case tags = "Tags"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct SseConnectAttachment: AWSDecodableShape {
+        /// The attachment details.
+        public let attachment: Attachment?
+        /// The ARN of the SSE connect.
+        public let sseConnectArn: String?
+
+        @inlinable
+        public init(attachment: Attachment? = nil, sseConnectArn: String? = nil) {
+            self.attachment = attachment
+            self.sseConnectArn = sseConnectArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachment = "Attachment"
+            case sseConnectArn = "SseConnectArn"
+        }
+    }
+
+    public struct SseConnectAttachmentRegion: AWSDecodableShape {
+        /// The name of the Region.
+        public let regionName: String?
+
+        @inlinable
+        public init(regionName: String? = nil) {
+            self.regionName = regionName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case regionName = "RegionName"
+        }
+    }
+
+    public struct SseConnectRoute: AWSDecodableShape {
+        /// The destination CIDR block of the route.
+        public let destinationCidrBlock: String?
+        /// The destinations of the route.
+        public let destinations: [SseConnectRouteDestination]?
+        /// The source of the traffic that this route applies to. Valid values:    SSE – Traffic that the SSE connect receives from the SSE provider.    ATTACHED_NETWORK – Traffic that the SSE connect receives from an attached transit gateway or core network.
+        public let source: SseConnectRouteSource?
+
+        @inlinable
+        public init(destinationCidrBlock: String? = nil, destinations: [SseConnectRouteDestination]? = nil, source: SseConnectRouteSource? = nil) {
+            self.destinationCidrBlock = destinationCidrBlock
+            self.destinations = destinations
+            self.source = source
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destinationCidrBlock = "DestinationCidrBlock"
+            case destinations = "Destinations"
+            case source = "Source"
+        }
+    }
+
+    public struct SseConnectRouteDestination: AWSDecodableShape {
+        /// The core network destination, if the route points to an SSE connect core network attachment.
+        public let coreNetworkDestination: SseRouteCoreNetworkDestination?
+        /// The SSE provider destination, if the route points to the SSE provider.
+        public let sseDestination: SseRouteSseDestination?
+        /// The transit gateway destination, if the route points to an SSE connect transit gateway attachment.
+        public let transitGatewayDestination: SseRouteTransitGatewayDestination?
+
+        @inlinable
+        public init(coreNetworkDestination: SseRouteCoreNetworkDestination? = nil, sseDestination: SseRouteSseDestination? = nil, transitGatewayDestination: SseRouteTransitGatewayDestination? = nil) {
+            self.coreNetworkDestination = coreNetworkDestination
+            self.sseDestination = sseDestination
+            self.transitGatewayDestination = transitGatewayDestination
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case coreNetworkDestination = "CoreNetworkDestination"
+            case sseDestination = "SseDestination"
+            case transitGatewayDestination = "TransitGatewayDestination"
+        }
+    }
+
+    public struct SseConnectSseRegion: AWSDecodableShape {
+        /// The health of the connection between the SSE connect and the SSE provider in the Region.
+        public let peerHealthStatus: SseConnectPeerHealthStatus?
+        /// The name of the Region.
+        public let regionName: String?
+
+        @inlinable
+        public init(peerHealthStatus: SseConnectPeerHealthStatus? = nil, regionName: String? = nil) {
+            self.peerHealthStatus = peerHealthStatus
+            self.regionName = regionName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case peerHealthStatus = "PeerHealthStatus"
+            case regionName = "RegionName"
+        }
+    }
+
+    public struct SseConnectTransitGatewayAttachment: AWSDecodableShape {
+        /// The timestamp when the attachment was created.
+        public let createdAt: Date?
+        /// The ID of the account that owns the attachment.
+        public let ownerAccountId: String?
+        /// The ID of the SSE connect.
+        public let sseConnectId: String?
+        /// The ARN of the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachmentArn: String?
+        /// The ID of the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachmentId: String?
+        /// The state of the attachment. Valid values:    CREATING – The attachment is being created.    PENDING_ATTACHMENT_ACCEPTANCE – The transit gateway owner must accept the attachment.    AVAILABLE – The attachment is available for routing.    UPDATING – An update is in progress.    FAILED – The attachment couldn't be created or updated.    REJECTED – The transit gateway owner rejected the attachment.    DELETING – The attachment is being deleted.    DELETED – The attachment was deleted.
+        public let state: SseConnectTransitGatewayAttachmentState?
+        /// The reason for the current state of the attachment, if available.
+        public let stateReason: SseConnectTransitGatewayAttachmentStateReason?
+        /// The tags associated with the attachment.
+        public let tags: [Tag]?
+        /// The ARN of the transit gateway.
+        public let transitGatewayArn: String?
+        /// The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway route table association and propagation.
+        public let transitGatewayAttachmentId: String?
+        /// The timestamp when the attachment was last updated.
+        public let updatedAt: Date?
+
+        @inlinable
+        public init(createdAt: Date? = nil, ownerAccountId: String? = nil, sseConnectId: String? = nil, sseConnectTransitGatewayAttachmentArn: String? = nil, sseConnectTransitGatewayAttachmentId: String? = nil, state: SseConnectTransitGatewayAttachmentState? = nil, stateReason: SseConnectTransitGatewayAttachmentStateReason? = nil, tags: [Tag]? = nil, transitGatewayArn: String? = nil, transitGatewayAttachmentId: String? = nil, updatedAt: Date? = nil) {
+            self.createdAt = createdAt
+            self.ownerAccountId = ownerAccountId
+            self.sseConnectId = sseConnectId
+            self.sseConnectTransitGatewayAttachmentArn = sseConnectTransitGatewayAttachmentArn
+            self.sseConnectTransitGatewayAttachmentId = sseConnectTransitGatewayAttachmentId
+            self.state = state
+            self.stateReason = stateReason
+            self.tags = tags
+            self.transitGatewayArn = transitGatewayArn
+            self.transitGatewayAttachmentId = transitGatewayAttachmentId
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "CreatedAt"
+            case ownerAccountId = "OwnerAccountId"
+            case sseConnectId = "SseConnectId"
+            case sseConnectTransitGatewayAttachmentArn = "SseConnectTransitGatewayAttachmentArn"
+            case sseConnectTransitGatewayAttachmentId = "SseConnectTransitGatewayAttachmentId"
+            case state = "State"
+            case stateReason = "StateReason"
+            case tags = "Tags"
+            case transitGatewayArn = "TransitGatewayArn"
+            case transitGatewayAttachmentId = "TransitGatewayAttachmentId"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
+    public struct SseConnectTransitGatewayAttachmentStateReason: AWSDecodableShape {
+        /// The reason code. TRANSIT_GATEWAY_OWNER_REJECTED means that the transit gateway owner rejected the attachment.
+        public let code: SseConnectTransitGatewayAttachmentStateReasonCode?
+        /// A message that describes the reason for the state.
+        public let message: String?
+
+        @inlinable
+        public init(code: SseConnectTransitGatewayAttachmentStateReasonCode? = nil, message: String? = nil) {
+            self.code = code
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+        }
+    }
+
+    public struct SseRouteCoreNetworkDestination: AWSDecodableShape {
+        /// The ID of the SSE connect core network attachment.
+        public let sseConnectCoreNetworkAttachmentId: String?
+
+        @inlinable
+        public init(sseConnectCoreNetworkAttachmentId: String? = nil) {
+            self.sseConnectCoreNetworkAttachmentId = sseConnectCoreNetworkAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectCoreNetworkAttachmentId = "SseConnectCoreNetworkAttachmentId"
+        }
+    }
+
+    public struct SseRouteSseDestination: AWSDecodableShape {
+        /// The Region of the SSE provider destination.
+        public let sseRegion: String?
+        /// The type of SSE provider route. Valid values:    DEFAULT – A default route that sends traffic from your network to the SSE provider.    SNAT – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.
+        public let sseRouteType: SseRouteType?
+        /// The SSE provider.
+        public let sseVendor: String?
+
+        @inlinable
+        public init(sseRegion: String? = nil, sseRouteType: SseRouteType? = nil, sseVendor: String? = nil) {
+            self.sseRegion = sseRegion
+            self.sseRouteType = sseRouteType
+            self.sseVendor = sseVendor
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseRegion = "SseRegion"
+            case sseRouteType = "SseRouteType"
+            case sseVendor = "SseVendor"
+        }
+    }
+
+    public struct SseRouteTransitGatewayDestination: AWSDecodableShape {
+        /// The ID of the SSE connect transit gateway attachment.
+        public let sseConnectTransitGatewayAttachmentId: String?
+
+        @inlinable
+        public init(sseConnectTransitGatewayAttachmentId: String? = nil) {
+            self.sseConnectTransitGatewayAttachmentId = sseConnectTransitGatewayAttachmentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnectTransitGatewayAttachmentId = "SseConnectTransitGatewayAttachmentId"
+        }
+    }
+
+    public struct StartCoreNetworkPolicyDryRunRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the PENDING state for the policy version, the service returns the current DryRunState of that dry run and doesn't start another dry run.
+        public let clientToken: String?
+        /// The ID of the core network.
+        public let coreNetworkId: String
+        /// The ID of the policy version for which to start the dry run.
+        public let policyVersionId: Int
+
+        @inlinable
+        public init(clientToken: String? = StartCoreNetworkPolicyDryRunRequest.idempotencyToken(), coreNetworkId: String, policyVersionId: Int) {
+            self.clientToken = clientToken
+            self.coreNetworkId = coreNetworkId
+            self.policyVersionId = policyVersionId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.coreNetworkId, key: "CoreNetworkId")
+            request.encodePath(self.policyVersionId, key: "PolicyVersionId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, max: 50)
+            try self.validate(self.coreNetworkId, name: "coreNetworkId", parent: name, pattern: "^core-network-([0-9a-f]{8,17})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+        }
+    }
+
+    public struct StartCoreNetworkPolicyDryRunResponse: AWSDecodableShape {
+        /// The ID of the core network.
+        public let coreNetworkId: String?
+        /// The state of the dry run.
+        public let dryRunState: DryRunState?
+        /// The ID of the policy version.
+        public let policyVersionId: Int?
+
+        @inlinable
+        public init(coreNetworkId: String? = nil, dryRunState: DryRunState? = nil, policyVersionId: Int? = nil) {
+            self.coreNetworkId = coreNetworkId
+            self.dryRunState = dryRunState
+            self.policyVersionId = policyVersionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case coreNetworkId = "CoreNetworkId"
+            case dryRunState = "DryRunState"
+            case policyVersionId = "PolicyVersionId"
+        }
+    }
+
     public struct StartOrganizationServiceAccessUpdateRequest: AWSEncodableShape {
         /// The action to take for the update request. This can be either ENABLE or DISABLE.
         public let action: String
@@ -7396,6 +10210,82 @@ extension NetworkManager {
         public init() {}
     }
 
+    public struct UpdateAttachmentNatConfigurationRequest: AWSEncodableShape {
+        /// The ID of the attachment to update the NAT configuration for.
+        public let attachmentId: String
+        /// The client token associated with the request.
+        public let clientToken: String?
+        /// The complete set of NAT rules for the attachment, up to 50 rules. The rules that you specify replace the existing rules of the attachment, matched by rule number. Existing rules that aren't included in the request are deleted. To delete all NAT rules, specify an empty list. You can delete all NAT rules only when NAT gateway support is disabled, or when you disable it in the same request. If you omit this parameter, the existing rules are unchanged.
+        public let natGatewayRules: [NatRuleRequest]?
+        /// Specifies whether to enable or disable NAT gateway support on the attachment. When you disable NAT gateway support, the attachment keeps its NAT rules but doesn't apply them. To enable NAT gateway support, the attachment must have at least one NAT rule, either specified in this request or already configured on the attachment. If you omit this parameter, NAT gateway support is unchanged.
+        public let natGatewaySupport: NatGatewaySupportValue?
+        /// Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. If you omit this parameter, the current value is unchanged.
+        public let natSystemRouteSupport: Bool?
+
+        @inlinable
+        public init(attachmentId: String, clientToken: String? = UpdateAttachmentNatConfigurationRequest.idempotencyToken(), natGatewayRules: [NatRuleRequest]? = nil, natGatewaySupport: NatGatewaySupportValue? = nil, natSystemRouteSupport: Bool? = nil) {
+            self.attachmentId = attachmentId
+            self.clientToken = clientToken
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.attachmentId, key: "AttachmentId")
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.natGatewayRules, forKey: .natGatewayRules)
+            try container.encodeIfPresent(self.natGatewaySupport, forKey: .natGatewaySupport)
+            try container.encodeIfPresent(self.natSystemRouteSupport, forKey: .natSystemRouteSupport)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, max: 50)
+            try self.validate(self.attachmentId, name: "attachmentId", parent: name, pattern: "^attachment-([0-9a-f]{8,17})$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 256)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\s\\S]*$")
+            try self.natGatewayRules?.forEach {
+                try $0.validate(name: "\(name).natGatewayRules[]")
+            }
+            try self.validate(self.natGatewayRules, name: "natGatewayRules", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "ClientToken"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
+        }
+    }
+
+    public struct UpdateAttachmentNatConfigurationResponse: AWSDecodableShape {
+        /// The ID of the attachment.
+        public let attachmentId: String?
+        /// The NAT rules of the attachment, including rules that are being deleted.
+        public let natGatewayRules: [NatRule]?
+        /// The state of NAT gateway support on the attachment. The transitional states ENABLING and DISABLING change to ENABLED or DISABLED after the update is applied. The state is PENDING_ATTACHMENT_ACCEPTANCE when NAT gateway support is enabled on an attachment that is pending acceptance.
+        public let natGatewaySupport: NatGatewaySupportState?
+        /// Indicates whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules.
+        public let natSystemRouteSupport: Bool?
+
+        @inlinable
+        public init(attachmentId: String? = nil, natGatewayRules: [NatRule]? = nil, natGatewaySupport: NatGatewaySupportState? = nil, natSystemRouteSupport: Bool? = nil) {
+            self.attachmentId = attachmentId
+            self.natGatewayRules = natGatewayRules
+            self.natGatewaySupport = natGatewaySupport
+            self.natSystemRouteSupport = natSystemRouteSupport
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case attachmentId = "AttachmentId"
+            case natGatewayRules = "NatGatewayRules"
+            case natGatewaySupport = "NatGatewaySupport"
+            case natSystemRouteSupport = "NatSystemRouteSupport"
+        }
+    }
+
     public struct UpdateConnectionRequest: AWSEncodableShape {
         /// The ID of the link for the second device in the connection.
         public let connectedLinkId: String?
@@ -7458,6 +10348,51 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case connection = "Connection"
+        }
+    }
+
+    public struct UpdateContextStoreRequest: AWSEncodableShape {
+        /// The ID of the context store.
+        public let contextStoreId: String
+        /// The new description of the context store. Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.
+        public let description: String?
+
+        @inlinable
+        public init(contextStoreId: String, description: String? = nil) {
+            self.contextStoreId = contextStoreId
+            self.description = description
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.contextStoreId, key: "ContextStoreId")
+            try container.encodeIfPresent(self.description, forKey: .description)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, max: 50)
+            try self.validate(self.contextStoreId, name: "contextStoreId", parent: name, pattern: "^context-store-([0-9a-f]{8,17})$")
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+        }
+    }
+
+    public struct UpdateContextStoreResponse: AWSDecodableShape {
+        /// Information about the context store.
+        public let contextStore: ContextStore?
+
+        @inlinable
+        public init(contextStore: ContextStore? = nil) {
+            self.contextStore = contextStore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case contextStore = "ContextStore"
         }
     }
 
@@ -7825,6 +10760,65 @@ extension NetworkManager {
         }
     }
 
+    public struct UpdateNetworkScopeRequest: AWSEncodableShape {
+        /// The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.
+        public let name: String?
+        /// The ID of the network scope to update.
+        public let networkScopeId: String
+        /// The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.
+        public let networkScopeRegions: [String]?
+
+        @inlinable
+        public init(name: String? = nil, networkScopeId: String, networkScopeRegions: [String]? = nil) {
+            self.name = name
+            self.networkScopeId = networkScopeId
+            self.networkScopeRegions = networkScopeRegions
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.name, forKey: .name)
+            request.encodePath(self.networkScopeId, key: "NetworkScopeId")
+            try container.encodeIfPresent(self.networkScopeRegions, forKey: .networkScopeRegions)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.name, name: "name", parent: name, max: 128)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, max: 50)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, min: 1)
+            try self.validate(self.networkScopeId, name: "networkScopeId", parent: name, pattern: "^[\\s\\S]*$")
+            try self.networkScopeRegions?.forEach {
+                try validate($0, name: "networkScopeRegions[]", parent: name, max: 63)
+                try validate($0, name: "networkScopeRegions[]", parent: name, min: 1)
+                try validate($0, name: "networkScopeRegions[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.networkScopeRegions, name: "networkScopeRegions", parent: name, max: 50)
+            try self.validate(self.networkScopeRegions, name: "networkScopeRegions", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case name = "Name"
+            case networkScopeRegions = "NetworkScopeRegions"
+        }
+    }
+
+    public struct UpdateNetworkScopeResponse: AWSDecodableShape {
+        /// Information about the network scope.
+        public let networkScope: NetworkScope
+
+        @inlinable
+        public init(networkScope: NetworkScope) {
+            self.networkScope = networkScope
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkScope = "NetworkScope"
+        }
+    }
+
     public struct UpdateSiteRequest: AWSEncodableShape {
         /// A description of your site. Constraints: Maximum length of 256 characters.
         public let description: String?
@@ -7879,6 +10873,69 @@ extension NetworkManager {
 
         private enum CodingKeys: String, CodingKey {
             case site = "Site"
+        }
+    }
+
+    public struct UpdateSseConnectRequest: AWSEncodableShape {
+        /// The new description of the SSE connect. If you omit this parameter, the description is unchanged.
+        public let description: String?
+        /// Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+        public let dryRun: Bool?
+        /// The ID of the SSE connect to update.
+        public let sseConnectId: String
+        /// The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.
+        public let sseRegions: [String]?
+
+        @inlinable
+        public init(description: String? = nil, dryRun: Bool? = nil, sseConnectId: String, sseRegions: [String]? = nil) {
+            self.description = description
+            self.dryRun = dryRun
+            self.sseConnectId = sseConnectId
+            self.sseRegions = sseRegions
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.dryRun, forKey: .dryRun)
+            request.encodePath(self.sseConnectId, key: "SseConnectId")
+            try container.encodeIfPresent(self.sseRegions, forKey: .sseRegions)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.description, name: "description", parent: name, max: 256)
+            try self.validate(self.description, name: "description", parent: name, pattern: "^[\\s\\S]*$")
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, max: 50)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, min: 1)
+            try self.validate(self.sseConnectId, name: "sseConnectId", parent: name, pattern: "^sse-connect-[0-9a-f]{8,17}$")
+            try self.sseRegions?.forEach {
+                try validate($0, name: "sseRegions[]", parent: name, max: 63)
+                try validate($0, name: "sseRegions[]", parent: name, min: 1)
+                try validate($0, name: "sseRegions[]", parent: name, pattern: "^[\\s\\S]*$")
+            }
+            try self.validate(self.sseRegions, name: "sseRegions", parent: name, max: 30)
+            try self.validate(self.sseRegions, name: "sseRegions", parent: name, min: 2)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case description = "Description"
+            case dryRun = "DryRun"
+            case sseRegions = "SseRegions"
+        }
+    }
+
+    public struct UpdateSseConnectResponse: AWSDecodableShape {
+        /// Information about the SSE connect.
+        public let sseConnect: SseConnect?
+
+        @inlinable
+        public init(sseConnect: SseConnect? = nil) {
+            self.sseConnect = sseConnect
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sseConnect = "SseConnect"
         }
     }
 
@@ -7949,18 +11006,22 @@ extension NetworkManager {
         public let message: String
         /// The reason for the error.
         public let reason: ValidationExceptionReason?
+        /// A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on Message. These are the same codes that a network scope and a network scope principal carry in StateReason, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
+        public let reasonCode: ErrorReasonCode?
 
         @inlinable
-        public init(fields: [ValidationExceptionField]? = nil, message: String, reason: ValidationExceptionReason? = nil) {
+        public init(fields: [ValidationExceptionField]? = nil, message: String, reason: ValidationExceptionReason? = nil, reasonCode: ErrorReasonCode? = nil) {
             self.fields = fields
             self.message = message
             self.reason = reason
+            self.reasonCode = reasonCode
         }
 
         private enum CodingKeys: String, CodingKey {
             case fields = "Fields"
             case message = "Message"
             case reason = "Reason"
+            case reasonCode = "ReasonCode"
         }
     }
 
@@ -8071,6 +11132,7 @@ public struct NetworkManagerErrorType: AWSErrorType {
         case accessDeniedException = "AccessDeniedException"
         case conflictException = "ConflictException"
         case coreNetworkPolicyException = "CoreNetworkPolicyException"
+        case dryRunOperation = "DryRunOperation"
         case internalServerException = "InternalServerException"
         case resourceNotFoundException = "ResourceNotFoundException"
         case serviceQuotaExceededException = "ServiceQuotaExceededException"
@@ -8102,6 +11164,8 @@ public struct NetworkManagerErrorType: AWSErrorType {
     public static var conflictException: Self { .init(.conflictException) }
     /// Describes a core network policy exception.
     public static var coreNetworkPolicyException: Self { .init(.coreNetworkPolicyException) }
+    /// You have the required permissions. You specified the DryRun parameter, so the request didn't run.
+    public static var dryRunOperation: Self { .init(.dryRunOperation) }
     /// The request has failed due to an internal error.
     public static var internalServerException: Self { .init(.internalServerException) }
     /// The specified resource could not be found.
@@ -8116,6 +11180,7 @@ public struct NetworkManagerErrorType: AWSErrorType {
 
 extension NetworkManagerErrorType: AWSServiceErrorType {
     public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "AccessDeniedException": NetworkManager.AccessDeniedException.self,
         "ConflictException": NetworkManager.ConflictException.self,
         "CoreNetworkPolicyException": NetworkManager.CoreNetworkPolicyException.self,
         "InternalServerException": NetworkManager.InternalServerException.self,

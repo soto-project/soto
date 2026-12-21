@@ -49,6 +49,14 @@ extension Invoicing {
         public var description: String { return self.rawValue }
     }
 
+    public enum DocumentFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Commerce eXtensible Markup Language (cXML) 1.2.
+        case cxml12 = "CXML_1_2"
+        /// OASIS Universal Business Language (UBL) 2.1.
+        case ubl21 = "UBL_2_1"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EinvoiceDeliveryAttachmentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case invoicePdf = "INVOICE_PDF"
         case rfpPdf = "RFP_PDF"
@@ -80,6 +88,8 @@ extension Invoicing {
         case creditMemo = "CREDIT_MEMO"
         case invoice = "INVOICE"
         case paymentReceipt = "PAYMENT_RECEIPT"
+        case settlementStatement = "SETTLEMENT_STATEMENT"
+        case settlementStatementCredit = "SETTLEMENT_STATEMENT_CREDIT"
         public var description: String { return self.rawValue }
     }
 
@@ -99,7 +109,10 @@ extension Invoicing {
 
     public enum ProcurementPortalName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case coupa = "COUPA"
+        case custom = "CUSTOM"
+        case jaggaer = "JAGGAER"
         case sapBusinessNetwork = "SAP_BUSINESS_NETWORK"
+        case zip = "ZIP"
         public var description: String { return self.rawValue }
     }
 
@@ -165,7 +178,10 @@ extension Invoicing {
     }
 
     public enum `Protocol`: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The cXML protocol. Use this protocol for every procurement portal other than Zip.
         case cxml = "CXML"
+        /// The Universal Business Language (UBL) protocol. Use this protocol only for Zip.
+        case ubl = "UBL"
         public var description: String { return self.rawValue }
     }
 
@@ -391,44 +407,53 @@ extension Invoicing {
     }
 
     public struct CreateProcurementPortalPreferenceRequest: AWSEncodableShape {
-        /// The domain identifier for the buyer in the procurement portal.
+        /// The domain identifier for the buyer in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID.
         public let buyerDomain: BuyerDomain
-        /// The unique identifier for the buyer in the procurement portal.
+        /// The unique identifier for the buyer in the procurement portal. For a CUSTOM preference, specify a label of your choice, without spaces.
         public let buyerIdentifier: String
         /// A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
         public let clientToken: String?
-        /// List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
-        public let contacts: [Contact]
-        /// Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.
+        /// List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member.
+        public let contacts: [Contact]?
+        /// The production email address that receives customer invoices for Zip.
+        public let einvoiceDeliveryEmail: String?
+        /// Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A CUSTOM preference sends events only when this is true.
         public let einvoiceDeliveryEnabled: Bool
         /// Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
         public let einvoiceDeliveryPreference: EinvoiceDeliveryPreference?
-        /// The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+        /// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.
+        public let marketplacePunchOutEnabled: Bool?
+        /// The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
+        public let marketplacePunchOutPreference: MarketplacePunchOutPreference?
+        /// The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
         public let procurementPortalInstanceEndpoint: String?
-        /// The name of the procurement portal.
+        /// The name of the procurement portal. Valid values:    SAP_BUSINESS_NETWORK: Deliver e-invoices to SAP Business Network.    COUPA: Deliver e-invoices to Coupa.    CUSTOM: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID TEST-EINVOICE.
         public let procurementPortalName: ProcurementPortalName
-        /// The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.
+        /// The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference.
         public let procurementPortalSharedSecret: String?
-        /// Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.
+        /// Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be false for a CUSTOM preference.
         public let purchaseOrderRetrievalEnabled: Bool
         /// The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.
         public let resourceTags: [ResourceTag]?
         public let selector: ProcurementPortalPreferenceSelector?
-        /// The domain identifier for the supplier in the procurement portal.
+        /// The domain identifier for the supplier in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID.
         public let supplierDomain: SupplierDomain
-        /// The unique identifier for the supplier in the procurement portal.
+        /// Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For CUSTOM, this is a placeholder. Set it to AWS.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment.
         public let supplierIdentifier: String
-        /// Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.
+        /// Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a CUSTOM preference.
         public let testEnvPreference: TestEnvPreferenceInput?
 
         @inlinable
-        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, clientToken: String? = CreateProcurementPortalPreferenceRequest.idempotencyToken(), contacts: [Contact], einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalName: ProcurementPortalName, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, resourceTags: [ResourceTag]? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, testEnvPreference: TestEnvPreferenceInput? = nil) {
+        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, clientToken: String? = CreateProcurementPortalPreferenceRequest.idempotencyToken(), contacts: [Contact]? = nil, einvoiceDeliveryEmail: String? = nil, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, marketplacePunchOutEnabled: Bool? = nil, marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalName: ProcurementPortalName, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, resourceTags: [ResourceTag]? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, testEnvPreference: TestEnvPreferenceInput? = nil) {
             self.buyerDomain = buyerDomain
             self.buyerIdentifier = buyerIdentifier
             self.clientToken = clientToken
             self.contacts = contacts
+            self.einvoiceDeliveryEmail = einvoiceDeliveryEmail
             self.einvoiceDeliveryEnabled = einvoiceDeliveryEnabled
             self.einvoiceDeliveryPreference = einvoiceDeliveryPreference
+            self.marketplacePunchOutEnabled = marketplacePunchOutEnabled
+            self.marketplacePunchOutPreference = marketplacePunchOutPreference
             self.procurementPortalInstanceEndpoint = procurementPortalInstanceEndpoint
             self.procurementPortalName = procurementPortalName
             self.procurementPortalSharedSecret = procurementPortalSharedSecret
@@ -445,12 +470,15 @@ extension Invoicing {
             try self.validate(self.buyerIdentifier, name: "buyerIdentifier", parent: name, pattern: "^\\S+$")
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 1024)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^\\S+$")
-            try self.contacts.forEach {
+            try self.contacts?.forEach {
                 try $0.validate(name: "\(name).contacts[]")
             }
             try self.validate(self.contacts, name: "contacts", parent: name, max: 1)
-            try self.validate(self.contacts, name: "contacts", parent: name, min: 1)
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, max: 1024)
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, min: 1)
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
             try self.einvoiceDeliveryPreference?.validate(name: "\(name).einvoiceDeliveryPreference")
+            try self.marketplacePunchOutPreference?.validate(name: "\(name).marketplacePunchOutPreference")
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, max: 1024)
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, pattern: "^\\S+$")
             try self.validate(self.procurementPortalSharedSecret, name: "procurementPortalSharedSecret", parent: name, max: 1024)
@@ -470,8 +498,11 @@ extension Invoicing {
             case buyerIdentifier = "BuyerIdentifier"
             case clientToken = "ClientToken"
             case contacts = "Contacts"
+            case einvoiceDeliveryEmail = "EinvoiceDeliveryEmail"
             case einvoiceDeliveryEnabled = "EinvoiceDeliveryEnabled"
             case einvoiceDeliveryPreference = "EinvoiceDeliveryPreference"
+            case marketplacePunchOutEnabled = "MarketplacePunchOutEnabled"
+            case marketplacePunchOutPreference = "MarketplacePunchOutPreference"
             case procurementPortalInstanceEndpoint = "ProcurementPortalInstanceEndpoint"
             case procurementPortalName = "ProcurementPortalName"
             case procurementPortalSharedSecret = "ProcurementPortalSharedSecret"
@@ -659,17 +690,17 @@ extension Invoicing {
     }
 
     public struct EinvoiceDeliveryPreference: AWSEncodableShape & AWSDecodableShape {
-        /// The method to use for testing the connection to the procurement portal.
+        /// The method to use for testing the connection to the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to PROD_ENV_DOLLAR_TEST; TEST_ENV_REPLAY_TEST isn't supported. Amazon Web Services sends one test event with the e-invoice ID TEST-EINVOICE instead.
         public let connectionTestingMethod: ConnectionTestingMethod
         /// The date when e-invoice delivery should be activated for this preference.
         public let einvoiceDeliveryActivationDate: Date
-        /// The types of attachments to include with the e-invoice delivery.
+        /// The types of attachments to include with the e-invoice delivery. Not supported for a CUSTOM preference.
         public let einvoiceDeliveryAttachmentTypes: [EinvoiceDeliveryAttachmentType]?
-        /// The types of e-invoice documents to be delivered.
+        /// The types of e-invoice documents to be delivered. A CUSTOM preference doesn't support AWS_REQUEST_FOR_PAYMENT.
         public let einvoiceDeliveryDocumentTypes: [EinvoiceDeliveryDocumentType]
-        /// The communication protocol to use for e-invoice delivery.
+        /// The communication protocol to use for e-invoice delivery. The value depends on the portal:   For Zip, use Universal Business Language (UBL).   For CUSTOM, this is a placeholder. Set it to CXML.   For all other procurement portals, use commerce eXtensible Markup Language (cXML).
         public let `protocol`: `Protocol`
-        /// The sources of purchase order data to use for e-invoice generation and delivery.
+        /// The sources of purchase order data to use for e-invoice generation and delivery. A CUSTOM preference doesn't support an entry for AWS_REQUEST_FOR_PAYMENT.
         public let purchaseOrderDataSources: [PurchaseOrderDataSource]
 
         @inlinable
@@ -814,6 +845,52 @@ extension Invoicing {
             case billSourceAccounts = "BillSourceAccounts"
             case invoiceReceivers = "InvoiceReceivers"
             case names = "Names"
+        }
+    }
+
+    public struct GetEinvoiceDocumentRequest: AWSEncodableShape {
+        /// The standard format to return the e-invoice document in.
+        public let documentFormat: DocumentFormat
+        /// The ID of the e-invoice to get the document for.
+        public let einvoiceId: String
+
+        @inlinable
+        public init(documentFormat: DocumentFormat, einvoiceId: String) {
+            self.documentFormat = documentFormat
+            self.einvoiceId = einvoiceId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.einvoiceId, name: "einvoiceId", parent: name, max: 255)
+            try self.validate(self.einvoiceId, name: "einvoiceId", parent: name, min: 1)
+            try self.validate(self.einvoiceId, name: "einvoiceId", parent: name, pattern: "^\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case documentFormat = "DocumentFormat"
+            case einvoiceId = "EinvoiceId"
+        }
+    }
+
+    public struct GetEinvoiceDocumentResponse: AWSDecodableShape {
+        /// The e-invoice document, as an XML string in the requested format.
+        public let document: String
+        /// The standard format that the document was generated in.
+        public let documentFormat: DocumentFormat
+        /// The ID of the e-invoice that the document was generated for.
+        public let einvoiceId: String
+
+        @inlinable
+        public init(document: String, documentFormat: DocumentFormat, einvoiceId: String) {
+            self.document = document
+            self.documentFormat = documentFormat
+            self.einvoiceId = einvoiceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case document = "Document"
+            case documentFormat = "DocumentFormat"
+            case einvoiceId = "EinvoiceId"
         }
     }
 
@@ -1561,6 +1638,25 @@ extension Invoicing {
         }
     }
 
+    public struct MarketplacePunchOutPreference: AWSEncodableShape & AWSDecodableShape {
+        /// The URL that buyers are redirected to for approval requests in the procurement portal. This is only supported for Coupa. When provided together with the procurement portal instance endpoint, its host must match the host of that endpoint.
+        public let approvalRequestRedirectUrl: String?
+
+        @inlinable
+        public init(approvalRequestRedirectUrl: String? = nil) {
+            self.approvalRequestRedirectUrl = approvalRequestRedirectUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.approvalRequestRedirectUrl, name: "approvalRequestRedirectUrl", parent: name, max: 1024)
+            try self.validate(self.approvalRequestRedirectUrl, name: "approvalRequestRedirectUrl", parent: name, pattern: "^\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approvalRequestRedirectUrl = "ApprovalRequestRedirectUrl"
+        }
+    }
+
     public struct ProcurementPortal: AWSDecodableShape {
         /// The default feature configurations for the procurement portal.
         public let defaultFeatureConfigurations: FeatureConfigurations?
@@ -1594,13 +1690,15 @@ extension Invoicing {
         public let buyerDomain: BuyerDomain
         /// The unique identifier for the buyer in the procurement portal.
         public let buyerIdentifier: String
-        /// List of contact information for portal administrators and technical contacts.
+        /// List of contact information for portal administrators and technical contacts. This list is empty for a CUSTOM preference.
         public let contacts: [Contact]?
         /// The date and time when the procurement portal preference was created.
         public let createDate: Date
+        /// The production email address that receives customer invoices for Zip.
+        public let einvoiceDeliveryEmail: String?
         /// Indicates whether e-invoice delivery is enabled for this procurement portal preference.
         public let einvoiceDeliveryEnabled: Bool
-        /// The configuration settings that specify how e-invoices are delivered to the procurement portal.
+        /// The e-invoice delivery configuration including document types, attachment types, and customization settings.
         public let einvoiceDeliveryPreference: EinvoiceDeliveryPreference?
         /// The current status of the e-invoice delivery preference.
         public let einvoiceDeliveryPreferenceStatus: ProcurementPortalPreferenceStatus?
@@ -1608,6 +1706,10 @@ extension Invoicing {
         public let einvoiceDeliveryPreferenceStatusReason: String?
         /// The date and time when the procurement portal preference was last updated.
         public let lastUpdateDate: Date
+        /// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to false.
+        public let marketplacePunchOutEnabled: Bool?
+        /// The Amazon Web Services Marketplace PunchOut configuration for this procurement portal preference. This is present when MarketplacePunchOutEnabled is true.
+        public let marketplacePunchOutPreference: MarketplacePunchOutPreference?
         /// The endpoint URL where e-invoices are delivered to the procurement portal.
         public let procurementPortalInstanceEndpoint: String?
         /// The name of the procurement portal.
@@ -1627,7 +1729,7 @@ extension Invoicing {
         public let selector: ProcurementPortalPreferenceSelector?
         /// The domain identifier for the supplier in the procurement portal.
         public let supplierDomain: SupplierDomain
-        /// The unique identifier for the supplier in the procurement portal.
+        /// The supplier identifier in the procurement portal.
         public let supplierIdentifier: String
         /// Configuration on settings for the test environment of the procurement portal.
         public let testEnvPreference: TestEnvPreference?
@@ -1635,17 +1737,20 @@ extension Invoicing {
         public let version: Int64
 
         @inlinable
-        public init(awsAccountId: String, buyerDomain: BuyerDomain, buyerIdentifier: String, contacts: [Contact]? = nil, createDate: Date, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, einvoiceDeliveryPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, einvoiceDeliveryPreferenceStatusReason: String? = nil, lastUpdateDate: Date, procurementPortalInstanceEndpoint: String? = nil, procurementPortalName: ProcurementPortalName, procurementPortalPreferenceArn: String, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, purchaseOrderRetrievalEndpoint: String? = nil, purchaseOrderRetrievalPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, purchaseOrderRetrievalPreferenceStatusReason: String? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, testEnvPreference: TestEnvPreference? = nil, version: Int64) {
+        public init(awsAccountId: String, buyerDomain: BuyerDomain, buyerIdentifier: String, contacts: [Contact]? = nil, createDate: Date, einvoiceDeliveryEmail: String? = nil, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, einvoiceDeliveryPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, einvoiceDeliveryPreferenceStatusReason: String? = nil, lastUpdateDate: Date, marketplacePunchOutEnabled: Bool? = nil, marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalName: ProcurementPortalName, procurementPortalPreferenceArn: String, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, purchaseOrderRetrievalEndpoint: String? = nil, purchaseOrderRetrievalPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, purchaseOrderRetrievalPreferenceStatusReason: String? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, testEnvPreference: TestEnvPreference? = nil, version: Int64) {
             self.awsAccountId = awsAccountId
             self.buyerDomain = buyerDomain
             self.buyerIdentifier = buyerIdentifier
             self.contacts = contacts
             self.createDate = createDate
+            self.einvoiceDeliveryEmail = einvoiceDeliveryEmail
             self.einvoiceDeliveryEnabled = einvoiceDeliveryEnabled
             self.einvoiceDeliveryPreference = einvoiceDeliveryPreference
             self.einvoiceDeliveryPreferenceStatus = einvoiceDeliveryPreferenceStatus
             self.einvoiceDeliveryPreferenceStatusReason = einvoiceDeliveryPreferenceStatusReason
             self.lastUpdateDate = lastUpdateDate
+            self.marketplacePunchOutEnabled = marketplacePunchOutEnabled
+            self.marketplacePunchOutPreference = marketplacePunchOutPreference
             self.procurementPortalInstanceEndpoint = procurementPortalInstanceEndpoint
             self.procurementPortalName = procurementPortalName
             self.procurementPortalPreferenceArn = procurementPortalPreferenceArn
@@ -1667,11 +1772,14 @@ extension Invoicing {
             case buyerIdentifier = "BuyerIdentifier"
             case contacts = "Contacts"
             case createDate = "CreateDate"
+            case einvoiceDeliveryEmail = "EinvoiceDeliveryEmail"
             case einvoiceDeliveryEnabled = "EinvoiceDeliveryEnabled"
             case einvoiceDeliveryPreference = "EinvoiceDeliveryPreference"
             case einvoiceDeliveryPreferenceStatus = "EinvoiceDeliveryPreferenceStatus"
             case einvoiceDeliveryPreferenceStatusReason = "EinvoiceDeliveryPreferenceStatusReason"
             case lastUpdateDate = "LastUpdateDate"
+            case marketplacePunchOutEnabled = "MarketplacePunchOutEnabled"
+            case marketplacePunchOutPreference = "MarketplacePunchOutPreference"
             case procurementPortalInstanceEndpoint = "ProcurementPortalInstanceEndpoint"
             case procurementPortalName = "ProcurementPortalName"
             case procurementPortalPreferenceArn = "ProcurementPortalPreferenceArn"
@@ -1737,6 +1845,8 @@ extension Invoicing {
         public let einvoiceDeliveryPreferenceStatusReason: String?
         /// The date and time when the procurement portal preference was last updated.
         public let lastUpdateDate: Date
+        /// Indicates whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal preference. Defaults to false.
+        public let marketplacePunchOutEnabled: Bool?
         /// The name of the procurement portal.
         public let procurementPortalName: ProcurementPortalName
         /// The Amazon Resource Name (ARN) of the procurement portal preference.
@@ -1750,13 +1860,13 @@ extension Invoicing {
         public let selector: ProcurementPortalPreferenceSelector?
         /// The domain identifier for the supplier in the procurement portal.
         public let supplierDomain: SupplierDomain
-        /// The unique identifier for the supplier in the procurement portal.
+        /// The supplier identifier in the procurement portal.
         public let supplierIdentifier: String
         /// The version number of the procurement portal preference configuration in this summary.
         public let version: Int64
 
         @inlinable
-        public init(awsAccountId: String, buyerDomain: BuyerDomain, buyerIdentifier: String, createDate: Date, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, einvoiceDeliveryPreferenceStatusReason: String? = nil, lastUpdateDate: Date, procurementPortalName: ProcurementPortalName, procurementPortalPreferenceArn: String, purchaseOrderRetrievalEnabled: Bool, purchaseOrderRetrievalPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, purchaseOrderRetrievalPreferenceStatusReason: String? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, version: Int64) {
+        public init(awsAccountId: String, buyerDomain: BuyerDomain, buyerIdentifier: String, createDate: Date, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, einvoiceDeliveryPreferenceStatusReason: String? = nil, lastUpdateDate: Date, marketplacePunchOutEnabled: Bool? = nil, procurementPortalName: ProcurementPortalName, procurementPortalPreferenceArn: String, purchaseOrderRetrievalEnabled: Bool, purchaseOrderRetrievalPreferenceStatus: ProcurementPortalPreferenceStatus? = nil, purchaseOrderRetrievalPreferenceStatusReason: String? = nil, selector: ProcurementPortalPreferenceSelector? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String, version: Int64) {
             self.awsAccountId = awsAccountId
             self.buyerDomain = buyerDomain
             self.buyerIdentifier = buyerIdentifier
@@ -1765,6 +1875,7 @@ extension Invoicing {
             self.einvoiceDeliveryPreferenceStatus = einvoiceDeliveryPreferenceStatus
             self.einvoiceDeliveryPreferenceStatusReason = einvoiceDeliveryPreferenceStatusReason
             self.lastUpdateDate = lastUpdateDate
+            self.marketplacePunchOutEnabled = marketplacePunchOutEnabled
             self.procurementPortalName = procurementPortalName
             self.procurementPortalPreferenceArn = procurementPortalPreferenceArn
             self.purchaseOrderRetrievalEnabled = purchaseOrderRetrievalEnabled
@@ -1785,6 +1896,7 @@ extension Invoicing {
             case einvoiceDeliveryPreferenceStatus = "EinvoiceDeliveryPreferenceStatus"
             case einvoiceDeliveryPreferenceStatusReason = "EinvoiceDeliveryPreferenceStatusReason"
             case lastUpdateDate = "LastUpdateDate"
+            case marketplacePunchOutEnabled = "MarketplacePunchOutEnabled"
             case procurementPortalName = "ProcurementPortalName"
             case procurementPortalPreferenceArn = "ProcurementPortalPreferenceArn"
             case purchaseOrderRetrievalEnabled = "PurchaseOrderRetrievalEnabled"
@@ -1804,7 +1916,7 @@ extension Invoicing {
         public let environment: ProcurementPortalEnv?
         /// The Amazon Web Services seller of record associated with the supplier—the Amazon Web Services legal entity that issues invoices for the account (for example, AWS_INC or AWS_EUROPE).
         public let sellerOfRecord: String?
-        /// The unique identifier of the supplier within the procurement portal.
+        /// The allowlisted supplier identifier in the procurement portal. Use this exact value as the SupplierIdentifier when you create the procurement portal preference.
         public let supplierIdentifier: String
 
         @inlinable
@@ -1844,30 +1956,36 @@ extension Invoicing {
     public struct PutProcurementPortalPreferenceRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
         public let clientToken: String?
-        /// Updated list of contact information for portal administrators and technical contacts.
-        public let contacts: [Contact]
+        /// Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member.
+        public let contacts: [Contact]?
         /// Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.
         public let einvoiceDeliveryEnabled: Bool
         /// Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
         public let einvoiceDeliveryPreference: EinvoiceDeliveryPreference?
-        /// The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+        /// Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.
+        public let marketplacePunchOutEnabled: Bool?
+        /// The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
+        public let marketplacePunchOutPreference: MarketplacePunchOutPreference?
+        /// The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
         public let procurementPortalInstanceEndpoint: String?
         /// The Amazon Resource Name (ARN) of the procurement portal preference to update.
         public let procurementPortalPreferenceArn: String
-        /// The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.
+        /// The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference.
         public let procurementPortalSharedSecret: String?
-        /// Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.
+        /// Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be false for a CUSTOM preference.
         public let purchaseOrderRetrievalEnabled: Bool
         public let selector: ProcurementPortalPreferenceSelector?
-        /// Updated configuration settings for the test environment of the procurement portal.
+        /// Updated configuration settings for the test environment of the procurement portal. Not supported for a CUSTOM preference.
         public let testEnvPreference: TestEnvPreferenceInput?
 
         @inlinable
-        public init(clientToken: String? = PutProcurementPortalPreferenceRequest.idempotencyToken(), contacts: [Contact], einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalPreferenceArn: String, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, selector: ProcurementPortalPreferenceSelector? = nil, testEnvPreference: TestEnvPreferenceInput? = nil) {
+        public init(clientToken: String? = PutProcurementPortalPreferenceRequest.idempotencyToken(), contacts: [Contact]? = nil, einvoiceDeliveryEnabled: Bool, einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil, marketplacePunchOutEnabled: Bool? = nil, marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalPreferenceArn: String, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEnabled: Bool, selector: ProcurementPortalPreferenceSelector? = nil, testEnvPreference: TestEnvPreferenceInput? = nil) {
             self.clientToken = clientToken
             self.contacts = contacts
             self.einvoiceDeliveryEnabled = einvoiceDeliveryEnabled
             self.einvoiceDeliveryPreference = einvoiceDeliveryPreference
+            self.marketplacePunchOutEnabled = marketplacePunchOutEnabled
+            self.marketplacePunchOutPreference = marketplacePunchOutPreference
             self.procurementPortalInstanceEndpoint = procurementPortalInstanceEndpoint
             self.procurementPortalPreferenceArn = procurementPortalPreferenceArn
             self.procurementPortalSharedSecret = procurementPortalSharedSecret
@@ -1879,12 +1997,12 @@ extension Invoicing {
         public func validate(name: String) throws {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 1024)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^\\S+$")
-            try self.contacts.forEach {
+            try self.contacts?.forEach {
                 try $0.validate(name: "\(name).contacts[]")
             }
             try self.validate(self.contacts, name: "contacts", parent: name, max: 1)
-            try self.validate(self.contacts, name: "contacts", parent: name, min: 1)
             try self.einvoiceDeliveryPreference?.validate(name: "\(name).einvoiceDeliveryPreference")
+            try self.marketplacePunchOutPreference?.validate(name: "\(name).marketplacePunchOutPreference")
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, max: 1024)
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, pattern: "^\\S+$")
             try self.validate(self.procurementPortalPreferenceArn, name: "procurementPortalPreferenceArn", parent: name, max: 256)
@@ -1901,6 +2019,8 @@ extension Invoicing {
             case contacts = "Contacts"
             case einvoiceDeliveryEnabled = "EinvoiceDeliveryEnabled"
             case einvoiceDeliveryPreference = "EinvoiceDeliveryPreference"
+            case marketplacePunchOutEnabled = "MarketplacePunchOutEnabled"
+            case marketplacePunchOutPreference = "MarketplacePunchOutPreference"
             case procurementPortalInstanceEndpoint = "ProcurementPortalInstanceEndpoint"
             case procurementPortalPreferenceArn = "ProcurementPortalPreferenceArn"
             case procurementPortalSharedSecret = "ProcurementPortalSharedSecret"
@@ -2154,6 +2274,8 @@ extension Invoicing {
         public let buyerDomain: BuyerDomain
         /// The unique identifier for the buyer in the test environment of the procurement portal.
         public let buyerIdentifier: String
+        /// The test environment email address that receives customer invoices for Zip.
+        public let einvoiceDeliveryEmail: String?
         /// The endpoint URL where e-invoices are delivered in the test environment.
         public let procurementPortalInstanceEndpoint: String?
         /// The shared secret or authentication credential used for secure communication with the test environment.
@@ -2162,13 +2284,14 @@ extension Invoicing {
         public let purchaseOrderRetrievalEndpoint: String?
         /// The domain identifier for the supplier in the test environment of the procurement portal.
         public let supplierDomain: SupplierDomain
-        /// The unique identifier for the supplier in the test environment of the procurement portal.
+        /// Specifies the supplier identifier in the test environment of the procurement portal.
         public let supplierIdentifier: String
 
         @inlinable
-        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, procurementPortalInstanceEndpoint: String? = nil, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEndpoint: String? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String) {
+        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, einvoiceDeliveryEmail: String? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalSharedSecret: String? = nil, purchaseOrderRetrievalEndpoint: String? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String) {
             self.buyerDomain = buyerDomain
             self.buyerIdentifier = buyerIdentifier
+            self.einvoiceDeliveryEmail = einvoiceDeliveryEmail
             self.procurementPortalInstanceEndpoint = procurementPortalInstanceEndpoint
             self.procurementPortalSharedSecret = procurementPortalSharedSecret
             self.purchaseOrderRetrievalEndpoint = purchaseOrderRetrievalEndpoint
@@ -2179,6 +2302,7 @@ extension Invoicing {
         private enum CodingKeys: String, CodingKey {
             case buyerDomain = "BuyerDomain"
             case buyerIdentifier = "BuyerIdentifier"
+            case einvoiceDeliveryEmail = "EinvoiceDeliveryEmail"
             case procurementPortalInstanceEndpoint = "ProcurementPortalInstanceEndpoint"
             case procurementPortalSharedSecret = "ProcurementPortalSharedSecret"
             case purchaseOrderRetrievalEndpoint = "PurchaseOrderRetrievalEndpoint"
@@ -2192,19 +2316,22 @@ extension Invoicing {
         public let buyerDomain: BuyerDomain
         /// The unique identifier to use for the buyer in the test environment.
         public let buyerIdentifier: String
+        /// The test environment email address that receives customer invoices for Zip.
+        public let einvoiceDeliveryEmail: String?
         /// The endpoint URL where e-invoices will be delivered in the test environment.
         public let procurementPortalInstanceEndpoint: String?
         /// The shared secret or authentication credential to use for secure communication in the test environment.
         public let procurementPortalSharedSecret: String?
         /// The domain identifier to use for the supplier in the test environment.
         public let supplierDomain: SupplierDomain
-        /// The unique identifier to use for the supplier in the test environment.
+        /// Specifies the supplier identifier in the test environment. The value depends on the portal:   For Coupa, specify a free-form value.   For all other portals, use the exact SupplierIdentifier that ListProcurementPortalSuppliers returns for the test environment.
         public let supplierIdentifier: String
 
         @inlinable
-        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, procurementPortalInstanceEndpoint: String? = nil, procurementPortalSharedSecret: String? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String) {
+        public init(buyerDomain: BuyerDomain, buyerIdentifier: String, einvoiceDeliveryEmail: String? = nil, procurementPortalInstanceEndpoint: String? = nil, procurementPortalSharedSecret: String? = nil, supplierDomain: SupplierDomain, supplierIdentifier: String) {
             self.buyerDomain = buyerDomain
             self.buyerIdentifier = buyerIdentifier
+            self.einvoiceDeliveryEmail = einvoiceDeliveryEmail
             self.procurementPortalInstanceEndpoint = procurementPortalInstanceEndpoint
             self.procurementPortalSharedSecret = procurementPortalSharedSecret
             self.supplierDomain = supplierDomain
@@ -2214,6 +2341,9 @@ extension Invoicing {
         public func validate(name: String) throws {
             try self.validate(self.buyerIdentifier, name: "buyerIdentifier", parent: name, max: 1024)
             try self.validate(self.buyerIdentifier, name: "buyerIdentifier", parent: name, pattern: "^\\S+$")
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, max: 1024)
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, min: 1)
+            try self.validate(self.einvoiceDeliveryEmail, name: "einvoiceDeliveryEmail", parent: name, pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$")
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, max: 1024)
             try self.validate(self.procurementPortalInstanceEndpoint, name: "procurementPortalInstanceEndpoint", parent: name, pattern: "^\\S+$")
             try self.validate(self.procurementPortalSharedSecret, name: "procurementPortalSharedSecret", parent: name, max: 1024)
@@ -2225,6 +2355,7 @@ extension Invoicing {
         private enum CodingKeys: String, CodingKey {
             case buyerDomain = "BuyerDomain"
             case buyerIdentifier = "BuyerIdentifier"
+            case einvoiceDeliveryEmail = "EinvoiceDeliveryEmail"
             case procurementPortalInstanceEndpoint = "ProcurementPortalInstanceEndpoint"
             case procurementPortalSharedSecret = "ProcurementPortalSharedSecret"
             case supplierDomain = "SupplierDomain"

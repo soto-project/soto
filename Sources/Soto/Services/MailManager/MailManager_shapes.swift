@@ -59,6 +59,10 @@ extension MailManager {
         case envelopeFrom = "ENVELOPE_FROM"
         case envelopeTo = "ENVELOPE_TO"
         case from = "FROM"
+        case inReplyTo = "IN_REPLY_TO"
+        case messageId = "MESSAGE_ID"
+        case references = "REFERENCES"
+        case replyTo = "REPLY_TO"
         case subject = "SUBJECT"
         case to = "TO"
         public var description: String { return self.rawValue }
@@ -66,6 +70,28 @@ extension MailManager {
 
     public enum ArchiveStringOperator: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case contains = "CONTAINS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ArchiveThreadLinkState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The entry has a parent, and more than one entry of the thread matches it.
+        case conflict = "CONFLICT"
+        /// Exactly one entry of the thread is the parent.
+        case linked = "LINKED"
+        /// The entry has no parent.
+        case root = "ROOT"
+        /// The entry has a parent, and no entry of the thread is that parent.
+        case unlinked = "UNLINKED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ArchiveThreadStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Messages holds every archived message of the conversation.
+        case complete = "COMPLETE"
+        /// The conversation has more archived messages than Messages holds. Messages holds the entries
+        /// around the requested message, or the newest entries when the requested message has no entry.
+        /// Maps from the internal PARTIAL value.
+        case truncated = "TRUNCATED"
         public var description: String { return self.rawValue }
     }
 
@@ -288,6 +314,11 @@ extension MailManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum RuleSetFilterKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case containsActionType = "CONTAINS_ACTION_TYPE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RuleStringEmailAttribute: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case cc = "CC"
         case from = "FROM"
@@ -360,6 +391,14 @@ extension MailManager {
     public enum TrustStoreResponseOption: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case exclude = "EXCLUDE"
         case include = "INCLUDE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ValidationExceptionReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case cannotAccessSecret = "CANNOT_ACCESS_SECRET"
+        case cannotDecryptSecret = "CANNOT_DECRYPT_SECRET"
+        case secretHasIncorrectFormat = "SECRET_HAS_INCORRECT_FORMAT"
+        case secretNotFound = "SECRET_NOT_FOUND"
         public var description: String { return self.rawValue }
     }
 
@@ -733,6 +772,66 @@ extension MailManager {
         }
     }
 
+    public enum ReplyEngine: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// An Amazon Bedrock AgentCore harness that generates the reply.
+        case agentCoreHarness(AgentCoreHarnessReplyEngine)
+        /// An Amazon Bedrock AgentCore Runtime that generates the reply.
+        case agentCoreRuntime(AgentCoreRuntimeReplyEngine)
+        /// An Amazon Web Services Lambda function that generates the reply.
+        case lambda(LambdaReplyEngine)
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            guard container.allKeys.count == 1, let key = container.allKeys.first else {
+                let context = DecodingError.Context(
+                    codingPath: container.codingPath,
+                    debugDescription: "Expected exactly one key, but got \(container.allKeys.count)"
+                )
+                throw DecodingError.dataCorrupted(context)
+            }
+            switch key {
+            case .agentCoreHarness:
+                let value = try container.decode(AgentCoreHarnessReplyEngine.self, forKey: .agentCoreHarness)
+                self = .agentCoreHarness(value)
+            case .agentCoreRuntime:
+                let value = try container.decode(AgentCoreRuntimeReplyEngine.self, forKey: .agentCoreRuntime)
+                self = .agentCoreRuntime(value)
+            case .lambda:
+                let value = try container.decode(LambdaReplyEngine.self, forKey: .lambda)
+                self = .lambda(value)
+            }
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .agentCoreHarness(let value):
+                try container.encode(value, forKey: .agentCoreHarness)
+            case .agentCoreRuntime(let value):
+                try container.encode(value, forKey: .agentCoreRuntime)
+            case .lambda(let value):
+                try container.encode(value, forKey: .lambda)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .agentCoreHarness(let value):
+                try value.validate(name: "\(name).agentCoreHarness")
+            case .agentCoreRuntime(let value):
+                try value.validate(name: "\(name).agentCoreRuntime")
+            case .lambda(let value):
+                try value.validate(name: "\(name).lambda")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentCoreHarness = "AgentCoreHarness"
+            case agentCoreRuntime = "AgentCoreRuntime"
+            case lambda = "Lambda"
+        }
+    }
+
     public enum RuleAction: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// This action adds a header. This can be used to add arbitrary email headers.
         case addHeader(AddHeaderAction)
@@ -754,6 +853,8 @@ extension MailManager {
         case relay(RelayAction)
         /// The action replaces certain or all recipients with a different set of recipients.
         case replaceRecipient(ReplaceRecipientAction)
+        /// This action sends a reply to the sender of the email. An engine that you specify generates the reply. The engine is an Amazon Web Services Lambda function or an Amazon Bedrock AgentCore Runtime.
+        case reply(ReplyAction)
         /// This action sends the email to the internet.
         case send(SendAction)
         /// This action writes the MIME content of the email to an S3 bucket.
@@ -799,6 +900,9 @@ extension MailManager {
             case .replaceRecipient:
                 let value = try container.decode(ReplaceRecipientAction.self, forKey: .replaceRecipient)
                 self = .replaceRecipient(value)
+            case .reply:
+                let value = try container.decode(ReplyAction.self, forKey: .reply)
+                self = .reply(value)
             case .send:
                 let value = try container.decode(SendAction.self, forKey: .send)
                 self = .send(value)
@@ -831,6 +935,8 @@ extension MailManager {
                 try container.encode(value, forKey: .relay)
             case .replaceRecipient(let value):
                 try container.encode(value, forKey: .replaceRecipient)
+            case .reply(let value):
+                try container.encode(value, forKey: .reply)
             case .send(let value):
                 try container.encode(value, forKey: .send)
             case .writeToS3(let value):
@@ -858,6 +964,8 @@ extension MailManager {
                 try value.validate(name: "\(name).relay")
             case .replaceRecipient(let value):
                 try value.validate(name: "\(name).replaceRecipient")
+            case .reply(let value):
+                try value.validate(name: "\(name).reply")
             case .send(let value):
                 try value.validate(name: "\(name).send")
             case .writeToS3(let value):
@@ -878,6 +986,7 @@ extension MailManager {
             case publishToSns = "PublishToSns"
             case relay = "Relay"
             case replaceRecipient = "ReplaceRecipient"
+            case reply = "Reply"
             case send = "Send"
             case writeToS3 = "WriteToS3"
         }
@@ -1284,6 +1393,60 @@ extension MailManager {
         }
     }
 
+    public struct AgentCoreHarnessReplyEngine: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the AgentCore harness that generates the reply.
+        public let agentHarnessArn: String
+        /// The name of the AgentCore harness endpoint. AgentCore uses DEFAULT when you omit this value.
+        public let harnessQualifier: String?
+
+        @inlinable
+        public init(agentHarnessArn: String, harnessQualifier: String? = nil) {
+            self.agentHarnessArn = agentHarnessArn
+            self.harnessQualifier = harnessQualifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentHarnessArn, name: "agentHarnessArn", parent: name, max: 2048)
+            try self.validate(self.agentHarnessArn, name: "agentHarnessArn", parent: name, min: 20)
+            try self.validate(self.agentHarnessArn, name: "agentHarnessArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:harness/[a-zA-Z][a-zA-Z0-9_]{0,39}-[a-zA-Z0-9]{10}$")
+            try self.validate(self.harnessQualifier, name: "harnessQualifier", parent: name, max: 48)
+            try self.validate(self.harnessQualifier, name: "harnessQualifier", parent: name, min: 1)
+            try self.validate(self.harnessQualifier, name: "harnessQualifier", parent: name, pattern: "^[a-zA-Z][a-zA-Z0-9_]{0,47}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentHarnessArn = "AgentHarnessArn"
+            case harnessQualifier = "HarnessQualifier"
+        }
+    }
+
+    public struct AgentCoreRuntimeReplyEngine: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the AgentCore Runtime that generates the reply.
+        public let agentRuntimeArn: String
+        /// The name of the AgentCore Runtime endpoint. AgentCore uses DEFAULT when you omit this value.
+        public let runtimeQualifier: String?
+
+        @inlinable
+        public init(agentRuntimeArn: String, runtimeQualifier: String? = nil) {
+            self.agentRuntimeArn = agentRuntimeArn
+            self.runtimeQualifier = runtimeQualifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.agentRuntimeArn, name: "agentRuntimeArn", parent: name, max: 2048)
+            try self.validate(self.agentRuntimeArn, name: "agentRuntimeArn", parent: name, min: 20)
+            try self.validate(self.agentRuntimeArn, name: "agentRuntimeArn", parent: name, pattern: "^arn:aws[a-zA-Z-]*:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:runtime/[a-zA-Z0-9_-]+$")
+            try self.validate(self.runtimeQualifier, name: "runtimeQualifier", parent: name, max: 100)
+            try self.validate(self.runtimeQualifier, name: "runtimeQualifier", parent: name, min: 1)
+            try self.validate(self.runtimeQualifier, name: "runtimeQualifier", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case agentRuntimeArn = "AgentRuntimeArn"
+            case runtimeQualifier = "RuntimeQualifier"
+        }
+    }
+
     public struct Analysis: AWSEncodableShape & AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of an Add On.
         public let analyzer: String
@@ -1406,6 +1569,24 @@ extension MailManager {
         }
     }
 
+    public struct ArchiveMessageThread: AWSDecodableShape {
+        /// The entries of the thread, ordered by ReceivedTimestamp and then by ArchivedMessageId. When Status is TRUNCATED, this list holds at most 100 consecutive entries around the requested message.
+        public let messages: [ArchiveThreadMessage]
+        /// Specifies whether Messages holds every archived message of the conversation. Valid values:    COMPLETE – Messages holds every archived message of the conversation.    TRUNCATED – The conversation has more archived messages than Messages holds.
+        public let status: ArchiveThreadStatus
+
+        @inlinable
+        public init(messages: [ArchiveThreadMessage], status: ArchiveThreadStatus) {
+            self.messages = messages
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case messages = "Messages"
+            case status = "Status"
+        }
+    }
+
     public struct ArchiveStringExpression: AWSEncodableShape & AWSDecodableShape {
         /// The attribute of the email to evaluate.
         public let evaluate: ArchiveStringToEvaluate
@@ -1434,6 +1615,32 @@ extension MailManager {
             case evaluate = "Evaluate"
             case `operator` = "Operator"
             case values = "Values"
+        }
+    }
+
+    public struct ArchiveThreadMessage: AWSDecodableShape {
+        /// The archived message ID of the entry. You can use this ID with GetArchiveMessage and GetArchiveMessageContent.
+        public let archivedMessageId: String
+        /// How the entry relates to its parent entry in the thread. This is a logical parent-child relationship, not a hyperlink. Valid values:    ROOT – The entry has no parent.    LINKED – Exactly one entry of the thread is the parent.    UNLINKED – The entry has a parent, but no entry of the thread is that parent.    CONFLICT – The entry has a parent, and more than one entry of the thread matches it.
+        public let linkState: ArchiveThreadLinkState
+        /// The archived message ID of the parent entry. This member is present only when LinkState is LINKED. When the thread Status is TRUNCATED, the parent can be outside Messages.
+        public let parentArchivedMessageId: String?
+        /// The time that orders the entry in the thread.
+        public let receivedTimestamp: Date
+
+        @inlinable
+        public init(archivedMessageId: String, linkState: ArchiveThreadLinkState, parentArchivedMessageId: String? = nil, receivedTimestamp: Date) {
+            self.archivedMessageId = archivedMessageId
+            self.linkState = linkState
+            self.parentArchivedMessageId = parentArchivedMessageId
+            self.receivedTimestamp = receivedTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case archivedMessageId = "ArchivedMessageId"
+            case linkState = "LinkState"
+            case parentArchivedMessageId = "ParentArchivedMessageId"
+            case receivedTimestamp = "ReceivedTimestamp"
         }
     }
 
@@ -2691,18 +2898,22 @@ extension MailManager {
         public let messageDownloadLink: String?
         /// The metadata about the email.
         public let metadata: Metadata?
+        /// The conversation of the message in this archive. This member is absent when the message has no conversation.
+        public let thread: ArchiveMessageThread?
 
         @inlinable
-        public init(envelope: Envelope? = nil, messageDownloadLink: String? = nil, metadata: Metadata? = nil) {
+        public init(envelope: Envelope? = nil, messageDownloadLink: String? = nil, metadata: Metadata? = nil, thread: ArchiveMessageThread? = nil) {
             self.envelope = envelope
             self.messageDownloadLink = messageDownloadLink
             self.metadata = metadata
+            self.thread = thread
         }
 
         private enum CodingKeys: String, CodingKey {
             case envelope = "Envelope"
             case messageDownloadLink = "MessageDownloadLink"
             case metadata = "Metadata"
+            case thread = "Thread"
         }
     }
 
@@ -3364,17 +3575,23 @@ extension MailManager {
         public let ingressPointId: String
         /// A user friendly name for the ingress endpoint resource.
         public let ingressPointName: String
+        /// The identifier of the rule set resource associated with the ingress endpoint.
+        public let ruleSetId: String?
         /// The status of the ingress endpoint resource.
         public let status: IngressPointStatus
+        /// The identifier of the traffic policy resource associated with the ingress endpoint.
+        public let trafficPolicyId: String?
         /// The type of ingress endpoint resource.
         public let type: IngressPointType
 
         @inlinable
-        public init(aRecord: String? = nil, ingressPointId: String, ingressPointName: String, status: IngressPointStatus, type: IngressPointType) {
+        public init(aRecord: String? = nil, ingressPointId: String, ingressPointName: String, ruleSetId: String? = nil, status: IngressPointStatus, trafficPolicyId: String? = nil, type: IngressPointType) {
             self.aRecord = aRecord
             self.ingressPointId = ingressPointId
             self.ingressPointName = ingressPointName
+            self.ruleSetId = ruleSetId
             self.status = status
+            self.trafficPolicyId = trafficPolicyId
             self.type = type
         }
 
@@ -3382,7 +3599,9 @@ extension MailManager {
             case aRecord = "ARecord"
             case ingressPointId = "IngressPointId"
             case ingressPointName = "IngressPointName"
+            case ruleSetId = "RuleSetId"
             case status = "Status"
+            case trafficPolicyId = "TrafficPolicyId"
             case type = "Type"
         }
     }
@@ -3517,6 +3736,26 @@ extension MailManager {
             case invocationType = "InvocationType"
             case retryTimeMinutes = "RetryTimeMinutes"
             case roleArn = "RoleArn"
+        }
+    }
+
+    public struct LambdaReplyEngine: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the Lambda function to invoke.
+        public let functionArn: String
+
+        @inlinable
+        public init(functionArn: String) {
+            self.functionArn = functionArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.functionArn, name: "functionArn", parent: name, max: 2048)
+            try self.validate(self.functionArn, name: "functionArn", parent: name, min: 20)
+            try self.validate(self.functionArn, name: "functionArn", parent: name, pattern: "^[a-zA-Z0-9:_/+=,@.#-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case functionArn = "FunctionArn"
         }
     }
 
@@ -3982,18 +4221,25 @@ extension MailManager {
     }
 
     public struct ListRuleSetsRequest: AWSEncodableShape {
+        /// The filters to apply to the list. Each key is a filter name and each value is a filter value. The only supported key is CONTAINS_ACTION_TYPE. For example, the key CONTAINS_ACTION_TYPE with the value REPLY returns only the rule sets that contain at least one Reply action.
+        public let filter: [RuleSetFilterKey: String]?
         /// If you received a pagination token from a previous call to this API, you can provide it here to continue paginating through the next page of results.
         public let nextToken: String?
         /// The maximum number of rule set resources that are returned per call. You can use NextToken to obtain further rule sets.
         public let pageSize: Int?
 
         @inlinable
-        public init(nextToken: String? = nil, pageSize: Int? = nil) {
+        public init(filter: [RuleSetFilterKey: String]? = nil, nextToken: String? = nil, pageSize: Int? = nil) {
+            self.filter = filter
             self.nextToken = nextToken
             self.pageSize = pageSize
         }
 
         public func validate(name: String) throws {
+            try self.filter?.forEach {
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, max: 128)
+                try validate($0.value, name: "filter[\"\($0.key)\"]", parent: name, min: 1)
+            }
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
             try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
             try self.validate(self.pageSize, name: "pageSize", parent: name, max: 50)
@@ -4001,6 +4247,7 @@ extension MailManager {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case filter = "Filter"
             case nextToken = "NextToken"
             case pageSize = "PageSize"
         }
@@ -4349,6 +4596,55 @@ extension MailManager {
         }
     }
 
+    public struct ReplyAction: AWSEncodableShape & AWSDecodableShape {
+        /// A policy that states what to do in the case of failure. The action will fail if there are configuration errors. For example, the engine no longer exists.
+        public let actionFailurePolicy: ActionFailurePolicy?
+        /// The name of the Amazon SES configuration set to use when sending the reply.
+        public let configurationSetName: String?
+        /// The engine that generates the reply.
+        public let engine: ReplyEngine
+        /// The email address that the reply is sent from. You can include a display name. For example, Example Support &lt;support@example.com&gt;. The value can have a maximum of 998 characters and cannot contain carriage returns or line feeds.
+        public let fromEmailAddress: String
+        /// The maximum time in minutes that the email processing can be retried if the reply fails. The maximum value is 2160 minutes (36 hours).
+        public let retryTimeMinutes: Int?
+        /// The Amazon Resource Name (ARN) of the IAM role to use to invoke the engine and to send the reply.
+        public let roleArn: String
+
+        @inlinable
+        public init(actionFailurePolicy: ActionFailurePolicy? = nil, configurationSetName: String? = nil, engine: ReplyEngine, fromEmailAddress: String, retryTimeMinutes: Int? = nil, roleArn: String) {
+            self.actionFailurePolicy = actionFailurePolicy
+            self.configurationSetName = configurationSetName
+            self.engine = engine
+            self.fromEmailAddress = fromEmailAddress
+            self.retryTimeMinutes = retryTimeMinutes
+            self.roleArn = roleArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.configurationSetName, name: "configurationSetName", parent: name, max: 64)
+            try self.validate(self.configurationSetName, name: "configurationSetName", parent: name, min: 1)
+            try self.validate(self.configurationSetName, name: "configurationSetName", parent: name, pattern: "^[a-zA-Z0-9_-]+$")
+            try self.engine.validate(name: "\(name).engine")
+            try self.validate(self.fromEmailAddress, name: "fromEmailAddress", parent: name, max: 998)
+            try self.validate(self.fromEmailAddress, name: "fromEmailAddress", parent: name, min: 1)
+            try self.validate(self.fromEmailAddress, name: "fromEmailAddress", parent: name, pattern: "^[^\\r\\n]*$")
+            try self.validate(self.retryTimeMinutes, name: "retryTimeMinutes", parent: name, max: 2160)
+            try self.validate(self.retryTimeMinutes, name: "retryTimeMinutes", parent: name, min: 0)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
+            try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^[a-zA-Z0-9:_/+=,@.#-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actionFailurePolicy = "ActionFailurePolicy"
+            case configurationSetName = "ConfigurationSetName"
+            case engine = "Engine"
+            case fromEmailAddress = "FromEmailAddress"
+            case retryTimeMinutes = "RetryTimeMinutes"
+            case roleArn = "RoleArn"
+        }
+    }
+
     public struct Row: AWSDecodableShape {
         /// The unique identifier of the archived message.
         public let archivedMessageId: String?
@@ -4372,6 +4668,10 @@ extension MailManager {
         public let receivedHeaders: [String]?
         /// The timestamp of when the email was received.
         public let receivedTimestamp: Date?
+        /// The message IDs in the References header. The list has at most 100 entries.
+        public let references: [String]?
+        /// The email addresses in the Reply-To header. The list has at most 100 entries.
+        public let replyTo: [String]?
         /// The name of the host from which the email was received.
         public let senderHostname: String?
         ///   Mail archived with Mail Manager: The IP address of the client that connects to the ingress endpoint.   Mail sent through a configuration set with the archiving option enabled: The IP address of the client that makes the SendEmail API call.
@@ -4390,7 +4690,7 @@ extension MailManager {
         public let xPriority: String?
 
         @inlinable
-        public init(archivedMessageId: String? = nil, cc: String? = nil, date: String? = nil, envelope: Envelope? = nil, from: String? = nil, hasAttachments: Bool? = nil, ingressPointId: String? = nil, inReplyTo: String? = nil, messageId: String? = nil, receivedHeaders: [String]? = nil, receivedTimestamp: Date? = nil, senderHostname: String? = nil, senderIpAddress: String? = nil, sourceArn: String? = nil, subject: String? = nil, to: String? = nil, xMailer: String? = nil, xOriginalMailer: String? = nil, xPriority: String? = nil) {
+        public init(archivedMessageId: String? = nil, cc: String? = nil, date: String? = nil, envelope: Envelope? = nil, from: String? = nil, hasAttachments: Bool? = nil, ingressPointId: String? = nil, inReplyTo: String? = nil, messageId: String? = nil, receivedHeaders: [String]? = nil, receivedTimestamp: Date? = nil, references: [String]? = nil, replyTo: [String]? = nil, senderHostname: String? = nil, senderIpAddress: String? = nil, sourceArn: String? = nil, subject: String? = nil, to: String? = nil, xMailer: String? = nil, xOriginalMailer: String? = nil, xPriority: String? = nil) {
             self.archivedMessageId = archivedMessageId
             self.cc = cc
             self.date = date
@@ -4402,6 +4702,8 @@ extension MailManager {
             self.messageId = messageId
             self.receivedHeaders = receivedHeaders
             self.receivedTimestamp = receivedTimestamp
+            self.references = references
+            self.replyTo = replyTo
             self.senderHostname = senderHostname
             self.senderIpAddress = senderIpAddress
             self.sourceArn = sourceArn
@@ -4424,6 +4726,8 @@ extension MailManager {
             case messageId = "MessageId"
             case receivedHeaders = "ReceivedHeaders"
             case receivedTimestamp = "ReceivedTimestamp"
+            case references = "References"
+            case replyTo = "ReplyTo"
             case senderHostname = "SenderHostname"
             case senderIpAddress = "SenderIpAddress"
             case sourceArn = "SourceArn"
@@ -4560,7 +4864,7 @@ extension MailManager {
     public struct RuleIsInAddressList: AWSEncodableShape & AWSDecodableShape {
         /// The address lists that will be used for evaluation.
         public let addressLists: [String]
-        /// The email attribute that needs to be evaluated against the address list.
+        /// The email attribute that needs to be evaluated against the address list. RECIPIENT checks each envelope recipient separately. TO and CC check the message headers, which are the same for every recipient, so the condition is true for all recipients if any header address is on the address list.
         public let attribute: RuleAddressListEmailAttribute
 
         @inlinable
@@ -4709,7 +5013,7 @@ extension MailManager {
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, min: 20)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^[a-zA-Z0-9:_/+=,@.#-]+$")
-            try self.validate(self.s3Bucket, name: "s3Bucket", parent: name, max: 62)
+            try self.validate(self.s3Bucket, name: "s3Bucket", parent: name, max: 63)
             try self.validate(self.s3Bucket, name: "s3Bucket", parent: name, min: 1)
             try self.validate(self.s3Bucket, name: "s3Bucket", parent: name, pattern: "^[a-zA-Z0-9.-]+$")
             try self.validate(self.s3Prefix, name: "s3Prefix", parent: name, max: 62)
@@ -5094,9 +5398,7 @@ extension MailManager {
         public func validate(name: String) throws {
             try self.validate(self.key, name: "key", parent: name, max: 128)
             try self.validate(self.key, name: "key", parent: name, min: 1)
-            try self.validate(self.key, name: "key", parent: name, pattern: "^[a-zA-Z0-9/_\\+=\\.:@\\-]+$")
             try self.validate(self.value, name: "value", parent: name, max: 256)
-            try self.validate(self.value, name: "value", parent: name, pattern: "^[a-zA-Z0-9/_\\+=\\.:@\\-]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5228,7 +5530,6 @@ extension MailManager {
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[a-zA-Z0-9/_\\+=\\.:@\\-]+$")
             }
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 200)
         }
@@ -5465,6 +5766,23 @@ extension MailManager {
         public init() {}
     }
 
+    public struct ValidationException: AWSErrorShape {
+        public let message: String?
+        /// The reason that the validation failed. This field is present only when the failure has a specific reason. Valid values:    SECRET_NOT_FOUND – The secret with the specified Amazon Resource Name (ARN) does not exist, or it is in a different Region.    CANNOT_ACCESS_SECRET – The resource policy of the secret does not allow access to the secret.    CANNOT_DECRYPT_SECRET – The KMS key of the secret cannot decrypt the secret.    SECRET_HAS_INCORRECT_FORMAT – The content of the secret is in a format that Amazon SES does not understand.
+        public let reason: ValidationExceptionReason?
+
+        @inlinable
+        public init(message: String? = nil, reason: ValidationExceptionReason? = nil) {
+            self.message = message
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "Message"
+            case reason = "Reason"
+        }
+    }
+
     public struct ArchiveBooleanToEvaluate: AWSEncodableShape & AWSDecodableShape {
         /// The name of the email attribute to evaluate.
         public let attribute: ArchiveBooleanEmailAttribute?
@@ -5639,6 +5957,12 @@ public struct MailManagerErrorType: AWSErrorType {
     public static var throttlingException: Self { .init(.throttlingException) }
     /// The request validation has failed. For details, see the accompanying error message.
     public static var validationException: Self { .init(.validationException) }
+}
+
+extension MailManagerErrorType: AWSServiceErrorType {
+    public static let errorCodeMap: [String: AWSErrorShape.Type] = [
+        "ValidationException": MailManager.ValidationException.self
+    ]
 }
 
 extension MailManagerErrorType: Equatable {

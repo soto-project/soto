@@ -226,6 +226,12 @@ extension CloudFront {
         public var description: String { return self.rawValue }
     }
 
+    public enum OnDomainTakeover: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case allow = "allow"
+        case reject = "reject"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OriginAccessControlOriginTypes: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case lambda = "lambda"
         case mediapackagev2 = "mediapackagev2"
@@ -236,6 +242,7 @@ extension CloudFront {
 
     public enum OriginAccessControlSigningBehaviors: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case always = "always"
+        case alwaysAmzAuth = "always-amz-auth"
         case never = "never"
         case noOverride = "no-override"
         public var description: String { return self.rawValue }
@@ -250,6 +257,12 @@ extension CloudFront {
     public enum OriginGroupSelectionCriteria: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `default` = "default"
         case mediaQualityBased = "media-quality-based"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OriginHttpVersion: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case http11 = "http1.1"
+        case http2 = "http2"
         public var description: String { return self.rawValue }
     }
 
@@ -342,11 +355,28 @@ extension CloudFront {
         public var description: String { return self.rawValue }
     }
 
+    public enum ServeOn: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case any = "any"
+        case anycastIpListOnly = "anycast-ip-list-only"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SslProtocol: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ssLv3 = "SSLv3"
         case tlSv1 = "TLSv1"
         case tlSv11 = "TLSv1.1"
         case tlSv12 = "TLSv1.2"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum StatusReasonCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case domainControlNotEstablished = "domain-control-not-established"
+        case httpOnlyExpiredDistributionCertificate = "http-only-expired-distribution-certificate"
+        case httpOnlyExpiredTenantCertificate = "http-only-expired-tenant-certificate"
+        case httpOnlyNoCoveringCertificate = "http-only-no-covering-certificate"
+        case httpsDistributionCertificate = "https-distribution-certificate"
+        case httpsTenantCertificate = "https-tenant-certificate"
+        case notEvaluated = "not-evaluated"
         public var description: String { return self.rawValue }
     }
 
@@ -380,6 +410,12 @@ extension CloudFront {
         case allowAll = "allow-all"
         case httpsOnly = "https-only"
         case redirectToHttps = "redirect-to-https"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum VpcIpAddressType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dualStack = "dualstack"
+        case ipv4 = "ipv4"
         public var description: String { return self.rawValue }
     }
 
@@ -1406,9 +1442,11 @@ extension CloudFront {
         /// The status of the connection group.
         public let status: String?
         public let tags: Tags?
+        /// The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
+        public let viewerFallback: ViewerFallback?
 
         @inlinable
-        public init(anycastIpListId: String? = nil, arn: String? = nil, createdTime: Date? = nil, enabled: Bool? = nil, id: String? = nil, ipv6Enabled: Bool? = nil, isDefault: Bool? = nil, lastModifiedTime: Date? = nil, name: String? = nil, routingEndpoint: String? = nil, status: String? = nil, tags: Tags? = nil) {
+        public init(anycastIpListId: String? = nil, arn: String? = nil, createdTime: Date? = nil, enabled: Bool? = nil, id: String? = nil, ipv6Enabled: Bool? = nil, isDefault: Bool? = nil, lastModifiedTime: Date? = nil, name: String? = nil, routingEndpoint: String? = nil, status: String? = nil, tags: Tags? = nil, viewerFallback: ViewerFallback? = nil) {
             self.anycastIpListId = anycastIpListId
             self.arn = arn
             self.createdTime = createdTime
@@ -1421,6 +1459,7 @@ extension CloudFront {
             self.routingEndpoint = routingEndpoint
             self.status = status
             self.tags = tags
+            self.viewerFallback = viewerFallback
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1436,6 +1475,7 @@ extension CloudFront {
             case routingEndpoint = "RoutingEndpoint"
             case status = "Status"
             case tags = "Tags"
+            case viewerFallback = "ViewerFallback"
         }
     }
 
@@ -1476,9 +1516,11 @@ extension CloudFront {
         public let routingEndpoint: String
         /// The status of the connection group.
         public let status: String?
+        /// The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
+        public let viewerFallback: ViewerFallback?
 
         @inlinable
-        public init(anycastIpListId: String? = nil, arn: String, createdTime: Date, enabled: Bool? = nil, eTag: String, id: String, isDefault: Bool? = nil, lastModifiedTime: Date, name: String, routingEndpoint: String, status: String? = nil) {
+        public init(anycastIpListId: String? = nil, arn: String, createdTime: Date, enabled: Bool? = nil, eTag: String, id: String, isDefault: Bool? = nil, lastModifiedTime: Date, name: String, routingEndpoint: String, status: String? = nil, viewerFallback: ViewerFallback? = nil) {
             self.anycastIpListId = anycastIpListId
             self.arn = arn
             self.createdTime = createdTime
@@ -1490,6 +1532,7 @@ extension CloudFront {
             self.name = name
             self.routingEndpoint = routingEndpoint
             self.status = status
+            self.viewerFallback = viewerFallback
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1504,6 +1547,7 @@ extension CloudFront {
             case name = "Name"
             case routingEndpoint = "RoutingEndpoint"
             case status = "Status"
+            case viewerFallback = "ViewerFallback"
         }
     }
 
@@ -2009,14 +2053,17 @@ extension CloudFront {
         /// The name of the connection group. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the connection group.
         public let name: String
         public let tags: Tags?
+        /// The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
+        public let viewerFallback: ViewerFallback?
 
         @inlinable
-        public init(anycastIpListId: String? = nil, enabled: Bool? = nil, ipv6Enabled: Bool? = nil, name: String, tags: Tags? = nil) {
+        public init(anycastIpListId: String? = nil, enabled: Bool? = nil, ipv6Enabled: Bool? = nil, name: String, tags: Tags? = nil, viewerFallback: ViewerFallback? = nil) {
             self.anycastIpListId = anycastIpListId
             self.enabled = enabled
             self.ipv6Enabled = ipv6Enabled
             self.name = name
             self.tags = tags
+            self.viewerFallback = viewerFallback
         }
 
         public func validate(name: String) throws {
@@ -2029,6 +2076,7 @@ extension CloudFront {
             case ipv6Enabled = "Ipv6Enabled"
             case name = "Name"
             case tags = "Tags"
+            case viewerFallback = "ViewerFallback"
         }
     }
 
@@ -2162,13 +2210,15 @@ extension CloudFront {
         public let managedCertificateRequest: ManagedCertificateRequest?
         /// The name of the distribution tenant. Enter a friendly identifier that is unique within your Amazon Web Services account. This name can't be updated after you create the distribution tenant.
         public let name: String
+        /// Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.
+        public let onDomainTakeover: OnDomainTakeover?
         /// A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.
         @OptionalCustomCoding<StandardArrayCoder<Parameter>>
         public var parameters: [Parameter]?
         public let tags: Tags?
 
         @inlinable
-        public init(connectionGroupId: String? = nil, customizations: Customizations? = nil, distributionId: String, domains: [DomainItem], enabled: Bool? = nil, managedCertificateRequest: ManagedCertificateRequest? = nil, name: String, parameters: [Parameter]? = nil, tags: Tags? = nil) {
+        public init(connectionGroupId: String? = nil, customizations: Customizations? = nil, distributionId: String, domains: [DomainItem], enabled: Bool? = nil, managedCertificateRequest: ManagedCertificateRequest? = nil, name: String, onDomainTakeover: OnDomainTakeover? = nil, parameters: [Parameter]? = nil, tags: Tags? = nil) {
             self.connectionGroupId = connectionGroupId
             self.customizations = customizations
             self.distributionId = distributionId
@@ -2176,6 +2226,7 @@ extension CloudFront {
             self.enabled = enabled
             self.managedCertificateRequest = managedCertificateRequest
             self.name = name
+            self.onDomainTakeover = onDomainTakeover
             self.parameters = parameters
             self.tags = tags
         }
@@ -2195,6 +2246,7 @@ extension CloudFront {
             case enabled = "Enabled"
             case managedCertificateRequest = "ManagedCertificateRequest"
             case name = "Name"
+            case onDomainTakeover = "OnDomainTakeover"
             case parameters = "Parameters"
             case tags = "Tags"
         }
@@ -2972,7 +3024,7 @@ extension CloudFront {
         /// A name for the trust store.
         public let name: String
         public let tags: Tags?
-        /// A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.
+        /// A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.
         public let useClientCertificateOCSPEndpoint: Bool?
 
         @inlinable
@@ -3139,7 +3191,9 @@ extension CloudFront {
         public let httpsPort: Int
         /// Specifies which IP protocol CloudFront uses when connecting to your origin. If your origin uses both IPv4 and IPv6 protocols, you can choose dualstack to help optimize reliability.
         public let ipAddressType: IpAddressType?
-        /// Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 5 seconds. For more information, see Keep-alive timeout (custom origins only) in the Amazon CloudFront Developer Guide.
+        /// The HTTP version that CloudFront uses for connections to your custom origin. Valid values are http1.1 and http2. With http2, CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.
+        public let originHttpVersion: OriginHttpVersion?
+        /// Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds. For more information, see Keep-alive timeout (custom origins only) in the Amazon CloudFront Developer Guide.
         public let originKeepaliveTimeout: Int?
         /// Configures mutual TLS authentication between CloudFront and your origin server.
         public let originMtlsConfig: OriginMtlsConfig?
@@ -3151,10 +3205,11 @@ extension CloudFront {
         public let originSslProtocols: OriginSslProtocols?
 
         @inlinable
-        public init(httpPort: Int, httpsPort: Int, ipAddressType: IpAddressType? = nil, originKeepaliveTimeout: Int? = nil, originMtlsConfig: OriginMtlsConfig? = nil, originProtocolPolicy: OriginProtocolPolicy, originReadTimeout: Int? = nil, originSslProtocols: OriginSslProtocols? = nil) {
+        public init(httpPort: Int, httpsPort: Int, ipAddressType: IpAddressType? = nil, originHttpVersion: OriginHttpVersion? = nil, originKeepaliveTimeout: Int? = nil, originMtlsConfig: OriginMtlsConfig? = nil, originProtocolPolicy: OriginProtocolPolicy, originReadTimeout: Int? = nil, originSslProtocols: OriginSslProtocols? = nil) {
             self.httpPort = httpPort
             self.httpsPort = httpsPort
             self.ipAddressType = ipAddressType
+            self.originHttpVersion = originHttpVersion
             self.originKeepaliveTimeout = originKeepaliveTimeout
             self.originMtlsConfig = originMtlsConfig
             self.originProtocolPolicy = originProtocolPolicy
@@ -3166,6 +3221,7 @@ extension CloudFront {
             case httpPort = "HTTPPort"
             case httpsPort = "HTTPSPort"
             case ipAddressType = "IpAddressType"
+            case originHttpVersion = "OriginHttpVersion"
             case originKeepaliveTimeout = "OriginKeepaliveTimeout"
             case originMtlsConfig = "OriginMtlsConfig"
             case originProtocolPolicy = "OriginProtocolPolicy"
@@ -4730,32 +4786,48 @@ extension CloudFront {
     public struct DomainItem: AWSEncodableShape {
         /// The domain name.
         public let domain: String
+        /// Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:    any – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.    anycast-ip-list-only – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.
+        public let serveOn: ServeOn?
 
         @inlinable
-        public init(domain: String) {
+        public init(domain: String, serveOn: ServeOn? = nil) {
             self.domain = domain
+            self.serveOn = serveOn
         }
 
         private enum CodingKeys: String, CodingKey {
             case domain = "Domain"
+            case serveOn = "ServeOn"
         }
     }
 
     public struct DomainResult: AWSDecodableShape {
         /// The specified domain.
         public let domain: String
+        /// Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:    any – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This is the default if you don't specify a value.    anycast-ip-list-only – CloudFront routes requests for this domain to the distribution tenant only when they arrive on the Anycast static IPs of the distribution tenant's connection group. CloudFront treats requests that arrive on other IP addresses as requests for an unknown domain.
+        public let serveOn: ServeOn?
         /// Whether the domain is active or inactive.
         public let status: DomainStatus?
+        /// Explains the reason for the domain's status.
+        public let statusReason: String?
+        /// The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values are:    https-tenant-certificate – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that certificate for HTTPS requests for the domain.    https-distribution-certificate – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's certificate for HTTPS requests for the domain.    http-only-expired-tenant-certificate – The domain is active, but the certificate on the distribution tenant that covers it has expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.    http-only-expired-distribution-certificate – The domain is active, but the certificate on the multi-tenant distribution that covers it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.    http-only-no-covering-certificate – The domain is active, but no certificate on the distribution tenant or the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution allow HTTP.    domain-control-not-established – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront doesn't respond to viewer requests for the domain.    not-evaluated – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been updated since CloudFront started to report status reasons.
+        public let statusReasonCode: StatusReasonCode?
 
         @inlinable
-        public init(domain: String, status: DomainStatus? = nil) {
+        public init(domain: String, serveOn: ServeOn? = nil, status: DomainStatus? = nil, statusReason: String? = nil, statusReasonCode: StatusReasonCode? = nil) {
             self.domain = domain
+            self.serveOn = serveOn
             self.status = status
+            self.statusReason = statusReason
+            self.statusReasonCode = statusReasonCode
         }
 
         private enum CodingKeys: String, CodingKey {
             case domain = "Domain"
+            case serveOn = "ServeOn"
             case status = "Status"
+            case statusReason = "StatusReason"
+            case statusReasonCode = "StatusReasonCode"
         }
     }
 
@@ -5094,8 +5166,8 @@ extension CloudFront {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.functionARN, name: "functionARN", parent: name, max: 108)
-            try self.validate(self.functionARN, name: "functionARN", parent: name, pattern: "^arn:aws:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}$")
+            try self.validate(self.functionARN, name: "functionARN", parent: name, max: 111)
+            try self.validate(self.functionARN, name: "functionARN", parent: name, pattern: "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:function\\/[a-zA-Z0-9-_]{1,64}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -5132,7 +5204,7 @@ extension CloudFront {
     }
 
     public struct FunctionConfig: AWSEncodableShape & AWSDecodableShape {
-        /// A comment to describe the function.
+        /// A comment to describe the function. The comment cannot be longer than 128 characters.
         public let comment: String
         /// The configuration for the key value store associations.
         public let keyValueStoreAssociations: KeyValueStoreAssociations?
@@ -6918,7 +6990,7 @@ extension CloudFront {
     public struct InvalidationBatch: AWSEncodableShape & AWSDecodableShape {
         /// A value that you specify to uniquely identify an invalidation request. CloudFront uses the value to prevent you from accidentally resubmitting an identical request. Whenever you create a new invalidation request, you must specify a new value for CallerReference and change other values in the request as applicable. One way to ensure that the value of CallerReference is unique is to use a timestamp, for example, 20120301090000. If you make a second invalidation request with the same value for CallerReference, and if the rest of the request is the same, CloudFront doesn't create a new invalidation request. Instead, CloudFront returns information about the invalidation request that you previously created with the same CallerReference. If CallerReference is a value you already sent in a previous invalidation batch request but the content of any Path is different from the original request, CloudFront returns an InvalidationBatchAlreadyExists error.
         public let callerReference: String
-        /// A complex type that contains information about the objects that you want to invalidate. For more information, see Specifying the Objects to Invalidate in the Amazon CloudFront Developer Guide.
+        /// A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see Specifying the Objects to Invalidate in the Amazon CloudFront Developer Guide.
         public let paths: Paths
 
         @inlinable
@@ -7211,8 +7283,8 @@ extension CloudFront {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.keyValueStoreARN, name: "keyValueStoreARN", parent: name, max: 85)
-            try self.validate(self.keyValueStoreARN, name: "keyValueStoreARN", parent: name, pattern: "^arn:aws:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}$")
+            try self.validate(self.keyValueStoreARN, name: "keyValueStoreARN", parent: name, max: 90)
+            try self.validate(self.keyValueStoreARN, name: "keyValueStoreARN", parent: name, pattern: "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:key-value-store\\/[0-9a-fA-F-]{36}$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -8865,7 +8937,7 @@ extension CloudFront {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-cn)?:cloudfront::[0-9]+:")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -9142,7 +9214,7 @@ extension CloudFront {
         public let name: String
         /// The type of origin that this origin access control is for.
         public let originAccessControlOriginType: OriginAccessControlOriginTypes
-        /// Specifies which requests CloudFront signs (adds authentication information to). Specify always for the most common use case. For more information, see origin access control advanced settings in the Amazon CloudFront Developer Guide. This field can have one of the following values:    always – CloudFront signs all origin requests, overwriting the Authorization header from the viewer request if one exists.    never – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.    no-override – If the viewer request doesn't contain the Authorization header, then CloudFront signs the origin request. If the viewer request contains the Authorization header, then CloudFront doesn't sign the origin request and instead passes along the Authorization header from the viewer request. WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.
+        /// Specifies which requests CloudFront signs (adds authentication information to). Specify always for the most common use case. For more information, see origin access control advanced settings in the Amazon CloudFront Developer Guide. This field can have one of the following values:    always – CloudFront signs all origin requests, overwriting the Authorization header from the viewer request if one exists.    never – CloudFront doesn't sign any origin requests. This value turns off origin access control for all origins in all distributions that use this origin access control.    no-override – If the viewer request doesn't contain the Authorization header, then CloudFront signs the origin request. If the viewer request contains the Authorization header, then CloudFront doesn't sign the origin request and instead passes along the Authorization header from the viewer request. WARNING: To pass along the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.     always-amz-auth – CloudFront signs all origin requests with Amazon authentication headers. If the viewer request contains the Authorization header, then CloudFront also forwards that header to the origin. This value is only valid with Lambda-Web origins. WARNING: To forward the Authorization header from the viewer request, you must add the Authorization header to a cache policy for all cache behaviors that use origins associated with this origin access control.
         public let signingBehavior: OriginAccessControlSigningBehaviors
         /// The signing protocol of the origin access control, which determines how CloudFront signs (authenticates) requests. The only valid values are sigv4 and sigv4a.
         public let signingProtocol: OriginAccessControlSigningProtocols
@@ -9211,7 +9283,7 @@ extension CloudFront {
         public let name: String
         /// The type of origin that this origin access control is for.
         public let originAccessControlOriginType: OriginAccessControlOriginTypes
-        /// A value that specifies which requests CloudFront signs (adds authentication information to). This field can have one of the following values:    never – CloudFront doesn't sign any origin requests.    always – CloudFront signs all origin requests, overwriting the Authorization header from the viewer request if necessary.    no-override – If the viewer request doesn't contain the Authorization header, CloudFront signs the origin request. If the viewer request contains the Authorization header, CloudFront doesn't sign the origin request, but instead passes along the Authorization header that it received in the viewer request.
+        /// A value that specifies which requests CloudFront signs (adds authentication information to). This field can have one of the following values:    never – CloudFront doesn't sign any origin requests.    always – CloudFront signs all origin requests, overwriting the Authorization header from the viewer request if necessary.    no-override – If the viewer request doesn't contain the Authorization header, CloudFront signs the origin request. If the viewer request contains the Authorization header, CloudFront doesn't sign the origin request, but instead passes along the Authorization header that it received in the viewer request.    always-amz-auth – CloudFront signs all origin requests with Amazon authentication headers, and forwards the viewer's Authorization header to the origin if one is present. This value is only valid with Lambda-Web origins.
         public let signingBehavior: OriginAccessControlSigningBehaviors
         /// The signing protocol of the origin access control. The signing protocol determines how CloudFront signs (authenticates) requests. The only valid values are sigv4 and sigv4a.
         public let signingProtocol: OriginAccessControlSigningProtocols
@@ -9550,7 +9622,7 @@ extension CloudFront {
         public func validate(name: String) throws {
             try self.validate(self.originShieldRegion, name: "originShieldRegion", parent: name, max: 32)
             try self.validate(self.originShieldRegion, name: "originShieldRegion", parent: name, min: 1)
-            try self.validate(self.originShieldRegion, name: "originShieldRegion", parent: name, pattern: "^[a-z]{2}-[a-z]+-\\d$")
+            try self.validate(self.originShieldRegion, name: "originShieldRegion", parent: name, pattern: "^([a-z]+-){2,3}\\d+$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -9710,7 +9782,7 @@ extension CloudFront {
     public struct Paths: AWSEncodableShape & AWSDecodableShape {
         public struct _ItemsEncoding: ArrayCoderProperties { public static let member = "Path" }
 
-        /// A complex type that contains a list of the paths that you want to invalidate.
+        /// A complex type that contains a list of the paths and tags that you want to invalidate.
         @OptionalCustomCoding<ArrayCoder<_ItemsEncoding, String>>
         public var items: [String]?
         /// The number of invalidation paths specified for the objects that you want to invalidate.
@@ -11068,7 +11140,7 @@ extension CloudFront {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-cn)?:cloudfront::[0-9]+:")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:")
             try self.tags.validate(name: "\(name).tags")
         }
 
@@ -11300,7 +11372,7 @@ extension CloudFront {
         public let reason: String?
         /// The trust store's status.
         public let status: TrustStoreStatus?
-        /// A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.
+        /// A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client certificate.
         public let useClientCertificateOCSPEndpoint: Bool?
 
         @inlinable
@@ -11462,7 +11534,7 @@ extension CloudFront {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-cn)?:cloudfront::[0-9]+:")
+            try self.validate(self.resource, name: "resource", parent: name, pattern: "^arn:aws(-[a-z]+)*:cloudfront::[0-9]{12}:")
             try self.tagKeys.validate(name: "\(name).tagKeys")
         }
 
@@ -11697,14 +11769,17 @@ extension CloudFront {
         public let ifMatch: String
         /// Enable IPv6 for the connection group. For more information, see Enable IPv6 in the Amazon CloudFront Developer Guide.
         public let ipv6Enabled: Bool?
+        /// The distribution whose certificate CloudFront uses for viewer requests that arrive on the connection group's Anycast static IPs without Server Name Indication (SNI).
+        public let viewerFallback: ViewerFallback?
 
         @inlinable
-        public init(anycastIpListId: String? = nil, enabled: Bool? = nil, id: String, ifMatch: String, ipv6Enabled: Bool? = nil) {
+        public init(anycastIpListId: String? = nil, enabled: Bool? = nil, id: String, ifMatch: String, ipv6Enabled: Bool? = nil, viewerFallback: ViewerFallback? = nil) {
             self.anycastIpListId = anycastIpListId
             self.enabled = enabled
             self.id = id
             self.ifMatch = ifMatch
             self.ipv6Enabled = ipv6Enabled
+            self.viewerFallback = viewerFallback
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -11715,12 +11790,14 @@ extension CloudFront {
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
             try container.encodeIfPresent(self.ipv6Enabled, forKey: .ipv6Enabled)
+            try container.encodeIfPresent(self.viewerFallback, forKey: .viewerFallback)
         }
 
         private enum CodingKeys: String, CodingKey {
             case anycastIpListId = "AnycastIpListId"
             case enabled = "Enabled"
             case ipv6Enabled = "Ipv6Enabled"
+            case viewerFallback = "ViewerFallback"
         }
     }
 
@@ -11866,12 +11943,14 @@ extension CloudFront {
         public let ifMatch: String
         /// An object that contains the CloudFront managed ACM certificate request.
         public let managedCertificateRequest: ManagedCertificateRequest?
+        /// Specifies whether CloudFront moves a domain in this request to this distribution tenant when the domain is already associated with another standard distribution or distribution tenant. Valid values are:    allow – CloudFront moves the domain to this distribution tenant when the domain's DNS points to this distribution tenant.    reject – CloudFront doesn't move the domain, and the request fails if the domain is associated with another resource. This is the default if you don't specify a value.
+        public let onDomainTakeover: OnDomainTakeover?
         /// A list of parameter values to add to the resource. A parameter is specified as a key-value pair. A valid parameter value must exist for any parameter that is marked as required in the multi-tenant distribution.
         @OptionalCustomCoding<StandardArrayCoder<Parameter>>
         public var parameters: [Parameter]?
 
         @inlinable
-        public init(connectionGroupId: String? = nil, customizations: Customizations? = nil, distributionId: String? = nil, domains: [DomainItem]? = nil, enabled: Bool? = nil, id: String, ifMatch: String, managedCertificateRequest: ManagedCertificateRequest? = nil, parameters: [Parameter]? = nil) {
+        public init(connectionGroupId: String? = nil, customizations: Customizations? = nil, distributionId: String? = nil, domains: [DomainItem]? = nil, enabled: Bool? = nil, id: String, ifMatch: String, managedCertificateRequest: ManagedCertificateRequest? = nil, onDomainTakeover: OnDomainTakeover? = nil, parameters: [Parameter]? = nil) {
             self.connectionGroupId = connectionGroupId
             self.customizations = customizations
             self.distributionId = distributionId
@@ -11880,6 +11959,7 @@ extension CloudFront {
             self.id = id
             self.ifMatch = ifMatch
             self.managedCertificateRequest = managedCertificateRequest
+            self.onDomainTakeover = onDomainTakeover
             self.parameters = parameters
         }
 
@@ -11894,6 +11974,7 @@ extension CloudFront {
             request.encodePath(self.id, key: "Id")
             request.encodeHeader(self.ifMatch, key: "If-Match")
             try container.encodeIfPresent(self.managedCertificateRequest, forKey: .managedCertificateRequest)
+            try container.encodeIfPresent(self.onDomainTakeover, forKey: .onDomainTakeover)
             try container.encodeIfPresent(self.parameters, forKey: .parameters)
         }
 
@@ -11910,6 +11991,7 @@ extension CloudFront {
             case domains = "Domains"
             case enabled = "Enabled"
             case managedCertificateRequest = "ManagedCertificateRequest"
+            case onDomainTakeover = "OnDomainTakeover"
             case parameters = "Parameters"
         }
     }
@@ -12783,7 +12865,7 @@ extension CloudFront {
         public let iamCertificateId: String?
         /// If the distribution uses Aliases (alternate domain names or CNAMEs), specify the security policy that you want CloudFront to use for HTTPS connections with viewers. The security policy determines two settings:   The minimum SSL/TLS protocol that CloudFront can use to communicate with viewers.   The ciphers that CloudFront can use to encrypt the content that it returns to viewers.   For more information, see Security Policy and Supported Protocols and Ciphers Between Viewers and CloudFront in the Amazon CloudFront Developer Guide.  On the CloudFront console, this setting is called Security Policy.  When you're using SNI only (you set SSLSupportMethod to sni-only), you must specify TLSv1 or higher. If the distribution uses the CloudFront domain name such as d111111abcdef8.cloudfront.net (you set CloudFrontDefaultCertificate to true), CloudFront automatically sets the security policy to TLSv1 regardless of the value that you set here.
         public let minimumProtocolVersion: MinimumProtocolVersion?
-        /// If the distribution uses Aliases (alternate domain names or CNAMEs), specify which viewers the distribution accepts HTTPS connections from.    sni-only – The distribution accepts HTTPS connections from only viewers that support server name indication (SNI). This is recommended. Most browsers and clients support SNI.    vip – The distribution accepts HTTPS connections from all viewers including those that don't support SNI. This is not recommended, and results in additional monthly charges from CloudFront.    static-ip - Do not specify this value unless your distribution has been enabled for this feature by the CloudFront team. If you have a use case that requires static IP addresses for a distribution, contact CloudFront through the Amazon Web ServicesSupport Center.   If the distribution uses the CloudFront domain name such as d111111abcdef8.cloudfront.net, don't set a value for this field.
+        /// If the distribution uses Aliases (alternate domain names or CNAMEs), specify which viewers the distribution accepts HTTPS connections from.    sni-only – The distribution accepts HTTPS connections from only viewers that support server name indication (SNI). This is recommended. Most browsers and clients support SNI.    vip – The distribution accepts HTTPS connections from all viewers including those that don't support SNI. This is not recommended, and results in additional monthly charges from CloudFront.    static-ip - Do not specify this value unless your distribution has been enabled for this feature by the CloudFront team. If you have a use case that requires static IP addresses for a distribution, contact CloudFront through the Amazon Web Services Support Center.   If the distribution uses the CloudFront domain name such as d111111abcdef8.cloudfront.net, don't set a value for this field.
         public let sslSupportMethod: SSLSupportMethod?
 
         @inlinable
@@ -12821,6 +12903,20 @@ extension CloudFront {
             case iamCertificateId = "IAMCertificateId"
             case minimumProtocolVersion = "MinimumProtocolVersion"
             case sslSupportMethod = "SSLSupportMethod"
+        }
+    }
+
+    public struct ViewerFallback: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the distribution whose certificate CloudFront uses to establish TLS connections for viewer requests that don't include SNI.
+        public let distributionId: String?
+
+        @inlinable
+        public init(distributionId: String? = nil) {
+            self.distributionId = distributionId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case distributionId = "DistributionId"
         }
     }
 
@@ -12881,7 +12977,9 @@ extension CloudFront {
     }
 
     public struct VpcOriginConfig: AWSEncodableShape & AWSDecodableShape {
-        /// Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 5 seconds. For more information, see Keep-alive timeout (custom origins only) in the Amazon CloudFront Developer Guide.
+        /// The HTTP version that CloudFront uses for connections to your VPC origin. Valid values are http1.1 and http2. With http2, CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2 only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.
+        public let originHttpVersion: OriginHttpVersion?
+        /// Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300 seconds, and the default (if you don't specify otherwise) is 5 seconds. For more information, see Keep-alive timeout (custom origins only) in the Amazon CloudFront Developer Guide.
         public let originKeepaliveTimeout: Int?
         /// Specifies how long, in seconds, CloudFront waits for a response from the origin. This is also known as the origin response timeout. The minimum timeout is 1 second, the maximum is 120 seconds, and the default (if you don't specify otherwise) is 30 seconds. For more information, see Response timeout in the Amazon CloudFront Developer Guide.
         public let originReadTimeout: Int?
@@ -12891,7 +12989,8 @@ extension CloudFront {
         public let vpcOriginId: String
 
         @inlinable
-        public init(originKeepaliveTimeout: Int? = nil, originReadTimeout: Int? = nil, ownerAccountId: String? = nil, vpcOriginId: String) {
+        public init(originHttpVersion: OriginHttpVersion? = nil, originKeepaliveTimeout: Int? = nil, originReadTimeout: Int? = nil, ownerAccountId: String? = nil, vpcOriginId: String) {
+            self.originHttpVersion = originHttpVersion
             self.originKeepaliveTimeout = originKeepaliveTimeout
             self.originReadTimeout = originReadTimeout
             self.ownerAccountId = ownerAccountId
@@ -12899,6 +12998,7 @@ extension CloudFront {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case originHttpVersion = "OriginHttpVersion"
             case originKeepaliveTimeout = "OriginKeepaliveTimeout"
             case originReadTimeout = "OriginReadTimeout"
             case ownerAccountId = "OwnerAccountId"
@@ -12913,6 +13013,8 @@ extension CloudFront {
         public let httpPort: Int
         /// The HTTPS port of the CloudFront VPC origin endpoint configuration. The default value is 443.
         public let httpsPort: Int
+        /// The IP address type of the CloudFront VPC origin endpoint configuration. Valid values are ipv4 and dualstack. IPv6-only is not supported for VPC origins.
+        public let ipAddressType: VpcIpAddressType?
         /// The name of the CloudFront VPC origin endpoint configuration.
         public let name: String
         /// The origin protocol policy for the CloudFront VPC origin endpoint configuration.
@@ -12920,10 +13022,11 @@ extension CloudFront {
         public let originSslProtocols: OriginSslProtocols?
 
         @inlinable
-        public init(arn: String, httpPort: Int, httpsPort: Int, name: String, originProtocolPolicy: OriginProtocolPolicy, originSslProtocols: OriginSslProtocols? = nil) {
+        public init(arn: String, httpPort: Int, httpsPort: Int, ipAddressType: VpcIpAddressType? = nil, name: String, originProtocolPolicy: OriginProtocolPolicy, originSslProtocols: OriginSslProtocols? = nil) {
             self.arn = arn
             self.httpPort = httpPort
             self.httpsPort = httpsPort
+            self.ipAddressType = ipAddressType
             self.name = name
             self.originProtocolPolicy = originProtocolPolicy
             self.originSslProtocols = originSslProtocols
@@ -12933,6 +13036,7 @@ extension CloudFront {
             case arn = "Arn"
             case httpPort = "HTTPPort"
             case httpsPort = "HTTPSPort"
+            case ipAddressType = "IpAddressType"
             case name = "Name"
             case originProtocolPolicy = "OriginProtocolPolicy"
             case originSslProtocols = "OriginSslProtocols"
@@ -12985,6 +13089,8 @@ extension CloudFront {
         public let createdTime: Date
         /// The VPC origin summary ID.
         public let id: String
+        /// The IP address type of the CloudFront VPC origin. Valid values are ipv4 and dualstack. IPv6-only is not supported for VPC origins.
+        public let ipAddressType: VpcIpAddressType?
         /// The VPC origin summary last modified time.
         public let lastModifiedTime: Date
         /// The VPC origin summary name.
@@ -12995,11 +13101,12 @@ extension CloudFront {
         public let status: String
 
         @inlinable
-        public init(accountId: String? = nil, arn: String, createdTime: Date, id: String, lastModifiedTime: Date, name: String, originEndpointArn: String, status: String) {
+        public init(accountId: String? = nil, arn: String, createdTime: Date, id: String, ipAddressType: VpcIpAddressType? = nil, lastModifiedTime: Date, name: String, originEndpointArn: String, status: String) {
             self.accountId = accountId
             self.arn = arn
             self.createdTime = createdTime
             self.id = id
+            self.ipAddressType = ipAddressType
             self.lastModifiedTime = lastModifiedTime
             self.name = name
             self.originEndpointArn = originEndpointArn
@@ -13011,6 +13118,7 @@ extension CloudFront {
             case arn = "Arn"
             case createdTime = "CreatedTime"
             case id = "Id"
+            case ipAddressType = "IpAddressType"
             case lastModifiedTime = "LastModifiedTime"
             case name = "Name"
             case originEndpointArn = "OriginEndpointArn"

@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS MarketplaceDeployment service.
 ///
-/// The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products.  Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a products.  The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as  API keys and external IDs, to buyers during the Quick Launch experience.
+/// The AWS Marketplace Deployment Service supports the Quick Launch experience, which is a deployment option for software as a service (SaaS) products. Quick Launch simplifies and reduces the time, resources, and steps required to configure, deploy, and launch a product. The AWS Marketplace Deployment Service provides sellers with a secure method for passing deployment parameters, such as API keys and external IDs, to buyers during the Quick Launch experience. You can also use the AWS Marketplace Deployment Service to publish deployment configurations. A deployment configuration defines how buyers access a product's delivery option after they subscribe. For example, for the Data as a Service delivery option, it specifies the seller's fulfillment URL.
 public struct MarketplaceDeployment: AWSService {
     // MARK: Member variables
 
@@ -80,7 +80,121 @@ public struct MarketplaceDeployment: AWSService {
 
     // MARK: API Calls
 
-    /// Lists all tags that have been added to a deployment parameter resource.
+    /// Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation. If the product and delivery option have no active deployment configuration, the operation returns a ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getDeploymentConfiguration(_ input: GetDeploymentConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentConfigurationResponse {
+        try await self.client.execute(
+            operation: "GetDeploymentConfiguration", 
+            path: "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the active deployment configuration for a product and delivery option. The active deployment configuration is the configuration from the most recent successful deployment configuration job. The seller that owns the product and buyers entitled to the product can call this operation. If the product and delivery option have no active deployment configuration, the operation returns a ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - deliveryOptionType: The delivery option type of the deployment configuration.
+    ///   - productId: The ID of the AWS Marketplace product, for example prod-1234567890abc.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDeploymentConfiguration(
+        catalog: String,
+        deliveryOptionType: DeliveryOptionType,
+        productId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDeploymentConfigurationResponse {
+        let input = GetDeploymentConfigurationRequest(
+            catalog: catalog, 
+            deliveryOptionType: deliveryOptionType, 
+            productId: productId
+        )
+        return try await self.getDeploymentConfiguration(input, logger: logger)
+    }
+
+    /// Returns the details of a deployment configuration job. Only the seller that started the job can call this operation. If the job doesn't belong to the product and delivery option in the request path, the operation returns a ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getDeploymentConfigurationJob(_ input: GetDeploymentConfigurationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDeploymentConfigurationJobResponse {
+        try await self.client.execute(
+            operation: "GetDeploymentConfigurationJob", 
+            path: "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs/{jobId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of a deployment configuration job. Only the seller that started the job can call this operation. If the job doesn't belong to the product and delivery option in the request path, the operation returns a ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - deliveryOptionType: The delivery option type of the deployment configuration.
+    ///   - jobId: The unique identifier of the deployment configuration job.
+    ///   - productId: The ID of the AWS Marketplace product, for example prod-1234567890abc.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDeploymentConfigurationJob(
+        catalog: String,
+        deliveryOptionType: DeliveryOptionType,
+        jobId: String,
+        productId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDeploymentConfigurationJobResponse {
+        let input = GetDeploymentConfigurationJobRequest(
+            catalog: catalog, 
+            deliveryOptionType: deliveryOptionType, 
+            jobId: jobId, 
+            productId: productId
+        )
+        return try await self.getDeploymentConfigurationJob(input, logger: logger)
+    }
+
+    /// Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the nextToken parameter to retrieve additional results. If you haven't started any jobs for the product and delivery option, the operation returns an empty jobs list.
+    @Sendable
+    @inlinable
+    public func listDeploymentConfigurationJobs(_ input: ListDeploymentConfigurationJobsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDeploymentConfigurationJobsResponse {
+        try await self.client.execute(
+            operation: "ListDeploymentConfigurationJobs", 
+            path: "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the deployment configuration jobs that you started for a product and delivery option, ordered from newest to oldest. Results are paginated. Use the nextToken parameter to retrieve additional results. If you haven't started any jobs for the product and delivery option, the operation returns an empty jobs list.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - deliveryOptionType: The delivery option type of the deployment configuration.
+    ///   - maxResults: The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.
+    ///   - nextToken: The token for the next page of results. Use the value returned in the previous response.
+    ///   - productId: The ID of the AWS Marketplace product, for example prod-1234567890abc.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDeploymentConfigurationJobs(
+        catalog: String,
+        deliveryOptionType: DeliveryOptionType,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        productId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListDeploymentConfigurationJobsResponse {
+        let input = ListDeploymentConfigurationJobsRequest(
+            catalog: catalog, 
+            deliveryOptionType: deliveryOptionType, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            productId: productId
+        )
+        return try await self.listDeploymentConfigurationJobs(input, logger: logger)
+    }
+
+    /// Lists all tags that have been added to a resource.
     @Sendable
     @inlinable
     public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
@@ -93,10 +207,10 @@ public struct MarketplaceDeployment: AWSService {
             logger: logger
         )
     }
-    /// Lists all tags that have been added to a deployment parameter resource.
+    /// Lists all tags that have been added to a resource.
     ///
     /// Parameters:
-    ///   - resourceArn: The Amazon Resource Name (ARN) associated with the deployment parameter resource you want to list tags on.
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the resource you want to list tags on.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTagsForResource(
@@ -128,7 +242,7 @@ public struct MarketplaceDeployment: AWSService {
     ///   - agreementId: The unique identifier of the agreement.
     ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
     ///   - clientToken: The idempotency token for deployment parameters. A unique identifier for the new version.  This field is not required if you're calling using an AWS SDK. Otherwise, a clientToken must be provided with the request.
-    ///   - deploymentParameter: The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secret Manager resource.
+    ///   - deploymentParameter: The deployment parameter targeted to the acceptor of an agreement for which to create the AWS Secrets Manager resource.
     ///   - expirationDate: The date when deployment parameters expire and are scheduled for deletion.
     ///   - productId: The product for which AWS Marketplace will save secrets for the buyer’s account.
     ///   - tags: A map of key-value pairs, where each pair represents a tag saved to the resource. Tags will only be applied for create operations, and they'll be ignored if the resource already exists.
@@ -154,6 +268,50 @@ public struct MarketplaceDeployment: AWSService {
             tags: tags
         )
         return try await self.putDeploymentParameter(input, logger: logger)
+    }
+
+    /// Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use GetDeploymentConfigurationJob to track its status. When the job reaches the SUCCEEDED status, its configuration becomes the active deployment configuration for the product and delivery option. The populated member of configuration must match the deliveryOptionType in the request path.
+    @Sendable
+    @inlinable
+    public func startDeploymentConfigurationJob(_ input: StartDeploymentConfigurationJobRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartDeploymentConfigurationJobResponse {
+        try await self.client.execute(
+            operation: "StartDeploymentConfigurationJob", 
+            path: "/catalogs/{catalog}/products/{productId}/delivery-options/{deliveryOptionType}/deployment-configuration/jobs", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a job that publishes a deployment configuration for a product and delivery option. The job runs asynchronously. Use GetDeploymentConfigurationJob to track its status. When the job reaches the SUCCEEDED status, its configuration becomes the active deployment configuration for the product and delivery option. The populated member of configuration must match the deliveryOptionType in the request path.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same token and the same input, the service returns the original job instead of starting a new one. If you reuse a token with different input, the request fails with a ConflictException.  This field is not required if you're calling using an AWS SDK. Otherwise, a clientToken must be provided with the request.
+    ///   - configuration: The deployment configuration to publish.
+    ///   - deliveryOptionType: The delivery option type of the deployment configuration.
+    ///   - productId: The ID of the AWS Marketplace product, for example prod-1234567890abc.
+    ///   - tags: A map of key-value pairs, where each pair represents a tag to apply to the deployment configuration. Only the request that creates the deployment configuration can apply tags. If the deployment configuration already exists, a request that includes one or more tags fails with a ValidationException. To change tags on an existing deployment configuration, use TagResource and UntagResource.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startDeploymentConfigurationJob(
+        catalog: String,
+        clientToken: String? = StartDeploymentConfigurationJobRequest.idempotencyToken(),
+        configuration: DeploymentConfigurationDetail,
+        deliveryOptionType: DeliveryOptionType,
+        productId: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartDeploymentConfigurationJobResponse {
+        let input = StartDeploymentConfigurationJobRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            configuration: configuration, 
+            deliveryOptionType: deliveryOptionType, 
+            productId: productId, 
+            tags: tags
+        )
+        return try await self.startDeploymentConfigurationJob(input, logger: logger)
     }
 
     /// Tags a resource.
@@ -224,8 +382,69 @@ public struct MarketplaceDeployment: AWSService {
 extension MarketplaceDeployment {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MarketplaceDeployment, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
+    }
+}
+
+// MARK: Paginators
+
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+extension MarketplaceDeployment {
+    /// Return PaginatorSequence for operation ``listDeploymentConfigurationJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDeploymentConfigurationJobsPaginator(
+        _ input: ListDeploymentConfigurationJobsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListDeploymentConfigurationJobsRequest, ListDeploymentConfigurationJobsResponse> {
+        return .init(
+            input: input,
+            command: self.listDeploymentConfigurationJobs,
+            inputKey: \ListDeploymentConfigurationJobsRequest.nextToken,
+            outputKey: \ListDeploymentConfigurationJobsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDeploymentConfigurationJobs(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - deliveryOptionType: The delivery option type of the deployment configuration.
+    ///   - maxResults: The maximum number of jobs to return in a single page. Valid values are 1 through 100. The default is 20.
+    ///   - productId: The ID of the AWS Marketplace product, for example prod-1234567890abc.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDeploymentConfigurationJobsPaginator(
+        catalog: String,
+        deliveryOptionType: DeliveryOptionType,
+        maxResults: Int? = nil,
+        productId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListDeploymentConfigurationJobsRequest, ListDeploymentConfigurationJobsResponse> {
+        let input = ListDeploymentConfigurationJobsRequest(
+            catalog: catalog, 
+            deliveryOptionType: deliveryOptionType, 
+            maxResults: maxResults, 
+            productId: productId
+        )
+        return self.listDeploymentConfigurationJobsPaginator(input, logger: logger)
+    }
+}
+
+extension MarketplaceDeployment.ListDeploymentConfigurationJobsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceDeployment.ListDeploymentConfigurationJobsRequest {
+        return .init(
+            catalog: self.catalog,
+            deliveryOptionType: self.deliveryOptionType,
+            maxResults: self.maxResults,
+            nextToken: token,
+            productId: self.productId
+        )
     }
 }

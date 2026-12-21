@@ -152,6 +152,7 @@ public struct Notifications: AWSService {
             "me-south-1": "notifications-fips.me-south-1.api.aws",
             "mx-central-1": "notifications-fips.mx-central-1.api.aws",
             "sa-east-1": "notifications-fips.sa-east-1.api.aws",
+            "sa-west-1": "notifications-fips.sa-west-1.api.aws",
             "us-east-1": "notifications-fips.us-east-1.api.aws",
             "us-east-2": "notifications-fips.us-east-2.api.aws",
             "us-gov-east-1": "notifications-fips.us-gov-east-1.api.aws",
@@ -1537,7 +1538,7 @@ public struct Notifications: AWSService {
 extension Notifications {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Notifications, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

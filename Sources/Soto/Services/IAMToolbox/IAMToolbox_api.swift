@@ -80,7 +80,7 @@ public struct IAMToolbox: AWSService {
 
     // MARK: API Calls
 
-    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
+    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. To retrieve the content for a policy in the policies list, call GetRequestAuthorizationPolicy. To test how the request would evaluate with one or more replacement policy documents, call TestRequestAuthorizationPolicies. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
     @Sendable
     @inlinable
     public func getRequestAuthorizationDetails(_ input: GetRequestAuthorizationDetailsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestAuthorizationDetailsOutput {
@@ -93,7 +93,7 @@ public struct IAMToolbox: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
+    /// Retrieves the authorization details for a specific access denied request. The details include the request context, the evaluations performed, and the policies that were evaluated. Use this operation to understand why a request was denied. Supported services include an authorization ID in the access denied error message. Pass that ID to this operation to retrieve the details. To retrieve the content for a policy in the policies list, call GetRequestAuthorizationPolicy. To test how the request would evaluate with one or more replacement policy documents, call TestRequestAuthorizationPolicies. Authorization details are available for at least 24 hours after the denial. To use this operation, you must have the iam:GetRequestAuthorizationDetails permission.
     ///
     /// Parameters:
     ///   - authorizationId: The authorization ID received in the access denied error message. This ID identifies the specific request to retrieve details for.
@@ -111,12 +111,76 @@ public struct IAMToolbox: AWSService {
         )
         return try await self.getRequestAuthorizationDetails(input, logger: logger)
     }
+
+    /// Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. For some AWS services and policy types, IAM might internally use an optimized version of the policy. The optimized policy contains only the parts of the policy that are necessary to evaluate the request. The optimization doesn't change the result of the evaluation. The returned policy document can differ from the original policy in the following ways:   Statements that apply to services that aren't involved in the authorization might be missing.   In the statements that remain, the Action element might list         only the actions required by the service to authorize your request.   If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the Sid value DummyImplicitDeny. This statement uses "Effect": "Allow" with "NotAction": "*", so it allows nothing.   A DummyImplicitDeny statement doesn't mean that your policy is empty. Don't conclude from an optimized policy that a statement is missing from your policy, and don't use the returned document as a new version of the policy. To see the complete policy, use its source or its current version. Specify the authorization ID from the access denied error message and the policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. To call GetRequestAuthorizationPolicy, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account. To use this operation, you must have the iam:GetRequestAuthorizationPolicy permission.
+    @Sendable
+    @inlinable
+    public func getRequestAuthorizationPolicy(_ input: GetRequestAuthorizationPolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRequestAuthorizationPolicyOutput {
+        try await self.client.execute(
+            operation: "GetRequestAuthorizationPolicy", 
+            path: "/authorization-details/{authorizationId}/policy", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy. For some AWS services and policy types, IAM might internally use an optimized version of the policy. The optimized policy contains only the parts of the policy that are necessary to evaluate the request. The optimization doesn't change the result of the evaluation. The returned policy document can differ from the original policy in the following ways:   Statements that apply to services that aren't involved in the authorization might be missing.   In the statements that remain, the Action element might list         only the actions required by the service to authorize your request.   If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that has the Sid value DummyImplicitDeny. This statement uses "Effect": "Allow" with "NotAction": "*", so it allows nothing.   A DummyImplicitDeny statement doesn't mean that your policy is empty. Don't conclude from an optimized policy that a statement is missing from your policy, and don't use the returned document as a new version of the policy. To see the complete policy, use its source or its current version. Specify the authorization ID from the access denied error message and the policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. To call GetRequestAuthorizationPolicy, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account. To use this operation, you must have the iam:GetRequestAuthorizationPolicy permission.
+    ///
+    /// Parameters:
+    ///   - authorizationId: The authorization ID received in the access denied error message. This ID identifies the request whose evaluated policy you want to retrieve.
+    ///   - policyUri: The URI that identifies the policy to retrieve. Use the uri value from the policies list returned by GetRequestAuthorizationDetails for the same authorization ID. For a managed policy, the URI is the policy ARN. For an inline policy, the URI is an identifier generated by AWS.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getRequestAuthorizationPolicy(
+        authorizationId: String,
+        policyUri: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetRequestAuthorizationPolicyOutput {
+        let input = GetRequestAuthorizationPolicyInput(
+            authorizationId: authorizationId, 
+            policyUri: policyUri
+        )
+        return try await self.getRequestAuthorizationPolicy(input, logger: logger)
+    }
+
+    /// Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request. The operation uses the replacement documents that you provide and the captured versions of policies that you don't replace. This operation doesn't update any policy, change the captured authorization data, or make the original AWS API request. For each replacement, specify a policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. For a managed policy, the URI is the policy ARN. For an inline policy, the URI is an identifier generated by AWS. Provide a complete replacement policy document as a JSON object. You can replace up to 10 policies in one request. Returns the request context and the evaluations the service produces with the replacement documents and the captured versions of policies that you don't replace. The response doesn't include the policy list. Call GetRequestAuthorizationDetails to retrieve the original policy list. To call TestRequestAuthorizationPolicies, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account. To use this operation, you must have the iam:TestRequestAuthorizationPolicies permission.
+    @Sendable
+    @inlinable
+    public func testRequestAuthorizationPolicies(_ input: TestRequestAuthorizationPoliciesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TestRequestAuthorizationPoliciesOutput {
+        try await self.client.execute(
+            operation: "TestRequestAuthorizationPolicies", 
+            path: "/authorization-details/{authorizationId}/test", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Re-evaluates a copy of a captured authorization request after replacing one or more policies that were evaluated for the request. The operation uses the replacement documents that you provide and the captured versions of policies that you don't replace. This operation doesn't update any policy, change the captured authorization data, or make the original AWS API request. For each replacement, specify a policy URI returned by GetRequestAuthorizationDetails for the same authorization ID. For a managed policy, the URI is the policy ARN. For an inline policy, the URI is an identifier generated by AWS. Provide a complete replacement policy document as a JSON object. You can replace up to 10 policies in one request. Returns the request context and the evaluations the service produces with the replacement documents and the captured versions of policies that you don't replace. The response doesn't include the policy list. Call GetRequestAuthorizationDetails to retrieve the original policy list. To call TestRequestAuthorizationPolicies, the calling principal must belong to the organization recorded for the principal that made the denied request. If no organization was recorded, the calling principal must belong to the recorded account. To use this operation, you must have the iam:TestRequestAuthorizationPolicies permission.
+    ///
+    /// Parameters:
+    ///   - authorizationId: The authorization ID received in the access denied error message. This ID identifies the request to test.
+    ///   - policyOverrides: One to 10 policy replacements to use for the test. Each policy URI must be unique and must come from GetRequestAuthorizationDetails for the same authorization ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func testRequestAuthorizationPolicies(
+        authorizationId: String,
+        policyOverrides: [PolicyOverride],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> TestRequestAuthorizationPoliciesOutput {
+        let input = TestRequestAuthorizationPoliciesInput(
+            authorizationId: authorizationId, 
+            policyOverrides: policyOverrides
+        )
+        return try await self.testRequestAuthorizationPolicies(input, logger: logger)
+    }
 }
 
 extension IAMToolbox {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: IAMToolbox, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

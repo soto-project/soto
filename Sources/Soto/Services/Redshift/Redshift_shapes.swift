@@ -96,6 +96,13 @@ extension Redshift {
         public var description: String { return self.rawValue }
     }
 
+    public enum IdentityFederationValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case `default` = "DEFAULT"
+        case federated = "FEDERATED"
+        case federatedWithGroups = "FEDERATED_WITH_GROUPS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ImpactRankingType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case high = "HIGH"
         case low = "LOW"
@@ -442,14 +449,79 @@ extension Redshift {
         /// A list of attributes assigned to an account.
         @OptionalCustomCoding<ArrayCoder<_AccountAttributesEncoding, AccountAttribute>>
         public var accountAttributes: [AccountAttribute]?
+        /// The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.
+        public let identityConfiguration: AccountIdentityConfiguration?
 
         @inlinable
-        public init(accountAttributes: [AccountAttribute]? = nil) {
+        public init(accountAttributes: [AccountAttribute]? = nil, identityConfiguration: AccountIdentityConfiguration? = nil) {
             self.accountAttributes = accountAttributes
+            self.identityConfiguration = identityConfiguration
         }
 
         private enum CodingKeys: String, CodingKey {
             case accountAttributes = "AccountAttributes"
+            case identityConfiguration = "IdentityConfiguration"
+        }
+    }
+
+    public struct AccountIdentityConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The account-level identity federation setting, which controls how a TIP for IAM federated user's login is handled.
+        public let identityFederation: AccountIdentityFederation?
+        /// The account-level system roles federation setting, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.
+        public let systemRolesFederation: AccountSystemRolesFederation?
+
+        @inlinable
+        public init(identityFederation: AccountIdentityFederation? = nil, systemRolesFederation: AccountSystemRolesFederation? = nil) {
+            self.identityFederation = identityFederation
+            self.systemRolesFederation = systemRolesFederation
+        }
+
+        public func validate(name: String) throws {
+            try self.systemRolesFederation?.validate(name: "\(name).systemRolesFederation")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identityFederation = "IdentityFederation"
+            case systemRolesFederation = "SystemRolesFederation"
+        }
+    }
+
+    public struct AccountIdentityFederation: AWSEncodableShape & AWSDecodableShape {
+        /// The identity federation mode for the account, which determines how a TIP for IAM federated user's login is handled. This is the default mode for provisioned clusters and Redshift Serverless namespaces in the Region that don't override it. Default: DEFAULT  Valid values are:    DEFAULT – Preserves existing IAM role-based access and records the IAM federated user's subject in STL_CONNECTION_LOG. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.    FEDERATED – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.    FEDERATED_WITH_GROUPS – Everything in FEDERATED. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.
+        public let mode: IdentityFederationValue?
+
+        @inlinable
+        public init(mode: IdentityFederationValue? = nil) {
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mode = "Mode"
+        }
+    }
+
+    public struct AccountSystemRolesFederation: AWSEncodableShape & AWSDecodableShape {
+        public struct _RolesEncoding: ArrayCoderProperties { public static let member = "SystemRoleName" }
+
+        /// The Amazon Redshift system-defined roles that an identity provider (IdP) group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see System-defined roles in the Amazon Redshift Database Developer Guide. Default: no system-defined roles
+        @OptionalCustomCoding<ArrayCoder<_RolesEncoding, String>>
+        public var roles: [String]?
+
+        @inlinable
+        public init(roles: [String]? = nil) {
+            self.roles = roles
+        }
+
+        public func validate(name: String) throws {
+            try self.roles?.forEach {
+                try validate($0, name: "roles[]", parent: name, max: 64)
+                try validate($0, name: "roles[]", parent: name, min: 1)
+            }
+            try self.validate(self.roles, name: "roles", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case roles = "Roles"
         }
     }
 
@@ -1000,6 +1072,8 @@ extension Redshift {
         /// A list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services.
         @OptionalCustomCoding<ArrayCoder<_IamRolesEncoding, ClusterIamRole>>
         public var iamRoles: [ClusterIamRole]?
+        /// The identity configuration of the cluster.
+        public let identityConfiguration: IdentityConfiguration?
         /// The IP address type for the cluster. Possible values are ipv4 and dualstack.
         public let ipAddressType: String?
         /// The Key Management Service (KMS) key ID of the encryption key used to encrypt data in the cluster.
@@ -1061,7 +1135,7 @@ extension Redshift {
         public var vpcSecurityGroups: [VpcSecurityGroupMembership]?
 
         @inlinable
-        public init(allowVersionUpgrade: Bool? = nil, aquaConfiguration: AquaConfiguration? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocationStatus: String? = nil, catalogArn: String? = nil, clusterAvailabilityStatus: String? = nil, clusterCreateTime: Date? = nil, clusterIdentifier: String? = nil, clusterNamespaceArn: String? = nil, clusterNodes: [ClusterNode]? = nil, clusterParameterGroups: [ClusterParameterGroupStatus]? = nil, clusterPublicKey: String? = nil, clusterRevisionNumber: String? = nil, clusterSecurityGroups: [ClusterSecurityGroupMembership]? = nil, clusterSnapshotCopyStatus: ClusterSnapshotCopyStatus? = nil, clusterStatus: String? = nil, clusterSubnetGroupName: String? = nil, clusterVersion: String? = nil, customDomainCertificateArn: String? = nil, customDomainCertificateExpiryDate: Date? = nil, customDomainName: String? = nil, dataTransferProgress: DataTransferProgress? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, deferredMaintenanceWindows: [DeferredMaintenanceWindow]? = nil, elasticIpStatus: ElasticIpStatus? = nil, elasticResizeNumberOfNodeOptions: String? = nil, encrypted: Bool? = nil, endpoint: Endpoint? = nil, enhancedVpcRouting: Bool? = nil, expectedNextSnapshotScheduleTime: Date? = nil, expectedNextSnapshotScheduleTimeStatus: String? = nil, extraComputeForAutomaticOptimization: String? = nil, hsmStatus: HsmStatus? = nil, iamRoles: [ClusterIamRole]? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, lakehouseRegistrationStatus: String? = nil, loggingPublishStatus: LoggingPublishStatus? = nil, maintenanceTrackName: String? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretArn: String? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUsername: String? = nil, modifyStatus: String? = nil, multiAZ: String? = nil, multiAZSecondary: SecondaryClusterInfo? = nil, nextMaintenanceWindowStartTime: Date? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, pendingActions: [String]? = nil, pendingModifiedValues: PendingModifiedValues? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, reservedNodeExchangeStatus: ReservedNodeExchangeStatus? = nil, resizeInfo: ResizeInfo? = nil, restoreStatus: RestoreStatus? = nil, snapshotScheduleIdentifier: String? = nil, snapshotScheduleState: ScheduleState? = nil, tags: [Tag]? = nil, totalStorageCapacityInMegaBytes: Int64? = nil, vpcId: String? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
+        public init(allowVersionUpgrade: Bool? = nil, aquaConfiguration: AquaConfiguration? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocationStatus: String? = nil, catalogArn: String? = nil, clusterAvailabilityStatus: String? = nil, clusterCreateTime: Date? = nil, clusterIdentifier: String? = nil, clusterNamespaceArn: String? = nil, clusterNodes: [ClusterNode]? = nil, clusterParameterGroups: [ClusterParameterGroupStatus]? = nil, clusterPublicKey: String? = nil, clusterRevisionNumber: String? = nil, clusterSecurityGroups: [ClusterSecurityGroupMembership]? = nil, clusterSnapshotCopyStatus: ClusterSnapshotCopyStatus? = nil, clusterStatus: String? = nil, clusterSubnetGroupName: String? = nil, clusterVersion: String? = nil, customDomainCertificateArn: String? = nil, customDomainCertificateExpiryDate: Date? = nil, customDomainName: String? = nil, dataTransferProgress: DataTransferProgress? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, deferredMaintenanceWindows: [DeferredMaintenanceWindow]? = nil, elasticIpStatus: ElasticIpStatus? = nil, elasticResizeNumberOfNodeOptions: String? = nil, encrypted: Bool? = nil, endpoint: Endpoint? = nil, enhancedVpcRouting: Bool? = nil, expectedNextSnapshotScheduleTime: Date? = nil, expectedNextSnapshotScheduleTimeStatus: String? = nil, extraComputeForAutomaticOptimization: String? = nil, hsmStatus: HsmStatus? = nil, iamRoles: [ClusterIamRole]? = nil, identityConfiguration: IdentityConfiguration? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, lakehouseRegistrationStatus: String? = nil, loggingPublishStatus: LoggingPublishStatus? = nil, maintenanceTrackName: String? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretArn: String? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUsername: String? = nil, modifyStatus: String? = nil, multiAZ: String? = nil, multiAZSecondary: SecondaryClusterInfo? = nil, nextMaintenanceWindowStartTime: Date? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, pendingActions: [String]? = nil, pendingModifiedValues: PendingModifiedValues? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, reservedNodeExchangeStatus: ReservedNodeExchangeStatus? = nil, resizeInfo: ResizeInfo? = nil, restoreStatus: RestoreStatus? = nil, snapshotScheduleIdentifier: String? = nil, snapshotScheduleState: ScheduleState? = nil, tags: [Tag]? = nil, totalStorageCapacityInMegaBytes: Int64? = nil, vpcId: String? = nil, vpcSecurityGroups: [VpcSecurityGroupMembership]? = nil) {
             self.allowVersionUpgrade = allowVersionUpgrade
             self.aquaConfiguration = aquaConfiguration
             self.automatedSnapshotRetentionPeriod = automatedSnapshotRetentionPeriod
@@ -1098,6 +1172,7 @@ extension Redshift {
             self.extraComputeForAutomaticOptimization = extraComputeForAutomaticOptimization
             self.hsmStatus = hsmStatus
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.ipAddressType = ipAddressType
             self.kmsKeyId = kmsKeyId
             self.lakehouseRegistrationStatus = lakehouseRegistrationStatus
@@ -1165,6 +1240,7 @@ extension Redshift {
             case extraComputeForAutomaticOptimization = "ExtraComputeForAutomaticOptimization"
             case hsmStatus = "HsmStatus"
             case iamRoles = "IamRoles"
+            case identityConfiguration = "IdentityConfiguration"
             case ipAddressType = "IpAddressType"
             case kmsKeyId = "KmsKeyId"
             case lakehouseRegistrationStatus = "LakehouseRegistrationStatus"
@@ -1872,6 +1948,8 @@ extension Redshift {
         /// A list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon Resource Name (ARN) format.  The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to Quotas and limits in the Amazon Redshift Cluster Management Guide.
         @OptionalCustomCoding<ArrayCoder<_IamRolesEncoding, String>>
         public var iamRoles: [String]?
+        /// The identity configuration for the cluster.
+        public let identityConfiguration: IdentityConfiguration?
         /// The IP address types that the cluster supports. Possible values are ipv4 and dualstack.
         public let ipAddressType: String?
         /// The Key Management Service (KMS) key ID of the encryption key that you want to use to encrypt data in the cluster.
@@ -1914,7 +1992,7 @@ extension Redshift {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalInfo: String? = nil, allowVersionUpgrade: Bool? = nil, aquaConfigurationStatus: AquaConfigurationStatus? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, catalogName: String? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterSubnetGroupName: String? = nil, clusterType: String? = nil, clusterVersion: String? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, extraComputeForAutomaticOptimization: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, iamRoles: [String]? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, loadSampleData: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, redshiftIdcApplicationArn: String? = nil, snapshotScheduleIdentifier: String? = nil, tags: [Tag]? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalInfo: String? = nil, allowVersionUpgrade: Bool? = nil, aquaConfigurationStatus: AquaConfigurationStatus? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, catalogName: String? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterSubnetGroupName: String? = nil, clusterType: String? = nil, clusterVersion: String? = nil, dbName: String? = nil, defaultIamRoleArn: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, extraComputeForAutomaticOptimization: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, iamRoles: [String]? = nil, identityConfiguration: IdentityConfiguration? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, loadSampleData: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUsername: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, redshiftIdcApplicationArn: String? = nil, snapshotScheduleIdentifier: String? = nil, tags: [Tag]? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalInfo = additionalInfo
             self.allowVersionUpgrade = allowVersionUpgrade
             self.aquaConfigurationStatus = aquaConfigurationStatus
@@ -1937,6 +2015,7 @@ extension Redshift {
             self.hsmClientCertificateIdentifier = hsmClientCertificateIdentifier
             self.hsmConfigurationIdentifier = hsmConfigurationIdentifier
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.ipAddressType = ipAddressType
             self.kmsKeyId = kmsKeyId
             self.loadSampleData = loadSampleData
@@ -1980,6 +2059,7 @@ extension Redshift {
             try self.iamRoles?.forEach {
                 try validate($0, name: "iamRoles[]", parent: name, max: 2147483647)
             }
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
             try self.validate(self.ipAddressType, name: "ipAddressType", parent: name, max: 2147483647)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2147483647)
             try self.validate(self.loadSampleData, name: "loadSampleData", parent: name, max: 2147483647)
@@ -2021,6 +2101,7 @@ extension Redshift {
             case hsmClientCertificateIdentifier = "HsmClientCertificateIdentifier"
             case hsmConfigurationIdentifier = "HsmConfigurationIdentifier"
             case iamRoles = "IamRoles"
+            case identityConfiguration = "IdentityConfiguration"
             case ipAddressType = "IpAddressType"
             case kmsKeyId = "KmsKeyId"
             case loadSampleData = "LoadSampleData"
@@ -6456,6 +6537,46 @@ extension Redshift {
         }
     }
 
+    public struct IdentityConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The identity federation setting for the cluster, which controls how a TIP for IAM federated user's login is handled.
+        public let identityFederation: IdentityFederationSetting?
+        /// The system roles federation setting for the cluster, which controls the Amazon Redshift system-defined roles that an identity provider (IdP) group can grant.
+        public let systemRolesFederation: SystemRolesFederationSetting?
+
+        @inlinable
+        public init(identityFederation: IdentityFederationSetting? = nil, systemRolesFederation: SystemRolesFederationSetting? = nil) {
+            self.identityFederation = identityFederation
+            self.systemRolesFederation = systemRolesFederation
+        }
+
+        public func validate(name: String) throws {
+            try self.systemRolesFederation?.validate(name: "\(name).systemRolesFederation")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identityFederation = "IdentityFederation"
+            case systemRolesFederation = "SystemRolesFederation"
+        }
+    }
+
+    public struct IdentityFederationSetting: AWSEncodableShape & AWSDecodableShape {
+        /// Whether the identity federation mode is inherited from the account. If false, the account-level mode is overridden for this cluster.
+        public let inherited: Bool?
+        /// The identity federation mode for the cluster, which determines how a TIP for IAM federated user's login is handled. Valid values are:    DEFAULT – Preserves existing IAM role-based access and records the IAM federated user's subject in STL_CONNECTION_LOG. If the IAM role has no database user, the federated user logs in as the database user with the same name, which is created if it doesn't exist. The login fails if that database user exists but is not enabled for federation. Does not associate IdP groups with database roles.    FEDERATED – Logs the IAM federated user in as the database user with the same name, or creates that user if none exists. Does not associate IdP groups with database roles.    FEDERATED_WITH_GROUPS – Everything in FEDERATED. In addition, associates each IdP group with the existing database role with the same name. Associates a group with a system-defined role only if the system roles federation setting allows it.
+        public let mode: IdentityFederationValue?
+
+        @inlinable
+        public init(inherited: Bool? = nil, mode: IdentityFederationValue? = nil) {
+            self.inherited = inherited
+            self.mode = mode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inherited = "Inherited"
+            case mode = "Mode"
+        }
+    }
+
     public struct InboundIntegration: AWSDecodableShape {
         public struct _ErrorsEncoding: ArrayCoderProperties { public static let member = "IntegrationError" }
 
@@ -6792,6 +6913,38 @@ extension Redshift {
         }
     }
 
+    public struct ModifyAccountAttributesMessage: AWSEncodableShape {
+        /// The identity configuration to apply to the account.
+        public let identityConfiguration: AccountIdentityConfiguration?
+
+        @inlinable
+        public init(identityConfiguration: AccountIdentityConfiguration? = nil) {
+            self.identityConfiguration = identityConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identityConfiguration = "IdentityConfiguration"
+        }
+    }
+
+    public struct ModifyAccountAttributesResult: AWSDecodableShape {
+        /// The account's identity configuration after the change.
+        public let identityConfiguration: AccountIdentityConfiguration?
+
+        @inlinable
+        public init(identityConfiguration: AccountIdentityConfiguration? = nil) {
+            self.identityConfiguration = identityConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identityConfiguration = "IdentityConfiguration"
+        }
+    }
+
     public struct ModifyAquaInputMessage: AWSEncodableShape {
         /// This parameter is retired. Amazon Redshift automatically  determines whether to use AQUA (Advanced Query Accelerator).
         public let aquaConfigurationStatus: AquaConfigurationStatus?
@@ -7051,6 +7204,8 @@ extension Redshift {
         public let hsmClientCertificateIdentifier: String?
         /// Specifies the name of the HSM configuration that contains the information the Amazon Redshift cluster can use to retrieve and store keys in an HSM.
         public let hsmConfigurationIdentifier: String?
+        /// The identity configuration for the cluster.
+        public let identityConfiguration: IdentityConfiguration?
         /// The IP address types that the cluster supports. Possible values are ipv4 and dualstack.
         public let ipAddressType: String?
         /// The Key Management Service (KMS) key ID of the encryption key that you want to use to encrypt data in the cluster.
@@ -7063,7 +7218,7 @@ extension Redshift {
         public let manualSnapshotRetentionPeriod: Int?
         /// The ID of the Key Management Service (KMS) key used to encrypt and store the cluster's admin credentials secret.  You can only use this parameter if ManageMasterPassword is true.
         public let masterPasswordSecretKmsKeyId: String?
-        /// The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), " (double quote), \, /, or @.
+        /// The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the MasterUserPassword element exists in the PendingModifiedValues element of the operation response.  You can't use MasterUserPassword if ManageMasterPassword is true. If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.  Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.  Default: Uses existing setting. Constraints:   Must be between 8 and 64 characters in length.   Must contain at least one uppercase letter.   Must contain at least one lowercase letter.   Must contain one number.   Can be any printable ASCII character (ASCII code 33-126) except ' (single quote), " (double quote), \, /, or @.
         public let masterUserPassword: String?
         /// If true and the cluster is currently only deployed in a single Availability Zone, the cluster will be modified to be deployed in two Availability Zones.
         public let multiAZ: Bool?
@@ -7090,7 +7245,7 @@ extension Redshift {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(allowVersionUpgrade: Bool? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterType: String? = nil, clusterVersion: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, extraComputeForAutomaticOptimization: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, newClusterIdentifier: String? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(allowVersionUpgrade: Bool? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterType: String? = nil, clusterVersion: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, extraComputeForAutomaticOptimization: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, identityConfiguration: IdentityConfiguration? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, masterUserPassword: String? = nil, multiAZ: Bool? = nil, newClusterIdentifier: String? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.allowVersionUpgrade = allowVersionUpgrade
             self.automatedSnapshotRetentionPeriod = automatedSnapshotRetentionPeriod
             self.availabilityZone = availabilityZone
@@ -7106,6 +7261,7 @@ extension Redshift {
             self.extraComputeForAutomaticOptimization = extraComputeForAutomaticOptimization
             self.hsmClientCertificateIdentifier = hsmClientCertificateIdentifier
             self.hsmConfigurationIdentifier = hsmConfigurationIdentifier
+            self.identityConfiguration = identityConfiguration
             self.ipAddressType = ipAddressType
             self.kmsKeyId = kmsKeyId
             self.maintenanceTrackName = maintenanceTrackName
@@ -7135,6 +7291,7 @@ extension Redshift {
             try self.validate(self.elasticIp, name: "elasticIp", parent: name, max: 2147483647)
             try self.validate(self.hsmClientCertificateIdentifier, name: "hsmClientCertificateIdentifier", parent: name, max: 2147483647)
             try self.validate(self.hsmConfigurationIdentifier, name: "hsmConfigurationIdentifier", parent: name, max: 2147483647)
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
             try self.validate(self.ipAddressType, name: "ipAddressType", parent: name, max: 2147483647)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2147483647)
             try self.validate(self.maintenanceTrackName, name: "maintenanceTrackName", parent: name, max: 2147483647)
@@ -7163,6 +7320,7 @@ extension Redshift {
             case extraComputeForAutomaticOptimization = "ExtraComputeForAutomaticOptimization"
             case hsmClientCertificateIdentifier = "HsmClientCertificateIdentifier"
             case hsmConfigurationIdentifier = "HsmConfigurationIdentifier"
+            case identityConfiguration = "IdentityConfiguration"
             case ipAddressType = "IpAddressType"
             case kmsKeyId = "KmsKeyId"
             case maintenanceTrackName = "MaintenanceTrackName"
@@ -9097,6 +9255,8 @@ extension Redshift {
         /// A list of Identity and Access Management (IAM) roles that can be used by the cluster to access other Amazon Web Services services. You must supply the IAM roles in their Amazon Resource Name (ARN) format.  The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to Quotas and limits in the Amazon Redshift Cluster Management Guide.
         @OptionalCustomCoding<ArrayCoder<_IamRolesEncoding, String>>
         public var iamRoles: [String]?
+        /// The identity configuration for the restored cluster.
+        public let identityConfiguration: IdentityConfiguration?
         /// The IP address type for the cluster. Possible values are ipv4 and dualstack.
         public let ipAddressType: String?
         /// The Key Management Service (KMS) key ID of the encryption key that encrypts data in the cluster  restored from a shared snapshot. You can also provide  the key ID when you restore from an unencrypted snapshot to an encrypted cluster in  the same account. Additionally, you can specify a new KMS key ID when you restore from an encrypted  snapshot in the same account in order to change it. In that case, the restored cluster is encrypted  with the new KMS key ID.
@@ -9142,7 +9302,7 @@ extension Redshift {
         public var vpcSecurityGroupIds: [String]?
 
         @inlinable
-        public init(additionalInfo: String? = nil, allowVersionUpgrade: Bool? = nil, aquaConfigurationStatus: AquaConfigurationStatus? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, catalogName: String? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterSubnetGroupName: String? = nil, defaultIamRoleArn: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, iamRoles: [String]? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, multiAZ: Bool? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, ownerAccount: String? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, redshiftIdcApplicationArn: String? = nil, reservedNodeId: String? = nil, snapshotArn: String? = nil, snapshotClusterIdentifier: String? = nil, snapshotIdentifier: String? = nil, snapshotScheduleIdentifier: String? = nil, targetReservedNodeOfferingId: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
+        public init(additionalInfo: String? = nil, allowVersionUpgrade: Bool? = nil, aquaConfigurationStatus: AquaConfigurationStatus? = nil, automatedSnapshotRetentionPeriod: Int? = nil, availabilityZone: String? = nil, availabilityZoneRelocation: Bool? = nil, catalogName: String? = nil, clusterIdentifier: String? = nil, clusterParameterGroupName: String? = nil, clusterSecurityGroups: [String]? = nil, clusterSubnetGroupName: String? = nil, defaultIamRoleArn: String? = nil, elasticIp: String? = nil, encrypted: Bool? = nil, enhancedVpcRouting: Bool? = nil, hsmClientCertificateIdentifier: String? = nil, hsmConfigurationIdentifier: String? = nil, iamRoles: [String]? = nil, identityConfiguration: IdentityConfiguration? = nil, ipAddressType: String? = nil, kmsKeyId: String? = nil, maintenanceTrackName: String? = nil, manageMasterPassword: Bool? = nil, manualSnapshotRetentionPeriod: Int? = nil, masterPasswordSecretKmsKeyId: String? = nil, multiAZ: Bool? = nil, nodeType: String? = nil, numberOfNodes: Int? = nil, ownerAccount: String? = nil, port: Int? = nil, preferredMaintenanceWindow: String? = nil, publiclyAccessible: Bool? = nil, redshiftIdcApplicationArn: String? = nil, reservedNodeId: String? = nil, snapshotArn: String? = nil, snapshotClusterIdentifier: String? = nil, snapshotIdentifier: String? = nil, snapshotScheduleIdentifier: String? = nil, targetReservedNodeOfferingId: String? = nil, vpcSecurityGroupIds: [String]? = nil) {
             self.additionalInfo = additionalInfo
             self.allowVersionUpgrade = allowVersionUpgrade
             self.aquaConfigurationStatus = aquaConfigurationStatus
@@ -9161,6 +9321,7 @@ extension Redshift {
             self.hsmClientCertificateIdentifier = hsmClientCertificateIdentifier
             self.hsmConfigurationIdentifier = hsmConfigurationIdentifier
             self.iamRoles = iamRoles
+            self.identityConfiguration = identityConfiguration
             self.ipAddressType = ipAddressType
             self.kmsKeyId = kmsKeyId
             self.maintenanceTrackName = maintenanceTrackName
@@ -9203,6 +9364,7 @@ extension Redshift {
             try self.iamRoles?.forEach {
                 try validate($0, name: "iamRoles[]", parent: name, max: 2147483647)
             }
+            try self.identityConfiguration?.validate(name: "\(name).identityConfiguration")
             try self.validate(self.ipAddressType, name: "ipAddressType", parent: name, max: 2147483647)
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2147483647)
             try self.validate(self.maintenanceTrackName, name: "maintenanceTrackName", parent: name, max: 2147483647)
@@ -9241,6 +9403,7 @@ extension Redshift {
             case hsmClientCertificateIdentifier = "HsmClientCertificateIdentifier"
             case hsmConfigurationIdentifier = "HsmConfigurationIdentifier"
             case iamRoles = "IamRoles"
+            case identityConfiguration = "IdentityConfiguration"
             case ipAddressType = "IpAddressType"
             case kmsKeyId = "KmsKeyId"
             case maintenanceTrackName = "MaintenanceTrackName"
@@ -10164,6 +10327,35 @@ extension Redshift {
 
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
+        }
+    }
+
+    public struct SystemRolesFederationSetting: AWSEncodableShape & AWSDecodableShape {
+        public struct _RolesEncoding: ArrayCoderProperties { public static let member = "SystemRoleName" }
+
+        /// Whether the system roles federation setting is inherited from the account. If false, the account-level setting is overridden for this cluster.
+        public let inherited: Bool?
+        /// The Amazon Redshift system-defined roles that an IdP group can grant to a TIP for IAM federated user with groups. An empty list means no system-defined roles. For the available roles, see System-defined roles in the Amazon Redshift Database Developer Guide.
+        @OptionalCustomCoding<ArrayCoder<_RolesEncoding, String>>
+        public var roles: [String]?
+
+        @inlinable
+        public init(inherited: Bool? = nil, roles: [String]? = nil) {
+            self.inherited = inherited
+            self.roles = roles
+        }
+
+        public func validate(name: String) throws {
+            try self.roles?.forEach {
+                try validate($0, name: "roles[]", parent: name, max: 64)
+                try validate($0, name: "roles[]", parent: name, min: 1)
+            }
+            try self.validate(self.roles, name: "roles", parent: name, max: 20)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case inherited = "Inherited"
+            case roles = "Roles"
         }
     }
 

@@ -150,6 +150,7 @@ extension PaymentCryptography {
     }
 
     public enum KeyUsage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case tr3111ZkaMasterKey = "TR31_11_ZKA_MASTER_KEY"
         case tr31B0BaseDerivationKey = "TR31_B0_BASE_DERIVATION_KEY"
         case tr31C0CardVerificationKey = "TR31_C0_CARD_VERIFICATION_KEY"
         case tr31D0SymmetricDataEncryptionKey = "TR31_D0_SYMMETRIC_DATA_ENCRYPTION_KEY"
@@ -1667,7 +1668,7 @@ extension PaymentCryptography {
             try self.validate(self.signingKeyCertificate, name: "signingKeyCertificate", parent: name, max: 32768)
             try self.validate(self.signingKeyCertificate, name: "signingKeyCertificate", parent: name, min: 1)
             try self.validate(self.signingKeyCertificate, name: "signingKeyCertificate", parent: name, pattern: "^[^\\[;\\]<>]+$")
-            try self.validate(self.wrappedKeyBlock, name: "wrappedKeyBlock", parent: name, max: 4096)
+            try self.validate(self.wrappedKeyBlock, name: "wrappedKeyBlock", parent: name, max: 9984)
             try self.validate(self.wrappedKeyBlock, name: "wrappedKeyBlock", parent: name, min: 2)
             try self.validate(self.wrappedKeyBlock, name: "wrappedKeyBlock", parent: name, pattern: "^[0-9A-F]+$")
             try self.validate(self.wrappingKeyCertificate, name: "wrappingKeyCertificate", parent: name, max: 32768)

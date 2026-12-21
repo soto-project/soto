@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS Kinesis service.
 ///
-/// Amazon Kinesis Data Streams Service API Reference Amazon Kinesis Data Streams is a managed service that scales elastically for real-time processing of streaming big data.
+/// Amazon Kinesis Data Streams Service API Reference Amazon Kinesis Data Streams is a serverless data streaming service that ingests data once and fans it out to multiple consumer applications for real-time processing.
 public struct Kinesis: AWSService {
     // MARK: Member variables
 
@@ -98,6 +98,70 @@ public struct Kinesis: AWSService {
     ]}
 
     // MARK: API Calls
+
+    /// Acknowledges up to 10 dead-letter records in the specified queue, so the queue doesn't return them again. The result for each entry is reported individually in the response. Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    @Sendable
+    @inlinable
+    public func acknowledgeDeadLetterQueueRecords(_ input: AcknowledgeDeadLetterQueueRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcknowledgeDeadLetterQueueRecordsOutput {
+        try await self.client.execute(
+            operation: "AcknowledgeDeadLetterQueueRecords", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Acknowledges up to 10 dead-letter records in the specified queue, so the queue doesn't return them again. The result for each entry is reported individually in the response. Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    ///
+    /// Parameters:
+    ///   - entries: The dead-letter records to acknowledge, identified by their receipt handles.
+    ///   - queueARN: The ARN of the queue whose dead-letter records are acknowledged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func acknowledgeDeadLetterQueueRecords(
+        entries: [AcknowledgeDeadLetterQueueRecordsRequestEntry],
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AcknowledgeDeadLetterQueueRecordsOutput {
+        let input = AcknowledgeDeadLetterQueueRecordsInput(
+            entries: entries, 
+            queueARN: queueARN
+        )
+        return try await self.acknowledgeDeadLetterQueueRecords(input, logger: logger)
+    }
+
+    /// Acknowledges up to 10 records from the specified queue. After a record is acknowledged, the queue does not deliver it again. The result for each entry is reported individually in the response. Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200. On rare occasions, you can receive a record again after you acknowledge it. Design your queue consumer to be idempotent, so that processing the same record more than once is safe.
+    @Sendable
+    @inlinable
+    public func acknowledgeQueueRecords(_ input: AcknowledgeQueueRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> AcknowledgeQueueRecordsOutput {
+        try await self.client.execute(
+            operation: "AcknowledgeQueueRecords", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Acknowledges up to 10 records from the specified queue. After a record is acknowledged, the queue does not deliver it again. The result for each entry is reported individually in the response. Acknowledging a record does not affect the record in the data stream. That record remains available to stream consumers and to other queues on the same stream for the rest of its retention period. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200. On rare occasions, you can receive a record again after you acknowledge it. Design your queue consumer to be idempotent, so that processing the same record more than once is safe.
+    ///
+    /// Parameters:
+    ///   - entries: The records to acknowledge, identified by their receipt handles.
+    ///   - queueARN: The ARN of the queue the records were received from.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func acknowledgeQueueRecords(
+        entries: [AcknowledgeQueueRecordsRequestEntry],
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AcknowledgeQueueRecordsOutput {
+        let input = AcknowledgeQueueRecordsInput(
+            entries: entries, 
+            queueARN: queueARN
+        )
+        return try await self.acknowledgeQueueRecords(input, logger: logger)
+    }
 
     /// Adds or updates tags for the specified Kinesis data stream. You can assign up to 50 tags to a data stream.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  If tags have already been assigned to the stream, AddTagsToStream overwrites any existing tags that correspond to the specified tag keys.  AddTagsToStream has a limit of five transactions per second per account.
     @Sendable
@@ -185,6 +249,44 @@ public struct Kinesis: AWSService {
             tags: tags
         )
         return try await self.createChannel(input, logger: logger)
+    }
+
+    /// Creates a queue on the specified data stream. A queue delivers records from the stream to a queue consumer, tracks the delivery state of each record, and redelivers any record that is not acknowledged before its visibility timeout expires. A queue does not extend how long the stream keeps a record. When a record reaches the end of the data stream's retention period, the queue stops delivering it. Your queue consumer calls ReceiveQueueRecords to receive up to 10 records at a time. After it processes records, it calls AcknowledgeQueueRecords so the queue does not deliver them again. Queues are supported only on data streams in on-demand capacity mode. Creating a queue does not change how producers write to the stream, and it does not change how existing stream consumers read from it. A queue counts as a registered consumer on the stream and shares the stream's registered consumer limit with enhanced fan-out consumers: 20 on On-demand Standard and 50 on On-demand Advantage. Use StartingPosition to set the position in the stream where delivery begins. The default is LATEST.  CreateQueue is an asynchronous operation. Upon receiving a CreateQueue request, Amazon Kinesis Data Streams immediately returns a queue description with a QueueStatus of CREATING. After the queue is created, Kinesis Data Streams sets the QueueStatus to ACTIVE. You can begin receiving records after the queue is ACTIVE. Use DescribeQueue to check the status of the queue. Each queue has built-in dead-letter handling. When a record has been received MaxReceiveCount times without being acknowledged, it becomes a dead-letter record, and ReceiveQueueRecords no longer returns it. You work with dead-letter records through a separate set of operations that use the same queue ARN: ReceiveDeadLetterQueueRecords, AcknowledgeDeadLetterQueueRecords, UpdateDeadLetterQueueRecordsVisibility, and RestoreDeadLetterQueueRecords. Dead-letter handling is enabled by default, with a MaxReceiveCount of 6. To use a different value, or to turn dead-letter handling off, specify DeadLetterConfiguration in QueueAttributes.
+    @Sendable
+    @inlinable
+    public func createQueue(_ input: CreateQueueInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateQueueOutput {
+        try await self.client.execute(
+            operation: "CreateQueue", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a queue on the specified data stream. A queue delivers records from the stream to a queue consumer, tracks the delivery state of each record, and redelivers any record that is not acknowledged before its visibility timeout expires. A queue does not extend how long the stream keeps a record. When a record reaches the end of the data stream's retention period, the queue stops delivering it. Your queue consumer calls ReceiveQueueRecords to receive up to 10 records at a time. After it processes records, it calls AcknowledgeQueueRecords so the queue does not deliver them again. Queues are supported only on data streams in on-demand capacity mode. Creating a queue does not change how producers write to the stream, and it does not change how existing stream consumers read from it. A queue counts as a registered consumer on the stream and shares the stream's registered consumer limit with enhanced fan-out consumers: 20 on On-demand Standard and 50 on On-demand Advantage. Use StartingPosition to set the position in the stream where delivery begins. The default is LATEST.  CreateQueue is an asynchronous operation. Upon receiving a CreateQueue request, Amazon Kinesis Data Streams immediately returns a queue description with a QueueStatus of CREATING. After the queue is created, Kinesis Data Streams sets the QueueStatus to ACTIVE. You can begin receiving records after the queue is ACTIVE. Use DescribeQueue to check the status of the queue. Each queue has built-in dead-letter handling. When a record has been received MaxReceiveCount times without being acknowledged, it becomes a dead-letter record, and ReceiveQueueRecords no longer returns it. You work with dead-letter records through a separate set of operations that use the same queue ARN: ReceiveDeadLetterQueueRecords, AcknowledgeDeadLetterQueueRecords, UpdateDeadLetterQueueRecordsVisibility, and RestoreDeadLetterQueueRecords. Dead-letter handling is enabled by default, with a MaxReceiveCount of 6. To use a different value, or to turn dead-letter handling off, specify DeadLetterConfiguration in QueueAttributes.
+    ///
+    /// Parameters:
+    ///   - queueAttributes: The configuration attributes for the queue, including its visibility timeout and its dead-letter handling configuration.
+    ///   - queueName: A name for the queue. The name is scoped to the Amazon Web Services account and Region used by the request, so two queues in different accounts, or in the same account and different Regions, can have the same name.
+    ///   - streamConfigurationList: The data stream the queue delivers records from, and the position in that stream where delivery begins. The list must contain exactly one entry, because a queue delivers records from a single data stream.
+    ///   - tags: A set of up to 50 key-value pairs to apply to the queue. You can also add, change, and remove tags after the queue is created with TagResource and UntagResource.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createQueue(
+        queueAttributes: QueueAttributes? = nil,
+        queueName: String,
+        streamConfigurationList: [QueueStreamConfiguration],
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateQueueOutput {
+        let input = CreateQueueInput(
+            queueAttributes: queueAttributes, 
+            queueName: queueName, 
+            streamConfigurationList: streamConfigurationList, 
+            tags: tags
+        )
+        return try await self.createQueue(input, logger: logger)
     }
 
     /// Creates a Kinesis data stream. A stream captures and transports data records that are continuously emitted from different data sources or producers. Scale-out within a stream is explicitly supported by means of shards, which are uniquely identified groups of data records in a stream. You can create your data stream using either on-demand or provisioned capacity mode. Data streams with an on-demand mode require no capacity planning and automatically scale to handle gigabytes of write and read throughput per minute. With the on-demand mode, Kinesis Data Streams automatically manages the shards in order to provide the necessary throughput. If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling MinimumThroughputBillingCommitment for your account. Once your account has MinimumThroughputBillingCommitment enabled, you can specify the warm throughput in MiB per second that your stream can support in writes. For the data streams with a provisioned mode, you must specify the number of shards for the data stream. Each shard can support reads up to five transactions per second, up to a maximum data read total of 2 MiB per second. Each shard can support writes up to 1,000 records per second, up to a maximum data write total of 1 MiB per second. If the amount of data input increases or decreases, you can add or remove shards. The stream name identifies the stream. The name is scoped to the Amazon Web Services account used by the application. It is also scoped by Amazon Web Services Region. That is, two streams in two different accounts can have the same name, and two streams in the same account, but in two different Regions, can have the same name.  CreateStream is an asynchronous operation. Upon receiving a CreateStream request, Kinesis Data Streams immediately returns and sets the stream status to CREATING. After the stream is created, Kinesis Data Streams sets the stream status to ACTIVE. You should perform read and write operations only on an ACTIVE stream.  You receive a LimitExceededException when making a CreateStream request when you try to do one of the following:   Have more than five streams in the CREATING state at any point in time.   Create more shards than are authorized for your account.   For the default shard or on-demand throughput limits for an Amazon Web Services account, see Amazon Kinesis Data Streams Limits in the Amazon Kinesis Data Streams Developer Guide. To increase this limit, contact Amazon Web Services Support. You can use DescribeStreamSummary to check the stream status, which is returned in StreamStatus.  CreateStream has a limit of five transactions per second per account. You can add tags to the stream when making a CreateStream request by setting the Tags parameter. If you pass the Tags parameter, in addition to having the kinesis:CreateStream permission, you must also have the kinesis:AddTagsToStream permission for the stream that will be created. The kinesis:TagResource permission won’t work to tag streams on creation. Tags will take effect from the CREATING status of the stream, but you can't make any updates to the tags until the stream is in ACTIVE state.
@@ -301,7 +403,36 @@ public struct Kinesis: AWSService {
         return try await self.deleteChannel(input, logger: logger)
     }
 
-    /// Delete a policy for the specified data stream or consumer. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+
+    /// Deletes the specified queue. Records that are in flight when you delete the queue are not delivered again, and receipt handles issued by the queue stop being valid. Deleting a queue does not delete the data stream the queue was created on, and does not delete any records in that stream. Those records remain available to stream consumers and to other queues on the same stream for the rest of their retention period.  DeleteQueue is an asynchronous operation. Upon receiving a DeleteQueue request, Amazon Kinesis Data Streams sets the QueueStatus to DELETING. The queue is deleted when the operation completes. A queue in the DELETING state does not deliver records. You must delete every queue on a data stream before you can delete the stream, or switch it from on-demand to provisioned capacity mode.
+    @Sendable
+    @inlinable
+    public func deleteQueue(_ input: DeleteQueueInput, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DeleteQueue", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the specified queue. Records that are in flight when you delete the queue are not delivered again, and receipt handles issued by the queue stop being valid. Deleting a queue does not delete the data stream the queue was created on, and does not delete any records in that stream. Those records remain available to stream consumers and to other queues on the same stream for the rest of their retention period.  DeleteQueue is an asynchronous operation. Upon receiving a DeleteQueue request, Amazon Kinesis Data Streams sets the QueueStatus to DELETING. The queue is deleted when the operation completes. A queue in the DELETING state does not deliver records. You must delete every queue on a data stream before you can delete the stream, or switch it from on-demand to provisioned capacity mode.
+    ///
+    /// Parameters:
+    ///   - queueARN: The ARN of the queue to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteQueue(
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DeleteQueueInput(
+            queueARN: queueARN
+        )
+        return try await self.deleteQueue(input, logger: logger)
+    }
+
+    /// Delete a policy for the specified data stream, consumer, or queue. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+
     @Sendable
     @inlinable
     public func deleteResourcePolicy(_ input: DeleteResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -314,10 +445,10 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Delete a policy for the specified data stream or consumer. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+
+    /// Delete a policy for the specified data stream, consumer, or queue. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+
     ///
     /// Parameters:
-    ///   - resourceARN: The Amazon Resource Name (ARN) of the data stream or consumer.
+    ///   - resourceARN: The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
     ///   - streamId: Not Implemented. Reserved for future use.
     ///   - logger: Logger use during operation
     @inlinable
@@ -333,7 +464,7 @@ public struct Kinesis: AWSService {
         return try await self.deleteResourcePolicy(input, logger: logger)
     }
 
-    /// Deletes a Kinesis data stream and all its shards and data. You must shut down any applications that are operating on the stream before you delete the stream. If an application attempts to operate on a deleted stream, it receives the exception ResourceNotFoundException.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  If the stream is in the ACTIVE state, you can delete it. After a DeleteStream request, the specified stream is in the DELETING state until Kinesis Data Streams completes the deletion.  Note: Kinesis Data Streams might continue to accept data read and write operations, such as PutRecord, PutRecords, and GetRecords, on a stream in the DELETING state until the stream deletion is complete. When you delete a stream, any shards in that stream are also deleted, and any tags are dissociated from the stream. You can use the DescribeStreamSummary operation to check the state of the stream, which is returned in StreamStatus.  DeleteStream has a limit of five transactions per second per account.
+    /// Deletes a Kinesis data stream and all its shards and data. You must shut down any applications that are operating on the stream before you delete the stream. If an application attempts to operate on a deleted stream, it receives the exception ResourceNotFoundException.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  If the stream is in the ACTIVE state, you can delete it. After a DeleteStream request, the specified stream is in the DELETING state until Kinesis Data Streams completes the deletion.  Note: Kinesis Data Streams might continue to accept data read and write operations, such as PutRecord, PutRecords, and GetRecords, on a stream in the DELETING state until the stream deletion is complete. When you delete a stream, any shards in that stream are also deleted, and any tags are dissociated from the stream. Before you can delete a data stream that has queues, you must delete every queue on the stream with DeleteQueue. You can use the DescribeStreamSummary operation to check the state of the stream, which is returned in StreamStatus.  DeleteStream has a limit of five transactions per second per account.
     @Sendable
     @inlinable
     public func deleteStream(_ input: DeleteStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -346,10 +477,10 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Deletes a Kinesis data stream and all its shards and data. You must shut down any applications that are operating on the stream before you delete the stream. If an application attempts to operate on a deleted stream, it receives the exception ResourceNotFoundException.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  If the stream is in the ACTIVE state, you can delete it. After a DeleteStream request, the specified stream is in the DELETING state until Kinesis Data Streams completes the deletion.  Note: Kinesis Data Streams might continue to accept data read and write operations, such as PutRecord, PutRecords, and GetRecords, on a stream in the DELETING state until the stream deletion is complete. When you delete a stream, any shards in that stream are also deleted, and any tags are dissociated from the stream. You can use the DescribeStreamSummary operation to check the state of the stream, which is returned in StreamStatus.  DeleteStream has a limit of five transactions per second per account.
+    /// Deletes a Kinesis data stream and all its shards and data. You must shut down any applications that are operating on the stream before you delete the stream. If an application attempts to operate on a deleted stream, it receives the exception ResourceNotFoundException.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  If the stream is in the ACTIVE state, you can delete it. After a DeleteStream request, the specified stream is in the DELETING state until Kinesis Data Streams completes the deletion.  Note: Kinesis Data Streams might continue to accept data read and write operations, such as PutRecord, PutRecords, and GetRecords, on a stream in the DELETING state until the stream deletion is complete. When you delete a stream, any shards in that stream are also deleted, and any tags are dissociated from the stream. Before you can delete a data stream that has queues, you must delete every queue on the stream with DeleteQueue. You can use the DescribeStreamSummary operation to check the state of the stream, which is returned in StreamStatus.  DeleteStream has a limit of five transactions per second per account.
     ///
     /// Parameters:
-    ///   - enforceConsumerDeletion: If this parameter is unset (null) or if you set it to false, and the stream has registered consumers, the call to DeleteStream fails with a ResourceInUseException.
+    ///   - enforceConsumerDeletion: If this parameter is unset (null) or if you set it to false, and the stream has registered enhanced fan-out consumers, the call to DeleteStream fails with a ResourceInUseException. If you set it to true, DeleteStream deletes the stream and every consumer registered with it. This parameter does not apply to queues. A stream that has queues cannot be deleted until every queue on it is deleted with DeleteQueue, whatever this parameter is set to.
     ///   - streamARN: The ARN of the stream.
     ///   - streamId: Not Implemented. Reserved for future use.
     ///   - streamName: The name of the stream to delete.
@@ -488,6 +619,35 @@ public struct Kinesis: AWSService {
         let input = DescribeLimitsInput(
         )
         return try await self.describeLimits(input, logger: logger)
+    }
+
+    /// Returns a description of the specified queue, including its status, the data stream it delivers records from, and its configuration attributes.
+    @Sendable
+    @inlinable
+    public func describeQueue(_ input: DescribeQueueInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeQueueOutput {
+        try await self.client.execute(
+            operation: "DescribeQueue", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a description of the specified queue, including its status, the data stream it delivers records from, and its configuration attributes.
+    ///
+    /// Parameters:
+    ///   - queueARN: The ARN of the queue to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeQueue(
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeQueueOutput {
+        let input = DescribeQueueInput(
+            queueARN: queueARN
+        )
+        return try await self.describeQueue(input, logger: logger)
     }
 
     /// Describes the specified Kinesis data stream.  This API has been revised. It's highly recommended that you use the DescribeStreamSummary API to get a summarized description of the specified Kinesis data stream and the ListShards API to list the shards in a specified data stream and obtain information about each shard.    When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  The information returned includes the stream name, Amazon Resource Name (ARN), creation time, enhanced metric configuration, and shard map. The shard map is an array of shard objects. For each shard object, there is the hash key and sequence number ranges that the shard spans, and the IDs of any earlier shards that played in a role in creating the shard. Every record ingested in the stream is identified by a sequence number, which is assigned when the record is put into the stream. You can limit the number of shards returned by each call. For more information, see Retrieving Shards from a Stream in the Amazon Kinesis Data Streams Developer Guide. There are no guarantees about the chronological order shards returned. To process shards in chronological order, use the ID of the parent shard to track the lineage to the oldest shard. This operation has a limit of 10 transactions per second per account.
@@ -721,7 +881,7 @@ public struct Kinesis: AWSService {
         return try await self.getRecords(input, logger: logger)
     }
 
-    /// Returns a policy attached to the specified data stream or consumer. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+
+    /// Returns a policy attached to the specified data stream, consumer, or queue. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+
     @Sendable
     @inlinable
     public func getResourcePolicy(_ input: GetResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcePolicyOutput {
@@ -734,10 +894,10 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Returns a policy attached to the specified data stream or consumer. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+
+    /// Returns a policy attached to the specified data stream, consumer, or queue. Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+
     ///
     /// Parameters:
-    ///   - resourceARN: The Amazon Resource Name (ARN) of the data stream or consumer.
+    ///   - resourceARN: The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
     ///   - streamId: Not Implemented. Reserved for future use.
     ///   - logger: Logger use during operation
     @inlinable
@@ -876,6 +1036,41 @@ public struct Kinesis: AWSService {
         return try await self.listChannels(input, logger: logger)
     }
 
+    /// Returns a summary of each queue in the Amazon Web Services account and Region used by the request. Use StreamFilter to list only the queues on a particular data stream. If the response contains a NextToken, more queues are available. Call ListQueues again with that value to retrieve the next page.
+    @Sendable
+    @inlinable
+    public func listQueues(_ input: ListQueuesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListQueuesOutput {
+        try await self.client.execute(
+            operation: "ListQueues", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a summary of each queue in the Amazon Web Services account and Region used by the request. Use StreamFilter to list only the queues on a particular data stream. If the response contains a NextToken, more queues are available. Call ListQueues again with that value to retrieve the next page.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of queue summaries to return in one response. The response might contain fewer summaries than this value, and might contain a NextToken even when it contains fewer.
+    ///   - nextToken: The NextToken returned by a previous ListQueues request. Use it to retrieve the next page of queue summaries.
+    ///   - streamFilter: Lists only the queues created on the specified data stream.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listQueues(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        streamFilter: [QueueStreamFilter]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListQueuesOutput {
+        let input = ListQueuesInput(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            streamFilter: streamFilter
+        )
+        return try await self.listQueues(input, logger: logger)
+    }
+
     /// Lists the shards in a stream and provides information about each shard. This operation has a limit of 1000 transactions per second per data stream.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  This action does not list expired shards. For information about expired shards, see Data Routing, Data Persistence, and Shard State after a Reshard.   This API is a new operation that is used by the Amazon Kinesis Client Library (KCL). If you have a fine-grained IAM policy that only allows specific operations, you must update your policy to allow calls to this API. For more information, see Controlling Access to Amazon Kinesis Data Streams Resources Using IAM.
     @Sendable
     @inlinable
@@ -1002,7 +1197,7 @@ public struct Kinesis: AWSService {
         return try await self.listStreams(input, logger: logger)
     }
 
-    /// List all tags added to the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. For more information about tagging Kinesis resources, see Tag your Amazon Kinesis Data Streams resources.
+    /// List all tags added to the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer. For more information about tagging Kinesis resources, see Tag your Amazon Kinesis Data Streams resources.
     @Sendable
     @inlinable
     public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
@@ -1015,7 +1210,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// List all tags added to the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. For more information about tagging Kinesis resources, see Tag your Amazon Kinesis Data Streams resources.
+    /// List all tags added to the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer. For more information about tagging Kinesis resources, see Tag your Amazon Kinesis Data Streams resources.
     ///
     /// Parameters:
     ///   - resourceARN: The Amazon Resource Name (ARN) of the Kinesis resource for which to list tags.
@@ -1207,7 +1402,7 @@ public struct Kinesis: AWSService {
         return try await self.putRecords(input, logger: logger)
     }
 
-    /// Attaches a resource-based policy to a data stream or registered consumer. If you are using an identity other than the root user of  the Amazon Web Services account that owns the resource, the calling identity must have the PutResourcePolicy permissions on the  specified Kinesis Data Streams resource and belong to the owner's account in order to use this operation. If you don't have PutResourcePolicy permissions, Amazon Kinesis Data Streams returns a 403 Access Denied error.  If you receive a ResourceNotFoundException, check to see if you passed a valid stream or consumer resource.  Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    For more information, see Controlling Access to Amazon Kinesis Data Streams Resources Using IAM.
+    /// Attaches a resource-based policy to a data stream, a queue, or an enhanced fan-out consumer. If you are using an identity other than the root user of  the Amazon Web Services account that owns the resource, the calling identity must have the PutResourcePolicy permissions on the  specified Kinesis Data Streams resource and belong to the owner's account in order to use this operation. If you don't have PutResourcePolicy permissions, Amazon Kinesis Data Streams returns a 403 Access Denied error.  If you receive a ResourceNotFoundException, check to see if you passed a valid stream or consumer resource.  Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+    For more information, see Controlling Access to Amazon Kinesis Data Streams Resources Using IAM.
     @Sendable
     @inlinable
     public func putResourcePolicy(_ input: PutResourcePolicyInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1220,11 +1415,11 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Attaches a resource-based policy to a data stream or registered consumer. If you are using an identity other than the root user of  the Amazon Web Services account that owns the resource, the calling identity must have the PutResourcePolicy permissions on the  specified Kinesis Data Streams resource and belong to the owner's account in order to use this operation. If you don't have PutResourcePolicy permissions, Amazon Kinesis Data Streams returns a 403 Access Denied error.  If you receive a ResourceNotFoundException, check to see if you passed a valid stream or consumer resource.  Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    For more information, see Controlling Access to Amazon Kinesis Data Streams Resources Using IAM.
+    /// Attaches a resource-based policy to a data stream, a queue, or an enhanced fan-out consumer. If you are using an identity other than the root user of  the Amazon Web Services account that owns the resource, the calling identity must have the PutResourcePolicy permissions on the  specified Kinesis Data Streams resource and belong to the owner's account in order to use this operation. If you don't have PutResourcePolicy permissions, Amazon Kinesis Data Streams returns a 403 Access Denied error.  If you receive a ResourceNotFoundException, check to see if you passed a valid stream or consumer resource.  Request patterns can be one of the following:   Data stream pattern: arn:aws.*:kinesis:.*:\d{12}:.*stream/\S+    Consumer pattern: ^(arn):aws.*:kinesis:.*:\d{12}:.*stream\/[a-zA-Z0-9_.-]+\/consumer\/[a-zA-Z0-9_.-]+:[0-9]+    Queue pattern: arn:aws.*:kinesis:.*:\d{12}:queue/\S+    For more information, see Controlling Access to Amazon Kinesis Data Streams Resources Using IAM.
     ///
     /// Parameters:
     ///   - policy: Details of the resource policy. It must include the identity of the principal and the actions allowed on this resource. This is formatted as a JSON string.
-    ///   - resourceARN: The Amazon Resource Name (ARN) of the data stream or consumer.
+    ///   - resourceARN: The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
     ///   - streamId: Not Implemented. Reserved for future use.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1242,7 +1437,83 @@ public struct Kinesis: AWSService {
         return try await self.putResourcePolicy(input, logger: logger)
     }
 
-    /// Registers a consumer with a Kinesis data stream. When you use this operation, the consumer you register can then call SubscribeToShard to receive data from the stream using enhanced fan-out, at a rate of up to 2 MiB per second for every shard you subscribe to. This rate is unaffected by the total number of consumers that read from the same stream. You can add tags to the registered consumer when making a RegisterStreamConsumer request by setting the Tags parameter. If you pass the Tags parameter, in addition to having the kinesis:RegisterStreamConsumer permission, you must also have the kinesis:TagResource permission for the consumer that will be registered. Tags will take effect from the CREATING status of the consumer. With On-demand Advantage streams, you can register up to 50 consumers per stream to use Enhanced Fan-out. With On-demand Standard and Provisioned streams, you can register up to 20 consumers per stream to use Enhanced Fan-out. A given consumer can only be  registered with one stream at a time. For an example of how to use this operation, see Enhanced Fan-Out Using the Kinesis Data Streams API. The use of this operation has a limit of five transactions per second per account. Also, only 5 consumers can be created simultaneously. In other words, you cannot have more than 5 consumers in a CREATING status at the same time. Registering a 6th consumer while there are 5 in a CREATING status results in a LimitExceededException.
+    /// Receives up to 10 dead-letter records from the specified queue. Each queue has built-in dead-letter handling: when a record has been received MaxReceiveCount times without being acknowledged, it becomes a dead-letter record, which usually means your queue consumer could not process it. The dead-letter record stays in the same queue, and ReceiveQueueRecords no longer returns it. Dead-letter records carry the same data and partition key as when they were first delivered, and are returned with a receipt handle. Use the receipt handle to acknowledge the record with AcknowledgeDeadLetterQueueRecords, which discards it, to change its visibility with UpdateDeadLetterQueueRecordsVisibility, or to restore it with RestoreDeadLetterQueueRecords, which returns it to the normal receive path so that ReceiveQueueRecords can return it again. Use this operation to inspect the records your queue consumer could not process, so you can correct the cause and then either acknowledge or restore them. A queue delivers dead-letter records while it is in the ACTIVE state.
+    @Sendable
+    @inlinable
+    public func receiveDeadLetterQueueRecords(_ input: ReceiveDeadLetterQueueRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ReceiveDeadLetterQueueRecordsOutput {
+        try await self.client.execute(
+            operation: "ReceiveDeadLetterQueueRecords", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Receives up to 10 dead-letter records from the specified queue. Each queue has built-in dead-letter handling: when a record has been received MaxReceiveCount times without being acknowledged, it becomes a dead-letter record, which usually means your queue consumer could not process it. The dead-letter record stays in the same queue, and ReceiveQueueRecords no longer returns it. Dead-letter records carry the same data and partition key as when they were first delivered, and are returned with a receipt handle. Use the receipt handle to acknowledge the record with AcknowledgeDeadLetterQueueRecords, which discards it, to change its visibility with UpdateDeadLetterQueueRecordsVisibility, or to restore it with RestoreDeadLetterQueueRecords, which returns it to the normal receive path so that ReceiveQueueRecords can return it again. Use this operation to inspect the records your queue consumer could not process, so you can correct the cause and then either acknowledge or restore them. A queue delivers dead-letter records while it is in the ACTIVE state.
+    ///
+    /// Parameters:
+    ///   - limit: The maximum number of records to return. The queue never returns more dead-letter records than this value, and might return fewer. The default is 10.
+    ///   - queueARN: The ARN of the queue whose dead-letter records are received.
+    ///   - visibilityTimeoutSeconds: The duration, in seconds, that the records returned by this request are in flight and not visible to any consumer instance. If you do not specify this value, the queue's visibility timeout is used.
+    ///   - waitTimeSeconds: The duration, in seconds, that the call waits for a record to become visible before returning. The default is 9.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func receiveDeadLetterQueueRecords(
+        limit: Int? = nil,
+        queueARN: String,
+        visibilityTimeoutSeconds: Int? = nil,
+        waitTimeSeconds: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ReceiveDeadLetterQueueRecordsOutput {
+        let input = ReceiveDeadLetterQueueRecordsInput(
+            limit: limit, 
+            queueARN: queueARN, 
+            visibilityTimeoutSeconds: visibilityTimeoutSeconds, 
+            waitTimeSeconds: waitTimeSeconds
+        )
+        return try await self.receiveDeadLetterQueueRecords(input, logger: logger)
+    }
+
+    /// Receives up to 10 records from the specified queue. Each record is returned with a receipt handle, which is the identifier you use to acknowledge the record or change its visibility. A record returned by ReceiveQueueRecords becomes in flight: it is not visible to any consumer instance for the duration of its visibility timeout, so subsequent receive requests do not return it while your queue consumer processes it. Acknowledge the record with AcknowledgeQueueRecords when you finish processing it. A record that is not acknowledged before its visibility timeout expires becomes visible in the queue again and can be received by any consumer instance. Use WaitTimeSeconds to control how long the call waits for a record to become visible before returning. If a record becomes visible sooner, the call returns sooner. If the wait time expires and no records are visible, the call returns an empty list of records. Records are not necessarily received in the order they were written to the data stream. A queue delivers records while it is in the ACTIVE state. On rare occasions, a queue can deliver a record more than once. Design your queue consumer to be idempotent, so that processing the same record more than once is safe.
+    @Sendable
+    @inlinable
+    public func receiveQueueRecords(_ input: ReceiveQueueRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ReceiveQueueRecordsOutput {
+        try await self.client.execute(
+            operation: "ReceiveQueueRecords", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Receives up to 10 records from the specified queue. Each record is returned with a receipt handle, which is the identifier you use to acknowledge the record or change its visibility. A record returned by ReceiveQueueRecords becomes in flight: it is not visible to any consumer instance for the duration of its visibility timeout, so subsequent receive requests do not return it while your queue consumer processes it. Acknowledge the record with AcknowledgeQueueRecords when you finish processing it. A record that is not acknowledged before its visibility timeout expires becomes visible in the queue again and can be received by any consumer instance. Use WaitTimeSeconds to control how long the call waits for a record to become visible before returning. If a record becomes visible sooner, the call returns sooner. If the wait time expires and no records are visible, the call returns an empty list of records. Records are not necessarily received in the order they were written to the data stream. A queue delivers records while it is in the ACTIVE state. On rare occasions, a queue can deliver a record more than once. Design your queue consumer to be idempotent, so that processing the same record more than once is safe.
+    ///
+    /// Parameters:
+    ///   - limit: The maximum number of records to return. The queue never returns more records than this value, and might return fewer. The default is 10.
+    ///   - queueARN: The ARN of the queue to receive records from.
+    ///   - visibilityTimeoutSeconds: The duration, in seconds, that the records returned by this request are in flight and not visible to any consumer instance. If you do not specify this value, the queue's visibility timeout is used.
+    ///   - waitTimeSeconds: The duration, in seconds, that the call waits for a record to become visible before returning. The default is 9.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func receiveQueueRecords(
+        limit: Int? = nil,
+        queueARN: String,
+        visibilityTimeoutSeconds: Int? = nil,
+        waitTimeSeconds: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ReceiveQueueRecordsOutput {
+        let input = ReceiveQueueRecordsInput(
+            limit: limit, 
+            queueARN: queueARN, 
+            visibilityTimeoutSeconds: visibilityTimeoutSeconds, 
+            waitTimeSeconds: waitTimeSeconds
+        )
+        return try await self.receiveQueueRecords(input, logger: logger)
+    }
+
+    /// Registers a consumer with a Kinesis data stream. When you use this operation, the consumer you register can then call SubscribeToShard to receive data from the stream using enhanced fan-out, at a rate of up to 2 MiB per second for every shard you subscribe to. This rate is unaffected by the total number of consumers that read from the same stream. You can add tags to the registered consumer when making a RegisterStreamConsumer request by setting the Tags parameter. If you pass the Tags parameter, in addition to having the kinesis:RegisterStreamConsumer permission, you must also have the kinesis:TagResource permission for the consumer that will be registered. Tags will take effect from the CREATING status of the consumer. With On-demand Advantage streams, you can register up to 50 consumers per stream to use enhanced fan-out. With On-demand Standard and Provisioned streams, you can register up to 20 consumers per stream to use enhanced fan-out. Queues share this limit with enhanced fan-out consumers: both count as registered consumers on the stream. A given consumer can only be registered with one stream at a time. For an example of how to use this operation, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java. The use of this operation has a limit of five transactions per second per account. Also, only 5 consumers can be created simultaneously. In other words, you cannot have more than 5 consumers in a CREATING status at the same time. Registering a 6th consumer while there are 5 in a CREATING status results in a LimitExceededException.
     @Sendable
     @inlinable
     public func registerStreamConsumer(_ input: RegisterStreamConsumerInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterStreamConsumerOutput {
@@ -1255,7 +1526,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Registers a consumer with a Kinesis data stream. When you use this operation, the consumer you register can then call SubscribeToShard to receive data from the stream using enhanced fan-out, at a rate of up to 2 MiB per second for every shard you subscribe to. This rate is unaffected by the total number of consumers that read from the same stream. You can add tags to the registered consumer when making a RegisterStreamConsumer request by setting the Tags parameter. If you pass the Tags parameter, in addition to having the kinesis:RegisterStreamConsumer permission, you must also have the kinesis:TagResource permission for the consumer that will be registered. Tags will take effect from the CREATING status of the consumer. With On-demand Advantage streams, you can register up to 50 consumers per stream to use Enhanced Fan-out. With On-demand Standard and Provisioned streams, you can register up to 20 consumers per stream to use Enhanced Fan-out. A given consumer can only be  registered with one stream at a time. For an example of how to use this operation, see Enhanced Fan-Out Using the Kinesis Data Streams API. The use of this operation has a limit of five transactions per second per account. Also, only 5 consumers can be created simultaneously. In other words, you cannot have more than 5 consumers in a CREATING status at the same time. Registering a 6th consumer while there are 5 in a CREATING status results in a LimitExceededException.
+    /// Registers a consumer with a Kinesis data stream. When you use this operation, the consumer you register can then call SubscribeToShard to receive data from the stream using enhanced fan-out, at a rate of up to 2 MiB per second for every shard you subscribe to. This rate is unaffected by the total number of consumers that read from the same stream. You can add tags to the registered consumer when making a RegisterStreamConsumer request by setting the Tags parameter. If you pass the Tags parameter, in addition to having the kinesis:RegisterStreamConsumer permission, you must also have the kinesis:TagResource permission for the consumer that will be registered. Tags will take effect from the CREATING status of the consumer. With On-demand Advantage streams, you can register up to 50 consumers per stream to use enhanced fan-out. With On-demand Standard and Provisioned streams, you can register up to 20 consumers per stream to use enhanced fan-out. Queues share this limit with enhanced fan-out consumers: both count as registered consumers on the stream. A given consumer can only be registered with one stream at a time. For an example of how to use this operation, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java. The use of this operation has a limit of five transactions per second per account. Also, only 5 consumers can be created simultaneously. In other words, you cannot have more than 5 consumers in a CREATING status at the same time. Registering a 6th consumer while there are 5 in a CREATING status results in a LimitExceededException.
     ///
     /// Parameters:
     ///   - consumerName: For a given Kinesis data stream, each consumer must have a unique name. However, consumer names don't have to be unique across data streams.
@@ -1316,6 +1587,38 @@ public struct Kinesis: AWSService {
             tagKeys: tagKeys
         )
         return try await self.removeTagsFromStream(input, logger: logger)
+    }
+
+    /// Restores up to 10 dead-letter records in the specified queue. Restoring a record clears its dead-letter state and resets its receive count, so ReceiveQueueRecords can return it again, up to MaxReceiveCount times before it becomes a dead-letter record again. The result for each entry is reported individually in the response. Restore records after you have corrected the condition that prevented your queue consumer from processing them. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    @Sendable
+    @inlinable
+    public func restoreDeadLetterQueueRecords(_ input: RestoreDeadLetterQueueRecordsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> RestoreDeadLetterQueueRecordsOutput {
+        try await self.client.execute(
+            operation: "RestoreDeadLetterQueueRecords", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Restores up to 10 dead-letter records in the specified queue. Restoring a record clears its dead-letter state and resets its receive count, so ReceiveQueueRecords can return it again, up to MaxReceiveCount times before it becomes a dead-letter record again. The result for each entry is reported individually in the response. Restore records after you have corrected the condition that prevented your queue consumer from processing them. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    ///
+    /// Parameters:
+    ///   - entries: The dead-letter records to restore, identified by their receipt handles.
+    ///   - queueARN: The ARN of the queue whose dead-letter records are restored.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func restoreDeadLetterQueueRecords(
+        entries: [RestoreDeadLetterQueueRecordsRequestEntry],
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RestoreDeadLetterQueueRecordsOutput {
+        let input = RestoreDeadLetterQueueRecordsInput(
+            entries: entries, 
+            queueARN: queueARN
+        )
+        return try await self.restoreDeadLetterQueueRecords(input, logger: logger)
     }
 
     /// Splits a shard into two new shards in the Kinesis data stream, to increase the stream's capacity to ingest and transport data. SplitShard is called when there is a need to increase the overall capacity of a stream because of an expected increase in the volume of data records being ingested. This API is only supported for the data streams with the provisioned capacity mode.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  You can also use SplitShard when a shard appears to be approaching its maximum utilization; for example, the producers sending data into the specific shard are suddenly sending more than previously anticipated. You can also call SplitShard to increase stream capacity, so that more Kinesis Data Streams applications can simultaneously read data from the stream for real-time processing.  You must specify the shard to be split and the new hash key, which is the position in the shard where the shard gets split in two. In many cases, the new hash key might be the average of the beginning and ending hash key, but it can be any hash key value in the range being mapped into the shard. For more information, see Split a Shard in the Amazon Kinesis Data Streams Developer Guide. You can use DescribeStreamSummary and the ListShards APIs to determine the shard ID and hash key values for the ShardToSplit and NewStartingHashKey parameters that are specified in the SplitShard request.  SplitShard is an asynchronous operation. Upon receiving a SplitShard request, Kinesis Data Streams immediately returns a response and sets the stream status to UPDATING. After the operation is completed, Kinesis Data Streams sets the stream status to ACTIVE. Read and write operations continue to work while the stream is in the UPDATING state.  You can use DescribeStreamSummary to check the status of the stream, which is returned in StreamStatus. If the stream is in the ACTIVE state, you can call SplitShard.  If the specified stream does not exist, DescribeStreamSummary returns a ResourceNotFoundException. If you try to create more shards than are authorized for your account, you receive a LimitExceededException.  For the default shard limit for an Amazon Web Services account, see Kinesis Data Streams Limits in the Amazon Kinesis Data Streams Developer Guide. To increase this limit, contact Amazon Web Services Support. If you try to operate on too many streams simultaneously using CreateStream, DeleteStream, MergeShards, and/or SplitShard, you receive a LimitExceededException.   SplitShard has a limit of five transactions per second per account.
@@ -1441,7 +1744,7 @@ public struct Kinesis: AWSService {
         return try await self.stopStreamEncryption(input, logger: logger)
     }
 
-    /// This operation establishes an HTTP/2 connection between the consumer you specify in the ConsumerARN parameter and the shard you specify in the ShardId parameter. After the connection is successfully established, Kinesis Data Streams pushes records from the shard to the consumer over this connection. Before you call this operation, call RegisterStreamConsumer to register the consumer with Kinesis Data Streams. When the SubscribeToShard call succeeds, your consumer starts receiving events of type SubscribeToShardEvent over the HTTP/2 connection for up to 5 minutes, after which time you need to call SubscribeToShard again to renew the subscription if you want to continue to receive records. You can make one call to SubscribeToShard per second per registered consumer per shard. For example, if you have a 4000 shard stream and two registered stream consumers, you can make one SubscribeToShard request per second for each combination of shard and registered consumer, allowing you to subscribe both consumers to all 4000 shards in one second.  If you call SubscribeToShard again with the same ConsumerARN and ShardId within 5 seconds of a successful call, you'll get a ResourceInUseException. If you call SubscribeToShard 5 seconds or more after a successful call, the second call takes over the subscription and the previous connection expires or fails with a ResourceInUseException. For an example of how to use this operation, see Enhanced Fan-Out Using the Kinesis Data Streams API.
+    /// This operation establishes an HTTP/2 connection between the consumer you specify in the ConsumerARN parameter and the shard you specify in the ShardId parameter. After the connection is successfully established, Kinesis Data Streams pushes records from the shard to the consumer over this connection. Before you call this operation, call RegisterStreamConsumer to register the consumer with Kinesis Data Streams. When the SubscribeToShard call succeeds, your consumer starts receiving events of type SubscribeToShardEvent over the HTTP/2 connection for up to 5 minutes, after which time you need to call SubscribeToShard again to renew the subscription if you want to continue to receive records. You can make one call to SubscribeToShard per second per registered consumer per shard. For example, if you have a 4000 shard stream and two registered stream consumers, you can make one SubscribeToShard request per second for each combination of shard and registered consumer, allowing you to subscribe both consumers to all 4000 shards in one second.  If you call SubscribeToShard again with the same ConsumerARN and ShardId within 5 seconds of a successful call, you'll get a ResourceInUseException. If you call SubscribeToShard 5 seconds or more after a successful call, the second call takes over the subscription and the previous connection expires or fails with a ResourceInUseException. For an example of how to use this operation, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java.
     @Sendable
     @inlinable
     public func subscribeToShard(_ input: SubscribeToShardInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SubscribeToShardOutput {
@@ -1454,7 +1757,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// This operation establishes an HTTP/2 connection between the consumer you specify in the ConsumerARN parameter and the shard you specify in the ShardId parameter. After the connection is successfully established, Kinesis Data Streams pushes records from the shard to the consumer over this connection. Before you call this operation, call RegisterStreamConsumer to register the consumer with Kinesis Data Streams. When the SubscribeToShard call succeeds, your consumer starts receiving events of type SubscribeToShardEvent over the HTTP/2 connection for up to 5 minutes, after which time you need to call SubscribeToShard again to renew the subscription if you want to continue to receive records. You can make one call to SubscribeToShard per second per registered consumer per shard. For example, if you have a 4000 shard stream and two registered stream consumers, you can make one SubscribeToShard request per second for each combination of shard and registered consumer, allowing you to subscribe both consumers to all 4000 shards in one second.  If you call SubscribeToShard again with the same ConsumerARN and ShardId within 5 seconds of a successful call, you'll get a ResourceInUseException. If you call SubscribeToShard 5 seconds or more after a successful call, the second call takes over the subscription and the previous connection expires or fails with a ResourceInUseException. For an example of how to use this operation, see Enhanced Fan-Out Using the Kinesis Data Streams API.
+    /// This operation establishes an HTTP/2 connection between the consumer you specify in the ConsumerARN parameter and the shard you specify in the ShardId parameter. After the connection is successfully established, Kinesis Data Streams pushes records from the shard to the consumer over this connection. Before you call this operation, call RegisterStreamConsumer to register the consumer with Kinesis Data Streams. When the SubscribeToShard call succeeds, your consumer starts receiving events of type SubscribeToShardEvent over the HTTP/2 connection for up to 5 minutes, after which time you need to call SubscribeToShard again to renew the subscription if you want to continue to receive records. You can make one call to SubscribeToShard per second per registered consumer per shard. For example, if you have a 4000 shard stream and two registered stream consumers, you can make one SubscribeToShard request per second for each combination of shard and registered consumer, allowing you to subscribe both consumers to all 4000 shards in one second.  If you call SubscribeToShard again with the same ConsumerARN and ShardId within 5 seconds of a successful call, you'll get a ResourceInUseException. If you call SubscribeToShard 5 seconds or more after a successful call, the second call takes over the subscription and the previous connection expires or fails with a ResourceInUseException. For an example of how to use this operation, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java.
     ///
     /// Parameters:
     ///   - consumerARN: For this parameter, use the value you obtained when you called RegisterStreamConsumer.
@@ -1482,7 +1785,7 @@ public struct Kinesis: AWSService {
         return try await self.subscribeToShard(input, logger: logger)
     }
 
-    /// Adds or updates tags for the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. You can assign up to 50 tags to a Kinesis resource.
+    /// Adds or updates tags for the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. You can assign up to 50 tags to a Kinesis resource. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer.
     @Sendable
     @inlinable
     public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1495,7 +1798,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Adds or updates tags for the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. You can assign up to 50 tags to a Kinesis resource.
+    /// Adds or updates tags for the specified Kinesis resource. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources. You can assign up to 50 tags to a Kinesis resource. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer.
     ///
     /// Parameters:
     ///   - resourceARN: The Amazon Resource Name (ARN) of the Kinesis resource to which to add tags.
@@ -1517,7 +1820,7 @@ public struct Kinesis: AWSService {
         return try await self.tagResource(input, logger: logger)
     }
 
-    /// Removes tags from the specified Kinesis resource. Removed tags are deleted and can't be recovered after this operation completes successfully.
+    /// Removes tags from the specified Kinesis resource. Removed tags are deleted and can't be recovered after this operation completes successfully. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer.
     @Sendable
     @inlinable
     public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1530,7 +1833,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    /// Removes tags from the specified Kinesis resource. Removed tags are deleted and can't be recovered after this operation completes successfully.
+    /// Removes tags from the specified Kinesis resource. Removed tags are deleted and can't be recovered after this operation completes successfully. The Kinesis resource can be a data stream, a queue, or an enhanced fan-out consumer.
     ///
     /// Parameters:
     ///   - resourceARN: The Amazon Resource Name (ARN) of the Kinesis resource from which to remove tags.
@@ -1619,6 +1922,38 @@ public struct Kinesis: AWSService {
         return try await self.updateChannel(input, logger: logger)
     }
 
+    /// Changes the visibility timeout of up to 10 dead-letter records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    @Sendable
+    @inlinable
+    public func updateDeadLetterQueueRecordsVisibility(_ input: UpdateDeadLetterQueueRecordsVisibilityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateDeadLetterQueueRecordsVisibilityOutput {
+        try await self.client.execute(
+            operation: "UpdateDeadLetterQueueRecordsVisibility", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Changes the visibility timeout of up to 10 dead-letter records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    ///
+    /// Parameters:
+    ///   - entries: The dead-letter records whose visibility timeout is changed, identified by their receipt handles, and the new visibility timeout for each.
+    ///   - queueARN: The ARN of the queue whose dead-letter records are updated.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateDeadLetterQueueRecordsVisibility(
+        entries: [UpdateDeadLetterQueueRecordsVisibilityRequestEntry],
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateDeadLetterQueueRecordsVisibilityOutput {
+        let input = UpdateDeadLetterQueueRecordsVisibilityInput(
+            entries: entries, 
+            queueARN: queueARN
+        )
+        return try await self.updateDeadLetterQueueRecordsVisibility(input, logger: logger)
+    }
+
     /// This allows you to update the MaxRecordSize of a single record that you can write to, and read from a stream. You can ingest and digest single records up to 10240 KiB.
     @Sendable
     @inlinable
@@ -1652,6 +1987,70 @@ public struct Kinesis: AWSService {
             streamId: streamId
         )
         return try await self.updateMaxRecordSize(input, logger: logger)
+    }
+
+    /// Updates the configuration attributes of the specified queue. You can change the queue's visibility timeout, its dead-letter handling configuration, or both. A new visibility timeout applies to records received after the update completes. Records that are already in flight keep the visibility timeout they were received with. To change the visibility timeout of a record that is already in flight, use UpdateQueueRecordsVisibility.  UpdateQueue is an asynchronous operation. Upon receiving an UpdateQueue request, Amazon Kinesis Data Streams sets the QueueStatus to UPDATING, and sets it back to ACTIVE when the update is complete. You can continue to receive and acknowledge records while the queue is UPDATING. You can't change the data stream or the starting position of a queue after you create it. To read from a different stream or position, create a new queue.
+    @Sendable
+    @inlinable
+    public func updateQueue(_ input: UpdateQueueInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueOutput {
+        try await self.client.execute(
+            operation: "UpdateQueue", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration attributes of the specified queue. You can change the queue's visibility timeout, its dead-letter handling configuration, or both. A new visibility timeout applies to records received after the update completes. Records that are already in flight keep the visibility timeout they were received with. To change the visibility timeout of a record that is already in flight, use UpdateQueueRecordsVisibility.  UpdateQueue is an asynchronous operation. Upon receiving an UpdateQueue request, Amazon Kinesis Data Streams sets the QueueStatus to UPDATING, and sets it back to ACTIVE when the update is complete. You can continue to receive and acknowledge records while the queue is UPDATING. You can't change the data stream or the starting position of a queue after you create it. To read from a different stream or position, create a new queue.
+    ///
+    /// Parameters:
+    ///   - queueARN: The ARN of the queue to update.
+    ///   - queueAttributes: The configuration attributes to apply to the queue. Attributes you do not specify are left unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateQueue(
+        queueARN: String,
+        queueAttributes: QueueAttributes,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateQueueOutput {
+        let input = UpdateQueueInput(
+            queueARN: queueARN, 
+            queueAttributes: queueAttributes
+        )
+        return try await self.updateQueue(input, logger: logger)
+    }
+
+    /// Changes the visibility timeout of up to 10 records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response. Extend the visibility timeout of a record when your queue consumer needs more time to finish processing it, so the record does not become visible and get redelivered while it is still being processed. Set the visibility timeout to 0 to make a record visible in the queue immediately, so that it can be received again without waiting for its current timeout to expire. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    @Sendable
+    @inlinable
+    public func updateQueueRecordsVisibility(_ input: UpdateQueueRecordsVisibilityInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateQueueRecordsVisibilityOutput {
+        try await self.client.execute(
+            operation: "UpdateQueueRecordsVisibility", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Changes the visibility timeout of up to 10 records that you have received from the specified queue but not yet acknowledged. The result for each entry is reported individually in the response. Extend the visibility timeout of a record when your queue consumer needs more time to finish processing it, so the record does not become visible and get redelivered while it is still being processed. Set the visibility timeout to 0 to make a record visible in the queue immediately, so that it can be received again without waiting for its current timeout to expire. Because the request can result in a combination of successful and unsuccessful entries, check the Failed list even when the call returns an HTTP status code of 200.
+    ///
+    /// Parameters:
+    ///   - entries: The records whose visibility timeout is changed, identified by their receipt handles, and the new visibility timeout for each.
+    ///   - queueARN: The ARN of the queue the records were received from.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateQueueRecordsVisibility(
+        entries: [UpdateQueueRecordsVisibilityRequestEntry],
+        queueARN: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateQueueRecordsVisibilityOutput {
+        let input = UpdateQueueRecordsVisibilityInput(
+            entries: entries, 
+            queueARN: queueARN
+        )
+        return try await self.updateQueueRecordsVisibility(input, logger: logger)
     }
 
     /// Updates the shard count of the specified stream to the specified number of shards. This API is only supported for the data streams with the provisioned capacity mode.  When invoking this API, you must use either the StreamARN or the StreamName parameter, or both. It is recommended that you use the StreamARN input parameter when you invoke this API.  Updating the shard count is an asynchronous operation. Upon receiving the request, Kinesis Data Streams returns immediately and sets the status of the stream to UPDATING. After the update is complete, Kinesis Data Streams sets the status of the stream back to ACTIVE. Depending on the size of the stream, the scaling action could take a few minutes to complete. You can continue to read and write data to your stream while its status is UPDATING. To update the shard count, Kinesis Data Streams performs splits or merges on individual shards. This can cause short-lived shards to be created, in addition to the final shards. These short-lived shards count towards your total shard limit for your account in the Region. When using this operation, we recommend that you specify a target shard count that is a multiple of 25% (25%, 50%, 75%, 100%). You can specify any target value within your shard limit. However, if you specify a target that isn't a multiple of 25%, the scaling action might take longer to complete.  This operation has the following default limits. By default, you cannot do the following:   Scale more than ten times per rolling 24-hour period per stream   Scale up to more than double your current shard count for a stream   Scale down below half your current shard count for a stream   Scale up to more than 10000 shards in a stream   Scale a stream with more than 10000 shards down unless the result is less than 10000 shards   Scale up to more than the shard limit for your account   Make over 10 TPS. TPS over 10 will trigger the LimitExceededException   For the default limits for an Amazon Web Services account, see Streams Limits in the Amazon Kinesis Data Streams Developer Guide. To request an increase in the call rate limit, the shard limit for this API, or your overall shard limit, use the limits form.
@@ -1695,7 +2094,7 @@ public struct Kinesis: AWSService {
         return try await self.updateShardCount(input, logger: logger)
     }
 
-    ///  Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand capacity mode and a provisioned capacity mode for your data stream.  If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling MinimumThroughputBillingCommitment for your account. Once your account has MinimumThroughputBillingCommitment enabled, you can specify the warm throughput in MiB per second that your stream can support in writes.
+    ///  Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand capacity mode and a provisioned capacity mode for your data stream.  If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling MinimumThroughputBillingCommitment for your account. Once your account has MinimumThroughputBillingCommitment enabled, you can specify the warm throughput in MiB per second that your stream can support in writes. You can't switch a data stream from on-demand to provisioned capacity mode while the stream has one or more queues. Delete the queues with DeleteQueue before you change the capacity mode.
     @Sendable
     @inlinable
     public func updateStreamMode(_ input: UpdateStreamModeInput, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -1708,7 +2107,7 @@ public struct Kinesis: AWSService {
             logger: logger
         )
     }
-    ///  Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand capacity mode and a provisioned capacity mode for your data stream.  If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling MinimumThroughputBillingCommitment for your account. Once your account has MinimumThroughputBillingCommitment enabled, you can specify the warm throughput in MiB per second that your stream can support in writes.
+    ///  Updates the capacity mode of the data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand capacity mode and a provisioned capacity mode for your data stream.  If you'd still like to proactively scale your on-demand data stream’s capacity, you can unlock the warm throughput feature for on-demand data streams by enabling MinimumThroughputBillingCommitment for your account. Once your account has MinimumThroughputBillingCommitment enabled, you can specify the warm throughput in MiB per second that your stream can support in writes. You can't switch a data stream from on-demand to provisioned capacity mode while the stream has one or more queues. Delete the queues with DeleteQueue before you change the capacity mode.
     ///
     /// Parameters:
     ///   - streamARN:  Specifies the ARN of the data stream whose capacity mode you want to update.
@@ -1810,7 +2209,7 @@ public struct Kinesis: AWSService {
 extension Kinesis {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Kinesis, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1855,6 +2254,43 @@ extension Kinesis {
             streamFilter: streamFilter
         )
         return self.listChannelsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listQueues(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQueuesPaginator(
+        _ input: ListQueuesInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListQueuesInput, ListQueuesOutput> {
+        return .init(
+            input: input,
+            command: self.listQueues,
+            inputKey: \ListQueuesInput.nextToken,
+            outputKey: \ListQueuesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listQueues(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of queue summaries to return in one response. The response might contain fewer summaries than this value, and might contain a NextToken even when it contains fewer.
+    ///   - streamFilter: Lists only the queues created on the specified data stream.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listQueuesPaginator(
+        maxResults: Int? = nil,
+        streamFilter: [QueueStreamFilter]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListQueuesInput, ListQueuesOutput> {
+        let input = ListQueuesInput(
+            maxResults: maxResults, 
+            streamFilter: streamFilter
+        )
+        return self.listQueuesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listStreamConsumers(_:logger:)``.
@@ -1941,6 +2377,17 @@ extension Kinesis {
 extension Kinesis.ListChannelsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Kinesis.ListChannelsInput {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            streamFilter: self.streamFilter
+        )
+    }
+}
+
+extension Kinesis.ListQueuesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Kinesis.ListQueuesInput {
         return .init(
             maxResults: self.maxResults,
             nextToken: token,

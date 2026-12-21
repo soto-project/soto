@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS ConnectCases service.
 ///
-///    Cases actions     Cases data types    With Amazon Connect Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the issue, and the outcome. For more information, see Amazon Connect Cases in the Amazon Connect Administrator Guide.
+///    Cases actions     Cases data types    With Connect Customer Cases, your agents can track and manage customer issues that require multiple interactions, follow-up tasks, and teams in your contact center. A case represents a customer issue. It records the issue, the steps and interactions taken to resolve the issue, and the outcome. For more information, see Connect Customer Cases in the Connect Customer Administrator Guide. Some operations accept a name in place of an ID. You can use the name of a field, template, layout, or case rule, or the reference ID of a case. Cases finds the ID for the name before it checks permissions. Cases checks permissions on the resource ID, not on the name. Your IAM policies and tag conditions apply the same way as when you send the ID. For example, to use a field by its name, you need permission on that field's ID.
 public struct ConnectCases: AWSService {
     // MARK: Member variables
 
@@ -87,7 +87,48 @@ public struct ConnectCases: AWSService {
 
     // MARK: API Calls
 
-    /// Gets a batch of case rules. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type. Each case is processed independently. If some cases fail, the remaining cases still receive the related item. To determine whether individual items failed, inspect the failedItems array in the response. The entire request fails, and no related items are created, in the following cases:   The specified domain doesn't exist.   A reference ID doesn't match any case in the domain.   The request contains duplicate case IDs.   The content isn't comment content.    This operation uses the same IAM action as CreateRelatedItem (cases:CreateRelatedItem). You can use the cases:IsBatchAction condition key in IAM policies to allow or deny batch operations independently from single-case operations.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   Endpoints: See Connect Customer endpoints and quotas.
+    @Sendable
+    @inlinable
+    public func batchCreateRelatedItem(_ input: BatchCreateRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchCreateRelatedItemResponse {
+        try await self.client.execute(
+            operation: "BatchCreateRelatedItem", 
+            path: "/cases:batchCreateRelatedItem", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a comment and associates it with multiple cases in a single request. All cases must belong to the same domain. This operation supports only the Comment related item type. Each case is processed independently. If some cases fail, the remaining cases still receive the related item. To determine whether individual items failed, inspect the failedItems array in the response. The entire request fails, and no related items are created, in the following cases:   The specified domain doesn't exist.   A reference ID doesn't match any case in the domain.   The request contains duplicate case IDs.   The content isn't comment content.    This operation uses the same IAM action as CreateRelatedItem (cases:CreateRelatedItem). You can use the cases:IsBatchAction condition key in IAM policies to allow or deny batch operations independently from single-case operations.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   Endpoints: See Connect Customer endpoints and quotas.
+    ///
+    /// Parameters:
+    ///   - cases: The list of cases to associate the related item with. All cases must belong to the same domain.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs. If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a ConflictException.
+    ///   - content: The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.
+    ///   - domainId: The unique identifier of the Cases domain.
+    ///   - performedBy: The entity that created the related item.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchCreateRelatedItem(
+        cases: [BatchCreateRelatedItemIdentifier],
+        clientToken: String? = BatchCreateRelatedItemRequest.idempotencyToken(),
+        content: RelatedItemInputContent,
+        domainId: String,
+        performedBy: UserUnion? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchCreateRelatedItemResponse {
+        let input = BatchCreateRelatedItemRequest(
+            cases: cases, 
+            clientToken: clientToken, 
+            content: content, 
+            domainId: domainId, 
+            performedBy: performedBy
+        )
+        return try await self.batchCreateRelatedItem(input, logger: logger)
+    }
+
+    /// Gets a batch of case rules. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
     public func batchGetCaseRule(_ input: BatchGetCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetCaseRuleResponse {
@@ -100,7 +141,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Gets a batch of case rules. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Gets a batch of case rules. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     ///
     /// Parameters:
     ///   - caseRules: A list of case rule identifiers.
@@ -186,7 +227,57 @@ public struct ConnectCases: AWSService {
         return try await self.batchPutFieldOptions(input, logger: logger)
     }
 
-    ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types. When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case. The following fields are required when creating a case:    customer_id - You must provide the full customer profile ARN in this format: arn:aws:profile:your_AWS_Region:your_AWS_account ID:domains/your_profiles_domain_name/profiles/profile_ID     title
+    /// Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level title, status, and customerId parameters, and set other fields through the fields array. Each case is processed independently. If some cases fail, the remaining cases are still updated. To determine whether individual cases failed, inspect the failedCases array in the response. The entire request fails, and no cases are updated, in the following cases:   The specified domain doesn't exist.   A reference ID doesn't match any case in the domain.   The request contains duplicate case IDs.   The request doesn't specify any update. Provide at least one entry in fields, or a title, status, or customerId.   A field identifier in fields doesn't resolve to a field in the domain, for example, an unknown field name.   A field name contains a pipe (|) or comma (,) character.    fields includes title, status, or customerId.    This operation uses the same IAM action as UpdateCase (cases:UpdateCase). You can use the cases:IsBatchAction condition key in IAM policies to allow or deny batch operations independently from single-case operations.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   Endpoints: See Connect Customer endpoints and quotas.
+    @Sendable
+    @inlinable
+    public func batchUpdateCase(_ input: BatchUpdateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchUpdateCaseResponse {
+        try await self.client.execute(
+            operation: "BatchUpdateCase", 
+            path: "/cases:batchUpdateCase", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates fields on multiple cases in a single request. All cases must belong to the same domain. Set the title, status, and customer ID through the top-level title, status, and customerId parameters, and set other fields through the fields array. Each case is processed independently. If some cases fail, the remaining cases are still updated. To determine whether individual cases failed, inspect the failedCases array in the response. The entire request fails, and no cases are updated, in the following cases:   The specified domain doesn't exist.   A reference ID doesn't match any case in the domain.   The request contains duplicate case IDs.   The request doesn't specify any update. Provide at least one entry in fields, or a title, status, or customerId.   A field identifier in fields doesn't resolve to a field in the domain, for example, an unknown field name.   A field name contains a pipe (|) or comma (,) character.    fields includes title, status, or customerId.    This operation uses the same IAM action as UpdateCase (cases:UpdateCase). You can use the cases:IsBatchAction condition key in IAM policies to allow or deny batch operations independently from single-case operations.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   Endpoints: See Connect Customer endpoints and quotas.
+    ///
+    /// Parameters:
+    ///   - cases: The list of cases to update. All cases must belong to the same domain.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs. If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a ConflictException.
+    ///   - customerId: The ARN of the customer profile to associate with all cases in the request.
+    ///   - domainId: The unique identifier of the Cases domain.
+    ///   - fields: An array of objects, each with a fieldIdentifier and a value. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level title, status, or customerId parameters. Do not include title, status, or customerId in this list; set those values only through their top-level parameters. Duplicating them in fields results in a validation error.
+    ///   - performedBy: The entity that performed the action.
+    ///   - status: The status to apply to all cases in the request.
+    ///   - title: The title to apply to all cases in the request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchUpdateCase(
+        cases: [BatchUpdateCaseIdentifier],
+        clientToken: String? = BatchUpdateCaseRequest.idempotencyToken(),
+        customerId: String? = nil,
+        domainId: String,
+        fields: [FieldValueInput],
+        performedBy: UserUnion? = nil,
+        status: String? = nil,
+        title: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchUpdateCaseResponse {
+        let input = BatchUpdateCaseRequest(
+            cases: cases, 
+            clientToken: clientToken, 
+            customerId: customerId, 
+            domainId: domainId, 
+            fields: fields, 
+            performedBy: performedBy, 
+            status: status, 
+            title: title
+        )
+        return try await self.batchUpdateCase(input, logger: logger)
+    }
+
+    ///  If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide.  Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types. You can also set the title, status, and customer profile of the case through the top-level title, status, and customerId parameters. Don't set the same value both at the top level and in fields. When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case. The following field is always required when creating a case:    title - Provide it in fields or through the top-level title parameter.   The following field may be required depending on the template configuration:    customer_id - Required only if the template's requiredFields list includes customer_id. When required, provide the full customer profile ARN in this format: arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.
     @Sendable
     @inlinable
     public func createCase(_ input: CreateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseResponse {
@@ -199,38 +290,50 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types. When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case. The following fields are required when creating a case:    customer_id - You must provide the full customer profile ARN in this format: arn:aws:profile:your_AWS_Region:your_AWS_account ID:domains/your_profiles_domain_name/profiles/profile_ID     title
+    ///  If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide.  Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types. You can also set the title, status, and customer profile of the case through the top-level title, status, and customerId parameters. Don't set the same value both at the top level and in fields. When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case. The following field is always required when creating a case:    title - Provide it in fields or through the top-level title parameter.   The following field may be required depending on the template configuration:    customer_id - Required only if the template's requiredFields list includes customer_id. When required, provide the full customer profile ARN in this format: arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs.
+    ///   - customerId: The ARN of the customer profile to associate with the case. You can set it here or as the customer_id field in fields, but not both.
     ///   - domainId: The unique identifier of the Cases domain.
-    ///   - fields: An array of objects with field ID (matching ListFields/DescribeField) and value union data.
+    ///   - fields: An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level title, status, and customerId parameters provide all the values that you set.
     ///   - performedBy: 
-    ///   - tags: A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
-    ///   - templateId: A unique identifier of a template.
+    ///   - status: The status of the case. You can set the status here or as the status field in fields, but not both.
+    ///   - tags: A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+    ///   - templateId: A unique identifier of a template. Provide templateId or templateName, not both.
+    ///   - templateName: The name of the template. You can provide templateName instead of templateId.
+    ///   - title: The title of the case. You can set the title here or as the title field in fields, but not both.
     ///   - logger: Logger use during operation
     @inlinable
     public func createCase(
         clientToken: String? = CreateCaseRequest.idempotencyToken(),
+        customerId: String? = nil,
         domainId: String,
-        fields: [FieldValue],
+        fields: [FieldValue]? = nil,
         performedBy: UserUnion? = nil,
+        status: String? = nil,
         tags: [String: String]? = nil,
-        templateId: String,
+        templateId: String? = nil,
+        templateName: String? = nil,
+        title: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateCaseResponse {
         let input = CreateCaseRequest(
             clientToken: clientToken, 
+            customerId: customerId, 
             domainId: domainId, 
             fields: fields, 
             performedBy: performedBy, 
+            status: status, 
             tags: tags, 
-            templateId: templateId
+            templateId: templateId, 
+            templateName: templateName, 
+            title: title
         )
         return try await self.createCase(input, logger: logger)
     }
 
-    /// Creates a new case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Creates a new case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
     public func createCaseRule(_ input: CreateCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCaseRuleResponse {
@@ -243,7 +346,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Creates a new case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Creates a new case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     ///
     /// Parameters:
     ///   - description: The description of a case rule.
@@ -268,7 +371,7 @@ public struct ConnectCases: AWSService {
         return try await self.createCaseRule(input, logger: logger)
     }
 
-    /// Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain.  This will not associate your connect instance to Cases domain. Instead, use the Amazon Connect CreateIntegrationAssociation API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see Onboard to Cases.
+    /// Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.  This will not associate your connect instance to Cases domain. Instead, use the Connect Customer CreateIntegrationAssociation API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see Onboard to Cases.
     @Sendable
     @inlinable
     public func createDomain(_ input: CreateDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDomainResponse {
@@ -281,7 +384,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Amazon Connect instance can be associated with only one Cases domain.  This will not associate your connect instance to Cases domain. Instead, use the Amazon Connect CreateIntegrationAssociation API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see Onboard to Cases.
+    /// Creates a domain, which is a container for all case data, such as cases, fields, templates and layouts. Each Connect Customer instance can be associated with only one Cases domain.  This will not associate your connect instance to Cases domain. Instead, use the Connect Customer CreateIntegrationAssociation API. You need specific IAM permissions to successfully associate the Cases domain. For more information, see Onboard to Cases.
     ///
     /// Parameters:
     ///   - name: The name for your Cases domain. It must be unique for your Amazon Web Services account.
@@ -373,7 +476,7 @@ public struct ConnectCases: AWSService {
         return try await self.createLayout(input, logger: logger)
     }
 
-    /// Creates a related item (comments, tasks, and contacts) and associates it with a case. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.  Use cases  Following are examples of related items that you may want to associate with a case:   Related contacts, such as calls, chats, emails tasks   Comments, for agent notes   SLAs, to capture target resolution goals   Cases, to capture related Amazon Connect Cases   Files, such as policy documentation or customer-provided attachments   Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more    Important things to know    If you are associating a contact to a case by passing in Contact for a type, you must have DescribeContact permission on the ARN of the contact that you provide in content.contact.contactArn.   A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a contactArn). All Related Items have their own internal identifier, the relatedItemArn. Examples of related items include comments and contacts.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.   The type field is reserved for internal use only.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Creates a related item (comments, tasks, and contacts) and associates it with a case. There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See Connect Customer Cases quotas.  Use cases  Following are examples of related items that you may want to associate with a case:   Related contacts, such as calls, chats, emails tasks   Comments, for agent notes   SLAs, to capture target resolution goals   Cases, to capture related Connect Customer Cases   Files, such as policy documentation or customer-provided attachments   Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more    Important things to know    If you are associating a contact to a case by passing in Contact for a type, you must have DescribeContact permission on the ARN of the contact that you provide in content.contact.contactArn.   A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a contactArn). All Related Items have their own internal identifier, the relatedItemArn. Examples of related items include comments and contacts.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
     public func createRelatedItem(_ input: CreateRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRelatedItemResponse {
@@ -386,12 +489,13 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Creates a related item (comments, tasks, and contacts) and associates it with a case. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.  Use cases  Following are examples of related items that you may want to associate with a case:   Related contacts, such as calls, chats, emails tasks   Comments, for agent notes   SLAs, to capture target resolution goals   Cases, to capture related Amazon Connect Cases   Files, such as policy documentation or customer-provided attachments   Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more    Important things to know    If you are associating a contact to a case by passing in Contact for a type, you must have DescribeContact permission on the ARN of the contact that you provide in content.contact.contactArn.   A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a contactArn). All Related Items have their own internal identifier, the relatedItemArn. Examples of related items include comments and contacts.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.   The type field is reserved for internal use only.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Creates a related item (comments, tasks, and contacts) and associates it with a case. There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements (SLAs) that you can attach to a case. See Connect Customer Cases quotas.  Use cases  Following are examples of related items that you may want to associate with a case:   Related contacts, such as calls, chats, emails tasks   Comments, for agent notes   SLAs, to capture target resolution goals   Cases, to capture related Connect Customer Cases   Files, such as policy documentation or customer-provided attachments   Custom related items, which provide flexibility for you to define related items that such as bookings, orders, products, notices, and more    Important things to know    If you are associating a contact to a case by passing in Contact for a type, you must have DescribeContact permission on the ARN of the contact that you provide in content.contact.contactArn.   A Related Item is a resource that is associated with a case. It may or may not have an external identifier linking it to an external resource (for example, a contactArn). All Related Items have their own internal identifier, the relatedItemArn. Examples of related items include comments and contacts.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.   If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.    Endpoints: See Connect Customer endpoints and quotas.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - content: The content of a related item to be created.
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - performedBy: Represents the creator of the related item.
     ///   - type: The type of a related item.
     ///   - logger: Logger use during operation
@@ -400,6 +504,7 @@ public struct ConnectCases: AWSService {
         caseId: String,
         content: RelatedItemInputContent,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         performedBy: UserUnion? = nil,
         type: RelatedItemType,
         logger: Logger = AWSClient.loggingDisabled        
@@ -408,6 +513,7 @@ public struct ConnectCases: AWSService {
             caseId: caseId, 
             content: content, 
             domainId: domainId, 
+            identifierType: identifierType, 
             performedBy: performedBy, 
             type: type
         )
@@ -434,7 +540,7 @@ public struct ConnectCases: AWSService {
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - layoutConfiguration: Configuration of layouts associated to the template.
     ///   - name: A name for the template. It must be unique per domain.
-    ///   - requiredFields: A list of fields that must contain a value for a case to be successfully created with this template.
+    ///   - requiredFields: A list of fields that must contain a value for a case to be successfully created with this template. To require a Customer Profile when creating cases, include customer_id in this list. If customer_id is omitted, the Customer Profile field is optional and can be added, changed, or removed after case creation.
     ///   - rules: A list of case rules (also known as case field conditions) on a template.
     ///   - status: The status of the template.
     ///   - tagPropagationConfigurations: Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.
@@ -464,7 +570,7 @@ public struct ConnectCases: AWSService {
         return try await self.createTemplate(input, logger: logger)
     }
 
-    ///  The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:   Retrieve related items   Access audit history   Perform any operations that require the CaseID    This action is irreversible. After you delete a case, you cannot recover its data.
+    ///  The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:   Retrieve related items   Access audit history   Perform any operations that require the CaseID   You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a ConflictException. For more information, see StartMergeCases.  This action is irreversible. After you delete a case, you cannot recover its data.
     @Sendable
     @inlinable
     public func deleteCase(_ input: DeleteCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCaseResponse {
@@ -477,26 +583,29 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    ///  The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:   Retrieve related items   Access audit history   Perform any operations that require the CaseID    This action is irreversible. After you delete a case, you cannot recover its data.
+    ///  The DeleteCase API permanently deletes a case and all its associated resources from the cases data store. After a successful deletion, you cannot:   Retrieve related items   Access audit history   Perform any operations that require the CaseID   You can't delete a case while it's part of a merge that is running, as either the primary or the secondary case. The request fails with a ConflictException. For more information, see StartMergeCases.  This action is irreversible. After you delete a case, you cannot recover its data.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: A unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteCase(
         caseId: String,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteCaseResponse {
         let input = DeleteCaseRequest(
             caseId: caseId, 
-            domainId: domainId
+            domainId: domainId, 
+            identifierType: identifierType
         )
         return try await self.deleteCase(input, logger: logger)
     }
 
-    /// Deletes a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Deletes a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
     public func deleteCaseRule(_ input: DeleteCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCaseRuleResponse {
@@ -509,26 +618,29 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Deletes a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     ///
     /// Parameters:
     ///   - caseRuleId: Unique identifier of a case rule.
     ///   - domainId: Unique identifier of a Cases domain.
+    ///   - identifierType: Specifies how to read caseRuleId. To identify the case rule by its name, set this to NAME. The default is ID.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteCaseRule(
         caseRuleId: String,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteCaseRuleResponse {
         let input = DeleteCaseRuleRequest(
             caseRuleId: caseRuleId, 
-            domainId: domainId
+            domainId: domainId, 
+            identifierType: identifierType
         )
         return try await self.deleteCaseRule(input, logger: logger)
     }
 
-    /// Deletes a Cases domain.  After deleting your domain you must disassociate the deleted domain from your Amazon Connect instance with another API call before being able to use Cases again with this Amazon Connect instance. See DeleteIntegrationAssociation.
+    /// Deletes a Cases domain.  After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See DeleteIntegrationAssociation.
     @Sendable
     @inlinable
     public func deleteDomain(_ input: DeleteDomainRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDomainResponse {
@@ -541,7 +653,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes a Cases domain.  After deleting your domain you must disassociate the deleted domain from your Amazon Connect instance with another API call before being able to use Cases again with this Amazon Connect instance. See DeleteIntegrationAssociation.
+    /// Deletes a Cases domain.  After deleting your domain you must disassociate the deleted domain from your Connect Customer instance with another API call before being able to use Cases again with this Connect Customer instance. See DeleteIntegrationAssociation.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
@@ -557,7 +669,7 @@ public struct ConnectCases: AWSService {
         return try await self.deleteDomain(input, logger: logger)
     }
 
-    /// Deletes a field from a cases template. After a field is deleted:   You can still retrieve the field by calling BatchGetField.   You cannot update a deleted field by calling UpdateField; it throws a ValidationException.   Deleted fields are not included in the ListFields response.   Calling CreateCase with a deleted field throws a ValidationException denoting which field identifiers in the request have been deleted.   Calling GetCase with a deleted field identifier returns the deleted field's value if one exists.   Calling UpdateCase with a deleted field ID throws a ValidationException if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using emptyValue: {}) the field's value from the case.    GetTemplate does not return field IDs for deleted fields.    GetLayout does not return field IDs for deleted fields.   Calling SearchCases with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.   Calling SearchCases with a searchTerm value that matches a deleted field's value on a case returns the case in the response.   Calling BatchPutFieldOptions with a deleted field ID throw a ValidationException.   Calling GetCaseEventConfiguration does not return field IDs for deleted fields.
+    /// Deletes a field from a Cases template. After a field is deleted:   You can still retrieve the field by calling BatchGetField.   You cannot update a deleted field by calling UpdateField; it throws a ValidationException.   Deleted fields are not included in the ListFields response.   Calling CreateCase with a deleted field throws a ValidationException denoting which field identifiers in the request have been deleted.   Calling GetCase with a deleted field identifier returns the deleted field's value if one exists.   Calling UpdateCase with a deleted field ID throws a ValidationException if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using emptyValue: {}) the field's value from the case.    GetTemplate does not return field IDs for deleted fields.    GetLayout does not return field IDs for deleted fields.   Calling SearchCases with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.   Calling SearchCases with a searchTerm value that matches a deleted field's value on a case returns the case in the response.   Calling BatchPutFieldOptions with a deleted field ID throw a ValidationException.   Calling GetCaseEventConfiguration does not return field IDs for deleted fields.
     @Sendable
     @inlinable
     public func deleteField(_ input: DeleteFieldRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteFieldResponse {
@@ -570,26 +682,29 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes a field from a cases template. After a field is deleted:   You can still retrieve the field by calling BatchGetField.   You cannot update a deleted field by calling UpdateField; it throws a ValidationException.   Deleted fields are not included in the ListFields response.   Calling CreateCase with a deleted field throws a ValidationException denoting which field identifiers in the request have been deleted.   Calling GetCase with a deleted field identifier returns the deleted field's value if one exists.   Calling UpdateCase with a deleted field ID throws a ValidationException if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using emptyValue: {}) the field's value from the case.    GetTemplate does not return field IDs for deleted fields.    GetLayout does not return field IDs for deleted fields.   Calling SearchCases with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.   Calling SearchCases with a searchTerm value that matches a deleted field's value on a case returns the case in the response.   Calling BatchPutFieldOptions with a deleted field ID throw a ValidationException.   Calling GetCaseEventConfiguration does not return field IDs for deleted fields.
+    /// Deletes a field from a Cases template. After a field is deleted:   You can still retrieve the field by calling BatchGetField.   You cannot update a deleted field by calling UpdateField; it throws a ValidationException.   Deleted fields are not included in the ListFields response.   Calling CreateCase with a deleted field throws a ValidationException denoting which field identifiers in the request have been deleted.   Calling GetCase with a deleted field identifier returns the deleted field's value if one exists.   Calling UpdateCase with a deleted field ID throws a ValidationException if the case does not already contain a value for the deleted field. Otherwise it succeeds, allowing you to update or remove (using emptyValue: {}) the field's value from the case.    GetTemplate does not return field IDs for deleted fields.    GetLayout does not return field IDs for deleted fields.   Calling SearchCases with the deleted field ID as a filter returns any cases that have a value for the deleted field that matches the filter criteria.   Calling SearchCases with a searchTerm value that matches a deleted field's value on a case returns the case in the response.   Calling BatchPutFieldOptions with a deleted field ID throw a ValidationException.   Calling GetCaseEventConfiguration does not return field IDs for deleted fields.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - fieldId: Unique identifier of the field.
+    ///   - identifierType: Specifies how to read fieldId. To identify the field by its name, set this to NAME. The default is ID.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteField(
         domainId: String,
         fieldId: String,
+        identifierType: IdentifierType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteFieldResponse {
         let input = DeleteFieldRequest(
             domainId: domainId, 
-            fieldId: fieldId
+            fieldId: fieldId, 
+            identifierType: identifierType
         )
         return try await self.deleteField(input, logger: logger)
     }
 
-    /// Deletes a layout from a cases template. You can delete up to 100 layouts per domain. After a layout is deleted:   You can still retrieve the layout by calling GetLayout.   You cannot update a deleted layout by calling UpdateLayout; it throws a ValidationException.   Deleted layouts are not included in the ListLayouts response.
+    /// Deletes a layout from a Cases template. You can delete up to 100 layouts per domain. After a layout is deleted:   You can still retrieve the layout by calling GetLayout.   You cannot update a deleted layout by calling UpdateLayout; it throws a ValidationException.   Deleted layouts are not included in the ListLayouts response.
     @Sendable
     @inlinable
     public func deleteLayout(_ input: DeleteLayoutRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteLayoutResponse {
@@ -602,26 +717,29 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes a layout from a cases template. You can delete up to 100 layouts per domain. After a layout is deleted:   You can still retrieve the layout by calling GetLayout.   You cannot update a deleted layout by calling UpdateLayout; it throws a ValidationException.   Deleted layouts are not included in the ListLayouts response.
+    /// Deletes a layout from a Cases template. You can delete up to 100 layouts per domain. After a layout is deleted:   You can still retrieve the layout by calling GetLayout.   You cannot update a deleted layout by calling UpdateLayout; it throws a ValidationException.   Deleted layouts are not included in the ListLayouts response.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
     ///   - layoutId: The unique identifier of the layout.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteLayout(
         domainId: String,
+        identifierType: IdentifierType? = nil,
         layoutId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteLayoutResponse {
         let input = DeleteLayoutRequest(
             domainId: domainId, 
+            identifierType: identifierType, 
             layoutId: layoutId
         )
         return try await self.deleteLayout(input, logger: logger)
     }
 
-    /// Deletes the related item resource under a case.  This API cannot be used on a FILE type related attachment. To delete this type of file, use the DeleteAttachedFile API
+    /// Deletes the related item resource under a case.  This API cannot be used on a FILE type related attachment. To delete this type of file, use the DeleteAttachedFile API  If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.
     @Sendable
     @inlinable
     public func deleteRelatedItem(_ input: DeleteRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRelatedItemResponse {
@@ -634,29 +752,32 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes the related item resource under a case.  This API cannot be used on a FILE type related attachment. To delete this type of file, use the DeleteAttachedFile API
+    /// Deletes the related item resource under a case.  This API cannot be used on a FILE type related attachment. To delete this type of file, use the DeleteAttachedFile API  If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: A unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - relatedItemId: A unique identifier of a related item.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteRelatedItem(
         caseId: String,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         relatedItemId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteRelatedItemResponse {
         let input = DeleteRelatedItemRequest(
             caseId: caseId, 
             domainId: domainId, 
+            identifierType: identifierType, 
             relatedItemId: relatedItemId
         )
         return try await self.deleteRelatedItem(input, logger: logger)
     }
 
-    /// Deletes a cases template. You can delete up to 100 templates per domain. After a cases template is deleted:   You can still retrieve the template by calling GetTemplate.   You cannot update the template.    You cannot create a case by using the deleted template.   Deleted templates are not included in the ListTemplates response.
+    /// Deletes a Cases template. You can delete up to 100 templates per domain. After a Cases template is deleted:   You can still retrieve the template by calling GetTemplate.   You cannot update the template.    You cannot create a case by using the deleted template.   Deleted templates are not included in the ListTemplates response.
     @Sendable
     @inlinable
     public func deleteTemplate(_ input: DeleteTemplateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteTemplateResponse {
@@ -669,26 +790,29 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Deletes a cases template. You can delete up to 100 templates per domain. After a cases template is deleted:   You can still retrieve the template by calling GetTemplate.   You cannot update the template.    You cannot create a case by using the deleted template.   Deleted templates are not included in the ListTemplates response.
+    /// Deletes a Cases template. You can delete up to 100 templates per domain. After a Cases template is deleted:   You can still retrieve the template by calling GetTemplate.   You cannot update the template.    You cannot create a case by using the deleted template.   Deleted templates are not included in the ListTemplates response.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
     ///   - templateId: A unique identifier of a template.
     ///   - logger: Logger use during operation
     @inlinable
     public func deleteTemplate(
         domainId: String,
+        identifierType: IdentifierType? = nil,
         templateId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DeleteTemplateResponse {
         let input = DeleteTemplateRequest(
             domainId: domainId, 
+            identifierType: identifierType, 
             templateId: templateId
         )
         return try await self.deleteTemplate(input, logger: logger)
     }
 
-    /// Returns information about a specific case if it exists.
+    /// Returns information about a specific case if it exists.  To return all fields on the case, omit fields or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in fields.
     @Sendable
     @inlinable
     public func getCase(_ input: GetCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCaseResponse {
@@ -701,19 +825,21 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Returns information about a specific case if it exists.
+    /// Returns information about a specific case if it exists.  To return all fields on the case, omit fields or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in fields.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: The unique identifier of the Cases domain.
-    ///   - fields: A list of unique field identifiers.
+    ///   - fields: A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - nextToken: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
     ///   - logger: Logger use during operation
     @inlinable
     public func getCase(
         caseId: String,
         domainId: String,
-        fields: [FieldIdentifier],
+        fields: [FieldIdentifier]? = nil,
+        identifierType: IdentifierType? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetCaseResponse {
@@ -721,6 +847,7 @@ public struct ConnectCases: AWSService {
             caseId: caseId, 
             domainId: domainId, 
             fields: fields, 
+            identifierType: identifierType, 
             nextToken: nextToken
         )
         return try await self.getCase(input, logger: logger)
@@ -839,19 +966,54 @@ public struct ConnectCases: AWSService {
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
     ///   - layoutId: The unique identifier of the layout.
     ///   - logger: Logger use during operation
     @inlinable
     public func getLayout(
         domainId: String,
+        identifierType: IdentifierType? = nil,
         layoutId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetLayoutResponse {
         let input = GetLayoutRequest(
             domainId: domainId, 
+            identifierType: identifierType, 
             layoutId: layoutId
         )
         return try await self.getLayout(input, logger: logger)
+    }
+
+    /// Returns the merge status of a case. Use this operation to track a merge that you started with StartMergeCases, or to check whether a case is part of a merge before you modify it. The operation returns the following, depending on the case:   For the primary case or the secondary case of a merge that is running, it returns IN_PROGRESS.   For a case that was merged into another case as the secondary case, it returns COMPLETED.   For any other case, it returns a ResourceNotFoundException. This includes the primary case after its merge finishes.    Endpoints: See Connect Customer endpoints and quotas.
+    @Sendable
+    @inlinable
+    public func getMergeCasesStatus(_ input: GetMergeCasesStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetMergeCasesStatusResponse {
+        try await self.client.execute(
+            operation: "GetMergeCasesStatus", 
+            path: "/domains/{domainId}/cases/{caseId}/merge-status", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the merge status of a case. Use this operation to track a merge that you started with StartMergeCases, or to check whether a case is part of a merge before you modify it. The operation returns the following, depending on the case:   For the primary case or the secondary case of a merge that is running, it returns IN_PROGRESS.   For a case that was merged into another case as the secondary case, it returns COMPLETED.   For any other case, it returns a ResourceNotFoundException. This includes the primary case after its merge finishes.    Endpoints: See Connect Customer endpoints and quotas.
+    ///
+    /// Parameters:
+    ///   - caseId: The unique identifier of the case. This can be the primary case or the secondary case of a merge.
+    ///   - domainId: The unique identifier of the Cases domain.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getMergeCasesStatus(
+        caseId: String,
+        domainId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetMergeCasesStatusResponse {
+        let input = GetMergeCasesStatusRequest(
+            caseId: caseId, 
+            domainId: domainId
+        )
+        return try await self.getMergeCasesStatus(input, logger: logger)
     }
 
     /// Returns the details for the requested template. Other template APIs are:     CreateTemplate     DeleteTemplate     ListTemplates     UpdateTemplate
@@ -871,22 +1033,25 @@ public struct ConnectCases: AWSService {
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
     ///   - templateId: A unique identifier of a template.
     ///   - logger: Logger use during operation
     @inlinable
     public func getTemplate(
         domainId: String,
+        identifierType: IdentifierType? = nil,
         templateId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetTemplateResponse {
         let input = GetTemplateRequest(
             domainId: domainId, 
+            identifierType: identifierType, 
             templateId: templateId
         )
         return try await self.getTemplate(input, logger: logger)
     }
 
-    /// Lists all case rules in a Cases domain. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
     public func listCaseRules(_ input: ListCaseRulesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCaseRulesResponse {
@@ -899,7 +1064,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Lists all case rules in a Cases domain. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Lists all case rules in a Cases domain. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     ///
     /// Parameters:
     ///   - domainId: Unique identifier of a Cases domain.
@@ -937,7 +1102,7 @@ public struct ConnectCases: AWSService {
     /// Lists cases for a given contact.
     ///
     /// Parameters:
-    ///   - contactArn: A unique identifier of a contact in Amazon Connect.
+    ///   - contactArn: A unique identifier of a contact in Connect Customer.
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - maxResults: The maximum number of results to return per page.
     ///   - nextToken: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
@@ -1169,7 +1334,7 @@ public struct ConnectCases: AWSService {
         return try await self.listTemplates(input, logger: logger)
     }
 
-    /// Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Amazon Connect Administrator Guide
+    /// Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Connect Customer Administrator Guide.
     @Sendable
     @inlinable
     public func putCaseEventConfiguration(_ input: PutCaseEventConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutCaseEventConfigurationResponse {
@@ -1182,7 +1347,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Amazon Connect Administrator Guide
+    /// Adds case event publishing configuration. For a complete list of fields you can add to the event message, see Create case fields in the Connect Customer Administrator Guide.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
@@ -1201,7 +1366,7 @@ public struct ConnectCases: AWSService {
         return try await self.putCaseEventConfiguration(input, logger: logger)
     }
 
-    /// Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API.  Use cases  Following are common uses cases for this API:   Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.   Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey.    Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.    Important things to know    This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the GetCase API for each returned case ID.    This API searches across related items content, not case fields. Use the SearchCases API to search within case field values.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API.  Use cases  Following are common uses cases for this API:   Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.   Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey.    Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.    Important things to know    This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the GetCase API for each returned case ID.    This API searches across related items content, not case fields. Use the SearchCases API to search within case field values.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
     public func searchAllRelatedItems(_ input: SearchAllRelatedItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchAllRelatedItemsResponse {
@@ -1214,7 +1379,7 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API.  Use cases  Following are common uses cases for this API:   Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.   Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey.    Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.    Important things to know    This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the GetCase API for each returned case ID.    This API searches across related items content, not case fields. Use the SearchCases API to search within case field values.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Searches for related items across all cases within a domain. This is a global search operation that returns related items from multiple cases, unlike the case-specific SearchRelatedItems API.  Use cases  Following are common uses cases for this API:   Find cases with similar issues across the domain. For example, search for all cases containing comments about "product defect" to identify patterns and existing solutions.   Locate all cases associated with specific contacts or orders. For example, find all cases linked to a contactArn to understand the complete customer journey.    Monitor SLA compliance across cases. For example, search for all cases with "Active" SLA status to prioritize remediation efforts.    Important things to know    This API returns case identifiers, not complete case objects. To retrieve full case details, you must make additional calls to the GetCase API for each returned case ID.    This API searches across related items content, not case fields. Use the SearchCases API to search within case field values.    Endpoints: See Connect Customer endpoints and quotas.
     ///
     /// Parameters:
     ///   - domainId: The unique identifier of the Cases domain.
@@ -1308,6 +1473,7 @@ public struct ConnectCases: AWSService {
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - filters: The list of types of related items and their parameters to use for filtering.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - maxResults: The maximum number of results to return per page.
     ///   - nextToken: The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
     ///   - logger: Logger use during operation
@@ -1316,6 +1482,7 @@ public struct ConnectCases: AWSService {
         caseId: String,
         domainId: String,
         filters: [RelatedItemTypeFilter]? = nil,
+        identifierType: IdentifierType? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -1324,10 +1491,55 @@ public struct ConnectCases: AWSService {
             caseId: caseId, 
             domainId: domainId, 
             filters: filters, 
+            identifierType: identifierType, 
             maxResults: maxResults, 
             nextToken: nextToken
         )
         return try await self.searchRelatedItems(input, logger: logger)
+    }
+
+    /// Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain. The merge runs asynchronously. To track its progress, call GetMergeCasesStatus. When the merge finishes, the selected field values and related items from the secondary case are on the primary case, the two cases are linked, and the secondary case is closed. Both cases record the merge in their audit history. For more information, see GetCaseAuditEvents.  Important things to know    Both cases must have the same customer, or at least one of them must have no customer.   While the merge runs, you can't modify the secondary case or its related items, and you can't delete the primary case. These requests return a ConflictException.   After the merge, the secondary case can be reopened, updated, and deleted, but it can't be merged again.   The request fails with a ValidationException, and no merge starts, if:   The primary case and the secondary case are the same case.   Either case is closed.   Both cases have a customer, and the customers are different.    fieldsConfiguration selects a field that can't be merged, or a field that the secondary case doesn't have.   After the merge, the primary case would have more than 500 field values, or would exceed the maximum case size.   The request fails with a ServiceQuotaExceededException if, after the merge, either case would exceed the quota for related items per case. For the primary case, the count is its existing related items, plus the related items moved from the secondary case, plus the new case link. See Connect Customer Cases quotas. The request fails with a ConflictException if either case is already part of a merge that is running, or was previously merged into another case as the secondary case.  Endpoints: See Connect Customer endpoints and quotas.
+    @Sendable
+    @inlinable
+    public func startMergeCases(_ input: StartMergeCasesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartMergeCasesResponse {
+        try await self.client.execute(
+            operation: "StartMergeCases", 
+            path: "/domains/{domainId}/cases/{caseId}/merge", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Merges a secondary case into a primary case. The primary case, which you specify in the request URI, remains active. Both cases must belong to the same domain. The merge runs asynchronously. To track its progress, call GetMergeCasesStatus. When the merge finishes, the selected field values and related items from the secondary case are on the primary case, the two cases are linked, and the secondary case is closed. Both cases record the merge in their audit history. For more information, see GetCaseAuditEvents.  Important things to know    Both cases must have the same customer, or at least one of them must have no customer.   While the merge runs, you can't modify the secondary case or its related items, and you can't delete the primary case. These requests return a ConflictException.   After the merge, the secondary case can be reopened, updated, and deleted, but it can't be merged again.   The request fails with a ValidationException, and no merge starts, if:   The primary case and the secondary case are the same case.   Either case is closed.   Both cases have a customer, and the customers are different.    fieldsConfiguration selects a field that can't be merged, or a field that the secondary case doesn't have.   After the merge, the primary case would have more than 500 field values, or would exceed the maximum case size.   The request fails with a ServiceQuotaExceededException if, after the merge, either case would exceed the quota for related items per case. For the primary case, the count is its existing related items, plus the related items moved from the secondary case, plus the new case link. See Connect Customer Cases quotas. The request fails with a ConflictException if either case is already part of a merge that is running, or was previously merged into another case as the secondary case.  Endpoints: See Connect Customer endpoints and quotas.
+    ///
+    /// Parameters:
+    ///   - caseId: The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.
+    ///   - domainId: The unique identifier of the Cases domain.
+    ///   - fieldsConfiguration: The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: assigned_queue, assigned_user, summary, and case_reason. If you select any other system field, the request fails with a ValidationException. For each field that can be merged, the merge works as follows:   If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.   If you don't select the field and the primary case has a value for it, the primary case keeps its value.   If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.   Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account. Specify at most one entry, and set its sourceCaseId to the secondary case ID.
+    ///   - performedBy: The user who performed the merge. If you provide userArn, you must also have DescribeUser permission on the ARN of that user.
+    ///   - relatedItemsConfiguration: The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to false, stay on the closed secondary case. If you omit this parameter, no related items are moved. File, SLA, and work plan related items are never moved. They stay on the secondary case.
+    ///   - secondaryCaseIds: The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startMergeCases(
+        caseId: String,
+        domainId: String,
+        fieldsConfiguration: [FieldsConfiguration]? = nil,
+        performedBy: UserUnion? = nil,
+        relatedItemsConfiguration: RelatedItemsConfiguration? = nil,
+        secondaryCaseIds: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartMergeCasesResponse {
+        let input = StartMergeCasesRequest(
+            caseId: caseId, 
+            domainId: domainId, 
+            fieldsConfiguration: fieldsConfiguration, 
+            performedBy: performedBy, 
+            relatedItemsConfiguration: relatedItemsConfiguration, 
+            secondaryCaseIds: secondaryCaseIds
+        )
+        return try await self.startMergeCases(input, logger: logger)
     }
 
     /// Adds tags to a resource.
@@ -1347,7 +1559,7 @@ public struct ConnectCases: AWSService {
     ///
     /// Parameters:
     ///   - arn: The Amazon Resource Name (ARN)
-    ///   - tags: A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+    ///   - tags: A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
     ///   - logger: Logger use during operation
     @inlinable
     public func tagResource(
@@ -1394,7 +1606,7 @@ public struct ConnectCases: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
-    ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the CreateCase input . If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
+    ///  If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide.  Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the CreateCase input. You can also update the title, status, and customer profile of the case through the top-level title, status, and customerId parameters. Don't set the same value both at the top level and in fields. If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases. If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
     @Sendable
     @inlinable
     public func updateCase(_ input: UpdateCaseRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseResponse {
@@ -1407,32 +1619,44 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    ///  If you provide a value for PerformedBy.UserArn you must also have connect:DescribeUser permission on the User ARN resource that you provide  Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the CreateCase input . If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
+    ///  If you provide a value for PerformedBy.UserArn, you must also have the connect:DescribeUser permission on the user ARN that you provide.  Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the CreateCase input. You can also update the title, status, and customer profile of the case through the top-level title, status, and customerId parameters. Don't set the same value both at the top level and in fields. If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases. If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
+    ///   - customerId: The ARN of the customer profile to associate with the case. You can set it here or as the customer_id field in fields, but not both.
     ///   - domainId: The unique identifier of the Cases domain.
-    ///   - fields: An array of objects with fieldId (matching ListFields/DescribeField) and value union data, structured identical to CreateCase.
+    ///   - fields: An array of objects with fieldId (matching ListFields/DescribeField) and value union data, structured identical to CreateCase. You can omit this list when you update only the top-level title, status, or customerId parameters.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - performedBy: 
+    ///   - status: The new status of the case. You can set the status here or as the status field in fields, but not both.
+    ///   - title: The new title of the case. You can set the title here or as the title field in fields, but not both.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateCase(
         caseId: String,
+        customerId: String? = nil,
         domainId: String,
-        fields: [FieldValue],
+        fields: [FieldValue]? = nil,
+        identifierType: IdentifierType? = nil,
         performedBy: UserUnion? = nil,
+        status: String? = nil,
+        title: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateCaseResponse {
         let input = UpdateCaseRequest(
             caseId: caseId, 
+            customerId: customerId, 
             domainId: domainId, 
             fields: fields, 
-            performedBy: performedBy
+            identifierType: identifierType, 
+            performedBy: performedBy, 
+            status: status, 
+            title: title
         )
         return try await self.updateCase(input, logger: logger)
     }
 
-    /// Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Updates a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     @Sendable
     @inlinable
     public func updateCaseRule(_ input: UpdateCaseRuleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCaseRuleResponse {
@@ -1445,12 +1669,13 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Updates a case rule. In the Amazon Connect admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
+    /// Updates a case rule. In the Connect Customer admin website, case rules are known as case field conditions. For more information about case field conditions, see Add case field conditions to a case template.
     ///
     /// Parameters:
     ///   - caseRuleId: Unique identifier of a case rule.
     ///   - description: Description of a case rule.
     ///   - domainId: Unique identifier of a Cases domain.
+    ///   - identifierType: Specifies how to read caseRuleId. To identify the case rule by its name, set this to NAME. The default is ID.
     ///   - name: Name of the case rule.
     ///   - rule: Represents what rule type should take place, under what conditions.
     ///   - logger: Logger use during operation
@@ -1459,6 +1684,7 @@ public struct ConnectCases: AWSService {
         caseRuleId: String,
         description: String? = nil,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         name: String? = nil,
         rule: CaseRuleDetails? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -1467,6 +1693,7 @@ public struct ConnectCases: AWSService {
             caseRuleId: caseRuleId, 
             description: description, 
             domainId: domainId, 
+            identifierType: identifierType, 
             name: name, 
             rule: rule
         )
@@ -1493,6 +1720,7 @@ public struct ConnectCases: AWSService {
     ///   - description: The description of a field.
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - fieldId: The unique identifier of a field.
+    ///   - identifierType: Specifies how to read fieldId. To identify the field by its name, set this to NAME. The default is ID.
     ///   - name: The name of the field.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1501,6 +1729,7 @@ public struct ConnectCases: AWSService {
         description: String? = nil,
         domainId: String,
         fieldId: String,
+        identifierType: IdentifierType? = nil,
         name: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateFieldResponse {
@@ -1509,6 +1738,7 @@ public struct ConnectCases: AWSService {
             description: description, 
             domainId: domainId, 
             fieldId: fieldId, 
+            identifierType: identifierType, 
             name: name
         )
         return try await self.updateField(input, logger: logger)
@@ -1532,6 +1762,7 @@ public struct ConnectCases: AWSService {
     /// Parameters:
     ///   - content: Information about which fields will be present in the layout, the order of the fields.
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
     ///   - layoutId: The unique identifier of the layout.
     ///   - name: The name of the layout. It must be unique per domain.
     ///   - logger: Logger use during operation
@@ -1539,6 +1770,7 @@ public struct ConnectCases: AWSService {
     public func updateLayout(
         content: LayoutContent? = nil,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         layoutId: String,
         name: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -1546,13 +1778,14 @@ public struct ConnectCases: AWSService {
         let input = UpdateLayoutRequest(
             content: content, 
             domainId: domainId, 
+            identifierType: identifierType, 
             layoutId: layoutId, 
             name: name
         )
         return try await self.updateLayout(input, logger: logger)
     }
 
-    /// Updates the content of a related item associated with a case. The following related item types are supported:    Comment - Update the text content of an existing comment    Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.    Important things to know    When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.    System case fields cannot be used in a custom related item.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Updates the content of a related item associated with a case. The following related item types are supported:    Comment - Update the text content of an existing comment    Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.    Sla - Update the target duration (targetSlaMinutes) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.    Important things to know    When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.    System case fields cannot be used in a custom related item.   If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.    Endpoints: See Connect Customer endpoints and quotas.
     @Sendable
     @inlinable
     public func updateRelatedItem(_ input: UpdateRelatedItemRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateRelatedItemResponse {
@@ -1565,12 +1798,13 @@ public struct ConnectCases: AWSService {
             logger: logger
         )
     }
-    /// Updates the content of a related item associated with a case. The following related item types are supported:    Comment - Update the text content of an existing comment    Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Amazon Connect Cases quotas.    Important things to know    When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.   If you provide a value for performedBy.userArn you must also have DescribeUser permission on the ARN of the user that you provide.    System case fields cannot be used in a custom related item.    Endpoints: See Amazon Connect endpoints and quotas.
+    /// Updates the content of a related item associated with a case. The following related item types are supported:    Comment - Update the text content of an existing comment    Custom - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a quota for the number of fields allowed in a Custom type related item. See Connect Customer Cases quotas.    Sla - Update the target duration (targetSlaMinutes) of an SLA. The new deadline counts from the SLA's creation time, not from when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or NotMet.    Important things to know    When updating a Custom related item, all existing and new fields, and their associated values should be included in the request. Fields not included as part of this request will be removed.   If you provide a value for performedBy.userArn, you must also have DescribeUser permission on the ARN of the user that you provide.    System case fields cannot be used in a custom related item.   If the case is the secondary case of a merge that is running, the request fails with a ConflictException. For more information, see StartMergeCases.    Endpoints: See Connect Customer endpoints and quotas.
     ///
     /// Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - content: The content of a related item to be updated.
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - performedBy: Represents the user who performed the update of the related item.
     ///   - relatedItemId: Unique identifier of a related item.
     ///   - logger: Logger use during operation
@@ -1579,6 +1813,7 @@ public struct ConnectCases: AWSService {
         caseId: String,
         content: RelatedItemUpdateContent,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         performedBy: UserUnion? = nil,
         relatedItemId: String,
         logger: Logger = AWSClient.loggingDisabled        
@@ -1587,6 +1822,7 @@ public struct ConnectCases: AWSService {
             caseId: caseId, 
             content: content, 
             domainId: domainId, 
+            identifierType: identifierType, 
             performedBy: performedBy, 
             relatedItemId: relatedItemId
         )
@@ -1611,9 +1847,10 @@ public struct ConnectCases: AWSService {
     /// Parameters:
     ///   - description: A brief description of the template.
     ///   - domainId: The unique identifier of the Cases domain.
+    ///   - identifierType: Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
     ///   - layoutConfiguration: Configuration of layouts associated to the template.
     ///   - name: The name of the template. It must be unique per domain.
-    ///   - requiredFields: A list of fields that must contain a value for a case to be successfully created with this template.
+    ///   - requiredFields: A list of fields that must contain a value for a case to be successfully created with this template. To require a Customer Profile when creating cases, include customer_id in this list. If customer_id is omitted, the Customer Profile field is optional and can be added, changed, or removed after case creation.
     ///   - rules: A list of case rules (also known as case field conditions) on a template.
     ///   - status: The status of the template.
     ///   - tagPropagationConfigurations: Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.
@@ -1623,6 +1860,7 @@ public struct ConnectCases: AWSService {
     public func updateTemplate(
         description: String? = nil,
         domainId: String,
+        identifierType: IdentifierType? = nil,
         layoutConfiguration: LayoutConfiguration? = nil,
         name: String? = nil,
         requiredFields: [RequiredField]? = nil,
@@ -1635,6 +1873,7 @@ public struct ConnectCases: AWSService {
         let input = UpdateTemplateRequest(
             description: description, 
             domainId: domainId, 
+            identifierType: identifierType, 
             layoutConfiguration: layoutConfiguration, 
             name: name, 
             requiredFields: requiredFields, 
@@ -1650,7 +1889,7 @@ public struct ConnectCases: AWSService {
 extension ConnectCases {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ConnectCases, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1683,19 +1922,22 @@ extension ConnectCases {
     /// - Parameters:
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: The unique identifier of the Cases domain.
-    ///   - fields: A list of unique field identifiers.
+    ///   - fields: A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - logger: Logger used for logging
     @inlinable
     public func getCasePaginator(
         caseId: String,
         domainId: String,
-        fields: [FieldIdentifier],
+        fields: [FieldIdentifier]? = nil,
+        identifierType: IdentifierType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<GetCaseRequest, GetCaseResponse> {
         let input = GetCaseRequest(
             caseId: caseId, 
             domainId: domainId, 
-            fields: fields
+            fields: fields, 
+            identifierType: identifierType
         )
         return self.getCasePaginator(input, logger: logger)
     }
@@ -1798,7 +2040,7 @@ extension ConnectCases {
     /// Return PaginatorSequence for operation ``listCasesForContact(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - contactArn: A unique identifier of a contact in Amazon Connect.
+    ///   - contactArn: A unique identifier of a contact in Connect Customer.
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - maxResults: The maximum number of results to return per page.
     ///   - logger: Logger used for logging
@@ -2124,6 +2366,7 @@ extension ConnectCases {
     ///   - caseId: A unique identifier of the case.
     ///   - domainId: The unique identifier of the Cases domain.
     ///   - filters: The list of types of related items and their parameters to use for filtering.
+    ///   - identifierType: Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
     ///   - maxResults: The maximum number of results to return per page.
     ///   - logger: Logger used for logging
     @inlinable
@@ -2131,6 +2374,7 @@ extension ConnectCases {
         caseId: String,
         domainId: String,
         filters: [RelatedItemTypeFilter]? = nil,
+        identifierType: IdentifierType? = nil,
         maxResults: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<SearchRelatedItemsRequest, SearchRelatedItemsResponse> {
@@ -2138,6 +2382,7 @@ extension ConnectCases {
             caseId: caseId, 
             domainId: domainId, 
             filters: filters, 
+            identifierType: identifierType, 
             maxResults: maxResults
         )
         return self.searchRelatedItemsPaginator(input, logger: logger)
@@ -2163,6 +2408,7 @@ extension ConnectCases.GetCaseRequest: AWSPaginateToken {
             caseId: self.caseId,
             domainId: self.domainId,
             fields: self.fields,
+            identifierType: self.identifierType,
             nextToken: token
         )
     }
@@ -2283,6 +2529,7 @@ extension ConnectCases.SearchRelatedItemsRequest: AWSPaginateToken {
             caseId: self.caseId,
             domainId: self.domainId,
             filters: self.filters,
+            identifierType: self.identifierType,
             maxResults: self.maxResults,
             nextToken: token
         )

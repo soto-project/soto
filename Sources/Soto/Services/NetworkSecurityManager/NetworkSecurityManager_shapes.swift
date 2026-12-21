@@ -31,6 +31,19 @@ extension NetworkSecurityManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum CoverageStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case inEffect = "IN_EFFECT"
+        case superseded = "SUPERSEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DefaultSubnetConnectivity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bidirectional = "bidirectional"
+        case flexible = "flexible"
+        case outboundOnly = "outbound-only"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EntityStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case disabled = "DISABLED"
@@ -60,6 +73,7 @@ extension NetworkSecurityManager {
     }
 
     public enum PolicyFirewallType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case igwFirewall = "IGW_FIREWALL"
         case shieldAdvanced = "SHIELD_ADVANCED"
         case waf = "WAF"
         public var description: String { return self.rawValue }
@@ -73,11 +87,13 @@ extension NetworkSecurityManager {
         case eip = "AWS::EC2::EIP"
         case shieldProtection = "AWS::Shield::Protection"
         case shieldregionalProtection = "AWS::ShieldRegional::Protection"
+        case vpc = "AWS::EC2::VPC"
         case wafV2Webacl = "AWS::WAFv2::WebACL"
         public var description: String { return self.rawValue }
     }
 
     public enum RuleFirewallType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case igwFirewall = "IGW_FIREWALL"
         case waf = "WAF"
         public var description: String { return self.rawValue }
     }
@@ -100,6 +116,8 @@ extension NetworkSecurityManager {
         case cfd = "AWS::CloudFront::Distribution"
         case clb = "AWS::ElasticLoadBalancing::LoadBalancer"
         case eip = "AWS::EC2::EIP"
+        case subnet = "AWS::EC2::Subnet"
+        case vpc = "AWS::EC2::VPC"
         public var description: String { return self.rawValue }
     }
 
@@ -112,6 +130,19 @@ extension NetworkSecurityManager {
         public var description: String { return self.rawValue }
     }
 
+    public enum SpecializedScopeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case igwFirewallSubnetConnectivityOverride = "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SubnetConnectivity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bidirectional = "bidirectional"
+        case exclude = "exclude"
+        case flexible = "flexible"
+        case outboundOnly = "outbound-only"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SynchronizationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case inSync = "IN_SYNC"
         case notApplicable = "NOT_APPLICABLE"
@@ -120,7 +151,14 @@ extension NetworkSecurityManager {
     }
 
     public enum TemplateFirewallType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case igwFirewall = "IGW_FIREWALL"
         case waf = "WAF"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TemplateOwner: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aws = "AWS"
+        case customer = "CUSTOMER"
         public var description: String { return self.rawValue }
     }
 
@@ -317,6 +355,8 @@ extension NetworkSecurityManager {
     public enum FirewallSyncReason: AWSDecodableShape, Sendable {
         /// Details about a firewall whose configuration does not match the intended configuration.
         case invalidFirewall(InvalidFirewallReasons)
+        /// A map of related resources whose configuration does not match the intended configuration, grouped by resource type. Each entry lists the resources of that type that are out of sync. For example, subnets whose connectivity type differs from the connectivity type that the policy specifies.
+        case invalidResource([ScopeResourceType: [InvalidResourceIssue]])
         /// Indicates that an expected firewall is missing. The value describes the missing firewall.
         case missingFirewall(String)
 
@@ -333,6 +373,9 @@ extension NetworkSecurityManager {
             case .invalidFirewall:
                 let value = try container.decode(InvalidFirewallReasons.self, forKey: .invalidFirewall)
                 self = .invalidFirewall(value)
+            case .invalidResource:
+                let value = try container.decode([ScopeResourceType: [InvalidResourceIssue]].self, forKey: .invalidResource)
+                self = .invalidResource(value)
             case .missingFirewall:
                 let value = try container.decode(String.self, forKey: .missingFirewall)
                 self = .missingFirewall(value)
@@ -341,6 +384,7 @@ extension NetworkSecurityManager {
 
         private enum CodingKeys: String, CodingKey {
             case invalidFirewall = "invalidFirewall"
+            case invalidResource = "invalidResource"
             case missingFirewall = "missingFirewall"
         }
     }
@@ -1179,6 +1223,7 @@ extension NetworkSecurityManager {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.policyConfiguration.validate(name: "\(name).policyConfiguration")
             try self.validate(self.policyDescription, name: "policyDescription", parent: name, max: 256)
             try self.validate(self.policyDescription, name: "policyDescription", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+\\-@]*$")
             try self.validate(self.policyName, name: "policyName", parent: name, max: 128)
@@ -1626,16 +1671,19 @@ extension NetworkSecurityManager {
         public let scopeDescription: String?
         /// The name of the scope.
         public let scopeName: String
+        /// The specialized type of the scope. Omit this value to create a standard scope that you can associate with a deployment. Set it to create a scope that is built for one specific purpose: a specialized scope can be used only for the purpose that its type defines, is validated against that use, and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The tags to add to the resource when it is created.
         public let tags: [String: String]?
 
         @inlinable
-        public init(clientToken: String? = CreateScopeInput.idempotencyToken(), isPublished: Bool? = nil, scopeConfiguration: ScopeConfiguration, scopeDescription: String? = nil, scopeName: String, tags: [String: String]? = nil) {
+        public init(clientToken: String? = CreateScopeInput.idempotencyToken(), isPublished: Bool? = nil, scopeConfiguration: ScopeConfiguration, scopeDescription: String? = nil, scopeName: String, specializedScopeType: SpecializedScopeType? = nil, tags: [String: String]? = nil) {
             self.clientToken = clientToken
             self.isPublished = isPublished
             self.scopeConfiguration = scopeConfiguration
             self.scopeDescription = scopeDescription
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.tags = tags
         }
 
@@ -1664,6 +1712,7 @@ extension NetworkSecurityManager {
             case scopeConfiguration = "scopeConfiguration"
             case scopeDescription = "scopeDescription"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case tags = "tags"
         }
     }
@@ -1683,6 +1732,8 @@ extension NetworkSecurityManager {
         public let scopeId: String
         /// The name of the scope.
         public let scopeName: String
+        /// The specialized type of the scope, if the scope is built for one specific purpose. A scope with no specializedScopeType is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The current status of the resource: DRAFT (unpublished, editable) or ACTIVE (published, in use).
         public let status: EntityStatus
         /// The time when the resource was last updated.
@@ -1694,7 +1745,7 @@ extension NetworkSecurityManager {
         public let version: String
 
         @inlinable
-        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
+        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, specializedScopeType: SpecializedScopeType? = nil, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
             self.hasPublishedVersion = hasPublishedVersion
             self.isSnapshot = isSnapshot
             self.scopeArn = scopeArn
@@ -1702,6 +1753,7 @@ extension NetworkSecurityManager {
             self.scopeDescription = scopeDescription
             self.scopeId = scopeId
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.status = status
             self.updatedAt = updatedAt
             self.updateToken = updateToken
@@ -1716,6 +1768,7 @@ extension NetworkSecurityManager {
             case scopeDescription = "scopeDescription"
             case scopeId = "scopeId"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case status = "status"
             case updatedAt = "updatedAt"
             case updateToken = "updateToken"
@@ -1782,6 +1835,8 @@ extension NetworkSecurityManager {
         public let scopeId: String
         /// The name of the scope.
         public let scopeName: String
+        /// The specialized type of the scope, if the scope is built for one specific purpose. A scope with no specializedScopeType is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The current status of the resource: DRAFT (unpublished, editable) or ACTIVE (published, in use).
         public let status: EntityStatus
         /// The time when the snapshot was created.
@@ -1793,7 +1848,7 @@ extension NetworkSecurityManager {
         public let version: String
 
         @inlinable
-        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
+        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, specializedScopeType: SpecializedScopeType? = nil, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
             self.hasPublishedVersion = hasPublishedVersion
             self.isSnapshot = isSnapshot
             self.scopeArn = scopeArn
@@ -1801,6 +1856,7 @@ extension NetworkSecurityManager {
             self.scopeDescription = scopeDescription
             self.scopeId = scopeId
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.status = status
             self.updatedAt = updatedAt
             self.updateToken = updateToken
@@ -1815,6 +1871,7 @@ extension NetworkSecurityManager {
             case scopeDescription = "scopeDescription"
             case scopeId = "scopeId"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case status = "status"
             case updatedAt = "updatedAt"
             case updateToken = "updateToken"
@@ -2686,6 +2743,8 @@ extension NetworkSecurityManager {
         public let scopeId: String
         /// The name of the scope.
         public let scopeName: String
+        /// The specialized type of the scope, if the scope is built for one specific purpose. A scope with no specializedScopeType is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The current status of the resource: DRAFT (unpublished, editable), ACTIVE (published, in use), or DISABLED (deactivated; changes cannot be published until the resource is re-enabled).
         public let status: EntityStatus
         /// The time when the resource was last updated.
@@ -2697,7 +2756,7 @@ extension NetworkSecurityManager {
         public let version: String
 
         @inlinable
-        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
+        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, specializedScopeType: SpecializedScopeType? = nil, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
             self.hasPublishedVersion = hasPublishedVersion
             self.isSnapshot = isSnapshot
             self.scopeArn = scopeArn
@@ -2705,6 +2764,7 @@ extension NetworkSecurityManager {
             self.scopeDescription = scopeDescription
             self.scopeId = scopeId
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.status = status
             self.updatedAt = updatedAt
             self.updateToken = updateToken
@@ -2719,6 +2779,7 @@ extension NetworkSecurityManager {
             case scopeDescription = "scopeDescription"
             case scopeId = "scopeId"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case status = "status"
             case updatedAt = "updatedAt"
             case updateToken = "updateToken"
@@ -2808,6 +2869,31 @@ extension NetworkSecurityManager {
         }
     }
 
+    public struct IgwFirewallConfig: AWSEncodableShape & AWSDecodableShape {
+        /// The default internet connectivity treatment that AWS Network Security Manager applies to subnets in scope, unless a subnet connectivity override applies. Required for Network Firewall automated internet firewall policies. Valid values:    flexible – Sets the connectivity for each network interface in the subnet based on whether it is associated with a public IP address. A network interface with a public IP address gets bidirectional internet connectivity. A network interface without a public IP address gets outbound-only connectivity. All traffic is inspected against your firewall rules.    bidirectional – Provides bidirectional internet connectivity to every network interface that has a public IP association. Any network interface without a public IP cannot communicate with the internet unless a NAT device is explicitly inserted in the path. All inbound and outbound traffic is inspected against your firewall rules.    outbound-only – Provides egress-only connectivity for all network interfaces in the subnet. All outbound traffic and inbound responses are inspected against your firewall rules. Unsolicited inbound connections are dropped. For IPv4 traffic, the Network Firewall automated internet firewall performs NAT.
+        public let defaultSubnetConnectivity: DefaultSubnetConnectivity?
+        /// An ordered list of overrides that apply a different connectivity treatment to the subnets that a scope selects. When a subnet matches more than one override, the first matching override in the list applies. You can specify at most one override for each connectivity type.
+        public let subnetConnectivityOverrides: [SubnetConnectivityOverride]?
+
+        @inlinable
+        public init(defaultSubnetConnectivity: DefaultSubnetConnectivity? = nil, subnetConnectivityOverrides: [SubnetConnectivityOverride]? = nil) {
+            self.defaultSubnetConnectivity = defaultSubnetConnectivity
+            self.subnetConnectivityOverrides = subnetConnectivityOverrides
+        }
+
+        public func validate(name: String) throws {
+            try self.subnetConnectivityOverrides?.forEach {
+                try $0.validate(name: "\(name).subnetConnectivityOverrides[]")
+            }
+            try self.validate(self.subnetConnectivityOverrides, name: "subnetConnectivityOverrides", parent: name, max: 4)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultSubnetConnectivity = "defaultSubnetConnectivity"
+            case subnetConnectivityOverrides = "subnetConnectivityOverrides"
+        }
+    }
+
     public struct InvalidFirewallReasons: AWSDecodableShape {
         /// Appendable configuration values that are present but in the wrong order.
         public let incorrectAppendableConfigurationOrder: [ConfigurationIssue]?
@@ -2839,6 +2925,28 @@ extension NetworkSecurityManager {
             case missingMergeableConfigurationValues = "missingMergeableConfigurationValues"
             case unexpectedAppendableConfigurationValues = "unexpectedAppendableConfigurationValues"
             case unexpectedMergeableConfigurationValues = "unexpectedMergeableConfigurationValues"
+        }
+    }
+
+    public struct InvalidResourceIssue: AWSDecodableShape {
+        /// The current attribute value on the resource.
+        public let actualValue: String?
+        /// The attribute value that the policy configuration requires, such as the connectivity type for a subnet.
+        public let expectedValue: String?
+        /// The identifier of the resource, such as a subnet ARN.
+        public let resourceId: String?
+
+        @inlinable
+        public init(actualValue: String? = nil, expectedValue: String? = nil, resourceId: String? = nil) {
+            self.actualValue = actualValue
+            self.expectedValue = expectedValue
+            self.resourceId = resourceId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case actualValue = "actualValue"
+            case expectedValue = "expectedValue"
+            case resourceId = "resourceId"
         }
     }
 
@@ -3048,6 +3156,68 @@ extension NetworkSecurityManager {
         }
     }
 
+    public struct ListEntityCoveragesInput: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the Network Security Manager entity to list covered resources for. The ARN must not include a :DRAFT qualifier.
+        public let entityArn: String
+        /// The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+        public let maxResults: Int?
+        /// The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+        public let nextToken: String?
+        /// Filters the results to the protected resources owned by the specified AWS account.
+        public let resourceOwnerAccountId: String?
+
+        @inlinable
+        public init(entityArn: String, maxResults: Int? = nil, nextToken: String? = nil, resourceOwnerAccountId: String? = nil) {
+            self.entityArn = entityArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.resourceOwnerAccountId = resourceOwnerAccountId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.entityArn, key: "entityArn")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.resourceOwnerAccountId, key: "resourceOwnerAccountId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.entityArn, name: "entityArn", parent: name, max: 1010)
+            try self.validate(self.entityArn, name: "entityArn", parent: name, min: 20)
+            try self.validate(self.entityArn, name: "entityArn", parent: name, pattern: "^arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:(.+)$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[0-9A-Za-z:/+=_-]+$")
+            try self.validate(self.resourceOwnerAccountId, name: "resourceOwnerAccountId", parent: name, max: 12)
+            try self.validate(self.resourceOwnerAccountId, name: "resourceOwnerAccountId", parent: name, min: 12)
+            try self.validate(self.resourceOwnerAccountId, name: "resourceOwnerAccountId", parent: name, pattern: "^(?:[0-9]{12})$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListEntityCoveragesOutput: AWSDecodableShape {
+        /// The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+        public let nextToken: String?
+        /// The list of resource coverages for the Network Security Manager entity.
+        public let resourceCoverages: [ResourceCoverageSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, resourceCoverages: [ResourceCoverageSummary]) {
+            self.nextToken = nextToken
+            self.resourceCoverages = resourceCoverages
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case resourceCoverages = "resourceCoverages"
+        }
+    }
+
     public struct ListPoliciesInput: AWSEncodableShape {
         /// The maximum number of results to return in a single call. Valid range: 1-100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
         public let maxResults: Int?
@@ -3151,6 +3321,65 @@ extension NetworkSecurityManager {
         private enum CodingKeys: String, CodingKey {
             case nextToken = "nextToken"
             case snapshots = "snapshots"
+        }
+    }
+
+    public struct ListProtectedResourceCoveragesInput: AWSEncodableShape {
+        /// Filters the results by the type of the entity that covers the resource. The only supported value is Policy.
+        public let entityType: ServiceResourceType?
+        /// The maximum number of results to return in a single call. Valid range: 1–100. The default value is 100. To retrieve the remaining results, use the returned nextToken value in a subsequent call.
+        public let maxResults: Int?
+        /// The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+        public let nextToken: String?
+        /// The Amazon Resource Name (ARN) of the protected resource to list coverage for. You must own the resource.
+        public let resourceArn: String
+
+        @inlinable
+        public init(entityType: ServiceResourceType? = nil, maxResults: Int? = nil, nextToken: String? = nil, resourceArn: String) {
+            self.entityType = entityType
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.resourceArn = resourceArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.entityType, key: "entityType")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.resourceArn, key: "resourceArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[0-9A-Za-z:/+=_-]+$")
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, max: 1010)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, min: 20)
+            try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:(.+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListProtectedResourceCoveragesOutput: AWSDecodableShape {
+        /// The token for the next page of results. To retrieve the next page, call the operation again and provide this value. When there are no more results, this value is null.
+        public let nextToken: String?
+        /// The list of resource coverages for the protected resource.
+        public let resourceCoverages: [ResourceCoverageSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, resourceCoverages: [ResourceCoverageSummary]) {
+            self.nextToken = nextToken
+            self.resourceCoverages = resourceCoverages
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case resourceCoverages = "resourceCoverages"
         }
     }
 
@@ -3577,12 +3806,15 @@ extension NetworkSecurityManager {
         public let nextToken: String?
         /// Filters the results by status, either ACTIVE or DRAFT.
         public let status: EntityStatusFilter?
+        /// Specifies which templates to list. The default is CUSTOMER. Valid values:    CUSTOMER – Lists the templates in your account.    AWS – Lists the AWS managed templates.
+        public let templateOwner: TemplateOwner?
 
         @inlinable
-        public init(maxResults: Int? = nil, nextToken: String? = nil, status: EntityStatusFilter? = nil) {
+        public init(maxResults: Int? = nil, nextToken: String? = nil, status: EntityStatusFilter? = nil, templateOwner: TemplateOwner? = nil) {
             self.maxResults = maxResults
             self.nextToken = nextToken
             self.status = status
+            self.templateOwner = templateOwner
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -3591,6 +3823,7 @@ extension NetworkSecurityManager {
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
             request.encodeQuery(self.status, key: "status")
+            request.encodeQuery(self.templateOwner, key: "templateOwner")
         }
 
         public func validate(name: String) throws {
@@ -3655,21 +3888,29 @@ extension NetworkSecurityManager {
     }
 
     public struct PolicyConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Policy settings for Network Firewall automated internet firewall policies. Specify these settings only for this policy type.
+        public let igwFirewallConfig: IgwFirewallConfig?
         /// Specifies whether AWS Network Security Manager automatically remediates noncompliant resources. Default: false.
         public let remediationEnabled: Bool
-        /// Specifies whether AWS Network Security Manager automatically removes the resources it created when they are no longer needed. Default: false.
+        /// Specifies whether AWS Network Security Manager automatically removes the resources it created when they are no longer needed. This member is required, and the only supported value is true.
         public let resourcesCleanUp: Bool
         /// AWS WAF-specific policy settings. This is populated only for AWS WAF policies.
         public let wafConfig: WafConfig?
 
         @inlinable
-        public init(remediationEnabled: Bool, resourcesCleanUp: Bool, wafConfig: WafConfig? = nil) {
+        public init(igwFirewallConfig: IgwFirewallConfig? = nil, remediationEnabled: Bool, resourcesCleanUp: Bool, wafConfig: WafConfig? = nil) {
+            self.igwFirewallConfig = igwFirewallConfig
             self.remediationEnabled = remediationEnabled
             self.resourcesCleanUp = resourcesCleanUp
             self.wafConfig = wafConfig
         }
 
+        public func validate(name: String) throws {
+            try self.igwFirewallConfig?.validate(name: "\(name).igwFirewallConfig")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case igwFirewallConfig = "igwFirewallConfig"
             case remediationEnabled = "remediationEnabled"
             case resourcesCleanUp = "resourcesCleanUp"
             case wafConfig = "wafConfig"
@@ -3824,6 +4065,53 @@ extension NetworkSecurityManager {
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case resourceType = "resourceType"
+        }
+    }
+
+    public struct ResourceCoverageSummary: AWSDecodableShape {
+        /// Specifies whether the entity contributes to the effective configuration of the resource for its firewall type. For firewall types that combine policies, such as AWS WAF and AWS Shield Advanced, every policy that covers the resource is IN_EFFECT. For firewall types that apply a single policy, only the highest-priority policy is IN_EFFECT and the others are SUPERSEDED.
+        public let coverageStatus: CoverageStatus?
+        /// The Amazon Resource Names (ARNs) of the deployments through which the entity covers the resource.
+        public let deploymentArns: [String]?
+        /// The Amazon Resource Name (ARN) of the entity that covers the resource.
+        public let entityArn: String?
+        /// The type of the entity that covers the resource, such as Policy.
+        public let entityType: ServiceResourceType?
+        /// The firewall type of the policy that covers the resource. This is present when entityType is Policy.
+        public let firewallType: PolicyFirewallType?
+        /// The Amazon Resource Name (ARN) of the protected resource.
+        public let resourceArn: String?
+        /// The AWS account ID that owns the protected resource. This can differ from the account that owns the entity.
+        public let resourceOwnerAccountId: String?
+        /// The type of the protected resource, in AWS CloudFormation format.
+        public let resourceType: ScopeResourceType?
+        /// The time when AWS Network Security Manager last evaluated the coverage.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(coverageStatus: CoverageStatus? = nil, deploymentArns: [String]? = nil, entityArn: String? = nil, entityType: ServiceResourceType? = nil, firewallType: PolicyFirewallType? = nil, resourceArn: String? = nil, resourceOwnerAccountId: String? = nil, resourceType: ScopeResourceType? = nil, updatedAt: Date? = nil) {
+            self.coverageStatus = coverageStatus
+            self.deploymentArns = deploymentArns
+            self.entityArn = entityArn
+            self.entityType = entityType
+            self.firewallType = firewallType
+            self.resourceArn = resourceArn
+            self.resourceOwnerAccountId = resourceOwnerAccountId
+            self.resourceType = resourceType
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case coverageStatus = "coverageStatus"
+            case deploymentArns = "deploymentArns"
+            case entityArn = "entityArn"
+            case entityType = "entityType"
+            case firewallType = "firewallType"
+            case resourceArn = "resourceArn"
+            case resourceOwnerAccountId = "resourceOwnerAccountId"
+            case resourceType = "resourceType"
+            case updatedAt = "updatedAt"
         }
     }
 
@@ -4071,6 +4359,8 @@ extension NetworkSecurityManager {
         public let scopeId: String
         /// The name of the scope.
         public let scopeName: String?
+        /// The specialized type of the scope, if the scope is built for one specific purpose. A scope with no specializedScopeType is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The current status of the resource: DRAFT (unpublished, editable), ACTIVE (published, in use), or DISABLED (deactivated; changes cannot be published until the resource is re-enabled).
         public let status: EntityStatus?
         /// The time when the resource was last updated. For a snapshot, this is the time when the snapshot was created.
@@ -4080,11 +4370,12 @@ extension NetworkSecurityManager {
         public let version: String?
 
         @inlinable
-        public init(hasPublishedVersion: Bool? = nil, scopeArn: String, scopeId: String, scopeName: String? = nil, status: EntityStatus? = nil, updatedAt: Date? = nil, version: String? = nil) {
+        public init(hasPublishedVersion: Bool? = nil, scopeArn: String, scopeId: String, scopeName: String? = nil, specializedScopeType: SpecializedScopeType? = nil, status: EntityStatus? = nil, updatedAt: Date? = nil, version: String? = nil) {
             self.hasPublishedVersion = hasPublishedVersion
             self.scopeArn = scopeArn
             self.scopeId = scopeId
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.status = status
             self.updatedAt = updatedAt
             self.version = version
@@ -4095,6 +4386,7 @@ extension NetworkSecurityManager {
             case scopeArn = "scopeArn"
             case scopeId = "scopeId"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case status = "status"
             case updatedAt = "updatedAt"
             case version = "version"
@@ -4144,6 +4436,33 @@ extension NetworkSecurityManager {
         private enum CodingKeys: String, CodingKey {
             case message = "message"
             case retryAfterSeconds = "retryAfterSeconds"
+        }
+    }
+
+    public struct SubnetConnectivityOverride: AWSEncodableShape & AWSDecodableShape {
+        /// The connectivity treatment to apply to the selected subnets. You select both the override value as well as the subnets they apply to. The Network Firewall automated internet firewall applies the override value to the specified subnets, and applies the default connectivity to the rest of the subnets. Valid values:    flexible – Sets the connectivity for each network interface in the subnet based on whether it is associated with a public IP address. A network interface with a public IP address gets bidirectional internet connectivity. A network interface without a public IP address gets outbound-only connectivity. All traffic is inspected against your firewall rules.    bidirectional – Provides bidirectional internet connectivity to every network interface that has a public IP association. Any network interface without a public IP cannot communicate with the internet unless a NAT device is explicitly inserted in the path. All inbound and outbound traffic is inspected against your firewall rules.    outbound-only – Provides egress-only connectivity for all network interfaces in the subnet. All outbound traffic and inbound responses are inspected against your firewall rules. Unsolicited inbound connections are dropped. For IPv4 traffic, the Network Firewall automated internet firewall performs NAT.    exclude – The Network Firewall automated internet firewall doesn't inspect traffic for the selected subnets. The subnets bypass the firewall entirely, and their traffic passes directly through the internet gateway. You can specify this value only in an override, not as the defaultSubnetConnectivity.
+        public let connectivityType: SubnetConnectivity
+        /// A list that contains the Amazon Resource Name (ARN) of the scope that selects the subnets to override. The list must contain exactly one scope ARN. The deployment determines which accounts are in scope, and the referenced scope selects subnets within those accounts.
+        public let scopes: [String]
+
+        @inlinable
+        public init(connectivityType: SubnetConnectivity, scopes: [String]) {
+            self.connectivityType = connectivityType
+            self.scopes = scopes
+        }
+
+        public func validate(name: String) throws {
+            try self.scopes.forEach {
+                try validate($0, name: "scopes[]", parent: name, max: 1010)
+                try validate($0, name: "scopes[]", parent: name, min: 20)
+                try validate($0, name: "scopes[]", parent: name, pattern: "^arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:(.+)$")
+            }
+            try self.validate(self.scopes, name: "scopes", parent: name, max: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case connectivityType = "connectivityType"
+            case scopes = "scopes"
         }
     }
 
@@ -4201,6 +4520,8 @@ extension NetworkSecurityManager {
         public let templateId: String
         /// The name of the template.
         public let templateName: String
+        /// The owner of the template. Valid values:    CUSTOMER – The template is in your account.    AWS – The template is an AWS managed template.
+        public let templateOwner: TemplateOwner?
         /// The time when the resource was last updated. For a snapshot, this is the time when the snapshot was created.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var updatedAt: Date?
@@ -4208,13 +4529,14 @@ extension NetworkSecurityManager {
         public let version: String?
 
         @inlinable
-        public init(firewallType: TemplateFirewallType? = nil, hasPublishedVersion: Bool? = nil, status: EntityStatus? = nil, templateArn: String, templateId: String, templateName: String, updatedAt: Date? = nil, version: String? = nil) {
+        public init(firewallType: TemplateFirewallType? = nil, hasPublishedVersion: Bool? = nil, status: EntityStatus? = nil, templateArn: String, templateId: String, templateName: String, templateOwner: TemplateOwner? = nil, updatedAt: Date? = nil, version: String? = nil) {
             self.firewallType = firewallType
             self.hasPublishedVersion = hasPublishedVersion
             self.status = status
             self.templateArn = templateArn
             self.templateId = templateId
             self.templateName = templateName
+            self.templateOwner = templateOwner
             self.updatedAt = updatedAt
             self.version = version
         }
@@ -4226,6 +4548,7 @@ extension NetworkSecurityManager {
             case templateArn = "templateArn"
             case templateId = "templateId"
             case templateName = "templateName"
+            case templateOwner = "templateOwner"
             case updatedAt = "updatedAt"
             case version = "version"
         }
@@ -4485,6 +4808,7 @@ extension NetworkSecurityManager {
             try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
             try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
             try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[\\x21-\\x7E]+$")
+            try self.policyConfiguration?.validate(name: "\(name).policyConfiguration")
             try self.validate(self.policyDescription, name: "policyDescription", parent: name, max: 256)
             try self.validate(self.policyDescription, name: "policyDescription", parent: name, pattern: "^[a-zA-Z0-9 _.:/=+\\-@]*$")
             try self.validate(self.policyIdentifier, name: "policyIdentifier", parent: name, max: 1010)
@@ -4771,6 +5095,8 @@ extension NetworkSecurityManager {
         public let scopeId: String
         /// The name of the scope.
         public let scopeName: String
+        /// The specialized type of the scope, if the scope is built for one specific purpose. A scope with no specializedScopeType is a standard scope that you can associate with a deployment. A specialized scope can be used only for the purpose that its type defines and can't be associated with a deployment. This value is set when the scope is created and can't be changed.
+        public let specializedScopeType: SpecializedScopeType?
         /// The current status of the resource: DRAFT (unpublished, editable) or ACTIVE (published, in use).
         public let status: EntityStatus
         /// The time when the resource was last updated.
@@ -4782,7 +5108,7 @@ extension NetworkSecurityManager {
         public let version: String
 
         @inlinable
-        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
+        public init(hasPublishedVersion: Bool? = nil, isSnapshot: Bool? = nil, scopeArn: String, scopeConfiguration: ScopeConfiguration? = nil, scopeDescription: String? = nil, scopeId: String, scopeName: String, specializedScopeType: SpecializedScopeType? = nil, status: EntityStatus, updatedAt: Date? = nil, updateToken: String? = nil, version: String) {
             self.hasPublishedVersion = hasPublishedVersion
             self.isSnapshot = isSnapshot
             self.scopeArn = scopeArn
@@ -4790,6 +5116,7 @@ extension NetworkSecurityManager {
             self.scopeDescription = scopeDescription
             self.scopeId = scopeId
             self.scopeName = scopeName
+            self.specializedScopeType = specializedScopeType
             self.status = status
             self.updatedAt = updatedAt
             self.updateToken = updateToken
@@ -4804,6 +5131,7 @@ extension NetworkSecurityManager {
             case scopeDescription = "scopeDescription"
             case scopeId = "scopeId"
             case scopeName = "scopeName"
+            case specializedScopeType = "specializedScopeType"
             case status = "status"
             case updatedAt = "updatedAt"
             case updateToken = "updateToken"

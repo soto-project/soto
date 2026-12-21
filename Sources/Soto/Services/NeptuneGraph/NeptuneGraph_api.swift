@@ -170,7 +170,7 @@ public struct NeptuneGraph: AWSService {
         return try await self.cancelQuery(input, logger: logger)
     }
 
-    /// Creates a new Neptune Analytics graph.
+    /// Creates a new Neptune Analytics graph. Neptune Analytics supports two types of graphs, selected using computeConfiguration:    Provisioned graphs use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.    Graph sessions use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.
     @Sendable
     @inlinable
     public func createGraph(_ input: CreateGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphOutput {
@@ -183,13 +183,13 @@ public struct NeptuneGraph: AWSService {
             logger: logger
         )
     }
-    /// Creates a new Neptune Analytics graph.
+    /// Creates a new Neptune Analytics graph. Neptune Analytics supports two types of graphs, selected using computeConfiguration:    Provisioned graphs use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.    Graph sessions use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.
     ///
     /// Parameters:
+    ///   - computeConfiguration: The compute configuration for the new graph. Specify provisionedGraph to create a provisioned graph with dedicated, always-available compute, or graphSession to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.
     ///   - deletionProtection: Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (true or false).
     ///   - graphName: A name for the new Neptune Analytics graph to be created. The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.
     ///   - kmsKeyIdentifier: Specifies a KMS key to use to encrypt data in the new graph.
-    ///   - provisionedMemory: The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
     ///   - publicConnectivity: Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable.
     ///   - replicaCount: The number of replicas in other AZs. Min =0, Max = 2, Default = 1.   Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.
     ///   - tags: Adds metadata tags to the new graph. These tags can also be used with cost allocation reporting, or used in a Condition statement in an IAM policy.
@@ -197,10 +197,10 @@ public struct NeptuneGraph: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func createGraph(
+        computeConfiguration: ComputeConfiguration? = nil,
         deletionProtection: Bool? = nil,
         graphName: String,
         kmsKeyIdentifier: String? = nil,
-        provisionedMemory: Int,
         publicConnectivity: Bool? = nil,
         replicaCount: Int? = nil,
         tags: [String: String]? = nil,
@@ -208,10 +208,10 @@ public struct NeptuneGraph: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateGraphOutput {
         let input = CreateGraphInput(
+            computeConfiguration: computeConfiguration, 
             deletionProtection: deletionProtection, 
             graphName: graphName, 
             kmsKeyIdentifier: kmsKeyIdentifier, 
-            provisionedMemory: provisionedMemory, 
             publicConnectivity: publicConnectivity, 
             replicaCount: replicaCount, 
             tags: tags, 
@@ -255,7 +255,7 @@ public struct NeptuneGraph: AWSService {
         return try await self.createGraphSnapshot(input, logger: logger)
     }
 
-    /// Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.
+    /// Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.  Graph session cannot be created using this API. Create an empty Graph Session using CreateGraph or restore a snapshot as Graph Session using RestoreGraphFromSnapshot and use neptune.load CALL procedure to load data into the Graph Session instead.
     @Sendable
     @inlinable
     public func createGraphUsingImportTask(_ input: CreateGraphUsingImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateGraphUsingImportTaskOutput {
@@ -268,7 +268,7 @@ public struct NeptuneGraph: AWSService {
             logger: logger
         )
     }
-    /// Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.
+    /// Creates a new Neptune Analytics graph and imports data into it, either from Amazon Simple Storage Service (S3) or from a Neptune database or a Neptune database snapshot. The data can be loaded from files in S3 that in either the Gremlin CSV format or the openCypher load format.  Graph session cannot be created using this API. Create an empty Graph Session using CreateGraph or restore a snapshot as Graph Session using RestoreGraphFromSnapshot and use neptune.load CALL procedure to load data into the Graph Session instead.
     ///
     /// Parameters:
     ///   - blankNodeHandling: The method to handle blank nodes in the dataset. Currently, only convertToIri is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is ntriples. For more information, see Handling RDF values.
@@ -1007,9 +1007,9 @@ public struct NeptuneGraph: AWSService {
     /// Restores a graph from a snapshot.
     ///
     /// Parameters:
+    ///   - computeConfiguration: The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.
     ///   - deletionProtection: A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
     ///   - graphName: A name for the new Neptune Analytics graph to be created from the snapshot. The name must contain from 1 to 63 letters, numbers, or hyphens, and its first character must be a letter. It cannot end with a hyphen or contain two consecutive hyphens. Only lowercase letters are allowed.
-    ///   - provisionedMemory: The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
     ///   - publicConnectivity: Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable).
     ///   - replicaCount: The number of replicas in other AZs. Min =0, Max = 2, Default =1   Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.
     ///   - snapshotIdentifier: The ID of the snapshot in question.
@@ -1017,9 +1017,9 @@ public struct NeptuneGraph: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func restoreGraphFromSnapshot(
+        computeConfiguration: ComputeConfiguration? = nil,
         deletionProtection: Bool? = nil,
         graphName: String,
-        provisionedMemory: Int? = nil,
         publicConnectivity: Bool? = nil,
         replicaCount: Int? = nil,
         snapshotIdentifier: String,
@@ -1027,9 +1027,9 @@ public struct NeptuneGraph: AWSService {
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> RestoreGraphFromSnapshotOutput {
         let input = RestoreGraphFromSnapshotInput(
+            computeConfiguration: computeConfiguration, 
             deletionProtection: deletionProtection, 
             graphName: graphName, 
-            provisionedMemory: provisionedMemory, 
             publicConnectivity: publicConnectivity, 
             replicaCount: replicaCount, 
             snapshotIdentifier: snapshotIdentifier, 
@@ -1088,7 +1088,7 @@ public struct NeptuneGraph: AWSService {
         return try await self.startExportTask(input, logger: logger)
     }
 
-    /// Starts the specific graph.
+    /// Starts the specific graph.  Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.
     @Sendable
     @inlinable
     public func startGraph(_ input: StartGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartGraphOutput {
@@ -1101,7 +1101,7 @@ public struct NeptuneGraph: AWSService {
             logger: logger
         )
     }
-    /// Starts the specific graph.
+    /// Starts the specific graph.  Graph sessions are started automatically when a query is sent to the graph. While this API is supported for graph sessions, it isn't required.
     ///
     /// Parameters:
     ///   - graphIdentifier: The unique identifier of the Neptune Analytics graph.
@@ -1117,7 +1117,7 @@ public struct NeptuneGraph: AWSService {
         return try await self.startGraph(input, logger: logger)
     }
 
-    /// Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.
+    /// Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.  Graph sessions don't support this API. Use neptune.load CALL procedure to load data into the Graph Session instead.
     @Sendable
     @inlinable
     public func startImportTask(_ input: StartImportTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartImportTaskOutput {
@@ -1130,14 +1130,14 @@ public struct NeptuneGraph: AWSService {
             logger: logger
         )
     }
-    /// Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.
+    /// Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.  Graph sessions don't support this API. Use neptune.load CALL procedure to load data into the Graph Session instead.
     ///
     /// Parameters:
     ///   - blankNodeHandling: The method to handle blank nodes in the dataset. Currently, only convertToIri is supported, meaning blank nodes are converted to unique IRIs at load time. Must be provided when format is ntriples. For more information, see Handling RDF values.
     ///   - failOnError: If set to true, the task halts when an import error is encountered. If set to false, the task skips the data that caused the error and continues if possible.
     ///   - format: Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identifies the openCypher load format.
     ///   - graphIdentifier: The unique identifier of the Neptune Analytics graph.
-    ///   - importOptions: 
+    ///   - importOptions: Contains options for controlling the import process. For example, if the failOnError key is set to false, the import skips problem data and attempts to continue (whereas if set to true, the default, or if omitted, the import operation halts immediately when an error is encountered.
     ///   - parquetType: The parquet type of the import task.
     ///   - roleArn: The ARN of the IAM role that will allow access to the data that is to be imported.
     ///   - source: A URL identifying the location of the data to be imported. This can be an Amazon S3 path, or can point to a Neptune database endpoint or snapshot.
@@ -1167,7 +1167,7 @@ public struct NeptuneGraph: AWSService {
         return try await self.startImportTask(input, logger: logger)
     }
 
-    /// Stops the specific graph.
+    /// Stops the specific graph.  Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.
     @Sendable
     @inlinable
     public func stopGraph(_ input: StopGraphInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StopGraphOutput {
@@ -1180,7 +1180,7 @@ public struct NeptuneGraph: AWSService {
             logger: logger
         )
     }
-    /// Stops the specific graph.
+    /// Stops the specific graph.  Graph sessions are stopped automatically after a few minutes with no traffic. While this API is supported for graph sessions, it isn't required.
     ///
     /// Parameters:
     ///   - graphIdentifier: The unique identifier of the Neptune Analytics graph.
@@ -1276,23 +1276,23 @@ public struct NeptuneGraph: AWSService {
     /// Updates the configuration of a specified Neptune Analytics graph
     ///
     /// Parameters:
+    ///   - computeConfiguration: The updated compute configuration for the graph. A graph session can be scaled up to a provisioned graph, and a provisioned graph can be scaled down to a graph session, as long as the data in the graph fits within the graph session.
     ///   - deletionProtection: A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
     ///   - graphIdentifier: The unique identifier of the Neptune Analytics graph.
-    ///   - provisionedMemory: The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
     ///   - publicConnectivity: Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (true to enable, or false to disable.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateGraph(
+        computeConfiguration: ComputeConfiguration? = nil,
         deletionProtection: Bool? = nil,
         graphIdentifier: String,
-        provisionedMemory: Int? = nil,
         publicConnectivity: Bool? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateGraphOutput {
         let input = UpdateGraphInput(
+            computeConfiguration: computeConfiguration, 
             deletionProtection: deletionProtection, 
             graphIdentifier: graphIdentifier, 
-            provisionedMemory: provisionedMemory, 
             publicConnectivity: publicConnectivity
         )
         return try await self.updateGraph(input, logger: logger)
@@ -1302,7 +1302,7 @@ public struct NeptuneGraph: AWSService {
 extension NeptuneGraph {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: NeptuneGraph, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

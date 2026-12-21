@@ -25,6 +25,22 @@ import Foundation
 extension ConnectContactLens {
     // MARK: Enums
 
+    public enum AutomatedInteractionSummaryFailureCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case crisOnlyFeature = "CRIS_ONLY_FEATURE"
+        case failedSafetyGuidelines = "FAILED_SAFETY_GUIDELINES"
+        case insufficientConversationContent = "INSUFFICIENT_CONVERSATION_CONTENT"
+        case internalError = "INTERNAL_ERROR"
+        case invalidAnalysisConfiguration = "INVALID_ANALYSIS_CONFIGURATION"
+        case quotaExceeded = "QUOTA_EXCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AutomatedInteractionSummaryStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ExtractedInformationFailureCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case failedSafetyGuidelines = "FAILED_SAFETY_GUIDELINES"
         case insufficientConversationContent = "INSUFFICIENT_CONVERSATION_CONTENT"
@@ -34,7 +50,21 @@ extension ConnectContactLens {
         public var description: String { return self.rawValue }
     }
 
+    public enum InputType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dtmf = "DTMF"
+        case voice = "VOICE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InteractionStage: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case afterContactWork = "AFTER_CONTACT_WORK"
+        case agentInteraction = "AGENT_INTERACTION"
+        case automatedInteraction = "AUTOMATED_INTERACTION"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PostContactSummaryFailureCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case crisOnlyFeature = "CRIS_ONLY_FEATURE"
         case failedSafetyGuidelines = "FAILED_SAFETY_GUIDELINES"
         case insufficientConversationContent = "INSUFFICIENT_CONVERSATION_CONTENT"
         case internalError = "INTERNAL_ERROR"
@@ -56,37 +86,125 @@ extension ConnectContactLens {
         public var description: String { return self.rawValue }
     }
 
+    public enum TagComparisonType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case equals = "EQUALS"
+        case notEquals = "NOT_EQUALS"
+        public var description: String { return self.rawValue }
+    }
+
     // MARK: Shapes
 
+    public struct AutomatedInteractionSummary: AWSDecodableShape {
+        /// The content of the summary.
+        public let content: String?
+        /// If the summary failed to be generated, one of the following failure codes occurs:    QUOTA_EXCEEDED: The number of concurrent analytics jobs reached your service quota.    INSUFFICIENT_CONVERSATION_CONTENT: The automated interaction did not have enough content to generate a summary.    FAILED_SAFETY_GUIDELINES: The generated summary cannot be provided because it failed to meet system safety guidelines.    INVALID_ANALYSIS_CONFIGURATION: This code occurs when, for example, you're using a language that isn't supported by generative AI-powered summaries.     INTERNAL_ERROR: Internal system error.    CRIS_ONLY_FEATURE: The summary requires cross-Region inference, which is not enabled for your instance.
+        public let failureCode: AutomatedInteractionSummaryFailureCode?
+        /// Whether the summary was successfully COMPLETED or FAILED to be generated.
+        public let status: AutomatedInteractionSummaryStatus?
+
+        @inlinable
+        public init(content: String? = nil, failureCode: AutomatedInteractionSummaryFailureCode? = nil, status: AutomatedInteractionSummaryStatus? = nil) {
+            self.content = content
+            self.failureCode = failureCode
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case content = "Content"
+            case failureCode = "FailureCode"
+            case status = "Status"
+        }
+    }
+
     public struct Categories: AWSDecodableShape {
+        /// The stage of the contact in which the categories matched. The value is one of the following:    AGENT_INTERACTION: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).    AFTER_CONTACT_WORK: After contact work (ACW), after the conversation with the agent ends.
+        public let interactionStage: InteractionStage?
         /// The category rules that have been matched in the analyzed segment.
         public let matchedCategories: [String]?
         /// The category rule that was matched and when it occurred in the transcript.
         public let matchedDetails: [String: CategoryDetails]?
 
         @inlinable
-        public init(matchedCategories: [String]? = nil, matchedDetails: [String: CategoryDetails]? = nil) {
+        public init(interactionStage: InteractionStage? = nil, matchedCategories: [String]? = nil, matchedDetails: [String: CategoryDetails]? = nil) {
+            self.interactionStage = interactionStage
             self.matchedCategories = matchedCategories
             self.matchedDetails = matchedDetails
         }
 
         private enum CodingKeys: String, CodingKey {
+            case interactionStage = "InteractionStage"
             case matchedCategories = "MatchedCategories"
             case matchedDetails = "MatchedDetails"
+        }
+    }
+
+    public struct CategoriesAttributeAndCondition: AWSEncodableShape {
+        /// A list of tag conditions. All of the tag conditions must be met for the condition to match.
+        public let tagConditions: [TagCondition]?
+
+        @inlinable
+        public init(tagConditions: [TagCondition]? = nil) {
+            self.tagConditions = tagConditions
+        }
+
+        public func validate(name: String) throws {
+            try self.tagConditions?.forEach {
+                try $0.validate(name: "\(name).tagConditions[]")
+            }
+            try self.validate(self.tagConditions, name: "tagConditions", parent: name, max: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagConditions = "TagConditions"
+        }
+    }
+
+    public struct CategoriesAttributeFilter: AWSEncodableShape {
+        /// A condition that the filter evaluates using AND logic. A category segment matches only when all of the tag conditions in the condition are met.
+        public let andCondition: CategoriesAttributeAndCondition?
+        /// A list of conditions that the filter evaluates using OR logic. A category segment matches when at least one of the conditions in the list is met.
+        public let orConditions: [CategoriesAttributeAndCondition]?
+        /// A single tag condition that a category segment must match. The category's rule must have the specified tag.
+        public let tagCondition: TagCondition?
+
+        @inlinable
+        public init(andCondition: CategoriesAttributeAndCondition? = nil, orConditions: [CategoriesAttributeAndCondition]? = nil, tagCondition: TagCondition? = nil) {
+            self.andCondition = andCondition
+            self.orConditions = orConditions
+            self.tagCondition = tagCondition
+        }
+
+        public func validate(name: String) throws {
+            try self.andCondition?.validate(name: "\(name).andCondition")
+            try self.orConditions?.forEach {
+                try $0.validate(name: "\(name).orConditions[]")
+            }
+            try self.validate(self.orConditions, name: "orConditions", parent: name, max: 25)
+            try self.tagCondition?.validate(name: "\(name).tagCondition")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case andCondition = "AndCondition"
+            case orConditions = "OrConditions"
+            case tagCondition = "TagCondition"
         }
     }
 
     public struct CategoryDetails: AWSDecodableShape {
         /// The section of audio where the category rule was detected.
         public let pointsOfInterest: [PointOfInterest]?
+        /// The unique identifier of the rule that created the matched category.
+        public let ruleId: String?
 
         @inlinable
-        public init(pointsOfInterest: [PointOfInterest]? = nil) {
+        public init(pointsOfInterest: [PointOfInterest]? = nil, ruleId: String? = nil) {
             self.pointsOfInterest = pointsOfInterest
+            self.ruleId = ruleId
         }
 
         private enum CodingKeys: String, CodingKey {
             case pointsOfInterest = "PointsOfInterest"
+            case ruleId = "RuleId"
         }
     }
 
@@ -119,14 +237,17 @@ extension ConnectContactLens {
         public let extractionDefinitionName: String?
         /// If the information failed to be extracted, one of the following failure codes occurs:    QUOTA_EXCEEDED: The number of concurrent analytics jobs reached your service quota.    INSUFFICIENT_CONVERSATION_CONTENT: Information extraction requires a conversation with at least one turn from each participant.    FAILED_SAFETY_GUIDELINES: The extracted information cannot be provided because it failed to meet system safety guidelines.    INTERNAL_ERROR: Internal system error.    MAX_PACKAGE_FEATURE_ONLY: Information extraction is only available in Amazon Connect Customer instances.
         public let failureCode: ExtractedInformationFailureCode?
+        /// The stage of the contact from which the information was extracted. For extracted information, the value is AGENT_INTERACTION: the part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).
+        public let interactionStage: InteractionStage?
 
         @inlinable
-        public init(extractedValues: [ExtractedInformationValue]? = nil, extractionDefinitionDisplayLabel: String? = nil, extractionDefinitionId: String? = nil, extractionDefinitionName: String? = nil, failureCode: ExtractedInformationFailureCode? = nil) {
+        public init(extractedValues: [ExtractedInformationValue]? = nil, extractionDefinitionDisplayLabel: String? = nil, extractionDefinitionId: String? = nil, extractionDefinitionName: String? = nil, failureCode: ExtractedInformationFailureCode? = nil, interactionStage: InteractionStage? = nil) {
             self.extractedValues = extractedValues
             self.extractionDefinitionDisplayLabel = extractionDefinitionDisplayLabel
             self.extractionDefinitionId = extractionDefinitionId
             self.extractionDefinitionName = extractionDefinitionName
             self.failureCode = failureCode
+            self.interactionStage = interactionStage
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -135,6 +256,7 @@ extension ConnectContactLens {
             case extractionDefinitionId = "ExtractionDefinitionId"
             case extractionDefinitionName = "ExtractionDefinitionName"
             case failureCode = "FailureCode"
+            case interactionStage = "InteractionStage"
         }
     }
 
@@ -175,6 +297,8 @@ extension ConnectContactLens {
         public let contactId: String?
         /// The identifier of the Amazon Connect instance.
         public let instanceId: String?
+        /// A filter that limits the category segments returned by the operation. When provided, use CategoriesAttributeFilter to return only the category segments whose rules have tags that match the filter. This enforces tag-based access control on the categories that the caller can view.
+        public let listFilter: RealTimeContactAnalysisSegmentsFilter?
         /// The maximum number of results to return per page.
         public let maxResults: Int?
         /// The token for the next set of results. Use the value returned in the previous
@@ -182,9 +306,10 @@ extension ConnectContactLens {
         public let nextToken: String?
 
         @inlinable
-        public init(contactId: String? = nil, instanceId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(contactId: String? = nil, instanceId: String? = nil, listFilter: RealTimeContactAnalysisSegmentsFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.contactId = contactId
             self.instanceId = instanceId
+            self.listFilter = listFilter
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -196,6 +321,7 @@ extension ConnectContactLens {
             try self.validate(self.instanceId, name: "instanceId", parent: name, max: 256)
             try self.validate(self.instanceId, name: "instanceId", parent: name, min: 1)
             try self.validate(self.instanceId, name: "instanceId", parent: name, pattern: "\\S")
+            try self.listFilter?.validate(name: "\(name).listFilter")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 131070)
@@ -206,6 +332,7 @@ extension ConnectContactLens {
         private enum CodingKeys: String, CodingKey {
             case contactId = "ContactId"
             case instanceId = "InstanceId"
+            case listFilter = "ListFilter"
             case maxResults = "MaxResults"
             case nextToken = "NextToken"
         }
@@ -250,7 +377,7 @@ extension ConnectContactLens {
     public struct PostContactSummary: AWSDecodableShape {
         /// The content of the summary.
         public let content: String?
-        /// If the summary failed to be generated, one of the following failure codes occurs:    QUOTA_EXCEEDED: The number of concurrent analytics jobs reached your service quota.    INSUFFICIENT_CONVERSATION_CONTENT: The conversation needs to have at least one turn from both the participants in order to generate the summary.    FAILED_SAFETY_GUIDELINES: The generated summary cannot be provided because it failed to meet system safety guidelines.    INVALID_ANALYSIS_CONFIGURATION: This code occurs when, for example, you're using a language that isn't supported by generative AI-powered post-contact summaries.     INTERNAL_ERROR: Internal system error.
+        /// If the summary failed to be generated, one of the following failure codes occurs:    QUOTA_EXCEEDED: The number of concurrent analytics jobs reached your service quota.    INSUFFICIENT_CONVERSATION_CONTENT: The conversation needs to have at least one turn from both the participants in order to generate the summary.    FAILED_SAFETY_GUIDELINES: The generated summary cannot be provided because it failed to meet system safety guidelines.    INVALID_ANALYSIS_CONFIGURATION: This code occurs when, for example, you're using a language that isn't supported by generative AI-powered post-contact summaries.     INTERNAL_ERROR: Internal system error.    CRIS_ONLY_FEATURE: The summary requires cross-Region inference, which is not enabled for your instance.
         public let failureCode: PostContactSummaryFailureCode?
         /// Whether the summary was successfully COMPLETED or FAILED to be generated.
         public let status: PostContactSummaryStatus?
@@ -269,7 +396,27 @@ extension ConnectContactLens {
         }
     }
 
+    public struct RealTimeContactAnalysisSegmentsFilter: AWSEncodableShape {
+        /// A filter applied to category segments based on the tags of the rules that create the matched categories.
+        public let categoriesAttributeFilter: CategoriesAttributeFilter?
+
+        @inlinable
+        public init(categoriesAttributeFilter: CategoriesAttributeFilter? = nil) {
+            self.categoriesAttributeFilter = categoriesAttributeFilter
+        }
+
+        public func validate(name: String) throws {
+            try self.categoriesAttributeFilter?.validate(name: "\(name).categoriesAttributeFilter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case categoriesAttributeFilter = "CategoriesAttributeFilter"
+        }
+    }
+
     public struct RealtimeContactAnalysisSegment: AWSDecodableShape {
+        /// Information about the automated interaction summary. This summary describes the self-service part of the contact, before the contact reaches an agent.
+        public let automatedInteractionSummary: AutomatedInteractionSummary?
         /// The matched category rules.
         public let categories: Categories?
         /// The extracted information from the conversation.
@@ -280,7 +427,8 @@ extension ConnectContactLens {
         public let transcript: Transcript?
 
         @inlinable
-        public init(categories: Categories? = nil, extractedInformation: ExtractedInformation? = nil, postContactSummary: PostContactSummary? = nil, transcript: Transcript? = nil) {
+        public init(automatedInteractionSummary: AutomatedInteractionSummary? = nil, categories: Categories? = nil, extractedInformation: ExtractedInformation? = nil, postContactSummary: PostContactSummary? = nil, transcript: Transcript? = nil) {
+            self.automatedInteractionSummary = automatedInteractionSummary
             self.categories = categories
             self.extractedInformation = extractedInformation
             self.postContactSummary = postContactSummary
@@ -288,10 +436,39 @@ extension ConnectContactLens {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case automatedInteractionSummary = "AutomatedInteractionSummary"
             case categories = "Categories"
             case extractedInformation = "ExtractedInformation"
             case postContactSummary = "PostContactSummary"
             case transcript = "Transcript"
+        }
+    }
+
+    public struct TagCondition: AWSEncodableShape {
+        /// The comparison operator for the tag condition. Valid values: EQUALS | NOT_EQUALS.
+        public let comparisonType: TagComparisonType?
+        /// The tag key in the tag condition.
+        public let tagKey: String?
+        /// The tag value in the tag condition.
+        public let tagValue: String?
+
+        @inlinable
+        public init(comparisonType: TagComparisonType? = nil, tagKey: String? = nil, tagValue: String? = nil) {
+            self.comparisonType = comparisonType
+            self.tagKey = tagKey
+            self.tagValue = tagValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tagKey, name: "tagKey", parent: name, max: 128)
+            try self.validate(self.tagKey, name: "tagKey", parent: name, min: 1)
+            try self.validate(self.tagValue, name: "tagValue", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comparisonType = "ComparisonType"
+            case tagKey = "TagKey"
+            case tagValue = "TagValue"
         }
     }
 
@@ -304,8 +481,14 @@ extension ConnectContactLens {
         public let endOffsetMillis: Int?
         /// The identifier of the transcript.
         public let id: String?
+        /// How the customer provided this input. Valid values are VOICE and DTMF (keypad entry).
+        public let inputType: InputType?
+        /// The stage of the contact in which this piece of transcript occurred. For transcripts, the value is one of the following:    AUTOMATED_INTERACTION: The self-service part of the contact, such as an interactive voice response (IVR) system, before an agent joins.    AGENT_INTERACTION: The part of the contact after an agent joins and before the contact disconnects or the agent starts after contact work (ACW).
+        public let interactionStage: InteractionStage?
         /// List of positions where issues were detected on the transcript.
         public let issuesDetected: [IssueDetected]?
+        /// The language code detected for this piece of transcript, for example, en-US.
+        public let languageCode: String?
         /// The identifier of the participant. Valid values are CUSTOMER or AGENT.
         public let participantId: String?
         /// The role of participant. For example, is it a customer, agent, or system.
@@ -314,12 +497,15 @@ extension ConnectContactLens {
         public let sentiment: SentimentValue?
 
         @inlinable
-        public init(beginOffsetMillis: Int? = nil, content: String? = nil, endOffsetMillis: Int? = nil, id: String? = nil, issuesDetected: [IssueDetected]? = nil, participantId: String? = nil, participantRole: String? = nil, sentiment: SentimentValue? = nil) {
+        public init(beginOffsetMillis: Int? = nil, content: String? = nil, endOffsetMillis: Int? = nil, id: String? = nil, inputType: InputType? = nil, interactionStage: InteractionStage? = nil, issuesDetected: [IssueDetected]? = nil, languageCode: String? = nil, participantId: String? = nil, participantRole: String? = nil, sentiment: SentimentValue? = nil) {
             self.beginOffsetMillis = beginOffsetMillis
             self.content = content
             self.endOffsetMillis = endOffsetMillis
             self.id = id
+            self.inputType = inputType
+            self.interactionStage = interactionStage
             self.issuesDetected = issuesDetected
+            self.languageCode = languageCode
             self.participantId = participantId
             self.participantRole = participantRole
             self.sentiment = sentiment
@@ -330,7 +516,10 @@ extension ConnectContactLens {
             case content = "Content"
             case endOffsetMillis = "EndOffsetMillis"
             case id = "Id"
+            case inputType = "InputType"
+            case interactionStage = "InteractionStage"
             case issuesDetected = "IssuesDetected"
+            case languageCode = "LanguageCode"
             case participantId = "ParticipantId"
             case participantRole = "ParticipantRole"
             case sentiment = "Sentiment"

@@ -80,18 +80,30 @@ extension InspectorScan {
     public struct ScanSbomRequest: AWSEncodableShape {
         /// The output format for the vulnerability report.
         public let outputFormat: OutputFormat?
-        /// The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a ValidException error.
+        /// The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a ValidException error.
         public let sbom: AWSDocument
+        /// Specifies whether to scan components that the SBOM identifies as duplicates. If true, the scan includes them. If false or not set, the scan skips them.
+        public let scanDuplicates: Bool?
+        /// Specifies whether to return only the ID and affected components for each vulnerability. The default is false.
+        public let truncated: Bool?
+        /// Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is false.
+        public let useVendorAdvisories: Bool?
 
         @inlinable
-        public init(outputFormat: OutputFormat? = nil, sbom: AWSDocument) {
+        public init(outputFormat: OutputFormat? = nil, sbom: AWSDocument, scanDuplicates: Bool? = nil, truncated: Bool? = nil, useVendorAdvisories: Bool? = nil) {
             self.outputFormat = outputFormat
             self.sbom = sbom
+            self.scanDuplicates = scanDuplicates
+            self.truncated = truncated
+            self.useVendorAdvisories = useVendorAdvisories
         }
 
         private enum CodingKeys: String, CodingKey {
             case outputFormat = "outputFormat"
             case sbom = "sbom"
+            case scanDuplicates = "scanDuplicates"
+            case truncated = "truncated"
+            case useVendorAdvisories = "useVendorAdvisories"
         }
     }
 

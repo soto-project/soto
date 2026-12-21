@@ -104,6 +104,15 @@ extension ConfigService {
         case createInProgress = "CREATE_IN_PROGRESS"
         case deleteFailed = "DELETE_FAILED"
         case deleteInProgress = "DELETE_IN_PROGRESS"
+        case updateComplete = "UPDATE_COMPLETE"
+        case updateFailed = "UPDATE_FAILED"
+        case updateInProgress = "UPDATE_IN_PROGRESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ConformancePackType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case custom = "CUSTOM"
+        case managed = "MANAGED"
         public var description: String { return self.rawValue }
     }
 
@@ -221,6 +230,7 @@ extension ConfigService {
 
     public enum Provider: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case azure = "AZURE"
+        case gcp = "GCP"
         public var description: String { return self.rawValue }
     }
 
@@ -2331,7 +2341,7 @@ extension ConfigService {
         public let arn: String
         /// The name of the configuration recorder.
         public let name: String
-        /// For service-linked configuration recorders that record resources from a third-party cloud service provider, indicates the cloud service provider. Currently, AZURE is supported.
+        /// For service-linked configuration recorders that record resources from a third-party cloud service provider, indicates the cloud service provider. Valid values:    AZURE – The recorder records resources from Microsoft Azure    GCP – The recorder records resources from Google Cloud
         public let provider: Provider?
         /// Indicates whether the ConfigurationItems in scope for the configuration recorder are recorded for free (INTERNAL) or if you are charged a service fee for recording (PAID).
         public let recordingScope: RecordingScope
@@ -2464,11 +2474,17 @@ extension ConfigService {
         public let deliveryS3KeyPrefix: String?
         /// The last time a conformation pack update was requested.
         public let lastUpdateRequestedTime: Date?
+        /// An object of type ConformancePackScope, which contains the tag key and optional tag value that defines which resources trigger an evaluation for the Config rules in the managed conformance pack.  Managed conformance packs with a scope populate this field. Custom conformance packs leave it empty.
+        public let scope: ConformancePackScope?
+        /// Contains the identifier of the managed conformance pack that Config deploys in your account.  This field applies only to managed conformance packs. Custom conformance packs leave it empty.
+        public let source: ConformancePackSource?
         /// An object that contains the name or Amazon Resource Name (ARN) of the Amazon Web Services Systems Manager document (SSM document) and the version of the SSM document that is used to create a conformance pack.
         public let templateSSMDocumentDetails: TemplateSSMDocumentDetails?
+        /// The type of the conformance pack. Valid values:    CUSTOM – A custom conformance pack.    MANAGED – A managed conformance pack.
+        public let type: ConformancePackType?
 
         @inlinable
-        public init(conformancePackArn: String, conformancePackId: String, conformancePackInputParameters: [ConformancePackInputParameter]? = nil, conformancePackName: String, createdBy: String? = nil, deliveryS3Bucket: String? = nil, deliveryS3KeyPrefix: String? = nil, lastUpdateRequestedTime: Date? = nil, templateSSMDocumentDetails: TemplateSSMDocumentDetails? = nil) {
+        public init(conformancePackArn: String, conformancePackId: String, conformancePackInputParameters: [ConformancePackInputParameter]? = nil, conformancePackName: String, createdBy: String? = nil, deliveryS3Bucket: String? = nil, deliveryS3KeyPrefix: String? = nil, lastUpdateRequestedTime: Date? = nil, scope: ConformancePackScope? = nil, source: ConformancePackSource? = nil, templateSSMDocumentDetails: TemplateSSMDocumentDetails? = nil, type: ConformancePackType? = nil) {
             self.conformancePackArn = conformancePackArn
             self.conformancePackId = conformancePackId
             self.conformancePackInputParameters = conformancePackInputParameters
@@ -2477,7 +2493,10 @@ extension ConfigService {
             self.deliveryS3Bucket = deliveryS3Bucket
             self.deliveryS3KeyPrefix = deliveryS3KeyPrefix
             self.lastUpdateRequestedTime = lastUpdateRequestedTime
+            self.scope = scope
+            self.source = source
             self.templateSSMDocumentDetails = templateSSMDocumentDetails
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2489,7 +2508,10 @@ extension ConfigService {
             case deliveryS3Bucket = "DeliveryS3Bucket"
             case deliveryS3KeyPrefix = "DeliveryS3KeyPrefix"
             case lastUpdateRequestedTime = "LastUpdateRequestedTime"
+            case scope = "Scope"
+            case source = "Source"
             case templateSSMDocumentDetails = "TemplateSSMDocumentDetails"
+            case type = "Type"
         }
     }
 
@@ -2609,6 +2631,50 @@ extension ConfigService {
         }
     }
 
+    public struct ConformancePackScope: AWSEncodableShape & AWSDecodableShape {
+        /// The tag key that applies to only those Amazon Web Services resources that you want to trigger an evaluation for the rules in the conformance pack. Defines the Scope$TagKey of all Config rules in the conformance pack.
+        public let tagKey: String
+        /// The tag value that applies to only those Amazon Web Services resources that you want to trigger an evaluation for the rules in the conformance pack. If you do not specify a value for TagValue,
+        /// 			resources that have the tag key TagKey trigger an evaluation, regardless of the tag value. Defines the Scope$TagValue of all Config rules in the conformance pack.
+        public let tagValue: String?
+
+        @inlinable
+        public init(tagKey: String, tagValue: String? = nil) {
+            self.tagKey = tagKey
+            self.tagValue = tagValue
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.tagKey, name: "tagKey", parent: name, max: 128)
+            try self.validate(self.tagKey, name: "tagKey", parent: name, min: 1)
+            try self.validate(self.tagValue, name: "tagValue", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tagKey = "TagKey"
+            case tagValue = "TagValue"
+        }
+    }
+
+    public struct ConformancePackSource: AWSEncodableShape & AWSDecodableShape {
+        /// A predefined identifier for a managed conformance pack. The identifier specifies which managed conformance pack Config deploys in your account.
+        public let sourceIdentifier: String
+
+        @inlinable
+        public init(sourceIdentifier: String) {
+            self.sourceIdentifier = sourceIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.sourceIdentifier, name: "sourceIdentifier", parent: name, max: 256)
+            try self.validate(self.sourceIdentifier, name: "sourceIdentifier", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sourceIdentifier = "SourceIdentifier"
+        }
+    }
+
     public struct ConformancePackStatusDetail: AWSDecodableShape {
         /// Amazon Resource Name (ARN) of comformance pack.
         public let conformancePackArn: String
@@ -2616,7 +2682,7 @@ extension ConfigService {
         public let conformancePackId: String
         /// Name of the conformance pack.
         public let conformancePackName: String
-        /// Indicates deployment status of conformance pack. Config sets the state of the conformance pack to:   CREATE_IN_PROGRESS when a conformance pack creation is in progress for an account.   CREATE_COMPLETE when a conformance pack has been successfully created in your account.   CREATE_FAILED when a conformance pack creation failed in your account.   DELETE_IN_PROGRESS when a conformance pack deletion is in progress.    DELETE_FAILED when a conformance pack deletion failed in your account.
+        /// Indicates deployment status of conformance pack. Config sets the state of the conformance pack to:   CREATE_IN_PROGRESS when a conformance pack creation is in progress for an account.   CREATE_COMPLETE when a conformance pack has been successfully created in your account.   CREATE_FAILED when a conformance pack creation failed in your account.   UPDATE_IN_PROGRESS when a conformance pack update is in progress for an account.   UPDATE_COMPLETE when a conformance pack has been successfully updated in your account.   UPDATE_FAILED when a conformance pack update failed in your account.   DELETE_IN_PROGRESS when a conformance pack deletion is in progress.    DELETE_FAILED when a conformance pack deletion failed in your account.
         public let conformancePackState: ConformancePackState
         /// The reason of conformance pack creation failure.
         public let conformancePackStatusReason: String?
@@ -2624,11 +2690,13 @@ extension ConfigService {
         public let lastUpdateCompletedTime: Date?
         /// Last time when conformation pack creation and update was requested.
         public let lastUpdateRequestedTime: Date
-        /// Amazon Resource Name (ARN) of CloudFormation stack.
-        public let stackArn: String
+        /// Amazon Resource Name (ARN) of CloudFormation stack.   Custom conformance packs populate this field. Managed conformance packs leave it empty.
+        public let stackArn: String?
+        /// The type of the conformance pack. Valid values:    CUSTOM – A custom conformance pack.    MANAGED – A managed conformance pack.
+        public let type: ConformancePackType?
 
         @inlinable
-        public init(conformancePackArn: String, conformancePackId: String, conformancePackName: String, conformancePackState: ConformancePackState, conformancePackStatusReason: String? = nil, lastUpdateCompletedTime: Date? = nil, lastUpdateRequestedTime: Date, stackArn: String) {
+        public init(conformancePackArn: String, conformancePackId: String, conformancePackName: String, conformancePackState: ConformancePackState, conformancePackStatusReason: String? = nil, lastUpdateCompletedTime: Date? = nil, lastUpdateRequestedTime: Date, stackArn: String? = nil, type: ConformancePackType? = nil) {
             self.conformancePackArn = conformancePackArn
             self.conformancePackId = conformancePackId
             self.conformancePackName = conformancePackName
@@ -2637,6 +2705,7 @@ extension ConfigService {
             self.lastUpdateCompletedTime = lastUpdateCompletedTime
             self.lastUpdateRequestedTime = lastUpdateRequestedTime
             self.stackArn = stackArn
+            self.type = type
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2648,6 +2717,7 @@ extension ConfigService {
             case lastUpdateCompletedTime = "LastUpdateCompletedTime"
             case lastUpdateRequestedTime = "LastUpdateRequestedTime"
             case stackArn = "StackArn"
+            case type = "Type"
         }
     }
 
@@ -2680,25 +2750,30 @@ extension ConfigService {
     public struct ConnectorConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// The configuration for an Azure connector.
         public let azure: AzureConnectorConfiguration?
+        /// The configuration for a Google Cloud connector.
+        public let gcp: GcpConnectorConfiguration?
 
         @inlinable
-        public init(azure: AzureConnectorConfiguration? = nil) {
+        public init(azure: AzureConnectorConfiguration? = nil, gcp: GcpConnectorConfiguration? = nil) {
             self.azure = azure
+            self.gcp = gcp
         }
 
         public func validate(name: String) throws {
             try self.azure?.validate(name: "\(name).azure")
+            try self.gcp?.validate(name: "\(name).gcp")
         }
 
         private enum CodingKeys: String, CodingKey {
             case azure = "azure"
+            case gcp = "gcp"
         }
     }
 
     public struct ConnectorFilter: AWSEncodableShape {
         /// The name of the filter. Currently, only provider is supported.
         public let filterName: ConnectorFilterName?
-        /// The value of the filter. For provider, valid values include: AZURE.
+        /// The value of the filter. For provider, valid values include:    AZURE – The connector is for Microsoft Azure    GCP – The connector is for Google Cloud
         public let filterValues: [String]?
 
         @inlinable
@@ -2722,27 +2797,35 @@ extension ConfigService {
         public let arn: String
         /// The date and time that the connector was created.
         public let createdTime: Date
+        /// The Google Cloud organization ID for the connector. Returned only for Google Cloud connectors.
+        public let gcpOrganizationId: String?
         /// The name of the connector.
         public let name: String
-        /// The third-party cloud service provider. Currently, AZURE is supported.
+        /// The third-party cloud service provider. Valid values:    AZURE – The connector is for Microsoft Azure    GCP – The connector is for Google Cloud
         public let provider: Provider
-        /// The Azure tenant identifier for the connector.
-        public let tenantIdentifier: String
+        /// The email address of the Google Cloud service account for the connector. Returned only for Google Cloud connectors.
+        public let serviceAccountEmail: String?
+        /// The Azure tenant identifier for the connector. Returned only for Azure connectors.
+        public let tenantIdentifier: String?
 
         @inlinable
-        public init(arn: String, createdTime: Date, name: String, provider: Provider, tenantIdentifier: String) {
+        public init(arn: String, createdTime: Date, gcpOrganizationId: String? = nil, name: String, provider: Provider, serviceAccountEmail: String? = nil, tenantIdentifier: String? = nil) {
             self.arn = arn
             self.createdTime = createdTime
+            self.gcpOrganizationId = gcpOrganizationId
             self.name = name
             self.provider = provider
+            self.serviceAccountEmail = serviceAccountEmail
             self.tenantIdentifier = tenantIdentifier
         }
 
         private enum CodingKeys: String, CodingKey {
             case arn = "arn"
             case createdTime = "createdTime"
+            case gcpOrganizationId = "gcpOrganizationId"
             case name = "name"
             case provider = "provider"
+            case serviceAccountEmail = "serviceAccountEmail"
             case tenantIdentifier = "tenantIdentifier"
         }
     }
@@ -4005,14 +4088,17 @@ extension ConfigService {
     public struct DescribeConformancePackStatusRequest: AWSEncodableShape {
         /// Comma-separated list of conformance pack names.
         public let conformancePackNames: [String]?
+        /// Returns a filtered list of custom or managed conformance pack statuses. By default, if the filter is not defined, Config returns details for all your conformance packs.
+        public let filters: DescribeConformancePacksFilters?
         /// The maximum number of conformance packs status returned on each page.
         public let limit: Int?
         /// The nextToken string returned in a previous request that you use to request the next page of results in a paginated response.
         public let nextToken: String?
 
         @inlinable
-        public init(conformancePackNames: [String]? = nil, limit: Int? = nil, nextToken: String? = nil) {
+        public init(conformancePackNames: [String]? = nil, filters: DescribeConformancePacksFilters? = nil, limit: Int? = nil, nextToken: String? = nil) {
             self.conformancePackNames = conformancePackNames
+            self.filters = filters
             self.limit = limit
             self.nextToken = nextToken
         }
@@ -4024,12 +4110,14 @@ extension ConfigService {
                 try validate($0, name: "conformancePackNames[]", parent: name, pattern: "^[a-zA-Z][-a-zA-Z0-9]*$")
             }
             try self.validate(self.conformancePackNames, name: "conformancePackNames", parent: name, max: 25)
+            try self.filters?.validate(name: "\(name).filters")
             try self.validate(self.limit, name: "limit", parent: name, max: 20)
             try self.validate(self.limit, name: "limit", parent: name, min: 0)
         }
 
         private enum CodingKeys: String, CodingKey {
             case conformancePackNames = "ConformancePackNames"
+            case filters = "Filters"
             case limit = "Limit"
             case nextToken = "NextToken"
         }
@@ -4053,17 +4141,39 @@ extension ConfigService {
         }
     }
 
+    public struct DescribeConformancePacksFilters: AWSEncodableShape {
+        /// Filters results by conformance pack type. Valid values:    CUSTOM – A custom conformance pack.    MANAGED – A managed conformance pack.   If you specify both values, Config returns conformance packs of either type.
+        public let types: [ConformancePackType]?
+
+        @inlinable
+        public init(types: [ConformancePackType]? = nil) {
+            self.types = types
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.types, name: "types", parent: name, max: 2)
+            try self.validate(self.types, name: "types", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case types = "Types"
+        }
+    }
+
     public struct DescribeConformancePacksRequest: AWSEncodableShape {
         /// Comma-separated list of conformance pack names for which you want details. If you do not specify any names, Config returns details for all your conformance packs.
         public let conformancePackNames: [String]?
+        /// Returns a filtered list of custom or managed conformance packs. By default, if the filter is not defined, Config returns details for all your conformance packs.
+        public let filters: DescribeConformancePacksFilters?
         /// The maximum number of conformance packs returned on each page.
         public let limit: Int?
         /// The nextToken string returned in a previous request that you use to request the next page of results in a paginated response.
         public let nextToken: String?
 
         @inlinable
-        public init(conformancePackNames: [String]? = nil, limit: Int? = nil, nextToken: String? = nil) {
+        public init(conformancePackNames: [String]? = nil, filters: DescribeConformancePacksFilters? = nil, limit: Int? = nil, nextToken: String? = nil) {
             self.conformancePackNames = conformancePackNames
+            self.filters = filters
             self.limit = limit
             self.nextToken = nextToken
         }
@@ -4075,12 +4185,14 @@ extension ConfigService {
                 try validate($0, name: "conformancePackNames[]", parent: name, pattern: "^[a-zA-Z][-a-zA-Z0-9]*$")
             }
             try self.validate(self.conformancePackNames, name: "conformancePackNames", parent: name, max: 25)
+            try self.filters?.validate(name: "\(name).filters")
             try self.validate(self.limit, name: "limit", parent: name, max: 20)
             try self.validate(self.limit, name: "limit", parent: name, min: 0)
         }
 
         private enum CodingKeys: String, CodingKey {
             case conformancePackNames = "ConformancePackNames"
+            case filters = "Filters"
             case limit = "Limit"
             case nextToken = "NextToken"
         }
@@ -5004,6 +5116,39 @@ extension ConfigService {
 
         private enum CodingKeys: String, CodingKey {
             case name = "Name"
+        }
+    }
+
+    public struct GcpConnectorConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The ID of the Google Cloud organization that contains the connector's management project, which is the project of the service account in serviceAccountEmail. Required if the management project belongs to an organization. A connector needs an organization ID to record an entire organization or more than one project. Omit it only if the management project doesn't belong to an organization. In that case, the connector can record only the management project.
+        public let gcpOrganizationId: String?
+        /// The email address of the Google Cloud service account that Config uses to access your Google Cloud resources. The format is SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com. The project that contains this service account is the connector's management project. If the connector has no gcpOrganizationId, it can record only the management project.
+        public let serviceAccountEmail: String
+        /// The full resource name of the Google Cloud workload identity pool provider that trusts Config. The format is projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID.
+        public let workloadIdentityPoolProvider: String
+
+        @inlinable
+        public init(gcpOrganizationId: String? = nil, serviceAccountEmail: String, workloadIdentityPoolProvider: String) {
+            self.gcpOrganizationId = gcpOrganizationId
+            self.serviceAccountEmail = serviceAccountEmail
+            self.workloadIdentityPoolProvider = workloadIdentityPoolProvider
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.gcpOrganizationId, name: "gcpOrganizationId", parent: name, max: 20)
+            try self.validate(self.gcpOrganizationId, name: "gcpOrganizationId", parent: name, min: 1)
+            try self.validate(self.serviceAccountEmail, name: "serviceAccountEmail", parent: name, max: 256)
+            try self.validate(self.serviceAccountEmail, name: "serviceAccountEmail", parent: name, min: 1)
+            try self.validate(self.serviceAccountEmail, name: "serviceAccountEmail", parent: name, pattern: "^[a-z][a-z0-9\\-]*@[a-z][a-z0-9\\-]*[a-z0-9]\\.iam\\.gserviceaccount\\.com$")
+            try self.validate(self.workloadIdentityPoolProvider, name: "workloadIdentityPoolProvider", parent: name, max: 512)
+            try self.validate(self.workloadIdentityPoolProvider, name: "workloadIdentityPoolProvider", parent: name, min: 1)
+            try self.validate(self.workloadIdentityPoolProvider, name: "workloadIdentityPoolProvider", parent: name, pattern: "^projects/[0-9]+/locations/global/workloadIdentityPools/[^/]+/providers/[^/]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case gcpOrganizationId = "gcpOrganizationId"
+            case serviceAccountEmail = "serviceAccountEmail"
+            case workloadIdentityPoolProvider = "workloadIdentityPoolProvider"
         }
     }
 
@@ -7244,7 +7389,7 @@ extension ConfigService {
     }
 
     public struct PutConformancePackRequest: AWSEncodableShape {
-        /// A list of ConformancePackInputParameter objects.
+        /// A list of ConformancePackInputParameter objects. Custom conformance packs can have at most 60 input parameters.  Managed conformance packs can have at most 330 input parameters.
         public let conformancePackInputParameters: [ConformancePackInputParameter]?
         /// The unique name of the conformance pack you want to deploy.
         public let conformancePackName: String
@@ -7252,6 +7397,12 @@ extension ConfigService {
         public let deliveryS3Bucket: String?
         /// The prefix for the Amazon S3 bucket.   This field is optional.
         public let deliveryS3KeyPrefix: String?
+        /// An object of type ConformancePackScope that defines which resources can trigger an evaluation for Config rules in the conformance pack. The scope can include a tag key and optional tag value.  Specify a scope to constrain the resources that can trigger an evaluation for rules in the conformance pack. If you do not specify a scope, all rules in the conformance pack are unscoped.  This field is optional and is supported only for managed conformance packs. If you specify a scope, you must also specify Source.
+        public let scope: ConformancePackScope?
+        /// An object of type ConformancePackSource, which contains the identifier of the managed conformance pack that you want to deploy. If you specify a source, Config creates a managed conformance pack.
+        /// 			Managed conformance packs are predefined collections of Config rules that are created and maintained by Amazon Web Services.  If you specify a source, you cannot specify TemplateS3Uri, TemplateBody, TemplateSSMDocumentDetails, DeliveryS3Bucket, or DeliveryS3KeyPrefix.
+        /// 			You cannot convert an existing conformance pack between a managed conformance pack and a custom conformance pack. You also cannot change the source of an existing managed conformance pack.
+        public let source: ConformancePackSource?
         /// The tags for the conformance pack. Each tag consists of a key and an optional value, both of which you define.
         public let tags: [Tag]?
         /// A string that contains the full conformance pack template body. The structure containing the template body has a minimum length of 1 byte and a maximum length of 51,200 bytes.  You can use a YAML template with two resource types: Config rule (AWS::Config::ConfigRule) and remediation action (AWS::Config::RemediationConfiguration).
@@ -7263,11 +7414,13 @@ extension ConfigService {
         public let templateSSMDocumentDetails: TemplateSSMDocumentDetails?
 
         @inlinable
-        public init(conformancePackInputParameters: [ConformancePackInputParameter]? = nil, conformancePackName: String, deliveryS3Bucket: String? = nil, deliveryS3KeyPrefix: String? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateS3Uri: String? = nil, templateSSMDocumentDetails: TemplateSSMDocumentDetails? = nil) {
+        public init(conformancePackInputParameters: [ConformancePackInputParameter]? = nil, conformancePackName: String, deliveryS3Bucket: String? = nil, deliveryS3KeyPrefix: String? = nil, scope: ConformancePackScope? = nil, source: ConformancePackSource? = nil, tags: [Tag]? = nil, templateBody: String? = nil, templateS3Uri: String? = nil, templateSSMDocumentDetails: TemplateSSMDocumentDetails? = nil) {
             self.conformancePackInputParameters = conformancePackInputParameters
             self.conformancePackName = conformancePackName
             self.deliveryS3Bucket = deliveryS3Bucket
             self.deliveryS3KeyPrefix = deliveryS3KeyPrefix
+            self.scope = scope
+            self.source = source
             self.tags = tags
             self.templateBody = templateBody
             self.templateS3Uri = templateS3Uri
@@ -7278,12 +7431,14 @@ extension ConfigService {
             try self.conformancePackInputParameters?.forEach {
                 try $0.validate(name: "\(name).conformancePackInputParameters[]")
             }
-            try self.validate(self.conformancePackInputParameters, name: "conformancePackInputParameters", parent: name, max: 60)
+            try self.validate(self.conformancePackInputParameters, name: "conformancePackInputParameters", parent: name, max: 330)
             try self.validate(self.conformancePackName, name: "conformancePackName", parent: name, max: 256)
             try self.validate(self.conformancePackName, name: "conformancePackName", parent: name, min: 1)
             try self.validate(self.conformancePackName, name: "conformancePackName", parent: name, pattern: "^[a-zA-Z][-a-zA-Z0-9]*$")
             try self.validate(self.deliveryS3Bucket, name: "deliveryS3Bucket", parent: name, max: 63)
             try self.validate(self.deliveryS3KeyPrefix, name: "deliveryS3KeyPrefix", parent: name, max: 1024)
+            try self.scope?.validate(name: "\(name).scope")
+            try self.source?.validate(name: "\(name).source")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -7301,6 +7456,8 @@ extension ConfigService {
             case conformancePackName = "ConformancePackName"
             case deliveryS3Bucket = "DeliveryS3Bucket"
             case deliveryS3KeyPrefix = "DeliveryS3KeyPrefix"
+            case scope = "Scope"
+            case source = "Source"
             case tags = "Tags"
             case templateBody = "TemplateBody"
             case templateS3Uri = "TemplateS3Uri"
@@ -7572,7 +7729,7 @@ extension ConfigService {
             try self.conformancePackInputParameters?.forEach {
                 try $0.validate(name: "\(name).conformancePackInputParameters[]")
             }
-            try self.validate(self.conformancePackInputParameters, name: "conformancePackInputParameters", parent: name, max: 60)
+            try self.validate(self.conformancePackInputParameters, name: "conformancePackInputParameters", parent: name, max: 330)
             try self.validate(self.deliveryS3Bucket, name: "deliveryS3Bucket", parent: name, max: 63)
             try self.validate(self.deliveryS3KeyPrefix, name: "deliveryS3KeyPrefix", parent: name, max: 1024)
             try self.excludedAccounts?.forEach {
@@ -8666,9 +8823,9 @@ extension ConfigService {
         public let allRegions: Bool
         /// The list of regions from the third-party cloud service provider to include when recording resources. Used when allRegions is set to false.
         public let includedRegions: [String]?
-        /// The type of scope for the third-party cloud resources. Valid values include tenant and subscription.
+        /// The type of scope for the third-party cloud resources. Valid values include:    tenant – Applies to all resources in an Azure tenant    subscription – Applies to resources in the Azure subscriptions you specify    organization – Applies to all resources in a Google Cloud organization    project – Applies to resources in the Google Cloud projects you specify
         public let scopeType: String
-        /// The list of specific scope values for the third-party cloud resources. For example, a list of Azure subscriptions or management groups.
+        /// The list of specific scope values for the third-party cloud resources. For example, a list of Azure subscription IDs, or a list of Google Cloud project IDs. Don't specify scopeValues when scopeType is tenant or organization.
         public let scopeValues: [String]?
 
         @inlinable

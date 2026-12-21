@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS Polly service.
 ///
-/// Amazon Polly is a web service that makes it easy to synthesize speech from text. The Amazon Polly service provides API operations for synthesizing high-quality speech from plain text and Speech Synthesis Markup Language (SSML), along with managing pronunciations lexicons that enable you to get the best results for your application domain.
+/// Amazon Polly is a web service that makes it easy to synthesize speech from text. The Amazon Polly service provides API operations for synthesizing high-quality speech from plain text and Speech Synthesis Markup Language (SSML), along with managing pronunciations lexicons that enable you to get the best results for your application domain. Authenticated API calls must be signed using the Signature Version 4 Signing Process. For more information, see Signing Amazon Web Services API Requests in the IAM User Guide.
 public struct Polly: AWSService {
     // MARK: Member variables
 
@@ -126,6 +126,53 @@ public struct Polly: AWSService {
 
     // MARK: API Calls
 
+    /// Creates a custom voice from recordings of a speaker and returns it in pending status. Use GetVoice to check the status. When the status is active, you can use the voice ID in SynthesizeSpeech, StartSpeechSynthesisTask, and StartSpeechSynthesisStream. The custom-voice-max-count service quota limits the number of custom voices in your account in each Region. If you reach the quota, the request fails with ServiceQuotaExceededException. This operation requires permissions to perform the polly:CreateVoice action. You also need s3:GetObject permission on each recording that you specify by S3Url. If you specify a customer managed key, you also need kms:DescribeKey, kms:GenerateDataKey, and kms:Decrypt permissions on the key. If you specify Tags, you also need the polly:TagResource permission.
+    @Sendable
+    @inlinable
+    public func createVoice(_ input: CreateVoiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateVoiceOutput {
+        try await self.client.execute(
+            operation: "CreateVoice", 
+            path: "/v1/voices", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a custom voice from recordings of a speaker and returns it in pending status. Use GetVoice to check the status. When the status is active, you can use the voice ID in SynthesizeSpeech, StartSpeechSynthesisTask, and StartSpeechSynthesisStream. The custom-voice-max-count service quota limits the number of custom voices in your account in each Region. If you reach the quota, the request fails with ServiceQuotaExceededException. This operation requires permissions to perform the polly:CreateVoice action. You also need s3:GetObject permission on each recording that you specify by S3Url. If you specify a customer managed key, you also need kms:DescribeKey, kms:GenerateDataKey, and kms:Decrypt permissions on the key. If you specify Tags, you also need the polly:TagResource permission.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, the Amazon Web Services SDKs generate one for you. If you retry a request that succeeded with the same client token and the same parameters, Amazon Polly returns the voice that the first request created and doesn't create a second voice.
+    ///   - customerManagedEncryption: The customer managed key that you want Amazon Polly to encrypt the voice with. If you omit this parameter, Amazon Polly encrypts the voice with an Amazon Web Services owned key.
+    ///   - languageCode: The language of the recordings, for example, en-US. Amazon Polly doesn't detect the language from the recordings.
+    ///   - name: The name of the voice. Use the name to identify the voice in your application. The name can contain letters, digits, hyphens, and underscores, and can be up to 64 characters long. The name doesn't have to be unique. The name isn't the voice ID, which Amazon Polly assigns.
+    ///   - tags: The tags that you apply to the voice to help you categorize and organize it. Each tag consists of a key and an optional value, both of which you define.
+    ///   - termsAccepted: Confirms the following two statements:   "I confirm that I have obtained all necessary consents required under any applicable laws and regulations, including biometric privacy laws, from the owner of this voice to clone these voice samples."   "I confirm that I will not use the generated content for any illegal, fraudulent, or harmful purpose and reaffirm my obligation to abide by the AWS Service Terms, Biometric Notice and Consent Terms, AWS Responsible AI Policy, and AWS Acceptable Use Policy."   You can read the AWS Service Terms, the Biometric Notice and Consent Terms, the AWS Responsible AI Policy, and the AWS Acceptable Use Policy on the Amazon Web Services website. You must set this parameter to true to create a voice. Otherwise, the request fails with ValidationException.
+    ///   - voiceCreationData: The recordings that Amazon Polly uses to create the voice.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createVoice(
+        clientToken: String? = CreateVoiceInput.idempotencyToken(),
+        customerManagedEncryption: CustomerManagedEncryption? = nil,
+        languageCode: CustomVoiceLanguageCode,
+        name: String,
+        tags: [String: String]? = nil,
+        termsAccepted: Bool = false,
+        voiceCreationData: VoiceCreationData,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateVoiceOutput {
+        let input = CreateVoiceInput(
+            clientToken: clientToken, 
+            customerManagedEncryption: customerManagedEncryption, 
+            languageCode: languageCode, 
+            name: name, 
+            tags: tags, 
+            termsAccepted: termsAccepted, 
+            voiceCreationData: voiceCreationData
+        )
+        return try await self.createVoice(input, logger: logger)
+    }
+
     /// Deletes the specified pronunciation lexicon stored in an Amazon Web Services Region. A lexicon which has been deleted is not available for speech synthesis, nor is it possible to retrieve it using either the GetLexicon or ListLexicon APIs. For more information, see Managing Lexicons.
     @Sendable
     @inlinable
@@ -155,7 +202,36 @@ public struct Polly: AWSService {
         return try await self.deleteLexicon(input, logger: logger)
     }
 
-    /// Returns the list of voices that are available for use when requesting speech synthesis. Each voice speaks a specified language, is either male or female, and is identified by an ID, which is the ASCII version of the voice name.  When synthesizing speech ( SynthesizeSpeech ), you provide the voice ID for the voice you want from the list of voices returned by DescribeVoices. For example, you want your news reader application to read news in a specific language, but giving a user the option to choose the voice. Using the DescribeVoices operation you can provide the user with a list of available voices to select from. You can optionally specify a language code to filter the available voices. For example, if you specify en-US, the operation returns a list of all available US English voices.  This operation requires permissions to perform the polly:DescribeVoices action.
+    /// Deletes a custom voice. DescribeVoices and GetVoice stop returning the voice immediately. You can't restore a deleted voice. You can delete a voice in active or failed status. If the voice is in pending status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. You can delete the voice even if you disabled its Amazon Web Services KMS key or scheduled it for deletion. This operation requires permissions to perform the polly:DeleteVoice action.
+    @Sendable
+    @inlinable
+    public func deleteVoice(_ input: DeleteVoiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteVoiceOutput {
+        try await self.client.execute(
+            operation: "DeleteVoice", 
+            path: "/v1/voices/{VoiceId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a custom voice. DescribeVoices and GetVoice stop returning the voice immediately. You can't restore a deleted voice. You can delete a voice in active or failed status. If the voice is in pending status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. You can delete the voice even if you disabled its Amazon Web Services KMS key or scheduled it for deletion. This operation requires permissions to perform the polly:DeleteVoice action.
+    ///
+    /// Parameters:
+    ///   - voiceId: The ID of the custom voice to delete, for example, vc-9a8fa85dd3. You can't specify the ARN of the voice.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteVoice(
+        voiceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteVoiceOutput {
+        let input = DeleteVoiceInput(
+            voiceId: voiceId
+        )
+        return try await self.deleteVoice(input, logger: logger)
+    }
+
+    /// Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of the voice name. When synthesizing speech (SynthesizeSpeech), you provide the voice ID for the voice you want from the list of voices returned by DescribeVoices. For example, your news reader application reads news in a specific language, and you want to give users the option to choose the voice. With the DescribeVoices operation, you can provide a list of available voices for users to choose from. You can optionally specify a language code to filter the available voices. For example, if you specify en-US, the operation returns a list of all available US English voices.  The list includes custom voices in every status. For each voice, Origin indicates whether Amazon Polly provides the voice or you created it. You can use a custom voice for synthesis only when its status is active. A voice in failed status stays in the list until you delete it. For a custom voice, DescribeVoices returns Origin, Id, Name, Status, LanguageCode, LanguageName, SupportedEngines, and CreationTime. To get Arn, StatusReason, VoiceCreationData, and CustomerManagedEncryption, use GetVoice. The LanguageCode and Engine filters apply to custom voices in the same way as to voices that Amazon Polly provides. This operation requires permissions to perform the polly:DescribeVoices action.
     @Sendable
     @inlinable
     public func describeVoices(_ input: DescribeVoicesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeVoicesOutput {
@@ -168,7 +244,7 @@ public struct Polly: AWSService {
             logger: logger
         )
     }
-    /// Returns the list of voices that are available for use when requesting speech synthesis. Each voice speaks a specified language, is either male or female, and is identified by an ID, which is the ASCII version of the voice name.  When synthesizing speech ( SynthesizeSpeech ), you provide the voice ID for the voice you want from the list of voices returned by DescribeVoices. For example, you want your news reader application to read news in a specific language, but giving a user the option to choose the voice. Using the DescribeVoices operation you can provide the user with a list of available voices to select from. You can optionally specify a language code to filter the available voices. For example, if you specify en-US, the operation returns a list of all available US English voices.  This operation requires permissions to perform the polly:DescribeVoices action.
+    /// Returns the list of voices: the voices that Amazon Polly provides and the custom voices in your account. Each voice speaks a specified language and is identified by an ID. A voice that Amazon Polly provides is either male or female, and its ID is the ASCII version of the voice name. When synthesizing speech (SynthesizeSpeech), you provide the voice ID for the voice you want from the list of voices returned by DescribeVoices. For example, your news reader application reads news in a specific language, and you want to give users the option to choose the voice. With the DescribeVoices operation, you can provide a list of available voices for users to choose from. You can optionally specify a language code to filter the available voices. For example, if you specify en-US, the operation returns a list of all available US English voices.  The list includes custom voices in every status. For each voice, Origin indicates whether Amazon Polly provides the voice or you created it. You can use a custom voice for synthesis only when its status is active. A voice in failed status stays in the list until you delete it. For a custom voice, DescribeVoices returns Origin, Id, Name, Status, LanguageCode, LanguageName, SupportedEngines, and CreationTime. To get Arn, StatusReason, VoiceCreationData, and CustomerManagedEncryption, use GetVoice. The LanguageCode and Engine filters apply to custom voices in the same way as to voices that Amazon Polly provides. This operation requires permissions to perform the polly:DescribeVoices action.
     ///
     /// Parameters:
     ///   - engine: Specifies the engine (standard, neural, long-form or generative) used by Amazon Polly when processing input text for speech synthesis.
@@ -251,6 +327,35 @@ public struct Polly: AWSService {
         return try await self.getSpeechSynthesisTask(input, logger: logger)
     }
 
+    /// Returns the status and properties of a custom voice. Use this operation after CreateVoice to check whether the status of the voice is active or failed. Unlike DescribeVoices, GetVoice also returns Arn, VoiceCreationData, CustomerManagedEncryption, and StatusReason. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. This operation requires permissions to perform the polly:GetVoice action.
+    @Sendable
+    @inlinable
+    public func getVoice(_ input: GetVoiceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetVoiceOutput {
+        try await self.client.execute(
+            operation: "GetVoice", 
+            path: "/v1/voices/{VoiceId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the status and properties of a custom voice. Use this operation after CreateVoice to check whether the status of the voice is active or failed. Unlike DescribeVoices, GetVoice also returns Arn, VoiceCreationData, CustomerManagedEncryption, and StatusReason. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. This operation requires permissions to perform the polly:GetVoice action.
+    ///
+    /// Parameters:
+    ///   - voiceId: The ID of the custom voice that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of the voice.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getVoice(
+        voiceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetVoiceOutput {
+        let input = GetVoiceInput(
+            voiceId: voiceId
+        )
+        return try await self.getVoice(input, logger: logger)
+    }
+
     /// Returns a list of pronunciation lexicons stored in an Amazon Web Services Region. For more information, see Managing Lexicons.
     @Sendable
     @inlinable
@@ -315,7 +420,36 @@ public struct Polly: AWSService {
         return try await self.listSpeechSynthesisTasks(input, logger: logger)
     }
 
-    /// Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. For more information, see Managing Lexicons.
+    /// Lists the tags for an Amazon Polly resource.
+    @Sendable
+    @inlinable
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+        try await self.client.execute(
+            operation: "ListTagsForResource", 
+            path: "/v1/listTagsForResource", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the tags for an Amazon Polly resource.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the resource to list the tags for. You can tag Amazon Polly lexicons and custom voices.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTagsForResource(
+        resourceArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTagsForResourceOutput {
+        let input = ListTagsForResourceInput(
+            resourceArn: resourceArn
+        )
+        return try await self.listTagsForResource(input, logger: logger)
+    }
+
+    /// Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. Overwriting a lexicon keeps its existing tags. You can specify tags only when you create a lexicon. If you specify tags for a lexicon that already exists, the request fails with a ValidationException. To change the tags of an existing lexicon, use TagResource and UntagResource. For more information, see Managing Lexicons.
     @Sendable
     @inlinable
     public func putLexicon(_ input: PutLexiconInput, logger: Logger = AWSClient.loggingDisabled) async throws -> PutLexiconOutput {
@@ -328,26 +462,29 @@ public struct Polly: AWSService {
             logger: logger
         )
     }
-    /// Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. For more information, see Managing Lexicons.
+    /// Stores a pronunciation lexicon in an Amazon Web Services Region. If a lexicon with the same name already exists in the region, it is overwritten by the new lexicon. Lexicon operations have eventual consistency, therefore, it might take some time before the lexicon is available to the SynthesizeSpeech operation. Overwriting a lexicon keeps its existing tags. You can specify tags only when you create a lexicon. If you specify tags for a lexicon that already exists, the request fails with a ValidationException. To change the tags of an existing lexicon, use TagResource and UntagResource. For more information, see Managing Lexicons.
     ///
     /// Parameters:
     ///   - content: Content of the PLS lexicon as string data.
-    ///   - name: Name of the lexicon. The name must follow the regular express format [0-9A-Za-z]{1,20}. That is, the name is a case-sensitive alphanumeric string up to 20 characters long.
+    ///   - name: Name of the lexicon. The name must follow the regular expression format [0-9A-Za-z]{1,20}. That is, the name is a case-sensitive alphanumeric string up to 20 characters long.
+    ///   - tags: The metadata that you apply to the lexicon to help you categorize and organize it. Each tag consists of a key and an optional value, both of which you define. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters. You can't replace the tags of an existing lexicon by overwriting it with PutLexicon.
     ///   - logger: Logger use during operation
     @inlinable
     public func putLexicon(
         content: String,
         name: String,
+        tags: [String: String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> PutLexiconOutput {
         let input = PutLexiconInput(
             content: content, 
-            name: name
+            name: name, 
+            tags: tags
         )
         return try await self.putLexicon(input, logger: logger)
     }
 
-    /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech
+    /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech    To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disabled the key or scheduled it for deletion, the request fails with ValidationException. If you don't have permission to use the key, the request fails with AccessDeniedException. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with ThrottlingException.
     @Sendable
     @inlinable
     public func startSpeechSynthesisStream(_ input: StartSpeechSynthesisStreamInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeechSynthesisStreamOutput {
@@ -360,7 +497,7 @@ public struct Polly: AWSService {
             logger: logger
         )
     }
-    /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech
+    /// Synthesizes UTF-8 input, plain text, or SSML over a bidirectional streaming connection.  Specify synthesis parameters in HTTP/2 headers, send text incrementally as events on the input stream, and receive synthesized audio as it becomes available. This operation serves as a bidirectional counterpart to SynthesizeSpeech:    SynthesizeSpeech    To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disabled the key or scheduled it for deletion, the request fails with ValidationException. If you don't have permission to use the key, the request fails with AccessDeniedException. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with ThrottlingException.
     ///
     /// Parameters:
     ///   - actionStream: The input event stream that contains text events and stream control events.
@@ -369,7 +506,7 @@ public struct Polly: AWSService {
     ///   - lexiconNames: The names of one or more pronunciation lexicons for the service to apply  during synthesis. Amazon Polly applies lexicons only when the lexicon language matches the voice language.
     ///   - outputFormat: The audio format for the synthesized speech. Currently, Amazon Polly does not support JSON speech marks.
     ///   - sampleRate: The audio frequency, specified in Hz.
-    ///   - voiceId: The voice to use in synthesis. To get a list of available voice IDs, use the DescribeVoices operation.
+    ///   - voiceId: The voice ID to use for the synthesis. To get a list of available voice IDs, use the DescribeVoices operation. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
     ///   - logger: Logger use during operation
     @inlinable
     public func startSpeechSynthesisStream(
@@ -394,7 +531,7 @@ public struct Polly: AWSService {
         return try await self.startSpeechSynthesisStream(input, logger: logger)
     }
 
-    /// Allows the creation of an asynchronous synthesis task, by starting a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). Once the synthesis task is created, this operation will return a SpeechSynthesisTask object, which will include an identifier of this task as well as the current status. The SpeechSynthesisTask object is available for 72 hours after starting the asynchronous synthesis task.
+    /// Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). After Amazon Polly creates the synthesis task, the operation returns a SpeechSynthesisTask object that includes an identifier for the task and its current status. The SpeechSynthesisTask object is available for 72 hours after you start the asynchronous synthesis task. To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disable the key or schedule it for deletion before the task runs, the task fails and TaskStatusReason describes the cause.
     @Sendable
     @inlinable
     public func startSpeechSynthesisTask(_ input: StartSpeechSynthesisTaskInput, logger: Logger = AWSClient.loggingDisabled) async throws -> StartSpeechSynthesisTaskOutput {
@@ -407,7 +544,7 @@ public struct Polly: AWSService {
             logger: logger
         )
     }
-    /// Allows the creation of an asynchronous synthesis task, by starting a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). Once the synthesis task is created, this operation will return a SpeechSynthesisTask object, which will include an identifier of this task as well as the current status. The SpeechSynthesisTask object is available for 72 hours after starting the asynchronous synthesis task.
+    /// Starts an asynchronous synthesis task by creating a new SpeechSynthesisTask. This operation requires all the standard information needed for speech synthesis, plus the name of an Amazon S3 bucket for the service to store the output of the synthesis task and two optional parameters (OutputS3KeyPrefix and SnsTopicArn). After Amazon Polly creates the synthesis task, the operation returns a SpeechSynthesisTask object that includes an identifier for the task and its current status. The SpeechSynthesisTask object is available for 72 hours after you start the asynchronous synthesis task. To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disable the key or schedule it for deletion before the task runs, the task fails and TaskStatusReason describes the cause.
     ///
     /// Parameters:
     ///   - engine: Specifies the engine (standard, neural, long-form or generative) for Amazon Polly to use when processing input text for speech synthesis. Using a voice that is not supported for the engine selected will result in an error.
@@ -421,7 +558,7 @@ public struct Polly: AWSService {
     ///   - speechMarkTypes: The type of speech marks returned for the input text.
     ///   - text: The input text to synthesize. If you specify ssml as the TextType, follow the SSML format for the input text.
     ///   - textType: Specifies whether the input text is plain text or SSML. The default value is plain text.
-    ///   - voiceId: Voice ID to use for the synthesis.
+    ///   - voiceId: The voice ID to use for the synthesis. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
     ///   - logger: Logger use during operation
     @inlinable
     public func startSpeechSynthesisTask(
@@ -456,7 +593,7 @@ public struct Polly: AWSService {
         return try await self.startSpeechSynthesisTask(input, logger: logger)
     }
 
-    /// Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works.
+    /// Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works. To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disabled the key or scheduled it for deletion, the request fails with ValidationException. If you don't have permission to use the key, the request fails with AccessDeniedException. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with ThrottlingException.
     @Sendable
     @inlinable
     public func synthesizeSpeech(_ input: SynthesizeSpeechInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SynthesizeSpeechOutput {
@@ -469,7 +606,7 @@ public struct Polly: AWSService {
             logger: logger
         )
     }
-    /// Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works.
+    /// Synthesizes UTF-8 input, plain text or SSML, to a stream of bytes. SSML input must be valid, well-formed SSML. Some alphabets might not be available with all the voices (for example, Cyrillic might not be read at all by English voices) unless phoneme mapping is used. For more information, see How it Works. To use a custom voice, specify its ID in VoiceId. The voice must be in active status. If the voice is in pending or failed status, the request fails with ConflictException. If no custom voice with the specified ID exists in your account and Region, the request fails with ResourceNotFoundException. If the custom voice uses a customer managed key, you need kms:Decrypt permission on the key. If you disabled the key or scheduled it for deletion, the request fails with ValidationException. If you don't have permission to use the key, the request fails with AccessDeniedException. If Amazon Web Services KMS throttles Amazon Polly's request to use the key, the request fails with ThrottlingException.
     ///
     /// Parameters:
     ///   - engine: Specifies the engine (standard, neural, long-form, or generative) for Amazon Polly to use when processing input text for speech synthesis. Provide an engine that is supported by the voice you select. If you don't provide an engine, the standard engine is selected by default. If a chosen voice isn't supported by the standard engine, this will result in an error. For information on Amazon Polly voices and which voices are available for each engine, see Available Voices.
@@ -480,7 +617,7 @@ public struct Polly: AWSService {
     ///   - speechMarkTypes: The type of speech marks returned for the input text.
     ///   - text:  Input text to synthesize. If you specify ssml as the TextType, follow the SSML format for the input text.
     ///   - textType:  Specifies whether the input text is plain text or SSML. The default value is plain text. For more information, see Using SSML.
-    ///   - voiceId:  Voice ID to use for the synthesis. You can get a list of available voice IDs by calling the DescribeVoices operation.
+    ///   - voiceId: The voice ID to use for the synthesis. You can get a list of available voice IDs by calling the DescribeVoices operation. To use a custom voice, specify the voice ID that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of a voice.
     ///   - logger: Logger use during operation
     @inlinable
     public func synthesizeSpeech(
@@ -508,12 +645,76 @@ public struct Polly: AWSService {
         )
         return try await self.synthesizeSpeech(input, logger: logger)
     }
+
+    /// Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value.
+    @Sendable
+    @inlinable
+    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+        try await self.client.execute(
+            operation: "TagResource", 
+            path: "/v1/tagResource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not changed if they are not specified in the request parameters. If you specify a tag key that already exists on the resource, the value in the request replaces the existing value.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the resource to add tags to. You can tag Amazon Polly lexicons and custom voices.
+    ///   - tags: The tags to add to the resource, as key-value pairs. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func tagResource(
+        resourceArn: String,
+        tags: [String: String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> TagResourceOutput {
+        let input = TagResourceInput(
+            resourceArn: resourceArn, 
+            tags: tags
+        )
+        return try await self.tagResource(input, logger: logger)
+    }
+
+    /// Deletes specified tags from a resource.
+    @Sendable
+    @inlinable
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+        try await self.client.execute(
+            operation: "UntagResource", 
+            path: "/v1/untagResource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes specified tags from a resource.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The Amazon Resource Name (ARN) of the resource to remove tags from. You can tag Amazon Polly lexicons and custom voices.
+    ///   - tagKeys: The keys of the tags to be removed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func untagResource(
+        resourceArn: String,
+        tagKeys: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UntagResourceOutput {
+        let input = UntagResourceInput(
+            resourceArn: resourceArn, 
+            tagKeys: tagKeys
+        )
+        return try await self.untagResource(input, logger: logger)
+    }
 }
 
 extension Polly {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Polly, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -569,5 +770,47 @@ extension Polly.ListSpeechSynthesisTasksInput: AWSPaginateToken {
             nextToken: token,
             status: self.status
         )
+    }
+}
+
+// MARK: Waiters
+
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+extension Polly {
+    /// Waiter for operation ``getVoice(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVoiceActive(
+        _ input: GetVoiceInput,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetVoiceInput, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("voice.status", expected: "active")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("voice.status", expected: "failed")),
+            ],
+            minDelayTime: .seconds(15),
+            command: self.getVoice
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getVoice(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - voiceId: The ID of the custom voice that CreateVoice returned, for example, vc-9a8fa85dd3. You can't specify the ARN of the voice.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilVoiceActive(
+        voiceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = GetVoiceInput(
+            voiceId: voiceId
+        )
+        try await self.waitUntilVoiceActive(input, logger: logger)
     }
 }

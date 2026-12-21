@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS WellArchitected service.
 ///
-/// Amazon Web Services Well-Architected Amazon Web Services Well-Architected helps you evaluate your architectures against Amazon Web Services best practices across operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. The service includes the Amazon Web Services Well-Architected Agent for AI-powered recommendations tailored to your specific environment, and the Well-Architected Tool for conducting reviews and tracking improvements. This is the Amazon Web Services Well-Architected API Reference. Through this API, you can programmatically access personalized recommendations and automation scripts from the Amazon Web Services Well-Architected Agent, and create and manage workloads, conduct lens reviews, track milestones, manage custom lenses, share workloads across accounts, and manage profiles with the Well-Architected Tool. For more information about the service, see the Amazon Web Services Well-Architected User Guide.
+/// Amazon Web Services Well-Architected This is the Amazon Web Services Well-Architected API Reference. Amazon Web Services Well-Architected helps you evaluate your architectures against Amazon Web Services best practices across operational excellence, security, reliability, performance efficiency, cost optimization, and sustainability. To view API actions organized by service, see API actions.  Amazon Web Services Well-Architected Agent (preview)  Describes the API operations for managing optimization profiles, goals, application context, and recommendations in the Amazon Web Services Well-Architected Agent. Through this API, you can create and configure agent profiles that define the scope of your Amazon Web Services environment to analyze, set optimization goals across cost, security, performance, and resilience pillars, start recommendation generation, retrieve prioritized recommendations with ready-to-deploy remediation scripts, and provide feedback to improve future recommendations. For more information, see What is Amazon Web Services Well-Architected Agent?   Well-Architected Tool  Describes the API operations for creating and managing workloads, conducting lens reviews, tracking milestones, managing custom lenses, sharing workloads across accounts, and managing profiles with the Well-Architected Tool. For more information, see What is Well-Architected Tool?
 public struct WellArchitected: AWSService {
     // MARK: Member variables
 
@@ -143,6 +143,35 @@ public struct WellArchitected: AWSService {
         return try await self.associateProfiles(input, logger: logger)
     }
 
+    /// Creates a Basic profile for the calling account. No configuration input is required because the account and region are inferred from the caller. The profile uses the reserved name basic. This operation is idempotent. Calling it twice returns the same ARN. Each account can have at most one Basic profile.
+    @Sendable
+    @inlinable
+    public func createAgentBasicProfile(_ input: CreateAgentBasicProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentBasicProfileResponse {
+        try await self.client.execute(
+            operation: "CreateAgentBasicProfile", 
+            path: "/api/v1/agent-basic-profile", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a Basic profile for the calling account. No configuration input is required because the account and region are inferred from the caller. The profile uses the reserved name basic. This operation is idempotent. Calling it twice returns the same ARN. Each account can have at most one Basic profile.
+    ///
+    /// Parameters:
+    ///   - tags: Tags to apply to the Basic profile at creation time.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgentBasicProfile(
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgentBasicProfileResponse {
+        let input = CreateAgentBasicProfileRequest(
+            tags: tags
+        )
+        return try await self.createAgentBasicProfile(input, logger: logger)
+    }
+
     /// Creates a context associated with an optimization profile. Contexts provide application and environment information used during recommendation generation.
     @Sendable
     @inlinable
@@ -202,7 +231,7 @@ public struct WellArchitected: AWSService {
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
     ///   - description: A description of the goal.
-    ///   - pillars: The Well-Architected Tool Framework pillars to associate with this goal.
+    ///   - pillars: The Amazon Web Services Well-Architected Framework pillars to associate with this goal.
     ///   - profileArn: The Amazon Resource Name (ARN) of the profile to associate the goal with.
     ///   - title: The title of the goal.
     ///   - logger: Logger use during operation
@@ -223,6 +252,94 @@ public struct WellArchitected: AWSService {
             title: title
         )
         return try await self.createAgentGoal(input, logger: logger)
+    }
+
+    /// Creates an Organizational Profile for use with AWS Organizations integration. Organizational Profiles are scoped to an AWS Organization and do not require an execution role or aggregation configuration. The organization is inferred from the caller's identity.
+    @Sendable
+    @inlinable
+    public func createAgentOrganizationalProfile(_ input: CreateAgentOrganizationalProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentOrganizationalProfileResponse {
+        try await self.client.execute(
+            operation: "CreateAgentOrganizationalProfile", 
+            path: "/api/v1/agent-organizational-profiles", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an Organizational Profile for use with AWS Organizations integration. Organizational Profiles are scoped to an AWS Organization and do not require an execution role or aggregation configuration. The organization is inferred from the caller's identity.
+    ///
+    /// Parameters:
+    ///   - businessOverview: The business overview for this organizational profile.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - deletionProtection: Indicates whether deletion protection is enabled for the organizational profile.
+    ///   - description: A description of the organizational profile.
+    ///   - displayName: The display name of the organizational profile shown to users.
+    ///   - name: The system name of the organizational profile.
+    ///   - organizationalAggregationConfiguration: The organizational monitoring boundary. Contains organizational unit or root entries and individual account entries that define the scope for the profile.
+    ///   - pillars: The Amazon Web Services Well-Architected Framework pillars to associate with this organizational profile.
+    ///   - tags: The tags to associate with the organizational profile.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgentOrganizationalProfile(
+        businessOverview: String? = nil,
+        clientToken: String? = CreateAgentOrganizationalProfileRequest.idempotencyToken(),
+        deletionProtection: Bool? = nil,
+        description: String? = nil,
+        displayName: String? = nil,
+        name: String,
+        organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil,
+        pillars: [Pillar],
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgentOrganizationalProfileResponse {
+        let input = CreateAgentOrganizationalProfileRequest(
+            businessOverview: businessOverview, 
+            clientToken: clientToken, 
+            deletionProtection: deletionProtection, 
+            description: description, 
+            displayName: displayName, 
+            name: name, 
+            organizationalAggregationConfiguration: organizationalAggregationConfiguration, 
+            pillars: pillars, 
+            tags: tags
+        )
+        return try await self.createAgentOrganizationalProfile(input, logger: logger)
+    }
+
+    /// Creates an Organizational Report, which is an asynchronously-materialized, point-in-time snapshot of recommendations across all Agent Profiles within the caller's AWS Organization. You can optionally narrow the scope with filters. The operation is idempotent on the caller-supplied clientToken. The AWS Organization the report belongs to is inferred from the caller's authorization context. Reports are retained for 90 days from creation, after which they are automatically deleted. Use DeleteAgentOrganizationalReport to delete a report earlier.
+    @Sendable
+    @inlinable
+    public func createAgentOrganizationalReport(_ input: CreateAgentOrganizationalReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAgentOrganizationalReportResponse {
+        try await self.client.execute(
+            operation: "CreateAgentOrganizationalReport", 
+            path: "/api/v1/agent-organizational-reports", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an Organizational Report, which is an asynchronously-materialized, point-in-time snapshot of recommendations across all Agent Profiles within the caller's AWS Organization. You can optionally narrow the scope with filters. The operation is idempotent on the caller-supplied clientToken. The AWS Organization the report belongs to is inferred from the caller's authorization context. Reports are retained for 90 days from creation, after which they are automatically deleted. Use DeleteAgentOrganizationalReport to delete a report earlier.
+    ///
+    /// Parameters:
+    ///   - clientToken: A caller-supplied idempotency token. Two create calls sharing the same token within the service's idempotency window return the same reportId.
+    ///   - filters: Optional filters narrowing the report's scope. Absent means the report covers the whole organization.
+    ///   - label: Optional human-readable label (1-500 characters) that helps callers distinguish reports created with the same filters. Carried through list and get responses.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAgentOrganizationalReport(
+        clientToken: String? = CreateAgentOrganizationalReportRequest.idempotencyToken(),
+        filters: OrganizationalReportFilters? = nil,
+        label: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAgentOrganizationalReportResponse {
+        let input = CreateAgentOrganizationalReportRequest(
+            clientToken: clientToken, 
+            filters: filters, 
+            label: label
+        )
+        return try await self.createAgentOrganizationalReport(input, logger: logger)
     }
 
     /// Creates an optimization profile that defines the scope and configuration for generating recommendations. A profile specifies the execution role, target pillars, and aggregation settings for analyzing your Amazon Web Services resources.
@@ -249,7 +366,7 @@ public struct WellArchitected: AWSService {
     ///   - displayName: The display name of the profile shown to users.
     ///   - executionRoleArn: The ARN of the IAM execution role used for recommendation actions.
     ///   - name: The system name of the profile.
-    ///   - pillars: The Well-Architected Tool Framework pillars to associate with this profile.
+    ///   - pillars: The Amazon Web Services Well-Architected Framework pillars to associate with this profile.
     ///   - tags: The tags to associate with the profile.
     ///   - logger: Logger use during operation
     @inlinable
@@ -732,6 +849,35 @@ public struct WellArchitected: AWSService {
         return try await self.deleteAgentGoal(input, logger: logger)
     }
 
+    /// Deletes an Organizational Report and its associated artifacts. The operation is idempotent, so repeated calls for a report that has already been deleted return success.
+    @Sendable
+    @inlinable
+    public func deleteAgentOrganizationalReport(_ input: DeleteAgentOrganizationalReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentOrganizationalReportResponse {
+        try await self.client.execute(
+            operation: "DeleteAgentOrganizationalReport", 
+            path: "/api/v1/agent-organizational-reports/{reportId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Organizational Report and its associated artifacts. The operation is idempotent, so repeated calls for a report that has already been deleted return success.
+    ///
+    /// Parameters:
+    ///   - reportId: Identifier of the report to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgentOrganizationalReport(
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgentOrganizationalReportResponse {
+        let input = DeleteAgentOrganizationalReportRequest(
+            reportId: reportId
+        )
+        return try await self.deleteAgentOrganizationalReport(input, logger: logger)
+    }
+
     /// Deletes an optimization profile and its associated configuration. This action cannot be undone.
     @Sendable
     @inlinable
@@ -759,6 +905,64 @@ public struct WellArchitected: AWSService {
             profileArn: profileArn
         )
         return try await self.deleteAgentProfile(input, logger: logger)
+    }
+
+    /// Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation.
+    @Sendable
+    @inlinable
+    public func deleteAgentProfilePolicy(_ input: DeleteAgentProfilePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentProfilePolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteAgentProfilePolicy", 
+            path: "/api/v1/agent-profiles/{profileArn}/policy", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation.
+    ///
+    /// Parameters:
+    ///   - profileArn: The ARN of the Agent Profile whose policy to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgentProfilePolicy(
+        profileArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgentProfilePolicyResponse {
+        let input = DeleteAgentProfilePolicyRequest(
+            profileArn: profileArn
+        )
+        return try await self.deleteAgentProfilePolicy(input, logger: logger)
+    }
+
+    /// Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+    @Sendable
+    @inlinable
+    public func deleteAgentRecommendationPolicy(_ input: DeleteAgentRecommendationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAgentRecommendationPolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteAgentRecommendationPolicy", 
+            path: "/api/v1/agent-recommendations/{recommendationArn}/policy", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+    ///
+    /// Parameters:
+    ///   - recommendationArn: The ARN of the Agent Recommendation whose policy to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAgentRecommendationPolicy(
+        recommendationArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAgentRecommendationPolicyResponse {
+        let input = DeleteAgentRecommendationPolicyRequest(
+            recommendationArn: recommendationArn
+        )
+        return try await self.deleteAgentRecommendationPolicy(input, logger: logger)
     }
 
     /// Delete an existing lens. Only the owner of a lens can delete it. After the lens is deleted, Amazon Web Services accounts and users that you shared the lens with can continue to use it, but they will no longer be able to apply it to new workloads.    Disclaimer  By sharing your custom lenses with other Amazon Web Services accounts, you acknowledge that Amazon Web Services will make your custom lenses available to those other accounts. Those other accounts may continue to access and use your shared custom lenses even if you delete the custom lenses from your own Amazon Web Services account or terminate your Amazon Web Services account.
@@ -1192,6 +1396,93 @@ public struct WellArchitected: AWSService {
         return try await self.getAgentGoal(input, logger: logger)
     }
 
+    /// Retrieves metadata and current state for a single Organizational Report. The coverageSummary is populated once the report reaches COMPLETED and is absent for reports still in progress or in a failed state.
+    @Sendable
+    @inlinable
+    public func getAgentOrganizationalReport(_ input: GetAgentOrganizationalReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentOrganizationalReportResponse {
+        try await self.client.execute(
+            operation: "GetAgentOrganizationalReport", 
+            path: "/api/v1/agent-organizational-reports/{reportId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves metadata and current state for a single Organizational Report. The coverageSummary is populated once the report reaches COMPLETED and is absent for reports still in progress or in a failed state.
+    ///
+    /// Parameters:
+    ///   - reportId: Identifier of the report to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentOrganizationalReport(
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentOrganizationalReportResponse {
+        let input = GetAgentOrganizationalReportRequest(
+            reportId: reportId
+        )
+        return try await self.getAgentOrganizationalReport(input, logger: logger)
+    }
+
+    /// Retrieves the data artifact for a completed Organizational Report as a short-lived presigned S3 URL. The response contains the URL in downloadUrl and its expiration in expiresAt. To have the service write the artifact directly into a caller-owned bucket instead, use SendAgentOrganizationalReportDataToS3.
+    @Sendable
+    @inlinable
+    public func getAgentOrganizationalReportData(_ input: GetAgentOrganizationalReportDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentOrganizationalReportDataResponse {
+        try await self.client.execute(
+            operation: "GetAgentOrganizationalReportData", 
+            path: "/api/v1/agent-organizational-reports/{reportId}/data", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the data artifact for a completed Organizational Report as a short-lived presigned S3 URL. The response contains the URL in downloadUrl and its expiration in expiresAt. To have the service write the artifact directly into a caller-owned bucket instead, use SendAgentOrganizationalReportDataToS3.
+    ///
+    /// Parameters:
+    ///   - format: Format of the returned artifact (CSV, JSON, or PARQUET).
+    ///   - reportId: Identifier of the report whose data is being retrieved.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentOrganizationalReportData(
+        format: OrganizationalReportFormat,
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentOrganizationalReportDataResponse {
+        let input = GetAgentOrganizationalReportDataRequest(
+            format: format, 
+            reportId: reportId
+        )
+        return try await self.getAgentOrganizationalReportData(input, logger: logger)
+    }
+
+    /// Returns the caller's complete set of Well-Architected Agent preferences with their current states.
+    @Sendable
+    @inlinable
+    public func getAgentPreferences(_ input: GetAgentPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentPreferencesResponse {
+        try await self.client.execute(
+            operation: "GetAgentPreferences", 
+            path: "/api/v1/agent-preferences", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the caller's complete set of Well-Architected Agent preferences with their current states.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentPreferences(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentPreferencesResponse {
+        let input = GetAgentPreferencesRequest(
+        )
+        return try await self.getAgentPreferences(input, logger: logger)
+    }
+
     /// Retrieves detailed information about an optimization profile, including its configuration and metadata.
     @Sendable
     @inlinable
@@ -1221,7 +1512,36 @@ public struct WellArchitected: AWSService {
         return try await self.getAgentProfile(input, logger: logger)
     }
 
-    /// Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance.
+    /// Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation.
+    @Sendable
+    @inlinable
+    public func getAgentProfilePolicy(_ input: GetAgentProfilePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentProfilePolicyResponse {
+        try await self.client.execute(
+            operation: "GetAgentProfilePolicy", 
+            path: "/api/v1/agent-profiles/{profileArn}/policy", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation.
+    ///
+    /// Parameters:
+    ///   - profileArn: The ARN of the Agent Profile whose policy to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentProfilePolicy(
+        profileArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentProfilePolicyResponse {
+        let input = GetAgentProfilePolicyRequest(
+            profileArn: profileArn
+        )
+        return try await self.getAgentProfilePolicy(input, logger: logger)
+    }
+
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance.
     @Sendable
     @inlinable
     public func getAgentRecommendation(_ input: GetAgentRecommendationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRecommendationResponse {
@@ -1234,7 +1554,7 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Retrieves detailed information about a specific optimization recommendation, including its impact analysis, content, and implementation guidance.
     ///
     /// Parameters:
     ///   - recommendationArn: The Amazon Resource Name (ARN) of the recommendation to retrieve.
@@ -1253,7 +1573,7 @@ public struct WellArchitected: AWSService {
         return try await self.getAgentRecommendation(input, logger: logger)
     }
 
-    /// Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.
     @Sendable
     @inlinable
     public func getAgentRecommendationGeneration(_ input: GetAgentRecommendationGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRecommendationGenerationResponse {
@@ -1266,7 +1586,7 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Retrieves information about a recommendation generation process, including its status, progress, and results. Recommendation generation is asynchronous: poll this operation until status reaches a terminal value of COMPLETED (results are ready) or ERROR (see errorDetails). Intermediate values are QUEUED and IN_PROGRESS.
     ///
     /// Parameters:
     ///   - generationId: The unique identifier of the recommendation generation to retrieve.
@@ -1283,6 +1603,35 @@ public struct WellArchitected: AWSService {
             profileArn: profileArn
         )
         return try await self.getAgentRecommendationGeneration(input, logger: logger)
+    }
+
+    /// Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+    @Sendable
+    @inlinable
+    public func getAgentRecommendationPolicy(_ input: GetAgentRecommendationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAgentRecommendationPolicyResponse {
+        try await self.client.execute(
+            operation: "GetAgentRecommendationPolicy", 
+            path: "/api/v1/agent-recommendations/{recommendationArn}/policy", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+    ///
+    /// Parameters:
+    ///   - recommendationArn: The ARN of the Agent Recommendation whose policy to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAgentRecommendationPolicy(
+        recommendationArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAgentRecommendationPolicyResponse {
+        let input = GetAgentRecommendationPolicyRequest(
+            recommendationArn: recommendationArn
+        )
+        return try await self.getAgentRecommendationPolicy(input, logger: logger)
     }
 
     /// Get the answer to a specific question in a workload review.
@@ -1780,8 +2129,8 @@ public struct WellArchitected: AWSService {
     /// Lists contexts associated with a profile.
     ///
     /// Parameters:
-    ///   - maxResults: 
-    ///   - nextToken: 
+    ///   - maxResults: The maximum number of contexts to return in a single call. Default is 100.
+    ///   - nextToken: A pagination token returned from a previous call to continue retrieving results.
     ///   - profileArn: The Amazon Resource Name (ARN) of the profile to list contexts for.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1834,6 +2183,41 @@ public struct WellArchitected: AWSService {
         return try await self.listAgentGoals(input, logger: logger)
     }
 
+    /// Lists Organizational Reports owned by the caller's account within the caller's AWS Organization, ordered by most recently created first. Supports pagination and an optional state filter.
+    @Sendable
+    @inlinable
+    public func listAgentOrganizationalReports(_ input: ListAgentOrganizationalReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentOrganizationalReportsResponse {
+        try await self.client.execute(
+            operation: "ListAgentOrganizationalReports", 
+            path: "/api/v1/agent-organizational-reports", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists Organizational Reports owned by the caller's account within the caller's AWS Organization, ordered by most recently created first. Supports pagination and an optional state filter.
+    ///
+    /// Parameters:
+    ///   - maxResults: Maximum number of items to return in a single page. Defaults to 100.
+    ///   - nextToken: Pagination token from a previous ListAgentOrganizationalReports response. Absent on the first page.
+    ///   - state: Optional filter restricting the response to reports in a single lifecycle state.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAgentOrganizationalReports(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        state: OrganizationalReportState? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAgentOrganizationalReportsResponse {
+        let input = ListAgentOrganizationalReportsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            state: state
+        )
+        return try await self.listAgentOrganizationalReports(input, logger: logger)
+    }
+
     /// Lists optimization profiles in your account. Profiles define the scope and configuration for generating optimization recommendations.
     @Sendable
     @inlinable
@@ -1866,7 +2250,7 @@ public struct WellArchitected: AWSService {
         return try await self.listAgentProfiles(input, logger: logger)
     }
 
-    /// Lists recommendation generation processes for a specified profile.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists recommendation generation processes for a specified profile.
     @Sendable
     @inlinable
     public func listAgentRecommendationGenerations(_ input: ListAgentRecommendationGenerationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationGenerationsResponse {
@@ -1879,7 +2263,7 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Lists recommendation generation processes for a specified profile.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists recommendation generation processes for a specified profile.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of generation processes to return in a single response.
@@ -1904,7 +2288,7 @@ public struct WellArchitected: AWSService {
         return try await self.listAgentRecommendationGenerations(input, logger: logger)
     }
 
-    /// Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities.
     @Sendable
     @inlinable
     public func listAgentRecommendationItems(_ input: ListAgentRecommendationItemsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationItemsResponse {
@@ -1917,7 +2301,7 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists recommendation items for a specific recommendation. Recommendation items provide detailed information about individual optimization opportunities.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of recommendation items to return in a single response.
@@ -1942,7 +2326,7 @@ public struct WellArchitected: AWSService {
         return try await self.listAgentRecommendationItems(input, logger: logger)
     }
 
-    /// Lists active optimization recommendations for a specified profile with optional filtering by state.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists active optimization recommendations for a specified profile with optional filtering by state.
     @Sendable
     @inlinable
     public func listAgentRecommendations(_ input: ListAgentRecommendationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAgentRecommendationsResponse {
@@ -1955,7 +2339,7 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Lists active optimization recommendations for a specified profile with optional filtering by state.
+    ///  Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.  Lists active optimization recommendations for a specified profile with optional filtering by state.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of recommendations to return in a single response.
@@ -2744,6 +3128,67 @@ public struct WellArchitected: AWSService {
         return try await self.listWorkloads(input, logger: logger)
     }
 
+    /// Creates or replaces the caller's Well-Architected Agent preferences. Each supplied update sets the desired state of one preference. Preferences not named in the request are left unchanged. Enabling or disabling is performed synchronously, so a failure to reach the requested state is returned as a modeled exception rather than a FAILED status. On success the operation returns an empty response. Call GetAgentPreferences to read the resulting state. The account the preferences belong to is inferred from the caller's authorization context.
+    @Sendable
+    @inlinable
+    public func putAgentPreferences(_ input: PutAgentPreferencesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAgentPreferencesResponse {
+        try await self.client.execute(
+            operation: "PutAgentPreferences", 
+            path: "/api/v1/agent-preferences", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or replaces the caller's Well-Architected Agent preferences. Each supplied update sets the desired state of one preference. Preferences not named in the request are left unchanged. Enabling or disabling is performed synchronously, so a failure to reach the requested state is returned as a modeled exception rather than a FAILED status. On success the operation returns an empty response. Call GetAgentPreferences to read the resulting state. The account the preferences belong to is inferred from the caller's authorization context.
+    ///
+    /// Parameters:
+    ///   - preferences: Preference updates to apply. A given preference key may appear at most once.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAgentPreferences(
+        preferences: [PreferenceUpdate],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAgentPreferencesResponse {
+        let input = PutAgentPreferencesRequest(
+            preferences: preferences
+        )
+        return try await self.putAgentPreferences(input, logger: logger)
+    }
+
+    /// Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+    @Sendable
+    @inlinable
+    public func putAgentProfilePolicy(_ input: PutAgentProfilePolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAgentProfilePolicyResponse {
+        try await self.client.execute(
+            operation: "PutAgentProfilePolicy", 
+            path: "/api/v1/agent-profiles/{profileArn}/policy", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+    ///
+    /// Parameters:
+    ///   - policy: The IAM resource-based policy document in JSON format. Maximum size 50KB.
+    ///   - profileArn: The ARN of the Agent Profile to attach the policy to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAgentProfilePolicy(
+        policy: String,
+        profileArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAgentProfilePolicyResponse {
+        let input = PutAgentProfilePolicyRequest(
+            policy: policy, 
+            profileArn: profileArn
+        )
+        return try await self.putAgentProfilePolicy(input, logger: logger)
+    }
+
     /// Submits user feedback on a recommendation to help improve future optimization suggestions and track implementation outcomes.
     @Sendable
     @inlinable
@@ -2782,7 +3227,77 @@ public struct WellArchitected: AWSService {
         return try await self.putAgentRecommendationFeedback(input, logger: logger)
     }
 
-    /// Initiates a new recommendation generation process for the specified optimization profile. This asynchronous operation analyzes your Amazon Web Services resources and generates optimization recommendations based on the configured pillars and scope. Use GetAgentRecommendationGeneration to check status.
+    /// Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+    @Sendable
+    @inlinable
+    public func putAgentRecommendationPolicy(_ input: PutAgentRecommendationPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAgentRecommendationPolicyResponse {
+        try await self.client.execute(
+            operation: "PutAgentRecommendationPolicy", 
+            path: "/api/v1/agent-recommendations/{recommendationArn}/policy", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+    ///
+    /// Parameters:
+    ///   - policy: The IAM resource-based policy document in JSON format. Maximum size 50KB.
+    ///   - recommendationArn: The ARN of the Agent Recommendation to attach the policy to.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAgentRecommendationPolicy(
+        policy: String,
+        recommendationArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAgentRecommendationPolicyResponse {
+        let input = PutAgentRecommendationPolicyRequest(
+            policy: policy, 
+            recommendationArn: recommendationArn
+        )
+        return try await self.putAgentRecommendationPolicy(input, logger: logger)
+    }
+
+    /// Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. The artifact is written in the requested format to the supplied bucketArn and objectKey, and the resulting S3 location is returned in deliveredTo. This operation creates an S3 object and should not be retried indiscriminately. To download the artifact through a short-lived presigned URL instead, use GetAgentOrganizationalReportData.
+    @Sendable
+    @inlinable
+    public func sendAgentOrganizationalReportDataToS3(_ input: SendAgentOrganizationalReportDataToS3Request, logger: Logger = AWSClient.loggingDisabled) async throws -> SendAgentOrganizationalReportDataToS3Response {
+        try await self.client.execute(
+            operation: "SendAgentOrganizationalReportDataToS3", 
+            path: "/api/v1/agent-organizational-reports/{reportId}/send-to-s3", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Writes the data artifact for a completed Organizational Report directly into a caller-owned S3 bucket. The artifact is written in the requested format to the supplied bucketArn and objectKey, and the resulting S3 location is returned in deliveredTo. This operation creates an S3 object and should not be retried indiscriminately. To download the artifact through a short-lived presigned URL instead, use GetAgentOrganizationalReportData.
+    ///
+    /// Parameters:
+    ///   - bucketArn: ARN of the caller-owned S3 bucket that will receive the artifact.
+    ///   - format: Format of the delivered artifact (CSV, JSON, or PARQUET).
+    ///   - objectKey: S3 object key under bucketArn where the artifact will be written.
+    ///   - reportId: Identifier of the report whose data is being delivered.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func sendAgentOrganizationalReportDataToS3(
+        bucketArn: String,
+        format: OrganizationalReportFormat,
+        objectKey: String,
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SendAgentOrganizationalReportDataToS3Response {
+        let input = SendAgentOrganizationalReportDataToS3Request(
+            bucketArn: bucketArn, 
+            format: format, 
+            objectKey: objectKey, 
+            reportId: reportId
+        )
+        return try await self.sendAgentOrganizationalReportDataToS3(input, logger: logger)
+    }
+
+    /// Starts a recommendation generation process for the specified agent profile. This asynchronous operation returns immediately. Use GetAgentRecommendationGeneration to check the status of the generation. Currently, only the ARCHITECTURE recommendation type is supported. RESOURCE and APPLICATION recommendations are generated only by the scheduled generation cycle and cannot be started with this operation. For the ARCHITECTURE type, the generation analyzes the infrastructure as code (IaC) template that you specify in additionalContext, and returns updated templates with best practice fixes applied. You must specify scope and additionalContext. You can optionally specify name. Architecture review generations are subject to a daily quota for each profile. For more information, see Quotas and limits in the Amazon Web Services Well-Architected User Guide.
     @Sendable
     @inlinable
     public func startAgentRecommendationGeneration(_ input: StartAgentRecommendationGenerationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAgentRecommendationGenerationResponse {
@@ -2795,21 +3310,21 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Initiates a new recommendation generation process for the specified optimization profile. This asynchronous operation analyzes your Amazon Web Services resources and generates optimization recommendations based on the configured pillars and scope. Use GetAgentRecommendationGeneration to check status.
+    /// Starts a recommendation generation process for the specified agent profile. This asynchronous operation returns immediately. Use GetAgentRecommendationGeneration to check the status of the generation. Currently, only the ARCHITECTURE recommendation type is supported. RESOURCE and APPLICATION recommendations are generated only by the scheduled generation cycle and cannot be started with this operation. For the ARCHITECTURE type, the generation analyzes the infrastructure as code (IaC) template that you specify in additionalContext, and returns updated templates with best practice fixes applied. You must specify scope and additionalContext. You can optionally specify name. Architecture review generations are subject to a daily quota for each profile. For more information, see Quotas and limits in the Amazon Web Services Well-Architected User Guide.
     ///
     /// Parameters:
-    ///   - additionalContext: Optional additional context to guide the recommendation generation, such as specific business requirements or constraints.
-    ///   - name: An optional name for this generation process to help identify it in lists and logs.
+    ///   - additionalContext: The location of the infrastructure as code (IaC) template to review, and the lenses to review it against. Required for the ARCHITECTURE type. Must be absent for other types. Specify a JSON object with the following members:    s3Uri: The Amazon S3 URI of the IaC template, .zip archive, or folder to review.    s3VersionId: The version ID of the Amazon S3 object. If you omit this member, the current version is used.    lensArns: The ARNs of the lenses to review against. Only arn:aws:wellarchitected::aws:lens/wellarchitected is supported.
+    ///   - name: An optional name for this generation that identifies the architecture review in the console and in ListAgentRecommendationGenerations results. Applies to ARCHITECTURE type only. Must be absent for other types.
     ///   - profileArn: The Amazon Resource Name (ARN) of the optimization profile to use for generating recommendations.
-    ///   - scope: Scope configuration to focus the generation on specific pillars or goals.
-    ///   - types: The types of recommendations to generate.
+    ///   - scope: Defines which pillars, goals, and items the review covers. Required for the ARCHITECTURE type. Must be absent for other types.
+    ///   - types: The types of recommendations to generate. You can specify up to two types in a single request. Currently, only ARCHITECTURE is supported for this operation.
     ///   - logger: Logger use during operation
     @inlinable
     public func startAgentRecommendationGeneration(
         additionalContext: AWSDocument? = nil,
         name: String? = nil,
         profileArn: String,
-        scope: Scope,
+        scope: Scope? = nil,
         types: [RecommendationType],
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> StartAgentRecommendationGenerationResponse {
@@ -2972,7 +3487,57 @@ public struct WellArchitected: AWSService {
         return try await self.updateAgentGoal(input, logger: logger)
     }
 
-    /// Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings.
+    /// Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration. Include only the fields you want to change; any field you omit from the request keeps its current value. To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than returning an empty string. Omitting the field from the request leaves the stored value in place. description and businessOverview can be cleared this way. displayName cannot be cleared because a display name is required, though you can change it. pillars cannot be cleared because a profile must target at least one pillar.  organizationalAggregationConfiguration behaves differently because it is a structure rather than a text field. Supplying it with both its organizationalUnits and accounts lists empty removes every monitored organizational unit and account, but the field itself remains set: a subsequent read returns the structure with two empty lists rather than omitting it. Omitting the field from the request keeps the stored boundary.
+    @Sendable
+    @inlinable
+    public func updateAgentOrganizationalProfile(_ input: UpdateAgentOrganizationalProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentOrganizationalProfileResponse {
+        try await self.client.execute(
+            operation: "UpdateAgentOrganizationalProfile", 
+            path: "/api/v1/agent-organizational-profiles/{profileArn}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Organizational Profile. Organizational Profiles are specific to Profiles created using AWS Organizations integration. Include only the fields you want to change; any field you omit from the request keeps its current value. To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than returning an empty string. Omitting the field from the request leaves the stored value in place. description and businessOverview can be cleared this way. displayName cannot be cleared because a display name is required, though you can change it. pillars cannot be cleared because a profile must target at least one pillar.  organizationalAggregationConfiguration behaves differently because it is a structure rather than a text field. Supplying it with both its organizationalUnits and accounts lists empty removes every monitored organizational unit and account, but the field itself remains set: a subsequent read returns the structure with two empty lists rather than omitting it. Omitting the field from the request keeps the stored boundary.
+    ///
+    /// Parameters:
+    ///   - businessOverview: The updated business overview for the organizational profile. Omit this field to keep the current business overview, or supply an empty string to clear it; a cleared business overview is read back as absent rather than as an empty string.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - deletionProtection: Indicates whether deletion protection is enabled for the organizational profile.
+    ///   - description: The updated description of the organizational profile. Omit this field to keep the current description, or supply an empty string to clear it; a cleared description is read back as absent rather than as an empty string.
+    ///   - displayName: The updated display name of the organizational profile. Omit this field to keep the current display name. A display name is required, so it cannot be cleared.
+    ///   - organizationalAggregationConfiguration: The organizational monitoring boundary. Contains organizational unit or root entries and individual account entries that define the scope for the profile. Omit this field to keep the current boundary, or supply this structure with both its organizationalUnits and accounts lists empty to remove every monitored organizational unit and account. The field remains set either way — an emptied boundary is read back as a structure with two empty lists, not as an absent field.
+    ///   - pillars: The updated Amazon Web Services Well-Architected Framework pillars for the organizational profile. Omit this field to keep the current pillars. A profile must target at least one pillar, so an empty list is rejected.
+    ///   - profileArn: The Amazon Resource Name (ARN) of the organizational profile to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAgentOrganizationalProfile(
+        businessOverview: String? = nil,
+        clientToken: String? = UpdateAgentOrganizationalProfileRequest.idempotencyToken(),
+        deletionProtection: Bool? = nil,
+        description: String? = nil,
+        displayName: String? = nil,
+        organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil,
+        pillars: [Pillar]? = nil,
+        profileArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAgentOrganizationalProfileResponse {
+        let input = UpdateAgentOrganizationalProfileRequest(
+            businessOverview: businessOverview, 
+            clientToken: clientToken, 
+            deletionProtection: deletionProtection, 
+            description: description, 
+            displayName: displayName, 
+            organizationalAggregationConfiguration: organizationalAggregationConfiguration, 
+            pillars: pillars, 
+            profileArn: profileArn
+        )
+        return try await self.updateAgentOrganizationalProfile(input, logger: logger)
+    }
+
+    /// Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. Include only the fields you want to change. Any field you omit from the request keeps its current value, so you do not need to retrieve the profile first and resend the fields you are not changing. To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than returning an empty string. Omitting the field from the request leaves the stored value in place. description and businessOverview can be cleared this way. displayName cannot be cleared because a display name is required, though you can change it. pillars cannot be cleared because a profile must target at least one pillar.  aggregationConfiguration behaves differently because it is a list of per-account configurations rather than a text field. Supplying an empty list removes every account entry, but the field itself remains set: a subsequent read returns an empty list rather than omitting the field. Omitting it from the request keeps the stored entries.
     @Sendable
     @inlinable
     public func updateAgentProfile(_ input: UpdateAgentProfileRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAgentProfileResponse {
@@ -2985,17 +3550,17 @@ public struct WellArchitected: AWSService {
             logger: logger
         )
     }
-    /// Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings.
+    /// Updates an existing optimization profile's configuration, including its pillars, execution role, and aggregation settings. Include only the fields you want to change. Any field you omit from the request keeps its current value, so you do not need to retrieve the profile first and resend the fields you are not changing. To clear an optional text field, supply an empty string for it; the field is then unset, and a subsequent read omits it rather than returning an empty string. Omitting the field from the request leaves the stored value in place. description and businessOverview can be cleared this way. displayName cannot be cleared because a display name is required, though you can change it. pillars cannot be cleared because a profile must target at least one pillar.  aggregationConfiguration behaves differently because it is a list of per-account configurations rather than a text field. Supplying an empty list removes every account entry, but the field itself remains set: a subsequent read returns an empty list rather than omitting the field. Omitting it from the request keeps the stored entries.
     ///
     /// Parameters:
-    ///   - aggregationConfiguration: The updated aggregation configuration.
-    ///   - businessOverview: The updated business overview for the profile.
+    ///   - aggregationConfiguration: The updated aggregation configuration, as a list of per-account entries. Omit this field to keep the current entries, or supply an empty list to remove them all. The field remains set either way — an emptied configuration is read back as an empty list, not as an absent field.
+    ///   - businessOverview: The updated business overview for the profile. Omit this field to keep the current business overview, or supply an empty string to clear it; a cleared business overview is read back as absent rather than as an empty string.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
     ///   - deletionProtection: Indicates whether deletion protection is enabled for the profile.
-    ///   - description: The updated description of the profile.
-    ///   - displayName: The updated display name of the profile.
-    ///   - executionRoleArn: The updated ARN of the IAM execution role.
-    ///   - pillars: The updated Well-Architected Tool Framework pillars for the profile.
+    ///   - description: The updated description of the profile. Omit this field to keep the current description, or supply an empty string to clear it; a cleared description is read back as absent rather than as an empty string.
+    ///   - displayName: The updated display name of the profile. Omit this field to keep the current display name. A display name is required, so it cannot be cleared.
+    ///   - executionRoleArn: The updated ARN of the IAM execution role. Omit this field to keep the current execution role.
+    ///   - pillars: The updated Amazon Web Services Well-Architected Framework pillars for the profile. Omit this field to keep the current pillars. A profile must target at least one pillar, so an empty list is rejected.
     ///   - profileArn: The Amazon Resource Name (ARN) of the profile to update.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3650,7 +4215,7 @@ public struct WellArchitected: AWSService {
 extension WellArchitected {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: WellArchitected, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3721,7 +4286,7 @@ extension WellArchitected {
     /// Return PaginatorSequence for operation ``listAgentContexts(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - maxResults: 
+    ///   - maxResults: The maximum number of contexts to return in a single call. Default is 100.
     ///   - profileArn: The Amazon Resource Name (ARN) of the profile to list contexts for.
     ///   - logger: Logger used for logging
     @inlinable
@@ -3772,6 +4337,43 @@ extension WellArchitected {
             profileArn: profileArn
         )
         return self.listAgentGoalsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAgentOrganizationalReports(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentOrganizationalReportsPaginator(
+        _ input: ListAgentOrganizationalReportsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAgentOrganizationalReportsRequest, ListAgentOrganizationalReportsResponse> {
+        return .init(
+            input: input,
+            command: self.listAgentOrganizationalReports,
+            inputKey: \ListAgentOrganizationalReportsRequest.nextToken,
+            outputKey: \ListAgentOrganizationalReportsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAgentOrganizationalReports(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: Maximum number of items to return in a single page. Defaults to 100.
+    ///   - state: Optional filter restricting the response to reports in a single lifecycle state.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAgentOrganizationalReportsPaginator(
+        maxResults: Int? = nil,
+        state: OrganizationalReportState? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAgentOrganizationalReportsRequest, ListAgentOrganizationalReportsResponse> {
+        let input = ListAgentOrganizationalReportsRequest(
+            maxResults: maxResults, 
+            state: state
+        )
+        return self.listAgentOrganizationalReportsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listAgentProfiles(_:logger:)``.
@@ -4734,6 +5336,17 @@ extension WellArchitected.ListAgentGoalsRequest: AWSPaginateToken {
     }
 }
 
+extension WellArchitected.ListAgentOrganizationalReportsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentOrganizationalReportsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            state: self.state
+        )
+    }
+}
+
 extension WellArchitected.ListAgentProfilesRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> WellArchitected.ListAgentProfilesRequest {
@@ -5010,5 +5623,49 @@ extension WellArchitected.ListWorkloadsInput: AWSPaginateToken {
             nextToken: token,
             workloadNamePrefix: self.workloadNamePrefix
         )
+    }
+}
+
+// MARK: Waiters
+
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+extension WellArchitected {
+    /// Waiter for operation ``getAgentOrganizationalReport(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilAgentOrganizationalReportCompleted(
+        _ input: GetAgentOrganizationalReportRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<GetAgentOrganizationalReportRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("state", expected: "COMPLETED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("state", expected: "FAILED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("state", expected: "DELETING")),
+            ],
+            minDelayTime: .seconds(15),
+            maxDelayTime: .seconds(600),
+            command: self.getAgentOrganizationalReport
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``getAgentOrganizationalReport(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - reportId: Identifier of the report to retrieve.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilAgentOrganizationalReportCompleted(
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = GetAgentOrganizationalReportRequest(
+            reportId: reportId
+        )
+        try await self.waitUntilAgentOrganizationalReportCompleted(input, logger: logger)
     }
 }

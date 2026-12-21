@@ -207,7 +207,7 @@ extension SsmSap {
     // MARK: Shapes
 
     public struct Application: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of the Application Registry.
+        /// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use Id or Arn instead.
         public let appRegistryArn: String?
         /// The Amazon Resource Name (ARN) of the application.
         public let arn: String?
@@ -228,6 +228,21 @@ extension SsmSap {
         /// The type of the application.
         public let type: ApplicationType?
 
+        @inlinable
+        public init(arn: String? = nil, associatedApplicationArns: [String]? = nil, components: [String]? = nil, discoveryStatus: ApplicationDiscoveryStatus? = nil, id: String? = nil, lastUpdated: Date? = nil, status: ApplicationStatus? = nil, statusMessage: String? = nil, type: ApplicationType? = nil) {
+            self.appRegistryArn = nil
+            self.arn = arn
+            self.associatedApplicationArns = associatedApplicationArns
+            self.components = components
+            self.discoveryStatus = discoveryStatus
+            self.id = id
+            self.lastUpdated = lastUpdated
+            self.status = status
+            self.statusMessage = statusMessage
+            self.type = type
+        }
+
+        @available(*, deprecated, message: "Members appRegistryArn have been deprecated")
         @inlinable
         public init(appRegistryArn: String? = nil, arn: String? = nil, associatedApplicationArns: [String]? = nil, components: [String]? = nil, discoveryStatus: ApplicationDiscoveryStatus? = nil, id: String? = nil, lastUpdated: Date? = nil, status: ApplicationStatus? = nil, statusMessage: String? = nil, type: ApplicationType? = nil) {
             self.appRegistryArn = appRegistryArn
@@ -819,9 +834,17 @@ extension SsmSap {
         public let applicationArn: String?
         /// The ID of the application.
         public let applicationId: String?
-        /// The Amazon Resource Name (ARN) of the application registry.
+        /// The Amazon Resource Name (ARN) of the AWS Service Catalog AppRegistry application. This member is deprecated. Use ApplicationId or ApplicationArn instead.
         public let appRegistryArn: String?
 
+        @inlinable
+        public init(applicationArn: String? = nil, applicationId: String? = nil) {
+            self.applicationArn = applicationArn
+            self.applicationId = applicationId
+            self.appRegistryArn = nil
+        }
+
+        @available(*, deprecated, message: "Members appRegistryArn have been deprecated")
         @inlinable
         public init(applicationArn: String? = nil, applicationId: String? = nil, appRegistryArn: String? = nil) {
             self.applicationArn = applicationArn
@@ -1796,7 +1819,7 @@ extension SsmSap {
             try self.validate(self.sapInstanceNumber, name: "sapInstanceNumber", parent: name, pattern: "^[0-9]{2}$")
             try self.validate(self.sid, name: "sid", parent: name, pattern: "^[A-Z][A-Z0-9]{2}$")
             try self.tags?.forEach {
-                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[a-zA-Z+-=._:/]+$")
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z+-=._:/]+$")
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
             }
@@ -2137,7 +2160,7 @@ extension SsmSap {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(.+:){2,4}.+$|^arn:(.+:){1,3}.+\\/.+$")
             try self.tags.forEach {
-                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[a-zA-Z+-=._:/]+$")
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[a-zA-Z+-=._:/]+$")
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, min: 1)
             }
@@ -2174,7 +2197,7 @@ extension SsmSap {
         public func validate(name: String) throws {
             try self.validate(self.resourceArn, name: "resourceArn", parent: name, pattern: "^arn:(.+:){2,4}.+$|^arn:(.+:){1,3}.+\\/.+$")
             try self.tagKeys.forEach {
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^(?!aws:)[a-zA-Z+-=._:/]+$")
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[a-zA-Z+-=._:/]+$")
             }
         }
 

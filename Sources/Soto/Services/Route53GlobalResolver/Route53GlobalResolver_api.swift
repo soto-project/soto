@@ -219,30 +219,36 @@ public struct Route53GlobalResolver: AWSService {
     /// Parameters:
     ///   - cidr: The IP address or CIDR range that is allowed to send DNS queries to the Route 53 Global Resolver.
     ///   - clientToken: A unique string that identifies the request and ensures idempotency.
+    ///   - coreNetworkEndpointId: The ID of the core network endpoint to associate with this access source.
     ///   - dnsViewId: The ID of the DNS view to associate with this access source.
-    ///   - ipAddressType: The IP address type for this access source. Valid values are IPv4 and IPv6 (if the Route 53 Global Resolver supports dual-stack).
+    ///   - ipAddressType: The IP address type for this access source. Valid values are IPV4, IPV6, and NONE. If you provide a CIDR range, this defaults to IPV4; otherwise it defaults to NONE.
     ///   - name: A descriptive name for the access source.
     ///   - protocol: The DNS protocol that is permitted for this access source. Valid values are Do53 (DNS over port 53), DoT (DNS over TLS), and DoH (DNS over HTTPS).
+    ///   - segment: The name of the segment to associate with this access source.
     ///   - tags: Tags to associate with the access source.
     ///   - logger: Logger use during operation
     @inlinable
     public func createAccessSource(
-        cidr: String,
+        cidr: String? = nil,
         clientToken: String? = CreateAccessSourceInput.idempotencyToken(),
+        coreNetworkEndpointId: String? = nil,
         dnsViewId: String,
         ipAddressType: IpAddressType? = nil,
         name: String? = nil,
         protocol: DnsProtocol,
+        segment: String? = nil,
         tags: [String: String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateAccessSourceOutput {
         let input = CreateAccessSourceInput(
             cidr: cidr, 
             clientToken: clientToken, 
+            coreNetworkEndpointId: coreNetworkEndpointId, 
             dnsViewId: dnsViewId, 
             ipAddressType: ipAddressType, 
             name: name, 
             protocol: `protocol`, 
+            segment: segment, 
             tags: tags
         )
         return try await self.createAccessSource(input, logger: logger)
@@ -287,6 +293,50 @@ public struct Route53GlobalResolver: AWSService {
             tags: tags
         )
         return try await self.createAccessToken(input, logger: logger)
+    }
+
+    /// Creates a core network endpoint, which enables DNS resolution for Amazon Web Services Cloud WAN core network segments. The endpoint connects a Route 53 Global Resolver to an Amazon Web Services Cloud WAN core network so that resources attached to the core network can send DNS queries to the resolver.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    @Sendable
+    @inlinable
+    public func createCoreNetworkEndpoint(_ input: CreateCoreNetworkEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateCoreNetworkEndpointOutput {
+        try await self.client.execute(
+            operation: "CreateCoreNetworkEndpoint", 
+            path: "/core-network-endpoints", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a core network endpoint, which enables DNS resolution for Amazon Web Services Cloud WAN core network segments. The endpoint connects a Route 53 Global Resolver to an Amazon Web Services Cloud WAN core network so that resources attached to the core network can send DNS queries to the resolver.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that ensures the request is idempotent. Making the same request multiple times with the same clientToken produces the same result every time.
+    ///   - coreNetworkArn: The Amazon Resource Name (ARN) of the Amazon Web Services Cloud WAN core network to connect to this endpoint.
+    ///   - globalResolverId: The ID of the Route 53 Global Resolver to associate with this core network endpoint.
+    ///   - ipAddresses: The IP addresses that the core network endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+    ///   - name: A descriptive name for the core network endpoint.
+    ///   - tags: An array of user-defined keys and optional values that you can use to categorize and organize the core network endpoint.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createCoreNetworkEndpoint(
+        clientToken: String? = CreateCoreNetworkEndpointInput.idempotencyToken(),
+        coreNetworkArn: String,
+        globalResolverId: String,
+        ipAddresses: [CoreNetworkEndpointDnsIpInputItem],
+        name: String? = nil,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateCoreNetworkEndpointOutput {
+        let input = CreateCoreNetworkEndpointInput(
+            clientToken: clientToken, 
+            coreNetworkArn: coreNetworkArn, 
+            globalResolverId: globalResolverId, 
+            ipAddresses: ipAddresses, 
+            name: name, 
+            tags: tags
+        )
+        return try await self.createCoreNetworkEndpoint(input, logger: logger)
     }
 
     /// Creates a DNS view within a Route 53 Global Resolver. A DNS view models end users, user groups, networks, and devices, and serves as a parent resource that holds configurations controlling access, authorization, DNS firewall rules, and forwarding rules.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
@@ -469,6 +519,7 @@ public struct Route53GlobalResolver: AWSService {
     ///   - ipAddressType: The IP address type for the Route 53 Global Resolver. Valid values are IPV4 (default) or DUAL_STACK for both IPv4 and IPv6 support.
     ///   - name: A descriptive name for the Route 53 Global Resolver instance. Maximum length of 64 characters.
     ///   - observabilityRegion: The Amazon Web Services Region where query resolution logs and metrics will be aggregated and delivered. If not specified, logging is not enabled.
+    ///   - publicIpStatus: Specifies the public IP connectivity to configure for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
     ///   - regions: List of Amazon Web Services Regions where the Route 53 Global Resolver will operate. The resolver will be distributed across these Regions to provide global availability and low-latency DNS resolution.
     ///   - tags: Tags to associate with the Route 53 Global Resolver. Tags are key-value pairs that help you organize and identify your resources.
     ///   - logger: Logger use during operation
@@ -479,6 +530,7 @@ public struct Route53GlobalResolver: AWSService {
         ipAddressType: GlobalResolverIpAddressType? = nil,
         name: String,
         observabilityRegion: String? = nil,
+        publicIpStatus: PublicIpStatus? = nil,
         regions: [String],
         tags: [String: String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -489,6 +541,7 @@ public struct Route53GlobalResolver: AWSService {
             ipAddressType: ipAddressType, 
             name: name, 
             observabilityRegion: observabilityRegion, 
+            publicIpStatus: publicIpStatus, 
             regions: regions, 
             tags: tags
         )
@@ -551,6 +604,35 @@ public struct Route53GlobalResolver: AWSService {
             accessTokenId: accessTokenId
         )
         return try await self.deleteAccessToken(input, logger: logger)
+    }
+
+    /// Deletes a core network endpoint. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    @Sendable
+    @inlinable
+    public func deleteCoreNetworkEndpoint(_ input: DeleteCoreNetworkEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteCoreNetworkEndpointOutput {
+        try await self.client.execute(
+            operation: "DeleteCoreNetworkEndpoint", 
+            path: "/core-network-endpoints/{coreNetworkEndpointId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a core network endpoint. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    ///
+    /// Parameters:
+    ///   - coreNetworkEndpointId: The unique identifier of the core network endpoint to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteCoreNetworkEndpoint(
+        coreNetworkEndpointId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteCoreNetworkEndpointOutput {
+        let input = DeleteCoreNetworkEndpointInput(
+            coreNetworkEndpointId: coreNetworkEndpointId
+        )
+        return try await self.deleteCoreNetworkEndpoint(input, logger: logger)
     }
 
     /// Deletes a DNS view. This operation cannot be undone.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
@@ -815,6 +897,35 @@ public struct Route53GlobalResolver: AWSService {
             accessTokenId: accessTokenId
         )
         return try await self.getAccessToken(input, logger: logger)
+    }
+
+    /// Retrieves information about a core network endpoint.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    @Sendable
+    @inlinable
+    public func getCoreNetworkEndpoint(_ input: GetCoreNetworkEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetCoreNetworkEndpointOutput {
+        try await self.client.execute(
+            operation: "GetCoreNetworkEndpoint", 
+            path: "/core-network-endpoints/{coreNetworkEndpointId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves information about a core network endpoint.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    ///
+    /// Parameters:
+    ///   - coreNetworkEndpointId: The unique identifier of the core network endpoint to retrieve information about.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getCoreNetworkEndpoint(
+        coreNetworkEndpointId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetCoreNetworkEndpointOutput {
+        let input = GetCoreNetworkEndpointInput(
+            coreNetworkEndpointId: coreNetworkEndpointId
+        )
+        return try await self.getCoreNetworkEndpoint(input, logger: logger)
     }
 
     /// Retrieves information about a DNS view.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
@@ -1097,6 +1208,41 @@ public struct Route53GlobalResolver: AWSService {
             nextToken: nextToken
         )
         return try await self.listAccessTokens(input, logger: logger)
+    }
+
+    /// Lists the core network endpoints in your Amazon Web Services account, with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    @Sendable
+    @inlinable
+    public func listCoreNetworkEndpoints(_ input: ListCoreNetworkEndpointsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworkEndpointsOutput {
+        try await self.client.execute(
+            operation: "ListCoreNetworkEndpoints", 
+            path: "/core-network-endpoints", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the core network endpoints in your Amazon Web Services account, with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    ///
+    /// Parameters:
+    ///   - filters: Values to filter the results.
+    ///   - maxResults: The maximum number of results to retrieve in a single call.
+    ///   - nextToken: A pagination token used for large sets of results that can't be returned in a single response.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCoreNetworkEndpoints(
+        filters: [String: [String]]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCoreNetworkEndpointsOutput {
+        let input = ListCoreNetworkEndpointsInput(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listCoreNetworkEndpoints(input, logger: logger)
     }
 
     /// Lists all DNS views for a Route 53 Global Resolver with pagination support.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
@@ -1487,6 +1633,7 @@ public struct Route53GlobalResolver: AWSService {
     /// Parameters:
     ///   - accessSourceId: The unique identifier of the access source to update.
     ///   - cidr: The CIDR block for the access source.
+    ///   - dnsViewId: The ID of the DNS view to associate with this access source.
     ///   - ipAddressType: The IP address type for the access source.
     ///   - name: The name of the access source.
     ///   - protocol: The protocol for the access source.
@@ -1495,6 +1642,7 @@ public struct Route53GlobalResolver: AWSService {
     public func updateAccessSource(
         accessSourceId: String,
         cidr: String? = nil,
+        dnsViewId: String? = nil,
         ipAddressType: IpAddressType? = nil,
         name: String? = nil,
         protocol: DnsProtocol? = nil,
@@ -1503,6 +1651,7 @@ public struct Route53GlobalResolver: AWSService {
         let input = UpdateAccessSourceInput(
             accessSourceId: accessSourceId, 
             cidr: cidr, 
+            dnsViewId: dnsViewId, 
             ipAddressType: ipAddressType, 
             name: name, 
             protocol: `protocol`
@@ -1540,6 +1689,41 @@ public struct Route53GlobalResolver: AWSService {
             name: name
         )
         return try await self.updateAccessToken(input, logger: logger)
+    }
+
+    /// Updates the configuration of a core network endpoint. You can change the name and modify the IP addresses that the endpoint uses for DNS resolution.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    @Sendable
+    @inlinable
+    public func updateCoreNetworkEndpoint(_ input: UpdateCoreNetworkEndpointInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateCoreNetworkEndpointOutput {
+        try await self.client.execute(
+            operation: "UpdateCoreNetworkEndpoint", 
+            path: "/core-network-endpoints/{coreNetworkEndpointId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration of a core network endpoint. You can change the name and modify the IP addresses that the endpoint uses for DNS resolution.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions, but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
+    ///
+    /// Parameters:
+    ///   - coreNetworkEndpointId: The unique identifier of the core network endpoint to update.
+    ///   - name: The name of the core network endpoint.
+    ///   - updateIpAddresses: The IP address changes to apply to the core network endpoint. Use this parameter to add or remove the IP addresses that the endpoint uses to resolve DNS queries within the Amazon Web Services Cloud WAN core network.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateCoreNetworkEndpoint(
+        coreNetworkEndpointId: String,
+        name: String? = nil,
+        updateIpAddresses: [UpdateIpAddressEntry]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateCoreNetworkEndpointOutput {
+        let input = UpdateCoreNetworkEndpointInput(
+            coreNetworkEndpointId: coreNetworkEndpointId, 
+            name: name, 
+            updateIpAddresses: updateIpAddresses
+        )
+        return try await self.updateCoreNetworkEndpoint(input, logger: logger)
     }
 
     /// Updates the configuration of a DNS view.  Route 53 Global Resolver is a global service that supports resolvers in multiple Amazon Web Services Regions but you must specify the US East (Ohio) Region to create, update, or otherwise work with Route 53 Global Resolver resources. That is, for example, specify --region us-east-2 on Amazon Web Services CLI commands.
@@ -1704,6 +1888,7 @@ public struct Route53GlobalResolver: AWSService {
     ///   - ipAddressType: The IP address type for the Global Resolver. Valid values are IPV4 or DUAL_STACK for both IPv4 and IPv6 support.
     ///   - name: The name of the Global Resolver.
     ///   - observabilityRegion: The Amazon Web Services Regions in which the users' Global Resolver query resolution logs will be propagated.
+    ///   - publicIpStatus: Specifies the public IP connectivity to configure for the Route 53 Global Resolver. Public IP addresses let DNS clients send queries to the resolver over the internet. Valid values are the following:    ENABLED_RESERVED - Public IP connectivity is enabled, and the global anycast public IP addresses are reserved for the Route 53 Global Resolver.    DISABLED_RESERVED - Public IP connectivity is disabled, and the global anycast public IP addresses remain reserved for the Route 53 Global Resolver.    DISABLED_RELEASED - Public IP connectivity is disabled, and the global anycast public IP addresses are released.
     ///   - regions: The list of Amazon Web Services Regions where the Global Resolver will operate. The resolver will be distributed across these Regions to provide global availability and low-latency DNS resolution.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1713,6 +1898,7 @@ public struct Route53GlobalResolver: AWSService {
         ipAddressType: GlobalResolverIpAddressType? = nil,
         name: String? = nil,
         observabilityRegion: String? = nil,
+        publicIpStatus: PublicIpStatus? = nil,
         regions: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateGlobalResolverOutput {
@@ -1722,6 +1908,7 @@ public struct Route53GlobalResolver: AWSService {
             ipAddressType: ipAddressType, 
             name: name, 
             observabilityRegion: observabilityRegion, 
+            publicIpStatus: publicIpStatus, 
             regions: regions
         )
         return try await self.updateGlobalResolver(input, logger: logger)
@@ -1763,7 +1950,7 @@ public struct Route53GlobalResolver: AWSService {
 extension Route53GlobalResolver {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Route53GlobalResolver, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -1848,6 +2035,43 @@ extension Route53GlobalResolver {
             maxResults: maxResults
         )
         return self.listAccessTokensPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listCoreNetworkEndpoints(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCoreNetworkEndpointsPaginator(
+        _ input: ListCoreNetworkEndpointsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCoreNetworkEndpointsInput, ListCoreNetworkEndpointsOutput> {
+        return .init(
+            input: input,
+            command: self.listCoreNetworkEndpoints,
+            inputKey: \ListCoreNetworkEndpointsInput.nextToken,
+            outputKey: \ListCoreNetworkEndpointsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCoreNetworkEndpoints(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Values to filter the results.
+    ///   - maxResults: The maximum number of results to retrieve in a single call.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCoreNetworkEndpointsPaginator(
+        filters: [String: [String]]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCoreNetworkEndpointsInput, ListCoreNetworkEndpointsOutput> {
+        let input = ListCoreNetworkEndpointsInput(
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listCoreNetworkEndpointsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listDNSViews(_:logger:)``.
@@ -2160,6 +2384,17 @@ extension Route53GlobalResolver.ListAccessTokensInput: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListAccessTokensInput {
         return .init(
             dnsViewId: self.dnsViewId,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Route53GlobalResolver.ListCoreNetworkEndpointsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Route53GlobalResolver.ListCoreNetworkEndpointsInput {
+        return .init(
             filters: self.filters,
             maxResults: self.maxResults,
             nextToken: token

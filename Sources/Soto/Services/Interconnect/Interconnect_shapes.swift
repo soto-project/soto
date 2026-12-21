@@ -49,9 +49,24 @@ extension Interconnect {
         public var description: String { return self.rawValue }
     }
 
+    public enum EstimatedInstallationTimeUnit: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case businessDays = "BUSINESS_DAYS"
+        case calendarDays = "CALENDAR_DAYS"
+        case weeks = "WEEKS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RemoteAccountIdentifierType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case account = "account"
         case email = "email"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SearchStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case failed = "FAILED"
+        case partial = "PARTIAL"
+        case pending = "PENDING"
         public var description: String { return self.rawValue }
     }
 
@@ -164,7 +179,7 @@ extension Interconnect {
     public struct AcceptConnectionProposalRequest: AWSEncodableShape {
         /// An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request. The details of this request can be described using with DescribeConnectionProposal.
         public let activationKey: String
-        /// The Attach Point to which the connection should be associated.
+        /// The AttachPoint to which the connection should be associated.
         public let attachPoint: AttachPoint
         /// Idempotency token used for the request.
         public let clientToken: String?
@@ -219,12 +234,46 @@ extension Interconnect {
         }
     }
 
+    public struct Address: AWSEncodableShape & AWSDecodableShape {
+        /// The building or street number.
+        public let addressNumber: String?
+        /// The ISO 3166 two-letter or three-letter country code.
+        public let country: String
+        /// The city or locality.
+        public let locality: String
+        /// The postal code.
+        public let postalCode: String
+        /// The state, province or region.
+        public let region: String
+        /// The street name.
+        public let street: String
+
+        @inlinable
+        public init(addressNumber: String? = nil, country: String, locality: String, postalCode: String, region: String, street: String) {
+            self.addressNumber = addressNumber
+            self.country = country
+            self.locality = locality
+            self.postalCode = postalCode
+            self.region = region
+            self.street = street
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case addressNumber = "addressNumber"
+            case country = "country"
+            case locality = "locality"
+            case postalCode = "postalCode"
+            case region = "region"
+            case street = "street"
+        }
+    }
+
     public struct AttachPointDescriptor: AWSDecodableShape {
         /// The identifier for the specific type of the AttachPoint.
         public let identifier: String
         /// The descriptive name of the identifier attach point.
         public let name: String
-        /// The type of this AttachPoint, which will dictate the syntax of the identifier. Current types include:   ARN   DirectConnect Gateway
+        /// The type of identifier for the AttachPoint, which will dictate the syntax of the identifier. Current types include:   ARN   DirectConnect Gateway
         public let type: AttachPointType
 
         @inlinable
@@ -260,19 +309,19 @@ extension Interconnect {
     }
 
     public struct Connection: AWSDecodableShape {
-        /// The Activation Key associated to this connection.
+        /// The Activation Key associated to this Connection.
         public let activationKey: String
         /// An ARN of a Connection object.
         public let arn: String
-        /// The Attach Point to which the connection should be associated."
+        /// The Attach Point to which the Connection should be associated.
         public let attachPoint: AttachPoint
-        /// The specific selected bandwidth of this connection.
+        /// The specific selected bandwidth of this Connection.
         public let bandwidth: String
-        /// The billing tier this connection is currently assigned.
+        /// The billing tier this Connection is currently assigned.
         public let billingTier: Int?
-        /// A descriptive name for the connection.
+        /// A descriptive name for the Connection.
         public let description: String
-        /// The specific Environment this connection is placed upon.
+        /// The specific Environment this Connection is placed upon.
         public let environmentId: String
         /// The short identifier of the connection object.
         public let id: String
@@ -282,9 +331,9 @@ extension Interconnect {
         public let ownerAccount: String
         /// The provider on the remote side of this Connection.
         public let provider: Provider
-        /// An identifier used by both AWS and the remote partner to identify the specific connection.
+        /// An identifier used by both Amazon Web Services and the remote partner to identify the specific Connection.
         public let sharedId: String
-        ///    requested: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.    pending: The connection has been accepted and is being provisioned between AWS and the Partner.    available: The connection has been fully provisioned between AWS and the Partner.    deleting: The connection is being deleted.    deleted: The connection has been deleted.    failed: The connection has failed to be created.    updating: The connection is being updated.
+        ///    requested: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.    pending: The connection has been accepted and is being provisioned between Amazon Web Services and the Partner.    available: The connection has been fully provisioned between Amazon Web Services and the Partner.    deleting: The connection is being deleted.    deleted: The connection has been deleted.    failed: The connection has failed to be created.    updating: The connection is being updated.
         public let state: ConnectionState
         /// The tags on the Connection
         public let tags: [String: String]?
@@ -332,11 +381,11 @@ extension Interconnect {
     public struct ConnectionSummary: AWSDecodableShape {
         /// The ARN of the Connection
         public let arn: String
-        /// The Attach Point to which the connection should be associated.
+        /// The Attach Point to which the Connection should be associated.
         public let attachPoint: AttachPoint
         /// The bandwidth of the Connection
         public let bandwidth: String
-        /// The billing tier this connection is currently assigned.
+        /// The billing tier this Connection is currently assigned.
         public let billingTier: Int?
         /// A descriptive name of the Connection
         public let description: String
@@ -348,9 +397,9 @@ extension Interconnect {
         public let location: String
         /// The provider on the remote end of this Connection
         public let provider: Provider
-        /// An identifier used by both AWS and the remote partner to identify the specific connection.
+        /// An identifier used by both Amazon Web Services and the remote partner to identify the specific Connection.
         public let sharedId: String
-        ///    requested: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.    pending: The connection has been accepted and is being provisioned between AWS and the Partner.    available: The connection has been fully provisioned between AWS and the Partner.    deleting: The connection is being deleted.    deleted: The connection has been deleted.    failed: The connection has failed to be created.    updating: The connection is being updated.
+        ///    requested: The initial state of a connection. The state will remain here until the Connection is accepted on the Partner portal.    pending: The connection has been accepted and is being provisioned between Amazon Web Services and the Partner.    available: The connection has been fully provisioned between Amazon Web Services and the Partner.    deleting: The connection is being deleted.    deleted: The connection has been deleted.    failed: The connection has failed to be created.    updating: The connection is being updated.
         public let state: ConnectionState
         /// The product variant supplied by this resource.
         public let type: String
@@ -388,7 +437,7 @@ extension Interconnect {
     }
 
     public struct CreateConnectionRequest: AWSEncodableShape {
-        /// The Attach Point to which the connection should be associated."
+        /// The AttachPoint to which the connection should be associated.
         public let attachPoint: AttachPoint
         /// The desired bandwidth of the requested Connection
         public let bandwidth: String
@@ -582,6 +631,28 @@ extension Interconnect {
         }
     }
 
+    public struct EstimatedInstallationTime: AWSDecodableShape {
+        /// The high end of the estimated range.
+        public let max: Int
+        /// The low end of the estimated range.
+        public let min: Int
+        /// The unit of the range. Possible values:    CALENDAR_DAYS – Calendar days.    BUSINESS_DAYS – Business days.    WEEKS – Weeks.
+        public let unit: EstimatedInstallationTimeUnit
+
+        @inlinable
+        public init(max: Int, min: Int, unit: EstimatedInstallationTimeUnit) {
+            self.max = max
+            self.min = min
+            self.unit = unit
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case max = "max"
+            case min = "min"
+            case unit = "unit"
+        }
+    }
+
     public struct GetConnectionRequest: AWSEncodableShape {
         /// The identifier of the requested Connection
         public let identifier: String
@@ -646,6 +717,44 @@ extension Interconnect {
 
         private enum CodingKeys: String, CodingKey {
             case environment = "environment"
+        }
+    }
+
+    public struct GetPartnerAvailabilitySearchRequest: AWSEncodableShape {
+        /// The identifier of the search, as returned by StartPartnerAvailabilitySearch.
+        public let searchIdentifier: String
+
+        @inlinable
+        public init(searchIdentifier: String) {
+            self.searchIdentifier = searchIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.searchIdentifier, name: "searchIdentifier", parent: name, max: 36)
+            try self.validate(self.searchIdentifier, name: "searchIdentifier", parent: name, min: 36)
+            try self.validate(self.searchIdentifier, name: "searchIdentifier", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case searchIdentifier = "searchIdentifier"
+        }
+    }
+
+    public struct GetPartnerAvailabilitySearchResponse: AWSDecodableShape {
+        /// The PartnerAvailabilitySearchMetadata of the search, including its status.
+        public let metadata: PartnerAvailabilitySearchMetadata
+        /// The PartnerAvailabilitySearchResult objects received so far, one for each partner that has responded.
+        public let results: [PartnerAvailabilitySearchResult]
+
+        @inlinable
+        public init(metadata: PartnerAvailabilitySearchMetadata, results: [PartnerAvailabilitySearchResult]) {
+            self.metadata = metadata
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case metadata = "metadata"
+            case results = "results"
         }
     }
 
@@ -814,8 +923,51 @@ extension Interconnect {
         }
     }
 
+    public struct ListPartnerAvailabilitySearchesRequest: AWSEncodableShape {
+        /// The max number of list results in a single paginated response. The default is 100.
+        public let maxResults: Int?
+        /// A pagination token from a previous paginated response indicating you wish to get the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1024)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListPartnerAvailabilitySearchesResponse: AWSDecodableShape {
+        /// The list of PartnerAvailabilitySearchSummary objects.
+        public let items: [PartnerAvailabilitySearchSummary]
+        /// A pagination token for use in subsequent calls to fetch the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [PartnerAvailabilitySearchSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
-        /// The resource ARN for which to list tags.
+        /// The resource ARN for which to list tags. Currently this must be an ARN for a Connection resource.
         public let arn: String
 
         @inlinable
@@ -848,8 +1000,160 @@ extension Interconnect {
         }
     }
 
+    public struct PartnerAvailabilitySearchMetadata: AWSDecodableShape {
+        /// The standardized Address that was searched.
+        public let address: Address
+        /// The time the search started.
+        public let createdAt: Date
+        /// The identifier of the search.
+        public let id: String
+        /// The status of the search. Possible values:    PENDING – The search is running and is waiting for partners to respond.    COMPLETE – All partners responded.    PARTIAL – Some partners responded and some did not.    FAILED – No partner responded.
+        public let status: SearchStatus
+        /// The time the search was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(address: Address, createdAt: Date, id: String, status: SearchStatus, updatedAt: Date) {
+            self.address = address
+            self.createdAt = createdAt
+            self.id = id
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case address = "address"
+            case createdAt = "createdAt"
+            case id = "id"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct PartnerAvailabilitySearchResult: AWSDecodableShape {
+        /// The bandwidths the partner offers at the address.
+        public let availableBandwidths: [String]
+        /// The Address as standardized by the partner.
+        public let canonicalAddress: Address
+        /// The EstimatedInstallationTime for the partner to install connectivity at the address.
+        public let estimatedInstallationTime: EstimatedInstallationTime?
+        /// A link to more information from the partner about connectivity at the address.
+        public let moreInformationUri: String?
+        /// The identifier of the partner.
+        public let partnerId: String
+        /// The name of the partner.
+        public let partnerName: String
+        /// A link to the partner's portal, where you can order connectivity at the address.
+        public let partnerPortal: String?
+        /// The port types the partner offers at the address.
+        public let portTypes: [String]?
+        /// The partner's service level agreement (SLA), as an availability percentage. For example, 99.95.
+        public let sla: Double?
+        /// The partner's coverage at the address. Possible values:    ON_NET – The address is on the partner's network.    NEAR_BY_FACILITY – The partner has a facility near the address.    AVAILABLE – The partner can provide connectivity at the address.    NOT_AVAILABLE – The partner cannot provide connectivity at the address.
+        public let status: String
+
+        @inlinable
+        public init(availableBandwidths: [String], canonicalAddress: Address, estimatedInstallationTime: EstimatedInstallationTime? = nil, moreInformationUri: String? = nil, partnerId: String, partnerName: String, partnerPortal: String? = nil, portTypes: [String]? = nil, sla: Double? = nil, status: String) {
+            self.availableBandwidths = availableBandwidths
+            self.canonicalAddress = canonicalAddress
+            self.estimatedInstallationTime = estimatedInstallationTime
+            self.moreInformationUri = moreInformationUri
+            self.partnerId = partnerId
+            self.partnerName = partnerName
+            self.partnerPortal = partnerPortal
+            self.portTypes = portTypes
+            self.sla = sla
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availableBandwidths = "availableBandwidths"
+            case canonicalAddress = "canonicalAddress"
+            case estimatedInstallationTime = "estimatedInstallationTime"
+            case moreInformationUri = "moreInformationUri"
+            case partnerId = "partnerId"
+            case partnerName = "partnerName"
+            case partnerPortal = "partnerPortal"
+            case portTypes = "portTypes"
+            case sla = "sla"
+            case status = "status"
+        }
+    }
+
+    public struct PartnerAvailabilitySearchSummary: AWSDecodableShape {
+        /// The time the search started.
+        public let createdAt: Date
+        /// The identifier of the search.
+        public let id: String
+        /// The status of the search. Possible values:    PENDING – The search is running and is waiting for partners to respond.    COMPLETE – All partners responded.    PARTIAL – Some partners responded and some did not.    FAILED – No partner responded.
+        public let status: SearchStatus
+        /// The time the search was last updated.
+        public let updatedAt: Date
+
+        @inlinable
+        public init(createdAt: Date, id: String, status: SearchStatus, updatedAt: Date) {
+            self.createdAt = createdAt
+            self.id = id
+            self.status = status
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case id = "id"
+            case status = "status"
+            case updatedAt = "updatedAt"
+        }
+    }
+
+    public struct StartPartnerAvailabilitySearchRequest: AWSEncodableShape {
+        /// The Address to search for partner connectivity.
+        public let address: Address
+        /// Limit results to partners that offer this bandwidth, for example 1Gbps.
+        public let bandwidth: String?
+        /// A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search.
+        public let clientToken: String?
+
+        @inlinable
+        public init(address: Address, bandwidth: String? = nil, clientToken: String? = StartPartnerAvailabilitySearchRequest.idempotencyToken()) {
+            self.address = address
+            self.bandwidth = bandwidth
+            self.clientToken = clientToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bandwidth, name: "bandwidth", parent: name, max: 8)
+            try self.validate(self.bandwidth, name: "bandwidth", parent: name, min: 1)
+            try self.validate(self.bandwidth, name: "bandwidth", parent: name, pattern: "^\\d+[MG]bps$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case address = "address"
+            case bandwidth = "bandwidth"
+            case clientToken = "clientToken"
+        }
+    }
+
+    public struct StartPartnerAvailabilitySearchResponse: AWSDecodableShape {
+        /// The standardized form of the requested Address that the search uses.
+        public let canonicalAddress: Address
+        /// The identifier of the search.
+        public let id: String
+
+        @inlinable
+        public init(canonicalAddress: Address, id: String) {
+            self.canonicalAddress = canonicalAddress
+            self.id = id
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case canonicalAddress = "canonicalAddress"
+            case id = "id"
+        }
+    }
+
     public struct TagResourceRequest: AWSEncodableShape {
-        /// The ARN of the resource that should receive the new tags.
+        /// The ARN of the resource that should receive the new tags. Currently this must be an ARN for a Connection resource.
         public let arn: String
         /// A map of tags to apply to the specified resource.
         public let tags: [String: String]
@@ -882,7 +1186,7 @@ extension Interconnect {
     }
 
     public struct UntagResourceRequest: AWSEncodableShape {
-        /// The ARN of the resource from which the specified tags should be removed.
+        /// The ARN of the resource from which the specified tags should be removed. Currently this must be an ARN for a Connection resource.
         public let arn: String
         /// The list of tag keys that should be removed from the resource.
         public let tagKeys: [String]
@@ -992,6 +1296,7 @@ extension Interconnect {
 public struct InterconnectErrorType: AWSErrorType {
     enum Code: String {
         case accessDeniedException = "AccessDeniedException"
+        case conflictException = "ConflictException"
         case interconnectClientException = "InterconnectClientException"
         case interconnectServerException = "InterconnectServerException"
         case interconnectValidationException = "InterconnectValidationException"
@@ -1020,6 +1325,8 @@ public struct InterconnectErrorType: AWSErrorType {
 
     /// The calling principal is not allowed to access the specified resource, or the resource does not exist.
     public static var accessDeniedException: Self { .init(.accessDeniedException) }
+    /// The request was denied due to a conflict.
+    public static var conflictException: Self { .init(.conflictException) }
     /// The request was denied due to incorrect client supplied parameters.
     public static var interconnectClientException: Self { .init(.interconnectClientException) }
     /// The request resulted in an exception internal to the service.

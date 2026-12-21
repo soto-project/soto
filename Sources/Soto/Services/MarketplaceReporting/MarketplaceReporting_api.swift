@@ -80,6 +80,79 @@ public struct MarketplaceReporting: AWSService {
 
     // MARK: API Calls
 
+    /// Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
+    @Sendable
+    @inlinable
+    public func createDataSubscription(_ input: CreateDataSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDataSubscriptionOutput {
+        try await self.client.execute(
+            operation: "CreateDataSubscription", 
+            path: "/createDataSubscription", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a data subscription that delivers a seller dataset to an S3 bucket in the caller's AWS account on a schedule. The delivery destination is validated before the subscription is created: the service performs a test write to the bucket as its delivery principal using the supplied KMS key. Subscriptions are immutable; delete and recreate to change one.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that ensures the idempotency of the request. Reusing a token within 24 hours with the same parameters returns the original subscription; reusing it with different parameters is rejected.
+    ///   - datasetIdentifier: The ARN of the seller dataset to subscribe to. The account in the ARN must be the calling account.
+    ///   - deliveryMethod: How the dataset is delivered.
+    ///   - kmsKeyArn: The ARN of the caller-owned KMS key used to encrypt delivered objects.
+    ///   - s3Arn: The ARN of the S3 bucket in the caller's account that receives deliveries.
+    ///   - tags: Tags to apply to the new subscription. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createDataSubscription(
+        clientToken: String? = nil,
+        datasetIdentifier: String,
+        deliveryMethod: DeliveryMethod,
+        kmsKeyArn: String,
+        s3Arn: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateDataSubscriptionOutput {
+        let input = CreateDataSubscriptionInput(
+            clientToken: clientToken, 
+            datasetIdentifier: datasetIdentifier, 
+            deliveryMethod: deliveryMethod, 
+            kmsKeyArn: kmsKeyArn, 
+            s3Arn: s3Arn, 
+            tags: tags
+        )
+        return try await self.createDataSubscription(input, logger: logger)
+    }
+
+    /// Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
+    @Sendable
+    @inlinable
+    public func deleteDataSubscription(_ input: DeleteDataSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteDataSubscriptionOutput {
+        try await self.client.execute(
+            operation: "DeleteDataSubscription", 
+            path: "/deleteDataSubscription", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a data subscription owned by the calling account. Delivery stops immediately; data already delivered stays in the caller's bucket. Deleting an already-deleted subscription succeeds.
+    ///
+    /// Parameters:
+    ///   - dataSubscriptionIdentifier: The ARN of the data subscription to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteDataSubscription(
+        dataSubscriptionIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteDataSubscriptionOutput {
+        let input = DeleteDataSubscriptionInput(
+            dataSubscriptionIdentifier: dataSubscriptionIdentifier
+        )
+        return try await self.deleteDataSubscription(input, logger: logger)
+    }
+
     /// Generates an embedding URL for an Amazon QuickSight dashboard for an anonymous user.  This API is available only to Amazon Web Services Organization management accounts or delegated administrators registered for the procurement insights (procurement-insights.marketplace.amazonaws.com) feature.  The following rules apply to a generated URL:   It contains a temporary bearer token, valid for 5 minutes after it is generated. Once redeemed within that period, it cannot be re-used again.   It has a session lifetime of one hour. The 5-minute validity period runs separately from the session lifetime.
     @Sendable
     @inlinable
@@ -97,7 +170,7 @@ public struct MarketplaceReporting: AWSService {
     ///
     /// Parameters:
     ///   - dashboardIdentifier: The ARN of the requested dashboard.
-    ///   - embeddingDomains: Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under  https://aws.amazon.com.
+    ///   - embeddingDomains: Fully qualified domains that you add to the allow list for access to the generated URL that is then embedded. You can list up to two domains or subdomains in each API call. To include all subdomains under a specific domain, use *. For example, https://*.amazon.com includes all subdomains under https://aws.amazon.com.
     ///   - logger: Logger use during operation
     @inlinable
     public func getBuyerDashboard(
@@ -111,13 +184,216 @@ public struct MarketplaceReporting: AWSService {
         )
         return try await self.getBuyerDashboard(input, logger: logger)
     }
+
+    /// Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
+    @Sendable
+    @inlinable
+    public func getDataSubscription(_ input: GetDataSubscriptionInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDataSubscriptionOutput {
+        try await self.client.execute(
+            operation: "GetDataSubscription", 
+            path: "/getDataSubscription", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the full details of a data subscription owned by the calling account, including its delivery status and how far delivery has progressed.
+    ///
+    /// Parameters:
+    ///   - dataSubscriptionIdentifier: The ARN of the data subscription.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDataSubscription(
+        dataSubscriptionIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDataSubscriptionOutput {
+        let input = GetDataSubscriptionInput(
+            dataSubscriptionIdentifier: dataSubscriptionIdentifier
+        )
+        return try await self.getDataSubscription(input, logger: logger)
+    }
+
+    /// Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+    @Sendable
+    @inlinable
+    public func listDataSubscriptions(_ input: ListDataSubscriptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListDataSubscriptionsOutput {
+        try await self.client.execute(
+            operation: "ListDataSubscriptions", 
+            path: "/listDataSubscriptions", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the data subscriptions owned by the calling account. Deleted subscriptions are not listed; use GetDataSubscription to retrieve a deleted subscription by its ARN.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of subscriptions to return per page.
+    ///   - nextToken: Opaque pagination token from a previous response.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listDataSubscriptions(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListDataSubscriptionsOutput {
+        let input = ListDataSubscriptionsInput(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listDataSubscriptions(input, logger: logger)
+    }
+
+    /// Lists the tags on a data subscription owned by the calling account.
+    @Sendable
+    @inlinable
+    public func listTagsForResource(_ input: ListTagsForResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceOutput {
+        try await self.client.execute(
+            operation: "ListTagsForResource", 
+            path: "/listTagsForResource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the tags on a data subscription owned by the calling account.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The ARN of the data subscription.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTagsForResource(
+        resourceArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTagsForResourceOutput {
+        let input = ListTagsForResourceInput(
+            resourceArn: resourceArn
+        )
+        return try await self.listTagsForResource(input, logger: logger)
+    }
+
+    /// Adds or overwrites tags on a data subscription owned by the calling account.
+    @Sendable
+    @inlinable
+    public func tagResource(_ input: TagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceOutput {
+        try await self.client.execute(
+            operation: "TagResource", 
+            path: "/tagResource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds or overwrites tags on a data subscription owned by the calling account.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The ARN of the data subscription to tag.
+    ///   - tags: The tags to add or overwrite. Up to 50 tags; key length 1-128, value length 0-256; keys beginning with the reserved `aws:` prefix are rejected.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func tagResource(
+        resourceArn: String,
+        tags: [String: String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> TagResourceOutput {
+        let input = TagResourceInput(
+            resourceArn: resourceArn, 
+            tags: tags
+        )
+        return try await self.tagResource(input, logger: logger)
+    }
+
+    /// Removes the named tag keys from a data subscription owned by the calling account.
+    @Sendable
+    @inlinable
+    public func untagResource(_ input: UntagResourceInput, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceOutput {
+        try await self.client.execute(
+            operation: "UntagResource", 
+            path: "/untagResource", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the named tag keys from a data subscription owned by the calling account.
+    ///
+    /// Parameters:
+    ///   - resourceArn: The ARN of the data subscription to untag.
+    ///   - tagKeys: The tag keys to remove.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func untagResource(
+        resourceArn: String,
+        tagKeys: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UntagResourceOutput {
+        let input = UntagResourceInput(
+            resourceArn: resourceArn, 
+            tagKeys: tagKeys
+        )
+        return try await self.untagResource(input, logger: logger)
+    }
 }
 
 extension MarketplaceReporting {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MarketplaceReporting, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
+    }
+}
+
+// MARK: Paginators
+
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+extension MarketplaceReporting {
+    /// Return PaginatorSequence for operation ``listDataSubscriptions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDataSubscriptionsPaginator(
+        _ input: ListDataSubscriptionsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListDataSubscriptionsInput, ListDataSubscriptionsOutput> {
+        return .init(
+            input: input,
+            command: self.listDataSubscriptions,
+            inputKey: \ListDataSubscriptionsInput.nextToken,
+            outputKey: \ListDataSubscriptionsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listDataSubscriptions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of subscriptions to return per page.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listDataSubscriptionsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListDataSubscriptionsInput, ListDataSubscriptionsOutput> {
+        let input = ListDataSubscriptionsInput(
+            maxResults: maxResults
+        )
+        return self.listDataSubscriptionsPaginator(input, logger: logger)
+    }
+}
+
+extension MarketplaceReporting.ListDataSubscriptionsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceReporting.ListDataSubscriptionsInput {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
     }
 }

@@ -48,6 +48,12 @@ extension EFS {
         public var description: String { return self.rawValue }
     }
 
+    public enum NetworkOrigin: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case awsNetwork = "AWS_NETWORK"
+        case externalNetwork = "EXTERNAL_NETWORK"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PerformanceMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case generalPurpose = "generalPurpose"
         case maxIo = "maxIO"
@@ -358,9 +364,9 @@ extension EFS {
         public let backup: Bool?
         /// A string of up to 64 ASCII characters. Amazon EFS uses this to ensure idempotent creation.
         public let creationToken: String
-        /// A Boolean value that, if true, creates an encrypted file system. When creating an encrypted file system, you have the option of specifying an existing Key Management Service key (KMS key). If you don't specify a KMS key, then the default KMS key for Amazon EFS, /aws/elasticfilesystem, is used to protect the encrypted file system.
+        /// Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems. The file system is encrypted even if you set this value to false. When creating a file system, you can specify an existing Key Management Service key (KMS key). If you don't specify a KMS key, then the default KMS key for Amazon EFS, /aws/elasticfilesystem, protects the file system.
         public let encrypted: Bool?
-        /// The ID of the KMS key that you want to use to protect the encrypted file system. This parameter is required only if you want to use a non-default KMS key. If this parameter is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS key ID using the following formats:   Key ID - A unique identifier of the key, for example 1234abcd-12ab-34cd-56ef-1234567890ab.   ARN - An Amazon Resource Name (ARN) for the key, for example arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab.   Key alias - A previously created display name for a key, for example alias/projectKey1.   Key alias ARN - An ARN for a key alias, for example arn:aws:kms:us-west-2:444455556666:alias/projectKey1.   If you use KmsKeyId, you must set the CreateFileSystemRequest$Encrypted  parameter to true.  EFS accepts only symmetric KMS keys. You cannot use asymmetric  KMS keys with Amazon EFS file systems.
+        /// The ID of the KMS key that you want to use to protect the encrypted file system. This parameter is required only if you want to use a non-default KMS key. If this parameter is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS key ID using the following formats:   Key ID - A unique identifier of the key, for example 1234abcd-12ab-34cd-56ef-1234567890ab.   ARN - An Amazon Resource Name (ARN) for the key, for example arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab.   Key alias - A previously created display name for a key, for example alias/projectKey1.   Key alias ARN - An ARN for a key alias, for example arn:aws:kms:us-west-2:444455556666:alias/projectKey1.    EFS accepts only symmetric KMS keys. You cannot use asymmetric  KMS keys with Amazon EFS file systems.
         public let kmsKeyId: String?
         /// The performance mode of the file system. We recommend generalPurpose performance mode for all file systems. File systems using the maxIO performance mode can scale to higher levels of aggregate throughput and operations per second with a tradeoff of slightly higher latencies for most file operations. The performance mode can't be changed after the file system has been created. The maxIO mode is not supported on One Zone file systems.  Due to the higher per-operation latencies with Max I/O, we recommend using General Purpose performance mode for all file systems.  Default is generalPurpose.
         public let performanceMode: PerformanceMode?
@@ -412,18 +418,74 @@ extension EFS {
         }
     }
 
+    public struct CreateMountSessionRequest: AWSEncodableShape {
+        /// The ID of the file system for which to create the mount session.
+        public let fileSystemId: String
+        /// Indicates whether the client connects to the file system from within the Amazon Web Services Cloud (AWS_NETWORK). External network (EXTERNAL_NETWORK) connections are not supported.
+        public let networkOrigin: NetworkOrigin?
+        /// The ID of the Availability Zone (for example, use1-az1) in which you prefer the returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region as the file system. This preference is best effort: if Amazon EFS can't provide an endpoint in the preferred Availability Zone, it returns endpoints in another Availability Zone instead of failing the request. If you don't specify a value, Amazon EFS returns endpoints without an Availability Zone preference.
+        public let preferredAvailabilityZoneId: String?
+
+        @inlinable
+        public init(fileSystemId: String, networkOrigin: NetworkOrigin? = nil, preferredAvailabilityZoneId: String? = nil) {
+            self.fileSystemId = fileSystemId
+            self.networkOrigin = networkOrigin
+            self.preferredAvailabilityZoneId = preferredAvailabilityZoneId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.fileSystemId, key: "FileSystemId")
+            try container.encodeIfPresent(self.networkOrigin, forKey: .networkOrigin)
+            try container.encodeIfPresent(self.preferredAvailabilityZoneId, forKey: .preferredAvailabilityZoneId)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, max: 128)
+            try self.validate(self.fileSystemId, name: "fileSystemId", parent: name, pattern: "^(arn:aws[-a-z]*:elasticfilesystem:[0-9a-z-:]+:file-system/fs-[0-9a-f]{8,40}|fs-[0-9a-f]{8,40})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case networkOrigin = "NetworkOrigin"
+            case preferredAvailabilityZoneId = "PreferredAvailabilityZoneId"
+        }
+    }
+
+    public struct CreateMountSessionResponse: AWSDecodableShape {
+        /// The endpoints that you can use to mount the file system. Each endpoint includes an IP address, a port, and a mount token.
+        public let endpoints: [MountSessionEndpoint]?
+        /// The ID of the file system that the mount session applies to.
+        public let fileSystemId: String?
+        /// The ID of the preferred Availability Zone that was specified in the request, if any. The Availability Zone of an individual endpoint can differ from this value.
+        public let preferredAvailabilityZoneId: String?
+
+        @inlinable
+        public init(endpoints: [MountSessionEndpoint]? = nil, fileSystemId: String? = nil, preferredAvailabilityZoneId: String? = nil) {
+            self.endpoints = endpoints
+            self.fileSystemId = fileSystemId
+            self.preferredAvailabilityZoneId = preferredAvailabilityZoneId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case endpoints = "Endpoints"
+            case fileSystemId = "FileSystemId"
+            case preferredAvailabilityZoneId = "PreferredAvailabilityZoneId"
+        }
+    }
+
     public struct CreateMountTargetRequest: AWSEncodableShape {
         /// The ID of the file system for which to create the mount target.
         public let fileSystemId: String
-        /// If the IP address type for the mount target is IPv4, then specify the IPv4 address within the address range of the specified subnet.
+        /// If the IpAddressType for the mount target is IPv4 ( IPV4_ONLY or DUAL_STACK), then specify the IPv4 address to use. If you do not specify an IpAddress, then Amazon EFS selects an unused IP address from the subnet specified for SubnetId.
         public let ipAddress: String?
-        /// Specify the type of IP address of the mount target you are creating. Options are IPv4, dual stack, or IPv6. If you don’t specify an IpAddressType, then IPv4 is used.   IPV4_ONLY – Create mount target with IPv4 only subnet or dual-stack subnet.   DUAL_STACK – Create mount target with dual-stack subnet.   IPV6_ONLY – Create mount target with IPv6 only subnet.    Creating IPv6 mount target only ENI in dual-stack subnet is not supported.
+        /// The IP address type for the mount target. The possible values are IPV4_ONLY (only IPv4 addresses), IPV6_ONLY (only IPv6 addresses), and DUAL_STACK (dual-stack, both IPv4 and IPv6 addresses). If you don’t specify an IpAddressType, then IPV4_ONLY is used.  The IPAddressType must match the IP type of the subnet. Additionally, the IPAddressType parameter overrides the value set as the default IP address for the subnet in the VPC. For example, if the IPAddressType is IPV4_ONLY and AssignIpv6AddressOnCreation is true, then IPv4 is used for the mount target. For more information, see Modify the IP addressing attributes of your subnet.
         public let ipAddressType: IpAddressType?
-        /// If the IP address type for the mount target is IPv6, then specify the IPv6 address within the address range of the specified subnet.
+        /// If the IPAddressType for the mount target is IPv6 (IPV6_ONLY or DUAL_STACK), then specify the IPv6 address to use. If you do not specify an Ipv6Address, then Amazon EFS selects an unused IP address from the subnet specified for SubnetId.
         public let ipv6Address: String?
-        /// VPC security group IDs, of the form sg-xxxxxxxx. These must be for the same VPC as the subnet specified. The maximum number of security groups depends on account quota. For more information, see Amazon VPC Quotas in the Amazon VPC User Guide (see the Security Groups table).
+        /// VPC security group IDs, of the form sg-xxxxxxxx. These must be for the same VPC as the subnet specified. The maximum number of security groups depends on account quota. For more information, see Amazon VPC Quotas in the Amazon VPC User Guide (see the Security Groups table). If you don't specify a security group, then Amazon EFS uses the default security group for the subnet's VPC.
         public let securityGroups: [String]?
-        /// The ID of the subnet to add the mount target in. For One Zone file systems, use the subnet that is associated with the file system's Availability Zone.
+        /// The ID of the subnet to add the mount target in. For One Zone file systems, use the subnet that is associated with the file system's Availability Zone. The subnet type must be the same type as the IpAddressType.
         public let subnetId: String
 
         @inlinable
@@ -706,7 +768,7 @@ extension EFS {
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^(?![aA]{1}[wW]{1}[sS]{1}:)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
             }
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, min: 1)
@@ -804,6 +866,13 @@ extension EFS {
             self.nextToken = nextToken
         }
 
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "MaxResults")
+            request.encodeQuery(self.nextToken, key: "NextToken")
+        }
+
         public func validate(name: String) throws {
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 128)
@@ -811,10 +880,7 @@ extension EFS {
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^.+$")
         }
 
-        private enum CodingKeys: String, CodingKey {
-            case maxResults = "MaxResults"
-            case nextToken = "NextToken"
-        }
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct DescribeAccountPreferencesResponse: AWSDecodableShape {
@@ -1255,7 +1321,7 @@ extension EFS {
             try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|mrk-[0-9a-f]{32}|alias/[a-zA-Z0-9/_-]+|(arn:aws[-a-z]*:kms:[a-z0-9-]+:\\d{12}:((key/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})|(key/mrk-[0-9a-f]{32})|(alias/[a-zA-Z0-9/_-]+))))$")
             try self.validate(self.region, name: "region", parent: name, max: 64)
             try self.validate(self.region, name: "region", parent: name, min: 1)
-            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$")
+            try self.validate(self.region, name: "region", parent: name, pattern: "^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$")
             try self.validate(self.roleArn, name: "roleArn", parent: name, max: 2048)
             try self.validate(self.roleArn, name: "roleArn", parent: name, pattern: "^arn:(aws[a-zA-Z-]*)?:iam::\\d{12}:role/?[a-zA-Z_0-9+=,.@\\-_/]+$")
         }
@@ -1297,7 +1363,7 @@ extension EFS {
         public let creationTime: Date
         /// The opaque string specified in the request.
         public let creationToken: String
-        /// A Boolean value that, if true, indicates that the file system is encrypted.
+        /// Specifies whether the file system is encrypted. Starting in December 2026, Amazon EFS encrypts all new file systems.
         public let encrypted: Bool?
         /// The Amazon Resource Name (ARN) for the EFS file system, in the format arn:aws:elasticfilesystem:region:account-id:file-system/file-system-id . Example with sample data: arn:aws:elasticfilesystem:us-west-2:1111333322228888:file-system/fs-01234567
         public let fileSystemArn: String?
@@ -1701,6 +1767,40 @@ extension EFS {
         }
     }
 
+    public struct MountSessionEndpoint: AWSDecodableShape {
+        /// The ID of the Availability Zone in which the endpoint is located.
+        public let availabilityZoneId: String?
+        /// The IPv4 address to connect to for this endpoint.
+        public let ipv4Address: String?
+        /// The IPv6 address to connect to for this endpoint.
+        public let ipv6Address: String?
+        /// The time at which this endpoint was issued.
+        public let issuedAt: Date?
+        /// An opaque token that the client presents when it connects to this endpoint to mount the file system. Treat the mount token as a credential and keep it secret.
+        public let mountToken: String?
+        /// The port to connect to for this endpoint.
+        public let port: Int?
+
+        @inlinable
+        public init(availabilityZoneId: String? = nil, ipv4Address: String? = nil, ipv6Address: String? = nil, issuedAt: Date? = nil, mountToken: String? = nil, port: Int? = nil) {
+            self.availabilityZoneId = availabilityZoneId
+            self.ipv4Address = ipv4Address
+            self.ipv6Address = ipv6Address
+            self.issuedAt = issuedAt
+            self.mountToken = mountToken
+            self.port = port
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case availabilityZoneId = "AvailabilityZoneId"
+            case ipv4Address = "Ipv4Address"
+            case ipv6Address = "Ipv6Address"
+            case issuedAt = "IssuedAt"
+            case mountToken = "MountToken"
+            case port = "Port"
+        }
+    }
+
     public struct MountTargetConflict: AWSErrorShape {
         public let errorCode: String
         public let message: String?
@@ -1724,7 +1824,7 @@ extension EFS {
         public let availabilityZoneName: String?
         /// The ID of the file system for which the mount target is intended.
         public let fileSystemId: String
-        /// Address at which the file system can be mounted by using the mount target.
+        /// The IPv4 address for the mount target.
         public let ipAddress: String?
         /// The IPv6 address for the mount target.
         public let ipv6Address: String?
@@ -1736,13 +1836,15 @@ extension EFS {
         public let networkInterfaceId: String?
         /// Amazon Web Services account ID that owns the resource.
         public let ownerId: String?
+        /// Message that provides details about the current lifecycle state of the mount target, such as the reason a mount target is in the error state. This field is returned only when a message is available.
+        public let statusMessage: String?
         /// The ID of the mount target's subnet.
         public let subnetId: String
         /// The virtual private cloud (VPC) ID that the mount target is configured in.
         public let vpcId: String?
 
         @inlinable
-        public init(availabilityZoneId: String? = nil, availabilityZoneName: String? = nil, fileSystemId: String, ipAddress: String? = nil, ipv6Address: String? = nil, lifeCycleState: LifeCycleState, mountTargetId: String, networkInterfaceId: String? = nil, ownerId: String? = nil, subnetId: String, vpcId: String? = nil) {
+        public init(availabilityZoneId: String? = nil, availabilityZoneName: String? = nil, fileSystemId: String, ipAddress: String? = nil, ipv6Address: String? = nil, lifeCycleState: LifeCycleState, mountTargetId: String, networkInterfaceId: String? = nil, ownerId: String? = nil, statusMessage: String? = nil, subnetId: String, vpcId: String? = nil) {
             self.availabilityZoneId = availabilityZoneId
             self.availabilityZoneName = availabilityZoneName
             self.fileSystemId = fileSystemId
@@ -1752,6 +1854,7 @@ extension EFS {
             self.mountTargetId = mountTargetId
             self.networkInterfaceId = networkInterfaceId
             self.ownerId = ownerId
+            self.statusMessage = statusMessage
             self.subnetId = subnetId
             self.vpcId = vpcId
         }
@@ -1766,6 +1869,7 @@ extension EFS {
             case mountTargetId = "MountTargetId"
             case networkInterfaceId = "NetworkInterfaceId"
             case ownerId = "OwnerId"
+            case statusMessage = "StatusMessage"
             case subnetId = "SubnetId"
             case vpcId = "VpcId"
         }
@@ -2170,7 +2274,7 @@ extension EFS {
         public func validate(name: String) throws {
             try self.validate(self.key, name: "key", parent: name, max: 128)
             try self.validate(self.key, name: "key", parent: name, min: 1)
-            try self.validate(self.key, name: "key", parent: name, pattern: "^(?![aA]{1}[wW]{1}[sS]{1}:)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
+            try self.validate(self.key, name: "key", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
             try self.validate(self.value, name: "value", parent: name, max: 256)
             try self.validate(self.value, name: "value", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
         }
@@ -2302,7 +2406,7 @@ extension EFS {
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^(?![aA]{1}[wW]{1}[sS]{1}:)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$")
             }
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, min: 1)
@@ -2455,7 +2559,7 @@ public struct EFSErrorType: AWSErrorType {
     public static var accessPointLimitExceeded: Self { .init(.accessPointLimitExceeded) }
     /// Returned if the specified AccessPointId value doesn't exist in the requester's Amazon Web Services account.
     public static var accessPointNotFound: Self { .init(.accessPointNotFound) }
-    /// Returned if the Availability Zone that was specified for a mount target is  different from the Availability Zone that was specified for One Zone storage. For more information, see Regional and One Zone storage redundancy.
+    /// Returned if the Availability Zone that was specified for the mount target is  different from the file system's Availability Zone. For more information, see Regional and One Zone storage redundancy.
     public static var availabilityZonesMismatch: Self { .init(.availabilityZonesMismatch) }
     /// Returned if the request is malformed or contains an error such as an invalid parameter value or a missing required parameter.
     public static var badRequest: Self { .init(.badRequest) }
@@ -2481,7 +2585,7 @@ public struct EFSErrorType: AWSErrorType {
     public static var internalServerError: Self { .init(.internalServerError) }
     /// Returned if the FileSystemPolicy is malformed or contains an error such as a parameter value that is not valid or a missing required parameter. Returned in the case of a policy lockout safety check error.
     public static var invalidPolicyException: Self { .init(.invalidPolicyException) }
-    /// Returned if the request specified an IpAddress that is already in use in the subnet.
+    /// Returned if the request specified an IP address (IpAddress or Ipv6Address) that is already in use in the subnet.
     public static var ipAddressInUse: Self { .init(.ipAddressInUse) }
     /// Returned if the mount target would violate one of the specified restrictions based on the file system's existing mount targets.
     public static var mountTargetConflict: Self { .init(.mountTargetConflict) }
@@ -2489,9 +2593,9 @@ public struct EFSErrorType: AWSErrorType {
     public static var mountTargetNotFound: Self { .init(.mountTargetNotFound) }
     /// The calling account has reached the limit for elastic network interfaces for the specific Amazon Web Services Region. Either delete some network interfaces or request that the account quota be raised. For more information, see Amazon VPC Quotas in the Amazon VPC User Guide (see the Network interfaces per Region entry in the Network interfaces table).
     public static var networkInterfaceLimitExceeded: Self { .init(.networkInterfaceLimitExceeded) }
-    /// Returned if IpAddress was not specified in the request and there are no free IP addresses in the subnet.
+    /// Returned no IpAddress or Ipv6Address was provided in the request and there are no free IP addresses in the specified subnet.
     public static var noFreeAddressesInSubnet: Self { .init(.noFreeAddressesInSubnet) }
-    /// Returned if no backup is specified for a One Zone EFS file system.
+    /// Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy  is in effect for the EFS file system or if no backup policy is specified.
     public static var policyNotFound: Self { .init(.policyNotFound) }
     /// Returned if the file system is already included in a replication configuration.>
     public static var replicationAlreadyExists: Self { .init(.replicationAlreadyExists) }

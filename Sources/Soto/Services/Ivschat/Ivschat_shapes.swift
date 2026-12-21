@@ -993,7 +993,7 @@ extension Ivschat {
     }
 
     public struct SendEventRequest: AWSEncodableShape {
-        /// Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 1 KB total.
+        /// Application-defined metadata to attach to the event sent to clients. The maximum length of the metadata is 4 KB total.
         public let attributes: [String: String]?
         /// Application-defined name of the event to send to clients.
         public let eventName: String
@@ -1123,7 +1123,7 @@ extension Ivschat {
     public struct UntagResourceRequest: AWSEncodableShape {
         /// The ARN of the resource to be untagged. The ARN must be URL-encoded.
         public let resourceArn: String
-        /// Array of tags to be removed. Array of maps, each of the form string:string (key:value). See Best practices and strategies in Tagging Amazon Web Services Resources and Tag Editor for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints beyond what is documented there.
+        /// Array of tag keys (strings) for the tags to be removed. See Best practices and strategies in Tagging Amazon Web Services Resources and Tag Editor for details, including restrictions that apply to tags and "Tag naming limits and requirements"; Amazon IVS Chat has no constraints on tags beyond what is documented there.
         public let tagKeys: [String]
 
         @inlinable

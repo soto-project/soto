@@ -51,6 +51,7 @@ extension APIGateway {
 
     public enum AuthorizerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case cognitoUserPools = "COGNITO_USER_POOLS"
+        case jwt = "JWT"
         case request = "REQUEST"
         case token = "TOKEN"
         public var description: String { return self.rawValue }
@@ -165,6 +166,21 @@ extension APIGateway {
     public enum IpAddressType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case dualstack = "dualstack"
         case ipv4 = "ipv4"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum JwtClaimFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case singleString = "SINGLE_STRING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum JwtSigningAlgorithm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case es256 = "ES256"
+        case es384 = "ES384"
+        case es512 = "ES512"
+        case rs256 = "RS256"
+        case rs384 = "RS384"
+        case rs512 = "RS512"
         public var description: String { return self.rawValue }
     }
 
@@ -408,29 +424,31 @@ extension APIGateway {
     }
 
     public struct Authorizer: AWSDecodableShape {
-        /// Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null.
+        /// Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null. This property is not supported for JWT authorizers.
         public let authorizerCredentials: String?
-        /// The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour.
+        /// The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour. This property is not supported for JWT authorizers.
         public let authorizerResultTtlInSeconds: Int?
-        /// Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations.
+        /// Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. This property is not supported for JWT authorizers.
         public let authorizerUri: String?
         /// Optional customer-defined field, used in OpenAPI imports and exports without functional impact.
         public let authType: String?
         /// The identifier for the authorizer resource.
         public let id: String?
-        /// The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional.
+        /// The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional. For a JWT authorizer, this is required and must be a single request-header mapping expression, method.request.header., for example, method.request.header.Authorization. Query string parameters are not supported, and there is no default.
         public let identitySource: String?
-        /// A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST authorizer.
+        /// A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST or JWT authorizer.
         public let identityValidationExpression: String?
+        /// The configuration returned for a JWT authorizer. This field is present only when type is JWT.
+        public let jwtConfiguration: JwtConfiguration?
         /// The name of the authorizer.
         public let name: String?
-        /// A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined.
+        /// A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined. This property is not supported for JWT authorizers.
         public let providerARNs: [String]?
-        /// The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, and COGNITO_USER_POOLS for using an Amazon Cognito user pool.
+        /// The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, COGNITO_USER_POOLS for using an Amazon Cognito user pool, and JWT for using a native JWT authorizer with the trusted issuers, audiences, and signing algorithms that you declare.
         public let type: AuthorizerType?
 
         @inlinable
-        public init(authorizerCredentials: String? = nil, authorizerResultTtlInSeconds: Int? = nil, authorizerUri: String? = nil, authType: String? = nil, id: String? = nil, identitySource: String? = nil, identityValidationExpression: String? = nil, name: String? = nil, providerARNs: [String]? = nil, type: AuthorizerType? = nil) {
+        public init(authorizerCredentials: String? = nil, authorizerResultTtlInSeconds: Int? = nil, authorizerUri: String? = nil, authType: String? = nil, id: String? = nil, identitySource: String? = nil, identityValidationExpression: String? = nil, jwtConfiguration: JwtConfiguration? = nil, name: String? = nil, providerARNs: [String]? = nil, type: AuthorizerType? = nil) {
             self.authorizerCredentials = authorizerCredentials
             self.authorizerResultTtlInSeconds = authorizerResultTtlInSeconds
             self.authorizerUri = authorizerUri
@@ -438,6 +456,7 @@ extension APIGateway {
             self.id = id
             self.identitySource = identitySource
             self.identityValidationExpression = identityValidationExpression
+            self.jwtConfiguration = jwtConfiguration
             self.name = name
             self.providerARNs = providerARNs
             self.type = type
@@ -451,6 +470,7 @@ extension APIGateway {
             case id = "id"
             case identitySource = "identitySource"
             case identityValidationExpression = "identityValidationExpression"
+            case jwtConfiguration = "jwtConfiguration"
             case name = "name"
             case providerARNs = "providerARNs"
             case type = "type"
@@ -636,35 +656,38 @@ extension APIGateway {
     }
 
     public struct CreateAuthorizerRequest: AWSEncodableShape {
-        /// Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null.
+        /// Specifies the required credentials as an IAM role for API Gateway to invoke the authorizer. To specify an IAM role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To use resource-based permissions on the Lambda function, specify null. This property is not supported for JWT authorizers.
         public let authorizerCredentials: String?
-        /// The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour.
+        /// The TTL in seconds of cached authorizer results. If it equals 0, authorization caching is disabled. If it is greater than 0, API Gateway will cache authorizer responses. If this field is not set, the default value is 300. The maximum value is 3600, or 1 hour. This property is not supported for JWT authorizers.
         public let authorizerResultTtlInSeconds: Int?
-        /// Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations.
+        /// Specifies the authorizer's Uniform Resource Identifier (URI). For TOKEN or REQUEST authorizers, this must be a well-formed Lambda function URI, for example, arn:aws:apigateway:us-west-2:lambda:path/2015-03-31/functions/arn:aws:lambda:us-west-2:{account_id}:function:{lambda_function_name}/invocations. In general, the URI has this form  arn:aws:apigateway:{region}:lambda:path/{service_api}, where {region} is the same as the region hosting the Lambda function, path indicates that the remaining substring in the URI should be treated as the path to the resource, including the initial /. For Lambda functions, this is usually of the form /2015-03-31/functions/[FunctionARN]/invocations. This property is not supported for JWT authorizers.
         public let authorizerUri: String?
         /// Optional customer-defined field, used in OpenAPI imports and exports without functional impact.
         public let authType: String?
-        /// The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional.
+        /// The identity source for which authorization is requested. For a TOKEN or COGNITO_USER_POOLS authorizer, this is required and specifies the request header mapping expression for the custom header holding the authorization token submitted by the client. For example, if the token header name is Auth, the header mapping expression is method.request.header.Auth. For the REQUEST authorizer, this is required when authorization caching is enabled. The value is a comma-separated string of one or more mapping expressions of the specified request parameters. For example, if an Auth header, a Name query string parameter are defined as identity sources, this value is method.request.header.Auth, method.request.querystring.Name. These parameters will be used to derive the authorization caching key and to perform runtime validation of the REQUEST authorizer by verifying all of the identity-related request parameters are present, not null and non-empty. Only when this is true does the authorizer invoke the authorizer Lambda function, otherwise, it returns a 401 Unauthorized response without calling the Lambda function. The valid value is a string of comma-separated mapping expressions of the specified request parameters. When the authorization caching is not enabled, this property is optional. For a JWT authorizer, this is required and must be a single request-header mapping expression, method.request.header., for example, method.request.header.Authorization. Query string parameters are not supported, and there is no default.
         public let identitySource: String?
-        /// A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST authorizer.
+        /// A validation expression for the incoming identity token. For TOKEN authorizers, this value is a regular expression. For COGNITO_USER_POOLS authorizers, API Gateway will match the aud field of the incoming token from the client against the specified regular expression. It will invoke the authorizer's Lambda function when there is a match. Otherwise, it will return a 401 Unauthorized response without calling the Lambda function. The validation expression does not apply to the REQUEST or JWT authorizer.
         public let identityValidationExpression: String?
+        /// The configuration for a JWT authorizer. Required for JWT authorizers.
+        public let jwtConfiguration: JwtConfigurationInput?
         /// The name of the authorizer.
         public let name: String
-        /// A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined.
+        /// A list of the Amazon Cognito user pool ARNs for the COGNITO_USER_POOLS authorizer. Each element is of this format: arn:aws:cognito-idp:{region}:{account_id}:userpool/{user_pool_id}. For a TOKEN or REQUEST authorizer, this is not defined. This property is not supported for JWT authorizers.
         public let providerARNs: [String]?
         /// The string identifier of the associated RestApi.
         public let restApiId: String
-        /// The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, and COGNITO_USER_POOLS for using an Amazon Cognito user pool.
+        /// The authorizer type. Valid values are TOKEN for a Lambda function using a single authorization token submitted in a custom header, REQUEST for a Lambda function using incoming request parameters, COGNITO_USER_POOLS for using an Amazon Cognito user pool, and JWT for using a native JWT authorizer with the trusted issuers, audiences, and signing algorithms that you declare.
         public let type: AuthorizerType
 
         @inlinable
-        public init(authorizerCredentials: String? = nil, authorizerResultTtlInSeconds: Int? = nil, authorizerUri: String? = nil, authType: String? = nil, identitySource: String? = nil, identityValidationExpression: String? = nil, name: String, providerARNs: [String]? = nil, restApiId: String, type: AuthorizerType) {
+        public init(authorizerCredentials: String? = nil, authorizerResultTtlInSeconds: Int? = nil, authorizerUri: String? = nil, authType: String? = nil, identitySource: String? = nil, identityValidationExpression: String? = nil, jwtConfiguration: JwtConfigurationInput? = nil, name: String, providerARNs: [String]? = nil, restApiId: String, type: AuthorizerType) {
             self.authorizerCredentials = authorizerCredentials
             self.authorizerResultTtlInSeconds = authorizerResultTtlInSeconds
             self.authorizerUri = authorizerUri
             self.authType = authType
             self.identitySource = identitySource
             self.identityValidationExpression = identityValidationExpression
+            self.jwtConfiguration = jwtConfiguration
             self.name = name
             self.providerARNs = providerARNs
             self.restApiId = restApiId
@@ -680,6 +703,7 @@ extension APIGateway {
             try container.encodeIfPresent(self.authType, forKey: .authType)
             try container.encodeIfPresent(self.identitySource, forKey: .identitySource)
             try container.encodeIfPresent(self.identityValidationExpression, forKey: .identityValidationExpression)
+            try container.encodeIfPresent(self.jwtConfiguration, forKey: .jwtConfiguration)
             try container.encode(self.name, forKey: .name)
             try container.encodeIfPresent(self.providerARNs, forKey: .providerARNs)
             request.encodePath(self.restApiId, key: "restApiId")
@@ -693,6 +717,7 @@ extension APIGateway {
             case authType = "authType"
             case identitySource = "identitySource"
             case identityValidationExpression = "identityValidationExpression"
+            case jwtConfiguration = "jwtConfiguration"
             case name = "name"
             case providerARNs = "providerARNs"
             case type = "type"
@@ -1986,7 +2011,7 @@ extension APIGateway {
         public let certificateUploadDate: Date?
         /// The domain name of the Amazon CloudFront distribution associated with this custom domain name for an edge-optimized endpoint. You set up this association when adding a DNS record pointing the custom domain name to this distribution name. For more information about CloudFront distributions, see the Amazon CloudFront documentation.
         public let distributionDomainName: String?
-        /// The region-agnostic Amazon Route 53 Hosted Zone ID of the edge-optimized endpoint. The valid value is Z2FDTNDATAQYW2 for all the regions. For more information, see Set up a Regional Custom Domain Name and AWS Regions and Endpoints for API Gateway.
+        /// The region-agnostic Amazon Route 53 Hosted Zone ID of the edge-optimized endpoint. The valid value is Z2FDTNDATAQYW2 for all the regions. For more information, see Set up a Regional Custom Domain Name and Amazon Web Services Regions and Endpoints for API Gateway.
         public let distributionHostedZoneId: String?
         /// The custom domain name as an API host name, for example, my-api.example.com.
         public let domainName: String?
@@ -2016,7 +2041,7 @@ extension APIGateway {
         public let regionalCertificateName: String?
         /// The domain name associated with the regional endpoint for this custom domain name. You set up this association by adding a DNS record that points the custom domain name to this regional domain name. The regional domain name is returned by API Gateway when you create a regional endpoint.
         public let regionalDomainName: String?
-        /// The region-specific Amazon Route 53 Hosted Zone ID of the regional endpoint. For more information, see Set up a Regional Custom Domain Name and AWS Regions and Endpoints for API Gateway.
+        /// The region-specific Amazon Route 53 Hosted Zone ID of the regional endpoint. For more information, see Set up a Regional Custom Domain Name and Amazon Web Services Regions and Endpoints for API Gateway.
         public let regionalHostedZoneId: String?
         /// The routing mode for this domain name. The routing mode determines how API Gateway sends traffic from your custom domain name to your private APIs.
         public let routingMode: RoutingMode?
@@ -2677,7 +2702,7 @@ extension APIGateway {
         public let limit: Int?
         /// The current pagination position in the paged result set.
         public let position: String?
-        ///  The owner of the domain name access association. Use SELF to only list the domain name access associations owned by your own account. Use OTHER_ACCOUNTS to list the domain name access associations with your private custom domain names that are owned by other AWS accounts.
+        ///  The owner of the domain name access association. Use SELF to only list the domain name access associations owned by your own account. Use OTHER_ACCOUNTS to list the domain name access associations with your private custom domain names that are owned by other Amazon Web Services accounts.
         public let resourceOwner: ResourceOwner?
 
         @inlinable
@@ -3573,13 +3598,13 @@ extension APIGateway {
         public let connectionType: ConnectionType?
         /// Specifies how to handle request payload content type conversions. Supported values are CONVERT_TO_BINARY and CONVERT_TO_TEXT, with the following behaviors: If this property is not defined, the request payload will be passed through from the method request to integration request without modification, provided that the passthroughBehavior is configured to support payload pass-through.
         public let contentHandling: ContentHandlingStrategy?
-        /// Specifies the credentials required for the integration, if any. For AWS integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::\*:user/\*. To use resource-based permissions on supported Amazon Web Services services, specify null.
+        /// Specifies the credentials required for the integration, if any. For Amazon Web Services integrations, three options are available. To specify an IAM Role for API Gateway to assume, use the role's Amazon Resource Name (ARN). To require that the caller's identity be passed through from the request, specify the string arn:aws:iam::\*:user/\*. To use resource-based permissions on supported Amazon Web Services services, specify null.
         public let credentials: String?
         /// Specifies the integration's HTTP method type. For the Type property, if you specify MOCK, this property is optional. For Lambda integrations, you must set the integration method to POST. For all other types, you must specify this property.
         public let httpMethod: String?
         /// Specifies the integration's responses.
         public let integrationResponses: [String: IntegrationResponse]?
-        /// The ALB or NLB listener to send the request to.
+        /// The ALB or NLB ARN to send the request to.
         public let integrationTarget: String?
         /// Specifies how the method request body of an unmapped content type will be passed through the integration request to the back end without transformation. A content type is unmapped if no mapping template is defined in the integration or the content type does not match any of the mapped content types, as specified in requestTemplates. The valid value is one of the following: WHEN_NO_MATCH: passes the method request body through the integration request to the back end without transformation when the method request content type does not match any content type associated with the mapping templates defined in the integration request. WHEN_NO_TEMPLATES: passes the method request body through the integration request to the back end without transformation when no mapping template is defined in the integration request. If a template is defined when this option is selected, the method request of an unmapped content-type will be rejected with an HTTP 415 Unsupported Media Type response. NEVER: rejects the method request with an HTTP 415 Unsupported Media Type response when either the method request content type does not match any content type associated with the mapping templates defined in the integration request or no mapping template is defined in the integration request.
         public let passthroughBehavior: String?
@@ -3671,6 +3696,116 @@ extension APIGateway {
         }
     }
 
+    public struct JwtAdditionalClaim: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the claim to check. The value cannot be empty and cannot be iss, aud, exp, nbf, iat, scope, or scp.
+        public let claimName: String
+        /// The accepted value for the claim. The value cannot be empty. When a value is specified, the claim must match it exactly, and the match is case-sensitive. When no value is specified, the claim only has to be present.
+        public let expectedValues: [String]?
+        /// The format of the claim value. The only valid value is SINGLE_STRING.
+        public let format: JwtClaimFormat
+        /// Specifies whether the claim must be present in the token. Defaults to false. When true, the token must contain the claim.
+        public let required: Bool?
+
+        @inlinable
+        public init(claimName: String, expectedValues: [String]? = nil, format: JwtClaimFormat, required: Bool? = nil) {
+            self.claimName = claimName
+            self.expectedValues = expectedValues
+            self.format = format
+            self.required = required
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case claimName = "claimName"
+            case expectedValues = "expectedValues"
+            case format = "format"
+            case required = "required"
+        }
+    }
+
+    public struct JwtConfiguration: AWSDecodableShape {
+        /// The signing algorithms configured for the authorizer.
+        public let defaultAlgorithms: [JwtSigningAlgorithm]?
+        /// The trusted issuers configured for the authorizer.
+        public let issuers: [JwtIssuer]?
+
+        @inlinable
+        public init(defaultAlgorithms: [JwtSigningAlgorithm]? = nil, issuers: [JwtIssuer]? = nil) {
+            self.defaultAlgorithms = defaultAlgorithms
+            self.issuers = issuers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultAlgorithms = "defaultAlgorithms"
+            case issuers = "issuers"
+        }
+    }
+
+    public struct JwtConfigurationInput: AWSEncodableShape {
+        /// The signing algorithms that the authorizer accepts, applied to every issuer. Valid values are RS256, RS384, RS512, ES256, ES384, and ES512.
+        public let defaultAlgorithms: [JwtSigningAlgorithm]
+        /// The issuers that the authorizer trusts. Issuer URLs must be unique.
+        public let issuers: [JwtIssuerInput]
+
+        @inlinable
+        public init(defaultAlgorithms: [JwtSigningAlgorithm], issuers: [JwtIssuerInput]) {
+            self.defaultAlgorithms = defaultAlgorithms
+            self.issuers = issuers
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case defaultAlgorithms = "defaultAlgorithms"
+            case issuers = "issuers"
+        }
+    }
+
+    public struct JwtIssuer: AWSDecodableShape {
+        /// The additional claim rules configured for this issuer.
+        public let additionalClaims: [JwtAdditionalClaim]?
+        /// The audiences that the issuer can issue tokens for.
+        public let audiences: [String]?
+        /// The OpenID Connect (OIDC) issuer URL.
+        public let issuer: String?
+        /// The JSON Web Key Set (JWKS) URI that API Gateway resolved from the issuer's OpenID Connect discovery document. This value is read-only and cannot be set.
+        public let jwksUri: String?
+
+        @inlinable
+        public init(additionalClaims: [JwtAdditionalClaim]? = nil, audiences: [String]? = nil, issuer: String? = nil, jwksUri: String? = nil) {
+            self.additionalClaims = additionalClaims
+            self.audiences = audiences
+            self.issuer = issuer
+            self.jwksUri = jwksUri
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalClaims = "additionalClaims"
+            case audiences = "audiences"
+            case issuer = "issuer"
+            case jwksUri = "jwksUri"
+        }
+    }
+
+    public struct JwtIssuerInput: AWSEncodableShape {
+        /// The additional claim rules for this issuer. Claim names must be unique within the issuer.
+        public let additionalClaims: [JwtAdditionalClaim]?
+        /// The audiences that the issuer can issue tokens for. None can be empty. The token's aud claim must contain at least one of these values.
+        public let audiences: [String]
+        /// The OpenID Connect (OIDC) issuer URL. The value must be an absolute https URL that includes a host and has no user information, query, or fragment. It must exactly match the iss claim of the token, and the issuer's OIDC discovery document must name this exact issuer.
+        public let issuer: String
+
+        @inlinable
+        public init(additionalClaims: [JwtAdditionalClaim]? = nil, audiences: [String], issuer: String) {
+            self.additionalClaims = additionalClaims
+            self.audiences = audiences
+            self.issuer = issuer
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalClaims = "additionalClaims"
+            case audiences = "audiences"
+            case issuer = "issuer"
+        }
+    }
+
     public struct LimitExceededException: AWSErrorShape {
         public let message: String?
         public let retryAfterSeconds: String?
@@ -3696,9 +3831,9 @@ extension APIGateway {
     public struct Method: AWSDecodableShape {
         /// A boolean flag specifying whether a valid ApiKey is required to invoke this method.
         public let apiKeyRequired: Bool?
-        /// A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes.
+        /// A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes. The scopes are also used with a JWT authorizer. When scopes are configured, the scope (or scp) claim of the token must contain at least one of the configured scopes.
         public let authorizationScopes: [String]?
-        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, CUSTOM for using a custom authorizer, or COGNITO_USER_POOLS for using a Cognito user pool.
+        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using Amazon Web Services IAM permissions, CUSTOM for using a custom authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using a JWT authorizer.
         public let authorizationType: String?
         /// The identifier of an Authorizer to use on this method. The authorizationType must be CUSTOM.
         public let authorizerId: String?
@@ -3822,7 +3957,7 @@ extension APIGateway {
     public struct MethodSnapshot: AWSDecodableShape {
         /// Specifies whether the method requires a valid ApiKey.
         public let apiKeyRequired: Bool?
-        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, CUSTOM for using a custom authorizer, or COGNITO_USER_POOLS for using a Cognito user pool.
+        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using Amazon Web Services IAM permissions, CUSTOM for using a custom authorizer, or COGNITO_USER_POOLS for using a Cognito user pool.
         public let authorizationType: String?
 
         @inlinable
@@ -3932,7 +4067,7 @@ extension APIGateway {
         public let op: Op?
         /// The op operation's target, as identified by a JSON Pointer value that references a location within the targeted resource. For example, if the target resource has an updateable property of {"name":"value"}, the path for this property is /name. If the name property value is a JSON object (e.g., {"name": {"child/name": "child-value"}}), the path for the child/name property will be /name/child~1name. Any slash ("/") character appearing in path names must be escaped with "~1", as shown in the example above. Each op operation can have only one path associated with it.
         public let path: String?
-        /// The new target value of the update operation. It is applicable for the add or replace operation. When using AWS CLI to update a property of a JSON value, enclose the JSON object with a pair of single quotes in a Linux shell, e.g., '{"a": ...}'.
+        /// The new target value of the update operation. It is applicable for the add or replace operation. When using CLI to update a property of a JSON value, enclose the JSON object with a pair of single quotes in a Linux shell, e.g., '{"a": ...}'.
         public let value: String?
 
         @inlinable
@@ -4010,7 +4145,7 @@ extension APIGateway {
         public let httpMethod: String
         /// The HTTP method for the integration.
         public let integrationHttpMethod: String?
-        /// The ALB or NLB listener to send the request to.
+        /// The ALB or NLB ARN to send the request to.
         public let integrationTarget: String?
         /// Specifies the pass-through behavior for incoming requests based on the Content-Type header in the request, and the available mapping templates specified as the requestTemplates property on the Integration resource. There are three valid values:  WHEN_NO_MATCH, WHEN_NO_TEMPLATES, and NEVER.
         public let passthroughBehavior: String?
@@ -4157,9 +4292,9 @@ extension APIGateway {
     public struct PutMethodRequest: AWSEncodableShape {
         /// Specifies whether the method required a valid ApiKey.
         public let apiKeyRequired: Bool?
-        /// A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes.
+        /// A list of authorization scopes configured on the method. The scopes are used with a COGNITO_USER_POOLS authorizer to authorize the method invocation. The authorization works by matching the method scopes against the scopes parsed from the access token in the incoming request. The method invocation is authorized if any method scopes matches a claimed scope in the access token. Otherwise, the invocation is not authorized. When the method scope is configured, the client must provide an access token instead of an identity token for authorization purposes. The scopes are also used with a JWT authorizer. When scopes are configured, the scope (or scp) claim of the token must contain at least one of the configured scopes.
         public let authorizationScopes: [String]?
-        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using AWS IAM permissions, CUSTOM for using a custom authorizer, or COGNITO_USER_POOLS for using a Cognito user pool.
+        /// The method's authorization type. Valid values are NONE for open access, AWS_IAM for using Amazon Web Services IAM permissions, CUSTOM for using a custom authorizer, COGNITO_USER_POOLS for using a Cognito user pool, or JWT for using a JWT authorizer.
         public let authorizationType: String
         /// Specifies the identifier of an Authorizer to use on this Method, if the type is CUSTOM or COGNITO_USER_POOLS. The authorizer identifier is generated by API Gateway when you created the authorizer.
         public let authorizerId: String?
@@ -4273,7 +4408,7 @@ extension APIGateway {
         public let failOnWarnings: Bool?
         /// The mode query parameter to specify the update mode. Valid values are "merge" and "overwrite". By default, the update mode is "merge".
         public let mode: PutMode?
-        /// Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set ignore=documentation as a parameters value, as in the AWS CLI command of aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'.
+        /// Custom header parameters as part of the request. For example, to exclude DocumentationParts from an imported API, set ignore=documentation as a parameters value, as in the CLI command of aws apigateway import-rest-api --parameters ignore=documentation --body 'file:///path/to/imported-api-body.json'.
         public let parameters: [String: String]?
         /// The string identifier of the associated RestApi.
         public let restApiId: String

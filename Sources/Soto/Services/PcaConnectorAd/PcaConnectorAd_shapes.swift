@@ -211,6 +211,7 @@ extension PcaConnectorAd {
 
     public enum ServicePrincipalNameStatusReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case directoryAccessDenied = "DIRECTORY_ACCESS_DENIED"
+        case directoryNotActive = "DIRECTORY_NOT_ACTIVE"
         case directoryNotReachable = "DIRECTORY_NOT_REACHABLE"
         case directoryResourceNotFound = "DIRECTORY_RESOURCE_NOT_FOUND"
         case internalFailure = "INTERNAL_FAILURE"
