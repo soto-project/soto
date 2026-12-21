@@ -27,6 +27,7 @@ extension LambdaMicrovms {
 
     public enum Architecture: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case arm64 = "ARM_64"
+        case x8664 = "X86_64"
         public var description: String { return self.rawValue }
     }
 
@@ -46,6 +47,7 @@ extension LambdaMicrovms {
 
     public enum Chipset: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case graviton = "GRAVITON"
+        case intel = "INTEL"
         public var description: String { return self.rawValue }
     }
 
@@ -60,6 +62,7 @@ extension LambdaMicrovms {
         case available = "AVAILABLE"
         /// The version is deprecated. Do not use this version for new MicroVM images. Existing MicroVM images that use this version will continue to function.
         case deprecated = "DEPRECATED"
+        case recalled = "RECALLED"
         public var description: String { return self.rawValue }
     }
 
@@ -310,11 +313,13 @@ extension LambdaMicrovms {
         public let cpuConfigurations: [CpuConfiguration]?
         /// A description of the MicroVM image.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
         public let hooks: Hooks?
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
         public let logging: Logging?
         /// The name of the MicroVM image. Must be unique within the AWS account.
@@ -325,7 +330,7 @@ extension LambdaMicrovms {
         public let tags: [String: String]?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, clientToken: String? = CreateMicrovmImageRequest.idempotencyToken(), codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, tags: [String: String]? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, clientToken: String? = CreateMicrovmImageRequest.idempotencyToken(), codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, tags: [String: String]? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -337,6 +342,7 @@ extension LambdaMicrovms {
             self.egressNetworkConnectors = egressNetworkConnectors
             self.environmentVariables = environmentVariables
             self.hooks = hooks
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.name = name
             self.resources = resources
@@ -365,7 +371,10 @@ extension LambdaMicrovms {
                 try validate($0.key, name: "environmentVariables.key", parent: name, pattern: "^[^\\s]+$")
                 try validate($0.value, name: "environmentVariables[\"\($0.key)\"]", parent: name, max: 4096)
             }
-            try self.validate(self.environmentVariables, name: "environmentVariables", parent: name, max: 50)
+            try self.validate(self.environmentVariables, name: "environmentVariables", parent: name, max: 100)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, max: 2048)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, min: 1)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^(arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:(key|alias)/[a-zA-Z0-9:/_-]+|alias/[a-zA-Z0-9:/_-]+|[a-zA-Z0-9-]+)$")
             try self.validate(self.name, name: "name", parent: name, max: 64)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
@@ -391,6 +400,7 @@ extension LambdaMicrovms {
             case egressNetworkConnectors = "egressNetworkConnectors"
             case environmentVariables = "environmentVariables"
             case hooks = "hooks"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case name = "name"
             case resources = "resources"
@@ -415,7 +425,7 @@ extension LambdaMicrovms {
         public let createdAt: Date
         /// The description of the MicroVM image.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
@@ -424,6 +434,8 @@ extension LambdaMicrovms {
         public let imageArn: String
         /// The version of the MicroVM image.
         public let imageVersion: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The latest active version of the MicroVM image.
         public let latestActiveImageVersion: String?
         /// The latest failed version of the MicroVM image, if any.
@@ -442,7 +454,7 @@ extension LambdaMicrovms {
         public let updatedAt: Date?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, latestActiveImageVersion: String? = nil, latestFailedImageVersion: String? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, state: MicrovmImageState, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, kmsKeyIdentifier: String? = nil, latestActiveImageVersion: String? = nil, latestFailedImageVersion: String? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, state: MicrovmImageState, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -456,6 +468,7 @@ extension LambdaMicrovms {
             self.hooks = hooks
             self.imageArn = imageArn
             self.imageVersion = imageVersion
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.latestActiveImageVersion = latestActiveImageVersion
             self.latestFailedImageVersion = latestFailedImageVersion
             self.logging = logging
@@ -480,6 +493,7 @@ extension LambdaMicrovms {
             case hooks = "hooks"
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case latestActiveImageVersion = "latestActiveImageVersion"
             case latestFailedImageVersion = "latestFailedImageVersion"
             case logging = "logging"
@@ -827,7 +841,7 @@ extension LambdaMicrovms {
         public let createdAt: Date
         /// The description of the version.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
@@ -836,6 +850,8 @@ extension LambdaMicrovms {
         public let imageArn: String
         /// The version of the MicroVM image.
         public let imageVersion: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for this version.
         public let logging: Logging?
         /// The resource requirements for the MicroVM.
@@ -852,7 +868,7 @@ extension LambdaMicrovms {
         public let updatedAt: Date?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -866,6 +882,7 @@ extension LambdaMicrovms {
             self.hooks = hooks
             self.imageArn = imageArn
             self.imageVersion = imageVersion
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.resources = resources
             self.state = state
@@ -889,6 +906,7 @@ extension LambdaMicrovms {
             case hooks = "hooks"
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case resources = "resources"
             case state = "state"
@@ -923,7 +941,7 @@ extension LambdaMicrovms {
     }
 
     public struct GetMicrovmResponse: AWSDecodableShape {
-        /// The list of egress network connectors configured for the MicroVM.
+        /// The list of egress network connectors available to the MicroVM at runtime.
         public let egressNetworkConnectors: [String]?
         /// The HTTPS endpoint URL for communicating with the MicroVM. Include a valid authentication token in the X-aws-proxy-auth header when sending requests.
         public let endpoint: String
@@ -937,6 +955,8 @@ extension LambdaMicrovms {
         public let imageVersion: String
         /// The list of ingress network connectors configured for the MicroVM.
         public let ingressNetworkConnectors: [String]?
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The maximum duration in seconds that the MicroVM can exist before being terminated by the platform.
         public let maximumDurationInSeconds: Int
         /// The unique identifier of the MicroVM.
@@ -951,7 +971,7 @@ extension LambdaMicrovms {
         public let terminatedAt: Date?
 
         @inlinable
-        public init(egressNetworkConnectors: [String]? = nil, endpoint: String, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageArn: String, imageVersion: String, ingressNetworkConnectors: [String]? = nil, maximumDurationInSeconds: Int, microvmId: String, startedAt: Date, state: MicrovmState, stateReason: String? = nil, terminatedAt: Date? = nil) {
+        public init(egressNetworkConnectors: [String]? = nil, endpoint: String, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageArn: String, imageVersion: String, ingressNetworkConnectors: [String]? = nil, kmsKeyIdentifier: String? = nil, maximumDurationInSeconds: Int, microvmId: String, startedAt: Date, state: MicrovmState, stateReason: String? = nil, terminatedAt: Date? = nil) {
             self.egressNetworkConnectors = egressNetworkConnectors
             self.endpoint = endpoint
             self.executionRoleArn = executionRoleArn
@@ -959,6 +979,7 @@ extension LambdaMicrovms {
             self.imageArn = imageArn
             self.imageVersion = imageVersion
             self.ingressNetworkConnectors = ingressNetworkConnectors
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.maximumDurationInSeconds = maximumDurationInSeconds
             self.microvmId = microvmId
             self.startedAt = startedAt
@@ -975,6 +996,7 @@ extension LambdaMicrovms {
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
             case ingressNetworkConnectors = "ingressNetworkConnectors"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case maximumDurationInSeconds = "maximumDurationInSeconds"
             case microvmId = "microvmId"
             case startedAt = "startedAt"
@@ -1453,15 +1475,18 @@ extension LambdaMicrovms {
         public let imageVersion: String
         /// The lifecycle status of the managed MicroVM image version. Valid values: AVAILABLE (the version is available for use) or DEPRECATED (the version is deprecated; do not use it for new MicroVM images).
         public let status: ManagedMicrovmImageVersionStatus?
+        /// CPU configurations supported by this managed base image version.
+        public let supportedCpuConfigurations: [CpuConfiguration]?
         /// The timestamp when the version was last updated.
         public let updatedAt: Date?
 
         @inlinable
-        public init(createdAt: Date, imageArn: String, imageVersion: String, status: ManagedMicrovmImageVersionStatus? = nil, updatedAt: Date? = nil) {
+        public init(createdAt: Date, imageArn: String, imageVersion: String, status: ManagedMicrovmImageVersionStatus? = nil, supportedCpuConfigurations: [CpuConfiguration]? = nil, updatedAt: Date? = nil) {
             self.createdAt = createdAt
             self.imageArn = imageArn
             self.imageVersion = imageVersion
             self.status = status
+            self.supportedCpuConfigurations = supportedCpuConfigurations
             self.updatedAt = updatedAt
         }
 
@@ -1470,6 +1495,7 @@ extension LambdaMicrovms {
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
             case status = "status"
+            case supportedCpuConfigurations = "supportedCpuConfigurations"
             case updatedAt = "updatedAt"
         }
     }
@@ -1639,7 +1665,7 @@ extension LambdaMicrovms {
         public let createdAt: Date
         /// The description of the version.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
@@ -1648,6 +1674,8 @@ extension LambdaMicrovms {
         public let imageArn: String
         /// The version of the MicroVM image.
         public let imageVersion: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for this version.
         public let logging: Logging?
         /// The resource requirements for the MicroVM.
@@ -1664,7 +1692,7 @@ extension LambdaMicrovms {
         public let updatedAt: Date?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -1678,6 +1706,7 @@ extension LambdaMicrovms {
             self.hooks = hooks
             self.imageArn = imageArn
             self.imageVersion = imageVersion
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.resources = resources
             self.state = state
@@ -1701,6 +1730,7 @@ extension LambdaMicrovms {
             case hooks = "hooks"
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case resources = "resources"
             case state = "state"
@@ -1848,7 +1878,7 @@ extension LambdaMicrovms {
     public struct RunMicrovmRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier you provide to ensure the idempotency of the request.
         public let clientToken: String?
-        /// The list of egress network connectors to configure for the MicroVM.
+        /// The list of egress network connectors available to the MicroVM at runtime.
         public let egressNetworkConnectors: [String]?
         /// The ARN of the IAM role to be assumed by the MicroVM during execution.
         public let executionRoleArn: String?
@@ -1860,6 +1890,8 @@ extension LambdaMicrovms {
         public let imageVersion: String?
         /// The list of ingress network connectors to configure for the MicroVM.
         public let ingressNetworkConnectors: [String]?
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. To use this operation, you must have permission to use the key. Specify the key ARN or the alias ARN. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for this MicroVM instance. Specify {"cloudWatch": {"logGroup": "..."}} to stream application logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
         public let logging: Logging?
         /// The maximum duration in seconds that the MicroVM can exist before being terminated by the platform. Valid range: 1–28,800 (8 hours).
@@ -1868,7 +1900,7 @@ extension LambdaMicrovms {
         public let runHookPayload: String?
 
         @inlinable
-        public init(clientToken: String? = RunMicrovmRequest.idempotencyToken(), egressNetworkConnectors: [String]? = nil, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageIdentifier: String, imageVersion: String? = nil, ingressNetworkConnectors: [String]? = nil, logging: Logging? = nil, maximumDurationInSeconds: Int? = nil, runHookPayload: String? = nil) {
+        public init(clientToken: String? = RunMicrovmRequest.idempotencyToken(), egressNetworkConnectors: [String]? = nil, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageIdentifier: String, imageVersion: String? = nil, ingressNetworkConnectors: [String]? = nil, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, maximumDurationInSeconds: Int? = nil, runHookPayload: String? = nil) {
             self.clientToken = clientToken
             self.egressNetworkConnectors = egressNetworkConnectors
             self.executionRoleArn = executionRoleArn
@@ -1876,6 +1908,7 @@ extension LambdaMicrovms {
             self.imageIdentifier = imageIdentifier
             self.imageVersion = imageVersion
             self.ingressNetworkConnectors = ingressNetworkConnectors
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.maximumDurationInSeconds = maximumDurationInSeconds
             self.runHookPayload = runHookPayload
@@ -1900,6 +1933,9 @@ extension LambdaMicrovms {
                 try validate($0, name: "ingressNetworkConnectors[]", parent: name, min: 1)
             }
             try self.validate(self.ingressNetworkConnectors, name: "ingressNetworkConnectors", parent: name, max: 10)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, max: 2048)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, min: 1)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^(arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:(key|alias)/[a-zA-Z0-9:/_-]+|alias/[a-zA-Z0-9:/_-]+|[a-zA-Z0-9-]+)$")
             try self.validate(self.runHookPayload, name: "runHookPayload", parent: name, max: 4096)
         }
 
@@ -1911,6 +1947,7 @@ extension LambdaMicrovms {
             case imageIdentifier = "imageIdentifier"
             case imageVersion = "imageVersion"
             case ingressNetworkConnectors = "ingressNetworkConnectors"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case maximumDurationInSeconds = "maximumDurationInSeconds"
             case runHookPayload = "runHookPayload"
@@ -1918,7 +1955,7 @@ extension LambdaMicrovms {
     }
 
     public struct RunMicrovmResponse: AWSDecodableShape {
-        /// The list of egress network connectors configured for the MicroVM.
+        /// The list of egress network connectors available to the MicroVM at runtime.
         public let egressNetworkConnectors: [String]?
         /// The HTTPS endpoint URL for communicating with the MicroVM. Include a valid authentication token in the X-aws-proxy-auth header when sending requests.
         public let endpoint: String
@@ -1932,6 +1969,8 @@ extension LambdaMicrovms {
         public let imageVersion: String
         /// The list of ingress network connectors configured for the MicroVM.
         public let ingressNetworkConnectors: [String]?
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts your MicroVM configuration at rest. If you don't specify a key, your MicroVM uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The maximum duration in seconds that the MicroVM can exist.
         public let maximumDurationInSeconds: Int
         /// The unique identifier of the MicroVM.
@@ -1946,7 +1985,7 @@ extension LambdaMicrovms {
         public let terminatedAt: Date?
 
         @inlinable
-        public init(egressNetworkConnectors: [String]? = nil, endpoint: String, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageArn: String, imageVersion: String, ingressNetworkConnectors: [String]? = nil, maximumDurationInSeconds: Int, microvmId: String, startedAt: Date, state: MicrovmState, stateReason: String? = nil, terminatedAt: Date? = nil) {
+        public init(egressNetworkConnectors: [String]? = nil, endpoint: String, executionRoleArn: String? = nil, idlePolicy: IdlePolicy? = nil, imageArn: String, imageVersion: String, ingressNetworkConnectors: [String]? = nil, kmsKeyIdentifier: String? = nil, maximumDurationInSeconds: Int, microvmId: String, startedAt: Date, state: MicrovmState, stateReason: String? = nil, terminatedAt: Date? = nil) {
             self.egressNetworkConnectors = egressNetworkConnectors
             self.endpoint = endpoint
             self.executionRoleArn = executionRoleArn
@@ -1954,6 +1993,7 @@ extension LambdaMicrovms {
             self.imageArn = imageArn
             self.imageVersion = imageVersion
             self.ingressNetworkConnectors = ingressNetworkConnectors
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.maximumDurationInSeconds = maximumDurationInSeconds
             self.microvmId = microvmId
             self.startedAt = startedAt
@@ -1970,6 +2010,7 @@ extension LambdaMicrovms {
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
             case ingressNetworkConnectors = "ingressNetworkConnectors"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case maximumDurationInSeconds = "maximumDurationInSeconds"
             case microvmId = "microvmId"
             case startedAt = "startedAt"
@@ -2238,20 +2279,22 @@ extension LambdaMicrovms {
         public let cpuConfigurations: [CpuConfiguration]?
         /// The description of the MicroVM image.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
         public let hooks: Hooks?
         /// The unique identifier (ARN or ID) of the MicroVM image to update.
         public let imageIdentifier: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. You must have permission to use the key. Specify the key in one of the following formats:   Key ARN   Alias ARN   If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for build-time and runtime logs. Specify {"cloudWatch": {"logGroup": "..."}} to stream logs to a custom CloudWatch log group, or {"disabled": {}} to turn off logging.
         public let logging: Logging?
         /// The resource requirements for the MicroVM.
         public let resources: [Resources]?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, clientToken: String? = UpdateMicrovmImageRequest.idempotencyToken(), codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageIdentifier: String, logging: Logging? = nil, resources: [Resources]? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, clientToken: String? = UpdateMicrovmImageRequest.idempotencyToken(), codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageIdentifier: String, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, resources: [Resources]? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -2264,6 +2307,7 @@ extension LambdaMicrovms {
             self.environmentVariables = environmentVariables
             self.hooks = hooks
             self.imageIdentifier = imageIdentifier
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.resources = resources
         }
@@ -2283,6 +2327,7 @@ extension LambdaMicrovms {
             try container.encodeIfPresent(self.environmentVariables, forKey: .environmentVariables)
             try container.encodeIfPresent(self.hooks, forKey: .hooks)
             request.encodePath(self.imageIdentifier, key: "imageIdentifier")
+            try container.encodeIfPresent(self.kmsKeyIdentifier, forKey: .kmsKeyIdentifier)
             try container.encodeIfPresent(self.logging, forKey: .logging)
             try container.encodeIfPresent(self.resources, forKey: .resources)
         }
@@ -2309,9 +2354,12 @@ extension LambdaMicrovms {
                 try validate($0.key, name: "environmentVariables.key", parent: name, pattern: "^[^\\s]+$")
                 try validate($0.value, name: "environmentVariables[\"\($0.key)\"]", parent: name, max: 4096)
             }
-            try self.validate(self.environmentVariables, name: "environmentVariables", parent: name, max: 50)
+            try self.validate(self.environmentVariables, name: "environmentVariables", parent: name, max: 100)
             try self.validate(self.imageIdentifier, name: "imageIdentifier", parent: name, max: 256)
             try self.validate(self.imageIdentifier, name: "imageIdentifier", parent: name, min: 1)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, max: 2048)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, min: 1)
+            try self.validate(self.kmsKeyIdentifier, name: "kmsKeyIdentifier", parent: name, pattern: "^(arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:(key|alias)/[a-zA-Z0-9:/_-]+|alias/[a-zA-Z0-9:/_-]+|[a-zA-Z0-9-]+)$")
             try self.validate(self.resources, name: "resources", parent: name, max: 1)
         }
 
@@ -2327,6 +2375,7 @@ extension LambdaMicrovms {
             case egressNetworkConnectors = "egressNetworkConnectors"
             case environmentVariables = "environmentVariables"
             case hooks = "hooks"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case resources = "resources"
         }
@@ -2349,7 +2398,7 @@ extension LambdaMicrovms {
         public let createdAt: Date
         /// The description of the MicroVM image.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
@@ -2358,6 +2407,8 @@ extension LambdaMicrovms {
         public let imageArn: String
         /// The version of the MicroVM image.
         public let imageVersion: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The latest active version of the MicroVM image.
         public let latestActiveImageVersion: String?
         /// The latest failed version of the MicroVM image, if any.
@@ -2374,7 +2425,7 @@ extension LambdaMicrovms {
         public let updatedAt: Date
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, latestActiveImageVersion: String? = nil, latestFailedImageVersion: String? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, state: MicrovmImageState, updatedAt: Date) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, kmsKeyIdentifier: String? = nil, latestActiveImageVersion: String? = nil, latestFailedImageVersion: String? = nil, logging: Logging? = nil, name: String, resources: [Resources]? = nil, state: MicrovmImageState, updatedAt: Date) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -2388,6 +2439,7 @@ extension LambdaMicrovms {
             self.hooks = hooks
             self.imageArn = imageArn
             self.imageVersion = imageVersion
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.latestActiveImageVersion = latestActiveImageVersion
             self.latestFailedImageVersion = latestFailedImageVersion
             self.logging = logging
@@ -2411,6 +2463,7 @@ extension LambdaMicrovms {
             case hooks = "hooks"
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case latestActiveImageVersion = "latestActiveImageVersion"
             case latestFailedImageVersion = "latestFailedImageVersion"
             case logging = "logging"
@@ -2474,7 +2527,7 @@ extension LambdaMicrovms {
         public let createdAt: Date
         /// The description of the version.
         public let description: String?
-        /// The list of egress network connectors available to the MicroVM at runtime.
+        /// The list of egress network connectors available to the MicroVM at image build time.
         public let egressNetworkConnectors: [String]?
         /// Environment variables set in the MicroVM runtime environment.
         public let environmentVariables: [String: String]?
@@ -2483,6 +2536,8 @@ extension LambdaMicrovms {
         public let imageArn: String
         /// The version of the MicroVM image.
         public let imageVersion: String
+        /// The customer managed Amazon Web Services Key Management Service (Amazon Web Services KMS) key that encrypts the contents and metadata of your MicroVM image version. If you don't specify a key, your MicroVM image version uses an Amazon Web Services owned key.
+        public let kmsKeyIdentifier: String?
         /// The logging configuration for this version.
         public let logging: Logging?
         /// The resource requirements for the MicroVM.
@@ -2499,7 +2554,7 @@ extension LambdaMicrovms {
         public let updatedAt: Date?
 
         @inlinable
-        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
+        public init(additionalOsCapabilities: [Capability]? = nil, baseImageArn: String, baseImageVersion: String? = nil, buildRoleArn: String, codeArtifact: CodeArtifact, cpuConfigurations: [CpuConfiguration]? = nil, createdAt: Date, description: String? = nil, egressNetworkConnectors: [String]? = nil, environmentVariables: [String: String]? = nil, hooks: Hooks? = nil, imageArn: String, imageVersion: String, kmsKeyIdentifier: String? = nil, logging: Logging? = nil, resources: [Resources]? = nil, state: MicrovmImageVersionState, stateReason: String? = nil, status: MicrovmImageVersionStatus, tags: [String: String]? = nil, updatedAt: Date? = nil) {
             self.additionalOsCapabilities = additionalOsCapabilities
             self.baseImageArn = baseImageArn
             self.baseImageVersion = baseImageVersion
@@ -2513,6 +2568,7 @@ extension LambdaMicrovms {
             self.hooks = hooks
             self.imageArn = imageArn
             self.imageVersion = imageVersion
+            self.kmsKeyIdentifier = kmsKeyIdentifier
             self.logging = logging
             self.resources = resources
             self.state = state
@@ -2536,6 +2592,7 @@ extension LambdaMicrovms {
             case hooks = "hooks"
             case imageArn = "imageArn"
             case imageVersion = "imageVersion"
+            case kmsKeyIdentifier = "kmsKeyIdentifier"
             case logging = "logging"
             case resources = "resources"
             case state = "state"

@@ -46,6 +46,7 @@ extension Budgets {
     }
 
     public enum ActionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case blockService = "BLOCK_SERVICE"
         case iam = "APPLY_IAM_POLICY"
         case scp = "APPLY_SCP_POLICY"
         case ssm = "RUN_SSM_DOCUMENTS"
@@ -61,6 +62,16 @@ extension Budgets {
     public enum AutoAdjustType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case forecast = "FORECAST"
         case historical = "HISTORICAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BlockedService: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case bedrock = "BEDROCK"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BudgetLimitDimensionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case dimension = "DIMENSION"
         public var description: String { return self.rawValue }
     }
 
@@ -88,6 +99,9 @@ extension Budgets {
         case costCategoryName = "COST_CATEGORY_NAME"
         case databaseEngine = "DATABASE_ENGINE"
         case deploymentOption = "DEPLOYMENT_OPTION"
+        case iamPrincipal = "IAM_PRINCIPAL"
+        case identityCenterGroup = "IDENTITY_CENTER_GROUP"
+        case identityCenterUser = "IDENTITY_CENTER_USER"
         case instanceType = "INSTANCE_TYPE"
         case instanceTypeFamily = "INSTANCE_TYPE_FAMILY"
         case invoicingEntity = "INVOICING_ENTITY"
@@ -139,6 +153,7 @@ extension Budgets {
         case billingViewNoAccess = "BILLING_VIEW_NO_ACCESS"
         case billingViewUnhealthy = "BILLING_VIEW_UNHEALTHY"
         case filterInvalid = "FILTER_INVALID"
+        case identityCenterPreferenceChanged = "IDENTITY_CENTER_PREFERENCE_CHANGED"
         case multiYearHistoricalDataDisabled = "MULTI_YEAR_HISTORICAL_DATA_DISABLED"
         public var description: String { return self.rawValue }
     }
@@ -146,6 +161,20 @@ extension Budgets {
     public enum HealthStatusValue: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case healthy = "HEALTHY"
         case unhealthy = "UNHEALTHY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IdentityCenterAttributeName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case costcenter = "costCenter"
+        case department = "department"
+        case division = "division"
+        case organization = "organization"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum LimitStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case limitReached = "LIMIT_REACHED"
+        case withinLimit = "WITHIN_LIMIT"
         public var description: String { return self.rawValue }
     }
 
@@ -164,10 +193,12 @@ extension Budgets {
     public enum Metric: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case amortizedCost = "AmortizedCost"
         case blendedCost = "BlendedCost"
+        case estimatedContractedCost = "EstimatedContractedCost"
         case hours = "Hours"
         case netAmortizedCost = "NetAmortizedCost"
         case netUnblendedCost = "NetUnblendedCost"
         case normalizedUsageAmount = "NormalizedUsageAmount"
+        case publicOnDemandCost = "PublicOnDemandCost"
         case unblendedCost = "UnblendedCost"
         case usageQuantity = "UsageQuantity"
         public var description: String { return self.rawValue }
@@ -182,6 +213,18 @@ extension Budgets {
     public enum NotificationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case actual = "ACTUAL"
         case forecasted = "FORECASTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SpendAttribution: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case iamPrincipal = "IAM_PRINCIPAL"
+        case identityCenterUser = "IDENTITY_CENTER_USER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SpendPrincipalType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case iamPrincipal = "IAM_PRINCIPAL"
+        case identityCenterUser = "IDENTITY_CENTER_USER"
         public var description: String { return self.rawValue }
     }
 
@@ -203,6 +246,7 @@ extension Budgets {
         case daily = "DAILY"
         case monthly = "MONTHLY"
         case quarterly = "QUARTERLY"
+        case weekly = "WEEKLY"
         public var description: String { return self.rawValue }
     }
 
@@ -349,6 +393,20 @@ extension Budgets {
         }
     }
 
+    public struct BlockServiceActionDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The service to block.
+        public let service: BlockedService
+
+        @inlinable
+        public init(service: BlockedService) {
+            self.service = service
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case service = "Service"
+        }
+    }
+
     public struct Budget: AWSEncodableShape & AWSDecodableShape {
         /// The parameters that determine the budget amount for an auto-adjusting budget.
         public let autoAdjustData: AutoAdjustData?
@@ -366,6 +424,14 @@ extension Budgets {
         /// 			with PlannedBudgetLimits for CreateBudget and
         /// 				UpdateBudget actions.
         public let budgetLimit: Spend?
+        /// The dimension that the budget limit applies to. When you set a dimension, the
+        /// 				BudgetLimit applies to each value of that dimension separately instead
+        /// 			of to the budget as a whole. For example, with the IDENTITY_CENTER_USER
+        /// 			key, each IAM Identity Center user gets their own limit of
+        /// 				BudgetLimit. If you don't set BudgetLimitDimensions, the limit applies to the total
+        /// 			spend of the budget. You can specify at most one dimension. The dimension key must be
+        /// 			the same value as the budget's SpendAttributions.
+        public let budgetLimitDimensions: [BudgetLimitDimension]?
         /// The name of a budget. The name must be unique within an account. The :
         /// 			and \ characters, and the "/action/" substring, aren't allowed in
         /// 				BudgetName. Budget names are validated for content. Names that contain phone numbers, URLs, or
@@ -412,6 +478,15 @@ extension Budgets {
         /// 				BudgetLimit. They don't contain
         /// 			PlannedBudgetLimits.
         public let plannedBudgetLimits: [String: Spend]?
+        /// The kind of principal whose spend counts toward the budget. You can specify exactly
+        /// 			one value.
+        public let spendAttributions: [SpendAttribution]?
+        /// A read-only summary of the budget's spend for the current period.
+        /// 				DescribeBudget and DescribeBudgets return this field for
+        /// 			budgets that use the PublicOnDemandCost or
+        /// 				EstimatedContractedCost metric. You can't set it in
+        /// 				CreateBudget or UpdateBudget.
+        public let spendSummary: SpendSummary?
         /// The period of time that's covered by a budget. You set the start date and end date. The
         /// 			start date must come before the end date. The end date must come before 06/15/87
         /// 				00:00 UTC.  If you create your budget and don't specify a start date, Amazon Web Services defaults
@@ -427,10 +502,11 @@ extension Budgets {
         public let timeUnit: TimeUnit
 
         @inlinable
-        public init(autoAdjustData: AutoAdjustData? = nil, billingViewArn: String? = nil, budgetLimit: Spend? = nil, budgetName: String, budgetType: BudgetType, calculatedSpend: CalculatedSpend? = nil, filterExpression: Expression? = nil, healthStatus: HealthStatus? = nil, lastUpdatedTime: Date? = nil, metrics: [Metric]? = nil, plannedBudgetLimits: [String: Spend]? = nil, timePeriod: TimePeriod? = nil, timeUnit: TimeUnit) {
+        public init(autoAdjustData: AutoAdjustData? = nil, billingViewArn: String? = nil, budgetLimit: Spend? = nil, budgetLimitDimensions: [BudgetLimitDimension]? = nil, budgetName: String, budgetType: BudgetType, calculatedSpend: CalculatedSpend? = nil, filterExpression: Expression? = nil, healthStatus: HealthStatus? = nil, lastUpdatedTime: Date? = nil, metrics: [Metric]? = nil, plannedBudgetLimits: [String: Spend]? = nil, spendAttributions: [SpendAttribution]? = nil, spendSummary: SpendSummary? = nil, timePeriod: TimePeriod? = nil, timeUnit: TimeUnit) {
             self.autoAdjustData = autoAdjustData
             self.billingViewArn = billingViewArn
             self.budgetLimit = budgetLimit
+            self.budgetLimitDimensions = budgetLimitDimensions
             self.budgetName = budgetName
             self.budgetType = budgetType
             self.calculatedSpend = calculatedSpend
@@ -441,16 +517,19 @@ extension Budgets {
             self.lastUpdatedTime = lastUpdatedTime
             self.metrics = metrics
             self.plannedBudgetLimits = plannedBudgetLimits
+            self.spendAttributions = spendAttributions
+            self.spendSummary = spendSummary
             self.timePeriod = timePeriod
             self.timeUnit = timeUnit
         }
 
         @available(*, deprecated, message: "Members costFilters, costTypes have been deprecated")
         @inlinable
-        public init(autoAdjustData: AutoAdjustData? = nil, billingViewArn: String? = nil, budgetLimit: Spend? = nil, budgetName: String, budgetType: BudgetType, calculatedSpend: CalculatedSpend? = nil, costFilters: [String: [String]]? = nil, costTypes: CostTypes? = nil, filterExpression: Expression? = nil, healthStatus: HealthStatus? = nil, lastUpdatedTime: Date? = nil, metrics: [Metric]? = nil, plannedBudgetLimits: [String: Spend]? = nil, timePeriod: TimePeriod? = nil, timeUnit: TimeUnit) {
+        public init(autoAdjustData: AutoAdjustData? = nil, billingViewArn: String? = nil, budgetLimit: Spend? = nil, budgetLimitDimensions: [BudgetLimitDimension]? = nil, budgetName: String, budgetType: BudgetType, calculatedSpend: CalculatedSpend? = nil, costFilters: [String: [String]]? = nil, costTypes: CostTypes? = nil, filterExpression: Expression? = nil, healthStatus: HealthStatus? = nil, lastUpdatedTime: Date? = nil, metrics: [Metric]? = nil, plannedBudgetLimits: [String: Spend]? = nil, spendAttributions: [SpendAttribution]? = nil, spendSummary: SpendSummary? = nil, timePeriod: TimePeriod? = nil, timeUnit: TimeUnit) {
             self.autoAdjustData = autoAdjustData
             self.billingViewArn = billingViewArn
             self.budgetLimit = budgetLimit
+            self.budgetLimitDimensions = budgetLimitDimensions
             self.budgetName = budgetName
             self.budgetType = budgetType
             self.calculatedSpend = calculatedSpend
@@ -461,6 +540,8 @@ extension Budgets {
             self.lastUpdatedTime = lastUpdatedTime
             self.metrics = metrics
             self.plannedBudgetLimits = plannedBudgetLimits
+            self.spendAttributions = spendAttributions
+            self.spendSummary = spendSummary
             self.timePeriod = timePeriod
             self.timeUnit = timeUnit
         }
@@ -471,6 +552,10 @@ extension Budgets {
             try self.validate(self.billingViewArn, name: "billingViewArn", parent: name, min: 20)
             try self.validate(self.billingViewArn, name: "billingViewArn", parent: name, pattern: "^arn:aws[a-z-]*:(billing)::[0-9]{12}:billingview/[a-zA-Z0-9/:_\\+=\\.\\-@]{0,75}[a-zA-Z0-9]$")
             try self.budgetLimit?.validate(name: "\(name).budgetLimit")
+            try self.budgetLimitDimensions?.forEach {
+                try $0.validate(name: "\(name).budgetLimitDimensions[]")
+            }
+            try self.validate(self.budgetLimitDimensions, name: "budgetLimitDimensions", parent: name, max: 1)
             try self.validate(self.budgetName, name: "budgetName", parent: name, max: 100)
             try self.validate(self.budgetName, name: "budgetName", parent: name, min: 1)
             try self.validate(self.budgetName, name: "budgetName", parent: name, pattern: "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$")
@@ -486,12 +571,16 @@ extension Budgets {
                 try validate($0.key, name: "plannedBudgetLimits.key", parent: name, pattern: ".*")
                 try $0.value.validate(name: "\(name).plannedBudgetLimits[\"\($0.key)\"]")
             }
+            try self.validate(self.spendAttributions, name: "spendAttributions", parent: name, max: 1)
+            try self.validate(self.spendAttributions, name: "spendAttributions", parent: name, min: 1)
+            try self.spendSummary?.validate(name: "\(name).spendSummary")
         }
 
         private enum CodingKeys: String, CodingKey {
             case autoAdjustData = "AutoAdjustData"
             case billingViewArn = "BillingViewArn"
             case budgetLimit = "BudgetLimit"
+            case budgetLimitDimensions = "BudgetLimitDimensions"
             case budgetName = "BudgetName"
             case budgetType = "BudgetType"
             case calculatedSpend = "CalculatedSpend"
@@ -502,8 +591,36 @@ extension Budgets {
             case lastUpdatedTime = "LastUpdatedTime"
             case metrics = "Metrics"
             case plannedBudgetLimits = "PlannedBudgetLimits"
+            case spendAttributions = "SpendAttributions"
+            case spendSummary = "SpendSummary"
             case timePeriod = "TimePeriod"
             case timeUnit = "TimeUnit"
+        }
+    }
+
+    public struct BudgetLimitDimension: AWSEncodableShape & AWSDecodableShape {
+        /// The key of the dimension. The key must be the same value as the budget's
+        /// 				SpendAttributions. Valid values are the following:    IDENTITY_CENTER_USER – Applies separately to each IAM
+        /// 					Identity Center user.    IAM_PRINCIPAL – Applies separately to each IAM user or
+        /// 					role.
+        public let key: String
+        /// The type of the dimension. The only valid value is DIMENSION.
+        public let type: BudgetLimitDimensionType
+
+        @inlinable
+        public init(key: String, type: BudgetLimitDimensionType) {
+            self.key = key
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 1024)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case type = "Type"
         }
     }
 
@@ -920,6 +1037,8 @@ extension Budgets {
     }
 
     public struct Definition: AWSEncodableShape & AWSDecodableShape {
+        /// The block service action definition details.
+        public let blockServiceActionDefinition: BlockServiceActionDefinition?
         /// The Identity and Access Management (IAM) action definition details.
         public let iamActionDefinition: IamActionDefinition?
         /// The service control policies (SCPs) action definition details.
@@ -928,7 +1047,8 @@ extension Budgets {
         public let ssmActionDefinition: SsmActionDefinition?
 
         @inlinable
-        public init(iamActionDefinition: IamActionDefinition? = nil, scpActionDefinition: ScpActionDefinition? = nil, ssmActionDefinition: SsmActionDefinition? = nil) {
+        public init(blockServiceActionDefinition: BlockServiceActionDefinition? = nil, iamActionDefinition: IamActionDefinition? = nil, scpActionDefinition: ScpActionDefinition? = nil, ssmActionDefinition: SsmActionDefinition? = nil) {
+            self.blockServiceActionDefinition = blockServiceActionDefinition
             self.iamActionDefinition = iamActionDefinition
             self.scpActionDefinition = scpActionDefinition
             self.ssmActionDefinition = ssmActionDefinition
@@ -941,6 +1061,7 @@ extension Budgets {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case blockServiceActionDefinition = "BlockServiceActionDefinition"
             case iamActionDefinition = "IamActionDefinition"
             case scpActionDefinition = "ScpActionDefinition"
             case ssmActionDefinition = "SsmActionDefinition"
@@ -1223,12 +1344,15 @@ extension Budgets {
     public struct DescribeBudgetActionsForAccountRequest: AWSEncodableShape {
         public let accountId: String
         public let maxResults: Int?
+        ///  The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics.
+        public let metrics: [Metric]?
         public let nextToken: String?
 
         @inlinable
-        public init(accountId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(accountId: String, maxResults: Int? = nil, metrics: [Metric]? = nil, nextToken: String? = nil) {
             self.accountId = accountId
             self.maxResults = maxResults
+            self.metrics = metrics
             self.nextToken = nextToken
         }
 
@@ -1238,6 +1362,8 @@ extension Budgets {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.metrics, name: "metrics", parent: name, max: 10)
+            try self.validate(self.metrics, name: "metrics", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2147483647)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
         }
@@ -1245,6 +1371,7 @@ extension Budgets {
         private enum CodingKeys: String, CodingKey {
             case accountId = "AccountId"
             case maxResults = "MaxResults"
+            case metrics = "Metrics"
             case nextToken = "NextToken"
         }
     }
@@ -1323,12 +1450,16 @@ extension Budgets {
         ///  An integer that represents how many budgets a paginated response contains. The
         /// 			default is 50.
         public let maxResults: Int?
+        /// The metrics to filter by. If you specify this parameter, the response includes only
+        /// 			the notifications for budgets that use one of the specified metrics.
+        public let metrics: [Metric]?
         public let nextToken: String?
 
         @inlinable
-        public init(accountId: String, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(accountId: String, maxResults: Int? = nil, metrics: [Metric]? = nil, nextToken: String? = nil) {
             self.accountId = accountId
             self.maxResults = maxResults
+            self.metrics = metrics
             self.nextToken = nextToken
         }
 
@@ -1338,6 +1469,8 @@ extension Budgets {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.metrics, name: "metrics", parent: name, max: 10)
+            try self.validate(self.metrics, name: "metrics", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2147483647)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
         }
@@ -1345,6 +1478,7 @@ extension Budgets {
         private enum CodingKeys: String, CodingKey {
             case accountId = "AccountId"
             case maxResults = "MaxResults"
+            case metrics = "Metrics"
             case nextToken = "NextToken"
         }
     }
@@ -1467,20 +1601,171 @@ extension Budgets {
         }
     }
 
+    public struct DescribeBudgetSpendForPrincipalRequest: AWSEncodableShape {
+        /// The accountId that is associated with the budgets.
+        public let accountId: String
+        /// The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+        public let maxResults: Int?
+        /// The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
+        public let nextToken: String?
+        /// The principal whose spend you want to describe.
+        public let principal: SpendPrincipal
+
+        @inlinable
+        public init(accountId: String, maxResults: Int? = nil, nextToken: String? = nil, principal: SpendPrincipal) {
+            self.accountId = accountId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.principal = principal
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=_-]+$")
+            try self.principal.validate(name: "\(name).principal")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case principal = "Principal"
+        }
+    }
+
+    public struct DescribeBudgetSpendForPrincipalResponse: AWSDecodableShape {
+        /// The pagination token in the service response that indicates the next set of results that you can retrieve.
+        public let nextToken: String?
+        /// The principal's spend in each budget. Each item has the budget's own current period.
+        public let spendByBudget: [PerBudgetSpendItem]
+
+        @inlinable
+        public init(nextToken: String? = nil, spendByBudget: [PerBudgetSpendItem]) {
+            self.nextToken = nextToken
+            self.spendByBudget = spendByBudget
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case spendByBudget = "SpendByBudget"
+        }
+    }
+
+    public struct DescribeBudgetSpendRequest: AWSEncodableShape {
+        /// The accountId that is associated with the budget.
+        public let accountId: String
+        /// The name of the budget whose spend you want to describe.
+        public let budgetName: String
+        /// The principals to return spend for. Specify one Dimensions clause whose key is the budget's SpendAttributions value, with the EQUALS match option and 1 to 20 principal IDs. If you don't specify FilterExpression, Amazon Web Services Budgets returns spend for every principal that has spend in the budget.
+        public let filterExpression: Expression?
+        /// How to group the spend. You can specify no entry or one entry. To get one row for each principal, specify one DIMENSION entry whose key is the budget's SpendAttributions value. If you don't specify GroupBy, the response uses the budget's BudgetLimitDimensions.
+        public let groupBy: [GroupDefinition]?
+        /// The maximum number of results to return in one page. Valid range is 1 to 1000. If you don't specify MaxResults, the default is 100.
+        public let maxResults: Int?
+        /// The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
+        public let nextToken: String?
+
+        @inlinable
+        public init(accountId: String, budgetName: String, filterExpression: Expression? = nil, groupBy: [GroupDefinition]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.accountId = accountId
+            self.budgetName = budgetName
+            self.filterExpression = filterExpression
+            self.groupBy = groupBy
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, max: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, min: 12)
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.validate(self.budgetName, name: "budgetName", parent: name, max: 100)
+            try self.validate(self.budgetName, name: "budgetName", parent: name, min: 1)
+            try self.validate(self.budgetName, name: "budgetName", parent: name, pattern: "^(?![^:\\\\]*/action/|(?i).*<script>.*</script>.*)[^:\\\\]+$")
+            try self.filterExpression?.validate(name: "\(name).filterExpression")
+            try self.groupBy?.forEach {
+                try $0.validate(name: "\(name).groupBy[]")
+            }
+            try self.validate(self.groupBy, name: "groupBy", parent: name, max: 2)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 4096)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+/=_-]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "AccountId"
+            case budgetName = "BudgetName"
+            case filterExpression = "FilterExpression"
+            case groupBy = "GroupBy"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct DescribeBudgetSpendResponse: AWSDecodableShape {
+        /// The budget limit of the budget.
+        public let budgetLimit: Spend?
+        /// The dimension that the budget limit applies to. With this value and BudgetLimit, you can tell whether a row is a principal's own limit or a share of a limit for all principals.
+        public let budgetLimitDimensions: [BudgetLimitDimension]?
+        /// The grouping that the response uses. The Keys of each row in SpendByGroup follow this order.
+        public let groupDefinitions: [GroupDefinition]?
+        /// The time when Amazon Web Services Budgets last updated the spend for the current period.
+        public let lastUpdatedTime: Date?
+        /// The pagination token in the service response that indicates the next set of results that you can retrieve.
+        public let nextToken: String?
+        /// The rows of spend for the current period.
+        public let spendByGroup: [SpendGroup]?
+        /// The current period of the budget.
+        public let timePeriod: TimePeriod?
+
+        @inlinable
+        public init(budgetLimit: Spend? = nil, budgetLimitDimensions: [BudgetLimitDimension]? = nil, groupDefinitions: [GroupDefinition]? = nil, lastUpdatedTime: Date? = nil, nextToken: String? = nil, spendByGroup: [SpendGroup]? = nil, timePeriod: TimePeriod? = nil) {
+            self.budgetLimit = budgetLimit
+            self.budgetLimitDimensions = budgetLimitDimensions
+            self.groupDefinitions = groupDefinitions
+            self.lastUpdatedTime = lastUpdatedTime
+            self.nextToken = nextToken
+            self.spendByGroup = spendByGroup
+            self.timePeriod = timePeriod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case budgetLimit = "BudgetLimit"
+            case budgetLimitDimensions = "BudgetLimitDimensions"
+            case groupDefinitions = "GroupDefinitions"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case nextToken = "NextToken"
+            case spendByGroup = "SpendByGroup"
+            case timePeriod = "TimePeriod"
+        }
+    }
+
     public struct DescribeBudgetsRequest: AWSEncodableShape {
         /// The accountId that is associated with the budgets that you want to describe.
         public let accountId: String
         /// An integer that represents how many budgets a paginated response contains. The default is 100.
         public let maxResults: Int?
+        /// The metrics to filter by. If you specify this parameter, the response includes only
+        /// 			budgets that use one of the specified metrics.
+        public let metrics: [Metric]?
         /// The pagination token that you include in your request to indicate the next set of results that you want to retrieve.
         public let nextToken: String?
         /// Specifies whether the response includes the filter expression associated with the budgets. By showing the filter expression, you can see detailed filtering logic applied to the budgets, such as Amazon Web Services services or tags that are being tracked.
         public let showFilterExpression: Bool?
 
         @inlinable
-        public init(accountId: String, maxResults: Int? = nil, nextToken: String? = nil, showFilterExpression: Bool? = nil) {
+        public init(accountId: String, maxResults: Int? = nil, metrics: [Metric]? = nil, nextToken: String? = nil, showFilterExpression: Bool? = nil) {
             self.accountId = accountId
             self.maxResults = maxResults
+            self.metrics = metrics
             self.nextToken = nextToken
             self.showFilterExpression = showFilterExpression
         }
@@ -1491,6 +1776,8 @@ extension Budgets {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
             try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.metrics, name: "metrics", parent: name, max: 10)
+            try self.validate(self.metrics, name: "metrics", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2147483647)
             try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: ".*")
         }
@@ -1498,6 +1785,7 @@ extension Budgets {
         private enum CodingKeys: String, CodingKey {
             case accountId = "AccountId"
             case maxResults = "MaxResults"
+            case metrics = "Metrics"
             case nextToken = "NextToken"
             case showFilterExpression = "ShowFilterExpression"
         }
@@ -1707,20 +1995,27 @@ extension Budgets {
         public let costCategories: CostCategoryValues?
         /// The specific Dimension to use for Expression.
         public let dimensions: ExpressionDimensionValues?
+        /// The filter that limits results based on the attributes of IAM
+        /// 			Identity Center users.
+        public let identityCenterAttributes: IdentityCenterAttributeValues?
         /// Return results that don't match a Dimension object.
         public let not: Expression?
         /// Return results that match either Dimension object.
         public let or: [Expression]?
+        /// The filter that limits results based on the values of specific product attributes.
+        public let productAttributes: ProductAttributeValues?
         /// The specific Tag to use for Expression.
         public let tags: TagValues?
 
         @inlinable
-        public init(and: [Expression]? = nil, costCategories: CostCategoryValues? = nil, dimensions: ExpressionDimensionValues? = nil, not: Expression? = nil, or: [Expression]? = nil, tags: TagValues? = nil) {
+        public init(and: [Expression]? = nil, costCategories: CostCategoryValues? = nil, dimensions: ExpressionDimensionValues? = nil, identityCenterAttributes: IdentityCenterAttributeValues? = nil, not: Expression? = nil, or: [Expression]? = nil, productAttributes: ProductAttributeValues? = nil, tags: TagValues? = nil) {
             self.and = and
             self.costCategories = costCategories
             self.dimensions = dimensions
+            self.identityCenterAttributes = identityCenterAttributes
             self.not = not
             self.or = or
+            self.productAttributes = productAttributes
             self.tags = tags
         }
 
@@ -1730,10 +2025,12 @@ extension Budgets {
             }
             try self.costCategories?.validate(name: "\(name).costCategories")
             try self.dimensions?.validate(name: "\(name).dimensions")
+            try self.identityCenterAttributes?.validate(name: "\(name).identityCenterAttributes")
             try self.not?.validate(name: "\(name).not")
             try self.or?.forEach {
                 try $0.validate(name: "\(name).or[]")
             }
+            try self.productAttributes?.validate(name: "\(name).productAttributes")
             try self.tags?.validate(name: "\(name).tags")
         }
 
@@ -1741,8 +2038,10 @@ extension Budgets {
             case and = "And"
             case costCategories = "CostCategories"
             case dimensions = "Dimensions"
+            case identityCenterAttributes = "IdentityCenterAttributes"
             case not = "Not"
             case or = "Or"
+            case productAttributes = "ProductAttributes"
             case tags = "Tags"
         }
     }
@@ -1779,6 +2078,31 @@ extension Budgets {
         }
     }
 
+    public struct GroupDefinition: AWSEncodableShape & AWSDecodableShape {
+        /// The key to group by. The key must be the same value as the budget's
+        /// 				SpendAttributions. Valid values are IDENTITY_CENTER_USER
+        /// 			and IAM_PRINCIPAL.
+        public let key: String
+        /// The type of the group. The only valid value is DIMENSION.
+        public let type: BudgetLimitDimensionType
+
+        @inlinable
+        public init(key: String, type: BudgetLimitDimensionType) {
+            self.key = key
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 1024)
+            try self.validate(self.key, name: "key", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case type = "Type"
+        }
+    }
+
     public struct HealthStatus: AWSEncodableShape & AWSDecodableShape {
         public let lastUpdatedTime: Date?
         /// The current status of the billing view resource.
@@ -1786,7 +2110,7 @@ extension Budgets {
         /// The reason for the current status.    BILLING_VIEW_NO_ACCESS: The billing view resource does not grant
         /// 						billing:GetBillingViewData permission to this account.    BILLING_VIEW_UNHEALTHY:  The billing view associated with the
         /// 					budget is unhealthy.    FILTER_INVALID: The filter contains reference to an account you
-        /// 					do not have access to.    MULTI_YEAR_HISTORICAL_DATA_DISABLED: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.
+        /// 					do not have access to.    MULTI_YEAR_HISTORICAL_DATA_DISABLED: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.    IDENTITY_CENTER_PREFERENCE_CHANGED: The IAM Identity Center instance that the budget uses no longer matches the instance in your account's Cost Management preferences.
         public let statusReason: HealthStatusReason?
 
         @inlinable
@@ -1896,6 +2220,42 @@ extension Budgets {
         }
     }
 
+    public struct IdentityCenterAttributeValues: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the Identity Center user attribute to filter on. Valid values are
+        /// 				organization, division, department, and
+        /// 				costCenter.
+        public let key: IdentityCenterAttributeName
+        /// The match options that you can use to filter your results.
+        public let matchOptions: [MatchOption]?
+        /// The specific values of the Identity Center user attribute. You can specify 1 to 200
+        /// 			values. Each value is 1 to 1,024 characters long and can't contain control
+        /// 			characters.
+        public let values: [String]?
+
+        @inlinable
+        public init(key: IdentityCenterAttributeName, matchOptions: [MatchOption]? = nil, values: [String]? = nil) {
+            self.key = key
+            self.matchOptions = matchOptions
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 1024)
+                try validate($0, name: "values[]", parent: name, min: 1)
+                try validate($0, name: "values[]", parent: name, pattern: "^[^\\p{Cntrl}\\r\\n]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, max: 200)
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case matchOptions = "MatchOptions"
+            case values = "Values"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The unique identifier for the resource.
         public let resourceARN: String
@@ -1932,6 +2292,12 @@ extension Budgets {
     public struct Notification: AWSEncodableShape & AWSDecodableShape {
         /// The comparison that's used for this notification.
         public let comparisonOperator: ComparisonOperator
+        /// The number of budget limits that are at or above the notification threshold in the
+        /// 			current period. Amazon Web Services Budgets returns this field only for a budget that
+        /// 			has BudgetLimitDimensions set and uses the
+        /// 				PublicOnDemandCost or EstimatedContractedCost metric.
+        /// 			Amazon Web Services Budgets ignores this field in a request.
+        public let inAlarmCount: Int?
         /// Specifies whether this notification is in alarm. If a budget notification is in the
         /// 				ALARM state, you passed the set threshold for the budget.
         public let notificationState: NotificationState?
@@ -1954,8 +2320,9 @@ extension Budgets {
         public let thresholdType: ThresholdType?
 
         @inlinable
-        public init(comparisonOperator: ComparisonOperator, notificationState: NotificationState? = nil, notificationType: NotificationType, threshold: Double, thresholdType: ThresholdType? = nil) {
+        public init(comparisonOperator: ComparisonOperator, inAlarmCount: Int? = nil, notificationState: NotificationState? = nil, notificationType: NotificationType, threshold: Double, thresholdType: ThresholdType? = nil) {
             self.comparisonOperator = comparisonOperator
+            self.inAlarmCount = inAlarmCount
             self.notificationState = notificationState
             self.notificationType = notificationType
             self.threshold = threshold
@@ -1963,12 +2330,14 @@ extension Budgets {
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.inAlarmCount, name: "inAlarmCount", parent: name, min: 0)
             try self.validate(self.threshold, name: "threshold", parent: name, max: 15000000000000.0)
             try self.validate(self.threshold, name: "threshold", parent: name, min: 0.0)
         }
 
         private enum CodingKeys: String, CodingKey {
             case comparisonOperator = "ComparisonOperator"
+            case inAlarmCount = "InAlarmCount"
             case notificationState = "NotificationState"
             case notificationType = "NotificationType"
             case threshold = "Threshold"
@@ -2000,6 +2369,97 @@ extension Budgets {
         private enum CodingKeys: String, CodingKey {
             case notification = "Notification"
             case subscribers = "Subscribers"
+        }
+    }
+
+    public struct PerBudgetSpendItem: AWSDecodableShape {
+        /// The budget limit that applies to the principal.
+        public let budgetLimit: Spend?
+        /// The dimension that the budget limit applies to.
+        public let budgetLimitDimensions: [BudgetLimitDimension]?
+        /// The name of the budget.
+        public let budgetName: String?
+        /// The values of the budget's BudgetLimitDimensions, in the same order. For
+        /// 			a budget with a limit for each principal, this is the ID of the principal. For a
+        /// 			budget with one limit for all principals, the list is empty.
+        public let keys: [String]?
+        /// The time when Amazon Web Services Budgets last updated the spend for the current
+        /// 			period.
+        public let lastUpdatedTime: Date?
+        /// The time of the principal's most recent usage that counts toward the budget.
+        public let lastUsageTime: Date?
+        /// Specifies whether the principal's spend has reached the budget limit.
+        public let limitStatus: LimitStatus?
+        /// The principal's spend in the budget for the current period.
+        public let spend: Spend?
+        /// The current period of the budget.
+        public let timePeriod: TimePeriod?
+
+        @inlinable
+        public init(budgetLimit: Spend? = nil, budgetLimitDimensions: [BudgetLimitDimension]? = nil, budgetName: String? = nil, keys: [String]? = nil, lastUpdatedTime: Date? = nil, lastUsageTime: Date? = nil, limitStatus: LimitStatus? = nil, spend: Spend? = nil, timePeriod: TimePeriod? = nil) {
+            self.budgetLimit = budgetLimit
+            self.budgetLimitDimensions = budgetLimitDimensions
+            self.budgetName = budgetName
+            self.keys = keys
+            self.lastUpdatedTime = lastUpdatedTime
+            self.lastUsageTime = lastUsageTime
+            self.limitStatus = limitStatus
+            self.spend = spend
+            self.timePeriod = timePeriod
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case budgetLimit = "BudgetLimit"
+            case budgetLimitDimensions = "BudgetLimitDimensions"
+            case budgetName = "BudgetName"
+            case keys = "Keys"
+            case lastUpdatedTime = "LastUpdatedTime"
+            case lastUsageTime = "LastUsageTime"
+            case limitStatus = "LimitStatus"
+            case spend = "Spend"
+            case timePeriod = "TimePeriod"
+        }
+    }
+
+    public struct ProductAttributeValues: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the product attribute to filter on. Valid values are the following:    feature – The feature that was used, such as
+        /// 					On-demand Inference.    inferenceType – The type of inference usage, such as
+        /// 					Input tokens or Output tokens.    model – The model, such as Claude Sonnet 5 or
+        /// 					Claude Haiku 4.5.    provider – The model provider, such as Anthropic,
+        /// 					Cohere, or Amazon.   Keys are case-sensitive.
+        public let key: String
+        /// The match options for the ProductAttributes filter. Valid values:    ABSENT – Matches costs that have no value for the attribute.    CASE_SENSITIVE – Requires an exact case match.    EQUALS – Matches costs where the attribute equals the specified
+        /// 					value.   Specify either EQUALS or ABSENT. You can add
+        /// 			CASE_SENSITIVE to EQUALS, but you can't use it by itself or
+        /// 			with ABSENT.
+        public let matchOptions: [MatchOption]?
+        /// The specific values of the product attribute, such as Claude Sonnet 5 for
+        /// 			the model key. Values are matched exactly.  Values is required unless MatchOptions is
+        /// 			ABSENT. To match costs that have no value for the key, set
+        /// 			MatchOptions to ABSENT and omit Values.
+        public let values: [String]?
+
+        @inlinable
+        public init(key: String, matchOptions: [MatchOption]? = nil, values: [String]? = nil) {
+            self.key = key
+            self.matchOptions = matchOptions
+            self.values = values
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.key, name: "key", parent: name, max: 1024)
+            try self.validate(self.key, name: "key", parent: name, pattern: "^[\\S\\s]*$")
+            try self.values?.forEach {
+                try validate($0, name: "values[]", parent: name, max: 1024)
+                try validate($0, name: "values[]", parent: name, pattern: "^[\\S\\s]*$")
+            }
+            try self.validate(self.values, name: "values", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case matchOptions = "MatchOptions"
+            case values = "Values"
         }
     }
 
@@ -2084,6 +2544,102 @@ extension Budgets {
         private enum CodingKeys: String, CodingKey {
             case amount = "Amount"
             case unit = "Unit"
+        }
+    }
+
+    public struct SpendGroup: AWSDecodableShape {
+        /// The values that identify the row, one for each entry in
+        /// 				GroupDefinitions, in the same order. When you group by the budget's
+        /// 				SpendAttributions key, the value is the ID of the principal. The list
+        /// 			is empty for the total spend of a budget without BudgetLimitDimensions.
+        public let keys: [String]?
+        /// The time of the most recent usage that counts toward the row. Amazon Web Services
+        /// 			Budgets doesn't return this field when the budget has no
+        /// 				BudgetLimitDimensions or when the budget has no usage in the current
+        /// 			period yet.
+        public let lastUsageTime: Date?
+        /// Specifies whether the spend has reached the budget limit that the row counts toward.
+        /// 			That limit is the principal's own limit, or the limit of the whole budget.
+        public let limitStatus: LimitStatus?
+        /// The spend of the row in the current period.
+        public let spend: Spend?
+
+        @inlinable
+        public init(keys: [String]? = nil, lastUsageTime: Date? = nil, limitStatus: LimitStatus? = nil, spend: Spend? = nil) {
+            self.keys = keys
+            self.lastUsageTime = lastUsageTime
+            self.limitStatus = limitStatus
+            self.spend = spend
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case keys = "Keys"
+            case lastUsageTime = "LastUsageTime"
+            case limitStatus = "LimitStatus"
+            case spend = "Spend"
+        }
+    }
+
+    public struct SpendPrincipal: AWSEncodableShape {
+        /// The ID of the principal. The value depends on the principal type:   For an Identity Center user, specify the user ID.   For an IAM principal, specify the ARN of the IAM root user, IAM user or
+        /// 					role, or the STS assumed-role or federated-user ARN.
+        public let id: String
+        /// The kind of principal. Valid values are IDENTITY_CENTER_USER and
+        /// 				IAM_PRINCIPAL.
+        public let type: SpendPrincipalType
+
+        @inlinable
+        public init(id: String, type: SpendPrincipalType) {
+            self.id = id
+            self.type = type
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.id, name: "id", parent: name, max: 2048)
+            try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.id, name: "id", parent: name, pattern: "^(([0-9a-f]{10}-)?[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}|arn:aws(-[a-z]+)*:(iam::[0-9]{12}:(root|(role|user)/([\\x21-\\x7E]{1,510}/)?[A-Za-z0-9+=,.@_-]{1,64})|sts::[0-9]{12}:(assumed-role/[A-Za-z0-9+=,.@_-]{1,64}/[A-Za-z0-9+=,.@_-]{2,64}|federated-user/[A-Za-z0-9+=,.@_-]{2,32})))$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "Id"
+            case type = "Type"
+        }
+    }
+
+    public struct SpendSummary: AWSEncodableShape & AWSDecodableShape {
+        /// The time when Amazon Web Services Budgets last updated the spend for the current
+        /// 			period.
+        public let lastUpdatedTime: Date?
+        /// The number of budget limits that have been reached in the current period.
+        /// 				Amazon Web Services Budgets doesn't return this field for a budget that has no
+        /// 				BudgetLimitDimensions.
+        public let limitsReached: Int?
+        /// The number of principals that have spend in the current period. Amazon Web Services
+        /// 			Budgets doesn't return this field for a budget without
+        /// 				BudgetLimitDimensions.
+        public let principalsWithSpend: Int?
+        /// The total spend of the budget in the current period.
+        public let totalSpend: Spend?
+
+        @inlinable
+        public init(lastUpdatedTime: Date? = nil, limitsReached: Int? = nil, principalsWithSpend: Int? = nil, totalSpend: Spend? = nil) {
+            self.lastUpdatedTime = lastUpdatedTime
+            self.limitsReached = limitsReached
+            self.principalsWithSpend = principalsWithSpend
+            self.totalSpend = totalSpend
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.limitsReached, name: "limitsReached", parent: name, min: 0)
+            try self.validate(self.principalsWithSpend, name: "principalsWithSpend", parent: name, min: 0)
+            try self.totalSpend?.validate(name: "\(name).totalSpend")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case lastUpdatedTime = "LastUpdatedTime"
+            case limitsReached = "LimitsReached"
+            case principalsWithSpend = "PrincipalsWithSpend"
+            case totalSpend = "TotalSpend"
         }
     }
 

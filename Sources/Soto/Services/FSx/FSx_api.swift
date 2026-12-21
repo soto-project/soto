@@ -244,7 +244,7 @@ public struct FSx: AWSService {
         return try await self.copySnapshotAndUpdateVolume(input, logger: logger)
     }
 
-    /// Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the  volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see Accessing your data using Amazon S3 access points. in the Amazon FSx for OpenZFS User Guide.  The requester requires the following permissions to perform these actions:    fsx:CreateAndAttachS3AccessPoint     s3:CreateAccessPoint     s3:GetAccessPoint     s3:PutAccessPointPolicy     s3:DeleteAccessPoint    The following actions are related to CreateAndAttachS3AccessPoint:    DescribeS3AccessPointAttachments     DetachAndDeleteS3AccessPoint
+    /// Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the  volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see Accessing your data using Amazon S3 access points in the Amazon FSx for OpenZFS User Guide. For FSx for ONTAP file systems, see Accessing data using Amazon S3 access points in the Amazon FSx for NetApp ONTAP User Guide.  The requester requires the following permissions to perform these actions:    fsx:CreateAndAttachS3AccessPoint     s3:CreateAccessPoint     s3:GetAccessPoint     s3:PutAccessPointPolicy     s3:DeleteAccessPoint    The following actions are related to CreateAndAttachS3AccessPoint:    DescribeS3AccessPointAttachments     DetachAndDeleteS3AccessPoint
     @Sendable
     @inlinable
     public func createAndAttachS3AccessPoint(_ input: CreateAndAttachS3AccessPointRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAndAttachS3AccessPointResponse {
@@ -257,7 +257,7 @@ public struct FSx: AWSService {
             logger: logger
         )
     }
-    /// Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the  volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see Accessing your data using Amazon S3 access points. in the Amazon FSx for OpenZFS User Guide.  The requester requires the following permissions to perform these actions:    fsx:CreateAndAttachS3AccessPoint     s3:CreateAccessPoint     s3:GetAccessPoint     s3:PutAccessPointPolicy     s3:DeleteAccessPoint    The following actions are related to CreateAndAttachS3AccessPoint:    DescribeS3AccessPointAttachments     DetachAndDeleteS3AccessPoint
+    /// Creates an S3 access point and attaches it to an Amazon FSx volume. For FSx for OpenZFS file systems, the  volume must be hosted on a high-availability file system, either Single-AZ or Multi-AZ. For more information, see Accessing your data using Amazon S3 access points in the Amazon FSx for OpenZFS User Guide. For FSx for ONTAP file systems, see Accessing data using Amazon S3 access points in the Amazon FSx for NetApp ONTAP User Guide.  The requester requires the following permissions to perform these actions:    fsx:CreateAndAttachS3AccessPoint     s3:CreateAccessPoint     s3:GetAccessPoint     s3:PutAccessPointPolicy     s3:DeleteAccessPoint    The following actions are related to CreateAndAttachS3AccessPoint:    DescribeS3AccessPointAttachments     DetachAndDeleteS3AccessPoint
     ///
     /// Parameters:
     ///   - clientRequestToken: 
@@ -265,7 +265,7 @@ public struct FSx: AWSService {
     ///   - ontapConfiguration: 
     ///   - openZFSConfiguration: Specifies the configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume.
     ///   - s3AccessPoint: Specifies the virtual private cloud (VPC) configuration if you're creating an access point that is restricted to a VPC.  For more information, see Creating access points restricted to a virtual private cloud.
-    ///   - type: The type of S3 access point you want to create. Only OpenZFS is supported.
+    ///   - type: The type of S3 access point you want to create. Valid values are OPENZFS and ONTAP.
     ///   - logger: Logger use during operation
     @inlinable
     public func createAndAttachS3AccessPoint(
@@ -326,6 +326,56 @@ public struct FSx: AWSService {
         return try await self.createBackup(input, logger: logger)
     }
 
+    /// Creates a cluster peer relationship between an Amazon FSx for NetApp ONTAP file system and another ONTAP cluster. The CreateClusterPeer operation returns while the cluster peer's lifecycle state is still CREATING. You can check the cluster peer creation status by calling the DescribeClusterPeers operation.
+    @Sendable
+    @inlinable
+    public func createClusterPeer(_ input: CreateClusterPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateClusterPeerResponse {
+        try await self.client.execute(
+            operation: "CreateClusterPeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a cluster peer relationship between an Amazon FSx for NetApp ONTAP file system and another ONTAP cluster. The CreateClusterPeer operation returns while the cluster peer's lifecycle state is still CREATING. You can check the cluster peer creation status by calling the DescribeClusterPeers operation.
+    ///
+    /// Parameters:
+    ///   - allowedSvmIds: Specifies the IDs of the SVMs on the file system that are preauthorized for SVM peering with the peer cluster. You can specify AllowedSvmIds only when AllowedSvmMode is SPECIFIED.
+    ///   - allowedSvmMode: Specifies which SVMs on the file system are preauthorized for SVM peering with the peer cluster.    ALL – All SVMs on the file system are preauthorized. You can't specify AllowedSvmIds along with this property.    NONE – No SVMs on the file system are preauthorized. You can't specify AllowedSvmIds along with this property.    SPECIFIED – Only the SVMs in AllowedSvmIds are preauthorized. You must specify AllowedSvmIds along with this property.
+    ///   - clientRequestToken: 
+    ///   - fileSystemId: Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the cluster peer relationship.
+    ///   - passphraseSecretArn: Specifies the Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret containing the cluster peering passphrase. Store the passphrase as a plaintext secret value, not as a key-value pair. The secret must be in the same Amazon Web Services Region as the file system. You must use the same passphrase when you create the cluster peer relationship on the peer cluster.
+    ///   - peerAddresses: Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster.
+    ///   - peerClusterName: Specifies the name that the file system uses to identify the peer cluster.
+    ///   - tags: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createClusterPeer(
+        allowedSvmIds: [String]? = nil,
+        allowedSvmMode: AllowedSvmMode? = nil,
+        clientRequestToken: String? = CreateClusterPeerRequest.idempotencyToken(),
+        fileSystemId: String? = nil,
+        passphraseSecretArn: String? = nil,
+        peerAddresses: [String]? = nil,
+        peerClusterName: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateClusterPeerResponse {
+        let input = CreateClusterPeerRequest(
+            allowedSvmIds: allowedSvmIds, 
+            allowedSvmMode: allowedSvmMode, 
+            clientRequestToken: clientRequestToken, 
+            fileSystemId: fileSystemId, 
+            passphraseSecretArn: passphraseSecretArn, 
+            peerAddresses: peerAddresses, 
+            peerClusterName: peerClusterName, 
+            tags: tags
+        )
+        return try await self.createClusterPeer(input, logger: logger)
+    }
+
     /// Creates an Amazon FSx for Lustre data repository association (DRA). A data repository association is a link between a directory on the file system and an Amazon S3 bucket or prefix. You can have a maximum of 8 data repository associations on a file system. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type. Each data repository association must have a unique Amazon FSx file system directory and a unique S3 bucket or prefix associated with it. You can configure a data repository association for automatic import only, for automatic export only, or for both. To learn more about linking a data repository to your file system, see  Linking your file system to an S3 bucket.   CreateDataRepositoryAssociation isn't supported on Amazon File Cache resources. To create a DRA on Amazon File Cache, use the CreateFileCache operation.
     @Sendable
     @inlinable
@@ -346,7 +396,7 @@ public struct FSx: AWSService {
     ///   - clientRequestToken: 
     ///   - dataRepositoryPath: The path to the Amazon S3 data repository that will be linked to the file system. The path can be an S3 bucket or prefix in the format s3://bucket-name/prefix/ (where prefix is optional). This path specifies where in the S3 data repository files will be imported from or exported to.
     ///   - fileSystemId: 
-    ///   - fileSystemPath: A path on the file system that points to a high-level directory (such as /ns1/) or subdirectory (such as /ns1/subdir/) that will be mapped 1-1 with DataRepositoryPath. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path /ns1/, then you cannot link another data repository with file system path /ns1/ns2. This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.  If you specify only a forward slash (/) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.
+    ///   - fileSystemPath: A path on the file system that points to a high-level directory (such as /ns1/) or subdirectory (such as /ns1/subdir/) that will be mapped 1-1 with DataRepositoryPath. The leading forward slash in the name is required. Two data repository associations cannot have overlapping file system paths. For example, if a data repository is associated with file system path /ns1/, then you cannot link another data repository with file system path /ns1/ns2. You must specify this path when you create a data repository association. There is no default value; a request that omits it fails with a BadRequest error. This path specifies where in your file system files will be exported from or imported to. This file system directory can be linked to only one Amazon S3 bucket, and no other S3 bucket can be linked to the directory.  If you specify only a forward slash (/) as the file system path, you can link only one data repository to the file system. You can only specify "/" as the file system path for the first data repository associated with a file system.
     ///   - importedFileChunkSize: For files imported from a data repository, this value determines the stripe count and maximum amount of data per file (in MiB) stored on a single physical disk. The maximum number of disks that a single file can be striped across is limited by the total number of disks that make up the file system. The default chunk size is 1,024 MiB (1 GiB) and can go as high as 512,000 MiB (500 GiB). Amazon S3 objects have a maximum size of 5 TB.
     ///   - s3: The configuration for an Amazon S3 data repository linked to an Amazon FSx Lustre file system with a data repository association. The configuration defines which file events (new, changed, or deleted files or directories) are automatically imported from the linked data repository to the file system or automatically exported from the file system to the data repository.
     ///   - tags: 
@@ -618,7 +668,110 @@ public struct FSx: AWSService {
         return try await self.createFileSystemFromBackup(input, logger: logger)
     }
 
-    /// Creates a snapshot of an existing Amazon FSx for OpenZFS volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version. If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns IncompatibleParameterError. If a snapshot with the specified client request token doesn't exist, CreateSnapshot does the following:   Creates a new OpenZFS snapshot with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the snapshot.   By using the idempotent operation, you can retry a CreateSnapshot operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same. The CreateSnapshot operation returns while the snapshot's lifecycle state is still CREATING. You can check the snapshot creation status by calling the DescribeSnapshots operation, which returns the snapshot state along with other information.
+    /// Creates a SnapMirror policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A SnapMirror policy defines how the SnapMirror relationships that use the policy replicate data, including which snapshots to transfer, the maximum number of snapshots to retain on the destination volume, and when to transfer data. The CreateSnapmirrorPolicy operation returns while the SnapMirror policy's lifecycle state is still CREATING. You can check the SnapMirror policy creation status by calling the DescribeSnapmirrorPolicies operation.
+    @Sendable
+    @inlinable
+    public func createSnapmirrorPolicy(_ input: CreateSnapmirrorPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapmirrorPolicyResponse {
+        try await self.client.execute(
+            operation: "CreateSnapmirrorPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a SnapMirror policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A SnapMirror policy defines how the SnapMirror relationships that use the policy replicate data, including which snapshots to transfer, the maximum number of snapshots to retain on the destination volume, and when to transfer data. The CreateSnapmirrorPolicy operation returns while the SnapMirror policy's lifecycle state is still CREATING. You can check the SnapMirror policy creation status by calling the DescribeSnapmirrorPolicies operation.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - fileSystemId: Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the SnapMirror policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+    ///   - name: Specifies the name of the SnapMirror policy.
+    ///   - networkCompressionEnabled: Specifies whether SnapMirror compresses data when it transfers the data over the network. This value defaults to false.
+    ///   - retentionRules: Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels.
+    ///   - snapshotCopyMode: Specifies which snapshots SnapMirror transfers to the destination volume:    COPY_ALL_SOURCE_SNAPSHOTS – SnapMirror copies all snapshots of the source volume to the destination volume on a transfer. You can't specify RetentionRules along with this property.    COPY_LATEST_SOURCE_SNAPSHOT – SnapMirror copies the latest snapshot of the source volume to the destination volume on a transfer. You can't specify RetentionRules along with this property.    NO_CREATE_SNAPSHOT_ON_SOURCE – SnapMirror doesn't create a snapshot on the source volume at beginning of an update or resync operation. You must specify RetentionRules along with this property.   If you don't specify a SnapshotCopyMode, SnapMirror creates a new snapshot of the source volume and copies it, along with any snapshots that match RetentionRules, to the destination volume on a transfer. RetentionRules is optional.
+    ///   - storageVirtualMachineId: Specifies the ID of the SVM on which to create the SnapMirror policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+    ///   - tags: 
+    ///   - throttleInKbps: Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of 0 means that the bandwidth is unlimited.
+    ///   - transferSchedule: Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSnapmirrorPolicy(
+        clientRequestToken: String? = CreateSnapmirrorPolicyRequest.idempotencyToken(),
+        fileSystemId: String? = nil,
+        name: String? = nil,
+        networkCompressionEnabled: Bool? = nil,
+        retentionRules: [SnapmirrorPolicyRetentionRule]? = nil,
+        snapshotCopyMode: SnapmirrorPolicySnapshotCopyMode? = nil,
+        storageVirtualMachineId: String? = nil,
+        tags: [Tag]? = nil,
+        throttleInKbps: Int64? = nil,
+        transferSchedule: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSnapmirrorPolicyResponse {
+        let input = CreateSnapmirrorPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            fileSystemId: fileSystemId, 
+            name: name, 
+            networkCompressionEnabled: networkCompressionEnabled, 
+            retentionRules: retentionRules, 
+            snapshotCopyMode: snapshotCopyMode, 
+            storageVirtualMachineId: storageVirtualMachineId, 
+            tags: tags, 
+            throttleInKbps: throttleInKbps, 
+            transferSchedule: transferSchedule
+        )
+        return try await self.createSnapmirrorPolicy(input, logger: logger)
+    }
+
+    /// Creates a SnapMirror relationship that replicates data from a source volume to a destination volume on an Amazon FSx for NetApp ONTAP file system. The CreateSnapmirrorRelationship operation returns while the SnapMirror relationship's lifecycle state is still CREATING. You can check the SnapMirror relationship creation status by calling the DescribeSnapmirrorRelationships operation.
+    @Sendable
+    @inlinable
+    public func createSnapmirrorRelationship(_ input: CreateSnapmirrorRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapmirrorRelationshipResponse {
+        try await self.client.execute(
+            operation: "CreateSnapmirrorRelationship", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a SnapMirror relationship that replicates data from a source volume to a destination volume on an Amazon FSx for NetApp ONTAP file system. The CreateSnapmirrorRelationship operation returns while the SnapMirror relationship's lifecycle state is still CREATING. You can check the SnapMirror relationship creation status by calling the DescribeSnapmirrorRelationships operation.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - destination: Specifies the destination endpoint of the SnapMirror relationship.
+    ///   - policyId: Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.
+    ///   - source: Specifies the source endpoint of the SnapMirror relationship.
+    ///   - tags: 
+    ///   - throttleInKbps: Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of 0 means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.
+    ///   - transferSchedule: Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSnapmirrorRelationship(
+        clientRequestToken: String? = CreateSnapmirrorRelationshipRequest.idempotencyToken(),
+        destination: CreateSnapmirrorDestination? = nil,
+        policyId: String? = nil,
+        source: CreateSnapmirrorSource? = nil,
+        tags: [Tag]? = nil,
+        throttleInKbps: Int64? = nil,
+        transferSchedule: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSnapmirrorRelationshipResponse {
+        let input = CreateSnapmirrorRelationshipRequest(
+            clientRequestToken: clientRequestToken, 
+            destination: destination, 
+            policyId: policyId, 
+            source: source, 
+            tags: tags, 
+            throttleInKbps: throttleInKbps, 
+            transferSchedule: transferSchedule
+        )
+        return try await self.createSnapmirrorRelationship(input, logger: logger)
+    }
+
+    /// Creates a snapshot of an existing Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version. If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns IncompatibleParameterError. If a snapshot with the specified client request token doesn't exist, CreateSnapshot does the following:   Creates a new snapshot with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the snapshot.   By using the idempotent operation, you can retry a CreateSnapshot operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same. The CreateSnapshot operation returns while the snapshot's lifecycle state is still CREATING. You can check the snapshot creation status by calling the DescribeSnapshots operation, which returns the snapshot state along with other information.
     @Sendable
     @inlinable
     public func createSnapshot(_ input: CreateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotResponse {
@@ -631,11 +784,12 @@ public struct FSx: AWSService {
             logger: logger
         )
     }
-    /// Creates a snapshot of an existing Amazon FSx for OpenZFS volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version. If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns IncompatibleParameterError. If a snapshot with the specified client request token doesn't exist, CreateSnapshot does the following:   Creates a new OpenZFS snapshot with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the snapshot.   By using the idempotent operation, you can retry a CreateSnapshot operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same. The CreateSnapshot operation returns while the snapshot's lifecycle state is still CREATING. You can check the snapshot creation status by calling the DescribeSnapshots operation, which returns the snapshot state along with other information.
+    /// Creates a snapshot of an existing Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP volume. With snapshots, you can easily undo file changes and compare file versions by restoring the volume to a previous version. If a snapshot with the specified client request token exists, and the parameters match, this operation returns the description of the existing snapshot. If a snapshot with the specified client request token exists, and the parameters don't match, this operation returns IncompatibleParameterError. If a snapshot with the specified client request token doesn't exist, CreateSnapshot does the following:   Creates a new snapshot with an assigned ID, and an initial lifecycle state of CREATING.   Returns the description of the snapshot.   By using the idempotent operation, you can retry a CreateSnapshot operation without the risk of creating an extra snapshot. This approach can be useful when an initial call fails in a way that makes it unclear whether a snapshot was created. If you use the same client request token and the initial call created a snapshot, the operation returns a successful result because all the parameters are the same. The CreateSnapshot operation returns while the snapshot's lifecycle state is still CREATING. You can check the snapshot creation status by calling the DescribeSnapshots operation, which returns the snapshot state along with other information.
     ///
     /// Parameters:
     ///   - clientRequestToken: 
     ///   - name: The name of the snapshot.
+    ///   - ontapConfiguration: Specifies the configuration to use when creating the ONTAP snapshot.
     ///   - tags: 
     ///   - volumeId: The ID of the volume that you are taking a snapshot of.
     ///   - logger: Logger use during operation
@@ -643,6 +797,7 @@ public struct FSx: AWSService {
     public func createSnapshot(
         clientRequestToken: String? = CreateSnapshotRequest.idempotencyToken(),
         name: String? = nil,
+        ontapConfiguration: CreateOntapSnapshotConfiguration? = nil,
         tags: [Tag]? = nil,
         volumeId: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -650,10 +805,58 @@ public struct FSx: AWSService {
         let input = CreateSnapshotRequest(
             clientRequestToken: clientRequestToken, 
             name: name, 
+            ontapConfiguration: ontapConfiguration, 
             tags: tags, 
             volumeId: volumeId
         )
         return try await self.createSnapshot(input, logger: logger)
+    }
+
+    /// Creates a snapshot policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A snapshot policy defines the schedules on which ONTAP automatically creates snapshots of the volumes that use the policy, and the maximum number of snapshots to retain for each schedule. The CreateSnapshotPolicy operation returns while the snapshot policy's lifecycle state is still CREATING. You can check the snapshot policy creation status by calling the DescribeSnapshotPolicies operation.
+    @Sendable
+    @inlinable
+    public func createSnapshotPolicy(_ input: CreateSnapshotPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSnapshotPolicyResponse {
+        try await self.client.execute(
+            operation: "CreateSnapshotPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a snapshot policy for an Amazon FSx for NetApp ONTAP file system or storage virtual machine (SVM). A snapshot policy defines the schedules on which ONTAP automatically creates snapshots of the volumes that use the policy, and the maximum number of snapshots to retain for each schedule. The CreateSnapshotPolicy operation returns while the snapshot policy's lifecycle state is still CREATING. You can check the snapshot policy creation status by calling the DescribeSnapshotPolicies operation.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - enabled: Specifies whether the snapshot policy is enabled. This value defaults to true.
+    ///   - fileSystemId: Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the snapshot policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+    ///   - name: Specifies the name of the snapshot policy.
+    ///   - schedules: Specifies the schedules on which ONTAP creates snapshots for the snapshot policy.
+    ///   - storageVirtualMachineId: Specifies the ID of the SVM on which to create the snapshot policy. You must specify either a FileSystemId or a StorageVirtualMachineId, but not both.
+    ///   - tags: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSnapshotPolicy(
+        clientRequestToken: String? = CreateSnapshotPolicyRequest.idempotencyToken(),
+        enabled: Bool? = nil,
+        fileSystemId: String? = nil,
+        name: String? = nil,
+        schedules: [SnapshotPolicySchedule]? = nil,
+        storageVirtualMachineId: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSnapshotPolicyResponse {
+        let input = CreateSnapshotPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            enabled: enabled, 
+            fileSystemId: fileSystemId, 
+            name: name, 
+            schedules: schedules, 
+            storageVirtualMachineId: storageVirtualMachineId, 
+            tags: tags
+        )
+        return try await self.createSnapshotPolicy(input, logger: logger)
     }
 
     /// Creates a storage virtual machine (SVM) for an Amazon FSx for ONTAP file system.
@@ -701,6 +904,53 @@ public struct FSx: AWSService {
             tags: tags
         )
         return try await self.createStorageVirtualMachine(input, logger: logger)
+    }
+
+    /// Creates a storage virtual machine (SVM) peer relationship between an SVM on an Amazon FSx for NetApp ONTAP file system and another SVM. The CreateStorageVirtualMachinePeer operation returns while the SVM peer's lifecycle state is still CREATING. You can check the SVM peer creation status by calling the DescribeStorageVirtualMachinePeers operation.
+    @Sendable
+    @inlinable
+    public func createStorageVirtualMachinePeer(_ input: CreateStorageVirtualMachinePeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateStorageVirtualMachinePeerResponse {
+        try await self.client.execute(
+            operation: "CreateStorageVirtualMachinePeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a storage virtual machine (SVM) peer relationship between an SVM on an Amazon FSx for NetApp ONTAP file system and another SVM. The CreateStorageVirtualMachinePeer operation returns while the SVM peer's lifecycle state is still CREATING. You can check the SVM peer creation status by calling the DescribeStorageVirtualMachinePeers operation.
+    ///
+    /// Parameters:
+    ///   - applications: Specifies the applications that the SVM peer relationship authorizes.
+    ///   - clientRequestToken: 
+    ///   - peerClusterName: Specifies the name of the peer cluster that the peer SVM is on.
+    ///   - peerSvmAlias: Specifies the name that the local cluster uses to identify the peer SVM.
+    ///   - peerSvmName: Specifies the name of the SVM to peer with.
+    ///   - storageVirtualMachineId: Specifies the ID of the SVM on which to create the SVM peer relationship.
+    ///   - tags: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createStorageVirtualMachinePeer(
+        applications: [StorageVirtualMachinePeerApplication]? = nil,
+        clientRequestToken: String? = CreateStorageVirtualMachinePeerRequest.idempotencyToken(),
+        peerClusterName: String? = nil,
+        peerSvmAlias: String? = nil,
+        peerSvmName: String? = nil,
+        storageVirtualMachineId: String? = nil,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateStorageVirtualMachinePeerResponse {
+        let input = CreateStorageVirtualMachinePeerRequest(
+            applications: applications, 
+            clientRequestToken: clientRequestToken, 
+            peerClusterName: peerClusterName, 
+            peerSvmAlias: peerSvmAlias, 
+            peerSvmName: peerSvmName, 
+            storageVirtualMachineId: storageVirtualMachineId, 
+            tags: tags
+        )
+        return try await self.createStorageVirtualMachinePeer(input, logger: logger)
     }
 
     /// Creates an FSx for ONTAP or Amazon FSx for OpenZFS storage volume.
@@ -820,6 +1070,38 @@ public struct FSx: AWSService {
         return try await self.deleteBackup(input, logger: logger)
     }
 
+    /// Deletes an Amazon FSx for NetApp ONTAP cluster peer relationship.
+    @Sendable
+    @inlinable
+    public func deleteClusterPeer(_ input: DeleteClusterPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteClusterPeerResponse {
+        try await self.client.execute(
+            operation: "DeleteClusterPeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon FSx for NetApp ONTAP cluster peer relationship.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - clusterPeerId: The ID of the cluster peer that you are deleting.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteClusterPeer(
+        clientRequestToken: String? = DeleteClusterPeerRequest.idempotencyToken(),
+        clusterPeerId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteClusterPeerResponse {
+        let input = DeleteClusterPeerRequest(
+            clientRequestToken: clientRequestToken, 
+            clusterPeerId: clusterPeerId
+        )
+        return try await self.deleteClusterPeer(input, logger: logger)
+    }
+
     /// Deletes a data repository association on an Amazon FSx for Lustre file system. Deleting the data repository association unlinks the file system from the Amazon S3 bucket. When deleting a data repository association, you have the option of deleting the data in the file system that corresponds to the data repository association. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type.
     @Sendable
     @inlinable
@@ -928,7 +1210,71 @@ public struct FSx: AWSService {
         return try await self.deleteFileSystem(input, logger: logger)
     }
 
-    /// Deletes an Amazon FSx for OpenZFS snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup.  The DeleteSnapshot operation returns instantly. The snapshot appears with the lifecycle status of DELETING until the deletion is complete.
+    /// Deletes an Amazon FSx for NetApp ONTAP SnapMirror policy.
+    @Sendable
+    @inlinable
+    public func deleteSnapmirrorPolicy(_ input: DeleteSnapmirrorPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapmirrorPolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteSnapmirrorPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon FSx for NetApp ONTAP SnapMirror policy.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - snapmirrorPolicyId: The ID of the SnapMirror policy that you are deleting.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSnapmirrorPolicy(
+        clientRequestToken: String? = DeleteSnapmirrorPolicyRequest.idempotencyToken(),
+        snapmirrorPolicyId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSnapmirrorPolicyResponse {
+        let input = DeleteSnapmirrorPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            snapmirrorPolicyId: snapmirrorPolicyId
+        )
+        return try await self.deleteSnapmirrorPolicy(input, logger: logger)
+    }
+
+    /// Deletes an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+    @Sendable
+    @inlinable
+    public func deleteSnapmirrorRelationship(_ input: DeleteSnapmirrorRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapmirrorRelationshipResponse {
+        try await self.client.execute(
+            operation: "DeleteSnapmirrorRelationship", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - snapmirrorRelationshipId: The ID of the SnapMirror relationship that you are deleting.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSnapmirrorRelationship(
+        clientRequestToken: String? = DeleteSnapmirrorRelationshipRequest.idempotencyToken(),
+        snapmirrorRelationshipId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSnapmirrorRelationshipResponse {
+        let input = DeleteSnapmirrorRelationshipRequest(
+            clientRequestToken: clientRequestToken, 
+            snapmirrorRelationshipId: snapmirrorRelationshipId
+        )
+        return try await self.deleteSnapmirrorRelationship(input, logger: logger)
+    }
+
+    /// Deletes an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup. The DeleteSnapshot operation returns instantly. The snapshot appears with the lifecycle status of DELETING until the deletion is complete.
     @Sendable
     @inlinable
     public func deleteSnapshot(_ input: DeleteSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotResponse {
@@ -941,7 +1287,7 @@ public struct FSx: AWSService {
             logger: logger
         )
     }
-    /// Deletes an Amazon FSx for OpenZFS snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup.  The DeleteSnapshot operation returns instantly. The snapshot appears with the lifecycle status of DELETING until the deletion is complete.
+    /// Deletes an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot. After deletion, the snapshot no longer exists, and its data is gone. Deleting a snapshot doesn't affect snapshots stored in a file system backup. The DeleteSnapshot operation returns instantly. The snapshot appears with the lifecycle status of DELETING until the deletion is complete.
     ///
     /// Parameters:
     ///   - clientRequestToken: 
@@ -958,6 +1304,38 @@ public struct FSx: AWSService {
             snapshotId: snapshotId
         )
         return try await self.deleteSnapshot(input, logger: logger)
+    }
+
+    /// Deletes an Amazon FSx for NetApp ONTAP snapshot policy.
+    @Sendable
+    @inlinable
+    public func deleteSnapshotPolicy(_ input: DeleteSnapshotPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSnapshotPolicyResponse {
+        try await self.client.execute(
+            operation: "DeleteSnapshotPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon FSx for NetApp ONTAP snapshot policy.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - snapshotPolicyId: The ID of the snapshot policy that you are deleting.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSnapshotPolicy(
+        clientRequestToken: String? = DeleteSnapshotPolicyRequest.idempotencyToken(),
+        snapshotPolicyId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSnapshotPolicyResponse {
+        let input = DeleteSnapshotPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            snapshotPolicyId: snapshotPolicyId
+        )
+        return try await self.deleteSnapshotPolicy(input, logger: logger)
     }
 
     /// Deletes an existing Amazon FSx for ONTAP storage virtual machine (SVM). Prior  to deleting an SVM, you must delete all non-root volumes in the SVM, otherwise the operation will fail.
@@ -990,6 +1368,38 @@ public struct FSx: AWSService {
             storageVirtualMachineId: storageVirtualMachineId
         )
         return try await self.deleteStorageVirtualMachine(input, logger: logger)
+    }
+
+    /// Deletes an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.
+    @Sendable
+    @inlinable
+    public func deleteStorageVirtualMachinePeer(_ input: DeleteStorageVirtualMachinePeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteStorageVirtualMachinePeerResponse {
+        try await self.client.execute(
+            operation: "DeleteStorageVirtualMachinePeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - storageVirtualMachinePeerId: The ID of the SVM peer that you are deleting.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteStorageVirtualMachinePeer(
+        clientRequestToken: String? = DeleteStorageVirtualMachinePeerRequest.idempotencyToken(),
+        storageVirtualMachinePeerId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteStorageVirtualMachinePeerResponse {
+        let input = DeleteStorageVirtualMachinePeerRequest(
+            clientRequestToken: clientRequestToken, 
+            storageVirtualMachinePeerId: storageVirtualMachinePeerId
+        )
+        return try await self.deleteStorageVirtualMachinePeer(input, logger: logger)
     }
 
     /// Deletes an Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volume.
@@ -1066,6 +1476,44 @@ public struct FSx: AWSService {
             nextToken: nextToken
         )
         return try await self.describeBackups(input, logger: logger)
+    }
+
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP cluster peers, if a ClusterPeerIds value is provided. Otherwise, this operation returns all cluster peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all cluster peers, you can optionally specify the MaxResults parameter to limit the number of cluster peers in a response. If more cluster peers remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    @Sendable
+    @inlinable
+    public func describeClusterPeers(_ input: DescribeClusterPeersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeClusterPeersResponse {
+        try await self.client.execute(
+            operation: "DescribeClusterPeers", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP cluster peers, if a ClusterPeerIds value is provided. Otherwise, this operation returns all cluster peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all cluster peers, you can optionally specify the MaxResults parameter to limit the number of cluster peers in a response. If more cluster peers remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    ///
+    /// Parameters:
+    ///   - clusterPeerIds: The IDs of the cluster peers that you want to retrieve. If you also specify Filters, only cluster peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a ClusterPeerNotFound error occurs.
+    ///   - filters: The filters structure. The supported name is file-system-id.
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeClusterPeers(
+        clusterPeerIds: [String]? = nil,
+        filters: [ClusterPeerFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeClusterPeersResponse {
+        let input = DescribeClusterPeersRequest(
+            clusterPeerIds: clusterPeerIds, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeClusterPeers(input, logger: logger)
     }
 
     /// Returns the description of specific Amazon FSx for Lustre or Amazon File Cache data repository associations, if one or more AssociationIds values are provided in the request, or if filters are used in the request. Data repository associations are supported on Amazon File Cache resources and all FSx for Lustre 2.12 and 2,15 file systems, excluding scratch_1 deployment type. You can use filters to narrow the response to include just data repository associations for specific file systems (use the file-system-id filter with the ID of the file system) or caches (use the file-cache-id filter with the ID of the cache), or data repository associations for a specific repository type (use the data-repository-type filter with a value of S3 or NFS). If you don't use filters, the response returns all data repository associations owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all data repository associations, you can paginate the response by using the optional MaxResults parameter to limit the number of data repository associations returned in a response. If more data repository associations remain, a NextToken value is returned in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
@@ -1316,7 +1764,121 @@ public struct FSx: AWSService {
         return try await self.describeSharedVpcConfiguration(input, logger: logger)
     }
 
-    /// Returns the description of specific Amazon FSx for OpenZFS snapshots, if a SnapshotIds value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshots, you can optionally specify the MaxResults parameter to limit the number of snapshots in a response. If more backups remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.  Use this operation in an iterative process to retrieve a list of your snapshots. DescribeSnapshots is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of snapshot descriptions while still including a NextToken value.   The order of snapshots returned in the response of one DescribeSnapshots call and the order of backups returned across the responses of a multi-call iteration is unspecified.
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror policies, if a SnapmirrorPolicyIds value is provided. Otherwise, this operation returns all SnapMirror policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SnapMirror policies, you can optionally specify the MaxResults parameter to limit the number of SnapMirror policies in a response. If more SnapMirror policies remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    @Sendable
+    @inlinable
+    public func describeSnapmirrorPolicies(_ input: DescribeSnapmirrorPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapmirrorPoliciesResponse {
+        try await self.client.execute(
+            operation: "DescribeSnapmirrorPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror policies, if a SnapmirrorPolicyIds value is provided. Otherwise, this operation returns all SnapMirror policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SnapMirror policies, you can optionally specify the MaxResults parameter to limit the number of SnapMirror policies in a response. If more SnapMirror policies remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    ///
+    /// Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - snapmirrorPolicyIds: The IDs of the SnapMirror policies that you want to retrieve. If you also specify Filters, only SnapMirror policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorPolicyNotFound error occurs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSnapmirrorPolicies(
+        filters: [SnapmirrorPolicyFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        snapmirrorPolicyIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSnapmirrorPoliciesResponse {
+        let input = DescribeSnapmirrorPoliciesRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            snapmirrorPolicyIds: snapmirrorPolicyIds
+        )
+        return try await self.describeSnapmirrorPolicies(input, logger: logger)
+    }
+
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror relationships, if a SnapmirrorRelationshipIds value is provided. Otherwise, this operation returns all SnapMirror relationships owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SnapMirror relationships, you can optionally specify the MaxResults parameter to limit the number of SnapMirror relationships in a response. If more SnapMirror relationships remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    @Sendable
+    @inlinable
+    public func describeSnapmirrorRelationships(_ input: DescribeSnapmirrorRelationshipsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapmirrorRelationshipsResponse {
+        try await self.client.execute(
+            operation: "DescribeSnapmirrorRelationships", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP SnapMirror relationships, if a SnapmirrorRelationshipIds value is provided. Otherwise, this operation returns all SnapMirror relationships owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SnapMirror relationships, you can optionally specify the MaxResults parameter to limit the number of SnapMirror relationships in a response. If more SnapMirror relationships remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    ///
+    /// Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or destination-volume-id.
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - snapmirrorRelationshipIds: The IDs of the SnapMirror relationships that you want to retrieve. If you also specify Filters, only SnapMirror relationships that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorRelationshipNotFound error occurs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSnapmirrorRelationships(
+        filters: [SnapmirrorRelationshipFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        snapmirrorRelationshipIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSnapmirrorRelationshipsResponse {
+        let input = DescribeSnapmirrorRelationshipsRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            snapmirrorRelationshipIds: snapmirrorRelationshipIds
+        )
+        return try await self.describeSnapmirrorRelationships(input, logger: logger)
+    }
+
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP snapshot policies, if a SnapshotPolicyIds value is provided. Otherwise, this operation returns all snapshot policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshot policies, you can optionally specify the MaxResults parameter to limit the number of snapshot policies in a response. If more snapshot policies remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    @Sendable
+    @inlinable
+    public func describeSnapshotPolicies(_ input: DescribeSnapshotPoliciesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotPoliciesResponse {
+        try await self.client.execute(
+            operation: "DescribeSnapshotPolicies", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP snapshot policies, if a SnapshotPolicyIds value is provided. Otherwise, this operation returns all snapshot policies owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshot policies, you can optionally specify the MaxResults parameter to limit the number of snapshot policies in a response. If more snapshot policies remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    ///
+    /// Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - snapshotPolicyIds: The IDs of the snapshot policies that you want to retrieve. If you also specify Filters, only snapshot policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotPolicyNotFound error occurs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeSnapshotPolicies(
+        filters: [SnapshotPolicyFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        snapshotPolicyIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeSnapshotPoliciesResponse {
+        let input = DescribeSnapshotPoliciesRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            snapshotPolicyIds: snapshotPolicyIds
+        )
+        return try await self.describeSnapshotPolicies(input, logger: logger)
+    }
+
+    /// Returns the description of specific Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP snapshots, if a SnapshotIds value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshots, you can optionally specify the MaxResults parameter to limit the number of snapshots in a response. If more snapshots remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.  Use this operation in an iterative process to retrieve a list of your snapshots. DescribeSnapshots is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of snapshot descriptions while still including a NextToken value.   The order of snapshots returned in the response of one DescribeSnapshots call and the order of snapshots returned across the responses of a multi-call iteration is unspecified.
     @Sendable
     @inlinable
     public func describeSnapshots(_ input: DescribeSnapshotsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeSnapshotsResponse {
@@ -1329,14 +1891,14 @@ public struct FSx: AWSService {
             logger: logger
         )
     }
-    /// Returns the description of specific Amazon FSx for OpenZFS snapshots, if a SnapshotIds value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshots, you can optionally specify the MaxResults parameter to limit the number of snapshots in a response. If more backups remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.  Use this operation in an iterative process to retrieve a list of your snapshots. DescribeSnapshots is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of snapshot descriptions while still including a NextToken value.   The order of snapshots returned in the response of one DescribeSnapshots call and the order of backups returned across the responses of a multi-call iteration is unspecified.
+    /// Returns the description of specific Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP snapshots, if a SnapshotIds value is provided. Otherwise, this operation returns all snapshots owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all snapshots, you can optionally specify the MaxResults parameter to limit the number of snapshots in a response. If more snapshots remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.  Use this operation in an iterative process to retrieve a list of your snapshots. DescribeSnapshots is called first without a NextToken value. Then the operation continues to be called with the NextToken parameter set to the value of the last NextToken value until a response has no NextToken value. When using this operation, keep the following in mind:   The operation might return fewer than the MaxResults value of snapshot descriptions while still including a NextToken value.   The order of snapshots returned in the response of one DescribeSnapshots call and the order of snapshots returned across the responses of a multi-call iteration is unspecified.
     ///
     /// Parameters:
     ///   - filters: The filters structure. The supported names are file-system-id or volume-id.
     ///   - includeShared: Set to false (default) if you want to only see the snapshots owned by your Amazon Web Services account. Set to true if you want to see the snapshots in your account and the ones shared with you from another account.
     ///   - maxResults: 
     ///   - nextToken: 
-    ///   - snapshotIds: The IDs of the snapshots that you want to retrieve. This parameter value overrides any filters. If any IDs aren't found, a SnapshotNotFound error occurs.
+    ///   - snapshotIds: The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you also specify Filters, only snapshots that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotNotFound error occurs.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeSnapshots(
@@ -1355,6 +1917,44 @@ public struct FSx: AWSService {
             snapshotIds: snapshotIds
         )
         return try await self.describeSnapshots(input, logger: logger)
+    }
+
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peers, if a StorageVirtualMachinePeerIds value is provided. Otherwise, this operation returns all SVM peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SVM peers, you can optionally specify the MaxResults parameter to limit the number of SVM peers in a response. If more SVM peers remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    @Sendable
+    @inlinable
+    public func describeStorageVirtualMachinePeers(_ input: DescribeStorageVirtualMachinePeersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeStorageVirtualMachinePeersResponse {
+        try await self.client.execute(
+            operation: "DescribeStorageVirtualMachinePeers", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the description of specific Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peers, if a StorageVirtualMachinePeerIds value is provided. Otherwise, this operation returns all SVM peers owned by your Amazon Web Services account in the Amazon Web Services Region of the endpoint that you're calling. When retrieving all SVM peers, you can optionally specify the MaxResults parameter to limit the number of SVM peers in a response. If more SVM peers remain, Amazon FSx returns a NextToken value in the response. In this case, send a later request with the NextToken request parameter set to the value of NextToken from the last response.
+    ///
+    /// Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - nextToken: 
+    ///   - storageVirtualMachinePeerIds: The IDs of the SVM peers that you want to retrieve. If you also specify Filters, only SVM peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a StorageVirtualMachinePeerNotFound error occurs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeStorageVirtualMachinePeers(
+        filters: [StorageVirtualMachinePeerFilter]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        storageVirtualMachinePeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeStorageVirtualMachinePeersResponse {
+        let input = DescribeStorageVirtualMachinePeersRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            storageVirtualMachinePeerIds: storageVirtualMachinePeerIds
+        )
+        return try await self.describeStorageVirtualMachinePeers(input, logger: logger)
     }
 
     /// Describes one or more Amazon FSx for NetApp ONTAP storage virtual machines (SVMs).
@@ -1701,6 +2301,44 @@ public struct FSx: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Updates an Amazon FSx for NetApp ONTAP cluster peer relationship.
+    @Sendable
+    @inlinable
+    public func updateClusterPeer(_ input: UpdateClusterPeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateClusterPeerResponse {
+        try await self.client.execute(
+            operation: "UpdateClusterPeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Amazon FSx for NetApp ONTAP cluster peer relationship.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - clusterPeerId: The ID of the cluster peer that you want to update.
+    ///   - peerAddresses: Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer cluster. The addresses that you specify replace the existing peer addresses.
+    ///   - peerClusterName: Specifies the name that the file system uses to identify the peer cluster.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateClusterPeer(
+        clientRequestToken: String? = UpdateClusterPeerRequest.idempotencyToken(),
+        clusterPeerId: String? = nil,
+        peerAddresses: [String]? = nil,
+        peerClusterName: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateClusterPeerResponse {
+        let input = UpdateClusterPeerRequest(
+            clientRequestToken: clientRequestToken, 
+            clusterPeerId: clusterPeerId, 
+            peerAddresses: peerAddresses, 
+            peerClusterName: peerClusterName
+        )
+        return try await self.updateClusterPeer(input, logger: logger)
+    }
+
     /// Updates the configuration of an existing data repository association on an Amazon FSx for Lustre file system. Data repository associations are supported on all FSx for Lustre 2.12 and 2.15 file systems, excluding scratch_1 deployment type.
     @Sendable
     @inlinable
@@ -1797,7 +2435,7 @@ public struct FSx: AWSService {
     ///   - networkType: Changes the network type of an FSx for OpenZFS file system.
     ///   - ontapConfiguration: 
     ///   - openZFSConfiguration: The configuration updates for an FSx for OpenZFS file system.
-    ///   - storageCapacity: Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating.   You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.  For Lustre file systems, the storage capacity target value can be the following:   For SCRATCH_2, PERSISTENT_1, and PERSISTENT_2 SSD deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.   For PERSISTENT HDD file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.   For SCRATCH_1 file systems, you can't increase the storage capacity.   For more information, see Managing storage and throughput capacity in the FSx for Lustre User Guide. For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see Managing storage capacity in the FSx for OpenZFS User Guide. For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see Managing storage capacity in the Amazon FSxfor Windows File Server User Guide. For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. When decreasing storage capacity on second-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see File system storage capacity and IOPS in the Amazon FSx for NetApp ONTAP User Guide.
+    ///   - storageCapacity: Use this parameter to increase the storage capacity of an FSx for Windows File Server, FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system. For second-generation and third-generation FSx for ONTAP file systems, you can also decrease the storage capacity. Specifies the storage capacity target value, in GiB, for the file system that you're updating.   You can't make a storage capacity increase request if there is an existing storage capacity increase request in progress.  For Lustre file systems, the storage capacity target value can be the following:   For SCRATCH_2, PERSISTENT_1, and PERSISTENT_2 SSD deployment types, valid values are in multiples of 2400 GiB. The value must be greater than the current storage capacity.   For PERSISTENT HDD file systems, valid values are multiples of 6000 GiB for 12-MBps throughput per TiB file systems and multiples of 1800 GiB for 40-MBps throughput per TiB file systems. The values must be greater than the current storage capacity.   For SCRATCH_1 file systems, you can't increase the storage capacity.   For more information, see Managing storage and throughput capacity in the FSx for Lustre User Guide. For FSx for OpenZFS file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. For more information, see Managing storage capacity in the FSx for OpenZFS User Guide. For Windows file systems, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. To increase storage capacity, the file system must have at least 16 MBps of throughput capacity. For more information, see Managing storage capacity in the Amazon FSxfor Windows File Server User Guide. For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent greater than the current storage capacity value. If that increase would reach or exceed the maximum SSD storage capacity for your file system's configuration, you can specify any greater value up to that maximum. When decreasing storage capacity on second-generation and third-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see File system storage capacity and IOPS in the Amazon FSx for NetApp ONTAP User Guide.
     ///   - storageType: 
     ///   - windowsConfiguration: The configuration updates for an Amazon FSx for Windows File Server file system.
     ///   - logger: Logger use during operation
@@ -1862,7 +2500,95 @@ public struct FSx: AWSService {
         return try await self.updateSharedVpcConfiguration(input, logger: logger)
     }
 
-    /// Updates the name of an Amazon FSx for OpenZFS snapshot.
+    /// Updates an Amazon FSx for NetApp ONTAP SnapMirror policy.
+    @Sendable
+    @inlinable
+    public func updateSnapmirrorPolicy(_ input: UpdateSnapmirrorPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapmirrorPolicyResponse {
+        try await self.client.execute(
+            operation: "UpdateSnapmirrorPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Amazon FSx for NetApp ONTAP SnapMirror policy.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - networkCompressionEnabled: Specifies whether SnapMirror compresses data when it transfers the data over the network.
+    ///   - retentionRules: Specifies the rules that determine which snapshots SnapMirror retains on the destination volume, based on their SnapMirror labels. The rules that you specify replace all the SnapMirror policy's existing retention rules. To keep an existing rule, include it in the list. To remove all retention rules, specify an empty list.
+    ///   - snapmirrorPolicyId: The ID of the SnapMirror policy that you want to update.
+    ///   - throttleInKbps: Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data. A value of 0 means that the bandwidth is unlimited.
+    ///   - transferSchedule: Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data. To remove the transfer schedule, specify an empty string.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateSnapmirrorPolicy(
+        clientRequestToken: String? = UpdateSnapmirrorPolicyRequest.idempotencyToken(),
+        networkCompressionEnabled: Bool? = nil,
+        retentionRules: [SnapmirrorPolicyRetentionRule]? = nil,
+        snapmirrorPolicyId: String? = nil,
+        throttleInKbps: Int64? = nil,
+        transferSchedule: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateSnapmirrorPolicyResponse {
+        let input = UpdateSnapmirrorPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            networkCompressionEnabled: networkCompressionEnabled, 
+            retentionRules: retentionRules, 
+            snapmirrorPolicyId: snapmirrorPolicyId, 
+            throttleInKbps: throttleInKbps, 
+            transferSchedule: transferSchedule
+        )
+        return try await self.updateSnapmirrorPolicy(input, logger: logger)
+    }
+
+    /// Updates an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+    @Sendable
+    @inlinable
+    public func updateSnapmirrorRelationship(_ input: UpdateSnapmirrorRelationshipRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapmirrorRelationshipResponse {
+        try await self.client.execute(
+            operation: "UpdateSnapmirrorRelationship", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - policyId: Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.
+    ///   - snapmirrorRelationshipId: The ID of the SnapMirror relationship that you want to update.
+    ///   - state: Specifies the state to set for the SnapMirror relationship:    SNAPMIRRORED – Resumes a paused SnapMirror relationship, or resynchronizes a broken-off SnapMirror relationship.    PAUSED – Pauses SnapMirror transfers for the relationship.    BROKEN_OFF – Breaks off the SnapMirror relationship, which makes the destination volume writable.    Setting State to SNAPMIRRORED on a relationship that is BROKEN_OFF might resynchronize the relationship. A resync overwrites the destination volume with data from the source volume, and discards any data written to the destination volume that isn't present on the source volume. Use caution when you resynchronize a relationship.
+    ///   - throttleInKbps: Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for the relationship. A value of 0 means that the bandwidth is unlimited. This value overrides the throttle of the SnapMirror policy.
+    ///   - transferSchedule: Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data for the relationship. This schedule overrides the transfer schedule of the SnapMirror policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateSnapmirrorRelationship(
+        clientRequestToken: String? = UpdateSnapmirrorRelationshipRequest.idempotencyToken(),
+        policyId: String? = nil,
+        snapmirrorRelationshipId: String? = nil,
+        state: UpdatableSnapmirrorRelationshipState? = nil,
+        throttleInKbps: Int64? = nil,
+        transferSchedule: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateSnapmirrorRelationshipResponse {
+        let input = UpdateSnapmirrorRelationshipRequest(
+            clientRequestToken: clientRequestToken, 
+            policyId: policyId, 
+            snapmirrorRelationshipId: snapmirrorRelationshipId, 
+            state: state, 
+            throttleInKbps: throttleInKbps, 
+            transferSchedule: transferSchedule
+        )
+        return try await self.updateSnapmirrorRelationship(input, logger: logger)
+    }
+
+    /// Updates an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot. For Amazon FSx for OpenZFS snapshots, you can update only the name. For Amazon FSx for NetApp ONTAP snapshots, you can update the name and the properties in OntapConfiguration.
     @Sendable
     @inlinable
     public func updateSnapshot(_ input: UpdateSnapshotRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotResponse {
@@ -1875,26 +2601,64 @@ public struct FSx: AWSService {
             logger: logger
         )
     }
-    /// Updates the name of an Amazon FSx for OpenZFS snapshot.
+    /// Updates an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP snapshot. For Amazon FSx for OpenZFS snapshots, you can update only the name. For Amazon FSx for NetApp ONTAP snapshots, you can update the name and the properties in OntapConfiguration.
     ///
     /// Parameters:
     ///   - clientRequestToken: 
     ///   - name: The name of the snapshot to update.
+    ///   - ontapConfiguration: The configuration of the ONTAP snapshot that you are updating.
     ///   - snapshotId: The ID of the snapshot that you want to update, in the format fsvolsnap-0123456789abcdef0.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateSnapshot(
         clientRequestToken: String? = UpdateSnapshotRequest.idempotencyToken(),
         name: String? = nil,
+        ontapConfiguration: UpdateOntapSnapshotConfiguration? = nil,
         snapshotId: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateSnapshotResponse {
         let input = UpdateSnapshotRequest(
             clientRequestToken: clientRequestToken, 
             name: name, 
+            ontapConfiguration: ontapConfiguration, 
             snapshotId: snapshotId
         )
         return try await self.updateSnapshot(input, logger: logger)
+    }
+
+    /// Updates an Amazon FSx for NetApp ONTAP snapshot policy. You can enable or disable the snapshot policy.
+    @Sendable
+    @inlinable
+    public func updateSnapshotPolicy(_ input: UpdateSnapshotPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSnapshotPolicyResponse {
+        try await self.client.execute(
+            operation: "UpdateSnapshotPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Amazon FSx for NetApp ONTAP snapshot policy. You can enable or disable the snapshot policy.
+    ///
+    /// Parameters:
+    ///   - clientRequestToken: 
+    ///   - enabled: Specifies whether the snapshot policy is enabled.
+    ///   - snapshotPolicyId: The ID of the snapshot policy that you want to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateSnapshotPolicy(
+        clientRequestToken: String? = UpdateSnapshotPolicyRequest.idempotencyToken(),
+        enabled: Bool? = nil,
+        snapshotPolicyId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateSnapshotPolicyResponse {
+        let input = UpdateSnapshotPolicyRequest(
+            clientRequestToken: clientRequestToken, 
+            enabled: enabled, 
+            snapshotPolicyId: snapshotPolicyId
+        )
+        return try await self.updateSnapshotPolicy(input, logger: logger)
     }
 
     /// Updates an FSx for ONTAP storage virtual machine (SVM).
@@ -1933,6 +2697,47 @@ public struct FSx: AWSService {
             svmAdminPassword: svmAdminPassword
         )
         return try await self.updateStorageVirtualMachine(input, logger: logger)
+    }
+
+    /// Updates an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.
+    @Sendable
+    @inlinable
+    public func updateStorageVirtualMachinePeer(_ input: UpdateStorageVirtualMachinePeerRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateStorageVirtualMachinePeerResponse {
+        try await self.client.execute(
+            operation: "UpdateStorageVirtualMachinePeer", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer relationship.
+    ///
+    /// Parameters:
+    ///   - applications: Specifies the applications that the SVM peer relationship authorizes. The applications that you specify replace the existing applications.
+    ///   - clientRequestToken: 
+    ///   - peerSvmAlias: Specifies the name that the local cluster uses to identify the peer SVM.
+    ///   - state: Specifies the state to set for the SVM peer relationship:    PEERED – Accepts a pending peering request, or resumes a suspended SVM peer relationship.    SUSPENDED – Suspends the SVM peer relationship.    REJECTED – Rejects a pending peering request.
+    ///   - storageVirtualMachinePeerId: The ID of the SVM peer that you want to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateStorageVirtualMachinePeer(
+        applications: [StorageVirtualMachinePeerApplication]? = nil,
+        clientRequestToken: String? = UpdateStorageVirtualMachinePeerRequest.idempotencyToken(),
+        peerSvmAlias: String? = nil,
+        state: StorageVirtualMachinePeerUpdateState? = nil,
+        storageVirtualMachinePeerId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateStorageVirtualMachinePeerResponse {
+        let input = UpdateStorageVirtualMachinePeerRequest(
+            applications: applications, 
+            clientRequestToken: clientRequestToken, 
+            peerSvmAlias: peerSvmAlias, 
+            state: state, 
+            storageVirtualMachinePeerId: storageVirtualMachinePeerId
+        )
+        return try await self.updateStorageVirtualMachinePeer(input, logger: logger)
     }
 
     /// Updates the configuration of an Amazon FSx for NetApp ONTAP or Amazon FSx for OpenZFS volume.
@@ -1980,7 +2785,7 @@ public struct FSx: AWSService {
 extension FSx {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: FSx, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2028,6 +2833,46 @@ extension FSx {
             maxResults: maxResults
         )
         return self.describeBackupsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeClusterPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeClusterPeersPaginator(
+        _ input: DescribeClusterPeersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeClusterPeersRequest, DescribeClusterPeersResponse> {
+        return .init(
+            input: input,
+            command: self.describeClusterPeers,
+            inputKey: \DescribeClusterPeersRequest.nextToken,
+            outputKey: \DescribeClusterPeersResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeClusterPeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - clusterPeerIds: The IDs of the cluster peers that you want to retrieve. If you also specify Filters, only cluster peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a ClusterPeerNotFound error occurs.
+    ///   - filters: The filters structure. The supported name is file-system-id.
+    ///   - maxResults: 
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeClusterPeersPaginator(
+        clusterPeerIds: [String]? = nil,
+        filters: [ClusterPeerFilter]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeClusterPeersRequest, DescribeClusterPeersResponse> {
+        let input = DescribeClusterPeersRequest(
+            clusterPeerIds: clusterPeerIds, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.describeClusterPeersPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeDataRepositoryAssociations(_:logger:)``.
@@ -2264,6 +3109,126 @@ extension FSx {
         return self.describeS3AccessPointAttachmentsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``describeSnapmirrorPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapmirrorPoliciesPaginator(
+        _ input: DescribeSnapmirrorPoliciesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSnapmirrorPoliciesRequest, DescribeSnapmirrorPoliciesResponse> {
+        return .init(
+            input: input,
+            command: self.describeSnapmirrorPolicies,
+            inputKey: \DescribeSnapmirrorPoliciesRequest.nextToken,
+            outputKey: \DescribeSnapmirrorPoliciesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSnapmirrorPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - snapmirrorPolicyIds: The IDs of the SnapMirror policies that you want to retrieve. If you also specify Filters, only SnapMirror policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorPolicyNotFound error occurs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapmirrorPoliciesPaginator(
+        filters: [SnapmirrorPolicyFilter]? = nil,
+        maxResults: Int? = nil,
+        snapmirrorPolicyIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSnapmirrorPoliciesRequest, DescribeSnapmirrorPoliciesResponse> {
+        let input = DescribeSnapmirrorPoliciesRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            snapmirrorPolicyIds: snapmirrorPolicyIds
+        )
+        return self.describeSnapmirrorPoliciesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeSnapmirrorRelationships(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapmirrorRelationshipsPaginator(
+        _ input: DescribeSnapmirrorRelationshipsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSnapmirrorRelationshipsRequest, DescribeSnapmirrorRelationshipsResponse> {
+        return .init(
+            input: input,
+            command: self.describeSnapmirrorRelationships,
+            inputKey: \DescribeSnapmirrorRelationshipsRequest.nextToken,
+            outputKey: \DescribeSnapmirrorRelationshipsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSnapmirrorRelationships(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or destination-volume-id.
+    ///   - maxResults: 
+    ///   - snapmirrorRelationshipIds: The IDs of the SnapMirror relationships that you want to retrieve. If you also specify Filters, only SnapMirror relationships that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapmirrorRelationshipNotFound error occurs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapmirrorRelationshipsPaginator(
+        filters: [SnapmirrorRelationshipFilter]? = nil,
+        maxResults: Int? = nil,
+        snapmirrorRelationshipIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSnapmirrorRelationshipsRequest, DescribeSnapmirrorRelationshipsResponse> {
+        let input = DescribeSnapmirrorRelationshipsRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            snapmirrorRelationshipIds: snapmirrorRelationshipIds
+        )
+        return self.describeSnapmirrorRelationshipsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeSnapshotPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapshotPoliciesPaginator(
+        _ input: DescribeSnapshotPoliciesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeSnapshotPoliciesRequest, DescribeSnapshotPoliciesResponse> {
+        return .init(
+            input: input,
+            command: self.describeSnapshotPolicies,
+            inputKey: \DescribeSnapshotPoliciesRequest.nextToken,
+            outputKey: \DescribeSnapshotPoliciesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeSnapshotPolicies(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - snapshotPolicyIds: The IDs of the snapshot policies that you want to retrieve. If you also specify Filters, only snapshot policies that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotPolicyNotFound error occurs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeSnapshotPoliciesPaginator(
+        filters: [SnapshotPolicyFilter]? = nil,
+        maxResults: Int? = nil,
+        snapshotPolicyIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeSnapshotPoliciesRequest, DescribeSnapshotPoliciesResponse> {
+        let input = DescribeSnapshotPoliciesRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            snapshotPolicyIds: snapshotPolicyIds
+        )
+        return self.describeSnapshotPoliciesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeSnapshots(_:logger:)``.
     ///
     /// - Parameters:
@@ -2288,7 +3253,7 @@ extension FSx {
     ///   - filters: The filters structure. The supported names are file-system-id or volume-id.
     ///   - includeShared: Set to false (default) if you want to only see the snapshots owned by your Amazon Web Services account. Set to true if you want to see the snapshots in your account and the ones shared with you from another account.
     ///   - maxResults: 
-    ///   - snapshotIds: The IDs of the snapshots that you want to retrieve. This parameter value overrides any filters. If any IDs aren't found, a SnapshotNotFound error occurs.
+    ///   - snapshotIds: The IDs of the snapshots that you want to retrieve. You can include snapshots of Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same request. If you also specify Filters, only snapshots that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a SnapshotNotFound error occurs.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeSnapshotsPaginator(
@@ -2305,6 +3270,46 @@ extension FSx {
             snapshotIds: snapshotIds
         )
         return self.describeSnapshotsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeStorageVirtualMachinePeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeStorageVirtualMachinePeersPaginator(
+        _ input: DescribeStorageVirtualMachinePeersRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeStorageVirtualMachinePeersRequest, DescribeStorageVirtualMachinePeersResponse> {
+        return .init(
+            input: input,
+            command: self.describeStorageVirtualMachinePeers,
+            inputKey: \DescribeStorageVirtualMachinePeersRequest.nextToken,
+            outputKey: \DescribeStorageVirtualMachinePeersResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeStorageVirtualMachinePeers(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: The filters structure. The supported names are file-system-id or storage-virtual-machine-id.
+    ///   - maxResults: 
+    ///   - storageVirtualMachinePeerIds: The IDs of the SVM peers that you want to retrieve. If you also specify Filters, only SVM peers that match both the IDs and the filters are returned. If any IDs aren't found, or if a filter excludes any of them, a StorageVirtualMachinePeerNotFound error occurs.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeStorageVirtualMachinePeersPaginator(
+        filters: [StorageVirtualMachinePeerFilter]? = nil,
+        maxResults: Int? = nil,
+        storageVirtualMachinePeerIds: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeStorageVirtualMachinePeersRequest, DescribeStorageVirtualMachinePeersResponse> {
+        let input = DescribeStorageVirtualMachinePeersRequest(
+            filters: filters, 
+            maxResults: maxResults, 
+            storageVirtualMachinePeerIds: storageVirtualMachinePeerIds
+        )
+        return self.describeStorageVirtualMachinePeersPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeStorageVirtualMachines(_:logger:)``.
@@ -2437,6 +3442,18 @@ extension FSx.DescribeBackupsRequest: AWSPaginateToken {
     }
 }
 
+extension FSx.DescribeClusterPeersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> FSx.DescribeClusterPeersRequest {
+        return .init(
+            clusterPeerIds: self.clusterPeerIds,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
 extension FSx.DescribeDataRepositoryAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeDataRepositoryAssociationsRequest {
@@ -2507,6 +3524,42 @@ extension FSx.DescribeS3AccessPointAttachmentsRequest: AWSPaginateToken {
     }
 }
 
+extension FSx.DescribeSnapmirrorPoliciesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> FSx.DescribeSnapmirrorPoliciesRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            snapmirrorPolicyIds: self.snapmirrorPolicyIds
+        )
+    }
+}
+
+extension FSx.DescribeSnapmirrorRelationshipsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> FSx.DescribeSnapmirrorRelationshipsRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            snapmirrorRelationshipIds: self.snapmirrorRelationshipIds
+        )
+    }
+}
+
+extension FSx.DescribeSnapshotPoliciesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> FSx.DescribeSnapshotPoliciesRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            snapshotPolicyIds: self.snapshotPolicyIds
+        )
+    }
+}
+
 extension FSx.DescribeSnapshotsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> FSx.DescribeSnapshotsRequest {
@@ -2516,6 +3569,18 @@ extension FSx.DescribeSnapshotsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             snapshotIds: self.snapshotIds
+        )
+    }
+}
+
+extension FSx.DescribeStorageVirtualMachinePeersRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> FSx.DescribeStorageVirtualMachinePeersRequest {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            storageVirtualMachinePeerIds: self.storageVirtualMachinePeerIds
         )
     }
 }

@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS Invoicing service.
 ///
-///  Amazon Web Services Invoice Configuration  You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list invoice units. You can also programmatically fetch the information of the invoice receiver. For example, business legal name, address, and invoicing contacts.  You can use Amazon Web Services Invoice Configuration to receive separate Amazon Web Services invoices based your organizational needs. By using Amazon Web Services Invoice Configuration, you can configure invoice units that are groups of Amazon Web Services accounts that represent your business entities, and receive separate invoices for each business entity. You can also assign a unique member or payer account as the invoice receiver for each invoice unit. As you create new accounts within your Organizations using Amazon Web Services Invoice Configuration APIs, you can automate the creation of new invoice units and subsequently automate the addition of new accounts to your invoice units.  Amazon Web Services Procurement Portal Preferences  You can use Amazon Web Services Procurement Portal Preferences APIs to programmatically create, update, delete, get, and list procurement portal connections and e-invoice delivery settings. You can also programmatically fetch and modify the status of procurement portal configurations. For example, SAP Business Network or Coupa connections, configure e-invoice delivery and purchase order retrieval features. You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.  Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.  Amazon Web Services Invoice Management  You can use Amazon Web Services Invoice Management APIs to programmatically list invoice summaries and get invoice documents. You can also programmatically fetch invoice documents with S3 pre-signed URLs. You can use Amazon Web Services Invoice Management to access invoice information based on your organizational needs. By using Amazon Web Services Invoice Management, you can retrieve paginated lists of invoice summaries that include invoice metadata such as invoice IDs, amounts, and currencies without downloading documents. You can also download invoice documents in PDF format using S3 pre-signed URLs with built-in expiration. As you manage invoices across your organization using Amazon Web Services Invoice Management APIs, you can create invoice retrieval processes and integrate invoice data into your financial systems. Service endpoint You can use the following endpoints for Amazon Web Services Invoice Configuration, Amazon Web Services Procurement Portal Preferences, and Amazon Web Services Invoice Management:    https://invoicing.us-east-1.api.aws
+///  Amazon Web Services Invoice Configuration  You can use Amazon Web Services Invoice Configuration APIs to programmatically create, update, delete, get, and list invoice units. You can also programmatically fetch the information of the invoice receiver. For example, business legal name, address, and invoicing contacts.  You can use Amazon Web Services Invoice Configuration to receive separate Amazon Web Services invoices based your organizational needs. By using Amazon Web Services Invoice Configuration, you can configure invoice units that are groups of Amazon Web Services accounts that represent your business entities, and receive separate invoices for each business entity. You can also assign a unique member or payer account as the invoice receiver for each invoice unit. As you create new accounts within your Organizations using Amazon Web Services Invoice Configuration APIs, you can automate the creation of new invoice units and subsequently automate the addition of new accounts to your invoice units.  Amazon Web Services Procurement Portal Preferences  You can use Amazon Web Services Procurement Portal Preferences APIs to programmatically create, update, delete, get, and list procurement portal connections and e-invoice delivery settings. You can also programmatically fetch and modify the status of procurement portal configurations. For example, SAP Business Network or Coupa connections, configure e-invoice delivery and purchase order retrieval features. You can use Amazon Web Services Procurement Portal Preferences to connect e-invoice delivery to your procurement portals based on your organizational needs. By using Amazon Web Services Procurement Portal Preferences, you can configure connections to SAP Business Network and Coupa procurement portals that retrieve purchase orders and deliver Amazon Web Services invoices on the same day they are generated. You can also set up testing environments to validate invoice delivery without affecting live transactions, and manage contact information for portal setup and support.  If you don't use a supported procurement portal, you can create a CUSTOM procurement portal preference. Amazon Web Services then sends an Amazon EventBridge event to your account each time it issues a matching e-invoice, so you can build your own e-invoice integration. Administrative users should understand that billing read-only policies will show all procurement portal connection details. Review your IAM policies to ensure appropriate access controls are in place for procurement portal preferences.  Amazon Web Services Invoice Management  You can use Amazon Web Services Invoice Management APIs to programmatically list invoice summaries and get invoice documents. You can also programmatically fetch invoice documents with S3 pre-signed URLs. You can use Amazon Web Services Invoice Management to access invoice information based on your organizational needs. By using Amazon Web Services Invoice Management, you can retrieve paginated lists of invoice summaries that include invoice metadata such as invoice IDs, amounts, and currencies without downloading documents. You can also download invoice documents in PDF format using S3 pre-signed URLs with built-in expiration. As you manage invoices across your organization using Amazon Web Services Invoice Management APIs, you can create invoice retrieval processes and integrate invoice data into your financial systems. Service endpoint You can use the following endpoints for Amazon Web Services Invoice Configuration, Amazon Web Services Procurement Portal Preferences, and Amazon Web Services Invoice Management:    https://invoicing.us-east-1.api.aws
 public struct Invoicing: AWSService {
     // MARK: Member variables
 
@@ -156,7 +156,7 @@ public struct Invoicing: AWSService {
         return try await self.createInvoiceUnit(input, logger: logger)
     }
 
-    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
+    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved. A CUSTOM preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an Einvoice Issued event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A CUSTOM preference supports e-invoice delivery only. Some required members don't apply to CUSTOM and take placeholder values, as described for each member. A CUSTOM preference doesn't support Marketplace PunchOut. If you set MarketplacePunchOutEnabled to true or specify MarketplacePunchOutPreference, the request fails with a ValidationException.
     @Sendable
     @inlinable
     public func createProcurementPortalPreference(_ input: CreateProcurementPortalPreferenceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProcurementPortalPreferenceResponse {
@@ -169,33 +169,39 @@ public struct Invoicing: AWSService {
             logger: logger
         )
     }
-    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
+    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved. A CUSTOM preference doesn't connect to a procurement portal. When Amazon Web Services issues an e-invoice that matches the preference, Amazon Web Services sends an Einvoice Issued event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A CUSTOM preference supports e-invoice delivery only. Some required members don't apply to CUSTOM and take placeholder values, as described for each member. A CUSTOM preference doesn't support Marketplace PunchOut. If you set MarketplacePunchOutEnabled to true or specify MarketplacePunchOutPreference, the request fails with a ValidationException.
     ///
     /// Parameters:
-    ///   - buyerDomain: The domain identifier for the buyer in the procurement portal.
-    ///   - buyerIdentifier: The unique identifier for the buyer in the procurement portal.
+    ///   - buyerDomain: The domain identifier for the buyer in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID.
+    ///   - buyerIdentifier: The unique identifier for the buyer in the procurement portal. For a CUSTOM preference, specify a label of your choice, without spaces.
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-    ///   - contacts: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
-    ///   - einvoiceDeliveryEnabled: Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.
+    ///   - contacts: List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member.
+    ///   - einvoiceDeliveryEmail: The production email address that receives customer invoices for Zip.
+    ///   - einvoiceDeliveryEnabled: Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A CUSTOM preference sends events only when this is true.
     ///   - einvoiceDeliveryPreference: Specifies the e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
-    ///   - procurementPortalInstanceEndpoint: The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
-    ///   - procurementPortalName: The name of the procurement portal.
-    ///   - procurementPortalSharedSecret: The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.
-    ///   - purchaseOrderRetrievalEnabled: Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.
+    ///   - marketplacePunchOutEnabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this procurement portal connection. The default value is false.
+    ///   - marketplacePunchOutPreference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
+    ///   - procurementPortalInstanceEndpoint: The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
+    ///   - procurementPortalName: The name of the procurement portal. Valid values:    SAP_BUSINESS_NETWORK: Deliver e-invoices to SAP Business Network.    COUPA: Deliver e-invoices to Coupa.    CUSTOM: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, Amazon Web Services sends one test event with the e-invoice ID TEST-EINVOICE.
+    ///   - procurementPortalSharedSecret: The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference.
+    ///   - purchaseOrderRetrievalEnabled: Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be false for a CUSTOM preference.
     ///   - resourceTags: The tags to apply to this procurement portal preference resource. Each tag consists of a key and an optional value.
     ///   - selector: 
-    ///   - supplierDomain: The domain identifier for the supplier in the procurement portal.
-    ///   - supplierIdentifier: The unique identifier for the supplier in the procurement portal.
-    ///   - testEnvPreference: Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.
+    ///   - supplierDomain: The domain identifier for the supplier in the procurement portal. For a CUSTOM preference, this is a placeholder. Set it to NetworkID.
+    ///   - supplierIdentifier: Specifies the supplier identifier in the procurement portal. The value depends on the portal:   For Coupa, specify a free-form value.   For CUSTOM, this is a placeholder. Set it to AWS.   For all other portals, call ListProcurementPortals to get the portal identifier, and then call ListProcurementPortalSuppliers. Use the exact SupplierIdentifier that the operation returns for the appropriate environment.
+    ///   - testEnvPreference: Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a CUSTOM preference.
     ///   - logger: Logger use during operation
     @inlinable
     public func createProcurementPortalPreference(
         buyerDomain: BuyerDomain,
         buyerIdentifier: String,
         clientToken: String? = CreateProcurementPortalPreferenceRequest.idempotencyToken(),
-        contacts: [Contact],
+        contacts: [Contact]? = nil,
+        einvoiceDeliveryEmail: String? = nil,
         einvoiceDeliveryEnabled: Bool,
         einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil,
+        marketplacePunchOutEnabled: Bool? = nil,
+        marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil,
         procurementPortalInstanceEndpoint: String? = nil,
         procurementPortalName: ProcurementPortalName,
         procurementPortalSharedSecret: String? = nil,
@@ -212,8 +218,11 @@ public struct Invoicing: AWSService {
             buyerIdentifier: buyerIdentifier, 
             clientToken: clientToken, 
             contacts: contacts, 
+            einvoiceDeliveryEmail: einvoiceDeliveryEmail, 
             einvoiceDeliveryEnabled: einvoiceDeliveryEnabled, 
             einvoiceDeliveryPreference: einvoiceDeliveryPreference, 
+            marketplacePunchOutEnabled: marketplacePunchOutEnabled, 
+            marketplacePunchOutPreference: marketplacePunchOutPreference, 
             procurementPortalInstanceEndpoint: procurementPortalInstanceEndpoint, 
             procurementPortalName: procurementPortalName, 
             procurementPortalSharedSecret: procurementPortalSharedSecret, 
@@ -289,6 +298,38 @@ public struct Invoicing: AWSService {
             procurementPortalPreferenceArn: procurementPortalPreferenceArn
         )
         return try await self.deleteProcurementPortalPreference(input, logger: logger)
+    }
+
+    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry. You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a ResourceNotFoundException. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a ValidationException.
+    @Sendable
+    @inlinable
+    public func getEinvoiceDocument(_ input: GetEinvoiceDocumentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetEinvoiceDocumentResponse {
+        try await self.client.execute(
+            operation: "GetEinvoiceDocument", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    ///   This feature API is subject to changing at any time. For more information, see the Amazon Web Services Service Terms (Betas and Previews).   Returns one of your e-invoices as a document in a standard e-invoicing format. You can import the document into procurement or accounts payable systems that accept Universal Business Language (UBL) 2.1 or Commerce eXtensible Markup Language (cXML) 1.2. These systems can then process your Amazon Web Services invoices without manual data entry. You can get only the e-invoices that belong to the Amazon Web Services account that makes the request. If the e-invoice doesn't exist or belongs to another account, you receive a ResourceNotFoundException. E-invoices for billing periods that start before January 1, 2024 (UTC) aren't supported, and you receive a ValidationException.
+    ///
+    /// Parameters:
+    ///   - documentFormat: The standard format to return the e-invoice document in.
+    ///   - einvoiceId: The ID of the e-invoice to get the document for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getEinvoiceDocument(
+        documentFormat: DocumentFormat,
+        einvoiceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetEinvoiceDocumentResponse {
+        let input = GetEinvoiceDocumentRequest(
+            documentFormat: documentFormat, 
+            einvoiceId: einvoiceId
+        )
+        return try await self.getEinvoiceDocument(input, logger: logger)
     }
 
     /// Returns a URL to download the invoice document and supplemental documents associated with an invoice. The URLs are pre-signed and have expiration time. For special cases like Brazil, where Amazon Web Services generated invoice identifiers and government provided identifiers do not match, use the Amazon Web Services generated invoice identifier when making API requests. To grant IAM permission to use this operation, the caller needs the invoicing:GetInvoicePDF policy action.
@@ -489,7 +530,7 @@ public struct Invoicing: AWSService {
         return try await self.listProcurementPortalPreferences(input, logger: logger)
     }
 
-    /// Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+    /// Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
     @Sendable
     @inlinable
     public func listProcurementPortalSuppliers(_ input: ListProcurementPortalSuppliersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProcurementPortalSuppliersResponse {
@@ -502,7 +543,7 @@ public struct Invoicing: AWSService {
             logger: logger
         )
     }
-    /// Returns the suppliers configured for a specified procurement portal, including supplier identifiers and associated metadata. For faster, more reliable responses, use pagination.
+    /// Returns the allowlisted suppliers for a specified procurement portal, including supplier identifiers and associated metadata. Use this operation to select a supplier identifier for every portal except Coupa. For faster, more reliable responses, use pagination.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of results to return in a single call. To retrieve the remaining results, make another call with the returned NextToken value. Default is 100.
@@ -602,22 +643,26 @@ public struct Invoicing: AWSService {
     ///
     /// Parameters:
     ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure idempotency of the request.
-    ///   - contacts: Updated list of contact information for portal administrators and technical contacts.
+    ///   - contacts: Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when EinvoiceDeliveryEnabled or PurchaseOrderRetrievalEnabled is true, for every procurement portal except CUSTOM. For a CUSTOM preference, omit this member.
     ///   - einvoiceDeliveryEnabled: Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.
     ///   - einvoiceDeliveryPreference: Updated e-invoice delivery configuration including document types, attachment types, and customization settings for the portal.
-    ///   - procurementPortalInstanceEndpoint: The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+    ///   - marketplacePunchOutEnabled: Specifies whether Amazon Web Services Marketplace PunchOut is enabled for this connection. The default value is false.
+    ///   - marketplacePunchOutPreference: The configuration for Amazon Web Services Marketplace PunchOut. This member is required for Coupa when MarketplacePunchOutEnabled is true.
+    ///   - procurementPortalInstanceEndpoint: The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a CUSTOM preference.
     ///   - procurementPortalPreferenceArn: The Amazon Resource Name (ARN) of the procurement portal preference to update.
-    ///   - procurementPortalSharedSecret: The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.
-    ///   - purchaseOrderRetrievalEnabled: Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.
+    ///   - procurementPortalSharedSecret: The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a CUSTOM preference.
+    ///   - purchaseOrderRetrievalEnabled: Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be false for a CUSTOM preference.
     ///   - selector: 
-    ///   - testEnvPreference: Updated configuration settings for the test environment of the procurement portal.
+    ///   - testEnvPreference: Updated configuration settings for the test environment of the procurement portal. Not supported for a CUSTOM preference.
     ///   - logger: Logger use during operation
     @inlinable
     public func putProcurementPortalPreference(
         clientToken: String? = PutProcurementPortalPreferenceRequest.idempotencyToken(),
-        contacts: [Contact],
+        contacts: [Contact]? = nil,
         einvoiceDeliveryEnabled: Bool,
         einvoiceDeliveryPreference: EinvoiceDeliveryPreference? = nil,
+        marketplacePunchOutEnabled: Bool? = nil,
+        marketplacePunchOutPreference: MarketplacePunchOutPreference? = nil,
         procurementPortalInstanceEndpoint: String? = nil,
         procurementPortalPreferenceArn: String,
         procurementPortalSharedSecret: String? = nil,
@@ -631,6 +676,8 @@ public struct Invoicing: AWSService {
             contacts: contacts, 
             einvoiceDeliveryEnabled: einvoiceDeliveryEnabled, 
             einvoiceDeliveryPreference: einvoiceDeliveryPreference, 
+            marketplacePunchOutEnabled: marketplacePunchOutEnabled, 
+            marketplacePunchOutPreference: marketplacePunchOutPreference, 
             procurementPortalInstanceEndpoint: procurementPortalInstanceEndpoint, 
             procurementPortalPreferenceArn: procurementPortalPreferenceArn, 
             procurementPortalSharedSecret: procurementPortalSharedSecret, 
@@ -861,7 +908,7 @@ public struct Invoicing: AWSService {
 extension Invoicing {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Invoicing, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

@@ -95,6 +95,47 @@ public struct ECRPublic: AWSService {
 
     // MARK: API Calls
 
+    /// Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery shows them side by side. One repository must be FREE and the other must be PREMIUM. Both repositories must already exist, and each repository can have at most one associated repository.
+    @Sendable
+    @inlinable
+    public func associateRepositories(_ input: AssociateRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateRepositoriesResponse {
+        try await self.client.execute(
+            operation: "AssociateRepositories", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a repository with another repository of a different type in the same public registry, so that the Amazon ECR Public Gallery shows them side by side. One repository must be FREE and the other must be PREMIUM. Both repositories must already exist, and each repository can have at most one associated repository.
+    ///
+    /// Parameters:
+    ///   - associatedRepositoryName: The name of the repository to associate with the source repository.
+    ///   - associatedRepositoryType: The type of the repository to associate with the source repository. This must be different from the type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repositories to associate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the source repository.
+    ///   - repositoryType: The type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateRepositories(
+        associatedRepositoryName: String,
+        associatedRepositoryType: RepositoryType,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateRepositoriesResponse {
+        let input = AssociateRepositoriesRequest(
+            associatedRepositoryName: associatedRepositoryName, 
+            associatedRepositoryType: associatedRepositoryType, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
+        )
+        return try await self.associateRepositories(input, logger: logger)
+    }
+
     /// Checks the availability of one or more image layers that are within a repository in a public registry. When an image is pushed to a repository, each image layer is checked to verify if it has been uploaded before. If it has been uploaded, then the image layer is skipped.  This operation is used by the Amazon ECR proxy and is not generally used by customers for pulling and pushing images. In most cases, you should use the docker CLI to pull, tag, and push images.
     @Sendable
     @inlinable
@@ -114,18 +155,21 @@ public struct ECRPublic: AWSService {
     ///   - layerDigests: The digests of the image layers to check.
     ///   - registryId: The Amazon Web Services account ID, or registry alias, associated with the public registry that contains the image layers to check. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository that's associated with the image layers to check.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func batchCheckLayerAvailability(
         layerDigests: [String],
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> BatchCheckLayerAvailabilityResponse {
         let input = BatchCheckLayerAvailabilityRequest(
             layerDigests: layerDigests, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.batchCheckLayerAvailability(input, logger: logger)
     }
@@ -149,18 +193,21 @@ public struct ECRPublic: AWSService {
     ///   - imageIds: A list of image ID references that correspond to images to delete. The format of the imageIds reference is imageTag=tag or imageDigest=digest.
     ///   - registryId: The Amazon Web Services account ID, or registry alias, that's associated with the registry that contains the image to delete. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The repository in a public registry that contains the image to delete.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func batchDeleteImage(
         imageIds: [ImageIdentifier],
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> BatchDeleteImageResponse {
         let input = BatchDeleteImageRequest(
             imageIds: imageIds, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.batchDeleteImage(input, logger: logger)
     }
@@ -184,6 +231,7 @@ public struct ECRPublic: AWSService {
     ///   - layerDigests: The sha256 digest of the image layer.
     ///   - registryId: The Amazon Web Services account ID, or registry alias, associated with the registry where layers are uploaded. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository in a public registry to associate with the image layer.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - uploadId: The upload ID from a previous InitiateLayerUpload operation to associate with the image layer.
     ///   - logger: Logger use during operation
     @inlinable
@@ -191,6 +239,7 @@ public struct ECRPublic: AWSService {
         layerDigests: [String],
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         uploadId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CompleteLayerUploadResponse {
@@ -198,12 +247,51 @@ public struct ECRPublic: AWSService {
             layerDigests: layerDigests, 
             registryId: registryId, 
             repositoryName: repositoryName, 
+            repositoryType: repositoryType, 
             uploadId: uploadId
         )
         return try await self.completeLayerUpload(input, logger: logger)
     }
 
-    /// Creates a repository in a public registry. For more information, see Amazon ECR repositories in the Amazon Elastic Container Registry User Guide.
+    /// Creates a premium repository in a public registry for paid content that's sold through Amazon Web Services Marketplace. Your registry must be verified and have an approved custom registry alias; otherwise, the request fails with ValidationException. The repository starts in the DRAFT state, and you make it available with SetRepositoryState.
+    @Sendable
+    @inlinable
+    public func createPremiumRepository(_ input: CreatePremiumRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePremiumRepositoryResponse {
+        try await self.client.execute(
+            operation: "CreatePremiumRepository", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a premium repository in a public registry for paid content that's sold through Amazon Web Services Marketplace. Your registry must be verified and have an approved custom registry alias; otherwise, the request fails with ValidationException. The repository starts in the DRAFT state, and you make it available with SetRepositoryState.
+    ///
+    /// Parameters:
+    ///   - catalogData: The details about the premium repository that are publicly visible in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+    ///   - marketplaceProducts: The list of Amazon Web Services Marketplace product IDs for the premium repository. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+    ///   - repositoryName: The name to use for the premium repository. You can specify the name on its own (for example nginx-web-app) or prepend a namespace to group the repository into a category (for example project-a/nginx-web-app). You can give a premium repository the same name as a free repository in the same registry.
+    ///   - tags: The metadata that you apply to the premium repository to help categorize and organize your repositories. Each tag consists of a key and an optional value. You define both of them. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createPremiumRepository(
+        catalogData: RepositoryCatalogDataInput? = nil,
+        marketplaceProducts: [String],
+        repositoryName: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreatePremiumRepositoryResponse {
+        let input = CreatePremiumRepositoryRequest(
+            catalogData: catalogData, 
+            marketplaceProducts: marketplaceProducts, 
+            repositoryName: repositoryName, 
+            tags: tags
+        )
+        return try await self.createPremiumRepository(input, logger: logger)
+    }
+
+    /// Creates a repository in a public registry. For more information, see Public repositories in the Amazon Elastic Container Registry Public User Guide.
     @Sendable
     @inlinable
     public func createRepository(_ input: CreateRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRepositoryResponse {
@@ -216,7 +304,7 @@ public struct ECRPublic: AWSService {
             logger: logger
         )
     }
-    /// Creates a repository in a public registry. For more information, see Amazon ECR repositories in the Amazon Elastic Container Registry User Guide.
+    /// Creates a repository in a public registry. For more information, see Public repositories in the Amazon Elastic Container Registry Public User Guide.
     ///
     /// Parameters:
     ///   - catalogData: The details about the repository that are publicly visible in the Amazon ECR Public Gallery.
@@ -236,6 +324,70 @@ public struct ECRPublic: AWSService {
             tags: tags
         )
         return try await self.createRepository(input, logger: logger)
+    }
+
+    /// Deletes a premium repository in a public registry. The repository must be empty before you can delete it. While the repository is in the DRAFT state, you can remove images with BatchDeleteImage; after it leaves the DRAFT state, deprecate images with SetImageStatus.
+    @Sendable
+    @inlinable
+    public func deletePremiumRepository(_ input: DeletePremiumRepositoryRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePremiumRepositoryResponse {
+        try await self.client.execute(
+            operation: "DeletePremiumRepository", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a premium repository in a public registry. The repository must be empty before you can delete it. While the repository is in the DRAFT state, you can remove images with BatchDeleteImage; after it leaves the DRAFT state, deprecate images with SetImageStatus.
+    ///
+    /// Parameters:
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePremiumRepository(
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeletePremiumRepositoryResponse {
+        let input = DeletePremiumRepositoryRequest(
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.deletePremiumRepository(input, logger: logger)
+    }
+
+    /// Deletes the repository policy that's associated with the specified premium repository.
+    @Sendable
+    @inlinable
+    public func deletePremiumRepositoryPolicy(_ input: DeletePremiumRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeletePremiumRepositoryPolicyResponse {
+        try await self.client.execute(
+            operation: "DeletePremiumRepositoryPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the repository policy that's associated with the specified premium repository.
+    ///
+    /// Parameters:
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository policy to delete. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository that's associated with the repository policy to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deletePremiumRepositoryPolicy(
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeletePremiumRepositoryPolicyResponse {
+        let input = DeletePremiumRepositoryPolicyRequest(
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.deletePremiumRepositoryPolicy(input, logger: logger)
     }
 
     /// Deletes a repository in a public registry. If the repository contains images, you must either manually delete all images in the repository or use the force option. This option deletes all images on your behalf before deleting the repository.
@@ -305,6 +457,161 @@ public struct ECRPublic: AWSService {
         return try await self.deleteRepositoryPolicy(input, logger: logger)
     }
 
+    /// Returns the image tag details for a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+    @Sendable
+    @inlinable
+    public func describeEntitledImageTags(_ input: DescribeEntitledImageTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitledImageTagsResponse {
+        try await self.client.execute(
+            operation: "DescribeEntitledImageTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the image tag details for a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results that DescribeEntitledImageTags returns in paginated output. When you use this parameter, DescribeEntitledImageTags returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImageTags request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImageTags returns up to 100 results and a nextToken value, if applicable.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeEntitledImageTags request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - registryAlias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+    ///   - repositoryName: The name of the premium repository that contains the image tags to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeEntitledImageTags(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        registryAlias: String,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeEntitledImageTagsResponse {
+        let input = DescribeEntitledImageTagsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            registryAlias: registryAlias, 
+            repositoryName: repositoryName
+        )
+        return try await self.describeEntitledImageTags(input, logger: logger)
+    }
+
+    /// Returns metadata about the images in a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+    @Sendable
+    @inlinable
+    public func describeEntitledImages(_ input: DescribeEntitledImagesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitledImagesResponse {
+        try await self.client.execute(
+            operation: "DescribeEntitledImages", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns metadata about the images in a premium repository that you're entitled to through an Amazon Web Services Marketplace purchase.
+    ///
+    /// Parameters:
+    ///   - imageIds: The list of image IDs for the requested premium repository. If you specify images with imageIds, you can't use maxResults or nextToken.
+    ///   - maxResults: The maximum number of results that DescribeEntitledImages returns in paginated output. When you use this parameter, DescribeEntitledImages returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImages request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImages returns up to 100 results and a nextToken value, if applicable.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeEntitledImages request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - registryAlias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+    ///   - repositoryName: The name of the premium repository that contains the images to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeEntitledImages(
+        imageIds: [ImageIdentifier]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        registryAlias: String,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeEntitledImagesResponse {
+        let input = DescribeEntitledImagesRequest(
+            imageIds: imageIds, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            registryAlias: registryAlias, 
+            repositoryName: repositoryName
+        )
+        return try await self.describeEntitledImages(input, logger: logger)
+    }
+
+    /// Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling the Amazon Web Services Marketplace SearchAgreements operation on your behalf, so you need permission for the aws-marketplace:SearchAgreements action in addition to ecr-public:DescribeEntitledRepositories.
+    @Sendable
+    @inlinable
+    public func describeEntitledRepositories(_ input: DescribeEntitledRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeEntitledRepositoriesResponse {
+        try await self.client.execute(
+            operation: "DescribeEntitledRepositories", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the premium repositories that you're entitled to through your active Amazon Web Services Marketplace purchases. Amazon ECR looks up your purchases by calling the Amazon Web Services Marketplace SearchAgreements operation on your behalf, so you need permission for the aws-marketplace:SearchAgreements action in addition to ecr-public:DescribeEntitledRepositories.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results that DescribeEntitledRepositories returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledRepositories returns up to 100 results. A page can contain fewer than maxResults results, or none, and still return a nextToken. Keep sending requests until nextToken is null.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeEntitledRepositories request. Pagination continues from the end of the previous results. A nextToken is valid only for the account that received it. If the request fails with InvalidParameterException because the token no longer matches, start again without a nextToken.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeEntitledRepositories(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeEntitledRepositoriesResponse {
+        let input = DescribeEntitledRepositoriesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeEntitledRepositories(input, logger: logger)
+    }
+
+    /// Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for free repositories.
+    @Sendable
+    @inlinable
+    public func describeImageScanFindings(_ input: DescribeImageScanFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeImageScanFindingsResponse {
+        try await self.client.execute(
+            operation: "DescribeImageScanFindings", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the scan status and vulnerability findings for an image in a premium repository. Images in premium repositories are scanned automatically when they're pushed, and are rescanned as new vulnerabilities are published. Image scanning isn't currently supported for free repositories.
+    ///
+    /// Parameters:
+    ///   - imageId: The image ID of the image to describe scan findings for.
+    ///   - maxResults: The maximum number of results that DescribeImageScanFindings returns in paginated output. When you use this parameter, DescribeImageScanFindings returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeImageScanFindings request with the returned nextToken value. You can specify a value between 1 and 100. If you don't use this parameter, DescribeImageScanFindings returns up to 100 results and a nextToken value, if applicable.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeImageScanFindings request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The repository that contains the image to describe scan findings for.
+    ///   - repositoryType: The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify PREMIUM. If you don't specify a type, Amazon ECR uses FREE, and the request fails with ValidationException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeImageScanFindings(
+        imageId: ImageIdentifier,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeImageScanFindingsResponse {
+        let input = DescribeImageScanFindingsRequest(
+            imageId: imageId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
+        )
+        return try await self.describeImageScanFindings(input, logger: logger)
+    }
+
     /// Returns the image tag details for a repository in a public registry.
     @Sendable
     @inlinable
@@ -325,6 +632,7 @@ public struct ECRPublic: AWSService {
     ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeImageTags request where maxResults was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null. If you specify images with imageIds, you can't use this option.
     ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository that contains the image tag details to describe.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeImageTags(
@@ -332,13 +640,15 @@ public struct ECRPublic: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeImageTagsResponse {
         let input = DescribeImageTagsRequest(
             maxResults: maxResults, 
             nextToken: nextToken, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.describeImageTags(input, logger: logger)
     }
@@ -364,6 +674,7 @@ public struct ECRPublic: AWSService {
     ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeImages request where maxResults was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null. If you specify images with imageIds, you can't use this option.
     ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The repository that contains the images to describe.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeImages(
@@ -372,6 +683,7 @@ public struct ECRPublic: AWSService {
         nextToken: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeImagesResponse {
         let input = DescribeImagesRequest(
@@ -379,9 +691,48 @@ public struct ECRPublic: AWSService {
             maxResults: maxResults, 
             nextToken: nextToken, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.describeImages(input, logger: logger)
+    }
+
+    /// Describes the premium repositories in a public registry, including their Amazon Web Services Marketplace products, associated repositories, and state. Repositories in the DRAFT, AVAILABLE, and HIDDEN states are returned.
+    @Sendable
+    @inlinable
+    public func describePremiumRepositories(_ input: DescribePremiumRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribePremiumRepositoriesResponse {
+        try await self.client.execute(
+            operation: "DescribePremiumRepositories", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the premium repositories in a public registry, including their Amazon Web Services Marketplace products, associated repositories, and state. Repositories in the DRAFT, AVAILABLE, and HIDDEN states are returned.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results that DescribePremiumRepositories returns in paginated output. When you use this parameter, DescribePremiumRepositories returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribePremiumRepositories request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribePremiumRepositories returns up to 100 results and a nextToken value, if applicable.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribePremiumRepositories request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryNames: The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use maxResults or nextToken.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describePremiumRepositories(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        registryId: String? = nil,
+        repositoryNames: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribePremiumRepositoriesResponse {
+        let input = DescribePremiumRepositoriesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            registryId: registryId, 
+            repositoryNames: repositoryNames
+        )
+        return try await self.describePremiumRepositories(input, logger: logger)
     }
 
     /// Returns details for a public registry.
@@ -454,6 +805,47 @@ public struct ECRPublic: AWSService {
         return try await self.describeRepositories(input, logger: logger)
     }
 
+    /// Removes the association between two repositories in a public registry. One repository must be FREE and the other must be PREMIUM.
+    @Sendable
+    @inlinable
+    public func disassociateRepositories(_ input: DisassociateRepositoriesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateRepositoriesResponse {
+        try await self.client.execute(
+            operation: "DisassociateRepositories", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the association between two repositories in a public registry. One repository must be FREE and the other must be PREMIUM.
+    ///
+    /// Parameters:
+    ///   - associatedRepositoryName: The name of the repository to disassociate from the source repository.
+    ///   - associatedRepositoryType: The type of the repository to disassociate from the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repositories to disassociate. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the source repository.
+    ///   - repositoryType: The type of the source repository. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateRepositories(
+        associatedRepositoryName: String,
+        associatedRepositoryType: RepositoryType,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateRepositoriesResponse {
+        let input = DisassociateRepositoriesRequest(
+            associatedRepositoryName: associatedRepositoryName, 
+            associatedRepositoryType: associatedRepositoryType, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
+        )
+        return try await self.disassociateRepositories(input, logger: logger)
+    }
+
     /// Retrieves an authorization token. An authorization token represents your IAM authentication credentials. You can use it to access any Amazon ECR registry that your IAM principal has access to. The authorization token is valid for 12 hours. This API requires the ecr-public:GetAuthorizationToken and sts:GetServiceBearerToken permissions.
     @Sendable
     @inlinable
@@ -478,6 +870,99 @@ public struct ECRPublic: AWSService {
         let input = GetAuthorizationTokenRequest(
         )
         return try await self.getAuthorizationToken(input, logger: logger)
+    }
+
+    /// Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own account. Use ListPublisherReports to get the report IDs.
+    @Sendable
+    @inlinable
+    public func getDownloadUrlForPublisherReport(_ input: GetDownloadUrlForPublisherReportRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetDownloadUrlForPublisherReportResponse {
+        try await self.client.execute(
+            operation: "GetDownloadUrlForPublisherReport", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a URL that you can use to download a publisher report as a compressed CSV file. You can download only reports for your own account. Use ListPublisherReports to get the report IDs.
+    ///
+    /// Parameters:
+    ///   - reportId: The ID of the publisher report to download.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getDownloadUrlForPublisherReport(
+        reportId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetDownloadUrlForPublisherReportResponse {
+        let input = GetDownloadUrlForPublisherReportRequest(
+            reportId: reportId
+        )
+        return try await self.getDownloadUrlForPublisherReport(input, logger: logger)
+    }
+
+    /// Retrieves the catalog data that's associated with a premium repository.
+    @Sendable
+    @inlinable
+    public func getPremiumRepositoryCatalogData(_ input: GetPremiumRepositoryCatalogDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPremiumRepositoryCatalogDataResponse {
+        try await self.client.execute(
+            operation: "GetPremiumRepositoryCatalogData", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the catalog data that's associated with a premium repository.
+    ///
+    /// Parameters:
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository to retrieve the catalog data for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPremiumRepositoryCatalogData(
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPremiumRepositoryCatalogDataResponse {
+        let input = GetPremiumRepositoryCatalogDataRequest(
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.getPremiumRepositoryCatalogData(input, logger: logger)
+    }
+
+    /// Retrieves the repository policy for the specified premium repository.
+    @Sendable
+    @inlinable
+    public func getPremiumRepositoryPolicy(_ input: GetPremiumRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPremiumRepositoryPolicyResponse {
+        try await self.client.execute(
+            operation: "GetPremiumRepositoryPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the repository policy for the specified premium repository.
+    ///
+    /// Parameters:
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository with the policy to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPremiumRepositoryPolicy(
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPremiumRepositoryPolicyResponse {
+        let input = GetPremiumRepositoryPolicyRequest(
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.getPremiumRepositoryPolicy(input, logger: logger)
     }
 
     /// Retrieves catalog metadata for a public registry.
@@ -588,18 +1073,59 @@ public struct ECRPublic: AWSService {
     /// Parameters:
     ///   - registryId: The Amazon Web Services account ID, or registry alias, that's associated with the registry to which you intend to upload layers. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository that you want to upload layers to.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func initiateLayerUpload(
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> InitiateLayerUploadResponse {
         let input = InitiateLayerUploadRequest(
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.initiateLayerUpload(input, logger: logger)
+    }
+
+    /// Lists the publisher reports for your public registry that were created in the last 365 days. Each report is a compressed CSV file. Reports include images in your premium repositories and in free repositories that are associated with a premium repository.
+    @Sendable
+    @inlinable
+    public func listPublisherReports(_ input: ListPublisherReportsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPublisherReportsResponse {
+        try await self.client.execute(
+            operation: "ListPublisherReports", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the publisher reports for your public registry that were created in the last 365 days. Each report is a compressed CSV file. Reports include images in your premium repositories and in free repositories that are associated with a premium repository.
+    ///
+    /// Parameters:
+    ///   - granularity: The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:    WEEKLY: Each report covers one week, from Monday to Sunday.    MONTHLY: Each report covers one calendar month.
+    ///   - maxResults: The maximum number of results that ListPublisherReports returns in paginated output. When you use this parameter, ListPublisherReports returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another ListPublisherReports request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, ListPublisherReports returns up to 100 results and a nextToken value, if applicable. A page can contain fewer than maxResults reports, so use nextToken to check for more.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated ListPublisherReports request. Pagination continues from the end of the previous results. You must specify the same reportType and granularity values as the request that returned the token; otherwise, the request fails with InvalidParameterException.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - reportType: The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:    SUMMARY: The number of pulls and version checks for each image.    TRENDS: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPublisherReports(
+        granularity: PublisherReportGranularity? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        reportType: PublisherReportType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListPublisherReportsResponse {
+        let input = ListPublisherReportsRequest(
+            granularity: granularity, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            reportType: reportType
+        )
+        return try await self.listPublisherReports(input, logger: logger)
     }
 
     /// List the tags for an Amazon ECR Public resource.
@@ -650,9 +1176,10 @@ public struct ECRPublic: AWSService {
     ///   - imageDigest: The image digest of the image manifest that corresponds to the image.
     ///   - imageManifest: The image manifest that corresponds to the image to be uploaded.
     ///   - imageManifestMediaType: The media type of the image manifest. If you push an image manifest that doesn't contain the mediaType field, you must specify the imageManifestMediaType in the request.
-    ///   - imageTag: The tag to associate with the image. This parameter is required for images that use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI) formats.
+    ///   - imageTag: The tag to associate with the image. This parameter is optional.
     ///   - registryId: The Amazon Web Services account ID, or registry alias, that's associated with the public registry that contains the repository where the image is put. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository where the image is put.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger use during operation
     @inlinable
     public func putImage(
@@ -662,6 +1189,7 @@ public struct ECRPublic: AWSService {
         imageTag: String? = nil,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> PutImageResponse {
         let input = PutImageRequest(
@@ -670,9 +1198,80 @@ public struct ECRPublic: AWSService {
             imageManifestMediaType: imageManifestMediaType, 
             imageTag: imageTag, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return try await self.putImage(input, logger: logger)
+    }
+
+    /// Updates the catalog data for a premium repository. Fields that you include replace the stored values, and fields that you leave out aren't changed. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+    @Sendable
+    @inlinable
+    public func putPremiumRepositoryCatalogData(_ input: PutPremiumRepositoryCatalogDataRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPremiumRepositoryCatalogDataResponse {
+        try await self.client.execute(
+            operation: "PutPremiumRepositoryCatalogData", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the catalog data for a premium repository. Fields that you include replace the stored values, and fields that you leave out aren't changed. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+    ///
+    /// Parameters:
+    ///   - catalogData: An object that contains the catalog data to update for the premium repository. Fields that you leave out aren't changed. To remove the logo, specify an empty logoImageBlob.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository to create or update the catalog data for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putPremiumRepositoryCatalogData(
+        catalogData: RepositoryCatalogDataInput,
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutPremiumRepositoryCatalogDataResponse {
+        let input = PutPremiumRepositoryCatalogDataRequest(
+            catalogData: catalogData, 
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.putPremiumRepositoryCatalogData(input, logger: logger)
+    }
+
+    /// Replaces the list of Amazon Web Services Marketplace products for a premium repository. You must specify the full list of products, from one to five. To add a product, include it with the existing products. You can remove a product only while the repository is in the DRAFT state. After the repository leaves the DRAFT state, you can only add products. A request that leaves out an existing product fails with InvalidParameterException.
+    @Sendable
+    @inlinable
+    public func putPremiumRepositoryProducts(_ input: PutPremiumRepositoryProductsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutPremiumRepositoryProductsResponse {
+        try await self.client.execute(
+            operation: "PutPremiumRepositoryProducts", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Replaces the list of Amazon Web Services Marketplace products for a premium repository. You must specify the full list of products, from one to five. To add a product, include it with the existing products. You can remove a product only while the repository is in the DRAFT state. After the repository leaves the DRAFT state, you can only add products. A request that leaves out an existing product fails with InvalidParameterException.
+    ///
+    /// Parameters:
+    ///   - marketplaceProducts: The full list of Amazon Web Services Marketplace product IDs for the premium repository. This list replaces the existing list. You can specify from one to five product IDs. Your account must own each product, and each product must have an Amazon ECR Public Premium delivery option. You can't specify the same product ID more than once.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository to set the products for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putPremiumRepositoryProducts(
+        marketplaceProducts: [String],
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutPremiumRepositoryProductsResponse {
+        let input = PutPremiumRepositoryProductsRequest(
+            marketplaceProducts: marketplaceProducts, 
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.putPremiumRepositoryProducts(input, logger: logger)
     }
 
     /// Create or update the catalog data for a public registry.
@@ -691,15 +1290,21 @@ public struct ECRPublic: AWSService {
     /// Create or update the catalog data for a public registry.
     ///
     /// Parameters:
+    ///   - description: A description of the public registry. This description is shown in the Amazon ECR Public Gallery.
     ///   - displayName: The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.  The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.
+    ///   - logoImageBlob: The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.
     ///   - logger: Logger use during operation
     @inlinable
     public func putRegistryCatalogData(
+        description: String? = nil,
         displayName: String? = nil,
+        logoImageBlob: AWSBase64Data? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> PutRegistryCatalogDataResponse {
         let input = PutRegistryCatalogDataRequest(
-            displayName: displayName
+            description: description, 
+            displayName: displayName, 
+            logoImageBlob: logoImageBlob
         )
         return try await self.putRegistryCatalogData(input, logger: logger)
     }
@@ -739,7 +1344,89 @@ public struct ECRPublic: AWSService {
         return try await self.putRepositoryCatalogData(input, logger: logger)
     }
 
-    /// Applies a repository policy to the specified public repository to control access permissions. For more information, see Amazon ECR Repository Policies in the Amazon Elastic Container Registry User Guide.
+    /// Sets the status of an image in a premium repository to ACTIVE or DEPRECATED. When you deprecate an image, Amazon ECR deletes it after the deprecation period ends. You can't use this operation while the repository is in the DRAFT state.
+    @Sendable
+    @inlinable
+    public func setImageStatus(_ input: SetImageStatusRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetImageStatusResponse {
+        try await self.client.execute(
+            operation: "SetImageStatus", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the status of an image in a premium repository to ACTIVE or DEPRECATED. When you deprecate an image, Amazon ECR deletes it after the deprecation period ends. You can't use this operation while the repository is in the DRAFT state.
+    ///
+    /// Parameters:
+    ///   - deprecationPeriodDays: The number of days that Amazon ECR waits before it deletes the deprecated image. You can specify a value between 90 and 365. This parameter is required when you set status to DEPRECATED. Don't specify it when you set status to ACTIVE.
+    ///   - imageId: The image ID of the image to set the status for. If you specify a tag, the tag is resolved to the digest of the image that it currently points to, and the status is set on that image.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the image. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the repository that contains the image.
+    ///   - repositoryType: The type of the repository. You can set the image status only in a PREMIUM repository.
+    ///   - status: The status to set on the image. Valid values:    ACTIVE: Cancels a pending deletion. You can do this only before the scheduled deletion time.    DEPRECATED: Schedules the image for deletion after the deprecation period.   After the scheduled deletion time, you can't change the status of the image. If the image is part of a manifest list, Amazon ECR requires that a manifest list is deleted before the images that it references. To deprecate an image that a manifest list references, deprecate the manifest list first, with a scheduled deletion time before the image's. You can't set a manifest list to ACTIVE while it references deprecated images. Requests that break these rules fail with ValidationException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func setImageStatus(
+        deprecationPeriodDays: Int? = nil,
+        imageId: ImageIdentifier,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType,
+        status: ImageStatus,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SetImageStatusResponse {
+        let input = SetImageStatusRequest(
+            deprecationPeriodDays: deprecationPeriodDays, 
+            imageId: imageId, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType, 
+            status: status
+        )
+        return try await self.setImageStatus(input, logger: logger)
+    }
+
+    /// Applies a repository policy to the specified premium repository to control access permissions. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
+    @Sendable
+    @inlinable
+    public func setPremiumRepositoryPolicy(_ input: SetPremiumRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetPremiumRepositoryPolicyResponse {
+        try await self.client.execute(
+            operation: "SetPremiumRepositoryPolicy", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Applies a repository policy to the specified premium repository to control access permissions. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
+    ///
+    /// Parameters:
+    ///   - force: If the policy that you want to set on a premium repository policy would prevent you from setting another policy in the future, you must force the SetPremiumRepositoryPolicy operation. This prevents accidental premium repository lockouts.
+    ///   - policyText: The JSON repository policy text to apply to the premium repository. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the premium repository to receive the policy.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func setPremiumRepositoryPolicy(
+        force: Bool? = nil,
+        policyText: String,
+        registryId: String? = nil,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SetPremiumRepositoryPolicyResponse {
+        let input = SetPremiumRepositoryPolicyRequest(
+            force: force, 
+            policyText: policyText, 
+            registryId: registryId, 
+            repositoryName: repositoryName
+        )
+        return try await self.setPremiumRepositoryPolicy(input, logger: logger)
+    }
+
+    /// Applies a repository policy to the specified public repository to control access permissions. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
     @Sendable
     @inlinable
     public func setRepositoryPolicy(_ input: SetRepositoryPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRepositoryPolicyResponse {
@@ -752,11 +1439,11 @@ public struct ECRPublic: AWSService {
             logger: logger
         )
     }
-    /// Applies a repository policy to the specified public repository to control access permissions. For more information, see Amazon ECR Repository Policies in the Amazon Elastic Container Registry User Guide.
+    /// Applies a repository policy to the specified public repository to control access permissions. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
     ///
     /// Parameters:
     ///   - force: If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the SetRepositoryPolicy operation. This prevents accidental repository lockouts.
-    ///   - policyText: The JSON repository policy text to apply to the repository. For more information, see Amazon ECR Repository Policies in the Amazon Elastic Container Registry User Guide.
+    ///   - policyText: The JSON repository policy text to apply to the repository. For more information, see Amazon ECR repository policies in the Amazon Elastic Container Registry Public User Guide.
     ///   - registryId: The Amazon Web Services account ID that's associated with the registry that contains the repository. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository to receive the policy.
     ///   - logger: Logger use during operation
@@ -775,6 +1462,44 @@ public struct ECRPublic: AWSService {
             repositoryName: repositoryName
         )
         return try await self.setRepositoryPolicy(input, logger: logger)
+    }
+
+    /// Sets the state of a premium repository. Use the state to control whether the repository is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+    @Sendable
+    @inlinable
+    public func setRepositoryState(_ input: SetRepositoryStateRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> SetRepositoryStateResponse {
+        try await self.client.execute(
+            operation: "SetRepositoryState", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the state of a premium repository. Use the state to control whether the repository is shown in the Amazon ECR Public Gallery. A premium repository is listed in the Amazon ECR Public Gallery when it's AVAILABLE and at least one of its Amazon Web Services Marketplace products is public.
+    ///
+    /// Parameters:
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The name of the repository to set the state for.
+    ///   - repositoryType: The type of the repository. Currently, you can set the state only for a PREMIUM repository. FREE isn't supported, and the request fails with InvalidParameterException.
+    ///   - state: The state to set on the repository. Valid values:    AVAILABLE: Entitled buyers can pull from the repository, and it's listed in the Amazon ECR Public Gallery when at least one of its Amazon Web Services Marketplace products is public.    HIDDEN: The repository isn't listed in the Amazon ECR Public Gallery. Buyers with an active entitlement can still pull from it.   A repository can move from DRAFT to AVAILABLE, and between AVAILABLE and HIDDEN. It can't return to DRAFT. Other changes fail with InvalidParameterException. If you specify the current state, the request succeeds and nothing changes.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func setRepositoryState(
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType,
+        state: RepositoryState,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> SetRepositoryStateResponse {
+        let input = SetRepositoryStateRequest(
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType, 
+            state: state
+        )
+        return try await self.setRepositoryState(input, logger: logger)
     }
 
     /// Associates the specified tags to a resource with the specified resourceArn. If existing tags on a resource aren't specified in the request parameters, they aren't changed. When a resource is deleted, the tags associated with that resource are also deleted.
@@ -862,6 +1587,7 @@ public struct ECRPublic: AWSService {
     ///   - partLastByte: The position of the last byte of the layer part within the overall image layer.
     ///   - registryId: The Amazon Web Services account ID, or registry alias, that's associated with the registry that you're uploading layer parts to. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository that you're uploading layer parts to.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - uploadId: The upload ID from a previous InitiateLayerUpload operation to associate with the layer part upload.
     ///   - logger: Logger use during operation
     @inlinable
@@ -871,6 +1597,7 @@ public struct ECRPublic: AWSService {
         partLastByte: Int64,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         uploadId: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UploadLayerPartResponse {
@@ -880,6 +1607,7 @@ public struct ECRPublic: AWSService {
             partLastByte: partLastByte, 
             registryId: registryId, 
             repositoryName: repositoryName, 
+            repositoryType: repositoryType, 
             uploadId: uploadId
         )
         return try await self.uploadLayerPart(input, logger: logger)
@@ -889,7 +1617,7 @@ public struct ECRPublic: AWSService {
 extension ECRPublic {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ECRPublic, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -899,6 +1627,169 @@ extension ECRPublic {
 
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
 extension ECRPublic {
+    /// Return PaginatorSequence for operation ``describeEntitledImageTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledImageTagsPaginator(
+        _ input: DescribeEntitledImageTagsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledImageTagsRequest, DescribeEntitledImageTagsResponse> {
+        return .init(
+            input: input,
+            command: self.describeEntitledImageTags,
+            inputKey: \DescribeEntitledImageTagsRequest.nextToken,
+            outputKey: \DescribeEntitledImageTagsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeEntitledImageTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results that DescribeEntitledImageTags returns in paginated output. When you use this parameter, DescribeEntitledImageTags returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImageTags request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImageTags returns up to 100 results and a nextToken value, if applicable.
+    ///   - registryAlias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+    ///   - repositoryName: The name of the premium repository that contains the image tags to describe.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledImageTagsPaginator(
+        maxResults: Int? = nil,
+        registryAlias: String,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledImageTagsRequest, DescribeEntitledImageTagsResponse> {
+        let input = DescribeEntitledImageTagsRequest(
+            maxResults: maxResults, 
+            registryAlias: registryAlias, 
+            repositoryName: repositoryName
+        )
+        return self.describeEntitledImageTagsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeEntitledImages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledImagesPaginator(
+        _ input: DescribeEntitledImagesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledImagesRequest, DescribeEntitledImagesResponse> {
+        return .init(
+            input: input,
+            command: self.describeEntitledImages,
+            inputKey: \DescribeEntitledImagesRequest.nextToken,
+            outputKey: \DescribeEntitledImagesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeEntitledImages(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - imageIds: The list of image IDs for the requested premium repository. If you specify images with imageIds, you can't use maxResults or nextToken.
+    ///   - maxResults: The maximum number of results that DescribeEntitledImages returns in paginated output. When you use this parameter, DescribeEntitledImages returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeEntitledImages request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledImages returns up to 100 results and a nextToken value, if applicable.
+    ///   - registryAlias: The registry alias of the publisher that owns the premium repository. The alias is the first part of the premium repository URI.
+    ///   - repositoryName: The name of the premium repository that contains the images to describe.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledImagesPaginator(
+        imageIds: [ImageIdentifier]? = nil,
+        maxResults: Int? = nil,
+        registryAlias: String,
+        repositoryName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledImagesRequest, DescribeEntitledImagesResponse> {
+        let input = DescribeEntitledImagesRequest(
+            imageIds: imageIds, 
+            maxResults: maxResults, 
+            registryAlias: registryAlias, 
+            repositoryName: repositoryName
+        )
+        return self.describeEntitledImagesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeEntitledRepositories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledRepositoriesPaginator(
+        _ input: DescribeEntitledRepositoriesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledRepositoriesRequest, DescribeEntitledRepositoriesResponse> {
+        return .init(
+            input: input,
+            command: self.describeEntitledRepositories,
+            inputKey: \DescribeEntitledRepositoriesRequest.nextToken,
+            outputKey: \DescribeEntitledRepositoriesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeEntitledRepositories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results that DescribeEntitledRepositories returns in paginated output. You can specify a value between 1 and 1000. If you don't use this parameter, DescribeEntitledRepositories returns up to 100 results. A page can contain fewer than maxResults results, or none, and still return a nextToken. Keep sending requests until nextToken is null.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeEntitledRepositoriesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeEntitledRepositoriesRequest, DescribeEntitledRepositoriesResponse> {
+        let input = DescribeEntitledRepositoriesRequest(
+            maxResults: maxResults
+        )
+        return self.describeEntitledRepositoriesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeImageScanFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeImageScanFindingsPaginator(
+        _ input: DescribeImageScanFindingsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeImageScanFindingsRequest, DescribeImageScanFindingsResponse> {
+        return .init(
+            input: input,
+            command: self.describeImageScanFindings,
+            inputKey: \DescribeImageScanFindingsRequest.nextToken,
+            outputKey: \DescribeImageScanFindingsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeImageScanFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - imageId: The image ID of the image to describe scan findings for.
+    ///   - maxResults: The maximum number of results that DescribeImageScanFindings returns in paginated output. When you use this parameter, DescribeImageScanFindings returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeImageScanFindings request with the returned nextToken value. You can specify a value between 1 and 100. If you don't use this parameter, DescribeImageScanFindings returns up to 100 results and a nextToken value, if applicable.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The repository that contains the image to describe scan findings for.
+    ///   - repositoryType: The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify PREMIUM. If you don't specify a type, Amazon ECR uses FREE, and the request fails with ValidationException.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeImageScanFindingsPaginator(
+        imageId: ImageIdentifier,
+        maxResults: Int? = nil,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeImageScanFindingsRequest, DescribeImageScanFindingsResponse> {
+        let input = DescribeImageScanFindingsRequest(
+            imageId: imageId, 
+            maxResults: maxResults, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
+        )
+        return self.describeImageScanFindingsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``describeImageTags(_:logger:)``.
     ///
     /// - Parameters:
@@ -923,18 +1814,21 @@ extension ECRPublic {
     ///   - maxResults: The maximum number of repository results that's returned by DescribeImageTags in paginated output. When this parameter is used, DescribeImageTags only returns maxResults results in a single page along with a nextToken response element. You can see the remaining results of the initial request by sending another DescribeImageTags request with the returned nextToken value. This value can be between 1 and 1000. If this parameter isn't used, then DescribeImageTags returns up to 100 results and a nextToken value, if applicable. If you specify images with imageIds, you can't use this option.
     ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The name of the repository that contains the image tag details to describe.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeImageTagsPaginator(
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<DescribeImageTagsRequest, DescribeImageTagsResponse> {
         let input = DescribeImageTagsRequest(
             maxResults: maxResults, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return self.describeImageTagsPaginator(input, logger: logger)
     }
@@ -964,6 +1858,7 @@ extension ECRPublic {
     ///   - maxResults: The maximum number of repository results that's returned by DescribeImages in paginated output. When this parameter is used, DescribeImages only returns maxResults results in a single page along with a nextToken response element. You can see the remaining results of the initial request by sending another DescribeImages request with the returned nextToken value. This value can be between 1 and 1000. If this parameter isn't used, then DescribeImages returns up to 100 results and a nextToken value, if applicable. If you specify images with imageIds, you can't use this option.
     ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where images are described. If you do not specify a registry, the default public registry is assumed.
     ///   - repositoryName: The repository that contains the images to describe.
+    ///   - repositoryType: The type of the repository. If you don't specify a type, Amazon ECR uses FREE. Valid values:    FREE: A free repository.    PREMIUM: A premium repository that holds paid content.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeImagesPaginator(
@@ -971,15 +1866,57 @@ extension ECRPublic {
         maxResults: Int? = nil,
         registryId: String? = nil,
         repositoryName: String,
+        repositoryType: RepositoryType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<DescribeImagesRequest, DescribeImagesResponse> {
         let input = DescribeImagesRequest(
             imageIds: imageIds, 
             maxResults: maxResults, 
             registryId: registryId, 
-            repositoryName: repositoryName
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
         )
         return self.describeImagesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describePremiumRepositories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describePremiumRepositoriesPaginator(
+        _ input: DescribePremiumRepositoriesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribePremiumRepositoriesRequest, DescribePremiumRepositoriesResponse> {
+        return .init(
+            input: input,
+            command: self.describePremiumRepositories,
+            inputKey: \DescribePremiumRepositoriesRequest.nextToken,
+            outputKey: \DescribePremiumRepositoriesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describePremiumRepositories(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results that DescribePremiumRepositories returns in paginated output. When you use this parameter, DescribePremiumRepositories returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribePremiumRepositories request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, DescribePremiumRepositories returns up to 100 results and a nextToken value, if applicable.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the premium repositories to describe. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryNames: The names of the premium repositories to describe. If this parameter isn't specified, all premium repositories in the registry are described. If you specify repository names, you can't use maxResults or nextToken.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describePremiumRepositoriesPaginator(
+        maxResults: Int? = nil,
+        registryId: String? = nil,
+        repositoryNames: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribePremiumRepositoriesRequest, DescribePremiumRepositoriesResponse> {
+        let input = DescribePremiumRepositoriesRequest(
+            maxResults: maxResults, 
+            registryId: registryId, 
+            repositoryNames: repositoryNames
+        )
+        return self.describePremiumRepositoriesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``describeRegistries(_:logger:)``.
@@ -1055,6 +1992,95 @@ extension ECRPublic {
         )
         return self.describeRepositoriesPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listPublisherReports(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublisherReportsPaginator(
+        _ input: ListPublisherReportsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListPublisherReportsRequest, ListPublisherReportsResponse> {
+        return .init(
+            input: input,
+            command: self.listPublisherReports,
+            inputKey: \ListPublisherReportsRequest.nextToken,
+            outputKey: \ListPublisherReportsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPublisherReports(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - granularity: The time period that each report covers. If you don't specify a granularity, reports of all granularities are listed. Valid values:    WEEKLY: Each report covers one week, from Monday to Sunday.    MONTHLY: Each report covers one calendar month.
+    ///   - maxResults: The maximum number of results that ListPublisherReports returns in paginated output. When you use this parameter, ListPublisherReports returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another ListPublisherReports request with the returned nextToken value. You can specify a value between 1 and 1000. If you don't use this parameter, ListPublisherReports returns up to 100 results and a nextToken value, if applicable. A page can contain fewer than maxResults reports, so use nextToken to check for more.
+    ///   - reportType: The type of report to list. If you don't specify a type, reports of all types are listed. Valid values:    SUMMARY: The number of pulls and version checks for each image.    TRENDS: The same counts for each image, broken down by the country, cloud provider, client, domain and company of the puller.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPublisherReportsPaginator(
+        granularity: PublisherReportGranularity? = nil,
+        maxResults: Int? = nil,
+        reportType: PublisherReportType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListPublisherReportsRequest, ListPublisherReportsResponse> {
+        let input = ListPublisherReportsRequest(
+            granularity: granularity, 
+            maxResults: maxResults, 
+            reportType: reportType
+        )
+        return self.listPublisherReportsPaginator(input, logger: logger)
+    }
+}
+
+extension ECRPublic.DescribeEntitledImageTagsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeEntitledImageTagsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            registryAlias: self.registryAlias,
+            repositoryName: self.repositoryName
+        )
+    }
+}
+
+extension ECRPublic.DescribeEntitledImagesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeEntitledImagesRequest {
+        return .init(
+            imageIds: self.imageIds,
+            maxResults: self.maxResults,
+            nextToken: token,
+            registryAlias: self.registryAlias,
+            repositoryName: self.repositoryName
+        )
+    }
+}
+
+extension ECRPublic.DescribeEntitledRepositoriesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeEntitledRepositoriesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension ECRPublic.DescribeImageScanFindingsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.DescribeImageScanFindingsRequest {
+        return .init(
+            imageId: self.imageId,
+            maxResults: self.maxResults,
+            nextToken: token,
+            registryId: self.registryId,
+            repositoryName: self.repositoryName,
+            repositoryType: self.repositoryType
+        )
+    }
 }
 
 extension ECRPublic.DescribeImageTagsRequest: AWSPaginateToken {
@@ -1064,7 +2090,8 @@ extension ECRPublic.DescribeImageTagsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             registryId: self.registryId,
-            repositoryName: self.repositoryName
+            repositoryName: self.repositoryName,
+            repositoryType: self.repositoryType
         )
     }
 }
@@ -1077,7 +2104,20 @@ extension ECRPublic.DescribeImagesRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             registryId: self.registryId,
-            repositoryName: self.repositoryName
+            repositoryName: self.repositoryName,
+            repositoryType: self.repositoryType
+        )
+    }
+}
+
+extension ECRPublic.DescribePremiumRepositoriesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.DescribePremiumRepositoriesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            registryId: self.registryId,
+            repositoryNames: self.repositoryNames
         )
     }
 }
@@ -1101,5 +2141,79 @@ extension ECRPublic.DescribeRepositoriesRequest: AWSPaginateToken {
             registryId: self.registryId,
             repositoryNames: self.repositoryNames
         )
+    }
+}
+
+extension ECRPublic.ListPublisherReportsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> ECRPublic.ListPublisherReportsRequest {
+        return .init(
+            granularity: self.granularity,
+            maxResults: self.maxResults,
+            nextToken: token,
+            reportType: self.reportType
+        )
+    }
+}
+
+// MARK: Waiters
+
+@available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+extension ECRPublic {
+    /// Waiter for operation ``describeImageScanFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilImageScanComplete(
+        _ input: DescribeImageScanFindingsRequest,
+        maxWaitTime: TimeAmount? = nil,
+        logger: Logger = AWSClient.loggingDisabled
+    ) async throws {
+        let waiter = AWSClient.Waiter<DescribeImageScanFindingsRequest, _>(
+            acceptors: [
+                .init(state: .success, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "COMPLETE")),
+                .init(state: .success, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "ACTIVE")),
+                .init(state: .retry, matcher: AWSErrorCodeMatcher("ScanNotFoundException")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "FAILED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "UNSUPPORTED_IMAGE")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "SCAN_ELIGIBILITY_EXPIRED")),
+                .init(state: .failure, matcher: try! JMESPathMatcher("imageScanStatus.status", expected: "FINDINGS_UNAVAILABLE")),
+            ],
+            minDelayTime: .seconds(10),
+            command: self.describeImageScanFindings
+        )
+        return try await self.client.waitUntil(input, waiter: waiter, maxWaitTime: maxWaitTime, logger: logger)
+    }
+    /// Waiter for operation ``describeImageScanFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - imageId: The image ID of the image to describe scan findings for.
+    ///   - maxResults: The maximum number of results that DescribeImageScanFindings returns in paginated output. When you use this parameter, DescribeImageScanFindings returns only maxResults results in a single page along with a nextToken response element. To see the remaining results, send another DescribeImageScanFindings request with the returned nextToken value. You can specify a value between 1 and 100. If you don't use this parameter, DescribeImageScanFindings returns up to 100 results and a nextToken value, if applicable.
+    ///   - nextToken: The nextToken value that's returned from a previous paginated DescribeImageScanFindings request where you used maxResults and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. If there are no more results to return, this value is null.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+    ///   - registryId: The Amazon Web Services account ID that's associated with the public registry that contains the repository where the image is. If you do not specify a registry, the default public registry is assumed. You can specify only your own account ID. Cross-account access through a repository policy isn't supported for this operation.
+    ///   - repositoryName: The repository that contains the image to describe scan findings for.
+    ///   - repositoryType: The type of the repository. Currently, image scanning is supported only for premium repositories, so you must specify PREMIUM. If you don't specify a type, Amazon ECR uses FREE, and the request fails with ValidationException.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func waitUntilImageScanComplete(
+        imageId: ImageIdentifier,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        registryId: String? = nil,
+        repositoryName: String,
+        repositoryType: RepositoryType? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = DescribeImageScanFindingsRequest(
+            imageId: imageId, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            registryId: registryId, 
+            repositoryName: repositoryName, 
+            repositoryType: repositoryType
+        )
+        try await self.waitUntilImageScanComplete(input, logger: logger)
     }
 }

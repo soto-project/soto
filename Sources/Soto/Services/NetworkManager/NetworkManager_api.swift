@@ -172,6 +172,38 @@ public struct NetworkManager: AWSService {
         return try await self.associateConnectPeer(input, logger: logger)
     }
 
+    /// Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the AVAILABLE state. The association is in the ASSOCIATING state when it's created, and changes to ASSOCIATED when it's complete.
+    @Sendable
+    @inlinable
+    public func associateContextStore(_ input: AssociateContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateContextStoreResponse {
+        try await self.client.execute(
+            operation: "AssociateContextStore", 
+            path: "/context-stores/{ContextStoreId}/associations", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates a transit gateway with a context store. The transit gateway must be registered with the global network of the context store, and can't be associated with more than one context store. The context store must be in the AVAILABLE state. The association is in the ASSOCIATING state when it's created, and changes to ASSOCIATED when it's complete.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - transitGatewayArn: The Amazon Resource Name (ARN) of the transit gateway to associate with the context store.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateContextStore(
+        contextStoreId: String,
+        transitGatewayArn: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateContextStoreResponse {
+        let input = AssociateContextStoreRequest(
+            contextStoreId: contextStoreId, 
+            transitGatewayArn: transitGatewayArn
+        )
+        return try await self.associateContextStore(input, logger: logger)
+    }
+
     /// Associates a customer gateway with a device and optionally, with a link. If you specify a link, it must be associated with the specified device.  You can only associate customer gateways that are connected to a VPN attachment on a transit gateway or core network registered in your global network. When you register a transit gateway or core network, customer gateways that are connected to the transit gateway are automatically included in the global network. To list customer gateways that are connected to a transit gateway, use the DescribeVpnConnections EC2 API and filter by transit-gateway-id. You cannot associate a customer gateway with more than one device and link.
     @Sendable
     @inlinable
@@ -245,6 +277,38 @@ public struct NetworkManager: AWSService {
         return try await self.associateLink(input, logger: logger)
     }
 
+    /// Associates an AWS account with a network scope as a principal. The network scope must be in the AVAILABLE state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until ListNetworkScopePrincipals no longer returns it. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned.
+    @Sendable
+    @inlinable
+    public func associateNetworkScopePrincipal(_ input: AssociateNetworkScopePrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateNetworkScopePrincipalResponse {
+        try await self.client.execute(
+            operation: "AssociateNetworkScopePrincipal", 
+            path: "/network-scopes/{NetworkScopeId}/principals", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates an AWS account with a network scope as a principal. The network scope must be in the AVAILABLE state, and the account can't already be a principal of the network scope in any state. To associate a principal again, disassociate it and wait until ListNetworkScopePrincipals no longer returns it. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned.
+    ///
+    /// Parameters:
+    ///   - networkScopeId: The ID of the network scope to associate the principal with.
+    ///   - principal: The 12-digit ID of the AWS account to associate with the network scope.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func associateNetworkScopePrincipal(
+        networkScopeId: String,
+        principal: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> AssociateNetworkScopePrincipalResponse {
+        let input = AssociateNetworkScopePrincipalRequest(
+            networkScopeId: networkScopeId, 
+            principal: principal
+        )
+        return try await self.associateNetworkScopePrincipal(input, logger: logger)
+    }
+
     /// Associates a transit gateway Connect peer with a device, and optionally, with a link. If you specify a link, it must be associated with the specified device.  You can only associate transit gateway Connect peers that have been created on a transit gateway that's registered in your global network. You cannot associate a transit gateway Connect peer with more than one device and link.
     @Sendable
     @inlinable
@@ -302,6 +366,8 @@ public struct NetworkManager: AWSService {
     ///   - clientToken: The client token associated with the request.
     ///   - coreNetworkId: The ID of a core network where you want to create the attachment.
     ///   - edgeLocation: The Region where the edge is located.
+    ///   - natGatewayRules: The NAT rules for the Connect attachment, up to 50 rules.
+    ///   - natGatewaySupport: Specifies whether to enable NAT gateway support on the Connect attachment. NAT is supported only on Connect attachments that use the GRE tunnel protocol. Tunnel-less Connect attachments aren't supported. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
     ///   - options: Options for creating an attachment.
     ///   - routingPolicyLabel: The routing policy label to apply to the Connect attachment for traffic routing decisions.
     ///   - tags: The list of key-value tags associated with the request.
@@ -312,6 +378,8 @@ public struct NetworkManager: AWSService {
         clientToken: String? = CreateConnectAttachmentRequest.idempotencyToken(),
         coreNetworkId: String,
         edgeLocation: String,
+        natGatewayRules: [NatRuleRequest]? = nil,
+        natGatewaySupport: NatGatewaySupportValue? = nil,
         options: ConnectAttachmentOptions,
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
@@ -322,6 +390,8 @@ public struct NetworkManager: AWSService {
             clientToken: clientToken, 
             coreNetworkId: coreNetworkId, 
             edgeLocation: edgeLocation, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
             options: options, 
             routingPolicyLabel: routingPolicyLabel, 
             tags: tags, 
@@ -425,6 +495,44 @@ public struct NetworkManager: AWSService {
             tags: tags
         )
         return try await self.createConnection(input, logger: logger)
+    }
+
+    /// Creates a context store in a global network. A context store maintains context entries, such as security groups, subnets, and attachments, for the resources connected to the transit gateways that you associate with it. The context store is in the PENDING state when it's created, and changes to AVAILABLE when it's ready to use.
+    @Sendable
+    @inlinable
+    public func createContextStore(_ input: CreateContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateContextStoreResponse {
+        try await self.client.execute(
+            operation: "CreateContextStore", 
+            path: "/global-networks/{GlobalNetworkId}/context-stores", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a context store in a global network. A context store maintains context entries, such as security groups, subnets, and attachments, for the resources connected to the transit gateways that you associate with it. The context store is in the PENDING state when it's created, and changes to AVAILABLE when it's ready to use.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+    ///   - description: A description of the context store. Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.
+    ///   - globalNetworkId: The ID of the global network to create the context store in.
+    ///   - tags: The tags to apply to the context store during creation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createContextStore(
+        clientToken: String? = CreateContextStoreRequest.idempotencyToken(),
+        description: String? = nil,
+        globalNetworkId: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateContextStoreResponse {
+        let input = CreateContextStoreRequest(
+            clientToken: clientToken, 
+            description: description, 
+            globalNetworkId: globalNetworkId, 
+            tags: tags
+        )
+        return try await self.createContextStore(input, logger: logger)
     }
 
     /// Creates a core network as part of your global network, and optionally, with a core network policy.
@@ -582,6 +690,9 @@ public struct NetworkManager: AWSService {
     ///   - coreNetworkId: The ID of the Cloud WAN core network that the Direct Connect gateway attachment should be attached to.
     ///   - directConnectGatewayArn: The ARN of the Direct Connect gateway attachment.
     ///   - edgeLocations: One or more core network edge locations that the Direct Connect gateway attachment is associated with.
+    ///   - natGatewayRules: The NAT rules for the Direct Connect gateway attachment, up to 50 rules.
+    ///   - natGatewaySupport: Specifies whether to enable NAT gateway support on the Direct Connect gateway attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+    ///   - natSystemRouteSupport: Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. The default is true.
     ///   - routingPolicyLabel: The routing policy label to apply to the Direct Connect Gateway attachment for traffic routing decisions.
     ///   - tags: The key value tags to apply to the Direct Connect gateway attachment during creation.
     ///   - logger: Logger use during operation
@@ -591,6 +702,9 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         directConnectGatewayArn: String,
         edgeLocations: [String],
+        natGatewayRules: [NatRuleRequest]? = nil,
+        natGatewaySupport: NatGatewaySupportValue? = nil,
+        natSystemRouteSupport: Bool? = nil,
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -600,6 +714,9 @@ public struct NetworkManager: AWSService {
             coreNetworkId: coreNetworkId, 
             directConnectGatewayArn: directConnectGatewayArn, 
             edgeLocations: edgeLocations, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
+            natSystemRouteSupport: natSystemRouteSupport, 
             routingPolicyLabel: routingPolicyLabel, 
             tags: tags
         )
@@ -685,6 +802,47 @@ public struct NetworkManager: AWSService {
         return try await self.createLink(input, logger: logger)
     }
 
+    /// Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes. The network scope starts in the PENDING state and moves to AVAILABLE when it's ready, or to FAILED if a prerequisite is missing. To associate accounts with it, call AssociateNetworkScopePrincipal.
+    @Sendable
+    @inlinable
+    public func createNetworkScope(_ input: CreateNetworkScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateNetworkScopeResponse {
+        try await self.client.execute(
+            operation: "CreateNetworkScope", 
+            path: "/network-scopes", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a network scope for AWS Ops Agent for networking. A network scope defines the AWS accounts and Regions that AWS Ops Agent for networking analyzes. The network scope starts in the PENDING state and moves to AVAILABLE when it's ready, or to FAILED if a prerequisite is missing. To associate accounts with it, call AssociateNetworkScopePrincipal.
+    ///
+    /// Parameters:
+    ///   - accessMode: How the network scope admits principals. Each principal must be the ID of an AWS account that has the AWS Network Manager service-linked role. With ACCOUNTS, the account can be any AWS account. With ORGANIZATIONS, the account that owns the network scope must be the management account or a delegated administrator for AWS Network Manager in its organization, and each principal must be an active member account of that organization. A delegated administrator can't add the management account. You choose the access mode when you create the network scope, and you can't change it.
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry within 8 hours with the same client token and the same parameters, the operation returns the network scope that the first request created. If that network scope no longer exists, the operation returns ConflictException, and you need a new client token. If you reuse a client token with different parameters, the operation returns ValidationException. If you don't specify a client token, the AWS SDK generates one.
+    ///   - name: The name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -
+    ///   - networkScopeRegions: The AWS Regions that the network scope covers. Each Region must be one where AWS Ops Agent for networking is available and can appear only once.
+    ///   - tags: The tags to apply to the resource during creation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createNetworkScope(
+        accessMode: NetworkScopeAccessMode,
+        clientToken: String? = CreateNetworkScopeRequest.idempotencyToken(),
+        name: String,
+        networkScopeRegions: [String],
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateNetworkScopeResponse {
+        let input = CreateNetworkScopeRequest(
+            accessMode: accessMode, 
+            clientToken: clientToken, 
+            name: name, 
+            networkScopeRegions: networkScopeRegions, 
+            tags: tags
+        )
+        return try await self.createNetworkScope(input, logger: logger)
+    }
+
     /// Creates a new site in a global network.
     @Sendable
     @inlinable
@@ -741,6 +899,9 @@ public struct NetworkManager: AWSService {
     /// Parameters:
     ///   - clientToken: The client token associated with the request.
     ///   - coreNetworkId: The ID of a core network where you're creating a site-to-site VPN attachment.
+    ///   - natGatewayRules: The NAT rules for the Site-to-Site VPN attachment, up to 50 rules.
+    ///   - natGatewaySupport: Specifies whether to enable NAT gateway support on the Site-to-Site VPN attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
+    ///   - natSystemRouteSupport: Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. The default is true for VPN connections that use BGP and false for VPN connections that use static routing. If the VPN connection uses static routing, you must specify false or omit this parameter.
     ///   - routingPolicyLabel: The routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions.
     ///   - tags: The tags associated with the request.
     ///   - vpnConnectionArn: The ARN identifying the VPN attachment.
@@ -749,6 +910,9 @@ public struct NetworkManager: AWSService {
     public func createSiteToSiteVpnAttachment(
         clientToken: String? = CreateSiteToSiteVpnAttachmentRequest.idempotencyToken(),
         coreNetworkId: String,
+        natGatewayRules: [NatRuleRequest]? = nil,
+        natGatewaySupport: NatGatewaySupportValue? = nil,
+        natSystemRouteSupport: Bool? = nil,
         routingPolicyLabel: String? = nil,
         tags: [Tag]? = nil,
         vpnConnectionArn: String,
@@ -757,11 +921,140 @@ public struct NetworkManager: AWSService {
         let input = CreateSiteToSiteVpnAttachmentRequest(
             clientToken: clientToken, 
             coreNetworkId: coreNetworkId, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
+            natSystemRouteSupport: natSystemRouteSupport, 
             routingPolicyLabel: routingPolicyLabel, 
             tags: tags, 
             vpnConnectionArn: vpnConnectionArn
         )
         return try await self.createSiteToSiteVpnAttachment(input, logger: logger)
+    }
+
+    /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress. You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use ListSSERegions.
+    @Sendable
+    @inlinable
+    public func createSseConnect(_ input: CreateSseConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSseConnectResponse {
+        try await self.client.execute(
+            operation: "CreateSseConnect", 
+            path: "/sse-connects", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress. You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use ListSSERegions.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+    ///   - description: A description of the SSE connect.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+    ///   - sseLicenseModel: How you subscribe to the SSE provider. Valid values:    BRING_YOUR_OWN_LICENSE – You have an agreement directly with the SSE provider. This is the default.    AWS_MARKETPLACE – You subscribed to the SSE provider through Amazon Web Services Marketplace.
+    ///   - sseRegions: The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.
+    ///   - sseVendor: The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.
+    ///   - tags: The tags to apply to the SSE connect.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSseConnect(
+        clientToken: String? = CreateSseConnectRequest.idempotencyToken(),
+        description: String? = nil,
+        dryRun: Bool? = nil,
+        sseLicenseModel: SseLicenseModel? = nil,
+        sseRegions: [String],
+        sseVendor: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSseConnectResponse {
+        let input = CreateSseConnectRequest(
+            clientToken: clientToken, 
+            description: description, 
+            dryRun: dryRun, 
+            sseLicenseModel: sseLicenseModel, 
+            sseRegions: sseRegions, 
+            sseVendor: sseVendor, 
+            tags: tags
+        )
+        return try await self.createSseConnect(input, logger: logger)
+    }
+
+    /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the AVAILABLE state. The attachment propagates default routes (0.0.0.0/0 and ::/0) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a send-to segment action in your core network policy.
+    @Sendable
+    @inlinable
+    public func createSseConnectAttachment(_ input: CreateSseConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSseConnectAttachmentResponse {
+        try await self.client.execute(
+            operation: "CreateSseConnectAttachment", 
+            path: "/sse-connect-attachments", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the AVAILABLE state. The attachment propagates default routes (0.0.0.0/0 and ::/0) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a send-to segment action in your core network policy.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+    ///   - coreNetworkId: The ID of the core network to attach to the SSE connect.
+    ///   - sseConnectArn: The ARN of the SSE connect.
+    ///   - tags: The tags to apply to the attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSseConnectAttachment(
+        clientToken: String? = CreateSseConnectAttachmentRequest.idempotencyToken(),
+        coreNetworkId: String,
+        sseConnectArn: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSseConnectAttachmentResponse {
+        let input = CreateSseConnectAttachmentRequest(
+            clientToken: clientToken, 
+            coreNetworkId: coreNetworkId, 
+            sseConnectArn: sseConnectArn, 
+            tags: tags
+        )
+        return try await self.createSseConnectAttachment(input, logger: logger)
+    }
+
+    /// Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the AVAILABLE state. If another account owns the transit gateway, the attachment is in the PENDING_ATTACHMENT_ACCEPTANCE state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.
+    @Sendable
+    @inlinable
+    public func createSseConnectTransitGatewayAttachment(_ input: CreateSseConnectTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateSseConnectTransitGatewayAttachmentResponse {
+        try await self.client.execute(
+            operation: "CreateSseConnectTransitGatewayAttachment", 
+            path: "/sse-connect-tgw-attachments", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the AVAILABLE state. If another account owns the transit gateway, the attachment is in the PENDING_ATTACHMENT_ACCEPTANCE state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+    ///   - sseConnectId: The ID of the SSE connect.
+    ///   - tags: The tags to apply to the attachment.
+    ///   - transitGatewayArn: The ARN of the transit gateway to attach.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createSseConnectTransitGatewayAttachment(
+        clientToken: String? = CreateSseConnectTransitGatewayAttachmentRequest.idempotencyToken(),
+        dryRun: Bool? = nil,
+        sseConnectId: String,
+        tags: [Tag]? = nil,
+        transitGatewayArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateSseConnectTransitGatewayAttachmentResponse {
+        let input = CreateSseConnectTransitGatewayAttachmentRequest(
+            clientToken: clientToken, 
+            dryRun: dryRun, 
+            sseConnectId: sseConnectId, 
+            tags: tags, 
+            transitGatewayArn: transitGatewayArn
+        )
+        return try await self.createSseConnectTransitGatewayAttachment(input, logger: logger)
     }
 
     /// Creates a transit gateway peering connection.
@@ -861,6 +1154,8 @@ public struct NetworkManager: AWSService {
     /// Parameters:
     ///   - clientToken: The client token associated with the request.
     ///   - coreNetworkId: The ID of a core network for the VPC attachment.
+    ///   - natGatewayRules: The NAT rules for the VPC attachment, up to 50 rules.
+    ///   - natGatewaySupport: Specifies whether to enable NAT gateway support on the VPC attachment. To enable NAT gateway support, you must also specify at least one NAT rule. If you don't specify a value, NAT gateway support is disabled. Only the core network owner can configure NAT on an attachment.
     ///   - options: Options for the VPC attachment.
     ///   - routingPolicyLabel: The routing policy label to apply to the VPC attachment for traffic routing decisions.
     ///   - subnetArns: The subnet ARN of the VPC attachment.
@@ -871,6 +1166,8 @@ public struct NetworkManager: AWSService {
     public func createVpcAttachment(
         clientToken: String? = CreateVpcAttachmentRequest.idempotencyToken(),
         coreNetworkId: String,
+        natGatewayRules: [NatRuleRequest]? = nil,
+        natGatewaySupport: NatGatewaySupportValue? = nil,
         options: VpcOptions? = nil,
         routingPolicyLabel: String? = nil,
         subnetArns: [String],
@@ -881,6 +1178,8 @@ public struct NetworkManager: AWSService {
         let input = CreateVpcAttachmentRequest(
             clientToken: clientToken, 
             coreNetworkId: coreNetworkId, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
             options: options, 
             routingPolicyLabel: routingPolicyLabel, 
             subnetArns: subnetArns, 
@@ -978,6 +1277,35 @@ public struct NetworkManager: AWSService {
             globalNetworkId: globalNetworkId
         )
         return try await self.deleteConnection(input, logger: logger)
+    }
+
+    /// Deletes a context store. The context store must be in the AVAILABLE state. You must disassociate all transit gateways from the context store before you can delete it.
+    @Sendable
+    @inlinable
+    public func deleteContextStore(_ input: DeleteContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteContextStoreResponse {
+        try await self.client.execute(
+            operation: "DeleteContextStore", 
+            path: "/context-stores/{ContextStoreId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a context store. The context store must be in the AVAILABLE state. You must disassociate all transit gateways from the context store before you can delete it.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteContextStore(
+        contextStoreId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteContextStoreResponse {
+        let input = DeleteContextStoreRequest(
+            contextStoreId: contextStoreId
+        )
+        return try await self.deleteContextStore(input, logger: logger)
     }
 
     /// Deletes a core network along with all core network policies. This can only be done if there are no attachments on a core network.
@@ -1166,6 +1494,35 @@ public struct NetworkManager: AWSService {
         return try await self.deleteLink(input, logger: logger)
     }
 
+    /// Deletes a network scope. You can delete a network scope that is in the AVAILABLE, UPDATING, or FAILED state. The response returns the network scope in the DELETING state. GetNetworkScope and ListNetworkScopes return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already DELETING, or it became DELETED less than 2 hours ago, the operation returns it unchanged. After that, the operation returns ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func deleteNetworkScope(_ input: DeleteNetworkScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteNetworkScopeResponse {
+        try await self.client.execute(
+            operation: "DeleteNetworkScope", 
+            path: "/network-scopes/{NetworkScopeId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a network scope. You can delete a network scope that is in the AVAILABLE, UPDATING, or FAILED state. The response returns the network scope in the DELETING state. GetNetworkScope and ListNetworkScopes return the network scope while it's being deleted and for 2 hours after it's deleted. This operation is idempotent: if the network scope is already DELETING, or it became DELETED less than 2 hours ago, the operation returns it unchanged. After that, the operation returns ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - networkScopeId: The ID of the network scope to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteNetworkScope(
+        networkScopeId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteNetworkScopeResponse {
+        let input = DeleteNetworkScopeRequest(
+            networkScopeId: networkScopeId
+        )
+        return try await self.deleteNetworkScope(input, logger: logger)
+    }
+
     /// Deletes an existing peering connection.
     @Sendable
     @inlinable
@@ -1254,6 +1611,70 @@ public struct NetworkManager: AWSService {
             siteId: siteId
         )
         return try await self.deleteSite(input, logger: logger)
+    }
+
+    /// Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.
+    @Sendable
+    @inlinable
+    public func deleteSseConnect(_ input: DeleteSseConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSseConnectResponse {
+        try await self.client.execute(
+            operation: "DeleteSseConnect", 
+            path: "/sse-connects/{SseConnectId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+    ///   - sseConnectId: The ID of the SSE connect to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSseConnect(
+        dryRun: Bool? = nil,
+        sseConnectId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSseConnectResponse {
+        let input = DeleteSseConnectRequest(
+            dryRun: dryRun, 
+            sseConnectId: sseConnectId
+        )
+        return try await self.deleteSseConnect(input, logger: logger)
+    }
+
+    /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.
+    @Sendable
+    @inlinable
+    public func deleteSseConnectTransitGatewayAttachment(_ input: DeleteSseConnectTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteSseConnectTransitGatewayAttachmentResponse {
+        try await self.client.execute(
+            operation: "DeleteSseConnectTransitGatewayAttachment", 
+            path: "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.
+    ///
+    /// Parameters:
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+    ///   - sseConnectTransitGatewayAttachmentId: The ID of the SSE connect transit gateway attachment to delete.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteSseConnectTransitGatewayAttachment(
+        dryRun: Bool? = nil,
+        sseConnectTransitGatewayAttachmentId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteSseConnectTransitGatewayAttachmentResponse {
+        let input = DeleteSseConnectTransitGatewayAttachmentRequest(
+            dryRun: dryRun, 
+            sseConnectTransitGatewayAttachmentId: sseConnectTransitGatewayAttachmentId
+        )
+        return try await self.deleteSseConnectTransitGatewayAttachment(input, logger: logger)
     }
 
     /// Deregisters a transit gateway from your global network. This action does not delete your transit gateway, or modify any of its attachments. This action removes any customer gateway associations.
@@ -1355,6 +1776,38 @@ public struct NetworkManager: AWSService {
         return try await self.disassociateConnectPeer(input, logger: logger)
     }
 
+    /// Disassociates a transit gateway from a context store. The association must be in the ASSOCIATED or FAILED state. The association stays in the DISASSOCIATING state until the disassociation completes.
+    @Sendable
+    @inlinable
+    public func disassociateContextStore(_ input: DisassociateContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateContextStoreResponse {
+        try await self.client.execute(
+            operation: "DisassociateContextStore", 
+            path: "/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates a transit gateway from a context store. The association must be in the ASSOCIATED or FAILED state. The association stays in the DISASSOCIATING state until the disassociation completes.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - transitGatewayArn: The Amazon Resource Name (ARN) of the transit gateway to disassociate from the context store.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateContextStore(
+        contextStoreId: String,
+        transitGatewayArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateContextStoreResponse {
+        let input = DisassociateContextStoreRequest(
+            contextStoreId: contextStoreId, 
+            transitGatewayArn: transitGatewayArn
+        )
+        return try await self.disassociateContextStore(input, logger: logger)
+    }
+
     /// Disassociates a customer gateway from a device and a link.
     @Sendable
     @inlinable
@@ -1420,6 +1873,38 @@ public struct NetworkManager: AWSService {
             linkId: linkId
         )
         return try await self.disassociateLink(input, logger: logger)
+    }
+
+    /// Disassociates a principal from a network scope. The network scope must be in the AVAILABLE state. This operation is idempotent: if the principal is already DISASSOCIATING, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return ResourceNotFoundException. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned.
+    @Sendable
+    @inlinable
+    public func disassociateNetworkScopePrincipal(_ input: DisassociateNetworkScopePrincipalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DisassociateNetworkScopePrincipalResponse {
+        try await self.client.execute(
+            operation: "DisassociateNetworkScopePrincipal", 
+            path: "/network-scopes/{NetworkScopeId}/principals/{Principal}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Disassociates a principal from a network scope. The network scope must be in the AVAILABLE state. This operation is idempotent: if the principal is already DISASSOCIATING, the operation returns it unchanged. When the removal is complete, the principal is deleted, and later requests return ResourceNotFoundException. The principal is returned in a transitional state. To track it, call ListNetworkScopePrincipals. An association becomes ASSOCIATED or FAILED. A disassociated principal is removed and is no longer returned.
+    ///
+    /// Parameters:
+    ///   - networkScopeId: The ID of the network scope to disassociate the principal from.
+    ///   - principal: The principal to disassociate.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func disassociateNetworkScopePrincipal(
+        networkScopeId: String,
+        principal: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DisassociateNetworkScopePrincipalResponse {
+        let input = DisassociateNetworkScopePrincipalRequest(
+            networkScopeId: networkScopeId, 
+            principal: principal
+        )
+        return try await self.disassociateNetworkScopePrincipal(input, logger: logger)
     }
 
     /// Disassociates a transit gateway Connect peer from a device and link.
@@ -1621,6 +2106,96 @@ public struct NetworkManager: AWSService {
             nextToken: nextToken
         )
         return try await self.getConnections(input, logger: logger)
+    }
+
+    /// Returns information about a context store.
+    @Sendable
+    @inlinable
+    public func getContextStore(_ input: GetContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContextStoreResponse {
+        try await self.client.execute(
+            operation: "GetContextStore", 
+            path: "/context-stores/{ContextStoreId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a context store.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getContextStore(
+        contextStoreId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetContextStoreResponse {
+        let input = GetContextStoreRequest(
+            contextStoreId: contextStoreId
+        )
+        return try await self.getContextStore(input, logger: logger)
+    }
+
+    /// Returns information about the association between a context store and a transit gateway.
+    @Sendable
+    @inlinable
+    public func getContextStoreAssociation(_ input: GetContextStoreAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContextStoreAssociationResponse {
+        try await self.client.execute(
+            operation: "GetContextStoreAssociation", 
+            path: "/context-stores/{ContextStoreId}/associations/{TransitGatewayArn}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about the association between a context store and a transit gateway.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - transitGatewayArn: The Amazon Resource Name (ARN) of the transit gateway.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getContextStoreAssociation(
+        contextStoreId: String,
+        transitGatewayArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetContextStoreAssociationResponse {
+        let input = GetContextStoreAssociationRequest(
+            contextStoreId: contextStoreId, 
+            transitGatewayArn: transitGatewayArn
+        )
+        return try await self.getContextStoreAssociation(input, logger: logger)
+    }
+
+    /// Returns the current version of the context entries of a context store. The context store must be in the AVAILABLE state.
+    @Sendable
+    @inlinable
+    public func getContextVersion(_ input: GetContextVersionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetContextVersionResponse {
+        try await self.client.execute(
+            operation: "GetContextVersion", 
+            path: "/context-stores/{ContextStoreId}/context-version", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the current version of the context entries of a context store. The context store must be in the AVAILABLE state.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getContextVersion(
+        contextStoreId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetContextVersionResponse {
+        let input = GetContextVersionRequest(
+            contextStoreId: contextStoreId
+        )
+        return try await self.getContextVersion(input, logger: logger)
     }
 
     /// Returns information about the LIVE policy for a core network.
@@ -2123,6 +2698,8 @@ public struct NetworkManager: AWSService {
     ///   - exactCidrMatches: An exact CIDR block.
     ///   - globalNetworkId: The ID of the global network.
     ///   - longestPrefixMatches: The most specific route that matches the traffic (longest prefix match).
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
     ///   - prefixListIds: The IDs of the prefix lists.
     ///   - routeTableIdentifier: The ID of the route table.
     ///   - states: The route states.
@@ -2136,6 +2713,8 @@ public struct NetworkManager: AWSService {
         exactCidrMatches: [String]? = nil,
         globalNetworkId: String,
         longestPrefixMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
         prefixListIds: [String]? = nil,
         routeTableIdentifier: RouteTableIdentifier,
         states: [RouteState]? = nil,
@@ -2149,6 +2728,8 @@ public struct NetworkManager: AWSService {
             exactCidrMatches: exactCidrMatches, 
             globalNetworkId: globalNetworkId, 
             longestPrefixMatches: longestPrefixMatches, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
             prefixListIds: prefixListIds, 
             routeTableIdentifier: routeTableIdentifier, 
             states: states, 
@@ -2157,6 +2738,35 @@ public struct NetworkManager: AWSService {
             types: types
         )
         return try await self.getNetworkRoutes(input, logger: logger)
+    }
+
+    /// Returns information about a network scope.
+    @Sendable
+    @inlinable
+    public func getNetworkScope(_ input: GetNetworkScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetNetworkScopeResponse {
+        try await self.client.execute(
+            operation: "GetNetworkScope", 
+            path: "/network-scopes/{NetworkScopeId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about a network scope.
+    ///
+    /// Parameters:
+    ///   - networkScopeId: The ID of the network scope to describe.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getNetworkScope(
+        networkScopeId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetNetworkScopeResponse {
+        let input = GetNetworkScopeRequest(
+            networkScopeId: networkScopeId
+        )
+        return try await self.getNetworkScope(input, logger: logger)
     }
 
     /// Gets the network telemetry of the specified global network.
@@ -2340,6 +2950,137 @@ public struct NetworkManager: AWSService {
         return try await self.getSites(input, logger: logger)
     }
 
+    /// Returns information about an SSE connect, including its state, link status, Regions, and peer health.
+    @Sendable
+    @inlinable
+    public func getSseConnect(_ input: GetSseConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSseConnectResponse {
+        try await self.client.execute(
+            operation: "GetSseConnect", 
+            path: "/sse-connects/{SseConnectId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an SSE connect, including its state, link status, Regions, and peer health.
+    ///
+    /// Parameters:
+    ///   - sseConnectId: The ID of the SSE connect.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSseConnect(
+        sseConnectId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSseConnectResponse {
+        let input = GetSseConnectRequest(
+            sseConnectId: sseConnectId
+        )
+        return try await self.getSseConnect(input, logger: logger)
+    }
+
+    /// Returns information about an attachment between an SSE connect and a Cloud WAN core network.
+    @Sendable
+    @inlinable
+    public func getSseConnectAttachment(_ input: GetSseConnectAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSseConnectAttachmentResponse {
+        try await self.client.execute(
+            operation: "GetSseConnectAttachment", 
+            path: "/sse-connect-attachments/{AttachmentId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an attachment between an SSE connect and a Cloud WAN core network.
+    ///
+    /// Parameters:
+    ///   - attachmentId: The ID of the attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSseConnectAttachment(
+        attachmentId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSseConnectAttachmentResponse {
+        let input = GetSseConnectAttachmentRequest(
+            attachmentId: attachmentId
+        )
+        return try await self.getSseConnectAttachment(input, logger: logger)
+    }
+
+    /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func getSseConnectRoutes(_ input: GetSseConnectRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSseConnectRoutesResponse {
+        try await self.client.execute(
+            operation: "GetSseConnectRoutes", 
+            path: "/sse-connects/{SseConnectId}/routes", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - destinationFilters: Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:    sse-connect-transit-gateway-attachment-id – The ID of an SSE connect transit gateway attachment.    sse-connect-core-network-attachment-id – The ID of an SSE connect core network attachment.    sse-region – The Region of the SSE provider destination.    sse-vendor – The SSE provider of the destination.    sse-route-type – The type of SSE provider route, DEFAULT or SNAT.
+    ///   - exactCidrMatches: Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - regionName: The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.
+    ///   - sseConnectId: The ID of the SSE connect.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSseConnectRoutes(
+        destinationFilters: [String: [String]]? = nil,
+        exactCidrMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        regionName: String,
+        sseConnectId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSseConnectRoutesResponse {
+        let input = GetSseConnectRoutesRequest(
+            destinationFilters: destinationFilters, 
+            exactCidrMatches: exactCidrMatches, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            regionName: regionName, 
+            sseConnectId: sseConnectId
+        )
+        return try await self.getSseConnectRoutes(input, logger: logger)
+    }
+
+    /// Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.
+    @Sendable
+    @inlinable
+    public func getSseConnectTransitGatewayAttachment(_ input: GetSseConnectTransitGatewayAttachmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSseConnectTransitGatewayAttachmentResponse {
+        try await self.client.execute(
+            operation: "GetSseConnectTransitGatewayAttachment", 
+            path: "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.
+    ///
+    /// Parameters:
+    ///   - sseConnectTransitGatewayAttachmentId: The ID of the SSE connect transit gateway attachment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSseConnectTransitGatewayAttachment(
+        sseConnectTransitGatewayAttachmentId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSseConnectTransitGatewayAttachmentResponse {
+        let input = GetSseConnectTransitGatewayAttachmentRequest(
+            sseConnectTransitGatewayAttachmentId: sseConnectTransitGatewayAttachmentId
+        )
+        return try await self.getSseConnectTransitGatewayAttachment(input, logger: logger)
+    }
+
     /// Gets information about one or more of your transit gateway Connect peer associations in a global network.
     @Sendable
     @inlinable
@@ -2503,6 +3244,47 @@ public struct NetworkManager: AWSService {
         return try await self.getVpcAttachment(input, logger: logger)
     }
 
+    /// Returns the NAT configurations of core network attachments. You must specify either a core network ID or an attachment ID. Only the core network owner can list NAT configurations.
+    @Sendable
+    @inlinable
+    public func listAttachmentNatConfigurations(_ input: ListAttachmentNatConfigurationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachmentNatConfigurationsResponse {
+        try await self.client.execute(
+            operation: "ListAttachmentNatConfigurations", 
+            path: "/nat-configurations", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the NAT configurations of core network attachments. You must specify either a core network ID or an attachment ID. Only the core network owner can list NAT configurations.
+    ///
+    /// Parameters:
+    ///   - attachmentId: The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.
+    ///   - coreNetworkId: The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.
+    ///   - filters: The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:    nat-gateway-support: The state of NAT gateway support on the attachment, for example ENABLED.    nat-system-route-support: Whether system routes are installed for the attachment, true or false.    rule-number: The rule number of a NAT rule.    match-source-cidr: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-cidr: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-rule-state: The state of a NAT rule, for example ACTIVATED.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAttachmentNatConfigurations(
+        attachmentId: String? = nil,
+        coreNetworkId: String? = nil,
+        filters: [String: [String]]? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAttachmentNatConfigurationsResponse {
+        let input = ListAttachmentNatConfigurationsRequest(
+            attachmentId: attachmentId, 
+            coreNetworkId: coreNetworkId, 
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAttachmentNatConfigurations(input, logger: logger)
+    }
+
     /// Lists the routing policy associations for attachments in a core network.
     @Sendable
     @inlinable
@@ -2623,6 +3405,226 @@ public struct NetworkManager: AWSService {
         return try await self.listConnectPeers(input, logger: logger)
     }
 
+    /// Returns the context entries that were added to or removed from a context store after the specified version. The context store must be in the AVAILABLE state.
+    @Sendable
+    @inlinable
+    public func listContextChanges(_ input: ListContextChangesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContextChangesResponse {
+        try await self.client.execute(
+            operation: "ListContextChanges", 
+            path: "/context-stores/{ContextStoreId}/context-changes", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the context entries that were added to or removed from a context store after the specified version. The context store must be in the AVAILABLE state.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - fromVersionId: The version to return changes from. Specify a version returned by ListContexts, GetContextVersion, or the ToVersionId of a previous ListContextChanges request. If the version is no longer available, the request fails, and you must call ListContexts to get the current context entries.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContextChanges(
+        contextStoreId: String,
+        fromVersionId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContextChangesResponse {
+        let input = ListContextChangesRequest(
+            contextStoreId: contextStoreId, 
+            fromVersionId: fromVersionId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContextChanges(input, logger: logger)
+    }
+
+    /// Returns the transit gateway associations of a context store.
+    @Sendable
+    @inlinable
+    public func listContextStoreAssociations(_ input: ListContextStoreAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContextStoreAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListContextStoreAssociations", 
+            path: "/context-stores/{ContextStoreId}/associations", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the transit gateway associations of a context store.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContextStoreAssociations(
+        contextStoreId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContextStoreAssociationsResponse {
+        let input = ListContextStoreAssociationsRequest(
+            contextStoreId: contextStoreId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContextStoreAssociations(input, logger: logger)
+    }
+
+    /// Returns the context stores in your account. You can optionally return only the context stores in a specific global network.
+    @Sendable
+    @inlinable
+    public func listContextStores(_ input: ListContextStoresRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContextStoresResponse {
+        try await self.client.execute(
+            operation: "ListContextStores", 
+            path: "/context-stores", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the context stores in your account. You can optionally return only the context stores in a specific global network.
+    ///
+    /// Parameters:
+    ///   - globalNetworkId: The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContextStores(
+        globalNetworkId: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContextStoresResponse {
+        let input = ListContextStoresRequest(
+            globalNetworkId: globalNetworkId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContextStores(input, logger: logger)
+    }
+
+    /// Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned VersionId in a ListContextChanges request. The context store must be in the AVAILABLE state.
+    @Sendable
+    @inlinable
+    public func listContexts(_ input: ListContextsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListContextsResponse {
+        try await self.client.execute(
+            operation: "ListContexts", 
+            path: "/context-stores/{ContextStoreId}/contexts", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the context entries of a context store, and the version of the context entries. To get the context entries that were added or removed after this version, specify the returned VersionId in a ListContextChanges request. The context store must be in the AVAILABLE state.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listContexts(
+        contextStoreId: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListContextsResponse {
+        let input = ListContextsRequest(
+            contextStoreId: contextStoreId, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listContexts(input, logger: logger)
+    }
+
+    /// Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network. Before you call this operation, use StartCoreNetworkPolicyDryRun to start a dry run of the policy version, and wait for the dry run to reach the AVAILABLE state.
+    @Sendable
+    @inlinable
+    public func listCoreNetworkDryRunRoutes(_ input: ListCoreNetworkDryRunRoutesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListCoreNetworkDryRunRoutesResponse {
+        try await self.client.execute(
+            operation: "ListCoreNetworkDryRunRoutes", 
+            path: "/core-networks/{CoreNetworkId}/core-network-dry-run-routes", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the routes that a core network policy version produces in a segment or network function group at an edge location. Each route shows how it changes compared to the current routes of the core network. Before you call this operation, use StartCoreNetworkPolicyDryRun to start a dry run of the policy version, and wait for the dry run to reach the AVAILABLE state.
+    ///
+    /// Parameters:
+    ///   - coreNetworkId: The ID of the core network.
+    ///   - destinationFilters: Filters the routes by destination. Possible values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE. You can specify up to 20 filters, with up to 20 values for each filter.
+    ///   - dryRunChangeStates: The change states that the routes must have. For a description of each change state, see NetworkRoute$DryRunChangeState.
+    ///   - edgeLocation: The edge location to return routes for.
+    ///   - exactCidrMatches: The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.
+    ///   - isOverlappingRoute: Specifies whether to return only overlapping routes.
+    ///   - longestPrefixMatches: The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - networkFunctionGroupName: The name of the network function group to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+    ///   - nextToken: The token for the next page of results.
+    ///   - policyVersionId: The ID of the policy version that the dry run was started for.
+    ///   - prefixListIds: The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.
+    ///   - segmentName: The name of the segment to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+    ///   - states: The states of the routes to return. You can specify up to 10 values.
+    ///   - subnetOfMatches: The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.
+    ///   - supernetOfMatches: The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.
+    ///   - types: The types of the routes to return. You can specify up to 10 values.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listCoreNetworkDryRunRoutes(
+        coreNetworkId: String,
+        destinationFilters: [String: [String]]? = nil,
+        dryRunChangeStates: [DryRunChangeState]? = nil,
+        edgeLocation: String,
+        exactCidrMatches: [String]? = nil,
+        isOverlappingRoute: Bool? = nil,
+        longestPrefixMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        networkFunctionGroupName: String? = nil,
+        nextToken: String? = nil,
+        policyVersionId: Int,
+        prefixListIds: [String]? = nil,
+        segmentName: String? = nil,
+        states: [RouteState]? = nil,
+        subnetOfMatches: [String]? = nil,
+        supernetOfMatches: [String]? = nil,
+        types: [RouteType]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListCoreNetworkDryRunRoutesResponse {
+        let input = ListCoreNetworkDryRunRoutesRequest(
+            coreNetworkId: coreNetworkId, 
+            destinationFilters: destinationFilters, 
+            dryRunChangeStates: dryRunChangeStates, 
+            edgeLocation: edgeLocation, 
+            exactCidrMatches: exactCidrMatches, 
+            isOverlappingRoute: isOverlappingRoute, 
+            longestPrefixMatches: longestPrefixMatches, 
+            maxResults: maxResults, 
+            networkFunctionGroupName: networkFunctionGroupName, 
+            nextToken: nextToken, 
+            policyVersionId: policyVersionId, 
+            prefixListIds: prefixListIds, 
+            segmentName: segmentName, 
+            states: states, 
+            subnetOfMatches: subnetOfMatches, 
+            supernetOfMatches: supernetOfMatches, 
+            types: types
+        )
+        return try await self.listCoreNetworkDryRunRoutes(input, logger: logger)
+    }
+
     /// Returns a list of core network policy versions.
     @Sendable
     @inlinable
@@ -2716,12 +3718,16 @@ public struct NetworkManager: AWSService {
     ///   - coreNetworkId: The ID of the core network to retrieve routing information for.
     ///   - edgeLocation: The edge location to filter routing information by.
     ///   - exactAsPathMatches: Exact AS path values to match when filtering routing information.
+    ///   - exactPrefixMatches: Exact prefix values to match when filtering routing information.
     ///   - localPreferenceMatches: Local preference values to match when filtering routing information.
+    ///   - longestPrefixMatches: Filters routing information based on the longest prefix that matches each provided IP address.
     ///   - maxResults: The maximum number of routing information entries to return in a single page.
     ///   - medMatches: Multi-Exit Discriminator (MED) values to match when filtering routing information.
-    ///   - nextHopFilters: Filters to apply based on next hop information.
+    ///   - nextHopFilters: Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:    core-network-attachment-id: The ID of the core network attachment for the next hop, for example attachment-0123456789abcdef0.    segment-name: The name of the segment for the next hop.    edge-location: The edge location for the next hop, for example us-east-1.    resource-id: The ID of the resource for the next hop.    resource-type: The type of resource for the next hop. The possible values are vpc, vpn, connect-peer, direct-connect-gateway, transit-gateway-route-table, attachment, and blackhole.    ip-address: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.   You can specify up to 10 filter values in total across NextHopFilters and the other match parameters in the request. Each filter value can be up to 256 characters.
     ///   - nextToken: The token for the next page of results.
     ///   - segmentName: The name of the segment to filter routing information by.
+    ///   - subnetOfMatches: Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.
+    ///   - supernetOfMatches: Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.
     ///   - logger: Logger use during operation
     @inlinable
     public func listCoreNetworkRoutingInformation(
@@ -2729,12 +3735,16 @@ public struct NetworkManager: AWSService {
         coreNetworkId: String,
         edgeLocation: String,
         exactAsPathMatches: [String]? = nil,
+        exactPrefixMatches: [String]? = nil,
         localPreferenceMatches: [String]? = nil,
+        longestPrefixMatches: [String]? = nil,
         maxResults: Int? = nil,
         medMatches: [String]? = nil,
         nextHopFilters: [String: [String]]? = nil,
         nextToken: String? = nil,
         segmentName: String,
+        subnetOfMatches: [String]? = nil,
+        supernetOfMatches: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListCoreNetworkRoutingInformationResponse {
         let input = ListCoreNetworkRoutingInformationRequest(
@@ -2742,12 +3752,16 @@ public struct NetworkManager: AWSService {
             coreNetworkId: coreNetworkId, 
             edgeLocation: edgeLocation, 
             exactAsPathMatches: exactAsPathMatches, 
+            exactPrefixMatches: exactPrefixMatches, 
             localPreferenceMatches: localPreferenceMatches, 
+            longestPrefixMatches: longestPrefixMatches, 
             maxResults: maxResults, 
             medMatches: medMatches, 
             nextHopFilters: nextHopFilters, 
             nextToken: nextToken, 
-            segmentName: segmentName
+            segmentName: segmentName, 
+            subnetOfMatches: subnetOfMatches, 
+            supernetOfMatches: supernetOfMatches
         )
         return try await self.listCoreNetworkRoutingInformation(input, logger: logger)
     }
@@ -2782,6 +3796,76 @@ public struct NetworkManager: AWSService {
             nextToken: nextToken
         )
         return try await self.listCoreNetworks(input, logger: logger)
+    }
+
+    /// Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use NextToken.
+    @Sendable
+    @inlinable
+    public func listNetworkScopePrincipals(_ input: ListNetworkScopePrincipalsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkScopePrincipalsResponse {
+        try await self.client.execute(
+            operation: "ListNetworkScopePrincipals", 
+            path: "/network-scopes/{NetworkScopeId}/principals", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the principals associated with a network scope. Results are paginated. To get the next page of results, use NextToken.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid values are from 1 to 500.
+    ///   - networkScopeId: The ID of the network scope.
+    ///   - nextToken: The token for the next page of results.
+    ///   - principals: The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than MaxResults principals and still include a NextToken. You can specify from 1 to 100 principals.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listNetworkScopePrincipals(
+        maxResults: Int? = nil,
+        networkScopeId: String,
+        nextToken: String? = nil,
+        principals: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListNetworkScopePrincipalsResponse {
+        let input = ListNetworkScopePrincipalsRequest(
+            maxResults: maxResults, 
+            networkScopeId: networkScopeId, 
+            nextToken: nextToken, 
+            principals: principals
+        )
+        return try await self.listNetworkScopePrincipals(input, logger: logger)
+    }
+
+    /// Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use NextToken.
+    @Sendable
+    @inlinable
+    public func listNetworkScopes(_ input: ListNetworkScopesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListNetworkScopesResponse {
+        try await self.client.execute(
+            operation: "ListNetworkScopes", 
+            path: "/network-scopes", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the network scopes owned by your AWS account in the current Region. Results are paginated. To get the next page of results, use NextToken.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid values are from 1 to 500.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listNetworkScopes(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListNetworkScopesResponse {
+        let input = ListNetworkScopesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listNetworkScopes(input, logger: logger)
     }
 
     /// Gets the status of the Service Linked Role (SLR) deployment for the accounts in a given Amazon Web Services Organization.
@@ -2858,6 +3942,108 @@ public struct NetworkManager: AWSService {
             state: state
         )
         return try await self.listPeerings(input, logger: logger)
+    }
+
+    /// Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listSSERegions(_ input: ListSSERegionsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSSERegionsResponse {
+        try await self.client.execute(
+            operation: "ListSSERegions", 
+            path: "/sse-regions", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - sseVendor: The SSE provider.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listSSERegions(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sseVendor: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListSSERegionsResponse {
+        let input = ListSSERegionsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sseVendor: sseVendor
+        )
+        return try await self.listSSERegions(input, logger: logger)
+    }
+
+    /// Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listSseConnectTransitGatewayAttachments(_ input: ListSseConnectTransitGatewayAttachmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSseConnectTransitGatewayAttachmentsResponse {
+        try await self.client.execute(
+            operation: "ListSseConnectTransitGatewayAttachments", 
+            path: "/sse-connect-tgw-attachments", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - sseConnectId: The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listSseConnectTransitGatewayAttachments(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        sseConnectId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListSseConnectTransitGatewayAttachmentsResponse {
+        let input = ListSseConnectTransitGatewayAttachmentsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            sseConnectId: sseConnectId
+        )
+        return try await self.listSseConnectTransitGatewayAttachments(input, logger: logger)
+    }
+
+    /// Lists the SSE connects in your account. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    @Sendable
+    @inlinable
+    public func listSseConnects(_ input: ListSseConnectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListSseConnectsResponse {
+        try await self.client.execute(
+            operation: "ListSseConnects", 
+            path: "/sse-connects", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the SSE connects in your account. Results are paginated. Use the NextToken parameter to retrieve additional results.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - nextToken: The token for the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listSseConnects(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListSseConnectsResponse {
+        let input = ListSseConnectsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listSseConnects(input, logger: logger)
     }
 
     /// Lists the tags for a specified resource.
@@ -3125,6 +4311,41 @@ public struct NetworkManager: AWSService {
         return try await self.restoreCoreNetworkPolicyVersion(input, logger: logger)
     }
 
+    /// Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use ListCoreNetworkDryRunRoutes to compare these routes to the current routes of your core network. The dry run is in the PENDING state when it starts, and changes to AVAILABLE when its results are ready. To check the state of a dry run, call GetCoreNetworkPolicy and check the DryRunState of the policy version.
+    @Sendable
+    @inlinable
+    public func startCoreNetworkPolicyDryRun(_ input: StartCoreNetworkPolicyDryRunRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartCoreNetworkPolicyDryRunResponse {
+        try await self.client.execute(
+            operation: "StartCoreNetworkPolicyDryRun", 
+            path: "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a dry run of a core network policy version. A dry run calculates the routes that the policy version produces, without applying the policy version to your core network. Use ListCoreNetworkDryRunRoutes to compare these routes to the current routes of your core network. The dry run is in the PENDING state when it starts, and changes to AVAILABLE when its results are ready. To check the state of a dry run, call GetCoreNetworkPolicy and check the DryRunState of the policy version.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If a dry run is already in the PENDING state for the policy version, the service returns the current DryRunState of that dry run and doesn't start another dry run.
+    ///   - coreNetworkId: The ID of the core network.
+    ///   - policyVersionId: The ID of the policy version for which to start the dry run.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startCoreNetworkPolicyDryRun(
+        clientToken: String? = StartCoreNetworkPolicyDryRunRequest.idempotencyToken(),
+        coreNetworkId: String,
+        policyVersionId: Int,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartCoreNetworkPolicyDryRunResponse {
+        let input = StartCoreNetworkPolicyDryRunRequest(
+            clientToken: clientToken, 
+            coreNetworkId: coreNetworkId, 
+            policyVersionId: policyVersionId
+        )
+        return try await self.startCoreNetworkPolicyDryRun(input, logger: logger)
+    }
+
     /// Enables the Network Manager service for an Amazon Web Services Organization. This can only be called by a management account within the organization.
     @Sendable
     @inlinable
@@ -3259,6 +4480,47 @@ public struct NetworkManager: AWSService {
         return try await self.untagResource(input, logger: logger)
     }
 
+    /// Updates the NAT configuration of a core network attachment. You can enable or disable NAT gateway support, specify whether the core network installs system routes for the NAT CIDR blocks, and replace the NAT rules of the attachment. Specify at least one of NatGatewaySupport, NatSystemRouteSupport, or NatGatewayRules. Only the core network owner can update the NAT configuration of an attachment. The attachment must be in the AVAILABLE, PENDING_ATTACHMENT_ACCEPTANCE, or PENDING_TAG_ACCEPTANCE state. Changes are applied asynchronously, and the attachment is in the UPDATING state while they are applied. If the attachment is pending acceptance, the NAT configuration is stored and is applied after the attachment is accepted.
+    @Sendable
+    @inlinable
+    public func updateAttachmentNatConfiguration(_ input: UpdateAttachmentNatConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateAttachmentNatConfigurationResponse {
+        try await self.client.execute(
+            operation: "UpdateAttachmentNatConfiguration", 
+            path: "/attachments/{AttachmentId}/nat-configuration", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the NAT configuration of a core network attachment. You can enable or disable NAT gateway support, specify whether the core network installs system routes for the NAT CIDR blocks, and replace the NAT rules of the attachment. Specify at least one of NatGatewaySupport, NatSystemRouteSupport, or NatGatewayRules. Only the core network owner can update the NAT configuration of an attachment. The attachment must be in the AVAILABLE, PENDING_ATTACHMENT_ACCEPTANCE, or PENDING_TAG_ACCEPTANCE state. Changes are applied asynchronously, and the attachment is in the UPDATING state while they are applied. If the attachment is pending acceptance, the NAT configuration is stored and is applied after the attachment is accepted.
+    ///
+    /// Parameters:
+    ///   - attachmentId: The ID of the attachment to update the NAT configuration for.
+    ///   - clientToken: The client token associated with the request.
+    ///   - natGatewayRules: The complete set of NAT rules for the attachment, up to 50 rules. The rules that you specify replace the existing rules of the attachment, matched by rule number. Existing rules that aren't included in the request are deleted. To delete all NAT rules, specify an empty list. You can delete all NAT rules only when NAT gateway support is disabled, or when you disable it in the same request. If you omit this parameter, the existing rules are unchanged.
+    ///   - natGatewaySupport: Specifies whether to enable or disable NAT gateway support on the attachment. When you disable NAT gateway support, the attachment keeps its NAT rules but doesn't apply them. To enable NAT gateway support, the attachment must have at least one NAT rule, either specified in this request or already configured on the attachment. If you omit this parameter, NAT gateway support is unchanged.
+    ///   - natSystemRouteSupport: Specifies whether the core network installs system routes for the NAT CIDR blocks of the attachment's NAT rules. System routes have a route type of SYSTEM. NAT is applied to traffic whether or not this option is enabled. If you omit this parameter, the current value is unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateAttachmentNatConfiguration(
+        attachmentId: String,
+        clientToken: String? = UpdateAttachmentNatConfigurationRequest.idempotencyToken(),
+        natGatewayRules: [NatRuleRequest]? = nil,
+        natGatewaySupport: NatGatewaySupportValue? = nil,
+        natSystemRouteSupport: Bool? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateAttachmentNatConfigurationResponse {
+        let input = UpdateAttachmentNatConfigurationRequest(
+            attachmentId: attachmentId, 
+            clientToken: clientToken, 
+            natGatewayRules: natGatewayRules, 
+            natGatewaySupport: natGatewaySupport, 
+            natSystemRouteSupport: natSystemRouteSupport
+        )
+        return try await self.updateAttachmentNatConfiguration(input, logger: logger)
+    }
+
     /// Updates the information for an existing connection. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
@@ -3298,6 +4560,38 @@ public struct NetworkManager: AWSService {
             linkId: linkId
         )
         return try await self.updateConnection(input, logger: logger)
+    }
+
+    /// Updates the description of a context store. The context store must be in the AVAILABLE state.
+    @Sendable
+    @inlinable
+    public func updateContextStore(_ input: UpdateContextStoreRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateContextStoreResponse {
+        try await self.client.execute(
+            operation: "UpdateContextStore", 
+            path: "/context-stores/{ContextStoreId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the description of a context store. The context store must be in the AVAILABLE state.
+    ///
+    /// Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - description: The new description of the context store. Constraints: Maximum length of 256 characters. Only printable ASCII characters are allowed.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateContextStore(
+        contextStoreId: String,
+        description: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateContextStoreResponse {
+        let input = UpdateContextStoreRequest(
+            contextStoreId: contextStoreId, 
+            description: description
+        )
+        return try await self.updateContextStore(input, logger: logger)
     }
 
     /// Updates the description of a core network.
@@ -3531,6 +4825,41 @@ public struct NetworkManager: AWSService {
         return try await self.updateNetworkResourceMetadata(input, logger: logger)
     }
 
+    /// Updates the name or the Regions of a network scope. You must specify at least one of Name or NetworkScopeRegions. The network scope must be in the AVAILABLE state. You can't change the access mode of a network scope. A change to the Regions takes effect asynchronously, and the network scope is in the UPDATING state until the change is complete. A change to the name only takes effect immediately.
+    @Sendable
+    @inlinable
+    public func updateNetworkScope(_ input: UpdateNetworkScopeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateNetworkScopeResponse {
+        try await self.client.execute(
+            operation: "UpdateNetworkScope", 
+            path: "/network-scopes/{NetworkScopeId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the name or the Regions of a network scope. You must specify at least one of Name or NetworkScopeRegions. The network scope must be in the AVAILABLE state. You can't change the access mode of a network scope. A change to the Regions takes effect asynchronously, and the network scope is in the UPDATING state until the change is complete. A change to the name only takes effect immediately.
+    ///
+    /// Parameters:
+    ///   - name: The new name of the network scope. The name can be up to 128 characters long and can contain letters, numbers, and spaces, as well as the following characters: . _ : / + = @ -. If you omit this parameter, the name is unchanged.
+    ///   - networkScopeId: The ID of the network scope to update.
+    ///   - networkScopeRegions: The complete set of AWS Regions for the network scope. The Regions that you specify replace the existing Regions of the network scope. Each Region must be one where AWS Ops Agent for networking is available. If you omit this parameter, the Regions are unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateNetworkScope(
+        name: String? = nil,
+        networkScopeId: String,
+        networkScopeRegions: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateNetworkScopeResponse {
+        let input = UpdateNetworkScopeRequest(
+            name: name, 
+            networkScopeId: networkScopeId, 
+            networkScopeRegions: networkScopeRegions
+        )
+        return try await self.updateNetworkScope(input, logger: logger)
+    }
+
     /// Updates the information for an existing site. To remove information for any of the parameters, specify an empty string.
     @Sendable
     @inlinable
@@ -3567,6 +4896,44 @@ public struct NetworkManager: AWSService {
             siteId: siteId
         )
         return try await self.updateSite(input, logger: logger)
+    }
+
+    /// Updates the description or the Regions of an SSE connect. Specify at least one of Description or SseRegions. You can't change the SSE provider. The SSE connect must be in the AVAILABLE state. You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.
+    @Sendable
+    @inlinable
+    public func updateSseConnect(_ input: UpdateSseConnectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSseConnectResponse {
+        try await self.client.execute(
+            operation: "UpdateSseConnect", 
+            path: "/sse-connects/{SseConnectId}", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the description or the Regions of an SSE connect. Specify at least one of Description or SseRegions. You can't change the SSE provider. The SSE connect must be in the AVAILABLE state. You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.
+    ///
+    /// Parameters:
+    ///   - description: The new description of the SSE connect. If you omit this parameter, the description is unchanged.
+    ///   - dryRun: Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is DryRunOperation. Otherwise, it is AccessDeniedException.
+    ///   - sseConnectId: The ID of the SSE connect to update.
+    ///   - sseRegions: The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateSseConnect(
+        description: String? = nil,
+        dryRun: Bool? = nil,
+        sseConnectId: String,
+        sseRegions: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateSseConnectResponse {
+        let input = UpdateSseConnectRequest(
+            description: description, 
+            dryRun: dryRun, 
+            sseConnectId: sseConnectId, 
+            sseRegions: sseRegions
+        )
+        return try await self.updateSseConnect(input, logger: logger)
     }
 
     /// Updates a VPC attachment.
@@ -3611,7 +4978,7 @@ public struct NetworkManager: AWSService {
 extension NetworkManager {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: NetworkManager, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4146,6 +5513,70 @@ extension NetworkManager {
         return self.getNetworkResourcesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``getNetworkRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getNetworkRoutesPaginator(
+        _ input: GetNetworkRoutesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetNetworkRoutesRequest, GetNetworkRoutesResponse> {
+        return .init(
+            input: input,
+            command: self.getNetworkRoutes,
+            inputKey: \GetNetworkRoutesRequest.nextToken,
+            outputKey: \GetNetworkRoutesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getNetworkRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - destinationFilters: Filter by route table destination. Possible Values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE.
+    ///   - exactCidrMatches: An exact CIDR block.
+    ///   - globalNetworkId: The ID of the global network.
+    ///   - longestPrefixMatches: The most specific route that matches the traffic (longest prefix match).
+    ///   - maxResults: The maximum number of results to return.
+    ///   - prefixListIds: The IDs of the prefix lists.
+    ///   - routeTableIdentifier: The ID of the route table.
+    ///   - states: The route states.
+    ///   - subnetOfMatches: The routes with a subnet that match the specified CIDR filter.
+    ///   - supernetOfMatches: The routes with a CIDR that encompasses the CIDR filter. Example: If you specify 10.0.1.0/30, then the result returns 10.0.1.0/29.
+    ///   - types: The route types.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getNetworkRoutesPaginator(
+        destinationFilters: [String: [String]]? = nil,
+        exactCidrMatches: [String]? = nil,
+        globalNetworkId: String,
+        longestPrefixMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        prefixListIds: [String]? = nil,
+        routeTableIdentifier: RouteTableIdentifier,
+        states: [RouteState]? = nil,
+        subnetOfMatches: [String]? = nil,
+        supernetOfMatches: [String]? = nil,
+        types: [RouteType]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetNetworkRoutesRequest, GetNetworkRoutesResponse> {
+        let input = GetNetworkRoutesRequest(
+            destinationFilters: destinationFilters, 
+            exactCidrMatches: exactCidrMatches, 
+            globalNetworkId: globalNetworkId, 
+            longestPrefixMatches: longestPrefixMatches, 
+            maxResults: maxResults, 
+            prefixListIds: prefixListIds, 
+            routeTableIdentifier: routeTableIdentifier, 
+            states: states, 
+            subnetOfMatches: subnetOfMatches, 
+            supernetOfMatches: supernetOfMatches, 
+            types: types
+        )
+        return self.getNetworkRoutesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``getNetworkTelemetry(_:logger:)``.
     ///
     /// - Parameters:
@@ -4241,6 +5672,52 @@ extension NetworkManager {
         return self.getSitesPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``getSseConnectRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSseConnectRoutesPaginator(
+        _ input: GetSseConnectRoutesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetSseConnectRoutesRequest, GetSseConnectRoutesResponse> {
+        return .init(
+            input: input,
+            command: self.getSseConnectRoutes,
+            inputKey: \GetSseConnectRoutesRequest.nextToken,
+            outputKey: \GetSseConnectRoutesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getSseConnectRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - destinationFilters: Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:    sse-connect-transit-gateway-attachment-id – The ID of an SSE connect transit gateway attachment.    sse-connect-core-network-attachment-id – The ID of an SSE connect core network attachment.    sse-region – The Region of the SSE provider destination.    sse-vendor – The SSE provider of the destination.    sse-route-type – The type of SSE provider route, DEFAULT or SNAT.
+    ///   - exactCidrMatches: Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - regionName: The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.
+    ///   - sseConnectId: The ID of the SSE connect.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSseConnectRoutesPaginator(
+        destinationFilters: [String: [String]]? = nil,
+        exactCidrMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        regionName: String,
+        sseConnectId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetSseConnectRoutesRequest, GetSseConnectRoutesResponse> {
+        let input = GetSseConnectRoutesRequest(
+            destinationFilters: destinationFilters, 
+            exactCidrMatches: exactCidrMatches, 
+            maxResults: maxResults, 
+            regionName: regionName, 
+            sseConnectId: sseConnectId
+        )
+        return self.getSseConnectRoutesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``getTransitGatewayConnectPeerAssociations(_:logger:)``.
     ///
     /// - Parameters:
@@ -4319,6 +5796,49 @@ extension NetworkManager {
             transitGatewayArns: transitGatewayArns
         )
         return self.getTransitGatewayRegistrationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAttachmentNatConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAttachmentNatConfigurationsPaginator(
+        _ input: ListAttachmentNatConfigurationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAttachmentNatConfigurationsRequest, ListAttachmentNatConfigurationsResponse> {
+        return .init(
+            input: input,
+            command: self.listAttachmentNatConfigurations,
+            inputKey: \ListAttachmentNatConfigurationsRequest.nextToken,
+            outputKey: \ListAttachmentNatConfigurationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAttachmentNatConfigurations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - attachmentId: The ID of an attachment. Returns the NAT configuration of the specified attachment. If you specify both an attachment ID and a core network ID, the attachment ID is used.
+    ///   - coreNetworkId: The ID of a core network. Returns the NAT configurations of attachments in the core network that support NAT.
+    ///   - filters: The filters to apply to the results. Values for the same filter are joined with OR, and different filters are joined with AND. You can specify up to 10 filter values in total. The following filters are supported:    nat-gateway-support: The state of NAT gateway support on the attachment, for example ENABLED.    nat-system-route-support: Whether system routes are installed for the attachment, true or false.    rule-number: The rule number of a NAT rule.    match-source-cidr: The source CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-cidr: The NAT CIDR block of a NAT rule. The value must exactly match the CIDR block of the rule.    nat-rule-state: The state of a NAT rule, for example ACTIVATED.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAttachmentNatConfigurationsPaginator(
+        attachmentId: String? = nil,
+        coreNetworkId: String? = nil,
+        filters: [String: [String]]? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAttachmentNatConfigurationsRequest, ListAttachmentNatConfigurationsResponse> {
+        let input = ListAttachmentNatConfigurationsRequest(
+            attachmentId: attachmentId, 
+            coreNetworkId: coreNetworkId, 
+            filters: filters, 
+            maxResults: maxResults
+        )
+        return self.listAttachmentNatConfigurationsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listAttachmentRoutingPolicyAssociations(_:logger:)``.
@@ -4447,6 +5967,236 @@ extension NetworkManager {
         return self.listConnectPeersPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listContextChanges(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextChangesPaginator(
+        _ input: ListContextChangesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContextChangesRequest, ListContextChangesResponse> {
+        return .init(
+            input: input,
+            command: self.listContextChanges,
+            inputKey: \ListContextChangesRequest.nextToken,
+            outputKey: \ListContextChangesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContextChanges(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - fromVersionId: The version to return changes from. Specify a version returned by ListContexts, GetContextVersion, or the ToVersionId of a previous ListContextChanges request. If the version is no longer available, the request fails, and you must call ListContexts to get the current context entries.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextChangesPaginator(
+        contextStoreId: String,
+        fromVersionId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContextChangesRequest, ListContextChangesResponse> {
+        let input = ListContextChangesRequest(
+            contextStoreId: contextStoreId, 
+            fromVersionId: fromVersionId, 
+            maxResults: maxResults
+        )
+        return self.listContextChangesPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContextStoreAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextStoreAssociationsPaginator(
+        _ input: ListContextStoreAssociationsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContextStoreAssociationsRequest, ListContextStoreAssociationsResponse> {
+        return .init(
+            input: input,
+            command: self.listContextStoreAssociations,
+            inputKey: \ListContextStoreAssociationsRequest.nextToken,
+            outputKey: \ListContextStoreAssociationsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContextStoreAssociations(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextStoreAssociationsPaginator(
+        contextStoreId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContextStoreAssociationsRequest, ListContextStoreAssociationsResponse> {
+        let input = ListContextStoreAssociationsRequest(
+            contextStoreId: contextStoreId, 
+            maxResults: maxResults
+        )
+        return self.listContextStoreAssociationsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContextStores(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextStoresPaginator(
+        _ input: ListContextStoresRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContextStoresRequest, ListContextStoresResponse> {
+        return .init(
+            input: input,
+            command: self.listContextStores,
+            inputKey: \ListContextStoresRequest.nextToken,
+            outputKey: \ListContextStoresResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContextStores(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - globalNetworkId: The ID of a global network. If you specify this parameter, only the context stores in the global network are returned.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextStoresPaginator(
+        globalNetworkId: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContextStoresRequest, ListContextStoresResponse> {
+        let input = ListContextStoresRequest(
+            globalNetworkId: globalNetworkId, 
+            maxResults: maxResults
+        )
+        return self.listContextStoresPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listContexts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextsPaginator(
+        _ input: ListContextsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListContextsRequest, ListContextsResponse> {
+        return .init(
+            input: input,
+            command: self.listContexts,
+            inputKey: \ListContextsRequest.nextToken,
+            outputKey: \ListContextsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listContexts(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - contextStoreId: The ID of the context store.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listContextsPaginator(
+        contextStoreId: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListContextsRequest, ListContextsResponse> {
+        let input = ListContextsRequest(
+            contextStoreId: contextStoreId, 
+            maxResults: maxResults
+        )
+        return self.listContextsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listCoreNetworkDryRunRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCoreNetworkDryRunRoutesPaginator(
+        _ input: ListCoreNetworkDryRunRoutesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListCoreNetworkDryRunRoutesRequest, ListCoreNetworkDryRunRoutesResponse> {
+        return .init(
+            input: input,
+            command: self.listCoreNetworkDryRunRoutes,
+            inputKey: \ListCoreNetworkDryRunRoutesRequest.nextToken,
+            outputKey: \ListCoreNetworkDryRunRoutesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listCoreNetworkDryRunRoutes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - coreNetworkId: The ID of the core network.
+    ///   - destinationFilters: Filters the routes by destination. Possible values: TRANSIT_GATEWAY_ATTACHMENT_ID, RESOURCE_ID, or RESOURCE_TYPE. You can specify up to 20 filters, with up to 20 values for each filter.
+    ///   - dryRunChangeStates: The change states that the routes must have. For a description of each change state, see NetworkRoute$DryRunChangeState.
+    ///   - edgeLocation: The edge location to return routes for.
+    ///   - exactCidrMatches: The Classless Inter-Domain Routing (CIDR) blocks that the routes must exactly match. You can specify up to 10 values.
+    ///   - isOverlappingRoute: Specifies whether to return only overlapping routes.
+    ///   - longestPrefixMatches: The CIDR blocks for which to return the most specific route (longest prefix match). You can specify up to 10 values.
+    ///   - maxResults: The maximum number of results to return.
+    ///   - networkFunctionGroupName: The name of the network function group to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+    ///   - policyVersionId: The ID of the policy version that the dry run was started for.
+    ///   - prefixListIds: The IDs of the prefix lists that the routes must belong to. You can specify up to 10 values.
+    ///   - segmentName: The name of the segment to return routes for. You must specify either SegmentName or NetworkFunctionGroupName, but not both.
+    ///   - states: The states of the routes to return. You can specify up to 10 values.
+    ///   - subnetOfMatches: The CIDR blocks that the CIDR blocks of the routes must be subnets of. You can specify up to 10 values.
+    ///   - supernetOfMatches: The CIDR blocks that the CIDR blocks of the routes must encompass. For example, if you specify 10.24.34.0/23, the results include 10.24.34.0/22. You can specify up to 10 values.
+    ///   - types: The types of the routes to return. You can specify up to 10 values.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listCoreNetworkDryRunRoutesPaginator(
+        coreNetworkId: String,
+        destinationFilters: [String: [String]]? = nil,
+        dryRunChangeStates: [DryRunChangeState]? = nil,
+        edgeLocation: String,
+        exactCidrMatches: [String]? = nil,
+        isOverlappingRoute: Bool? = nil,
+        longestPrefixMatches: [String]? = nil,
+        maxResults: Int? = nil,
+        networkFunctionGroupName: String? = nil,
+        policyVersionId: Int,
+        prefixListIds: [String]? = nil,
+        segmentName: String? = nil,
+        states: [RouteState]? = nil,
+        subnetOfMatches: [String]? = nil,
+        supernetOfMatches: [String]? = nil,
+        types: [RouteType]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListCoreNetworkDryRunRoutesRequest, ListCoreNetworkDryRunRoutesResponse> {
+        let input = ListCoreNetworkDryRunRoutesRequest(
+            coreNetworkId: coreNetworkId, 
+            destinationFilters: destinationFilters, 
+            dryRunChangeStates: dryRunChangeStates, 
+            edgeLocation: edgeLocation, 
+            exactCidrMatches: exactCidrMatches, 
+            isOverlappingRoute: isOverlappingRoute, 
+            longestPrefixMatches: longestPrefixMatches, 
+            maxResults: maxResults, 
+            networkFunctionGroupName: networkFunctionGroupName, 
+            policyVersionId: policyVersionId, 
+            prefixListIds: prefixListIds, 
+            segmentName: segmentName, 
+            states: states, 
+            subnetOfMatches: subnetOfMatches, 
+            supernetOfMatches: supernetOfMatches, 
+            types: types
+        )
+        return self.listCoreNetworkDryRunRoutesPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listCoreNetworkPolicyVersions(_:logger:)``.
     ///
     /// - Parameters:
@@ -4549,11 +6299,15 @@ extension NetworkManager {
     ///   - coreNetworkId: The ID of the core network to retrieve routing information for.
     ///   - edgeLocation: The edge location to filter routing information by.
     ///   - exactAsPathMatches: Exact AS path values to match when filtering routing information.
+    ///   - exactPrefixMatches: Exact prefix values to match when filtering routing information.
     ///   - localPreferenceMatches: Local preference values to match when filtering routing information.
+    ///   - longestPrefixMatches: Filters routing information based on the longest prefix that matches each provided IP address.
     ///   - maxResults: The maximum number of routing information entries to return in a single page.
     ///   - medMatches: Multi-Exit Discriminator (MED) values to match when filtering routing information.
-    ///   - nextHopFilters: Filters to apply based on next hop information.
+    ///   - nextHopFilters: Filters to apply based on next hop information. Each filter value must exactly match the corresponding next hop value. Values for the same filter are joined with OR, and different filters are joined with AND. The following filters are supported:    core-network-attachment-id: The ID of the core network attachment for the next hop, for example attachment-0123456789abcdef0.    segment-name: The name of the segment for the next hop.    edge-location: The edge location for the next hop, for example us-east-1.    resource-id: The ID of the resource for the next hop.    resource-type: The type of resource for the next hop. The possible values are vpc, vpn, connect-peer, direct-connect-gateway, transit-gateway-route-table, attachment, and blackhole.    ip-address: The IP address of the next hop. For a Site-to-Site VPN next hop, this is the outside IP address of the AWS side of the VPN tunnel. For a Connect peer next hop, this is the core network BGP address of the Connect peer. The value must be a single IPv4 or IPv6 address.   You can specify up to 10 filter values in total across NextHopFilters and the other match parameters in the request. Each filter value can be up to 256 characters.
     ///   - segmentName: The name of the segment to filter routing information by.
+    ///   - subnetOfMatches: Prefix values to filter routing information whose prefix is a subnet of the prefixes provided.
+    ///   - supernetOfMatches: Prefix values to filter routing information whose prefix is a supernet of the prefixes provided.
     ///   - logger: Logger used for logging
     @inlinable
     public func listCoreNetworkRoutingInformationPaginator(
@@ -4561,11 +6315,15 @@ extension NetworkManager {
         coreNetworkId: String,
         edgeLocation: String,
         exactAsPathMatches: [String]? = nil,
+        exactPrefixMatches: [String]? = nil,
         localPreferenceMatches: [String]? = nil,
+        longestPrefixMatches: [String]? = nil,
         maxResults: Int? = nil,
         medMatches: [String]? = nil,
         nextHopFilters: [String: [String]]? = nil,
         segmentName: String,
+        subnetOfMatches: [String]? = nil,
+        supernetOfMatches: [String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListCoreNetworkRoutingInformationRequest, ListCoreNetworkRoutingInformationResponse> {
         let input = ListCoreNetworkRoutingInformationRequest(
@@ -4573,11 +6331,15 @@ extension NetworkManager {
             coreNetworkId: coreNetworkId, 
             edgeLocation: edgeLocation, 
             exactAsPathMatches: exactAsPathMatches, 
+            exactPrefixMatches: exactPrefixMatches, 
             localPreferenceMatches: localPreferenceMatches, 
+            longestPrefixMatches: longestPrefixMatches, 
             maxResults: maxResults, 
             medMatches: medMatches, 
             nextHopFilters: nextHopFilters, 
-            segmentName: segmentName
+            segmentName: segmentName, 
+            subnetOfMatches: subnetOfMatches, 
+            supernetOfMatches: supernetOfMatches
         )
         return self.listCoreNetworkRoutingInformationPaginator(input, logger: logger)
     }
@@ -4614,6 +6376,80 @@ extension NetworkManager {
             maxResults: maxResults
         )
         return self.listCoreNetworksPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listNetworkScopePrincipals(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkScopePrincipalsPaginator(
+        _ input: ListNetworkScopePrincipalsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListNetworkScopePrincipalsRequest, ListNetworkScopePrincipalsResponse> {
+        return .init(
+            input: input,
+            command: self.listNetworkScopePrincipals,
+            inputKey: \ListNetworkScopePrincipalsRequest.nextToken,
+            outputKey: \ListNetworkScopePrincipalsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listNetworkScopePrincipals(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid values are from 1 to 500.
+    ///   - networkScopeId: The ID of the network scope.
+    ///   - principals: The principals to return. Only principals that are associated with the network scope are returned, so a page can contain fewer than MaxResults principals and still include a NextToken. You can specify from 1 to 100 principals.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkScopePrincipalsPaginator(
+        maxResults: Int? = nil,
+        networkScopeId: String,
+        principals: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListNetworkScopePrincipalsRequest, ListNetworkScopePrincipalsResponse> {
+        let input = ListNetworkScopePrincipalsRequest(
+            maxResults: maxResults, 
+            networkScopeId: networkScopeId, 
+            principals: principals
+        )
+        return self.listNetworkScopePrincipalsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listNetworkScopes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkScopesPaginator(
+        _ input: ListNetworkScopesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListNetworkScopesRequest, ListNetworkScopesResponse> {
+        return .init(
+            input: input,
+            command: self.listNetworkScopes,
+            inputKey: \ListNetworkScopesRequest.nextToken,
+            outputKey: \ListNetworkScopesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listNetworkScopes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid values are from 1 to 500.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listNetworkScopesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListNetworkScopesRequest, ListNetworkScopesResponse> {
+        let input = ListNetworkScopesRequest(
+            maxResults: maxResults
+        )
+        return self.listNetworkScopesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listPeerings(_:logger:)``.
@@ -4660,6 +6496,114 @@ extension NetworkManager {
             state: state
         )
         return self.listPeeringsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listSSERegions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSSERegionsPaginator(
+        _ input: ListSSERegionsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListSSERegionsRequest, ListSSERegionsResponse> {
+        return .init(
+            input: input,
+            command: self.listSSERegions,
+            inputKey: \ListSSERegionsRequest.nextToken,
+            outputKey: \ListSSERegionsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listSSERegions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - sseVendor: The SSE provider.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSSERegionsPaginator(
+        maxResults: Int? = nil,
+        sseVendor: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListSSERegionsRequest, ListSSERegionsResponse> {
+        let input = ListSSERegionsRequest(
+            maxResults: maxResults, 
+            sseVendor: sseVendor
+        )
+        return self.listSSERegionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listSseConnectTransitGatewayAttachments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSseConnectTransitGatewayAttachmentsPaginator(
+        _ input: ListSseConnectTransitGatewayAttachmentsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListSseConnectTransitGatewayAttachmentsRequest, ListSseConnectTransitGatewayAttachmentsResponse> {
+        return .init(
+            input: input,
+            command: self.listSseConnectTransitGatewayAttachments,
+            inputKey: \ListSseConnectTransitGatewayAttachmentsRequest.nextToken,
+            outputKey: \ListSseConnectTransitGatewayAttachmentsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listSseConnectTransitGatewayAttachments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - sseConnectId: The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSseConnectTransitGatewayAttachmentsPaginator(
+        maxResults: Int? = nil,
+        sseConnectId: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListSseConnectTransitGatewayAttachmentsRequest, ListSseConnectTransitGatewayAttachmentsResponse> {
+        let input = ListSseConnectTransitGatewayAttachmentsRequest(
+            maxResults: maxResults, 
+            sseConnectId: sseConnectId
+        )
+        return self.listSseConnectTransitGatewayAttachmentsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listSseConnects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSseConnectsPaginator(
+        _ input: ListSseConnectsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListSseConnectsRequest, ListSseConnectsResponse> {
+        return .init(
+            input: input,
+            command: self.listSseConnects,
+            inputKey: \ListSseConnectsRequest.nextToken,
+            outputKey: \ListSseConnectsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listSseConnects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listSseConnectsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListSseConnectsRequest, ListSseConnectsResponse> {
+        let input = ListSseConnectsRequest(
+            maxResults: maxResults
+        )
+        return self.listSseConnectsPaginator(input, logger: logger)
     }
 }
 
@@ -4822,6 +6766,26 @@ extension NetworkManager.GetNetworkResourcesRequest: AWSPaginateToken {
     }
 }
 
+extension NetworkManager.GetNetworkRoutesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkRoutesRequest {
+        return .init(
+            destinationFilters: self.destinationFilters,
+            exactCidrMatches: self.exactCidrMatches,
+            globalNetworkId: self.globalNetworkId,
+            longestPrefixMatches: self.longestPrefixMatches,
+            maxResults: self.maxResults,
+            nextToken: token,
+            prefixListIds: self.prefixListIds,
+            routeTableIdentifier: self.routeTableIdentifier,
+            states: self.states,
+            subnetOfMatches: self.subnetOfMatches,
+            supernetOfMatches: self.supernetOfMatches,
+            types: self.types
+        )
+    }
+}
+
 extension NetworkManager.GetNetworkTelemetryRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetNetworkTelemetryRequest {
@@ -4851,6 +6815,20 @@ extension NetworkManager.GetSitesRequest: AWSPaginateToken {
     }
 }
 
+extension NetworkManager.GetSseConnectRoutesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.GetSseConnectRoutesRequest {
+        return .init(
+            destinationFilters: self.destinationFilters,
+            exactCidrMatches: self.exactCidrMatches,
+            maxResults: self.maxResults,
+            nextToken: token,
+            regionName: self.regionName,
+            sseConnectId: self.sseConnectId
+        )
+    }
+}
+
 extension NetworkManager.GetTransitGatewayConnectPeerAssociationsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.GetTransitGatewayConnectPeerAssociationsRequest {
@@ -4871,6 +6849,19 @@ extension NetworkManager.GetTransitGatewayRegistrationsRequest: AWSPaginateToken
             maxResults: self.maxResults,
             nextToken: token,
             transitGatewayArns: self.transitGatewayArns
+        )
+    }
+}
+
+extension NetworkManager.ListAttachmentNatConfigurationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListAttachmentNatConfigurationsRequest {
+        return .init(
+            attachmentId: self.attachmentId,
+            coreNetworkId: self.coreNetworkId,
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -4913,6 +6904,76 @@ extension NetworkManager.ListConnectPeersRequest: AWSPaginateToken {
     }
 }
 
+extension NetworkManager.ListContextChangesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListContextChangesRequest {
+        return .init(
+            contextStoreId: self.contextStoreId,
+            fromVersionId: self.fromVersionId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkManager.ListContextStoreAssociationsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListContextStoreAssociationsRequest {
+        return .init(
+            contextStoreId: self.contextStoreId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkManager.ListContextStoresRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListContextStoresRequest {
+        return .init(
+            globalNetworkId: self.globalNetworkId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkManager.ListContextsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListContextsRequest {
+        return .init(
+            contextStoreId: self.contextStoreId,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkManager.ListCoreNetworkDryRunRoutesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworkDryRunRoutesRequest {
+        return .init(
+            coreNetworkId: self.coreNetworkId,
+            destinationFilters: self.destinationFilters,
+            dryRunChangeStates: self.dryRunChangeStates,
+            edgeLocation: self.edgeLocation,
+            exactCidrMatches: self.exactCidrMatches,
+            isOverlappingRoute: self.isOverlappingRoute,
+            longestPrefixMatches: self.longestPrefixMatches,
+            maxResults: self.maxResults,
+            networkFunctionGroupName: self.networkFunctionGroupName,
+            nextToken: token,
+            policyVersionId: self.policyVersionId,
+            prefixListIds: self.prefixListIds,
+            segmentName: self.segmentName,
+            states: self.states,
+            subnetOfMatches: self.subnetOfMatches,
+            supernetOfMatches: self.supernetOfMatches,
+            types: self.types
+        )
+    }
+}
+
 extension NetworkManager.ListCoreNetworkPolicyVersionsRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworkPolicyVersionsRequest {
@@ -4944,12 +7005,16 @@ extension NetworkManager.ListCoreNetworkRoutingInformationRequest: AWSPaginateTo
             coreNetworkId: self.coreNetworkId,
             edgeLocation: self.edgeLocation,
             exactAsPathMatches: self.exactAsPathMatches,
+            exactPrefixMatches: self.exactPrefixMatches,
             localPreferenceMatches: self.localPreferenceMatches,
+            longestPrefixMatches: self.longestPrefixMatches,
             maxResults: self.maxResults,
             medMatches: self.medMatches,
             nextHopFilters: self.nextHopFilters,
             nextToken: token,
-            segmentName: self.segmentName
+            segmentName: self.segmentName,
+            subnetOfMatches: self.subnetOfMatches,
+            supernetOfMatches: self.supernetOfMatches
         )
     }
 }
@@ -4957,6 +7022,28 @@ extension NetworkManager.ListCoreNetworkRoutingInformationRequest: AWSPaginateTo
 extension NetworkManager.ListCoreNetworksRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> NetworkManager.ListCoreNetworksRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension NetworkManager.ListNetworkScopePrincipalsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListNetworkScopePrincipalsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            networkScopeId: self.networkScopeId,
+            nextToken: token,
+            principals: self.principals
+        )
+    }
+}
+
+extension NetworkManager.ListNetworkScopesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListNetworkScopesRequest {
         return .init(
             maxResults: self.maxResults,
             nextToken: token
@@ -4974,6 +7061,38 @@ extension NetworkManager.ListPeeringsRequest: AWSPaginateToken {
             nextToken: token,
             peeringType: self.peeringType,
             state: self.state
+        )
+    }
+}
+
+extension NetworkManager.ListSSERegionsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListSSERegionsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            sseVendor: self.sseVendor
+        )
+    }
+}
+
+extension NetworkManager.ListSseConnectTransitGatewayAttachmentsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListSseConnectTransitGatewayAttachmentsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            sseConnectId: self.sseConnectId
+        )
+    }
+}
+
+extension NetworkManager.ListSseConnectsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> NetworkManager.ListSseConnectsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

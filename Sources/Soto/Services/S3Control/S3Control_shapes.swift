@@ -117,9 +117,16 @@ extension S3Control {
     }
 
     public enum GranteeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case attribute = "ATTRIBUTE"
         case directoryGroup = "DIRECTORY_GROUP"
         case directoryUser = "DIRECTORY_USER"
         case iam = "IAM"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum InstanceScope: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case _self = "SELF"
+        case all = "ALL"
         public var description: String { return self.rawValue }
     }
 
@@ -933,9 +940,9 @@ extension S3Control {
         public let accessGrantsLocationId: String
         /// The Amazon Web Services account ID of the S3 Access Grants instance.
         public let accountId: String
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If an application ARN is included in the request to create an access grant, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If you include an application ARN in the request, the grantee can access the S3 data only through this application. This is an application-scoped grant. You can create one only for a directory user or group. Your S3 Access Grants instance must also be associated with an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation. Otherwise, the request fails with an InvalidRequest error.
         public let applicationArn: String?
-        /// The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.
+        /// The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through IAM federation with trusted identity propagation (TIP). IAM Identity Center instances use the legacy experience until you turn on the simplified experience for trusted identity propagation. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.
         public let grantee: Grantee
         /// The type of access that you are granting to your S3 data, which can be set to one of the following values:    READ – Grant read-only access to the S3 data.    WRITE – Grant write-only access to the S3 data.    READWRITE – Grant both read and write access to the S3 data.
         public let permission: Permission
@@ -1007,11 +1014,11 @@ extension S3Control {
         public let accessGrantsLocationConfiguration: AccessGrantsLocationConfiguration?
         /// The ID of the registered location to which you are granting access. S3 Access Grants assigns this ID when you register the location. S3 Access Grants assigns the ID default to the default location s3:// and assigns an auto-generated ID to other locations that you register.
         public let accessGrantsLocationId: String?
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.  Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
         public let applicationArn: String?
         /// The date and time when you created the access grant.
         public let createdAt: Date?
-        /// The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.
+        /// The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through IAM federation with trusted identity propagation (TIP). IAM Identity Center instances use the legacy experience until you turn on the simplified experience for trusted identity propagation. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.
         public let grantee: Grantee?
         /// The S3 path of the data to which you are granting access. It is the result of appending the Subprefix to the location scope.
         public let grantScope: String?
@@ -1050,7 +1057,7 @@ extension S3Control {
 
         /// The Amazon Web Services account ID of the S3 Access Grants instance.
         public let accountId: String
-        /// If you would like to associate your S3 Access Grants instance with an Amazon Web Services IAM Identity Center instance, use this field to pass the Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity Center instance that you are associating with your S3 Access Grants instance. An IAM Identity Center instance is your corporate identity directory that you added to the IAM Identity Center. You can use the ListInstances API operation to retrieve a list of your Identity Center instances and their ARNs.
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity Center instance that you are associating with your S3 Access Grants instance. Pass this field only if your IAM Identity Center instance uses the legacy experience. IAM Identity Center instances, including new ones, use the legacy experience until you turn on the simplified experience for trusted identity propagation. Instances that use the simplified experience don't need an association. Neither do users who sign in through IAM federation. An IAM Identity Center instance is your corporate identity directory that you added to the IAM Identity Center. You can use the ListInstances API operation to retrieve a list of your Identity Center instances and their ARNs.
         public let identityCenterArn: String?
         /// The Amazon Web Services resource tags that you are adding to the S3 Access Grants instance. Each tag is a label consisting of a user-defined key and value. Tags can help you manage, identify, organize, search for, and filter resources.
         @OptionalCustomCoding<ArrayCoder<_TagsEncoding, Tag>>
@@ -2333,7 +2340,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2364,7 +2371,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -2719,11 +2726,11 @@ extension S3Control {
         public let accessGrantsLocationConfiguration: AccessGrantsLocationConfiguration?
         /// The ID of the registered location to which you are granting access. S3 Access Grants assigns this ID when you register the location. S3 Access Grants assigns the ID default to the default location s3:// and assigns an auto-generated ID to other locations that you register.
         public let accessGrantsLocationId: String?
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.   Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
         public let applicationArn: String?
         /// The date and time when you created the access grant.
         public let createdAt: Date?
-        /// The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added a corporate directory to Amazon Web Services IAM Identity Center and associated this Identity Center instance with the S3 Access Grants instance, the grantee can also be a corporate directory user or group.
+        /// The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through IAM federation with trusted identity propagation (TIP). IAM Identity Center instances use the legacy experience until you turn on the simplified experience for trusted identity propagation. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.
         public let grantee: Grantee?
         /// The S3 path of the data to which you are granting access. It is the result of appending the Subprefix to the location scope.
         public let grantScope: String?
@@ -3683,6 +3690,8 @@ extension S3Control {
         public let auditContext: String?
         /// The session duration, in seconds, of the temporary access credential that S3 Access Grants vends to the grantee or client application. The default value is 1 hour, but the grantee can specify a range from 900 seconds (15 minutes) up to 43200 seconds (12 hours). If the grantee requests a value higher than this maximum, the operation fails.
         public let durationSeconds: Int?
+        /// The scope of S3 Access Grants instances to search for a grant matching the requested S3 URI path.    SELF – Searches only the instance of the Amazon Web Services account ID in the request.    ALL – Searches the instance of the Amazon Web Services account ID in the request and all instances shared with the caller's account through Amazon Web Services Resource Access Manager (RAM).
+        public let instanceScope: InstanceScope?
         /// The type of permission granted to your S3 data, which can be set to one of the following values:    READ – Grant read-only access to the S3 data.    WRITE – Grant write-only access to the S3 data.    READWRITE – Grant both read and write access to the S3 data.
         public let permission: Permission
         /// The scope of the temporary access credential that S3 Access Grants vends to the grantee or client application.     Default – The scope of the returned temporary access token is the scope of the grant that is closest to the target scope.    Minimal – The scope of the returned temporary access token is the same as the requested target scope as long as the requested scope is the same as or a subset of the grant scope.
@@ -3693,10 +3702,11 @@ extension S3Control {
         public let targetType: S3PrefixType?
 
         @inlinable
-        public init(accountId: String, auditContext: String? = nil, durationSeconds: Int? = nil, permission: Permission, privilege: Privilege? = nil, target: String, targetType: S3PrefixType? = nil) {
+        public init(accountId: String, auditContext: String? = nil, durationSeconds: Int? = nil, instanceScope: InstanceScope? = nil, permission: Permission, privilege: Privilege? = nil, target: String, targetType: S3PrefixType? = nil) {
             self.accountId = accountId
             self.auditContext = auditContext
             self.durationSeconds = durationSeconds
+            self.instanceScope = instanceScope
             self.permission = permission
             self.privilege = privilege
             self.target = target
@@ -3710,6 +3720,7 @@ extension S3Control {
             request.encodeHostPrefix(self.accountId, key: "AccountId")
             request.encodeQuery(self.auditContext, key: "auditContext")
             request.encodeQuery(self.durationSeconds, key: "durationSeconds")
+            request.encodeQuery(self.instanceScope, key: "instanceScope")
             request.encodeQuery(self.permission, key: "permission")
             request.encodeQuery(self.privilege, key: "privilege")
             request.encodeQuery(self.target, key: "target")
@@ -3735,22 +3746,26 @@ extension S3Control {
     public struct GetDataAccessResult: AWSDecodableShape {
         /// The temporary credential token that S3 Access Grants vends.
         public let credentials: Credentials?
-        /// The user, group, or role that was granted access to the S3 location scope. For directory identities, this API also returns the grants of the IAM role used for the identity-aware request. For more information on identity-aware sessions, see Granting permissions to use identity-aware console sessions.
+        /// The user, group, role, or attribute that you granted access to the S3 location scope. For directory identities, this API also returns the grants of the IAM role used for the identity-aware request. For more information on identity-aware sessions, see Granting permissions to use identity-aware console sessions.
         public let grantee: Grantee?
         /// The S3 URI path of the data to which you are being granted temporary access credentials.
         public let matchedGrantTarget: String?
+        /// The Amazon Resource Name (ARN) of the S3 Access Grants instance containing the grant that matched the requested S3 URI path.
+        public let matchedInstanceArn: String?
 
         @inlinable
-        public init(credentials: Credentials? = nil, grantee: Grantee? = nil, matchedGrantTarget: String? = nil) {
+        public init(credentials: Credentials? = nil, grantee: Grantee? = nil, matchedGrantTarget: String? = nil, matchedInstanceArn: String? = nil) {
             self.credentials = credentials
             self.grantee = grantee
             self.matchedGrantTarget = matchedGrantTarget
+            self.matchedInstanceArn = matchedInstanceArn
         }
 
         private enum CodingKeys: String, CodingKey {
             case credentials = "Credentials"
             case grantee = "Grantee"
             case matchedGrantTarget = "MatchedGrantTarget"
+            case matchedInstanceArn = "MatchedInstanceArn"
         }
     }
 
@@ -4052,7 +4067,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -4100,7 +4115,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
         }
 
         private enum CodingKeys: CodingKey {}
@@ -4172,9 +4187,9 @@ extension S3Control {
     }
 
     public struct Grantee: AWSEncodableShape & AWSDecodableShape {
-        /// The unique identifier of the Grantee. If the grantee type is IAM, the identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee type is a directory user or group, the identifier is 128-bit universally unique identifier (UUID) in the format a1b2c3d4-5678-90ab-cdef-EXAMPLE11111. You can obtain this UUID from your Amazon Web Services IAM Identity Center instance.
+        /// The unique identifier of the Grantee. The format depends on the grantee type:    IAM - The IAM Amazon Resource Name (ARN) of the user or role.    DIRECTORY_USER - The user's name, or the ID that IAM Identity Center uses for the user, for example, a1b2c3d4-5678-90ab-cdef-EXAMPLE11111. For IAM federation, the name is the subject that IAM sets from your identity provider token, for example, the user ID 00u1a2b3c4EXAMPLE. For IAM Identity Center, the name is the user's username.    DIRECTORY_GROUP - The group's display name in IAM Identity Center, for example, finance-analysts, or the group's IAM Identity Center ID.    ATTRIBUTE - One runtime claim and its value, in the form aws:TransactionContext/IdentityProvider/key=value , for example, aws:TransactionContext/IdentityProvider/department=Finance. Each attribute grant contains one key and one value.   S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that the user, group, or attribute exists when you create the grant. User names can be up to 128 characters long. They can contain letters, numbers, spaces, and the characters _ . : / = + - @. Group names can be up to 128 characters long. They can contain any character that IAM Identity Center allows in a group display name, such as R&D or Finance (EU). Attribute keys and values can each be up to 128 characters long. Both can contain letters, numbers, and the characters _ . : / + - @. Values can also contain spaces and =. As a best practice, use an immutable user ID from your identity provider instead of an email address.
         public let granteeIdentifier: String?
-        /// The type of the grantee to which access has been granted. It can be one of the following values:    IAM - An IAM user or role.    DIRECTORY_USER - Your corporate directory user. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.    DIRECTORY_GROUP - Your corporate directory group. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.
+        /// The type of the grantee to which access has been granted. It can be one of the following values:    IAM - An IAM user or role.    DIRECTORY_USER - A user from your corporate directory. The user can sign in through IAM Identity Center or through IAM federation with your external identity provider.    DIRECTORY_GROUP - A group from your corporate directory. Group grants match users who sign in through IAM Identity Center. They also match users who sign in through IAM federation when the IAM identity provider is configured for group-based access.    ATTRIBUTE - A runtime claim that you map on your IAM identity provider, such as a department. The grant matches every user who signs in through IAM federation with this runtime claim and value.
         public let granteeType: GranteeType?
 
         @inlinable
@@ -4222,6 +4237,20 @@ extension S3Control {
         private enum CodingKeys: String, CodingKey {
             case buckets = "Buckets"
             case regions = "Regions"
+        }
+    }
+
+    public struct IntAccessTiers: AWSEncodableShape & AWSDecodableShape {
+        /// A container that indicates whether S3 Storage Lens Intelligent-Tiering access tier metrics are enabled.
+        public let isEnabled: Bool?
+
+        @inlinable
+        public init(isEnabled: Bool? = nil) {
+            self.isEnabled = isEnabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isEnabled = "IsEnabled"
         }
     }
 
@@ -4902,11 +4931,11 @@ extension S3Control {
         public let accessGrantsLocationConfiguration: AccessGrantsLocationConfiguration?
         /// The ID of the registered location to which you are granting access. S3 Access Grants assigns this ID when you register the location. S3 Access Grants assigns the ID default to the default location s3:// and assigns an auto-generated ID to other locations that you register.
         public let accessGrantsLocationId: String?
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.  Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
         public let applicationArn: String?
         /// The date and time when you created the S3 Access Grants instance.
         public let createdAt: Date?
-        /// The user, group, or role to which you are granting access. You can grant access to an IAM user or role. If you have added your corporate directory to Amazon Web Services IAM Identity Center and associated your Identity Center instance with your S3 Access Grants instance, the grantee can also be a corporate directory user or group.
+        /// The user, group, role, or attribute to which you are granting access. The grantee can be an IAM user or role, a directory user or group, or an attribute. A directory user or group comes from your corporate directory. Your users can sign in through IAM Identity Center or through IAM federation with trusted identity propagation (TIP). IAM Identity Center instances use the legacy experience until you turn on the simplified experience for trusted identity propagation. If your instance uses the legacy experience, associate it with your S3 Access Grants instance.
         public let grantee: Grantee?
         /// The S3 path of the data to which you are granting access. It is the result of appending the Subprefix to the location scope.
         public let grantScope: String?
@@ -5137,11 +5166,11 @@ extension S3Control {
         public static let _options: AWSShapeOptions = [.checksumRequired]
         /// The Amazon Web Services account ID of the S3 Access Grants instance.
         public let accountId: String
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.  Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
         public let applicationArn: String?
-        /// The unique identifer of the Grantee. If the grantee type is IAM, the identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the grantee type is a directory user or group, the identifier is 128-bit universally unique identifier (UUID) in the format a1b2c3d4-5678-90ab-cdef-EXAMPLE11111. You can obtain this UUID from your Amazon Web Services IAM Identity Center instance.
+        /// The unique identifier of the Grantee. The format depends on the grantee type:    IAM - The IAM Amazon Resource Name (ARN) of the user or role.    DIRECTORY_USER - The user's name, or the ID that IAM Identity Center uses for the user, for example, a1b2c3d4-5678-90ab-cdef-EXAMPLE11111. For IAM federation, the name is the subject that IAM sets from your identity provider token, for example, the user ID 00u1a2b3c4EXAMPLE. For IAM Identity Center, the name is the user's username.    DIRECTORY_GROUP - The group's display name in IAM Identity Center, for example, finance-analysts, or the group's IAM Identity Center ID.    ATTRIBUTE - One runtime claim and its value, in the form aws:TransactionContext/IdentityProvider/key=value , for example, aws:TransactionContext/IdentityProvider/department=Finance. Each attribute grant contains one key and one value.   S3 Access Grants stores the identifier exactly as you enter it. It compares identifiers exactly, and the comparison is case sensitive. S3 Access Grants doesn't check that the user, group, or attribute exists when you create the grant. User names can be up to 128 characters long. They can contain letters, numbers, spaces, and the characters _ . : / = + - @. Group names can be up to 128 characters long. They can contain any character that IAM Identity Center allows in a group display name, such as R&D or Finance (EU). Attribute keys and values can each be up to 128 characters long. Both can contain letters, numbers, and the characters _ . : / + - @. Values can also contain spaces and =. As a best practice, use an immutable user ID from your identity provider instead of an email address. The filter matches the identifier stored in the grant. A grant for a user's name and a grant for the same user's IAM Identity Center user ID are separate grants.
         public let granteeIdentifier: String?
-        /// The type of the grantee to which access has been granted. It can be one of the following values:    IAM - An IAM user or role.    DIRECTORY_USER - Your corporate directory user. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.    DIRECTORY_GROUP - Your corporate directory group. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.
+        /// The type of the grantee to which access has been granted. It can be one of the following values:    IAM - An IAM user or role.    DIRECTORY_USER - A user from your corporate directory. The user can sign in through IAM Identity Center or through IAM federation with your external identity provider.    DIRECTORY_GROUP - A group from your corporate directory. Group grants match users who sign in through IAM Identity Center. They also match users who sign in through IAM federation when the IAM identity provider is configured for group-based access.    ATTRIBUTE - A runtime claim that you map on your IAM identity provider, such as a department. The grant matches every user who signs in through IAM federation with this runtime claim and value.
         public let granteeType: GranteeType?
         /// The S3 path of the data to which you are granting access. It is the result of appending the Subprefix to the location scope.
         public let grantScope: String?
@@ -5408,7 +5437,9 @@ extension S3Control {
     }
 
     public struct ListCallerAccessGrantsEntry: AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+        /// The Amazon Resource Name (ARN) of the S3 Access Grants instance in which the grant was created.
+        public let accessGrantsInstanceArn: String?
+        /// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.  Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
         public let applicationArn: String?
         /// The S3 path of the data to which you have been granted access.
         public let grantScope: String?
@@ -5416,13 +5447,15 @@ extension S3Control {
         public let permission: Permission?
 
         @inlinable
-        public init(applicationArn: String? = nil, grantScope: String? = nil, permission: Permission? = nil) {
+        public init(accessGrantsInstanceArn: String? = nil, applicationArn: String? = nil, grantScope: String? = nil, permission: Permission? = nil) {
+            self.accessGrantsInstanceArn = accessGrantsInstanceArn
             self.applicationArn = applicationArn
             self.grantScope = grantScope
             self.permission = permission
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accessGrantsInstanceArn = "AccessGrantsInstanceArn"
             case applicationArn = "ApplicationArn"
             case grantScope = "GrantScope"
             case permission = "Permission"
@@ -5433,20 +5466,23 @@ extension S3Control {
         public static let _options: AWSShapeOptions = [.checksumRequired]
         /// The Amazon Web Services account ID of the S3 Access Grants instance.
         public let accountId: String
-        /// If this optional parameter is passed in the request, a filter is applied to the results. The results will include only the access grants for the caller's Identity Center application or for any other applications (ALL).
+        /// If this optional parameter is passed in the request, a filter is applied to the results. The results will include only the access grants for the caller's Identity Center application or for any other applications (ALL). Some sessions come from IAM federation or from an IAM Identity Center instance that uses the simplified experience for trusted identity propagation. The results for these sessions never include grants with an application ARN, so this filter doesn't change them.
         public let allowedByApplication: Bool?
         /// The S3 path of the data that you would like to access. Must start with s3://. You can optionally pass only the beginning characters of a path, and S3 Access Grants will search for all applicable grants for the path fragment.
         public let grantScope: String?
+        /// The scope of S3 Access Grants instances to list grants from.    SELF – Lists grants from the instance of the Amazon Web Services account ID in the request.    ALL – Lists grants from the instance of the Amazon Web Services account ID in the request and all instances shared with the caller's account through Amazon Web Services Resource Access Manager (RAM).
+        public let instanceScope: InstanceScope?
         /// The maximum number of access grants that you would like returned in the List Caller Access Grants response. If the results include the pagination token NextToken, make another call using the NextToken to determine if there are more results.
         public let maxResults: Int?
-        /// A pagination token to request the next page of results. Pass this value into a subsequent List Caller Access Grants request in order to retrieve the next page of results.
+        /// A pagination token to request the next page of results. Pass this value into a subsequent List Caller Access Grants request in order to retrieve the next page of results. If the caller's identity changes between requests, the request fails with an InvalidNextToken error. For example, this happens when the user is renamed. Start a new request without NextToken.
         public let nextToken: String?
 
         @inlinable
-        public init(accountId: String, allowedByApplication: Bool? = nil, grantScope: String? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(accountId: String, allowedByApplication: Bool? = nil, grantScope: String? = nil, instanceScope: InstanceScope? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.accountId = accountId
             self.allowedByApplication = allowedByApplication
             self.grantScope = grantScope
+            self.instanceScope = instanceScope
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -5458,6 +5494,7 @@ extension S3Control {
             request.encodeHostPrefix(self.accountId, key: "AccountId")
             request.encodeQuery(self.allowedByApplication, key: "allowedByApplication")
             request.encodeQuery(self.grantScope, key: "grantscope")
+            request.encodeQuery(self.instanceScope, key: "instanceScope")
             request.encodeQuery(self.maxResults, key: "maxResults")
             request.encodeQuery(self.nextToken, key: "nextToken")
         }
@@ -6876,7 +6913,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
             try self.storageLensConfiguration.validate(name: "\(name).storageLensConfiguration")
             try self.tags?.forEach {
                 try $0.validate(name: "\(name).tags[]")
@@ -6921,7 +6958,7 @@ extension S3Control {
             try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
             try self.validate(self.configId, name: "configId", parent: name, max: 64)
             try self.validate(self.configId, name: "configId", parent: name, min: 1)
-            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.configId, name: "configId", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
             try self.tags.forEach {
                 try $0.validate(name: "\(name).tags[]")
             }
@@ -8113,6 +8150,8 @@ extension S3Control {
         public let accountLevel: AccountLevel
         /// A container for the Amazon Web Services organization for this S3 Storage Lens configuration.
         public let awsOrg: StorageLensAwsOrg?
+        /// A container for the configuration used to publish S3 Storage Lens cost data to Amazon Web Services Cost and Usage Reports (Amazon Web Services CUR).
+        public let costAndUsageReportsPublish: StorageLensCostAndUsageReportsPublish?
         /// A container to specify the properties of your S3 Storage Lens metrics export including, the destination, schema and format.
         public let dataExport: StorageLensDataExport?
         /// A container for what is excluded in this configuration. This container can only be valid if there is no Include container submitted, and it's not empty.
@@ -8123,6 +8162,8 @@ extension S3Control {
         public let id: String
         /// A container for what is included in this configuration. This container can only be valid if there is no Exclude container submitted, and it's not empty.
         public let include: Include?
+        /// A container element for S3 Storage Lens Intelligent-Tiering access tier metrics.
+        public let intAccessTiers: IntAccessTiers?
         /// A container for whether the S3 Storage Lens configuration is enabled.
         public let isEnabled: Bool
         /// A container for all prefix delimiters that are used for object keys in this S3 Storage Lens configuration. The prefix delimiters determine how S3 Storage Lens counts prefix depth, by separating the hierarchical levels in object keys.    If either a prefix delimiter or existing delimiter is undefined, Amazon S3 uses the delimiter that’s defined.   If both the prefix delimiter and existing delimiter are undefined, S3 uses / as the default delimiter.   When custom delimiters are used, both the prefix delimiter and existing delimiter must specify the same special character. Otherwise, your request results in an error.
@@ -8131,14 +8172,16 @@ extension S3Control {
         public let storageLensArn: String?
 
         @inlinable
-        public init(accountLevel: AccountLevel, awsOrg: StorageLensAwsOrg? = nil, dataExport: StorageLensDataExport? = nil, exclude: Exclude? = nil, expandedPrefixesDataExport: StorageLensExpandedPrefixesDataExport? = nil, id: String, include: Include? = nil, isEnabled: Bool, prefixDelimiter: String? = nil, storageLensArn: String? = nil) {
+        public init(accountLevel: AccountLevel, awsOrg: StorageLensAwsOrg? = nil, costAndUsageReportsPublish: StorageLensCostAndUsageReportsPublish? = nil, dataExport: StorageLensDataExport? = nil, exclude: Exclude? = nil, expandedPrefixesDataExport: StorageLensExpandedPrefixesDataExport? = nil, id: String, include: Include? = nil, intAccessTiers: IntAccessTiers? = nil, isEnabled: Bool, prefixDelimiter: String? = nil, storageLensArn: String? = nil) {
             self.accountLevel = accountLevel
             self.awsOrg = awsOrg
+            self.costAndUsageReportsPublish = costAndUsageReportsPublish
             self.dataExport = dataExport
             self.exclude = exclude
             self.expandedPrefixesDataExport = expandedPrefixesDataExport
             self.id = id
             self.include = include
+            self.intAccessTiers = intAccessTiers
             self.isEnabled = isEnabled
             self.prefixDelimiter = prefixDelimiter
             self.storageLensArn = storageLensArn
@@ -8147,12 +8190,13 @@ extension S3Control {
         public func validate(name: String) throws {
             try self.accountLevel.validate(name: "\(name).accountLevel")
             try self.awsOrg?.validate(name: "\(name).awsOrg")
+            try self.costAndUsageReportsPublish?.validate(name: "\(name).costAndUsageReportsPublish")
             try self.dataExport?.validate(name: "\(name).dataExport")
             try self.exclude?.validate(name: "\(name).exclude")
             try self.expandedPrefixesDataExport?.validate(name: "\(name).expandedPrefixesDataExport")
             try self.validate(self.id, name: "id", parent: name, max: 64)
             try self.validate(self.id, name: "id", parent: name, min: 1)
-            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-zA-Z0-9\\-\\_\\.]+$")
+            try self.validate(self.id, name: "id", parent: name, pattern: "^[a-zA-Z0-9\\-\\_]+$")
             try self.include?.validate(name: "\(name).include")
             try self.validate(self.prefixDelimiter, name: "prefixDelimiter", parent: name, max: 1)
             try self.validate(self.storageLensArn, name: "storageLensArn", parent: name, max: 1024)
@@ -8163,14 +8207,81 @@ extension S3Control {
         private enum CodingKeys: String, CodingKey {
             case accountLevel = "AccountLevel"
             case awsOrg = "AwsOrg"
+            case costAndUsageReportsPublish = "CostAndUsageReportsPublish"
             case dataExport = "DataExport"
             case exclude = "Exclude"
             case expandedPrefixesDataExport = "ExpandedPrefixesDataExport"
             case id = "Id"
             case include = "Include"
+            case intAccessTiers = "IntAccessTiers"
             case isEnabled = "IsEnabled"
             case prefixDelimiter = "PrefixDelimiter"
             case storageLensArn = "StorageLensArn"
+        }
+    }
+
+    public struct StorageLensCostAndUsageReportsPrefixLevel: AWSEncodableShape & AWSDecodableShape {
+        /// Indicates whether prefix-level cost data publishing to Amazon Web Services CUR is enabled.
+        public let isEnabled: Bool
+        /// A container for the selection criteria that determines the prefix depths for which cost data is published to Amazon Web Services CUR.
+        public let selectionCriteria: StorageLensCostAndUsageReportsSelectionCriteria?
+
+        @inlinable
+        public init(isEnabled: Bool, selectionCriteria: StorageLensCostAndUsageReportsSelectionCriteria? = nil) {
+            self.isEnabled = isEnabled
+            self.selectionCriteria = selectionCriteria
+        }
+
+        public func validate(name: String) throws {
+            try self.selectionCriteria?.validate(name: "\(name).selectionCriteria")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case isEnabled = "IsEnabled"
+            case selectionCriteria = "SelectionCriteria"
+        }
+    }
+
+    public struct StorageLensCostAndUsageReportsPublish: AWSEncodableShape & AWSDecodableShape {
+        /// A container for the prefix-level configuration that determines the prefixes for which S3 Storage Lens publishes cost data to Amazon Web Services CUR.
+        public let prefixLevel: StorageLensCostAndUsageReportsPrefixLevel?
+
+        @inlinable
+        public init(prefixLevel: StorageLensCostAndUsageReportsPrefixLevel? = nil) {
+            self.prefixLevel = prefixLevel
+        }
+
+        public func validate(name: String) throws {
+            try self.prefixLevel?.validate(name: "\(name).prefixLevel")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case prefixLevel = "PrefixLevel"
+        }
+    }
+
+    public struct StorageLensCostAndUsageReportsSelectionCriteria: AWSEncodableShape & AWSDecodableShape {
+        /// The maximum prefix depth (inclusive) for which cost data is published to Amazon Web Services CUR. You must provide both MinDepth and MaxDepth together, or neither. If neither is provided, MaxDepth defaults to 3.
+        public let maxDepth: Int?
+        /// The minimum prefix depth (inclusive) for which cost data is published to Amazon Web Services CUR. You must provide both MinDepth and MaxDepth together, or neither. If neither is provided, MinDepth defaults to 1.
+        public let minDepth: Int?
+
+        @inlinable
+        public init(maxDepth: Int? = nil, minDepth: Int? = nil) {
+            self.maxDepth = maxDepth
+            self.minDepth = minDepth
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxDepth, name: "maxDepth", parent: name, max: 15)
+            try self.validate(self.maxDepth, name: "maxDepth", parent: name, min: 1)
+            try self.validate(self.minDepth, name: "minDepth", parent: name, max: 15)
+            try self.validate(self.minDepth, name: "minDepth", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxDepth = "MaxDepth"
+            case minDepth = "MinDepth"
         }
     }
 

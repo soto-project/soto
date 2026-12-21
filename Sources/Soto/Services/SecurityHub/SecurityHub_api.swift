@@ -583,6 +583,35 @@ public struct SecurityHub: AWSService {
         return try await self.batchUpdateStandardsControlAssociations(input, logger: logger)
     }
 
+    /// Cancels a findings export job that is in progress. Security Hub transitions a running job to the CANCELLED state and returns the ExportJobId and its new Status. Canceling a job that is already in the CANCELLED state succeeds and returns the same result, so you can safely retry a cancel request. You can't cancel an export job that has already reached a terminal SUCCEEDED or FAILED state; in that case, this operation returns a ConflictException. If no export job matches the ExportJobId that you provide, this operation returns a ResourceNotFoundException. The Status value returned by this operation reflects the cancellation immediately, even though the job can take a short time to stop completely.
+    @Sendable
+    @inlinable
+    public func cancelExportJobV2(_ input: CancelExportJobV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CancelExportJobV2Response {
+        try await self.client.execute(
+            operation: "CancelExportJobV2", 
+            path: "/exportjobsv2/{ExportJobId}/cancel", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Cancels a findings export job that is in progress. Security Hub transitions a running job to the CANCELLED state and returns the ExportJobId and its new Status. Canceling a job that is already in the CANCELLED state succeeds and returns the same result, so you can safely retry a cancel request. You can't cancel an export job that has already reached a terminal SUCCEEDED or FAILED state; in that case, this operation returns a ConflictException. If no export job matches the ExportJobId that you provide, this operation returns a ResourceNotFoundException. The Status value returned by this operation reflects the cancellation immediately, even though the job can take a short time to stop completely.
+    ///
+    /// Parameters:
+    ///   - exportJobId: The unique identifier of the export job to cancel. This is the value returned by StartExportJobV2.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func cancelExportJobV2(
+        exportJobId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CancelExportJobV2Response {
+        let input = CancelExportJobV2Request(
+            exportJobId: exportJobId
+        )
+        return try await self.cancelExportJobV2(input, logger: logger)
+    }
+
     /// Creates a custom action target in Security Hub CSPM. You can use custom actions on findings and insights in Security Hub CSPM to trigger target actions in Amazon CloudWatch Events.
     @Sendable
     @inlinable
@@ -835,7 +864,7 @@ public struct SecurityHub: AWSService {
         return try await self.createConnector(input, logger: logger)
     }
 
-    /// Grants permission to create a connectorV2 based on input parameters.
+    /// Grants permission to create a connectorV2 based on input parameters. To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func createConnectorV2(_ input: CreateConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectorV2Response {
@@ -848,7 +877,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Grants permission to create a connectorV2 based on input parameters.
+    /// Grants permission to create a connectorV2 based on input parameters. To create an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - clientToken: A unique identifier used to ensure idempotency.
@@ -1535,7 +1564,7 @@ public struct SecurityHub: AWSService {
     /// Parameters:
     ///   - maxResults: The maximum number of standards to return.
     ///   - nextToken: The token that is required for pagination. On your first call to the DescribeStandards operation, set the value of this parameter to NULL. For subsequent calls to the operation, to continue listing data, set the value of this parameter to the value returned from the previous response.
-    ///   - providers: A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources, or GCP to return only standards that evaluate GCP resources.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeStandards(
@@ -1953,20 +1982,23 @@ public struct SecurityHub: AWSService {
     /// Enables the service in account for the current Amazon Web Services Region or specified Amazon Web Services Region.
     ///
     /// Parameters:
+    ///   - securityHubPlan: The Security Hub plan to enable for the account in the current Amazon Web Services Region. Valid values are the following:    SECURITYHUB - The standard Security Hub plan.    SECURITYHUB_ESSENTIALS - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (NETWORK_SCANNING), that aren't available with the SECURITYHUB plan.   If you omit this parameter, the default is SECURITYHUB_ESSENTIALS. If Security Hub is already enabled with a different plan, the request fails with a ConflictException. To change the plan of an enabled account, use UpdateSecurityHubV2. If an organization policy sets a plan for the account in the current Amazon Web Services Region, the plan that you specify must match it.
     ///   - tags: The tags to add to the hub V2 resource when you enable Security Hub.
     ///   - logger: Logger use during operation
     @inlinable
     public func enableSecurityHubV2(
+        securityHubPlan: SecurityHubPlan? = nil,
         tags: [String: String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> EnableSecurityHubV2Response {
         let input = EnableSecurityHubV2Request(
+            securityHubPlan: securityHubPlan, 
             tags: tags
         )
         return try await self.enableSecurityHubV2(input, logger: logger)
     }
 
-    /// Begins the recommended policy generation to remediate a Security Hub finding. GenerateRecommendedPolicyV2 only supports findings for unused permissions.
+    /// Begins the recommended policy generation to remediate a Security Hub finding. GenerateRecommendedPolicyV2 only supports findings for unused permissions. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func generateRecommendedPolicyV2(_ input: GenerateRecommendedPolicyV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GenerateRecommendedPolicyV2Response {
@@ -1979,7 +2011,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Begins the recommended policy generation to remediate a Security Hub finding. GenerateRecommendedPolicyV2 only supports findings for unused permissions.
+    /// Begins the recommended policy generation to remediate a Security Hub finding. GenerateRecommendedPolicyV2 only supports findings for unused permissions. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - metadataUid: The unique identifier (ID) of Security Hub OCSF findings found under the metadata.uid field of the finding.
@@ -2213,7 +2245,7 @@ public struct SecurityHub: AWSService {
     /// Parameters:
     ///   - maxResults: The maximum number of results to return in the response.
     ///   - nextToken: The token that is required for pagination. On your first call to the GetEnabledStandards operation, set the value of this parameter to NULL. For subsequent calls to the operation, to continue listing data, set the value of this parameter to the value returned from the previous response.
-    ///   - providers: A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources, or GCP to return only enabled standards that evaluate GCP resources.
     ///   - standardsSubscriptionArns: The list of the standards subscription ARNs for the standards to retrieve.
     ///   - logger: Logger use during operation
     @inlinable
@@ -2231,6 +2263,35 @@ public struct SecurityHub: AWSService {
             standardsSubscriptionArns: standardsSubscriptionArns
         )
         return try await self.getEnabledStandards(input, logger: logger)
+    }
+
+    /// Returns the details of a single findings export job, including its current Status, the Destination it writes to, the OutputConfiguration it was started with, and its StartedAt and EndedAt timestamps. Use this operation to poll an export job that you started with StartExportJobV2 until it reaches a terminal state (SUCCEEDED, FAILED, or CANCELLED). If the job failed, the response includes a FailureCode and FailureMessage that describe the reason. Input values such as Scopes and Filters are echoed back as they were submitted, with relative date ranges returned unresolved. If no export job matches the ExportJobId that you provide, this operation returns a ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getExportJobV2(_ input: GetExportJobV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExportJobV2Response {
+        try await self.client.execute(
+            operation: "GetExportJobV2", 
+            path: "/exportjobsv2/{ExportJobId}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the details of a single findings export job, including its current Status, the Destination it writes to, the OutputConfiguration it was started with, and its StartedAt and EndedAt timestamps. Use this operation to poll an export job that you started with StartExportJobV2 until it reaches a terminal state (SUCCEEDED, FAILED, or CANCELLED). If the job failed, the response includes a FailureCode and FailureMessage that describe the reason. Input values such as Scopes and Filters are echoed back as they were submitted, with relative date ranges returned unresolved. If no export job matches the ExportJobId that you provide, this operation returns a ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - exportJobId: The unique identifier of the export job to retrieve. This is the value returned by StartExportJobV2.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getExportJobV2(
+        exportJobId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetExportJobV2Response {
+        let input = GetExportJobV2Request(
+            exportJobId: exportJobId
+        )
+        return try await self.getExportJobV2(input, logger: logger)
     }
 
     ///  The aggregation Region is now called the home Region.  Returns the current configuration in the calling account for cross-Region aggregation. A finding aggregator is a resource that establishes
@@ -2610,7 +2671,7 @@ public struct SecurityHub: AWSService {
         return try await self.getMembers(input, logger: logger)
     }
 
-    /// Retrieves the recommended policy to remediate a Security Hub finding. GetRecommendedPolicyV2 only supports findings for unused permissions.
+    /// Retrieves the recommended policy to remediate a Security Hub finding. GetRecommendedPolicyV2 only supports findings for unused permissions. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func getRecommendedPolicyV2(_ input: GetRecommendedPolicyV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRecommendedPolicyV2Response {
@@ -2623,7 +2684,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the recommended policy to remediate a Security Hub finding. GetRecommendedPolicyV2 only supports findings for unused permissions.
+    /// Retrieves the recommended policy to remediate a Security Hub finding. GetRecommendedPolicyV2 only supports findings for unused permissions. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the finding, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - maxResults: The maximum number of recommendation steps to return.
@@ -2645,7 +2706,54 @@ public struct SecurityHub: AWSService {
         return try await self.getRecommendedPolicyV2(input, logger: logger)
     }
 
-    /// Retrieves statistical information about Amazon Web Services resources and their associated security findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. If you set GroupByField to ResourceSubCategory, ResourceInfo.AIDetails.HostResourceType, or ResourceInfo.AIDetails.CanonicalId, you must include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the corresponding ResourceGroupByRule.
+    /// Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use TargetUid or MetadataUid to scope the request to a single target or finding. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException. It also returns an AccessDeniedException if you specify a TargetUid that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.
+    @Sendable
+    @inlinable
+    public func getRemediationsV2(_ input: GetRemediationsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetRemediationsV2Response {
+        try await self.client.execute(
+            operation: "GetRemediationsV2", 
+            path: "/GetRemediationsV2", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves remediation targets for the account, or for all member accounts if the caller is the delegated administrator. Results are sorted by priority, highest first, and are paginated. Use TargetUid or MetadataUid to scope the request to a single target or finding. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException. It also returns an AccessDeniedException if you specify a TargetUid that belongs to an account without the Essentials plan. If you're the delegated administrator, the results don't include member accounts that don't have the Essentials plan enabled.
+    ///
+    /// Parameters:
+    ///   - filters: Filters remediation targets based on a set of criteria. You can't use Filters together with TargetUid or MetadataUid.
+    ///   - guidanceFormat: The format of the remediation guidance examples to return. Valid values are All, AwsCli, Cli, Python, Terraform, Cdk, CloudFormation, IaC, and Template. If you don't specify a value, all formats are returned. Applies only when ShowGuidance is true.
+    ///   - maxResults: The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+    ///   - metadataUid: The unique identifier (ID) of the Security Hub exposure finding, found under the metadata.uid field of the finding. Returns the remediation targets associated with that finding. You can't use MetadataUid together with TargetUid or Filters.
+    ///   - nextToken: The token used to paginate the remediations target list returned. On your first call to GetRemediationsV2, omit this parameter or set it to NULL. For subsequent calls, use the NextToken value returned in the previous response to retrieve the next page of results.
+    ///   - showGuidance: Specifies whether to show remediation target guidance.
+    ///   - targetUid: The unique identifier (ID) of an existing remediation target to return. Returns the single matching target. You can't use TargetUid together with MetadataUid or Filters.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getRemediationsV2(
+        filters: RemediationFilters? = nil,
+        guidanceFormat: GuidanceFormat? = nil,
+        maxResults: Int? = nil,
+        metadataUid: String? = nil,
+        nextToken: String? = nil,
+        showGuidance: Bool? = nil,
+        targetUid: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetRemediationsV2Response {
+        let input = GetRemediationsV2Request(
+            filters: filters, 
+            guidanceFormat: guidanceFormat, 
+            maxResults: maxResults, 
+            metadataUid: metadataUid, 
+            nextToken: nextToken, 
+            showGuidance: showGuidance, 
+            targetUid: targetUid
+        )
+        return try await self.getRemediationsV2(input, logger: logger)
+    }
+
+    /// Retrieves statistical information about Amazon Web Services resources and their associated security findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. If you set GroupByField to ResourceSubCategory, ResourceInfo.AIDetails.HostResourceType, or ResourceInfo.AIDetails.CanonicalId, you must include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the corresponding ResourceGroupByRule. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func getResourcesStatisticsV2(_ input: GetResourcesStatisticsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesStatisticsV2Response {
@@ -2658,7 +2766,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Retrieves statistical information about Amazon Web Services resources and their associated security findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. If you set GroupByField to ResourceSubCategory, ResourceInfo.AIDetails.HostResourceType, or ResourceInfo.AIDetails.CanonicalId, you must include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the corresponding ResourceGroupByRule.
+    /// Retrieves statistical information about Amazon Web Services resources and their associated security findings. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you aggregate resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. If you set GroupByField to ResourceSubCategory, ResourceInfo.AIDetails.HostResourceType, or ResourceInfo.AIDetails.CanonicalId, you must include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the corresponding ResourceGroupByRule. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - groupByRules: How resource statistics should be aggregated and organized in the response.
@@ -2683,7 +2791,7 @@ public struct SecurityHub: AWSService {
         return try await self.getResourcesStatisticsV2(input, logger: logger)
     }
 
-    /// Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
+    /// Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func getResourcesTrendsV2(_ input: GetResourcesTrendsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesTrendsV2Response {
@@ -2696,7 +2804,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time.
+    /// Returns resource trend data based on the specified criteria. This operation helps you analyze patterns and changes in resource compliance over time. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - endTime: The ending timestamp for the time period to analyze resources trends, in ISO 8601 format.
@@ -2724,7 +2832,7 @@ public struct SecurityHub: AWSService {
         return try await self.getResourcesTrendsV2(input, logger: logger)
     }
 
-    /// Returns a list of resources. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. For AI/ML resources, the response includes the ResourceSubCategory field. For self-hosted AI resources and their host resources, the response also includes ResourceInfo with AI-specific details. Self-hosted AI resources use a ResourceType with the SelfHosted::AI:: prefix, such as SelfHosted::AI::Model, SelfHosted::AI::Agent, SelfHosted::AI::InferenceEndpoint, and SelfHosted::AI::ExternalEndpoint. If you filter by ResourceSubCategory, you must also include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the same request.
+    /// Returns a list of resources. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. For AI/ML resources, the response includes the ResourceSubCategory field. For self-hosted AI resources and their host resources, the response also includes ResourceInfo with AI-specific details. Self-hosted AI resources use a ResourceType with the SelfHosted::AI:: prefix, such as SelfHosted::AI::Model, SelfHosted::AI::Agent, SelfHosted::AI::InferenceEndpoint, and SelfHosted::AI::ExternalEndpoint. If you filter by ResourceSubCategory, you must also include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the same request. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func getResourcesV2(_ input: GetResourcesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetResourcesV2Response {
@@ -2737,7 +2845,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of resources. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. For AI/ML resources, the response includes the ResourceSubCategory field. For self-hosted AI resources and their host resources, the response also includes ResourceInfo with AI-specific details. Self-hosted AI resources use a ResourceType with the SelfHosted::AI:: prefix, such as SelfHosted::AI::Model, SelfHosted::AI::Agent, SelfHosted::AI::InferenceEndpoint, and SelfHosted::AI::ExternalEndpoint. If you filter by ResourceSubCategory, you must also include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the same request.
+    /// Returns a list of resources. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations, which lets you retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. For AI/ML resources, the response includes the ResourceSubCategory field. For self-hosted AI resources and their host resources, the response also includes ResourceInfo with AI-specific details. Self-hosted AI resources use a ResourceType with the SelfHosted::AI:: prefix, such as SelfHosted::AI::Model, SelfHosted::AI::Agent, SelfHosted::AI::InferenceEndpoint, and SelfHosted::AI::ExternalEndpoint. If you filter by ResourceSubCategory, you must also include a ResourceCategory string filter with comparison set to EQUALS and value AI/ML in the same request. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - filters: Filters resources based on a set of criteria.
@@ -2792,6 +2900,135 @@ public struct SecurityHub: AWSService {
             securityControlId: securityControlId
         )
         return try await self.getSecurityControlDefinition(input, logger: logger)
+    }
+
+    /// Returns a list of resources that contain a specific software package. You identify the package with PackageName and PackageType. To narrow the results to one version of the package, include PackageVersion. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to further refine results based on resource attributes, such as ResourceType or Region. This operation returns paginated results. To retrieve additional results, use the NextToken value from the previous response. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func getSoftwareResourcesV2(_ input: GetSoftwareResourcesV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSoftwareResourcesV2Response {
+        try await self.client.execute(
+            operation: "GetSoftwareResourcesV2", 
+            path: "/softwarev2/resources", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of resources that contain a specific software package. You identify the package with PackageName and PackageType. To narrow the results to one version of the package, include PackageVersion. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can retrieve resources from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to further refine results based on resource attributes, such as ResourceType or Region. This operation returns paginated results. To retrieve additional results, use the NextToken value from the previous response. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - filters: Filters the returned resources based on a set of criteria. You can nest composite filters up to three levels deep.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1–100. The default is 100.
+    ///   - nextToken: The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. A token expires one hour after it's issued. If you change the request parameters between calls, the token is no longer valid and the request fails with a ValidationException.
+    ///   - packageName: The name of the software package, for example openssl. This value must match the PackageName returned by GetSoftwareV2.
+    ///   - packageType: The type of the software package, for example operating-system, application, or library. This value must match the PackageType returned by GetSoftwareV2.
+    ///   - packageVersion: The version of the software package, for example 3.0.8. If you omit this value, the response includes resources that contain any version of the package.
+    ///   - scopes: Limits the results to resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees resources from all accounts across the entire organization. Other accounts see only their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+    ///   - sortCriteria: The resource attribute used to sort the list of returned resources, for example Region or ResourceType. You can specify one sort criterion.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSoftwareResourcesV2(
+        filters: SoftwareFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        packageName: String? = nil,
+        packageType: String? = nil,
+        packageVersion: String? = nil,
+        scopes: SoftwareScopes? = nil,
+        sortCriteria: [SortCriterion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSoftwareResourcesV2Response {
+        let input = GetSoftwareResourcesV2Request(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            packageName: packageName, 
+            packageType: packageType, 
+            packageVersion: packageVersion, 
+            scopes: scopes, 
+            sortCriteria: sortCriteria
+        )
+        return try await self.getSoftwareResourcesV2(input, logger: logger)
+    }
+
+    /// Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages. Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. This operation doesn't paginate. Use MaxStatisticResults to control how many grouping values are returned. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func getSoftwareStatisticsV2(_ input: GetSoftwareStatisticsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSoftwareStatisticsV2Response {
+        try await self.client.execute(
+            operation: "GetSoftwareStatisticsV2", 
+            path: "/softwarev2/statistics", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves aggregated counts of software packages installed on your resources, grouped by a field that you specify. For example, you can return the most common package types or the accounts with the most installed packages. Each count is the number of package-to-resource pairs that match the grouping value. A package installed on three resources contributes three to the count. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can aggregate software from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. This operation doesn't paginate. Use MaxStatisticResults to control how many grouping values are returned. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - groupByRules: How software statistics should be aggregated and organized in the response.
+    ///   - maxStatisticResults: The maximum number of grouping values to return. Valid values are 1–400. The default is 400.
+    ///   - scopes: Limits the results to software on resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees statistics from all accounts across the entire organization. Other accounts see only statistics for software on their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+    ///   - sortOrder: Sorts aggregated statistics by count. The default is descending, which returns the values with the highest counts first.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSoftwareStatisticsV2(
+        groupByRules: [SoftwareGroupByRule]? = nil,
+        maxStatisticResults: Int? = nil,
+        scopes: SoftwareScopes? = nil,
+        sortOrder: SortOrder? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSoftwareStatisticsV2Response {
+        let input = GetSoftwareStatisticsV2Request(
+            groupByRules: groupByRules, 
+            maxStatisticResults: maxStatisticResults, 
+            scopes: scopes, 
+            sortOrder: sortOrder
+        )
+        return try await self.getSoftwareStatisticsV2(input, logger: logger)
+    }
+
+    /// Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on package and resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. To list the resources that contain a specific package, use GetSoftwareResourcesV2. To get counts of software grouped by a field, use GetSoftwareStatisticsV2. This operation returns paginated results. To retrieve additional results, use the NextToken value from the previous response. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func getSoftwareV2(_ input: GetSoftwareV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> GetSoftwareV2Response {
+        try await self.client.execute(
+            operation: "GetSoftwareV2", 
+            path: "/softwarev2", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of software packages installed on your resources. Each result identifies a package by name, version, and type, and includes the number of resources that contain that package. You can use the Scopes parameter to define the data boundary for the query. Currently, Scopes supports AwsOrganizations. With AwsOrganizations, you can retrieve software from your entire organization or from specific organizational units. Only the delegated administrator account can use Scopes. You can use the Filters parameter to refine results based on package and resource attributes. You can use Scopes and Filters independently or together. When both are provided, Scopes narrows the data set first, and then Filters refines results within that scoped data set. To list the resources that contain a specific package, use GetSoftwareResourcesV2. To get counts of software grouped by a field, use GetSoftwareStatisticsV2. This operation returns paginated results. To retrieve additional results, use the NextToken value from the previous response. If the Security Hub Essentials plan isn't enabled for your account, this operation returns an AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - filters: Filters software packages based on a set of criteria. You can nest composite filters up to three levels deep.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1–100. The default is 100.
+    ///   - nextToken: The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response. A token expires one hour after it's issued. If you change Filters or SortCriteria between calls, the token is no longer valid and the request fails with a ValidationException.
+    ///   - scopes: Limits the results to software on resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees software from all accounts across the entire organization. Other accounts see only software on their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+    ///   - sortCriteria: The software attributes used to sort the list of returned software packages. You can't sort by ResourceCount.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getSoftwareV2(
+        filters: SoftwareFilters? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        scopes: SoftwareScopes? = nil,
+        sortCriteria: [SortCriterion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetSoftwareV2Response {
+        let input = GetSoftwareV2Request(
+            filters: filters, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            scopes: scopes, 
+            sortCriteria: sortCriteria
+        )
+        return try await self.getSoftwareV2(input, logger: logger)
     }
 
     ///  We recommend using Organizations instead of Security Hub CSPM invitations to manage your member accounts. For information, see Managing Security Hub CSPM administrator and member accounts with Organizations in the Security Hub CSPM User Guide.  Invites other Amazon Web Services accounts to become member accounts for the Security Hub CSPM administrator account that the invitation is sent from. This operation is only used to invite accounts that don't belong to an Amazon Web Services organization. Organization accounts don't receive invitations. Before you can use this action to invite a member, you must first use the CreateMembers action to create the member account in Security Hub CSPM. When the account owner enables Security Hub CSPM and accepts the invitation to become a member account, the administrator account can view the findings generated in the member account.
@@ -3100,6 +3337,79 @@ public struct SecurityHub: AWSService {
         return try await self.listEnabledProductsForImport(input, logger: logger)
     }
 
+    /// Returns the findings export jobs in your account as a paginated list of ExportSummary objects. You can filter the results by job Status or DataType. To page through the results, use the MaxResults and NextToken parameters. If the response includes a NextToken value, pass it in a subsequent request to retrieve the next page of results. Each ExportSummary reports the output Format of the job but not its full OutputConfiguration. To retrieve the filters and selected fields that a job was started with, call GetExportJobV2.
+    @Sendable
+    @inlinable
+    public func listExportJobsV2(_ input: ListExportJobsV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExportJobsV2Response {
+        try await self.client.execute(
+            operation: "ListExportJobsV2", 
+            path: "/exportjobsv2", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the findings export jobs in your account as a paginated list of ExportSummary objects. You can filter the results by job Status or DataType. To page through the results, use the MaxResults and NextToken parameters. If the response includes a NextToken value, pass it in a subsequent request to retrieve the next page of results. Each ExportSummary reports the output Format of the job but not its full OutputConfiguration. To retrieve the filters and selected fields that a job was started with, call GetExportJobV2.
+    ///
+    /// Parameters:
+    ///   - dataType: Filters the results to export jobs that produce the specified data type.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range is 1–20.
+    ///   - nextToken: The token required for pagination. On your first call, set the value of this parameter to NULL. For subsequent calls, to continue listing data, set the value of this parameter to the value returned in the previous response.
+    ///   - status: Filters the results to export jobs that have the specified status.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listExportJobsV2(
+        dataType: ExportDataType? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        status: ExportStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListExportJobsV2Response {
+        let input = ListExportJobsV2Request(
+            dataType: dataType, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            status: status
+        )
+        return try await self.listExportJobsV2(input, logger: logger)
+    }
+
+    /// Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an AccessDeniedException.
+    @Sendable
+    @inlinable
+    public func listExposuresByRemediationV2(_ input: ListExposuresByRemediationV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> ListExposuresByRemediationV2Response {
+        try await self.client.execute(
+            operation: "ListExposuresByRemediationV2", 
+            path: "/ListExposuresByRemediationV2", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the exposure findings tied to a specific remediation target. Results are sorted by previous severity, highest first, and are paginated. If the Security Hub Essentials plan isn't enabled for your account, or for the account that owns the remediation target, this operation returns an AccessDeniedException.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+    ///   - nextToken: The token used to paginate the exposures list returned. On your first call to ListExposuresByRemediationV2, omit this parameter or set it to NULL. For subsequent calls, use the NextToken value returned in the previous response to retrieve the next page of results.
+    ///   - targetUid: The unique identifier (ID) of an existing remediation target to list exposure findings for.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listExposuresByRemediationV2(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        targetUid: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListExposuresByRemediationV2Response {
+        let input = ListExposuresByRemediationV2Request(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            targetUid: targetUid
+        )
+        return try await self.listExposuresByRemediationV2(input, logger: logger)
+    }
+
     /// If cross-Region aggregation is enabled, then ListFindingAggregators returns the Amazon Resource Name (ARN)
     /// of the finding aggregator. You can run this operation from any Amazon Web Services Region.
     @Sendable
@@ -3292,7 +3602,7 @@ public struct SecurityHub: AWSService {
     /// Parameters:
     ///   - maxResults:  An optional parameter that limits the total results of the API response to the specified number. If this parameter isn't provided in the request, the results include the first 25 security controls that apply to the specified standard. The results also include a NextToken parameter that you can use in a subsequent API call to get the next 25 controls. This repeats until all controls for the standard are returned.
     ///   - nextToken:  Optional pagination parameter.
-    ///   - providers: A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources, or GCP to return only controls that evaluate GCP resources.
     ///   - standardsArn:  The Amazon Resource Name (ARN) of the standard that you want to view controls for.
     ///   - logger: Logger use during operation
     @inlinable
@@ -3470,6 +3780,47 @@ public struct SecurityHub: AWSService {
             target: target
         )
         return try await self.startConfigurationPolicyDisassociation(input, logger: logger)
+    }
+
+    /// Starts an ad hoc export job that writes Security Hub findings to an Amazon Simple Storage Service (Amazon S3) bucket that you own. Because the export runs asynchronously, this operation returns only the ExportJobId of the new job; it doesn't wait for the export to finish. Use GetExportJobV2 to poll the job, and ListExportJobsV2 to view the export jobs in your account. Security Hub allows only one export job in the RUNNING state per account at a time. If an export job is already running, this operation returns a ServiceQuotaExceededException. Wait for the running job to finish, or cancel it with CancelExportJobV2, before you start a new one. Specify the destination bucket and Amazon Web Services Key Management Service (Amazon Web Services KMS) key in the Destination parameter, and the output format (CSV or OCSF_JSON), optional filters, and field selection in the OutputConfiguration parameter. Before you call this operation, you must grant Security Hub permission to write to your bucket and use your Amazon Web Services KMS key by adding the bucket policy and key policy statements shown in the Examples section. Two identities use your Amazon Web Services KMS key, and each needs its own permission. Security Hub uses the key when it writes the export objects to your bucket. The IAM principal that calls StartExportJobV2 must also have kms:GenerateDataKey and kms:Decrypt permissions on the key. The Examples section shows both grants. A delegated administrator can use the optional Scopes parameter to export findings for specific organizations or organizational units (OUs). To make the request idempotent, provide a ClientToken. If you retry a StartExportJobV2 request with the same ClientToken and the same request parameters, Security Hub returns the ExportJobId of the original job instead of starting a new one. If you reuse a ClientToken with different request parameters, this operation returns a ConflictException.
+    @Sendable
+    @inlinable
+    public func startExportJobV2(_ input: StartExportJobV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> StartExportJobV2Response {
+        try await self.client.execute(
+            operation: "StartExportJobV2", 
+            path: "/exportjobsv2", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts an ad hoc export job that writes Security Hub findings to an Amazon Simple Storage Service (Amazon S3) bucket that you own. Because the export runs asynchronously, this operation returns only the ExportJobId of the new job; it doesn't wait for the export to finish. Use GetExportJobV2 to poll the job, and ListExportJobsV2 to view the export jobs in your account. Security Hub allows only one export job in the RUNNING state per account at a time. If an export job is already running, this operation returns a ServiceQuotaExceededException. Wait for the running job to finish, or cancel it with CancelExportJobV2, before you start a new one. Specify the destination bucket and Amazon Web Services Key Management Service (Amazon Web Services KMS) key in the Destination parameter, and the output format (CSV or OCSF_JSON), optional filters, and field selection in the OutputConfiguration parameter. Before you call this operation, you must grant Security Hub permission to write to your bucket and use your Amazon Web Services KMS key by adding the bucket policy and key policy statements shown in the Examples section. Two identities use your Amazon Web Services KMS key, and each needs its own permission. Security Hub uses the key when it writes the export objects to your bucket. The IAM principal that calls StartExportJobV2 must also have kms:GenerateDataKey and kms:Decrypt permissions on the key. The Examples section shows both grants. A delegated administrator can use the optional Scopes parameter to export findings for specific organizations or organizational units (OUs). To make the request idempotent, provide a ClientToken. If you retry a StartExportJobV2 request with the same ClientToken and the same request parameters, Security Hub returns the ExportJobId of the original job instead of starting a new one. If you reuse a ClientToken with different request parameters, this operation returns a ConflictException.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique identifier used to ensure idempotency.
+    ///   - destination: The destination that Security Hub writes the export to. You must specify exactly one destination type. Currently, the only supported type is Amazon S3.
+    ///   - name: An optional, user-provided name for the export job that helps you identify it in ListExportJobsV2 results. The value can be 1–256 characters. Alphanumeric characters, spaces, and the following ASCII characters are permitted: . _ , : ( ) / + -.
+    ///   - outputConfiguration: Specifies what data to export and how to format it. You must specify exactly one output type. Currently, the only supported type is Findings.
+    ///   - scopes: Limits the export to findings from specific organizational units (OUs) or from the delegated administrator's organization. Only the delegated administrator account can use this parameter; other accounts that specify it receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator exports findings from all accounts across the entire organization, and other accounts export only their own findings. You can specify up to 10 entries in Scopes.AwsOrganizations. If you specify multiple entries, Security Hub combines them using OR logic.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startExportJobV2(
+        clientToken: String? = StartExportJobV2Request.idempotencyToken(),
+        destination: ExportDestination? = nil,
+        name: String? = nil,
+        outputConfiguration: ExportOutput? = nil,
+        scopes: ExportScopes? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartExportJobV2Response {
+        let input = StartExportJobV2Request(
+            clientToken: clientToken, 
+            destination: destination, 
+            name: name, 
+            outputConfiguration: outputConfiguration, 
+            scopes: scopes
+        )
+        return try await self.startExportJobV2(input, logger: logger)
     }
 
     /// Adds one or more tags to a resource.
@@ -3729,7 +4080,7 @@ public struct SecurityHub: AWSService {
         return try await self.updateConnector(input, logger: logger)
     }
 
-    /// Grants permission to update a connectorV2 based on its id and input parameters.
+    /// Grants permission to update a connectorV2 based on its id and input parameters. To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an AccessDeniedException.
     @Sendable
     @inlinable
     public func updateConnectorV2(_ input: UpdateConnectorV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateConnectorV2Response {
@@ -3742,7 +4093,7 @@ public struct SecurityHub: AWSService {
             logger: logger
         )
     }
-    /// Grants permission to update a connectorV2 based on its id and input parameters.
+    /// Grants permission to update a connectorV2 based on its id and input parameters. To update an Azure connector, the Security Hub Essentials plan must be enabled for your account. Otherwise, this operation returns an AccessDeniedException.
     ///
     /// Parameters:
     ///   - connectorId: The UUID of the connectorV2 to identify connectorV2 resource.
@@ -3974,6 +4325,35 @@ public struct SecurityHub: AWSService {
         return try await self.updateSecurityHubConfiguration(input, logger: logger)
     }
 
+    /// Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable Security Hub by calling EnableSecurityHubV2. The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the plan at the same time, the request fails with a ConflictException, and you can retry it. After a successful request, DescribeSecurityHubV2 can take a short time to return the new plan. If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To use a different plan, update the organization policy. Some opt-in features, such as NETWORK_SCANNING, are available only with the SECURITYHUB_ESSENTIALS plan. When you change the plan to SECURITYHUB, Security Hub disables these features first, which requires permission to call the DisableSecurityHubFeatureV2 operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a ConflictException and the plan doesn't change.
+    @Sendable
+    @inlinable
+    public func updateSecurityHubV2(_ input: UpdateSecurityHubV2Request, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateSecurityHubV2Response {
+        try await self.client.execute(
+            operation: "UpdateSecurityHubV2", 
+            path: "/hubv2", 
+            httpMethod: .PATCH, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Changes the Security Hub plan for your account in the current Amazon Web Services Region. To change the plan, you must first enable Security Hub by calling EnableSecurityHubV2. The operation is idempotent: if the account already uses the plan that you specify, no change is made. If another request changes the plan at the same time, the request fails with a ConflictException, and you can retry it. After a successful request, DescribeSecurityHubV2 can take a short time to return the new plan. If an organization policy sets a plan for your account in the current Amazon Web Services Region, you must specify that same plan. To use a different plan, update the organization policy. Some opt-in features, such as NETWORK_SCANNING, are available only with the SECURITYHUB_ESSENTIALS plan. When you change the plan to SECURITYHUB, Security Hub disables these features first, which requires permission to call the DisableSecurityHubFeatureV2 operation; if a feature can't be disabled, for example because an organization policy manages it, the request fails with a ConflictException and the plan doesn't change.
+    ///
+    /// Parameters:
+    ///   - securityHubPlan: The Security Hub plan to use for the account in the current Amazon Web Services Region. Valid values are the following:    SECURITYHUB - The standard Security Hub plan.    SECURITYHUB_ESSENTIALS - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (NETWORK_SCANNING), that aren't available with the SECURITYHUB plan.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateSecurityHubV2(
+        securityHubPlan: SecurityHubPlan? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateSecurityHubV2Response {
+        let input = UpdateSecurityHubV2Request(
+            securityHubPlan: securityHubPlan
+        )
+        return try await self.updateSecurityHubV2(input, logger: logger)
+    }
+
     /// Used to control whether an individual security standard control is enabled or disabled. Calls to this operation return a RESOURCE_NOT_FOUND_EXCEPTION error when the standard subscription for the control has StandardsControlsUpdatable value NOT_READY_FOR_UPDATES.
     @Sendable
     @inlinable
@@ -4013,7 +4393,7 @@ public struct SecurityHub: AWSService {
 extension SecurityHub {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: SecurityHub, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4153,7 +4533,7 @@ extension SecurityHub {
     ///
     /// - Parameters:
     ///   - maxResults: The maximum number of standards to return.
-    ///   - providers: A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the standards by. For example, specify Azure to return only standards that evaluate Azure resources, or GCP to return only standards that evaluate GCP resources.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeStandardsPaginator(
@@ -4227,7 +4607,7 @@ extension SecurityHub {
     ///
     /// - Parameters:
     ///   - maxResults: The maximum number of results to return in the response.
-    ///   - providers: A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the enabled standards by. For example, specify Azure to return only enabled standards that evaluate Azure resources, or GCP to return only enabled standards that evaluate GCP resources.
     ///   - standardsSubscriptionArns: The list of the standards subscription ARNs for the standards to retrieve.
     ///   - logger: Logger used for logging
     @inlinable
@@ -4488,6 +4868,55 @@ extension SecurityHub {
         return self.getRecommendedPolicyV2Paginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``getRemediationsV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getRemediationsV2Paginator(
+        _ input: GetRemediationsV2Request,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetRemediationsV2Request, GetRemediationsV2Response> {
+        return .init(
+            input: input,
+            command: self.getRemediationsV2,
+            inputKey: \GetRemediationsV2Request.nextToken,
+            outputKey: \GetRemediationsV2Response.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getRemediationsV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Filters remediation targets based on a set of criteria. You can't use Filters together with TargetUid or MetadataUid.
+    ///   - guidanceFormat: The format of the remediation guidance examples to return. Valid values are All, AwsCli, Cli, Python, Terraform, Cdk, CloudFormation, IaC, and Template. If you don't specify a value, all formats are returned. Applies only when ShowGuidance is true.
+    ///   - maxResults: The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+    ///   - metadataUid: The unique identifier (ID) of the Security Hub exposure finding, found under the metadata.uid field of the finding. Returns the remediation targets associated with that finding. You can't use MetadataUid together with TargetUid or Filters.
+    ///   - showGuidance: Specifies whether to show remediation target guidance.
+    ///   - targetUid: The unique identifier (ID) of an existing remediation target to return. Returns the single matching target. You can't use TargetUid together with MetadataUid or Filters.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getRemediationsV2Paginator(
+        filters: RemediationFilters? = nil,
+        guidanceFormat: GuidanceFormat? = nil,
+        maxResults: Int? = nil,
+        metadataUid: String? = nil,
+        showGuidance: Bool? = nil,
+        targetUid: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetRemediationsV2Request, GetRemediationsV2Response> {
+        let input = GetRemediationsV2Request(
+            filters: filters, 
+            guidanceFormat: guidanceFormat, 
+            maxResults: maxResults, 
+            metadataUid: metadataUid, 
+            showGuidance: showGuidance, 
+            targetUid: targetUid
+        )
+        return self.getRemediationsV2Paginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``getResourcesTrendsV2(_:logger:)``.
     ///
     /// - Parameters:
@@ -4572,6 +5001,101 @@ extension SecurityHub {
             sortCriteria: sortCriteria
         )
         return self.getResourcesV2Paginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getSoftwareResourcesV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSoftwareResourcesV2Paginator(
+        _ input: GetSoftwareResourcesV2Request,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetSoftwareResourcesV2Request, GetSoftwareResourcesV2Response> {
+        return .init(
+            input: input,
+            command: self.getSoftwareResourcesV2,
+            inputKey: \GetSoftwareResourcesV2Request.nextToken,
+            outputKey: \GetSoftwareResourcesV2Response.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getSoftwareResourcesV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Filters the returned resources based on a set of criteria. You can nest composite filters up to three levels deep.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1–100. The default is 100.
+    ///   - packageName: The name of the software package, for example openssl. This value must match the PackageName returned by GetSoftwareV2.
+    ///   - packageType: The type of the software package, for example operating-system, application, or library. This value must match the PackageType returned by GetSoftwareV2.
+    ///   - packageVersion: The version of the software package, for example 3.0.8. If you omit this value, the response includes resources that contain any version of the package.
+    ///   - scopes: Limits the results to resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees resources from all accounts across the entire organization. Other accounts see only their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+    ///   - sortCriteria: The resource attribute used to sort the list of returned resources, for example Region or ResourceType. You can specify one sort criterion.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSoftwareResourcesV2Paginator(
+        filters: SoftwareFilters? = nil,
+        maxResults: Int? = nil,
+        packageName: String? = nil,
+        packageType: String? = nil,
+        packageVersion: String? = nil,
+        scopes: SoftwareScopes? = nil,
+        sortCriteria: [SortCriterion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetSoftwareResourcesV2Request, GetSoftwareResourcesV2Response> {
+        let input = GetSoftwareResourcesV2Request(
+            filters: filters, 
+            maxResults: maxResults, 
+            packageName: packageName, 
+            packageType: packageType, 
+            packageVersion: packageVersion, 
+            scopes: scopes, 
+            sortCriteria: sortCriteria
+        )
+        return self.getSoftwareResourcesV2Paginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getSoftwareV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSoftwareV2Paginator(
+        _ input: GetSoftwareV2Request,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetSoftwareV2Request, GetSoftwareV2Response> {
+        return .init(
+            input: input,
+            command: self.getSoftwareV2,
+            inputKey: \GetSoftwareV2Request.nextToken,
+            outputKey: \GetSoftwareV2Response.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getSoftwareV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filters: Filters software packages based on a set of criteria. You can nest composite filters up to three levels deep.
+    ///   - maxResults: The maximum number of results to return. Valid values are 1–100. The default is 100.
+    ///   - scopes: Limits the results to software on resources from specific organizational units or from the delegated administrator's organization. Only the delegated administrator account can use this parameter. Other accounts receive an AccessDeniedException. This parameter is optional. If you omit it, the delegated administrator sees software from all accounts across the entire organization. Other accounts see only software on their own resources. You can specify up to 10 entries in Scopes.AwsOrganizations. If multiple entries are specified, the entries are combined using OR logic.
+    ///   - sortCriteria: The software attributes used to sort the list of returned software packages. You can't sort by ResourceCount.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getSoftwareV2Paginator(
+        filters: SoftwareFilters? = nil,
+        maxResults: Int? = nil,
+        scopes: SoftwareScopes? = nil,
+        sortCriteria: [SortCriterion]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetSoftwareV2Request, GetSoftwareV2Response> {
+        let input = GetSoftwareV2Request(
+            filters: filters, 
+            maxResults: maxResults, 
+            scopes: scopes, 
+            sortCriteria: sortCriteria
+        )
+        return self.getSoftwareV2Paginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listAggregatorsV2(_:logger:)``.
@@ -4711,6 +5235,83 @@ extension SecurityHub {
             maxResults: maxResults
         )
         return self.listEnabledProductsForImportPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listExportJobsV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExportJobsV2Paginator(
+        _ input: ListExportJobsV2Request,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListExportJobsV2Request, ListExportJobsV2Response> {
+        return .init(
+            input: input,
+            command: self.listExportJobsV2,
+            inputKey: \ListExportJobsV2Request.nextToken,
+            outputKey: \ListExportJobsV2Response.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listExportJobsV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - dataType: Filters the results to export jobs that produce the specified data type.
+    ///   - maxResults: The maximum number of results to return in a single call. Valid range is 1–20.
+    ///   - status: Filters the results to export jobs that have the specified status.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExportJobsV2Paginator(
+        dataType: ExportDataType? = nil,
+        maxResults: Int? = nil,
+        status: ExportStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListExportJobsV2Request, ListExportJobsV2Response> {
+        let input = ListExportJobsV2Request(
+            dataType: dataType, 
+            maxResults: maxResults, 
+            status: status
+        )
+        return self.listExportJobsV2Paginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listExposuresByRemediationV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExposuresByRemediationV2Paginator(
+        _ input: ListExposuresByRemediationV2Request,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListExposuresByRemediationV2Request, ListExposuresByRemediationV2Response> {
+        return .init(
+            input: input,
+            command: self.listExposuresByRemediationV2,
+            inputKey: \ListExposuresByRemediationV2Request.nextToken,
+            outputKey: \ListExposuresByRemediationV2Response.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listExposuresByRemediationV2(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of results to return. Valid range is 1-100. If you don't specify a value, the operation returns up to 25 results.
+    ///   - targetUid: The unique identifier (ID) of an existing remediation target to list exposure findings for.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listExposuresByRemediationV2Paginator(
+        maxResults: Int? = nil,
+        targetUid: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListExposuresByRemediationV2Request, ListExposuresByRemediationV2Response> {
+        let input = ListExposuresByRemediationV2Request(
+            maxResults: maxResults, 
+            targetUid: targetUid
+        )
+        return self.listExposuresByRemediationV2Paginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listFindingAggregators(_:logger:)``.
@@ -4917,7 +5518,7 @@ extension SecurityHub {
     ///
     /// - Parameters:
     ///   - maxResults:  An optional parameter that limits the total results of the API response to the specified number. If this parameter isn't provided in the request, the results include the first 25 security controls that apply to the specified standard. The results also include a NextToken parameter that you can use in a subsequent API call to get the next 25 controls. This repeats until all controls for the standard are returned.
-    ///   - providers: A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources.
+    ///   - providers: A list of cloud providers to filter the security control definitions by. For example, specify Azure to return only controls that evaluate Azure resources, or GCP to return only controls that evaluate GCP resources.
     ///   - standardsArn:  The Amazon Resource Name (ARN) of the standard that you want to view controls for.
     ///   - logger: Logger used for logging
     @inlinable
@@ -5112,6 +5713,21 @@ extension SecurityHub.GetRecommendedPolicyV2Request: AWSPaginateToken {
     }
 }
 
+extension SecurityHub.GetRemediationsV2Request: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SecurityHub.GetRemediationsV2Request {
+        return .init(
+            filters: self.filters,
+            guidanceFormat: self.guidanceFormat,
+            maxResults: self.maxResults,
+            metadataUid: self.metadataUid,
+            nextToken: token,
+            showGuidance: self.showGuidance,
+            targetUid: self.targetUid
+        )
+    }
+}
+
 extension SecurityHub.GetResourcesTrendsV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetResourcesTrendsV2Request {
@@ -5128,6 +5744,35 @@ extension SecurityHub.GetResourcesTrendsV2Request: AWSPaginateToken {
 extension SecurityHub.GetResourcesV2Request: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> SecurityHub.GetResourcesV2Request {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            scopes: self.scopes,
+            sortCriteria: self.sortCriteria
+        )
+    }
+}
+
+extension SecurityHub.GetSoftwareResourcesV2Request: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SecurityHub.GetSoftwareResourcesV2Request {
+        return .init(
+            filters: self.filters,
+            maxResults: self.maxResults,
+            nextToken: token,
+            packageName: self.packageName,
+            packageType: self.packageType,
+            packageVersion: self.packageVersion,
+            scopes: self.scopes,
+            sortCriteria: self.sortCriteria
+        )
+    }
+}
+
+extension SecurityHub.GetSoftwareV2Request: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SecurityHub.GetSoftwareV2Request {
         return .init(
             filters: self.filters,
             maxResults: self.maxResults,
@@ -5175,6 +5820,29 @@ extension SecurityHub.ListEnabledProductsForImportRequest: AWSPaginateToken {
         return .init(
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension SecurityHub.ListExportJobsV2Request: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SecurityHub.ListExportJobsV2Request {
+        return .init(
+            dataType: self.dataType,
+            maxResults: self.maxResults,
+            nextToken: token,
+            status: self.status
+        )
+    }
+}
+
+extension SecurityHub.ListExposuresByRemediationV2Request: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> SecurityHub.ListExposuresByRemediationV2Request {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            targetUid: self.targetUid
         )
     }
 }

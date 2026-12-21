@@ -27,6 +27,35 @@ extension PartnerCentralSelling {
 
     public enum AccessDeniedExceptionErrorCode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case incompatibleBenefitAwsPartnerState = "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE"
+        case opportunityBulkJobNotEnabled = "OPPORTUNITY_BULK_JOB_NOT_ENABLED"
+        case searchOpportunitiesDataNotRoutedToDdb = "SEARCH_OPPORTUNITIES_DATA_NOT_ROUTED_TO_DDB"
+        case searchOpportunitiesNotEnabled = "SEARCH_OPPORTUNITIES_NOT_ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AggregatableField: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Group by whether the customer qualifies for account planning.
+        case accountPlanningQualification = "ACCOUNT_PLANNING_QUALIFICATION"
+        /// Group by the industry of the customer, as classified by AWS.
+        case awsIndustry = "AWS_INDUSTRY"
+        /// Group by the country of the customer.
+        case country = "COUNTRY"
+        /// Group by the enrichment status of the customer account.
+        case enrichmentStatus = "ENRICHMENT_STATUS"
+        /// Group by the geographic area of the customer.
+        case geo = "GEO"
+        /// Group by the AWS Marketplace engagement score of the customer.
+        case marketplaceEngagementScore = "MARKETPLACE_ENGAGEMENT_SCORE"
+        /// Group by the AWS programs that the customer is eligible for.
+        case programEligibility = "PROGRAM_ELIGIBILITY"
+        /// Group by the region of the customer.
+        case region = "REGION"
+        /// Group by the market segment of the customer.
+        case segment = "SEGMENT"
+        /// Group by the category of the recommended solution.
+        case solutionCategory = "SOLUTION_CATEGORY"
+        /// Group by the score of the recommended solution.
+        case solutionScore = "SOLUTION_SCORE"
         public var description: String { return self.rawValue }
     }
 
@@ -132,6 +161,62 @@ extension PartnerCentralSelling {
         public var description: String { return self.rawValue }
     }
 
+    public enum BulkFileFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case csv = "CSV"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BulkJobStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The job finished processing all records. Some records might have failed.
+        case completed = "COMPLETED"
+        /// The job failed. See FailureReason for details.
+        case failed = "FAILED"
+        /// The job is processing records.
+        case inProgress = "IN_PROGRESS"
+        /// The job was created and is waiting to start.
+        case submitted = "SUBMITTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BulkOperationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The job creates new opportunities.
+        case bulkCreate = "BULK_CREATE"
+        /// The job updates existing opportunities.
+        case bulkUpdate = "BULK_UPDATE"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BulkRecordStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The record failed.
+        case failed = "FAILED"
+        /// The record was processed successfully.
+        case succeeded = "SUCCEEDED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BulkReportStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The report is ready to download.
+        case available = "AVAILABLE"
+        /// The report was generated but its retention window has passed, so the
+        /// stored file no longer exists and no download URL can be issued.
+        case expired = "EXPIRED"
+        /// The report couldn't be generated. See FailureReason for details.
+        case failed = "FAILED"
+        /// The report is being generated.
+        case inProgress = "IN_PROGRESS"
+        /// The report hasn't been generated yet.
+        case notStarted = "NOT_STARTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BulkReportType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Reserved for future use.
+        case allRecords = "ALL_RECORDS"
+        /// The report covers only the records that failed.
+        case failedRecords = "FAILED_RECORDS"
+        public var description: String { return self.rawValue }
+    }
+
     public enum Channel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case awsMarketingCentral = "AWS Marketing Central"
         case contentSyndication = "Content Syndication"
@@ -184,6 +269,13 @@ extension PartnerCentralSelling {
         case oracleCloud = "Oracle Cloud"
         case other = "*Other"
         case otherCostOptimization = "Other- Cost Optimization"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ContactWindow: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case afternoon = "AFTERNOON"
+        case evening = "EVENING"
+        case morning = "MORNING"
         public var description: String { return self.rawValue }
     }
 
@@ -612,6 +704,32 @@ extension PartnerCentralSelling {
         public var description: String { return self.rawValue }
     }
 
+    public enum CustomerAccountFailureReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The customer is already mapped by another customer account. ExistingCustomerAccountArn identifies that account.
+        case duplicateCustomerMatch = "DUPLICATE_CUSTOMER_MATCH"
+        /// An error occurred while processing the customer account.
+        case processingError = "PROCESSING_ERROR"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DayOfWeek: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The day is Friday.
+        case friday = "FRIDAY"
+        /// The day is Monday.
+        case monday = "MONDAY"
+        /// The day is Saturday.
+        case saturday = "SATURDAY"
+        /// The day is Sunday.
+        case sunday = "SUNDAY"
+        /// The day is Thursday.
+        case thursday = "THURSDAY"
+        /// The day is Tuesday.
+        case tuesday = "TUESDAY"
+        /// The day is Wednesday.
+        case wednesday = "WEDNESDAY"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DeliveryModel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case byolOrAmi = "BYOL or AMI"
         case managedServices = "Managed Services"
@@ -623,13 +741,23 @@ extension PartnerCentralSelling {
     }
 
     public enum EngagementContextType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case customerAccount = "CustomerAccount"
         case customerProject = "CustomerProject"
         case lead = "Lead"
         case prospectingResult = "ProspectingResult"
         public var description: String { return self.rawValue }
     }
 
+    public enum EngagementGroupSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Sort by the number of engagements in the group.
+        case count = "Count"
+        /// Sort by the date and time when the group was last updated.
+        case updatedAt = "UpdatedAt"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EngagementInvitationPayloadType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case accountPlanningInvitation = "AccountPlanningInvitation"
         case leadInvitation = "LeadInvitation"
         case opportunityInvitation = "OpportunityInvitation"
         public var description: String { return self.rawValue }
@@ -642,13 +770,175 @@ extension PartnerCentralSelling {
         public var description: String { return self.rawValue }
     }
 
+    public enum EngagementSearchFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Filter on the context type field.
+        case contextType = "ContextType"
+        /// Filter on the created at field.
+        case createdAt = "CreatedAt"
+        /// Filter on the engagement id field.
+        case engagementId = "EngagementId"
+        /// Filter on the last modified at field.
+        case lastModifiedAt = "LastModifiedAt"
+        /// Filter on the lead customer aws maturity field.
+        case leadCustomerAwsMaturity = "LeadCustomerAwsMaturity"
+        /// Filter on the lead customer company name field.
+        case leadCustomerCompanyName = "LeadCustomerCompanyName"
+        /// Filter on the lead customer country code field.
+        case leadCustomerCountryCode = "LeadCustomerCountryCode"
+        /// Filter on the lead customer industry field.
+        case leadCustomerIndustry = "LeadCustomerIndustry"
+        /// Filter on the lead customer market segment field.
+        case leadCustomerMarketSegment = "LeadCustomerMarketSegment"
+        /// Filter on the lead interactions contact business title field.
+        case leadInteractionsContactBusinessTitle = "LeadInteractionsContactBusinessTitle"
+        /// Filter on the lead interactions contact first name field.
+        case leadInteractionsContactFirstName = "LeadInteractionsContactFirstName"
+        /// Filter on the lead interactions contact last name field.
+        case leadInteractionsContactLastName = "LeadInteractionsContactLastName"
+        /// Filter on the lead interactions source name field.
+        case leadInteractionsSourceName = "LeadInteractionsSourceName"
+        /// Filter on the lead interactions source type field.
+        case leadInteractionsSourceType = "LeadInteractionsSourceType"
+        /// Filter on the lead interactions usecase field.
+        case leadInteractionsUsecase = "LeadInteractionsUsecase"
+        /// Filter on the lead qualification status field.
+        case leadQualificationStatus = "LeadQualificationStatus"
+        /// Filter on the lead readiness score field.
+        case leadReadinessScore = "LeadReadinessScore"
+        /// Filter on the member count field.
+        case memberCount = "MemberCount"
+        /// Filter on the partner id field.
+        case partnerId = "PartnerId"
+        /// Filter on the prospecting customer company size field.
+        case prospectingCustomerCompanySize = "ProspectingCustomerCompanySize"
+        /// Filter on the prospecting customer country field.
+        case prospectingCustomerCountry = "ProspectingCustomerCountry"
+        /// Filter on the prospecting customer geo field.
+        case prospectingCustomerGeo = "ProspectingCustomerGeo"
+        /// Filter on the prospecting customer industry field.
+        case prospectingCustomerIndustry = "ProspectingCustomerIndustry"
+        /// Filter on the prospecting customer region field.
+        case prospectingCustomerRegion = "ProspectingCustomerRegion"
+        /// Filter on the prospecting customer segment field.
+        case prospectingCustomerSegment = "ProspectingCustomerSegment"
+        /// Filter on the prospecting insights marketplace engagement score field.
+        case prospectingInsightsMarketplaceEngagementScore = "ProspectingInsightsMarketplaceEngagementScore"
+        /// Filter on the prospecting insights solution category field.
+        case prospectingInsightsSolutionCategory = "ProspectingInsightsSolutionCategory"
+        /// Filter on the prospecting insights solution sub category field.
+        case prospectingInsightsSolutionSubCategory = "ProspectingInsightsSolutionSubCategory"
+        /// Filter on the title field.
+        case title = "Title"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum EngagementSearchSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Sort by the created at field.
+        case createdAt = "CreatedAt"
+        /// Sort by the engagement id field.
+        case engagementId = "EngagementId"
+        /// Sort by the last modified at field.
+        case lastModifiedAt = "LastModifiedAt"
+        /// Sort by the lead customer aws maturity field.
+        case leadCustomerAwsMaturity = "LeadCustomerAwsMaturity"
+        /// Sort by the lead customer company name field.
+        case leadCustomerCompanyName = "LeadCustomerCompanyName"
+        /// Sort by the lead customer country code field.
+        case leadCustomerCountryCode = "LeadCustomerCountryCode"
+        /// Sort by the lead customer industry field.
+        case leadCustomerIndustry = "LeadCustomerIndustry"
+        /// Sort by the lead customer market segment field.
+        case leadCustomerMarketSegment = "LeadCustomerMarketSegment"
+        /// Sort by the lead interactions contact business title field.
+        case leadInteractionsContactBusinessTitle = "LeadInteractionsContactBusinessTitle"
+        /// Sort by the lead interactions contact first name field.
+        case leadInteractionsContactFirstName = "LeadInteractionsContactFirstName"
+        /// Sort by the lead interactions contact last name field.
+        case leadInteractionsContactLastName = "LeadInteractionsContactLastName"
+        /// Sort by the lead interactions usecase field.
+        case leadInteractionsUsecase = "LeadInteractionsUsecase"
+        /// Sort by the lead qualification status field.
+        case leadQualificationStatus = "LeadQualificationStatus"
+        /// Sort by the lead readiness score field.
+        case leadReadinessScore = "LeadReadinessScore"
+        /// Sort by the member count field.
+        case memberCount = "MemberCount"
+        /// Sort by the partner id field.
+        case partnerId = "PartnerId"
+        /// Sort by the prospecting customer company size field.
+        case prospectingCustomerCompanySize = "ProspectingCustomerCompanySize"
+        /// Sort by the prospecting customer country field.
+        case prospectingCustomerCountry = "ProspectingCustomerCountry"
+        /// Sort by the prospecting customer geo field.
+        case prospectingCustomerGeo = "ProspectingCustomerGeo"
+        /// Sort by the prospecting customer industry field.
+        case prospectingCustomerIndustry = "ProspectingCustomerIndustry"
+        /// Sort by the prospecting customer region field.
+        case prospectingCustomerRegion = "ProspectingCustomerRegion"
+        /// Sort by the prospecting customer segment field.
+        case prospectingCustomerSegment = "ProspectingCustomerSegment"
+        /// Sort by the prospecting insights marketplace engagement score field.
+        case prospectingInsightsMarketplaceEngagementScore = "ProspectingInsightsMarketplaceEngagementScore"
+        /// Sort by the prospecting insights solution category field.
+        case prospectingInsightsSolutionCategory = "ProspectingInsightsSolutionCategory"
+        /// Sort by the prospecting insights solution sub category field.
+        case prospectingInsightsSolutionSubCategory = "ProspectingInsightsSolutionSubCategory"
+        /// Sort by the title field.
+        case title = "Title"
+        public var description: String { return self.rawValue }
+    }
+
     public enum EngagementSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case createdDate = "CreatedDate"
         public var description: String { return self.rawValue }
     }
 
+    public enum EnrichmentStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The customer account needs your action. See ReasonCode and Message for details.
+        case actionRequired = "ACTION_REQUIRED"
+        /// AWS matched the customer account to a customer and added enrichment information.
+        case enriched = "ENRICHED"
+        /// AWS couldn't match the customer account to a customer.
+        case noMatchFound = "NO_MATCH_FOUND"
+        /// AWS is matching the customer account to a customer.
+        case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ExpectedContractDurationTerm: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case months = "Months"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FilterableField: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Filter by whether the customer qualifies for account planning.
+        case accountPlanningQualification = "ACCOUNT_PLANNING_QUALIFICATION"
+        /// Filter by the industry of the customer, as classified by AWS.
+        case awsIndustry = "AWS_INDUSTRY"
+        /// Filter by the customer company name.
+        case companyName = "COMPANY_NAME"
+        /// Filter by the country of the customer.
+        case country = "COUNTRY"
+        /// Filter by the date when the customer account was created.
+        case createdDate = "CREATED_DATE"
+        /// Filter by the enrichment status of the customer account.
+        case enrichmentStatus = "ENRICHMENT_STATUS"
+        /// Filter by the geographic area of the customer.
+        case geo = "GEO"
+        /// Filter by the import that created the customer account.
+        case importId = "IMPORT_ID"
+        /// Filter by the date when the customer account was last modified.
+        case lastModifiedDate = "LAST_MODIFIED_DATE"
+        /// Filter by the AWS Marketplace engagement score of the customer.
+        case marketplaceEngagementScore = "MARKETPLACE_ENGAGEMENT_SCORE"
+        /// Filter by the AWS programs that the customer is eligible for.
+        case programEligibility = "PROGRAM_ELIGIBILITY"
+        /// Filter by the market segment of the customer.
+        case segment = "SEGMENT"
+        /// Filter by the category of the recommended solution.
+        case solutionCategory = "SOLUTION_CATEGORY"
+        /// Filter by the score of the recommended solution.
+        case solutionScore = "SOLUTION_SCORE"
         public var description: String { return self.rawValue }
     }
 
@@ -729,6 +1019,61 @@ extension PartnerCentralSelling {
         public var description: String { return self.rawValue }
     }
 
+    public enum OpportunitySearchFilterName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case apnPrograms = "ApnPrograms"
+        case awsAccountId = "AwsAccountId"
+        case awsMarketplaceSolution = "AwsMarketplaceSolution"
+        case cosellMotion = "CosellMotion"
+        case countryCode = "CountryCode"
+        case createdDate = "CreatedDate"
+        case customerCompanyName = "CustomerCompanyName"
+        case engagementScore = "EngagementScore"
+        case estimatedMrr = "EstimatedMrr"
+        case industry = "Industry"
+        case lastModifiedDate = "LastModifiedDate"
+        case nextStep = "NextStep"
+        case offerId = "OfferId"
+        case offerSetId = "OfferSetId"
+        case opportunityId = "OpportunityId"
+        case opportunityOwner = "OpportunityOwner"
+        case opportunityType = "OpportunityType"
+        case origin = "Origin"
+        case partnerOpportunityIdentifier = "PartnerOpportunityIdentifier"
+        case partnerProjectTitle = "PartnerProjectTitle"
+        case reviewStatus = "ReviewStatus"
+        case stage = "Stage"
+        case tags = "Tags"
+        case targetCloseDate = "TargetCloseDate"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OpportunitySearchSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case apnPrograms = "ApnPrograms"
+        case awsAccountId = "AwsAccountId"
+        case cosellMotion = "CosellMotion"
+        case countryCode = "CountryCode"
+        case createdDate = "CreatedDate"
+        case customerCompanyName = "CustomerCompanyName"
+        case engagementScore = "EngagementScore"
+        case estimatedMrr = "EstimatedMrr"
+        case industry = "Industry"
+        case lastModifiedDate = "LastModifiedDate"
+        case nextStep = "NextStep"
+        case offerId = "OfferId"
+        case offerSetId = "OfferSetId"
+        case opportunityId = "OpportunityId"
+        case opportunityOwner = "OpportunityOwner"
+        case opportunityType = "OpportunityType"
+        case origin = "Origin"
+        case partnerOpportunityIdentifier = "PartnerOpportunityIdentifier"
+        case partnerProjectTitle = "PartnerProjectTitle"
+        case reviewStatus = "ReviewStatus"
+        case stage = "Stage"
+        case tags = "Tags"
+        case targetCloseDate = "TargetCloseDate"
+        public var description: String { return self.rawValue }
+    }
+
     public enum OpportunitySortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case createdDate = "CreatedDate"
         case customerCompanyName = "CustomerCompanyName"
@@ -780,6 +1125,16 @@ extension PartnerCentralSelling {
         case failed = "FAILED"
         case inProgress = "IN_PROGRESS"
         case pending = "PENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ReadinessLevel: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Leads with low potential that are suited to a nurture campaign.
+        case lowPotential = "LowPotential"
+        /// Leads that are suited to a marketing campaign rather than direct outreach.
+        case marketingReady = "MarketingReady"
+        /// Leads that are ready for direct sales outreach.
+        case salesReady = "SalesReady"
         public var description: String { return self.rawValue }
     }
 
@@ -878,6 +1233,13 @@ extension PartnerCentralSelling {
         public var description: String { return self.rawValue }
     }
 
+    public enum SearchEngagementScore: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case high = "High"
+        case low = "Low"
+        case medium = "Medium"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SolutionSortName: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case category = "Category"
         case createddate = "CreatedDate"
@@ -902,6 +1264,20 @@ extension PartnerCentralSelling {
     public enum SortOrder: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case ascending = "ASCENDING"
         case descending = "DESCENDING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SortableField: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Sort by the customer company name.
+        case companyName = "COMPANY_NAME"
+        /// Sort by the date when the customer account was created.
+        case createdDate = "CREATED_DATE"
+        /// Sort by the date when the customer account was last modified.
+        case lastModifiedDate = "LAST_MODIFIED_DATE"
+        /// Sort by the AWS Marketplace engagement score. Scores sort in the order High, Medium, Low, with accounts that have no score last.
+        case marketplaceEngagementScore = "MARKETPLACE_ENGAGEMENT_SCORE"
+        /// Sort by the score of the recommended solution. Scores sort in the order High, Medium, Low, with accounts that have no score last.
+        case solutionScore = "SOLUTION_SCORE"
         public var description: String { return self.rawValue }
     }
 
@@ -950,6 +1326,8 @@ extension PartnerCentralSelling {
     }
 
     public enum EngagementContextPayload: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The customer account context for account planning. This field appears only when the context type is CustomerAccount.
+        case customerAccount(CustomerAccountContext)
         /// Contains detailed information about a customer project when the context type is "CustomerProject". This field is present only when the Type in EngagementContextDetails is set to "CustomerProject".
         case customerProject(CustomerProjectsContext)
         /// Contains detailed information about a lead when the context type is "Lead". This field is present only when the Type in EngagementContextDetails is set to "Lead".
@@ -967,6 +1345,9 @@ extension PartnerCentralSelling {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .customerAccount:
+                let value = try container.decode(CustomerAccountContext.self, forKey: .customerAccount)
+                self = .customerAccount(value)
             case .customerProject:
                 let value = try container.decode(CustomerProjectsContext.self, forKey: .customerProject)
                 self = .customerProject(value)
@@ -982,6 +1363,8 @@ extension PartnerCentralSelling {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .customerAccount(let value):
+                try container.encode(value, forKey: .customerAccount)
             case .customerProject(let value):
                 try container.encode(value, forKey: .customerProject)
             case .lead(let value):
@@ -993,6 +1376,8 @@ extension PartnerCentralSelling {
 
         public func validate(name: String) throws {
             switch self {
+            case .customerAccount(let value):
+                try value.validate(name: "\(name).customerAccount")
             case .customerProject(let value):
                 try value.validate(name: "\(name).customerProject")
             case .lead(let value):
@@ -1003,13 +1388,161 @@ extension PartnerCentralSelling {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case customerAccount = "CustomerAccount"
             case customerProject = "CustomerProject"
             case lead = "Lead"
             case prospectingResult = "ProspectingResult"
         }
     }
 
+    public enum EngagementSearchFilterValue: AWSEncodableShape, Sendable {
+        /// A date-time value in RFC 3339 format, used by the range comparisons on date fields.
+        case dateValue(Date)
+        /// An integral numeric value, used by the range comparisons on numeric fields.
+        case longValue(Int64)
+        /// A list of 1 to 20 string values, used by ContainsAny and ContainsAll.
+        case stringListValue([String])
+        /// A single string value, used by EqualsTo, ContainsAny, and ContainsAll.
+        case stringValue(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .dateValue(let value):
+                try container.encode(value, forKey: .dateValue)
+            case .longValue(let value):
+                try container.encode(value, forKey: .longValue)
+            case .stringListValue(let value):
+                try container.encode(value, forKey: .stringListValue)
+            case .stringValue(let value):
+                try container.encode(value, forKey: .stringValue)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .stringListValue(let value):
+                try value.forEach {
+                    try validate($0, name: "stringListValue[]", parent: name, max: 255)
+                    try validate($0, name: "stringListValue[]", parent: name, min: 1)
+                }
+                try self.validate(value, name: "stringListValue", parent: name, max: 20)
+                try self.validate(value, name: "stringListValue", parent: name, min: 1)
+            case .stringValue(let value):
+                try self.validate(value, name: "stringValue", parent: name, max: 255)
+                try self.validate(value, name: "stringValue", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateValue = "DateValue"
+            case longValue = "LongValue"
+            case stringListValue = "StringListValue"
+            case stringValue = "StringValue"
+        }
+    }
+
+    public enum FilterValue: AWSEncodableShape, Sendable {
+        /// A date and time value, used by the range comparisons on date fields.
+        case dateValue(Date)
+        /// Reserved for future use.
+        case longValue(Int64)
+        /// A list of 1 to 20 string values, used by ContainsAny and ContainsAll.
+        case stringListValue([String])
+        /// A single string value, used by EqualsTo.
+        case stringValue(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .dateValue(let value):
+                try container.encode(value, forKey: .dateValue)
+            case .longValue(let value):
+                try container.encode(value, forKey: .longValue)
+            case .stringListValue(let value):
+                try container.encode(value, forKey: .stringListValue)
+            case .stringValue(let value):
+                try container.encode(value, forKey: .stringValue)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .stringListValue(let value):
+                try self.validate(value, name: "stringListValue", parent: name, max: 20)
+                try self.validate(value, name: "stringListValue", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateValue = "DateValue"
+            case longValue = "LongValue"
+            case stringListValue = "StringListValue"
+            case stringValue = "StringValue"
+        }
+    }
+
+    public enum OpportunitySearchFilterValue: AWSEncodableShape, Sendable {
+        /// A date-time value in RFC 3339 format, used by the range comparisons on date fields.
+        case dateValue(Date)
+        /// A fractional numeric value, used by the range comparisons on numeric amount fields such as EstimatedMrr.
+        case doubleValue(Double)
+        /// An integral numeric value, used by the range comparisons on integral numeric fields.
+        case longValue(Int64)
+        /// A list of string values. Used by ContainsAny or ContainsAll to match against multiple values.
+        case stringListValue([String])
+        /// A single string value. Used by EqualsTo, and by ContainsAny or ContainsAll for a single-value match.
+        case stringValue(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .dateValue(let value):
+                try container.encode(value, forKey: .dateValue)
+            case .doubleValue(let value):
+                try container.encode(value, forKey: .doubleValue)
+            case .longValue(let value):
+                try container.encode(value, forKey: .longValue)
+            case .stringListValue(let value):
+                try container.encode(value, forKey: .stringListValue)
+            case .stringValue(let value):
+                try container.encode(value, forKey: .stringValue)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .stringListValue(let value):
+                try value.forEach {
+                    try validate($0, name: "stringListValue[]", parent: name, max: 255)
+                    try validate($0, name: "stringListValue[]", parent: name, min: 1)
+                }
+                try self.validate(value, name: "stringListValue", parent: name, max: 20)
+                try self.validate(value, name: "stringListValue", parent: name, min: 1)
+            case .stringValue(let value):
+                try self.validate(value, name: "stringValue", parent: name, max: 255)
+                try self.validate(value, name: "stringValue", parent: name, min: 1)
+            default:
+                break
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dateValue = "DateValue"
+            case doubleValue = "DoubleValue"
+            case longValue = "LongValue"
+            case stringListValue = "StringListValue"
+            case stringValue = "StringValue"
+        }
+    }
+
     public enum Payload: AWSEncodableShape & AWSDecodableShape, Sendable {
+        /// The content of an account-planning invitation. This field is present when the invitation is for account planning.
+        case accountPlanningInvitation(AccountPlanningInvitationPayload)
         /// Specifies the details of the lead invitation within the Engagement Invitation payload. This data helps partners understand the lead context, customer information, and interaction history for the lead opportunity from AWS.
         case leadInvitation(LeadInvitationPayload)
         /// Specifies the details of the opportunity invitation within the Engagement Invitation payload. This data helps partners understand the context, scope, and expected involvement for the opportunity from AWS.
@@ -1025,6 +1558,9 @@ extension PartnerCentralSelling {
                 throw DecodingError.dataCorrupted(context)
             }
             switch key {
+            case .accountPlanningInvitation:
+                let value = try container.decode(AccountPlanningInvitationPayload.self, forKey: .accountPlanningInvitation)
+                self = .accountPlanningInvitation(value)
             case .leadInvitation:
                 let value = try container.decode(LeadInvitationPayload.self, forKey: .leadInvitation)
                 self = .leadInvitation(value)
@@ -1037,6 +1573,8 @@ extension PartnerCentralSelling {
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
             switch self {
+            case .accountPlanningInvitation(let value):
+                try container.encode(value, forKey: .accountPlanningInvitation)
             case .leadInvitation(let value):
                 try container.encode(value, forKey: .leadInvitation)
             case .opportunityInvitation(let value):
@@ -1046,6 +1584,8 @@ extension PartnerCentralSelling {
 
         public func validate(name: String) throws {
             switch self {
+            case .accountPlanningInvitation(let value):
+                try value.validate(name: "\(name).accountPlanningInvitation")
             case .leadInvitation(let value):
                 try value.validate(name: "\(name).leadInvitation")
             case .opportunityInvitation(let value):
@@ -1054,6 +1594,7 @@ extension PartnerCentralSelling {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case accountPlanningInvitation = "AccountPlanningInvitation"
             case leadInvitation = "LeadInvitation"
             case opportunityInvitation = "OpportunityInvitation"
         }
@@ -1062,7 +1603,7 @@ extension PartnerCentralSelling {
     public enum ResourceSnapshotPayload: AWSDecodableShape, Sendable {
         /// Provides a comprehensive view of AwsOpportunitySummaryFullView template.
         case awsOpportunitySummaryFullView(AwsOpportunitySummaryFullView)
-        ///  An object that contains an opportunity's subset of fields.
+        /// An object that contains an opportunity's subset of fields.
         case opportunitySummary(OpportunitySummaryView)
 
         public init(from decoder: Decoder) throws {
@@ -1091,6 +1632,7 @@ extension PartnerCentralSelling {
     }
 
     public enum UpdateEngagementContextPayload: AWSEncodableShape, Sendable {
+        /// Contains the updated details of a customer project when the context type is CustomerProject.
         case customerProject(CustomerProjectsContext)
         /// Contains updated information about a lead when the context type is "Lead". This field is present only when updating a lead context within the engagement.
         case lead(UpdateLeadContext)
@@ -1132,7 +1674,7 @@ extension PartnerCentralSelling {
     public struct AcceptEngagementInvitationRequest: AWSEncodableShape {
         /// The CatalogType parameter specifies the catalog associated with the engagement invitation. Accepted values are AWS and Sandbox, which determine the environment in which the engagement invitation is managed.
         public let catalog: String
-        ///  The Identifier parameter in the AcceptEngagementInvitationRequest specifies the unique identifier of the EngagementInvitation to be accepted. Providing the correct identifier ensures that the intended invitation is accepted.
+        /// The Identifier parameter in the AcceptEngagementInvitationRequest specifies the unique identifier of the EngagementInvitation to be accepted. Providing the correct identifier ensures that the intended invitation is accepted.
         public let identifier: String
 
         @inlinable
@@ -1153,6 +1695,7 @@ extension PartnerCentralSelling {
     }
 
     public struct AccessDeniedException: AWSErrorShape {
+        /// A message that describes why access was denied.
         public let message: String?
         /// The reason why access was denied for the requested operation.
         public let reason: AccessDeniedExceptionErrorCode?
@@ -1211,6 +1754,74 @@ extension PartnerCentralSelling {
             case industry = "Industry"
             case otherIndustry = "OtherIndustry"
             case websiteUrl = "WebsiteUrl"
+        }
+    }
+
+    public struct AccountCustomer: AWSEncodableShape & AWSDecodableShape {
+        /// The name of the customer company.
+        public let companyName: String
+        /// The country of the customer company, as an ISO 3166-1 alpha-2 country code.
+        public let countryCode: CountryCode?
+        /// The industry classification of the customer company.
+        public let industry: String?
+        /// The website URL of the customer company.
+        public let websiteUrl: String?
+
+        @inlinable
+        public init(companyName: String, countryCode: CountryCode? = nil, industry: String? = nil, websiteUrl: String? = nil) {
+            self.companyName = companyName
+            self.countryCode = countryCode
+            self.industry = industry
+            self.websiteUrl = websiteUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.companyName, name: "companyName", parent: name, pattern: "^(?s).{1,120}$")
+            try self.validate(self.industry, name: "industry", parent: name, max: 255)
+            try self.validate(self.websiteUrl, name: "websiteUrl", parent: name, max: 255)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case companyName = "CompanyName"
+            case countryCode = "CountryCode"
+            case industry = "Industry"
+            case websiteUrl = "WebsiteUrl"
+        }
+    }
+
+    public struct AccountPlanningInvitationPayload: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier of the customer account that the plan concerns, as an Amazon Resource Name (ARN) or a customer account identifier.
+        public let accountIdentifier: String?
+        /// A caller-supplied snapshot of the customer company's identity, so that the receiver can tell which account the plan concerns even when the account isn't yet mapped to an AWS account.
+        public let customer: AccountCustomer?
+        /// When the sender prefers to be contacted about this account plan. This information is advisory.
+        public let preferredContact: PreferredContactWindow?
+        /// The sender's contact information for this account plan.
+        public let senderContacts: [SenderContact]?
+
+        @inlinable
+        public init(accountIdentifier: String? = nil, customer: AccountCustomer? = nil, preferredContact: PreferredContactWindow? = nil, senderContacts: [SenderContact]? = nil) {
+            self.accountIdentifier = accountIdentifier
+            self.customer = customer
+            self.preferredContact = preferredContact
+            self.senderContacts = senderContacts
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountIdentifier, name: "accountIdentifier", parent: name, pattern: "^(arn:.*|cust-acc-[0-9a-z]{13})$")
+            try self.customer?.validate(name: "\(name).customer")
+            try self.senderContacts?.forEach {
+                try $0.validate(name: "\(name).senderContacts[]")
+            }
+            try self.validate(self.senderContacts, name: "senderContacts", parent: name, max: 3)
+            try self.validate(self.senderContacts, name: "senderContacts", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIdentifier = "AccountIdentifier"
+            case customer = "Customer"
+            case preferredContact = "PreferredContact"
+            case senderContacts = "SenderContacts"
         }
     }
 
@@ -1323,6 +1934,47 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct AggregationRequest: AWSEncodableShape {
+        /// The field to group the customer accounts by. Specify one field.
+        public let groupBy: [AggregatableField]
+
+        @inlinable
+        public init(groupBy: [AggregatableField]) {
+            self.groupBy = groupBy
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.groupBy, name: "groupBy", parent: name, max: 2)
+            try self.validate(self.groupBy, name: "groupBy", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case groupBy = "GroupBy"
+        }
+    }
+
+    public struct AggregationResult: AWSDecodableShape {
+        /// The groups of customer accounts, one for each value of the field, with the number of accounts in each group.
+        public let buckets: [Bucket]
+        /// The field that the customer accounts are grouped by.
+        public let groupBy: [AggregatableField]
+        /// The number of customer accounts that have a value not included in Buckets.
+        public let otherCount: Int
+
+        @inlinable
+        public init(buckets: [Bucket], groupBy: [AggregatableField], otherCount: Int) {
+            self.buckets = buckets
+            self.groupBy = groupBy
+            self.otherCount = otherCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case buckets = "Buckets"
+            case groupBy = "GroupBy"
+            case otherCount = "OtherCount"
+        }
+    }
+
     public struct AssignOpportunityRequest: AWSEncodableShape {
         /// Specifies the user or team member responsible for managing the assigned opportunity. This field identifies the Assignee based on the partner's internal team structure. Ensure that the email address is associated with a registered user in your Partner Central account.
         public let assignee: AssigneeContact
@@ -1417,6 +2069,182 @@ extension PartnerCentralSelling {
             case opportunityIdentifier = "OpportunityIdentifier"
             case relatedEntityIdentifier = "RelatedEntityIdentifier"
             case relatedEntityType = "RelatedEntityType"
+        }
+    }
+
+    public struct AwsEnrichment: AWSDecodableShape {
+        /// Information about the customer that AWS provides.
+        public let customer: AwsEnrichmentCustomer?
+        /// Insights that AWS computes for the customer.
+        public let insights: AwsEnrichmentInsights?
+
+        @inlinable
+        public init(customer: AwsEnrichmentCustomer? = nil, insights: AwsEnrichmentInsights? = nil) {
+            self.customer = customer
+            self.insights = insights
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customer = "Customer"
+            case insights = "Insights"
+        }
+    }
+
+    public struct AwsEnrichmentCustomer: AWSDecodableShape {
+        /// The name of the customer, as recorded by AWS.
+        public let accountName: String?
+        /// The size of the customer company.
+        public let companySize: String?
+        /// The country of the customer.
+        public let country: String?
+        /// Indicates whether the customer qualifies for account planning with AWS.
+        public let customerAccountPlanningQualification: String?
+        /// The AWS programs that the customer is eligible for.
+        public let eligiblePrograms: [String]?
+        /// The geographic area of the customer, as classified by AWS.
+        public let geo: String?
+        /// The industry of the customer, as classified by AWS.
+        public let industry: String?
+        /// The region of the customer, as classified by AWS.
+        public let region: String?
+        /// The sector of the customer, as classified by AWS.
+        public let sector: String?
+        /// The market segment of the customer, as classified by AWS.
+        public let segment: String?
+        /// The sub-industry of the customer, as classified by AWS.
+        public let subIndustry: String?
+        /// The sub-region of the customer, as classified by AWS.
+        public let subRegion: String?
+
+        @inlinable
+        public init(accountName: String? = nil, companySize: String? = nil, country: String? = nil, customerAccountPlanningQualification: String? = nil, eligiblePrograms: [String]? = nil, geo: String? = nil, industry: String? = nil, region: String? = nil, sector: String? = nil, segment: String? = nil, subIndustry: String? = nil, subRegion: String? = nil) {
+            self.accountName = accountName
+            self.companySize = companySize
+            self.country = country
+            self.customerAccountPlanningQualification = customerAccountPlanningQualification
+            self.eligiblePrograms = eligiblePrograms
+            self.geo = geo
+            self.industry = industry
+            self.region = region
+            self.sector = sector
+            self.segment = segment
+            self.subIndustry = subIndustry
+            self.subRegion = subRegion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountName = "AccountName"
+            case companySize = "CompanySize"
+            case country = "Country"
+            case customerAccountPlanningQualification = "CustomerAccountPlanningQualification"
+            case eligiblePrograms = "EligiblePrograms"
+            case geo = "Geo"
+            case industry = "Industry"
+            case region = "Region"
+            case sector = "Sector"
+            case segment = "Segment"
+            case subIndustry = "SubIndustry"
+            case subRegion = "SubRegion"
+        }
+    }
+
+    public struct AwsEnrichmentCustomerSummary: AWSDecodableShape {
+        /// Indicates whether the customer qualifies for account planning with AWS.
+        public let accountPlanningQualification: String?
+        /// The country of the customer.
+        public let country: String?
+        /// The AWS programs that the customer is eligible for.
+        public let eligiblePrograms: [String]?
+        /// The geographic area of the customer, as classified by AWS.
+        public let geo: String?
+        /// The industry of the customer, as classified by AWS.
+        public let industry: String?
+        /// The market segment of the customer, as classified by AWS.
+        public let segment: String?
+
+        @inlinable
+        public init(accountPlanningQualification: String? = nil, country: String? = nil, eligiblePrograms: [String]? = nil, geo: String? = nil, industry: String? = nil, segment: String? = nil) {
+            self.accountPlanningQualification = accountPlanningQualification
+            self.country = country
+            self.eligiblePrograms = eligiblePrograms
+            self.geo = geo
+            self.industry = industry
+            self.segment = segment
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountPlanningQualification = "AccountPlanningQualification"
+            case country = "Country"
+            case eligiblePrograms = "EligiblePrograms"
+            case geo = "Geo"
+            case industry = "Industry"
+            case segment = "Segment"
+        }
+    }
+
+    public struct AwsEnrichmentInsights: AWSDecodableShape {
+        /// The level of engagement of the customer with AWS Marketplace. Valid values are High, Medium, and Low.
+        public let marketplaceEngagementScore: String?
+        /// The category of the solution that AWS recommends for the customer.
+        public let solutionCategory: String?
+        /// The likelihood that the customer adopts the recommended solution. Valid values are High, Medium, and Low.
+        public let solutionScore: String?
+        /// The sub-category of the solution that AWS recommends for the customer.
+        public let solutionSubCategory: String?
+
+        @inlinable
+        public init(marketplaceEngagementScore: String? = nil, solutionCategory: String? = nil, solutionScore: String? = nil, solutionSubCategory: String? = nil) {
+            self.marketplaceEngagementScore = marketplaceEngagementScore
+            self.solutionCategory = solutionCategory
+            self.solutionScore = solutionScore
+            self.solutionSubCategory = solutionSubCategory
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marketplaceEngagementScore = "MarketplaceEngagementScore"
+            case solutionCategory = "SolutionCategory"
+            case solutionScore = "SolutionScore"
+            case solutionSubCategory = "SolutionSubCategory"
+        }
+    }
+
+    public struct AwsEnrichmentInsightsSummary: AWSDecodableShape {
+        /// The level of engagement of the customer with AWS Marketplace. Valid values are High, Medium, and Low.
+        public let marketplaceEngagementScore: String?
+        /// The category of the solution that AWS recommends for the customer.
+        public let solutionCategory: String?
+        /// The likelihood that the customer adopts the recommended solution. Valid values are High, Medium, and Low.
+        public let solutionScore: String?
+
+        @inlinable
+        public init(marketplaceEngagementScore: String? = nil, solutionCategory: String? = nil, solutionScore: String? = nil) {
+            self.marketplaceEngagementScore = marketplaceEngagementScore
+            self.solutionCategory = solutionCategory
+            self.solutionScore = solutionScore
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case marketplaceEngagementScore = "MarketplaceEngagementScore"
+            case solutionCategory = "SolutionCategory"
+            case solutionScore = "SolutionScore"
+        }
+    }
+
+    public struct AwsEnrichmentSummary: AWSDecodableShape {
+        /// Information about the customer that AWS provides.
+        public let customer: AwsEnrichmentCustomerSummary?
+        /// Insights that AWS computes for the customer.
+        public let insights: AwsEnrichmentInsightsSummary?
+
+        @inlinable
+        public init(customer: AwsEnrichmentCustomerSummary? = nil, insights: AwsEnrichmentInsightsSummary? = nil) {
+            self.customer = customer
+            self.insights = insights
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customer = "Customer"
+            case insights = "Insights"
         }
     }
 
@@ -1541,18 +2369,25 @@ extension PartnerCentralSelling {
     public struct AwsOpportunitySummaryFullView: AWSDecodableShape {
         /// Engagement classification for this opportunity. Read-only. Null before scoring. Known values: AWS Field-engaged, Agent-engaged, Partner-led.
         public let cosellMotion: String?
+        /// The plain-language reason for the current CosellMotion value. Read-only. Null when CosellMotion is null.
+        public let cosellMotionReason: String?
+        /// Contains details about the customer that the AWS opportunity belongs to.
         public let customer: AwsOpportunityCustomer?
+        /// Contains the insights that AWS provides for the opportunity, such as the engagement score and the recommended next actions.
         public let insights: AwsOpportunityInsights?
         /// Type of AWS involvement in the opportunity.
         public let involvementType: SalesInvolvementType?
         /// Reason for changes in AWS involvement type for the opportunity.
         public let involvementTypeChangeReason: InvolvementTypeChangeReason?
+        /// Contains lifecycle details of the AWS opportunity, such as its stage, review status, and target close date.
         public let lifeCycle: AwsOpportunityLifeCycle?
         /// AWS team members involved in the opportunity.
         public let opportunityTeam: [AwsTeamMember]?
         /// Source origin of the AWS opportunity.
         public let origin: OpportunityOrigin?
+        /// Contains details about the project that the AWS opportunity covers.
         public let project: AwsOpportunityProject?
+        /// Lists the identifiers of entities that relate to the AWS opportunity, such as AWS products and partner solutions.
         public let relatedEntityIds: AwsOpportunityRelatedEntities?
         /// Identifier of the related partner opportunity.
         public let relatedOpportunityId: String?
@@ -1562,8 +2397,9 @@ extension PartnerCentralSelling {
         public let visibility: Visibility?
 
         @inlinable
-        public init(cosellMotion: String? = nil, customer: AwsOpportunityCustomer? = nil, insights: AwsOpportunityInsights? = nil, involvementType: SalesInvolvementType? = nil, involvementTypeChangeReason: InvolvementTypeChangeReason? = nil, lifeCycle: AwsOpportunityLifeCycle? = nil, opportunityTeam: [AwsTeamMember]? = nil, origin: OpportunityOrigin? = nil, project: AwsOpportunityProject? = nil, relatedEntityIds: AwsOpportunityRelatedEntities? = nil, relatedOpportunityId: String? = nil, softwareRevenue: AwsSoftwareRevenue? = nil, visibility: Visibility? = nil) {
+        public init(cosellMotion: String? = nil, cosellMotionReason: String? = nil, customer: AwsOpportunityCustomer? = nil, insights: AwsOpportunityInsights? = nil, involvementType: SalesInvolvementType? = nil, involvementTypeChangeReason: InvolvementTypeChangeReason? = nil, lifeCycle: AwsOpportunityLifeCycle? = nil, opportunityTeam: [AwsTeamMember]? = nil, origin: OpportunityOrigin? = nil, project: AwsOpportunityProject? = nil, relatedEntityIds: AwsOpportunityRelatedEntities? = nil, relatedOpportunityId: String? = nil, softwareRevenue: AwsSoftwareRevenue? = nil, visibility: Visibility? = nil) {
             self.cosellMotion = cosellMotion
+            self.cosellMotionReason = cosellMotionReason
             self.customer = customer
             self.insights = insights
             self.involvementType = involvementType
@@ -1580,6 +2416,7 @@ extension PartnerCentralSelling {
 
         private enum CodingKeys: String, CodingKey {
             case cosellMotion = "CosellMotion"
+            case cosellMotionReason = "CosellMotionReason"
             case customer = "Customer"
             case insights = "Insights"
             case involvementType = "InvolvementType"
@@ -1714,6 +2551,7 @@ extension PartnerCentralSelling {
         public let effectiveDate: String?
         /// Contract expiration (end) date in YYYY-MM-DD format.
         public let expirationDate: String?
+        /// The committed value and currency for the procurement terms.
         public let value: MonetaryValue?
 
         @inlinable
@@ -1776,6 +2614,111 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct BestOutreachWindow: AWSEncodableShape & AWSDecodableShape {
+        /// The day of the week that this outreach window applies to. Valid values are MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, and SUNDAY.
+        public let day: DayOfWeek
+        /// The exclusive end of the outreach window, in Coordinated Universal Time (UTC), in 24-hour HH:mm format.
+        public let endTimeUtc: String
+        /// The inclusive start of the outreach window, in Coordinated Universal Time (UTC), in 24-hour HH:mm format.
+        public let startTimeUtc: String
+
+        @inlinable
+        public init(day: DayOfWeek, endTimeUtc: String, startTimeUtc: String) {
+            self.day = day
+            self.endTimeUtc = endTimeUtc
+            self.startTimeUtc = startTimeUtc
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.endTimeUtc, name: "endTimeUtc", parent: name, max: 5)
+            try self.validate(self.endTimeUtc, name: "endTimeUtc", parent: name, min: 5)
+            try self.validate(self.endTimeUtc, name: "endTimeUtc", parent: name, pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
+            try self.validate(self.startTimeUtc, name: "startTimeUtc", parent: name, max: 5)
+            try self.validate(self.startTimeUtc, name: "startTimeUtc", parent: name, min: 5)
+            try self.validate(self.startTimeUtc, name: "startTimeUtc", parent: name, pattern: "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case day = "Day"
+            case endTimeUtc = "EndTimeUtc"
+            case startTimeUtc = "StartTimeUtc"
+        }
+    }
+
+    public struct Bucket: AWSDecodableShape {
+        /// The number of customer accounts in this group.
+        public let count: Int
+        /// The field value that defines this group.
+        public let values: [String]
+
+        @inlinable
+        public init(count: Int, values: [String]) {
+            self.count = count
+            self.values = values
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "Count"
+            case values = "Values"
+        }
+    }
+
+    public struct BulkJobResult: AWSDecodableShape {
+        /// A code that identifies why the record failed. Present only when the record failed.
+        public let errorCode: String?
+        /// A description of why the record failed. Present only when the record failed.
+        public let errorMessage: String?
+        /// The identifier of the record in the bulk job file.
+        public let requestId: String
+        /// This value is the identifier of the resource that Partner Central created or updated for the record. A failed record includes this value when Partner Central created the resource before the failure.
+        public let resourceIdentifier: String?
+        /// The outcome of processing the record.
+        public let status: BulkRecordStatus
+
+        @inlinable
+        public init(errorCode: String? = nil, errorMessage: String? = nil, requestId: String, resourceIdentifier: String? = nil, status: BulkRecordStatus) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.requestId = requestId
+            self.resourceIdentifier = resourceIdentifier
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case requestId = "RequestId"
+            case resourceIdentifier = "ResourceIdentifier"
+            case status = "Status"
+        }
+    }
+
+    public struct ChannelRecommendation: AWSEncodableShape & AWSDecodableShape {
+        /// The recommended day-specific outreach windows for the recommended channel, expressed in Coordinated Universal Time (UTC). Each window applies to one day, and more than one window can fall on the same day. This field is optional and appears only when window guidance is available.
+        public let bestOutreachWindows: [BestOutreachWindow]?
+        /// The recommended outreach channel for the group of similar leads. Valid values are EMAIL and CALL.
+        public let recommendedChannel: String
+
+        @inlinable
+        public init(bestOutreachWindows: [BestOutreachWindow]? = nil, recommendedChannel: String) {
+            self.bestOutreachWindows = bestOutreachWindows
+            self.recommendedChannel = recommendedChannel
+        }
+
+        public func validate(name: String) throws {
+            try self.bestOutreachWindows?.forEach {
+                try $0.validate(name: "\(name).bestOutreachWindows[]")
+            }
+            try self.validate(self.bestOutreachWindows, name: "bestOutreachWindows", parent: name, max: 7)
+            try self.validate(self.bestOutreachWindows, name: "bestOutreachWindows", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bestOutreachWindows = "BestOutreachWindows"
+            case recommendedChannel = "RecommendedChannel"
+        }
+    }
+
     public struct Contact: AWSEncodableShape & AWSDecodableShape {
         /// The partner contact's title (job title or role) associated with the Opportunity. BusinessTitle supports either PartnerAccountManager or OpportunityOwner.
         public let businessTitle: String?
@@ -1814,6 +2757,83 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct CreateCustomerAccountRequest: AWSEncodableShape {
+        /// Specifies the details of the customer, such as the company name, website, and address. AWS uses these details to match the account to a customer.
+        public let account: CustomerAccountData
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the result of the original request instead of creating another customer account.
+        public let clientToken: String?
+        /// Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.
+        public let partnerAccountIdentifier: String?
+        /// Specifies the tags to add to the customer account. Each tag is a key-value pair.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(account: CustomerAccountData, catalog: String, clientToken: String? = CreateCustomerAccountRequest.idempotencyToken(), partnerAccountIdentifier: String? = nil, tags: [Tag]? = nil) {
+            self.account = account
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.account.validate(name: "\(name).account")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^.{1,255}$")
+            try self.validate(self.partnerAccountIdentifier, name: "partnerAccountIdentifier", parent: name, pattern: "^(?s).{0,64}$")
+            try self.tags?.forEach {
+                try $0.validate(name: "\(name).tags[]")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case account = "Account"
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateCustomerAccountResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the customer account.
+        public let arn: String
+        /// The catalog that the customer account belongs to.
+        public let catalog: String
+        /// The date and time when the customer account was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdDate: Date
+        /// The unique identifier of the customer account.
+        public let id: String
+        /// Your own identifier for the customer account, if you provided one.
+        public let partnerAccountIdentifier: String?
+        /// The enrichment status of the new customer account. A new account starts as PENDING.
+        public let status: EnrichmentStatus
+
+        @inlinable
+        public init(arn: String, catalog: String, createdDate: Date, id: String, partnerAccountIdentifier: String? = nil, status: EnrichmentStatus) {
+            self.arn = arn
+            self.catalog = catalog
+            self.createdDate = createdDate
+            self.id = id
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdDate = "CreatedDate"
+            case id = "Id"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+            case status = "Status"
+        }
+    }
+
     public struct CreateEngagementContextRequest: AWSEncodableShape {
         /// Specifies the catalog associated with the engagement context request. This field takes a string value from a predefined list: AWS or Sandbox. The catalog determines which environment the engagement context is created in. Use AWS to create contexts in the production environment, and Sandbox for testing in secure, isolated environments.
         public let catalog: String
@@ -1821,6 +2841,7 @@ extension PartnerCentralSelling {
         public let clientToken: String
         /// The unique identifier of the Engagement for which the context is being created. This parameter ensures the context is associated with the correct engagement and provides the necessary linkage between the engagement and its contextual information.
         public let engagementIdentifier: String
+        /// Contains the contextual information to add to the engagement. The structure of this payload depends on the context type in the Type field.
         public let payload: EngagementContextPayload
         /// Specifies the type of context being created for the engagement. This field determines the structure and content of the context payload. Valid values include CustomerProject for customer project-related contexts. The type field ensures that the context is properly categorized and processed according to its intended purpose.
         public let type: EngagementContextType
@@ -1878,13 +2899,13 @@ extension PartnerCentralSelling {
     }
 
     public struct CreateEngagementInvitationRequest: AWSEncodableShape {
-        ///  Specifies the catalog related to the engagement. Accepted values are AWS and Sandbox, which determine the environment in which the engagement is managed.
+        /// Specifies the catalog related to the engagement. Accepted values are AWS and Sandbox, which determine the environment in which the engagement is managed.
         public let catalog: String
-        ///  Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations.
+        /// Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate invitation creations.
         public let clientToken: String
-        ///  The unique identifier of the Engagement associated with the invitation. This parameter ensures the invitation is created within the correct Engagement context.
+        /// The unique identifier of the Engagement associated with the invitation. This parameter ensures the invitation is created within the correct Engagement context.
         public let engagementIdentifier: String
-        ///  The Invitation object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The Payload can be the OpportunityInvitation, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or LeadInvitation, which includes structures for customer information and interaction details.
+        /// The Invitation object all information necessary to initiate an engagement invitation to a partner. It contains a personalized message from the sender, the invitation's receiver, and a payload. The Payload can be the OpportunityInvitation, which includes detailed structures for sender contacts, partner responsibilities, customer information, and project details, or LeadInvitation, which includes structures for customer information and interaction details.
         public let invitation: Invitation
 
         @inlinable
@@ -1911,9 +2932,9 @@ extension PartnerCentralSelling {
     }
 
     public struct CreateEngagementInvitationResponse: AWSDecodableShape {
-        ///  The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation.
+        /// The Amazon Resource Name (ARN) that uniquely identifies the engagement invitation.
         public let arn: String
-        ///  Unique identifier assigned to the newly created engagement invitation.
+        /// Unique identifier assigned to the newly created engagement invitation.
         public let id: String
 
         @inlinable
@@ -2169,17 +3190,17 @@ extension PartnerCentralSelling {
     }
 
     public struct CreateResourceSnapshotRequest: AWSEncodableShape {
-        ///  Specifies the catalog where the snapshot is created. Valid values are AWS and Sandbox.
+        /// Specifies the catalog where the snapshot is created. Valid values are AWS and Sandbox.
         public let catalog: String
-        ///  Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.
+        /// Specifies a unique, client-generated UUID to ensure that the request is handled exactly once. This token helps prevent duplicate snapshot creations.
         public let clientToken: String
-        ///  The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.
+        /// The unique identifier of the engagement associated with this snapshot. This field links the snapshot to a specific engagement context.
         public let engagementIdentifier: String
-        ///  The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For example: For Opportunity type, it will be an opportunity ID.
+        /// The unique identifier of the specific resource to be snapshotted. The format and constraints of this identifier depend on the ResourceType specified. For example: For Opportunity type, it will be an opportunity ID.
         public let resourceIdentifier: String
-        ///  The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified ResourceType.
+        /// The name of the template that defines the schema for the snapshot. This template determines which subset of the resource data will be included in the snapshot. Must correspond to an existing and valid template for the specified ResourceType.
         public let resourceSnapshotTemplateIdentifier: String
-        ///  Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: Opportunity.
+        /// Specifies the type of resource for which the snapshot is being created. This field determines the structure and content of the snapshot. Must be one of the supported resource types, such as: Opportunity.
         public let resourceType: ResourceType
 
         @inlinable
@@ -2211,9 +3232,9 @@ extension PartnerCentralSelling {
     }
 
     public struct CreateResourceSnapshotResponse: AWSDecodableShape {
-        ///  Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created.
+        /// Specifies the Amazon Resource Name (ARN) that uniquely identifies the snapshot created.
         public let arn: String?
-        ///  Specifies the revision number of the created snapshot. This field provides important information about the snapshot's place in the sequence of snapshots for the given resource.
+        /// Specifies the revision number of the created snapshot. This field provides important information about the snapshot's place in the sequence of snapshots for the given resource.
         public let revision: Int?
 
         @inlinable
@@ -2273,7 +3294,244 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct CustomerAccountBulkJobFilter: AWSEncodableShape {
+        /// Filters the results to the bulk job with the specified ARN or identifier.
+        public let identifier: String?
+        /// Filters the results to bulk jobs with the specified status.
+        public let status: BulkJobStatus?
+
+        @inlinable
+        public init(identifier: String? = nil, status: BulkJobStatus? = nil) {
+            self.identifier = identifier
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|bulkjob-[0-9a-z]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case identifier = "Identifier"
+            case status = "Status"
+        }
+    }
+
+    public struct CustomerAccountBulkJobSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the bulk job.
+        public let arn: String
+        /// The date and time when the job finished. Absent while the job is running.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var completedAt: Date?
+        /// The date and time when the bulk job was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The number of accounts imported by this job that have since been deleted. This counter only increases, so the accounts still present equal SuccessCount minus DeletedCount.
+        public let deletedCount: Int
+        /// The number of records that failed.
+        public let failureCount: Int
+        /// The reason that the job failed. Present only when the job status is FAILED.
+        public let failureReason: String?
+        /// The name of the file that the job processes.
+        public let fileName: String?
+        /// The unique identifier of the bulk job.
+        public let id: String
+        /// The number of records that the job has finished processing.
+        public let processedRecords: Int
+        /// The current status of the bulk job.
+        public let status: BulkJobStatus
+        /// The number of records that the job processed successfully.
+        public let successCount: Int
+        /// The total number of records in the file. The value is 0 until the job reads the file.
+        public let totalRecords: Int
+
+        @inlinable
+        public init(arn: String, completedAt: Date? = nil, createdAt: Date, deletedCount: Int, failureCount: Int, failureReason: String? = nil, fileName: String? = nil, id: String, processedRecords: Int, status: BulkJobStatus, successCount: Int, totalRecords: Int) {
+            self.arn = arn
+            self.completedAt = completedAt
+            self.createdAt = createdAt
+            self.deletedCount = deletedCount
+            self.failureCount = failureCount
+            self.failureReason = failureReason
+            self.fileName = fileName
+            self.id = id
+            self.processedRecords = processedRecords
+            self.status = status
+            self.successCount = successCount
+            self.totalRecords = totalRecords
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case completedAt = "CompletedAt"
+            case createdAt = "CreatedAt"
+            case deletedCount = "DeletedCount"
+            case failureCount = "FailureCount"
+            case failureReason = "FailureReason"
+            case fileName = "FileName"
+            case id = "Id"
+            case processedRecords = "ProcessedRecords"
+            case status = "Status"
+            case successCount = "SuccessCount"
+            case totalRecords = "TotalRecords"
+        }
+    }
+
+    public struct CustomerAccountContext: AWSEncodableShape & AWSDecodableShape {
+        /// The identifier of the customer account that the engagement concerns, as an Amazon Resource Name (ARN) or a customer account identifier.
+        public let accountIdentifier: String?
+        /// A snapshot of the customer company's identity for the account. On read, the service populates this from the account identifier.
+        public let customer: AccountCustomer?
+
+        @inlinable
+        public init(accountIdentifier: String? = nil, customer: AccountCustomer? = nil) {
+            self.accountIdentifier = accountIdentifier
+            self.customer = customer
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountIdentifier, name: "accountIdentifier", parent: name, pattern: "^(arn:.*|cust-acc-[0-9a-z]{13})$")
+            try self.customer?.validate(name: "\(name).customer")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIdentifier = "AccountIdentifier"
+            case customer = "Customer"
+        }
+    }
+
+    public struct CustomerAccountData: AWSEncodableShape & AWSDecodableShape {
+        /// The address of the customer company.
+        public let address: Address?
+        /// The name of the customer company.
+        public let companyName: String
+        /// The internet domain of the customer company, such as example.com.
+        public let domain: String?
+        /// The Data Universal Numbering System (DUNS) number of the customer company.
+        public let duns: String?
+        /// The industry of the customer company.
+        public let industry: String?
+        /// A description of the industry, used when the industry is Other.
+        public let otherIndustry: String?
+        /// The name of the parent company of the customer company, if any.
+        public let parentCompanyName: String?
+        /// The website URL of the customer company.
+        public let websiteUrl: String?
+
+        @inlinable
+        public init(address: Address? = nil, companyName: String, domain: String? = nil, duns: String? = nil, industry: String? = nil, otherIndustry: String? = nil, parentCompanyName: String? = nil, websiteUrl: String? = nil) {
+            self.address = address
+            self.companyName = companyName
+            self.domain = domain
+            self.duns = duns
+            self.industry = industry
+            self.otherIndustry = otherIndustry
+            self.parentCompanyName = parentCompanyName
+            self.websiteUrl = websiteUrl
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.companyName, name: "companyName", parent: name, pattern: "^(?s).{0,80}$")
+            try self.validate(self.domain, name: "domain", parent: name, max: 253)
+            try self.validate(self.domain, name: "domain", parent: name, min: 1)
+            try self.validate(self.duns, name: "duns", parent: name, pattern: "^[0-9]{9}$")
+            try self.validate(self.parentCompanyName, name: "parentCompanyName", parent: name, pattern: "^(?s).{0,80}$")
+            try self.validate(self.websiteUrl, name: "websiteUrl", parent: name, pattern: "^(?s).{4,255}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case address = "Address"
+            case companyName = "CompanyName"
+            case domain = "Domain"
+            case duns = "Duns"
+            case industry = "Industry"
+            case otherIndustry = "OtherIndustry"
+            case parentCompanyName = "ParentCompanyName"
+            case websiteUrl = "WebsiteUrl"
+        }
+    }
+
+    public struct CustomerAccountDetailsSummary: AWSDecodableShape {
+        /// The name of the customer company.
+        public let companyName: String
+
+        @inlinable
+        public init(companyName: String) {
+            self.companyName = companyName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case companyName = "CompanyName"
+        }
+    }
+
+    public struct CustomerAccountSort: AWSEncodableShape {
+        /// The field to sort the results by.
+        public let sortBy: SortableField
+        /// The direction of the sort, either ascending or descending.
+        public let sortOrder: SortOrder
+
+        @inlinable
+        public init(sortBy: SortableField, sortOrder: SortOrder) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct CustomerAccountSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the customer account.
+        public let arn: String
+        /// A summary of the enrichment information that AWS provides about the customer. Present only when EnrichmentStatus is ENRICHED.
+        public let awsEnrichment: AwsEnrichmentSummary?
+        /// The catalog that the customer account belongs to.
+        public let catalog: String
+        /// The date and time when the customer account was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdDate: Date
+        /// A summary of the details of the customer that you provided.
+        public let customerAccount: CustomerAccountDetailsSummary
+        /// The enrichment status of the customer account.
+        public let enrichmentStatus: EnrichmentStatus
+        /// The unique identifier of the customer account.
+        public let id: String
+        /// The date and time when the customer account was last modified.
+        @CustomCoding<ISO8601DateCoder>
+        public var lastModifiedDate: Date
+        /// Your own identifier for the customer account, if you provided one.
+        public let partnerAccountIdentifier: String?
+
+        @inlinable
+        public init(arn: String, awsEnrichment: AwsEnrichmentSummary? = nil, catalog: String, createdDate: Date, customerAccount: CustomerAccountDetailsSummary, enrichmentStatus: EnrichmentStatus, id: String, lastModifiedDate: Date, partnerAccountIdentifier: String? = nil) {
+            self.arn = arn
+            self.awsEnrichment = awsEnrichment
+            self.catalog = catalog
+            self.createdDate = createdDate
+            self.customerAccount = customerAccount
+            self.enrichmentStatus = enrichmentStatus
+            self.id = id
+            self.lastModifiedDate = lastModifiedDate
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case awsEnrichment = "AwsEnrichment"
+            case catalog = "Catalog"
+            case createdDate = "CreatedDate"
+            case customerAccount = "CustomerAccount"
+            case enrichmentStatus = "EnrichmentStatus"
+            case id = "Id"
+            case lastModifiedDate = "LastModifiedDate"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+        }
+    }
+
     public struct CustomerProjectsContext: AWSEncodableShape & AWSDecodableShape {
+        /// Contains details about the customer that the customer project belongs to.
         public let customer: EngagementCustomer?
         /// Information about the customer project associated with the Engagement.
         public let project: EngagementCustomerProjectDetails?
@@ -2309,10 +3567,37 @@ extension PartnerCentralSelling {
         }
     }
 
-    public struct DeleteResourceSnapshotJobRequest: AWSEncodableShape {
-        ///  Specifies the catalog from which to delete the snapshot job. Valid values are AWS and Sandbox.
+    public struct DeleteCustomerAccountRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
         public let catalog: String
-        ///  The unique identifier of the resource snapshot job to be deleted.
+        /// Specifies the ARN or the identifier of the customer account.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, identifier: String) {
+            self.catalog = catalog
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|cust-acc-[0-9a-z]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct DeleteCustomerAccountResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteResourceSnapshotJobRequest: AWSEncodableShape {
+        /// Specifies the catalog from which to delete the snapshot job. Valid values are AWS and Sandbox.
+        public let catalog: String
+        /// The unique identifier of the resource snapshot job to be deleted.
         public let resourceSnapshotJobIdentifier: String
 
         @inlinable
@@ -2448,12 +3733,73 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct EngagementGroupSort: AWSEncodableShape {
+        /// The field to sort the results by.
+        public let sortBy: EngagementGroupSortName
+        /// The direction of the sort, either ascending or descending.
+        public let sortOrder: SortOrder
+
+        @inlinable
+        public init(sortBy: EngagementGroupSortName, sortOrder: SortOrder) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct EngagementGroupSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the engagement group.
+        public let arn: String?
+        /// The catalog that the engagement group belongs to.
+        public let catalog: String?
+        /// The number of engagements in the group that are available to you.
+        public let count: Int?
+        /// A description of the engagements that the group targets.
+        public let description: String?
+        /// The unique identifier of the engagement group. Pass this value to SearchEngagements as GroupId.
+        public let id: String
+        /// The name of the engagement group.
+        public let name: String?
+        /// The readiness level of the engagement group, which indicates the recommended call to action for its leads.
+        public let readinessLevel: ReadinessLevel?
+        /// The date and time when the engagement group was last updated, in ISO 8601 format, in Coordinated Universal Time (UTC).
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var updatedAt: Date?
+
+        @inlinable
+        public init(arn: String? = nil, catalog: String? = nil, count: Int? = nil, description: String? = nil, id: String, name: String? = nil, readinessLevel: ReadinessLevel? = nil, updatedAt: Date? = nil) {
+            self.arn = arn
+            self.catalog = catalog
+            self.count = count
+            self.description = description
+            self.id = id
+            self.name = name
+            self.readinessLevel = readinessLevel
+            self.updatedAt = updatedAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case count = "Count"
+            case description = "Description"
+            case id = "Id"
+            case name = "Name"
+            case readinessLevel = "ReadinessLevel"
+            case updatedAt = "UpdatedAt"
+        }
+    }
+
     public struct EngagementInvitationSummary: AWSDecodableShape {
         /// The Amazon Resource Name (ARN) of the Engagement Invitation. The ARN is a unique identifier that allows partners to reference the invitation in their system and manage its lifecycle.
         public let arn: String?
         /// Specifies the catalog in which the Engagement Invitation resides. This can be either the AWS or Sandbox catalog, indicating whether the opportunity is live or being tested.
         public let catalog: String
-        ///  The identifier of the Engagement associated with this invitation. This links the invitation to its parent Engagement.
+        /// The identifier of the Engagement associated with this invitation. This links the invitation to its parent Engagement.
         public let engagementId: String?
         /// Provides a short title or description of the Engagement Invitation. This title helps partners quickly identify and differentiate between multiple engagement opportunities.
         public let engagementTitle: String?
@@ -2612,6 +3958,169 @@ extension PartnerCentralSelling {
         }
     }
 
+    public final class EngagementSearchFilter: AWSEncodableShape {
+        /// A list of sub-filters that are joined with a logical AND. The node matches only when every sub-filter matches.
+        public let andAllFilters: [EngagementSearchFilter]?
+        /// A leaf condition that matches when the field holds every supplied value exactly. Specify a single StringValue or a StringListValue. For a field that holds one value for each lead interaction, each supplied value must be present on at least one interaction. For a single-valued field, a list of more than one value returns no results. Supported on string fields only.
+        public let containsAll: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field contains any of the supplied values as a case-insensitive substring. Specify a single StringValue or a StringListValue. For a field that holds one value for each lead interaction, the condition matches when any of those values contains a supplied value. Supported on string fields only.
+        public let containsAny: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field equals the supplied StringValue.
+        public let equalsTo: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field is greater than the supplied value. This condition is supported only on ordered fields, such as date and numeric fields.
+        public let greaterThan: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field is greater than or equal to the supplied value. This condition is supported only on ordered fields, such as date and numeric fields.
+        public let greaterThanOrEquals: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field is less than the supplied value. This condition is supported only on ordered fields, such as date and numeric fields.
+        public let lessThan: EngagementSearchPredicate?
+        /// A leaf condition that matches when the field is less than or equal to the supplied value. This condition is supported only on ordered fields, such as date and numeric fields.
+        public let lessThanOrEquals: EngagementSearchPredicate?
+        /// A single sub-filter that is negated. The node matches when the sub-filter does not match.
+        public let notFilter: EngagementSearchFilter?
+        /// A list of sub-filters that are joined with a logical OR. The node matches when at least one sub-filter matches.
+        public let orAllFilters: [EngagementSearchFilter]?
+
+        @inlinable
+        public init(andAllFilters: [EngagementSearchFilter]? = nil, containsAll: EngagementSearchPredicate? = nil, containsAny: EngagementSearchPredicate? = nil, equalsTo: EngagementSearchPredicate? = nil, greaterThan: EngagementSearchPredicate? = nil, greaterThanOrEquals: EngagementSearchPredicate? = nil, lessThan: EngagementSearchPredicate? = nil, lessThanOrEquals: EngagementSearchPredicate? = nil, notFilter: EngagementSearchFilter? = nil, orAllFilters: [EngagementSearchFilter]? = nil) {
+            self.andAllFilters = andAllFilters
+            self.containsAll = containsAll
+            self.containsAny = containsAny
+            self.equalsTo = equalsTo
+            self.greaterThan = greaterThan
+            self.greaterThanOrEquals = greaterThanOrEquals
+            self.lessThan = lessThan
+            self.lessThanOrEquals = lessThanOrEquals
+            self.notFilter = notFilter
+            self.orAllFilters = orAllFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.andAllFilters?.forEach {
+                try $0.validate(name: "\(name).andAllFilters[]")
+            }
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, max: 10)
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, min: 1)
+            try self.containsAll?.validate(name: "\(name).containsAll")
+            try self.containsAny?.validate(name: "\(name).containsAny")
+            try self.equalsTo?.validate(name: "\(name).equalsTo")
+            try self.greaterThan?.validate(name: "\(name).greaterThan")
+            try self.greaterThanOrEquals?.validate(name: "\(name).greaterThanOrEquals")
+            try self.lessThan?.validate(name: "\(name).lessThan")
+            try self.lessThanOrEquals?.validate(name: "\(name).lessThanOrEquals")
+            try self.notFilter?.validate(name: "\(name).notFilter")
+            try self.orAllFilters?.forEach {
+                try $0.validate(name: "\(name).orAllFilters[]")
+            }
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, max: 10)
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case andAllFilters = "AndAllFilters"
+            case containsAll = "ContainsAll"
+            case containsAny = "ContainsAny"
+            case equalsTo = "EqualsTo"
+            case greaterThan = "GreaterThan"
+            case greaterThanOrEquals = "GreaterThanOrEquals"
+            case lessThan = "LessThan"
+            case lessThanOrEquals = "LessThanOrEquals"
+            case notFilter = "NotFilter"
+            case orAllFilters = "OrAllFilters"
+        }
+    }
+
+    public struct EngagementSearchPredicate: AWSEncodableShape {
+        /// The engagement field that the condition applies to.
+        public let key: EngagementSearchFilterName
+        /// The typed value the condition compares against.
+        public let value: EngagementSearchFilterValue
+
+        @inlinable
+        public init(key: EngagementSearchFilterName, value: EngagementSearchFilterValue) {
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case value = "Value"
+        }
+    }
+
+    public struct EngagementSearchSort: AWSEncodableShape {
+        /// The field to sort the results by.
+        public let sortBy: EngagementSearchSortName
+        /// The direction of the sort, either ascending or descending.
+        public let sortOrder: SortOrder
+
+        @inlinable
+        public init(sortBy: EngagementSearchSortName, sortOrder: SortOrder) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct EngagementSearchSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the engagement.
+        public let arn: String?
+        /// The contexts associated with the engagement, such as prospecting results, lead details, and customer project details.
+        public let contexts: [EngagementContextDetails]?
+        /// The date and time when the engagement was created, in ISO 8601 format, in Coordinated Universal Time (UTC).
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var createdAt: Date?
+        /// The AWS account ID of the user who created the engagement.
+        public let createdBy: String?
+        /// A description of the engagement.
+        public let description: String?
+        /// The unique resource identifier of the engagement.
+        public let id: String?
+        /// The number of members in the engagement.
+        public let memberCount: Int?
+        /// The date and time when the engagement was last modified, in ISO 8601 format, in Coordinated Universal Time (UTC).
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var modifiedAt: Date?
+        /// The AWS account ID of the user who last modified the engagement.
+        public let modifiedBy: String?
+        /// The title of the engagement.
+        public let title: String?
+
+        @inlinable
+        public init(arn: String? = nil, contexts: [EngagementContextDetails]? = nil, createdAt: Date? = nil, createdBy: String? = nil, description: String? = nil, id: String? = nil, memberCount: Int? = nil, modifiedAt: Date? = nil, modifiedBy: String? = nil, title: String? = nil) {
+            self.arn = arn
+            self.contexts = contexts
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.description = description
+            self.id = id
+            self.memberCount = memberCount
+            self.modifiedAt = modifiedAt
+            self.modifiedBy = modifiedBy
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case contexts = "Contexts"
+            case createdAt = "CreatedAt"
+            case createdBy = "CreatedBy"
+            case description = "Description"
+            case id = "Id"
+            case memberCount = "MemberCount"
+            case modifiedAt = "ModifiedAt"
+            case modifiedBy = "ModifiedBy"
+            case title = "Title"
+        }
+    }
+
     public struct EngagementSort: AWSEncodableShape {
         /// The field by which to sort the results.
         public let sortBy: EngagementSortName
@@ -2749,6 +4258,99 @@ extension PartnerCentralSelling {
         }
     }
 
+    public final class Filter: AWSEncodableShape {
+        /// A list of child filters joined with a logical AND. The node matches only when every child filter matches.
+        public let andAllFilters: [Filter]?
+        /// A condition that matches when the field contains every value in the supplied StringListValue. Supported on fields that hold more than one value.
+        public let containsAll: FilterCondition?
+        /// A condition that matches when the field matches any of the values in the supplied StringListValue.
+        public let containsAny: FilterCondition?
+        /// A condition that matches when the field equals the supplied StringValue.
+        public let equalsTo: FilterCondition?
+        /// A condition that matches when the date field is later than the supplied DateValue.
+        public let greaterThan: FilterCondition?
+        /// A condition that matches when the date field is the same as or later than the supplied DateValue.
+        public let greaterThanOrEquals: FilterCondition?
+        /// A condition that matches when the date field is earlier than the supplied DateValue.
+        public let lessThan: FilterCondition?
+        /// A condition that matches when the date field is the same as or earlier than the supplied DateValue.
+        public let lessThanOrEquals: FilterCondition?
+        /// A single child filter that is negated. The node matches when the child filter doesn't match.
+        public let notFilter: Filter?
+        /// A list of child filters joined with a logical OR. The node matches when at least one child filter matches.
+        public let orAllFilters: [Filter]?
+
+        @inlinable
+        public init(andAllFilters: [Filter]? = nil, containsAll: FilterCondition? = nil, containsAny: FilterCondition? = nil, equalsTo: FilterCondition? = nil, greaterThan: FilterCondition? = nil, greaterThanOrEquals: FilterCondition? = nil, lessThan: FilterCondition? = nil, lessThanOrEquals: FilterCondition? = nil, notFilter: Filter? = nil, orAllFilters: [Filter]? = nil) {
+            self.andAllFilters = andAllFilters
+            self.containsAll = containsAll
+            self.containsAny = containsAny
+            self.equalsTo = equalsTo
+            self.greaterThan = greaterThan
+            self.greaterThanOrEquals = greaterThanOrEquals
+            self.lessThan = lessThan
+            self.lessThanOrEquals = lessThanOrEquals
+            self.notFilter = notFilter
+            self.orAllFilters = orAllFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.andAllFilters?.forEach {
+                try $0.validate(name: "\(name).andAllFilters[]")
+            }
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, max: 10)
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, min: 1)
+            try self.containsAll?.validate(name: "\(name).containsAll")
+            try self.containsAny?.validate(name: "\(name).containsAny")
+            try self.equalsTo?.validate(name: "\(name).equalsTo")
+            try self.greaterThan?.validate(name: "\(name).greaterThan")
+            try self.greaterThanOrEquals?.validate(name: "\(name).greaterThanOrEquals")
+            try self.lessThan?.validate(name: "\(name).lessThan")
+            try self.lessThanOrEquals?.validate(name: "\(name).lessThanOrEquals")
+            try self.notFilter?.validate(name: "\(name).notFilter")
+            try self.orAllFilters?.forEach {
+                try $0.validate(name: "\(name).orAllFilters[]")
+            }
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, max: 10)
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case andAllFilters = "AndAllFilters"
+            case containsAll = "ContainsAll"
+            case containsAny = "ContainsAny"
+            case equalsTo = "EqualsTo"
+            case greaterThan = "GreaterThan"
+            case greaterThanOrEquals = "GreaterThanOrEquals"
+            case lessThan = "LessThan"
+            case lessThanOrEquals = "LessThanOrEquals"
+            case notFilter = "NotFilter"
+            case orAllFilters = "OrAllFilters"
+        }
+    }
+
+    public struct FilterCondition: AWSEncodableShape {
+        /// The field that the condition applies to.
+        public let key: FilterableField
+        /// The value that the condition compares the field against.
+        public let value: FilterValue
+
+        @inlinable
+        public init(key: FilterableField, value: FilterValue) {
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case value = "Value"
+        }
+    }
+
     public struct GetAwsOpportunitySummaryRequest: AWSEncodableShape {
         /// Specifies the catalog in which the AWS Opportunity is located. Accepted values include AWS for production opportunities or Sandbox for testing purposes. The catalog determines which environment the opportunity data is pulled from.
         public let catalog: String
@@ -2777,6 +4379,8 @@ extension PartnerCentralSelling {
         public let catalog: String
         /// Engagement classification for this opportunity. Read-only. Null before scoring. Known values: AWS Field-engaged, Agent-engaged, Partner-led.
         public let cosellMotion: String?
+        /// The plain-language reason for the current CosellMotion value. Read-only. Null when CosellMotion is null.
+        public let cosellMotionReason: String?
         /// Provides details about the customer associated with the AWS Opportunity, including account information, industry, and other customer data. These details help partners understand the business context of the opportunity.
         public let customer: AwsOpportunityCustomer?
         /// Provides insights into the AWS Opportunity, including engagement score and recommended actions that AWS suggests for the partner.
@@ -2803,9 +4407,10 @@ extension PartnerCentralSelling {
         public let visibility: Visibility?
 
         @inlinable
-        public init(catalog: String, cosellMotion: String? = nil, customer: AwsOpportunityCustomer? = nil, insights: AwsOpportunityInsights? = nil, involvementType: SalesInvolvementType? = nil, involvementTypeChangeReason: InvolvementTypeChangeReason? = nil, lifeCycle: AwsOpportunityLifeCycle? = nil, opportunityTeam: [AwsTeamMember]? = nil, origin: OpportunityOrigin? = nil, project: AwsOpportunityProject? = nil, relatedEntityIds: AwsOpportunityRelatedEntities? = nil, relatedOpportunityId: String? = nil, softwareRevenue: AwsSoftwareRevenue? = nil, visibility: Visibility? = nil) {
+        public init(catalog: String, cosellMotion: String? = nil, cosellMotionReason: String? = nil, customer: AwsOpportunityCustomer? = nil, insights: AwsOpportunityInsights? = nil, involvementType: SalesInvolvementType? = nil, involvementTypeChangeReason: InvolvementTypeChangeReason? = nil, lifeCycle: AwsOpportunityLifeCycle? = nil, opportunityTeam: [AwsTeamMember]? = nil, origin: OpportunityOrigin? = nil, project: AwsOpportunityProject? = nil, relatedEntityIds: AwsOpportunityRelatedEntities? = nil, relatedOpportunityId: String? = nil, softwareRevenue: AwsSoftwareRevenue? = nil, visibility: Visibility? = nil) {
             self.catalog = catalog
             self.cosellMotion = cosellMotion
+            self.cosellMotionReason = cosellMotionReason
             self.customer = customer
             self.insights = insights
             self.involvementType = involvementType
@@ -2823,6 +4428,7 @@ extension PartnerCentralSelling {
         private enum CodingKeys: String, CodingKey {
             case catalog = "Catalog"
             case cosellMotion = "CosellMotion"
+            case cosellMotionReason = "CosellMotionReason"
             case customer = "Customer"
             case insights = "Insights"
             case involvementType = "InvolvementType"
@@ -2835,6 +4441,292 @@ extension PartnerCentralSelling {
             case relatedOpportunityId = "RelatedOpportunityId"
             case softwareRevenue = "SoftwareRevenue"
             case visibility = "Visibility"
+        }
+    }
+
+    public struct GetCustomerAccountBulkJobReportUrlRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the ARN or the identifier of the bulk job.
+        public let identifier: String
+        /// Specifies which records the report covers. If you omit this field, the report covers the records that failed.
+        public let reportType: BulkReportType?
+
+        @inlinable
+        public init(catalog: String, identifier: String, reportType: BulkReportType? = nil) {
+            self.catalog = catalog
+            self.identifier = identifier
+            self.reportType = reportType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|bulkjob-[0-9a-z]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+            case reportType = "ReportType"
+        }
+    }
+
+    public struct GetCustomerAccountBulkJobReportUrlResponse: AWSDecodableShape {
+        /// The date and time when the URL expires. Present only when ReportStatus is AVAILABLE.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var expiresAt: Date?
+        /// The reason that the report couldn't be generated. Present only when ReportStatus is FAILED.
+        public let failureReason: String?
+        /// The status of the report. The Url is returned only when the status is AVAILABLE.
+        public let reportStatus: BulkReportStatus
+        /// The records that the report covers.
+        public let reportType: BulkReportType
+        /// A temporary URL for downloading the report. Present only when ReportStatus is AVAILABLE.
+        public let url: String?
+
+        @inlinable
+        public init(expiresAt: Date? = nil, failureReason: String? = nil, reportStatus: BulkReportStatus, reportType: BulkReportType, url: String? = nil) {
+            self.expiresAt = expiresAt
+            self.failureReason = failureReason
+            self.reportStatus = reportStatus
+            self.reportType = reportType
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiresAt = "ExpiresAt"
+            case failureReason = "FailureReason"
+            case reportStatus = "ReportStatus"
+            case reportType = "ReportType"
+            case url = "Url"
+        }
+    }
+
+    public struct GetCustomerAccountBulkJobRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the ARN or the identifier of the bulk job.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, identifier: String) {
+            self.catalog = catalog
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|bulkjob-[0-9a-z]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct GetCustomerAccountBulkJobResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the bulk job.
+        public let arn: String
+        /// The date and time when the job finished. Absent while the job is running.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var completedAt: Date?
+        /// The date and time when the bulk job was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The number of accounts imported by this job that have since been deleted. This counter only increases, so the accounts still present equal SuccessCount minus DeletedCount.
+        public let deletedCount: Int
+        /// The number of records that failed.
+        public let failureCount: Int
+        /// The reason that the job failed. Present only when the job status is FAILED.
+        public let failureReason: String?
+        /// The name of the file that the job processes.
+        public let fileName: String?
+        /// The unique identifier of the bulk job.
+        public let id: String
+        /// The number of records that the job has finished processing.
+        public let processedRecords: Int
+        /// The current status of the bulk job.
+        public let status: BulkJobStatus
+        /// The number of records that the job processed successfully.
+        public let successCount: Int
+        /// The total number of records in the file. The value is 0 until the job reads the file.
+        public let totalRecords: Int
+
+        @inlinable
+        public init(arn: String, completedAt: Date? = nil, createdAt: Date, deletedCount: Int, failureCount: Int, failureReason: String? = nil, fileName: String? = nil, id: String, processedRecords: Int, status: BulkJobStatus, successCount: Int, totalRecords: Int) {
+            self.arn = arn
+            self.completedAt = completedAt
+            self.createdAt = createdAt
+            self.deletedCount = deletedCount
+            self.failureCount = failureCount
+            self.failureReason = failureReason
+            self.fileName = fileName
+            self.id = id
+            self.processedRecords = processedRecords
+            self.status = status
+            self.successCount = successCount
+            self.totalRecords = totalRecords
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case completedAt = "CompletedAt"
+            case createdAt = "CreatedAt"
+            case deletedCount = "DeletedCount"
+            case failureCount = "FailureCount"
+            case failureReason = "FailureReason"
+            case fileName = "FileName"
+            case id = "Id"
+            case processedRecords = "ProcessedRecords"
+            case status = "Status"
+            case successCount = "SuccessCount"
+            case totalRecords = "TotalRecords"
+        }
+    }
+
+    public struct GetCustomerAccountRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the ARN or the identifier of the customer account.
+        public let identifier: String
+
+        @inlinable
+        public init(catalog: String, identifier: String) {
+            self.catalog = catalog
+            self.identifier = identifier
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|cust-acc-[0-9a-z]{13})$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+        }
+    }
+
+    public struct GetCustomerAccountResponse: AWSDecodableShape {
+        /// The details of the customer that you provided.
+        public let account: CustomerAccountData
+        /// The Amazon Resource Name (ARN) of the customer account.
+        public let arn: String
+        /// Enrichment information that AWS provides about the customer. Present only when EnrichmentStatus is ENRICHED.
+        public let awsEnrichment: AwsEnrichment?
+        /// The catalog that the customer account belongs to.
+        public let catalog: String
+        /// The date and time when the customer account was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdDate: Date
+        /// The enrichment status of the customer account.
+        public let enrichmentStatus: EnrichmentStatus
+        /// The ARN of the customer account that already maps this customer. Present only when ReasonCode is DUPLICATE_CUSTOMER_MATCH.
+        public let existingCustomerAccountArn: String?
+        /// The unique identifier of the customer account.
+        public let id: String
+        /// The issues found with the customer account. Present only when there is at least one issue.
+        public let issues: [Issue]?
+        /// The date and time when the customer account was last modified.
+        @CustomCoding<ISO8601DateCoder>
+        public var lastModifiedDate: Date
+        /// A description of the problem and the steps that you can take to resolve it.
+        public let message: String?
+        /// Your own identifier for the customer account, if you provided one.
+        public let partnerAccountIdentifier: String?
+        /// The reason that the customer account needs your action. Present only when EnrichmentStatus is ACTION_REQUIRED.
+        public let reasonCode: CustomerAccountFailureReason?
+        /// The tags on the customer account. This member is absent if the tags can't be retrieved, which is different from an account that has no tags.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(account: CustomerAccountData, arn: String, awsEnrichment: AwsEnrichment? = nil, catalog: String, createdDate: Date, enrichmentStatus: EnrichmentStatus, existingCustomerAccountArn: String? = nil, id: String, issues: [Issue]? = nil, lastModifiedDate: Date, message: String? = nil, partnerAccountIdentifier: String? = nil, reasonCode: CustomerAccountFailureReason? = nil, tags: [Tag]? = nil) {
+            self.account = account
+            self.arn = arn
+            self.awsEnrichment = awsEnrichment
+            self.catalog = catalog
+            self.createdDate = createdDate
+            self.enrichmentStatus = enrichmentStatus
+            self.existingCustomerAccountArn = existingCustomerAccountArn
+            self.id = id
+            self.issues = issues
+            self.lastModifiedDate = lastModifiedDate
+            self.message = message
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+            self.reasonCode = reasonCode
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case account = "Account"
+            case arn = "Arn"
+            case awsEnrichment = "AwsEnrichment"
+            case catalog = "Catalog"
+            case createdDate = "CreatedDate"
+            case enrichmentStatus = "EnrichmentStatus"
+            case existingCustomerAccountArn = "ExistingCustomerAccountArn"
+            case id = "Id"
+            case issues = "Issues"
+            case lastModifiedDate = "LastModifiedDate"
+            case message = "Message"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+            case reasonCode = "ReasonCode"
+            case tags = "Tags"
+        }
+    }
+
+    public struct GetCustomerAccountStatisticsRequest: AWSEncodableShape {
+        /// Specifies how to group the customer accounts. Each aggregation returns the number of accounts for each value of a field.
+        public let aggregations: [AggregationRequest]?
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value. If you omit this field, the statistics cover all of your customer accounts.
+        public let filter: Filter?
+        /// Specifies whether to include a group for customer accounts that have no value for the grouped field.
+        public let includeMissing: Bool?
+
+        @inlinable
+        public init(aggregations: [AggregationRequest]? = nil, catalog: String, filter: Filter? = nil, includeMissing: Bool? = nil) {
+            self.aggregations = aggregations
+            self.catalog = catalog
+            self.filter = filter
+            self.includeMissing = includeMissing
+        }
+
+        public func validate(name: String) throws {
+            try self.aggregations?.forEach {
+                try $0.validate(name: "\(name).aggregations[]")
+            }
+            try self.validate(self.aggregations, name: "aggregations", parent: name, max: 10)
+            try self.validate(self.aggregations, name: "aggregations", parent: name, min: 1)
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregations = "Aggregations"
+            case catalog = "Catalog"
+            case filter = "Filter"
+            case includeMissing = "IncludeMissing"
+        }
+    }
+
+    public struct GetCustomerAccountStatisticsResponse: AWSDecodableShape {
+        /// The results of the aggregations, in the order that you requested them.
+        public let aggregations: [AggregationResult]?
+        /// The total number of customer accounts that match the filter.
+        public let totalCount: Int
+
+        @inlinable
+        public init(aggregations: [AggregationResult]? = nil, totalCount: Int) {
+            self.aggregations = aggregations
+            self.totalCount = totalCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case aggregations = "Aggregations"
+            case totalCount = "TotalCount"
         }
     }
 
@@ -3017,6 +4909,72 @@ extension PartnerCentralSelling {
             case modifiedAt = "ModifiedAt"
             case modifiedBy = "ModifiedBy"
             case title = "Title"
+        }
+    }
+
+    public struct GetOpportunityBulkJobReportUrlRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the identifier of the bulk job.
+        public let jobId: String
+        /// Specifies the format of the report. The only supported value is CSV.
+        public let reportFormat: BulkFileFormat
+        /// Specifies which records the report covers. If you omit this field, the report covers the records that failed. ALL_RECORDS isn't supported yet, and a request for it fails with a ValidationException.
+        public let reportType: BulkReportType?
+
+        @inlinable
+        public init(catalog: String, jobId: String, reportFormat: BulkFileFormat, reportType: BulkReportType? = nil) {
+            self.catalog = catalog
+            self.jobId = jobId
+            self.reportFormat = reportFormat
+            self.reportType = reportType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.jobId, name: "jobId", parent: name, pattern: "^bulkjob-[0-9a-z]{13}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case jobId = "JobId"
+            case reportFormat = "ReportFormat"
+            case reportType = "ReportType"
+        }
+    }
+
+    public struct GetOpportunityBulkJobReportUrlResponse: AWSDecodableShape {
+        /// The date and time, in UTC, when the URL expires. Present only when ReportStatus is AVAILABLE.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var expiresAt: Date?
+        /// The reason that Partner Central couldn't generate the report. Present only when ReportStatus is FAILED.
+        public let failureReason: String?
+        /// The format of the report.
+        public let reportFormat: BulkFileFormat
+        /// The status of the report. The Url is returned only when the status is AVAILABLE.
+        public let reportStatus: BulkReportStatus
+        /// The records that the report covers.
+        public let reportType: BulkReportType
+        /// A temporary URL for downloading the report. Present only when ReportStatus is AVAILABLE.
+        public let url: String?
+
+        @inlinable
+        public init(expiresAt: Date? = nil, failureReason: String? = nil, reportFormat: BulkFileFormat, reportStatus: BulkReportStatus, reportType: BulkReportType, url: String? = nil) {
+            self.expiresAt = expiresAt
+            self.failureReason = failureReason
+            self.reportFormat = reportFormat
+            self.reportStatus = reportStatus
+            self.reportType = reportType
+            self.url = url
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case expiresAt = "ExpiresAt"
+            case failureReason = "FailureReason"
+            case reportFormat = "ReportFormat"
+            case reportStatus = "ReportStatus"
+            case reportType = "ReportType"
+            case url = "Url"
         }
     }
 
@@ -3315,6 +5273,7 @@ extension PartnerCentralSelling {
         public let createdBy: String?
         /// The identifier of the engagement associated with this snapshot. Matches the EngagementIdentifier specified in the request.
         public let engagementId: String?
+        /// Contains the data of the resource snapshot. The structure of this payload depends on the resource type and the snapshot template.
         public let payload: ResourceSnapshotPayload?
         /// The identifier of the specific resource that was snapshotted. Matches the ResourceIdentifier specified in the request.
         public let resourceId: String?
@@ -3394,9 +5353,11 @@ extension PartnerCentralSelling {
     }
 
     public struct Invitation: AWSEncodableShape {
-        ///  A message accompanying the invitation.
+        /// A message accompanying the invitation.
         public let message: String
+        /// Contains the details that the invitation carries, such as the opportunity or the account planning details that the partner receives.
         public let payload: Payload
+        /// Specifies the partner that receives the invitation.
         public let receiver: Receiver
 
         @inlinable
@@ -3434,6 +5395,28 @@ extension PartnerCentralSelling {
         private enum CodingKeys: String, CodingKey {
             case customer = "Customer"
             case insights = "Insights"
+        }
+    }
+
+    public struct Issue: AWSDecodableShape {
+        /// A code that identifies the type of issue.
+        public let code: String?
+        /// A description of the issue.
+        public let message: String?
+        /// The severity of the issue.
+        public let severity: String?
+
+        @inlinable
+        public init(code: String? = nil, message: String? = nil, severity: String? = nil) {
+            self.code = code
+            self.message = message
+            self.severity = severity
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case code = "Code"
+            case message = "Message"
+            case severity = "Severity"
         }
     }
 
@@ -3547,6 +5530,7 @@ extension PartnerCentralSelling {
 
         public func validate(name: String) throws {
             try self.customer.validate(name: "\(name).customer")
+            try self.insights?.validate(name: "\(name).insights")
             try self.interactions.forEach {
                 try $0.validate(name: "\(name).interactions[]")
             }
@@ -3607,15 +5591,23 @@ extension PartnerCentralSelling {
     }
 
     public struct LeadInsights: AWSEncodableShape & AWSDecodableShape {
+        /// The outreach channel most commonly recommended for leads that share this lead's country, geography, region, and company segment. It includes the days and the Coordinated Universal Time (UTC) hours when that channel is best used. This is guidance for the group of similar leads. It doesn't describe this lead's own contact history. Present only when a recommendation is available for the lead.
+        public let channelRecommendation: ChannelRecommendation?
         /// A score that indicates the lead's readiness for engagement. Valid values are Low, Medium, and High. Use this score to prioritize leads based on their likelihood of conversion.
         public let leadReadinessScore: String?
 
         @inlinable
-        public init(leadReadinessScore: String? = nil) {
+        public init(channelRecommendation: ChannelRecommendation? = nil, leadReadinessScore: String? = nil) {
+            self.channelRecommendation = channelRecommendation
             self.leadReadinessScore = leadReadinessScore
         }
 
+        public func validate(name: String) throws {
+            try self.channelRecommendation?.validate(name: "\(name).channelRecommendation")
+        }
+
         private enum CodingKeys: String, CodingKey {
+            case channelRecommendation = "ChannelRecommendation"
             case leadReadinessScore = "LeadReadinessScore"
         }
     }
@@ -3824,13 +5816,13 @@ extension PartnerCentralSelling {
     }
 
     public struct LifeCycleForView: AWSDecodableShape {
-        ///  Describes the next steps for the opportunity shared through a snapshot.
+        /// Describes the next steps for the opportunity shared through a snapshot.
         public let nextSteps: String?
-        ///  Defines the approval status of the opportunity shared through a snapshot.
+        /// Defines the approval status of the opportunity shared through a snapshot.
         public let reviewStatus: ReviewStatus?
-        ///  Defines the current stage of the opportunity shared through a snapshot.
+        /// Defines the current stage of the opportunity shared through a snapshot.
         public let stage: Stage?
-        ///  The projected launch date of the opportunity shared through a snapshot.
+        /// The projected launch date of the opportunity shared through a snapshot.
         public let targetCloseDate: String?
 
         @inlinable
@@ -3887,25 +5879,131 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct ListCustomerAccountBulkJobResultsRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the ARN or the identifier of the bulk job.
+        public let identifier: String
+        /// Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+        public let maxResults: Int?
+        /// Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+        public let nextToken: String?
+        /// Filters the results to records with the specified outcome. If you omit this field, records with all outcomes are returned.
+        public let status: BulkRecordStatus?
+
+        @inlinable
+        public init(catalog: String, identifier: String, maxResults: Int? = nil, nextToken: String? = nil, status: BulkRecordStatus? = nil) {
+            self.catalog = catalog
+            self.identifier = identifier
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|bulkjob-[0-9a-z]{13})$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case status = "Status"
+        }
+    }
+
+    public struct ListCustomerAccountBulkJobResultsResponse: AWSDecodableShape {
+        /// The token to retrieve the next page of results. This value is absent when there are no more results.
+        public let nextToken: String?
+        /// The outcome of each record in the bulk job.
+        public let results: [BulkJobResult]
+
+        @inlinable
+        public init(nextToken: String? = nil, results: [BulkJobResult]) {
+            self.nextToken = nextToken
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case results = "Results"
+        }
+    }
+
+    public struct ListCustomerAccountBulkJobsRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies criteria to filter the bulk jobs, such as the job identifier or status.
+        public let filter: CustomerAccountBulkJobFilter?
+        /// Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+        public let maxResults: Int?
+        /// Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+        public let nextToken: String?
+
+        @inlinable
+        public init(catalog: String, filter: CustomerAccountBulkJobFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.catalog = catalog
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case filter = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListCustomerAccountBulkJobsResponse: AWSDecodableShape {
+        /// The bulk jobs that match the request.
+        public let items: [CustomerAccountBulkJobSummary]
+        /// The token to retrieve the next page of results. This value is absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [CustomerAccountBulkJobSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListEngagementByAcceptingInvitationTaskSummary: AWSDecodableShape {
         ///  The unique identifier of the engagement invitation that was accepted.
         public let engagementInvitationId: String?
-        ///  Detailed message describing the failure and possible recovery steps.
+        /// Detailed message describing the failure and possible recovery steps.
         public let message: String?
         ///  Unique identifier of opportunity that was created.
         public let opportunityId: String?
-        ///  A code pointing to the specific reason for the failure.
+        /// A code pointing to the specific reason for the failure.
         public let reasonCode: ReasonCode?
-        ///  Unique identifier of the resource snapshot job that was created.
+        /// Unique identifier of the resource snapshot job that was created.
         public let resourceSnapshotJobId: String?
-        ///  Task start timestamp.
+        /// Task start timestamp.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var startTime: Date?
-        ///  The Amazon Resource Name (ARN) that uniquely identifies the task.
+        /// The Amazon Resource Name (ARN) that uniquely identifies the task.
         public let taskArn: String?
-        ///  Unique identifier of the task.
+        /// Unique identifier of the task.
         public let taskId: String?
-        ///  Status of the task.
+        /// Status of the task.
         public let taskStatus: TaskStatus?
 
         @inlinable
@@ -3935,19 +6033,19 @@ extension PartnerCentralSelling {
     }
 
     public struct ListEngagementByAcceptingInvitationTasksRequest: AWSEncodableShape {
-        ///  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+        /// Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
         public let catalog: String
-        ///  Filters tasks by the identifiers of the engagement invitations they are processing.
+        /// Filters tasks by the identifiers of the engagement invitations they are processing.
         public let engagementInvitationIdentifier: [String]?
-        ///  Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+        /// Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
         public let maxResults: Int?
-        ///  Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API.
+        /// Use this parameter for pagination when the result set spans multiple pages. This value is obtained from the NextToken field in the response of a previous call to this API.
         public let nextToken: String?
-        ///  Filters tasks by the identifiers of the opportunities they created or are associated with.
+        /// Filters tasks by the identifiers of the opportunities they created or are associated with.
         public let opportunityIdentifier: [String]?
         ///  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
         public let sort: ListTasksSortBase?
-        ///  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+        /// Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
         public let taskIdentifier: [String]?
         ///  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
         public let taskStatus: [TaskStatus]?
@@ -3998,7 +6096,7 @@ extension PartnerCentralSelling {
     }
 
     public struct ListEngagementByAcceptingInvitationTasksResponse: AWSDecodableShape {
-        ///  A token used for pagination to retrieve the next page of results.If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string.
+        /// A token used for pagination to retrieve the next page of results.If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string.
         public let nextToken: String?
         ///  An array of EngagementByAcceptingInvitationTaskSummary objects, each representing a task that matches the specified filters. The array may be empty if no tasks match the criteria.
         public let taskSummaries: [ListEngagementByAcceptingInvitationTaskSummary]?
@@ -4022,18 +6120,18 @@ extension PartnerCentralSelling {
         public let engagementInvitationId: String?
         ///  A detailed message providing additional information about the task, especially useful in case of failures. This field may contain error details or other relevant information about the task's execution
         public let message: String?
-        ///  The unique identifier of the original Opportunity from which the Engagement is being created. This field helps track the source of the Engagement creation task.
+        /// The unique identifier of the original Opportunity from which the Engagement is being created. This field helps track the source of the Engagement creation task.
         public let opportunityId: String?
-        ///  A code indicating the specific reason for a task failure. This field is populated when the task status is FAILED and provides a categorized reason for the failure.
+        /// A code indicating the specific reason for a task failure. This field is populated when the task status is FAILED and provides a categorized reason for the failure.
         public let reasonCode: ReasonCode?
-        ///  The identifier of the resource snapshot job associated with this task, if a snapshot was created as part of the Engagement creation process.
+        /// The identifier of the resource snapshot job associated with this task, if a snapshot was created as part of the Engagement creation process.
         public let resourceSnapshotJobId: String?
-        ///  The timestamp indicating when the task was initiated, in RFC 3339 5.6 date-time format.
+        /// The timestamp indicating when the task was initiated, in RFC 3339 5.6 date-time format.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var startTime: Date?
-        ///  The Amazon Resource Name (ARN) uniquely identifying this task within AWS. This ARN can be used for referencing the task in other AWS services or APIs.
+        /// The Amazon Resource Name (ARN) uniquely identifying this task within AWS. This ARN can be used for referencing the task in other AWS services or APIs.
         public let taskArn: String?
-        ///  A unique identifier for a specific task.
+        /// A unique identifier for a specific task.
         public let taskId: String?
         ///  The current status of the task.
         public let taskStatus: TaskStatus?
@@ -4067,19 +6165,19 @@ extension PartnerCentralSelling {
     }
 
     public struct ListEngagementFromOpportunityTasksRequest: AWSEncodableShape {
-        ///  Specifies the catalog related to the request. Valid values are:     AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
+        /// Specifies the catalog related to the request. Valid values are:    AWS: Retrieves the request from the production AWS environment.     Sandbox: Retrieves the request from a sandbox environment used for testing or development purposes.
         public let catalog: String
-        ///  Filters tasks by the identifiers of the engagements they created or are associated with.
+        /// Filters tasks by the identifiers of the engagements they created or are associated with.
         public let engagementIdentifier: [String]?
-        ///  Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
+        /// Specifies the maximum number of results to return in a single page of the response.Use this parameter to control the number of items returned in each request, which can be useful for performance tuning and managing large result sets.
         public let maxResults: Int?
-        ///  The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.
+        /// The token for requesting the next page of results. This value is obtained from the NextToken field in the response of a previous call to this API. Use this parameter for pagination when the result set spans multiple pages.
         public let nextToken: String?
         ///  The identifier of the original opportunity associated with this task.
         public let opportunityIdentifier: [String]?
         ///  Specifies the sorting criteria for the returned results. This allows you to order the tasks based on specific attributes.
         public let sort: ListTasksSortBase?
-        ///  Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
+        /// Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks.
         public let taskIdentifier: [String]?
         ///  Filters the tasks based on their current status. This allows you to focus on tasks in specific states.
         public let taskStatus: [TaskStatus]?
@@ -4130,7 +6228,7 @@ extension PartnerCentralSelling {
     }
 
     public struct ListEngagementFromOpportunityTasksResponse: AWSDecodableShape {
-        ///  A token used for pagination to retrieve the next page of results. If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string.
+        /// A token used for pagination to retrieve the next page of results. If there are more results available, this field will contain a token that can be used in a subsequent API call to retrieve the next page. If there are no more results, this field will be null or an empty string.
         public let nextToken: String?
         ///  TaskSummaries An array of TaskSummary objects containing details about each task.
         public let taskSummaries: [ListEngagementFromOpportunityTaskSummary]?
@@ -4147,10 +6245,77 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct ListEngagementGroupsRequest: AWSEncodableShape {
+        /// Specifies the catalog in which to list engagement groups. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Filters the results to the specified engagement groups. Each entry can be an engagement group identifier or an engagement group ARN. You can specify 1 to 10 entries. Identifiers that don't match an active group available to you are ignored.
+        public let engagementGroupIdentifiers: [String]?
+        /// Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+        public let maxResults: Int?
+        /// A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+        public let nextToken: String?
+        /// Filters the results to engagement groups with the specified readiness level. If you omit this field, the operation returns groups of all readiness levels.
+        public let readinessLevel: ReadinessLevel?
+        /// Specifies the field and direction used to sort the results. You can sort by Count or UpdatedAt. If you omit this field, the operation returns groups in recommended order.
+        public let sort: EngagementGroupSort?
+
+        @inlinable
+        public init(catalog: String, engagementGroupIdentifiers: [String]? = nil, maxResults: Int? = nil, nextToken: String? = nil, readinessLevel: ReadinessLevel? = nil, sort: EngagementGroupSort? = nil) {
+            self.catalog = catalog
+            self.engagementGroupIdentifiers = engagementGroupIdentifiers
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.readinessLevel = readinessLevel
+            self.sort = sort
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.engagementGroupIdentifiers?.forEach {
+                try validate($0, name: "engagementGroupIdentifiers[]", parent: name, max: 255)
+                try validate($0, name: "engagementGroupIdentifiers[]", parent: name, min: 1)
+                try validate($0, name: "engagementGroupIdentifiers[]", parent: name, pattern: "^(arn:.*|eng-grp-[0-9a-z]{14})$")
+            }
+            try self.validate(self.engagementGroupIdentifiers, name: "engagementGroupIdentifiers", parent: name, max: 10)
+            try self.validate(self.engagementGroupIdentifiers, name: "engagementGroupIdentifiers", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case engagementGroupIdentifiers = "EngagementGroupIdentifiers"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case readinessLevel = "ReadinessLevel"
+            case sort = "Sort"
+        }
+    }
+
+    public struct ListEngagementGroupsResponse: AWSDecodableShape {
+        /// An array of engagement groups that are available to you in the specified catalog. The array is empty when no groups are available.
+        public let engagementGroupSummaries: [EngagementGroupSummary]?
+        /// A pagination token used to retrieve the next set of results in subsequent calls. The response includes this token only when additional result pages are available.
+        public let nextToken: String?
+
+        @inlinable
+        public init(engagementGroupSummaries: [EngagementGroupSummary]? = nil, nextToken: String? = nil) {
+            self.engagementGroupSummaries = engagementGroupSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engagementGroupSummaries = "EngagementGroupSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
     public struct ListEngagementInvitationsRequest: AWSEncodableShape {
         /// Specifies the catalog from which to list the engagement invitations. Use AWS for production invitations or Sandbox for testing environments.
         public let catalog: String
-        ///  Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
+        /// Retrieves a list of engagement invitation summaries based on specified filters. The ListEngagementInvitations operation allows you to view all invitations that you have sent or received. You must specify the ParticipantType to filter invitations where you are either the SENDER or the RECEIVER. Invitations will automatically expire if not accepted within 15 days.
         public let engagementIdentifier: [String]?
         /// Specifies the maximum number of engagement invitations to return in the response. If more results are available, a pagination token will be provided.
         public let maxResults: Int?
@@ -4160,7 +6325,7 @@ extension PartnerCentralSelling {
         public let participantType: ParticipantType
         /// Defines the type of payload associated with the engagement invitations to be listed. The attributes in this payload help decide on acceptance or rejection of the invitation.
         public let payloadType: [EngagementInvitationPayloadType]?
-        ///  List of sender AWS account IDs to filter the invitations.
+        /// List of sender AWS account IDs to filter the invitations.
         public let senderAwsAccountId: [String]?
         /// Specifies the sorting options for listing engagement invitations. Invitations can be sorted by fields such as InvitationDate or Status to help partners view results in their preferred order.
         public let sort: OpportunityEngagementInvitationSort?
@@ -4362,6 +6527,7 @@ extension PartnerCentralSelling {
         public let maxResults: Int?
         /// The token for the next set of results. This value is returned from a previous call.
         public let nextToken: String?
+        /// Specifies how to sort the returned engagements.
         public let sort: EngagementSort?
 
         @inlinable
@@ -4513,6 +6679,116 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct ListOpportunityBulkJobResultsRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the identifier of the bulk job.
+        public let jobId: String
+        /// Specifies the maximum number of results to return in a single call. Default: 20
+        public let maxResults: Int?
+        /// A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+        public let nextToken: String?
+        /// Filters the results to records with this status.
+        public let status: BulkRecordStatus?
+
+        @inlinable
+        public init(catalog: String, jobId: String, maxResults: Int? = nil, nextToken: String? = nil, status: BulkRecordStatus? = nil) {
+            self.catalog = catalog
+            self.jobId = jobId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.jobId, name: "jobId", parent: name, pattern: "^bulkjob-[0-9a-z]{13}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case jobId = "JobId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case status = "Status"
+        }
+    }
+
+    public struct ListOpportunityBulkJobResultsResponse: AWSDecodableShape {
+        /// A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+        public let nextToken: String?
+        /// The outcome of each record in the bulk job.
+        public let results: [BulkJobResult]
+
+        @inlinable
+        public init(nextToken: String? = nil, results: [BulkJobResult]) {
+            self.nextToken = nextToken
+            self.results = results
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case results = "Results"
+        }
+    }
+
+    public struct ListOpportunityBulkJobsRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Filters the results to the bulk job with this identifier.
+        public let jobId: String?
+        /// Specifies the maximum number of results to return in a single call. Default: 20
+        public let maxResults: Int?
+        /// A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+        public let nextToken: String?
+        /// Filters the results to bulk jobs with this status.
+        public let status: BulkJobStatus?
+
+        @inlinable
+        public init(catalog: String, jobId: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, status: BulkJobStatus? = nil) {
+            self.catalog = catalog
+            self.jobId = jobId
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.status = status
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.jobId, name: "jobId", parent: name, pattern: "^bulkjob-[0-9a-z]{13}$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case jobId = "JobId"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case status = "Status"
+        }
+    }
+
+    public struct ListOpportunityBulkJobsResponse: AWSDecodableShape {
+        /// A pagination token used to retrieve the next set of results in subsequent calls. This token is included in the response only if there are additional result pages available.
+        public let nextToken: String?
+        /// The bulk jobs that match the request, newest first.
+        public let opportunityBulkJobSummaries: [OpportunityBulkJobSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, opportunityBulkJobSummaries: [OpportunityBulkJobSummary]) {
+            self.nextToken = nextToken
+            self.opportunityBulkJobSummaries = opportunityBulkJobSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case opportunityBulkJobSummaries = "OpportunityBulkJobSummaries"
+        }
+    }
+
     public struct ListOpportunityFromEngagementTaskSummary: AWSDecodableShape {
         /// The unique identifier of the engagement context associated with the opportunity creation task. This links the task to specific contextual information within the engagement.
         public let contextId: String?
@@ -4577,6 +6853,7 @@ extension PartnerCentralSelling {
         public let nextToken: String?
         /// Filters tasks by the identifiers of the opportunities they created or are associated with. Use this to find tasks related to specific opportunity creation processes.
         public let opportunityIdentifier: [String]?
+        /// Specifies how to sort the returned tasks. You can sort by the time that the tasks started.
         public let sort: ListTasksSortBase?
         /// Filters tasks by their unique identifiers. Use this when you want to retrieve information about specific tasks. Provide the task ID to get details about a particular opportunity creation task.
         public let taskIdentifier: [String]?
@@ -4733,13 +7010,13 @@ extension PartnerCentralSelling {
     public struct ListResourceSnapshotJobsRequest: AWSEncodableShape {
         ///  Specifies the catalog related to the request.
         public let catalog: String
-        ///  The identifier of the engagement to filter the response.
+        /// The identifier of the engagement to filter the response.
         public let engagementIdentifier: String?
-        ///  The maximum number of results to return in a single call. If omitted, defaults to 50.
+        /// The maximum number of results to return in a single call. If omitted, defaults to 50.
         public let maxResults: Int?
-        ///  The token for the next set of results.
+        /// The token for the next set of results.
         public let nextToken: String?
-        ///  Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
+        /// Configures the sorting of the response. If omitted, results are sorted by CreatedDate in descending order.
         public let sort: SortObject?
         ///  The status of the jobs to filter the response.
         public let status: ResourceSnapshotJobStatus?
@@ -4772,7 +7049,7 @@ extension PartnerCentralSelling {
     }
 
     public struct ListResourceSnapshotJobsResponse: AWSDecodableShape {
-        ///  The token to retrieve the next set of results. If there are no additional results, this value is null.
+        /// The token to retrieve the next set of results. If there are no additional results, this value is null.
         public let nextToken: String?
         ///  An array of resource snapshot job summary objects.
         public let resourceSnapshotJobSummaries: [ResourceSnapshotJobSummary]
@@ -4966,9 +7243,9 @@ extension PartnerCentralSelling {
     }
 
     public struct ListTasksSortBase: AWSEncodableShape {
-        ///  Specifies the field by which the task list should be sorted.
+        /// Specifies the field by which the task list should be sorted.
         public let sortBy: ListTasksSortName
-        ///  Determines the order in which the sorted results are presented.
+        /// Determines the order in which the sorted results are presented.
         public let sortOrder: SortOrder
 
         @inlinable
@@ -5050,6 +7327,67 @@ extension PartnerCentralSelling {
         }
     }
 
+    public struct OpportunityBulkJobSummary: AWSDecodableShape {
+        /// The date and time, in UTC, when the bulk job finished.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var completedAt: Date?
+        /// The date and time, in UTC, when you created the bulk job.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The number of records that failed.
+        public let failureCount: Int
+        /// The reason that the bulk job failed. Present only when Status is FAILED.
+        public let failureReason: String?
+        /// The name of the input file that started the bulk job. Use it to identify the job by its file.
+        public let fileName: String?
+        /// The unique identifier of the bulk job.
+        public let jobId: String
+        /// Indicates whether the bulk job creates or updates opportunities, based on the template of the input file. Partner Central doesn't set this field until it reads the file.
+        public let operationType: BulkOperationType?
+        /// The number of records that Partner Central has processed so far.
+        public let processedRecords: Int
+        /// The date and time, in UTC, when the bulk job started processing records.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var startedAt: Date?
+        /// The current status of the bulk job.
+        public let status: BulkJobStatus
+        /// The number of records that succeeded.
+        public let successCount: Int
+        /// The total number of records in the input file.
+        public let totalRecords: Int
+
+        @inlinable
+        public init(completedAt: Date? = nil, createdAt: Date, failureCount: Int, failureReason: String? = nil, fileName: String? = nil, jobId: String, operationType: BulkOperationType? = nil, processedRecords: Int, startedAt: Date? = nil, status: BulkJobStatus, successCount: Int, totalRecords: Int) {
+            self.completedAt = completedAt
+            self.createdAt = createdAt
+            self.failureCount = failureCount
+            self.failureReason = failureReason
+            self.fileName = fileName
+            self.jobId = jobId
+            self.operationType = operationType
+            self.processedRecords = processedRecords
+            self.startedAt = startedAt
+            self.status = status
+            self.successCount = successCount
+            self.totalRecords = totalRecords
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedAt = "CompletedAt"
+            case createdAt = "CreatedAt"
+            case failureCount = "FailureCount"
+            case failureReason = "FailureReason"
+            case fileName = "FileName"
+            case jobId = "JobId"
+            case operationType = "OperationType"
+            case processedRecords = "ProcessedRecords"
+            case startedAt = "StartedAt"
+            case status = "Status"
+            case successCount = "SuccessCount"
+            case totalRecords = "TotalRecords"
+        }
+    }
+
     public struct OpportunityEngagementInvitationSort: AWSEncodableShape {
         /// Specifies the field by which the Engagement Invitations are sorted. Common values include InvitationDate and Status.
         public let sortBy: OpportunityEngagementInvitationSortName
@@ -5071,6 +7409,8 @@ extension PartnerCentralSelling {
     public struct OpportunityInvitationPayload: AWSEncodableShape & AWSDecodableShape {
         /// Contains information about the customer related to the opportunity in the Engagement Invitation. This data helps partners understand the customer’s profile and requirements.
         public let customer: EngagementCustomer
+        /// The type of the opportunity being shared. The sender of the invitation sets it. Valid values:    Net New Business: A new business opportunity with a potential customer that's not previously engaged with your solutions or services.    Flat Renewal: An opportunity to renew an existing contract or subscription with a current customer, ensuring continuity of service.    Expansion: An opportunity to expand the scope of an existing contract or subscription, either by adding new services or increasing the volume of existing services for a current customer.
+        public let opportunityType: OpportunityType?
         /// Describes the project details associated with the opportunity, including the customer’s needs and the scope of work expected to be performed.
         public let project: ProjectDetails
         /// Outlines the responsibilities or expectations of the receiver in the context of the invitation.
@@ -5079,8 +7419,9 @@ extension PartnerCentralSelling {
         public let senderContacts: [SenderContact]?
 
         @inlinable
-        public init(customer: EngagementCustomer, project: ProjectDetails, receiverResponsibilities: [ReceiverResponsibility], senderContacts: [SenderContact]? = nil) {
+        public init(customer: EngagementCustomer, opportunityType: OpportunityType? = nil, project: ProjectDetails, receiverResponsibilities: [ReceiverResponsibility], senderContacts: [SenderContact]? = nil) {
             self.customer = customer
+            self.opportunityType = opportunityType
             self.project = project
             self.receiverResponsibilities = receiverResponsibilities
             self.senderContacts = senderContacts
@@ -5098,6 +7439,7 @@ extension PartnerCentralSelling {
 
         private enum CodingKeys: String, CodingKey {
             case customer = "Customer"
+            case opportunityType = "OpportunityType"
             case project = "Project"
             case receiverResponsibilities = "ReceiverResponsibilities"
             case senderContacts = "SenderContacts"
@@ -5105,7 +7447,7 @@ extension PartnerCentralSelling {
     }
 
     public struct OpportunityQuality: AWSDecodableShape {
-        /// Deal quality score based on opportunity content completeness and sales methodology criteria. Values range from 0 to 100.
+        /// Deal quality score assigned to the opportunity. Values range from 0 to 100.
         public let score: Int?
         /// Direction of score change since last scoring iteration. Known values: Improving, Declining, No Change.
         public let trend: String?
@@ -5119,6 +7461,399 @@ extension PartnerCentralSelling {
         private enum CodingKeys: String, CodingKey {
             case score = "Score"
             case trend = "Trend"
+        }
+    }
+
+    public struct OpportunitySearchAccount: AWSDecodableShape {
+        /// The end customer address details for the opportunity.
+        public let address: OpportunitySearchAddress?
+        /// The end customer company's AWS account ID, if known or available.
+        public let awsAccountId: String?
+        /// The name of the end customer company on the opportunity.
+        public let companyName: String?
+        /// The industry of the end customer on the opportunity.
+        public let industry: Industry?
+
+        @inlinable
+        public init(address: OpportunitySearchAddress? = nil, awsAccountId: String? = nil, companyName: String? = nil, industry: Industry? = nil) {
+            self.address = address
+            self.awsAccountId = awsAccountId
+            self.companyName = companyName
+            self.industry = industry
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case address = "Address"
+            case awsAccountId = "AwsAccountId"
+            case companyName = "CompanyName"
+            case industry = "Industry"
+        }
+    }
+
+    public struct OpportunitySearchAddress: AWSDecodableShape {
+        /// The country of the end customer, in ISO 3166 alpha-2 format.
+        public let countryCode: CountryCode?
+
+        @inlinable
+        public init(countryCode: CountryCode? = nil) {
+            self.countryCode = countryCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case countryCode = "CountryCode"
+        }
+    }
+
+    public struct OpportunitySearchAwsSummary: AWSDecodableShape {
+        /// The engagement classification for this opportunity. Read-only.
+        public let cosellMotion: String?
+        /// Curated insights returned in search results: the engagement score and quality score.
+        public let insights: OpportunitySearchInsights?
+        /// Specifies whether the opportunity originated from AWS or from the partner.
+        public let origin: OpportunityOrigin?
+
+        @inlinable
+        public init(cosellMotion: String? = nil, insights: OpportunitySearchInsights? = nil, origin: OpportunityOrigin? = nil) {
+            self.cosellMotion = cosellMotion
+            self.insights = insights
+            self.origin = origin
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cosellMotion = "CosellMotion"
+            case insights = "Insights"
+            case origin = "Origin"
+        }
+    }
+
+    public struct OpportunitySearchCustomer: AWSDecodableShape {
+        /// The end customer account details for the opportunity.
+        public let account: OpportunitySearchAccount?
+
+        @inlinable
+        public init(account: OpportunitySearchAccount? = nil) {
+            self.account = account
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case account = "Account"
+        }
+    }
+
+    public struct OpportunitySearchExpectedCustomerSpend: AWSDecodableShape {
+        /// The estimated monthly recurring revenue amount.
+        public let amount: String?
+        /// The currency of the estimated amount, in ISO 4217 format.
+        public let currencyCode: CurrencyCode
+
+        @inlinable
+        public init(amount: String? = nil, currencyCode: CurrencyCode) {
+            self.amount = amount
+            self.currencyCode = currencyCode
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case amount = "Amount"
+            case currencyCode = "CurrencyCode"
+        }
+    }
+
+    public final class OpportunitySearchFilter: AWSEncodableShape {
+        /// A list of sub-filters that are joined with a logical AND. The node matches only when every sub-filter matches.
+        public let andAllFilters: [OpportunitySearchFilter]?
+        /// A leaf condition that matches when the field holds every supplied value. On a multi-valued field, every listed value must be present.
+        public let containsAll: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field contains any of the supplied values as a case-insensitive substring. On a multi-valued field, the condition matches when any element contains the substring.
+        public let containsAny: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field equals the supplied value.
+        public let equalsTo: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field is greater than the supplied value. Supported on ordered fields only (date or numeric).
+        public let greaterThan: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field is greater than or equal to the supplied value. Supported on ordered fields only (date or numeric).
+        public let greaterThanOrEquals: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field is less than the supplied value. Supported on ordered fields only (date or numeric).
+        public let lessThan: OpportunitySearchPredicate?
+        /// A leaf condition that matches when the field is less than or equal to the supplied value. Supported on ordered fields only (date or numeric).
+        public let lessThanOrEquals: OpportunitySearchPredicate?
+        /// A single sub-filter that is negated. The node matches when the sub-filter does not match.
+        public let notFilter: OpportunitySearchFilter?
+        /// A list of sub-filters that are joined with a logical OR. The node matches when at least one sub-filter matches.
+        public let orAllFilters: [OpportunitySearchFilter]?
+
+        @inlinable
+        public init(andAllFilters: [OpportunitySearchFilter]? = nil, containsAll: OpportunitySearchPredicate? = nil, containsAny: OpportunitySearchPredicate? = nil, equalsTo: OpportunitySearchPredicate? = nil, greaterThan: OpportunitySearchPredicate? = nil, greaterThanOrEquals: OpportunitySearchPredicate? = nil, lessThan: OpportunitySearchPredicate? = nil, lessThanOrEquals: OpportunitySearchPredicate? = nil, notFilter: OpportunitySearchFilter? = nil, orAllFilters: [OpportunitySearchFilter]? = nil) {
+            self.andAllFilters = andAllFilters
+            self.containsAll = containsAll
+            self.containsAny = containsAny
+            self.equalsTo = equalsTo
+            self.greaterThan = greaterThan
+            self.greaterThanOrEquals = greaterThanOrEquals
+            self.lessThan = lessThan
+            self.lessThanOrEquals = lessThanOrEquals
+            self.notFilter = notFilter
+            self.orAllFilters = orAllFilters
+        }
+
+        public func validate(name: String) throws {
+            try self.andAllFilters?.forEach {
+                try $0.validate(name: "\(name).andAllFilters[]")
+            }
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, max: 10)
+            try self.validate(self.andAllFilters, name: "andAllFilters", parent: name, min: 1)
+            try self.containsAll?.validate(name: "\(name).containsAll")
+            try self.containsAny?.validate(name: "\(name).containsAny")
+            try self.equalsTo?.validate(name: "\(name).equalsTo")
+            try self.greaterThan?.validate(name: "\(name).greaterThan")
+            try self.greaterThanOrEquals?.validate(name: "\(name).greaterThanOrEquals")
+            try self.lessThan?.validate(name: "\(name).lessThan")
+            try self.lessThanOrEquals?.validate(name: "\(name).lessThanOrEquals")
+            try self.notFilter?.validate(name: "\(name).notFilter")
+            try self.orAllFilters?.forEach {
+                try $0.validate(name: "\(name).orAllFilters[]")
+            }
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, max: 10)
+            try self.validate(self.orAllFilters, name: "orAllFilters", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case andAllFilters = "AndAllFilters"
+            case containsAll = "ContainsAll"
+            case containsAny = "ContainsAny"
+            case equalsTo = "EqualsTo"
+            case greaterThan = "GreaterThan"
+            case greaterThanOrEquals = "GreaterThanOrEquals"
+            case lessThan = "LessThan"
+            case lessThanOrEquals = "LessThanOrEquals"
+            case notFilter = "NotFilter"
+            case orAllFilters = "OrAllFilters"
+        }
+    }
+
+    public struct OpportunitySearchInsights: AWSDecodableShape {
+        /// The level of engagement with the opportunity. The value is High, Medium, or Low.
+        public let engagementScore: SearchEngagementScore?
+        /// The opportunity quality score. Null when the opportunity has not yet been scored.
+        public let opportunityQuality: OpportunitySearchOpportunityQuality?
+
+        @inlinable
+        public init(engagementScore: SearchEngagementScore? = nil, opportunityQuality: OpportunitySearchOpportunityQuality? = nil) {
+            self.engagementScore = engagementScore
+            self.opportunityQuality = opportunityQuality
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engagementScore = "EngagementScore"
+            case opportunityQuality = "OpportunityQuality"
+        }
+    }
+
+    public struct OpportunitySearchLifeCycle: AWSDecodableShape {
+        /// The next steps for the opportunity. Mandatory for co-sell opportunities.
+        public let nextSteps: String?
+        /// The approval status of the opportunity.
+        public let reviewStatus: ReviewStatus?
+        /// The stage of the opportunity.
+        public let stage: Stage?
+        /// The projected launch date of the opportunity, in ISO 8601 (YYYY-MM-DD) format.
+        public let targetCloseDate: String?
+
+        @inlinable
+        public init(nextSteps: String? = nil, reviewStatus: ReviewStatus? = nil, stage: Stage? = nil, targetCloseDate: String? = nil) {
+            self.nextSteps = nextSteps
+            self.reviewStatus = reviewStatus
+            self.stage = stage
+            self.targetCloseDate = targetCloseDate
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextSteps = "NextSteps"
+            case reviewStatus = "ReviewStatus"
+            case stage = "Stage"
+            case targetCloseDate = "TargetCloseDate"
+        }
+    }
+
+    public struct OpportunitySearchOpportunityQuality: AWSDecodableShape {
+        /// A deal quality score (0-100) assigned to the opportunity.
+        public let score: Int?
+
+        @inlinable
+        public init(score: Int? = nil) {
+            self.score = score
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case score = "Score"
+        }
+    }
+
+    public struct OpportunitySearchPredicate: AWSEncodableShape {
+        /// The opportunity field that the condition applies to.
+        public let key: OpportunitySearchFilterName
+        /// The typed value the condition compares against. Specify one of the following:   A single string value – used by EqualsTo, and by ContainsAny or ContainsAll for a single-value match.   A list of string values – used by ContainsAny or ContainsAll to match against multiple values.   An integral numeric value – used by the range comparisons on integral numeric fields.   A fractional numeric value – used by the range comparisons on numeric amount fields such as EstimatedMrr.   A date-time value in RFC 3339 format – used by the range comparisons on date fields.
+        public let value: OpportunitySearchFilterValue
+
+        @inlinable
+        public init(key: OpportunitySearchFilterName, value: OpportunitySearchFilterValue) {
+            self.key = key
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.value.validate(name: "\(name).value")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "Key"
+            case value = "Value"
+        }
+    }
+
+    public struct OpportunitySearchProject: AWSDecodableShape {
+        /// The AWS Partner Network (APN) programs associated with the opportunity's products or services.
+        public let apnPrograms: [String]?
+        /// The estimated AWS monthly recurring revenue (MRR): amount and currency only.
+        public let expectedCustomerSpend: [OpportunitySearchExpectedCustomerSpend]?
+        /// The partner opportunity name.
+        public let title: String?
+
+        @inlinable
+        public init(apnPrograms: [String]? = nil, expectedCustomerSpend: [OpportunitySearchExpectedCustomerSpend]? = nil, title: String? = nil) {
+            self.apnPrograms = apnPrograms
+            self.expectedCustomerSpend = expectedCustomerSpend
+            self.title = title
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case apnPrograms = "ApnPrograms"
+            case expectedCustomerSpend = "ExpectedCustomerSpend"
+            case title = "Title"
+        }
+    }
+
+    public struct OpportunitySearchRelatedEntityIdentifiers: AWSDecodableShape {
+        /// The AWS Marketplace offers associated with this opportunity.
+        public let awsMarketplaceOffers: [String]?
+        /// The AWS Marketplace offer sets associated with this opportunity.
+        public let awsMarketplaceOfferSets: [String]?
+        /// The AWS Marketplace solutions associated with this opportunity.
+        public let awsMarketplaceSolutions: [String]?
+        /// The proposed solutions to address the customer's business problem.
+        public let solutions: [String]?
+
+        @inlinable
+        public init(awsMarketplaceOffers: [String]? = nil, awsMarketplaceOfferSets: [String]? = nil, awsMarketplaceSolutions: [String]? = nil, solutions: [String]? = nil) {
+            self.awsMarketplaceOffers = awsMarketplaceOffers
+            self.awsMarketplaceOfferSets = awsMarketplaceOfferSets
+            self.awsMarketplaceSolutions = awsMarketplaceSolutions
+            self.solutions = solutions
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsMarketplaceOffers = "AwsMarketplaceOffers"
+            case awsMarketplaceOfferSets = "AwsMarketplaceOfferSets"
+            case awsMarketplaceSolutions = "AwsMarketplaceSolutions"
+            case solutions = "Solutions"
+        }
+    }
+
+    public struct OpportunitySearchSort: AWSEncodableShape {
+        /// The field to sort the results by.
+        public let sortBy: OpportunitySearchSortName
+        /// The direction of the sort, either ascending or descending.
+        public let sortOrder: SortOrder
+
+        @inlinable
+        public init(sortBy: OpportunitySearchSortName, sortOrder: SortOrder) {
+            self.sortBy = sortBy
+            self.sortOrder = sortOrder
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case sortBy = "SortBy"
+            case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct OpportunitySearchSummary: AWSDecodableShape {
+        /// The AWS-side view of this opportunity. Absent when no AWS opportunity summary record exists yet.
+        public let awsOpportunitySummary: OpportunitySearchAwsSummary?
+        /// The date and time when the opportunity was created, in UTC.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdDate: Date
+        /// A curated customer view: company name, industry, AWS account, and country.
+        public let customer: OpportunitySearchCustomer?
+        /// The read-only, system-generated unique identifier of the opportunity.
+        public let id: String
+        /// The date and time when the opportunity was last modified, in UTC.
+        @CustomCoding<ISO8601DateCoder>
+        public var lastModifiedDate: Date
+        /// A curated lifecycle view: review status, stage, next steps, and target close date.
+        public let lifeCycle: OpportunitySearchLifeCycle?
+        /// The opportunity owner and team members. Search results include only each member's name and business title, and exclude contact email and phone.
+        public let opportunityTeam: [OpportunitySearchTeamMember]?
+        /// Specifies whether the opportunity is a new business opportunity, a renewal, or an expansion.
+        public let opportunityType: OpportunityType?
+        /// The unique identifier of the opportunity in your customer relationship management (CRM) system. This value lets you link the opportunity to your CRM.
+        public let partnerOpportunityIdentifier: String?
+        /// A curated project view: title, AWS Partner Network (APN) programs, and expected customer spend.
+        public let project: OpportunitySearchProject?
+        /// Curated related-entity identifiers surfaced in search: AWS Marketplace offers, offer sets, and solutions.
+        public let relatedEntityIdentifiers: OpportunitySearchRelatedEntityIdentifiers?
+        /// The tags associated with the opportunity, returned as key-value pairs.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(awsOpportunitySummary: OpportunitySearchAwsSummary? = nil, createdDate: Date, customer: OpportunitySearchCustomer? = nil, id: String, lastModifiedDate: Date, lifeCycle: OpportunitySearchLifeCycle? = nil, opportunityTeam: [OpportunitySearchTeamMember]? = nil, opportunityType: OpportunityType? = nil, partnerOpportunityIdentifier: String? = nil, project: OpportunitySearchProject? = nil, relatedEntityIdentifiers: OpportunitySearchRelatedEntityIdentifiers? = nil, tags: [Tag]? = nil) {
+            self.awsOpportunitySummary = awsOpportunitySummary
+            self.createdDate = createdDate
+            self.customer = customer
+            self.id = id
+            self.lastModifiedDate = lastModifiedDate
+            self.lifeCycle = lifeCycle
+            self.opportunityTeam = opportunityTeam
+            self.opportunityType = opportunityType
+            self.partnerOpportunityIdentifier = partnerOpportunityIdentifier
+            self.project = project
+            self.relatedEntityIdentifiers = relatedEntityIdentifiers
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case awsOpportunitySummary = "AwsOpportunitySummary"
+            case createdDate = "CreatedDate"
+            case customer = "Customer"
+            case id = "Id"
+            case lastModifiedDate = "LastModifiedDate"
+            case lifeCycle = "LifeCycle"
+            case opportunityTeam = "OpportunityTeam"
+            case opportunityType = "OpportunityType"
+            case partnerOpportunityIdentifier = "PartnerOpportunityIdentifier"
+            case project = "Project"
+            case relatedEntityIdentifiers = "RelatedEntityIdentifiers"
+            case tags = "Tags"
+        }
+    }
+
+    public struct OpportunitySearchTeamMember: AWSDecodableShape {
+        /// The team member's business title.
+        public let businessTitle: String?
+        /// The team member's first name.
+        public let firstName: String?
+        /// The team member's last name.
+        public let lastName: String?
+
+        @inlinable
+        public init(businessTitle: String? = nil, firstName: String? = nil, lastName: String? = nil) {
+            self.businessTitle = businessTitle
+            self.firstName = firstName
+            self.lastName = lastName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case businessTitle = "BusinessTitle"
+            case firstName = "FirstName"
+            case lastName = "LastName"
         }
     }
 
@@ -5141,7 +7876,7 @@ extension PartnerCentralSelling {
     }
 
     public struct OpportunitySummary: AWSDecodableShape {
-        ///  The Amazon Resource Name (ARN) for the opportunity. This globally unique identifier can be used for IAM policies and cross-service references.
+        /// The Amazon Resource Name (ARN) for the opportunity. This globally unique identifier can be used for IAM policies and cross-service references.
         public let arn: String?
         /// Specifies the catalog associated with the opportunity, either AWS or Sandbox. This indicates the environment in which the opportunity is managed.
         public let catalog: String
@@ -5193,8 +7928,9 @@ extension PartnerCentralSelling {
     }
 
     public struct OpportunitySummaryView: AWSDecodableShape {
+        /// Contains details about the customer that the opportunity belongs to.
         public let customer: Customer?
-        ///  Contains information about the opportunity's lifecycle, including its current stage, status, and important dates such as creation and last modification times.
+        /// Contains information about the opportunity's lifecycle, including its current stage, status, and important dates such as creation and last modification times.
         public let lifecycle: LifeCycleForView?
         ///  Represents the internal team handling the opportunity. Specify the members involved in collaborating on an opportunity within the partner's organization.
         public let opportunityTeam: [Contact]?
@@ -5202,8 +7938,9 @@ extension PartnerCentralSelling {
         public let opportunityType: OpportunityType?
         ///  Identifies the type of support the partner needs from AWS.
         public let primaryNeedsFromAws: [PrimaryNeedFromAws]?
-        ///  Contains summary information about the project associated with the opportunity, including project name, description, timeline, and other relevant details.
+        /// Contains summary information about the project associated with the opportunity, including project name, description, timeline, and other relevant details.
         public let project: ProjectView?
+        /// Lists the identifiers of entities that relate to the opportunity, such as AWS products, partner solutions, and AWS Marketplace offers.
         public let relatedEntityIdentifiers: RelatedEntityIdentifiers?
 
         @inlinable
@@ -5225,6 +7962,24 @@ extension PartnerCentralSelling {
             case primaryNeedsFromAws = "PrimaryNeedsFromAws"
             case project = "Project"
             case relatedEntityIdentifiers = "RelatedEntityIdentifiers"
+        }
+    }
+
+    public struct PreferredContactWindow: AWSEncodableShape & AWSDecodableShape {
+        /// The IANA time zone name that the window is expressed in, for example America/Chicago.
+        public let timezone: String?
+        /// The preferred time-of-day band for contact.
+        public let window: ContactWindow?
+
+        @inlinable
+        public init(timezone: String? = nil, window: ContactWindow? = nil) {
+            self.timezone = timezone
+            self.window = window
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case timezone = "Timezone"
+            case window = "Window"
         }
     }
 
@@ -5379,17 +8134,17 @@ extension PartnerCentralSelling {
     }
 
     public struct ProjectView: AWSDecodableShape {
-        ///  Specifies the proposed solution focus or type of workload for the project.
+        /// Specifies the proposed solution focus or type of workload for the project.
         public let customerUseCase: String?
-        ///  Describes the deployment or consumption model for the partner solution or offering. This field indicates how the project's solution will be delivered or implemented for the customer.
+        /// Describes the deployment or consumption model for the partner solution or offering. This field indicates how the project's solution will be delivered or implemented for the customer.
         public let deliveryModels: [DeliveryModel]?
         /// Optional. The expected contract duration for this opportunity, representing the anticipated length of the contract in the unit specified by Term.
         public let expectedContractDuration: ExpectedContractDuration?
-        ///  Provides information about the anticipated customer spend related to this project. This may include details such as amount, frequency, and currency of expected expenditure.
+        /// Provides information about the anticipated customer spend related to this project. This may include details such as amount, frequency, and currency of expected expenditure.
         public let expectedCustomerSpend: [ExpectedCustomerSpend]?
-        ///  Offers a description of other solutions if the standard solutions do not adequately cover the project's scope.
+        /// Offers a description of other solutions if the standard solutions do not adequately cover the project's scope.
         public let otherSolutionDescription: String?
-        ///  Lists the pre-sales activities that have occurred with the end-customer related to the opportunity. This field is conditionally mandatory when the project is qualified for Co-Sell and helps drive assignment priority on the AWS side. It provides insight into the engagement level with the customer.
+        /// Lists the pre-sales activities that have occurred with the end-customer related to the opportunity. This field is conditionally mandatory when the project is qualified for Co-Sell and helps drive assignment priority on the AWS side. It provides insight into the engagement level with the customer.
         public let salesActivities: [SalesActivity]?
 
         @inlinable
@@ -5762,11 +8517,11 @@ extension PartnerCentralSelling {
     }
 
     public struct ResourceSnapshotJobSummary: AWSDecodableShape {
-        ///  The Amazon Resource Name (ARN) for the resource snapshot job.
+        /// The Amazon Resource Name (ARN) for the resource snapshot job.
         public let arn: String?
         /// The unique identifier of the Engagement.
         public let engagementId: String?
-        ///  The unique identifier for the resource snapshot job within the AWS Partner Central system. This ID is used for direct references to the job within the service.
+        /// The unique identifier for the resource snapshot job within the AWS Partner Central system. This ID is used for direct references to the job within the service.
         public let id: String?
         /// The current status of the snapshot job. Valid values:    STOPPED: The job is not currently running.     RUNNING: The job is actively executing.
         public let status: ResourceSnapshotJobStatus?
@@ -5818,6 +8573,190 @@ extension PartnerCentralSelling {
             case resourceSnapshotTemplateName = "ResourceSnapshotTemplateName"
             case resourceType = "ResourceType"
             case revision = "Revision"
+        }
+    }
+
+    public struct SearchCustomerAccountsRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies a filter tree that narrows the customer accounts. Each node either combines child filters or compares a single field to a value.
+        public let filter: Filter?
+        /// Specifies the maximum number of results to return in a single call. Use this value together with NextToken to control pagination.
+        public let maxResults: Int?
+        /// Specifies the token for the next page of results. Use the NextToken value from a previous response to retrieve the next page.
+        public let nextToken: String?
+        /// Specifies the field and direction used to sort the results.
+        public let sort: CustomerAccountSort?
+
+        @inlinable
+        public init(catalog: String, filter: Filter? = nil, maxResults: Int? = nil, nextToken: String? = nil, sort: CustomerAccountSort? = nil) {
+            self.catalog = catalog
+            self.filter = filter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sort = sort
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.filter?.validate(name: "\(name).filter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case filter = "Filter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sort = "Sort"
+        }
+    }
+
+    public struct SearchCustomerAccountsResponse: AWSDecodableShape {
+        /// The customer accounts that match the request.
+        public let customerAccountSummaries: [CustomerAccountSummary]
+        /// The token to retrieve the next page of results. This value is absent when there are no more results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(customerAccountSummaries: [CustomerAccountSummary], nextToken: String? = nil) {
+            self.customerAccountSummaries = customerAccountSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customerAccountSummaries = "CustomerAccountSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct SearchEngagementsRequest: AWSEncodableShape {
+        /// Specifies the catalog to search. The following values are valid:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword or GroupId, each one narrows the result set.
+        public let filter: EngagementSearchFilter?
+        /// The identifier of an engagement group that ListEngagementGroups returns. When you specify a group, the operation returns only the engagements that match the criteria that define the group. The group must be active and available to you in the specified catalog. Otherwise, the request fails with a ValidationException.
+        public let groupId: String?
+        /// An optional free-text query string matched against the engagement title, description, customer company name, and member company names. When provided together with Filter or GroupId, each one narrows the result set.
+        public let keyword: String?
+        /// Specifies the maximum number of results to return in a single call. If you omit this value, the operation returns up to 20 results. Use this value to control pagination together with NextToken.
+        public let maxResults: Int?
+        /// A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+        public let nextToken: String?
+        /// Specifies the field and direction used to sort the search results. If you omit this field, results are sorted by creation time, newest first.
+        public let sort: EngagementSearchSort?
+
+        @inlinable
+        public init(catalog: String, filter: EngagementSearchFilter? = nil, groupId: String? = nil, keyword: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, sort: EngagementSearchSort? = nil) {
+            self.catalog = catalog
+            self.filter = filter
+            self.groupId = groupId
+            self.keyword = keyword
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sort = sort
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.groupId, name: "groupId", parent: name, max: 64)
+            try self.validate(self.groupId, name: "groupId", parent: name, min: 1)
+            try self.validate(self.groupId, name: "groupId", parent: name, pattern: "^eng-grp-[0-9a-z]{14}$")
+            try self.validate(self.keyword, name: "keyword", parent: name, max: 500)
+            try self.validate(self.keyword, name: "keyword", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case filter = "Filter"
+            case groupId = "GroupId"
+            case keyword = "Keyword"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sort = "Sort"
+        }
+    }
+
+    public struct SearchEngagementsResponse: AWSDecodableShape {
+        /// An array of summaries, one for each engagement that matches the request criteria.
+        public let engagementSearchSummaries: [EngagementSearchSummary]?
+        /// A pagination token used to retrieve the next set of results in subsequent calls. The response includes this token only when additional result pages are available.
+        public let nextToken: String?
+
+        @inlinable
+        public init(engagementSearchSummaries: [EngagementSearchSummary]? = nil, nextToken: String? = nil) {
+            self.engagementSearchSummaries = engagementSearchSummaries
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case engagementSearchSummaries = "EngagementSearchSummaries"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct SearchOpportunitiesRequest: AWSEncodableShape {
+        /// Specifies the catalog in which you run the search. Use AWS to search production opportunities, or use Sandbox to search opportunities in a testing environment.
+        public let catalog: String
+        /// A recursive, structured filter tree. Each node is either a boolean combinator (AndAllFilters, OrAllFilters, or NotFilter) or a leaf predicate (a single comparison such as EqualsTo). When provided together with Keyword, both narrow the result set.
+        public let filter: OpportunitySearchFilter?
+        /// An optional free-text query string matched against opportunity fields. When provided together with Filter, both narrow the result set.
+        public let keyword: String?
+        /// The maximum number of results to return in a single call. Use this value to control pagination together with NextToken. If you omit this parameter, the service applies a default page size and returns the remaining results on subsequent pages.
+        public let maxResults: Int?
+        /// A pagination token returned by a previous call. Pass it in a subsequent call to retrieve the next page of results. Omit it on the first call.
+        public let nextToken: String?
+        /// Specifies the field and direction used to sort the search results.
+        public let sort: OpportunitySearchSort?
+
+        @inlinable
+        public init(catalog: String, filter: OpportunitySearchFilter? = nil, keyword: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, sort: OpportunitySearchSort? = nil) {
+            self.catalog = catalog
+            self.filter = filter
+            self.keyword = keyword
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.sort = sort
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.filter?.validate(name: "\(name).filter")
+            try self.validate(self.keyword, name: "keyword", parent: name, max: 500)
+            try self.validate(self.keyword, name: "keyword", parent: name, min: 1)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case filter = "Filter"
+            case keyword = "Keyword"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case sort = "Sort"
+        }
+    }
+
+    public struct SearchOpportunitiesResponse: AWSDecodableShape {
+        /// A pagination token for retrieving the next set of results. Pass this token in a subsequent call to get the next page. The response includes this token only when additional result pages are available.
+        public let nextToken: String?
+        /// An array of curated summary views, one for each opportunity that matches the request criteria.
+        public let opportunitySearchSummaries: [OpportunitySearchSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, opportunitySearchSummaries: [OpportunitySearchSummary]) {
+            self.nextToken = nextToken
+            self.opportunitySearchSummaries = opportunitySearchSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case opportunitySearchSummaries = "OpportunitySearchSummaries"
         }
     }
 
@@ -5891,7 +8830,7 @@ extension PartnerCentralSelling {
     }
 
     public struct SolutionBase: AWSDecodableShape {
-        ///  The SolutionBase structure provides essential information about a solution.
+        /// The SolutionBase structure provides essential information about a solution.
         public let arn: String?
         /// The Amazon Resource Name (ARN) of the AWS Marketplace solution associated with this partner solution.
         public let awsMarketplaceSolutionArn: String?
@@ -5952,9 +8891,9 @@ extension PartnerCentralSelling {
     }
 
     public struct SortObject: AWSEncodableShape {
-        ///  Specifies the field by which to sort the resource snapshot jobs.
+        /// Specifies the field by which to sort the resource snapshot jobs.
         public let sortBy: SortBy?
-        ///  Determines the order in which the sorted results are presented.
+        /// Determines the order in which the sorted results are presented.
         public let sortOrder: SortOrder?
 
         @inlinable
@@ -5966,6 +8905,63 @@ extension PartnerCentralSelling {
         private enum CodingKeys: String, CodingKey {
             case sortBy = "SortBy"
             case sortOrder = "SortOrder"
+        }
+    }
+
+    public struct StartCustomerAccountBulkJobRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies a unique, case-sensitive identifier that you provide to make the request idempotent. If you retry a request with the same token, the operation returns the original job instead of starting another one.
+        public let clientToken: String
+        /// Specifies the location of the file that contains the customer accounts to create.
+        public let fileUri: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String = StartCustomerAccountBulkJobRequest.idempotencyToken(), fileUri: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.fileUri = fileUri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^.{1,255}$")
+            try self.validate(self.fileUri, name: "fileUri", parent: name, max: 2000)
+            try self.validate(self.fileUri, name: "fileUri", parent: name, min: 1)
+            try self.validate(self.fileUri, name: "fileUri", parent: name, pattern: "^(s3://|https://).*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case fileUri = "FileUri"
+        }
+    }
+
+    public struct StartCustomerAccountBulkJobResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the bulk job.
+        public let arn: String
+        /// The date and time when the bulk job was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdAt: Date
+        /// The unique identifier of the bulk job.
+        public let id: String
+        /// The current status of the bulk job.
+        public let status: BulkJobStatus
+
+        @inlinable
+        public init(arn: String, createdAt: Date, id: String, status: BulkJobStatus) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.id = id
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case createdAt = "CreatedAt"
+            case id = "Id"
+            case status = "Status"
         }
     }
 
@@ -6054,6 +9050,7 @@ extension PartnerCentralSelling {
     }
 
     public struct StartEngagementFromOpportunityTaskRequest: AWSEncodableShape {
+        /// Specifies the level of AWS involvement for the opportunity. The value includes the involvement type and the visibility of that involvement.
         public let awsSubmission: AwsSubmission
         /// Specifies the catalog in which the engagement is tracked. Acceptable values include AWS for production and Sandbox for testing environments.
         public let catalog: String
@@ -6141,6 +9138,54 @@ extension PartnerCentralSelling {
             case taskArn = "TaskArn"
             case taskId = "TaskId"
             case taskStatus = "TaskStatus"
+        }
+    }
+
+    public struct StartOpportunityBulkJobRequest: AWSEncodableShape {
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// A unique, case-sensitive identifier that you provide to ensure the operation completes no more than one time. If this token matches a previous request with the same parameters, the operation returns the JobId of the original job. If you reuse the token with different parameters, the request fails with a ConflictException.
+        public let clientToken: String
+        /// Specifies the format of the input file. The only supported value is CSV.
+        public let fileFormat: BulkFileFormat
+        /// Specifies the location of the CSV file that contains the opportunities to create or update. Use one of the following:   An s3:// URI of a file that you uploaded to Partner Central for your account. You can add only the versionId query parameter.   An https:// presigned Amazon S3 URL   The file must be a plain-text CSV file no larger than 100 MB.
+        public let fileURI: String
+
+        @inlinable
+        public init(catalog: String, clientToken: String = StartOpportunityBulkJobRequest.idempotencyToken(), fileFormat: BulkFileFormat, fileURI: String) {
+            self.catalog = catalog
+            self.clientToken = clientToken
+            self.fileFormat = fileFormat
+            self.fileURI = fileURI
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^.{1,255}$")
+            try self.validate(self.fileURI, name: "fileURI", parent: name, max: 2000)
+            try self.validate(self.fileURI, name: "fileURI", parent: name, min: 1)
+            try self.validate(self.fileURI, name: "fileURI", parent: name, pattern: "^(s3://|https://).*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case catalog = "Catalog"
+            case clientToken = "ClientToken"
+            case fileFormat = "FileFormat"
+            case fileURI = "FileURI"
+        }
+    }
+
+    public struct StartOpportunityBulkJobResponse: AWSDecodableShape {
+        /// The unique identifier of the bulk job. Use it with the other opportunity bulk job operations.
+        public let jobId: String
+
+        @inlinable
+        public init(jobId: String) {
+            self.jobId = jobId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobId = "JobId"
         }
     }
 
@@ -6318,7 +9363,7 @@ extension PartnerCentralSelling {
     }
 
     public struct StartResourceSnapshotJobRequest: AWSEncodableShape {
-        /// Specifies the catalog related to the request. Valid values are:   AWS: Starts the request from the production AWS environment.   Sandbox: Starts the request from a sandbox environment used for testing or development purposes.
+        /// Specifies the catalog related to the request. Valid values are:    AWS: Starts the request from the production AWS environment.     Sandbox: Starts the request from a sandbox environment used for testing or development purposes.
         public let catalog: String
         /// The identifier of the resource snapshot job to start.
         public let resourceSnapshotJobIdentifier: String
@@ -6341,7 +9386,7 @@ extension PartnerCentralSelling {
     }
 
     public struct StopResourceSnapshotJobRequest: AWSEncodableShape {
-        /// Specifies the catalog related to the request. Valid values are:   AWS: Stops the request from the production AWS environment.   Sandbox: Stops the request from a sandbox environment used for testing or development purposes.
+        /// Specifies the catalog related to the request. Valid values are:    AWS: Stops the request from the production AWS environment.     Sandbox: Stops the request from a sandbox environment used for testing or development purposes.
         public let catalog: String
         /// The identifier of the job to stop.
         public let resourceSnapshotJobIdentifier: String
@@ -6502,6 +9547,84 @@ extension PartnerCentralSelling {
         public init() {}
     }
 
+    public struct UpdateCustomerAccountRequest: AWSEncodableShape {
+        /// Specifies the complete, updated details of the customer. These details replace the existing details on the customer account.
+        public let account: CustomerAccountData
+        /// Specifies the catalog for the request. Valid values:    AWS: Production.    Sandbox: Testing environments.
+        public let catalog: String
+        /// Specifies the ARN or the identifier of the customer account.
+        public let identifier: String
+        /// Specifies the LastModifiedDate of the customer account as you last read it. If it doesn't match the current value, the request fails with a ConflictException.
+        @CustomCoding<ISO8601DateCoder>
+        public var lastModifiedDate: Date
+        /// Specifies your own identifier for the customer account, such as the account ID in your CRM system. Use it to correlate the customer account with your records.
+        public let partnerAccountIdentifier: String?
+
+        @inlinable
+        public init(account: CustomerAccountData, catalog: String, identifier: String, lastModifiedDate: Date, partnerAccountIdentifier: String? = nil) {
+            self.account = account
+            self.catalog = catalog
+            self.identifier = identifier
+            self.lastModifiedDate = lastModifiedDate
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.account.validate(name: "\(name).account")
+            try self.validate(self.catalog, name: "catalog", parent: name, pattern: "^[a-zA-Z]+$")
+            try self.validate(self.identifier, name: "identifier", parent: name, pattern: "^(arn:.*|cust-acc-[0-9a-z]{13})$")
+            try self.validate(self.partnerAccountIdentifier, name: "partnerAccountIdentifier", parent: name, pattern: "^(?s).{0,64}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case account = "Account"
+            case catalog = "Catalog"
+            case identifier = "Identifier"
+            case lastModifiedDate = "LastModifiedDate"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+        }
+    }
+
+    public struct UpdateCustomerAccountResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the customer account.
+        public let arn: String
+        /// The catalog that the customer account belongs to.
+        public let catalog: String
+        /// The date and time when the customer account was created.
+        @CustomCoding<ISO8601DateCoder>
+        public var createdDate: Date
+        /// The unique identifier of the customer account.
+        public let id: String
+        /// The date and time when the customer account was last modified.
+        @CustomCoding<ISO8601DateCoder>
+        public var lastModifiedDate: Date
+        /// Your own identifier for the customer account, if you provided one.
+        public let partnerAccountIdentifier: String?
+        /// The enrichment status of the customer account.
+        public let status: EnrichmentStatus
+
+        @inlinable
+        public init(arn: String, catalog: String, createdDate: Date, id: String, lastModifiedDate: Date, partnerAccountIdentifier: String? = nil, status: EnrichmentStatus) {
+            self.arn = arn
+            self.catalog = catalog
+            self.createdDate = createdDate
+            self.id = id
+            self.lastModifiedDate = lastModifiedDate
+            self.partnerAccountIdentifier = partnerAccountIdentifier
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "Arn"
+            case catalog = "Catalog"
+            case createdDate = "CreatedDate"
+            case id = "Id"
+            case lastModifiedDate = "LastModifiedDate"
+            case partnerAccountIdentifier = "PartnerAccountIdentifier"
+            case status = "Status"
+        }
+    }
+
     public struct UpdateEngagementContextRequest: AWSEncodableShape {
         /// Specifies the catalog associated with the engagement context update request. This field takes a string value from a predefined list: AWS or Sandbox. The catalog determines which environment the engagement context is updated in.
         public let catalog: String
@@ -6591,6 +9714,7 @@ extension PartnerCentralSelling {
 
         public func validate(name: String) throws {
             try self.customer.validate(name: "\(name).customer")
+            try self.insights?.validate(name: "\(name).insights")
             try self.interaction?.validate(name: "\(name).interaction")
             try self.validate(self.qualificationStatus, name: "qualificationStatus", parent: name, pattern: "^(?s).{1,255}$")
         }
@@ -6693,6 +9817,7 @@ extension PartnerCentralSelling {
     public struct ValidationException: AWSErrorShape {
         /// A list of issues that were discovered in the submitted request or the resource state.
         public let errorList: [ValidationExceptionError]?
+        /// A message that describes the validation error.
         public let message: String
         /// The primary reason for this validation exception to occur.    REQUEST_VALIDATION_FAILED: The request format is not valid. Fix: Verify your request payload includes all required fields, uses correct data types and string formats.    BUSINESS_VALIDATION_FAILED: The requested change doesn't pass the business validation rules. Fix: Check that your change aligns with the business rules defined by AWS Partner Central.
         public let reason: ValidationExceptionReason

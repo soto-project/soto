@@ -236,7 +236,7 @@ extension LicenseManagerLinuxSubscriptions {
         public let lastUpdatedTime: String?
         /// The operating system software version that runs on your instance.
         public let osVersion: String?
-        /// The product code for the instance. For more information, see Usage operation values in the License Manager User Guide .
+        /// The product code for the instance. For more information, see Usage operation values in the  License Manager User Guide .
         public let productCode: [String]?
         /// The Region the instance is running in.
         public let region: String?
@@ -253,7 +253,7 @@ extension LicenseManagerLinuxSubscriptions {
         /// The timestamp from the last time that the instance synced with the registered
         /// 			third-party Linux subscription provider.
         public let subscriptionProviderUpdateTime: String?
-        /// The usage operation of the instance. For more information, see For more information, see Usage operation values in the License Manager User Guide.
+        /// The usage operation of the instance. For more information, see For more information, see Usage operation values in the  License Manager User Guide.
         public let usageOperation: String?
 
         @inlinable

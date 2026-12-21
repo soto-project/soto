@@ -145,6 +145,22 @@ extension ECR {
         public var description: String { return self.rawValue }
     }
 
+    public enum ReplicationBackfillResultStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ReplicationBackfillStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case preparing = "PREPARING"
+        case stopped = "STOPPED"
+        case stopping = "STOPPING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ReplicationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case complete = "COMPLETE"
         case failed = "FAILED"
@@ -170,6 +186,7 @@ extension ECR {
         case failed = "FAILED"
         case findingsUnavailable = "FINDINGS_UNAVAILABLE"
         case imageArchived = "IMAGE_ARCHIVED"
+        case imageSizeExceeded = "IMAGE_SIZE_EXCEEDED"
         case inProgress = "IN_PROGRESS"
         case limitExceeded = "LIMIT_EXCEEDED"
         case pending = "PENDING"
@@ -225,6 +242,7 @@ extension ECR {
         case dockerHub = "docker-hub"
         case ecr = "ecr"
         case ecrPublic = "ecr-public"
+        case ecrPublicPremium = "ecr-public-premium"
         case gitHubContainerRegistry = "github-container-registry"
         case gitLabContainerRegistry = "gitlab-container-registry"
         case k8s = "k8s"
@@ -594,9 +612,9 @@ extension ECR {
     }
 
     public struct CreatePullThroughCacheRuleRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.
         public let credentialArn: String?
-        /// Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.
+        /// The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring. For an Amazon ECR Public Premium upstream registry, specify this role together with upstreamRoleArn. If you specify neither role, Amazon ECR uses its service-linked role.
         public let customRoleArn: String?
         /// The repository name prefix to use when caching images from the source registry.  There is always an assumed / applied to the end of the prefix. If you specify ecr-public as the prefix, Amazon ECR treats that as ecr-public/.
         public let ecrRepositoryPrefix: String
@@ -604,13 +622,15 @@ extension ECR {
         public let registryId: String?
         /// The name of the upstream registry.
         public let upstreamRegistry: UpstreamRegistry?
-        /// The registry URL of the upstream public registry to use as the source for the pull through cache rule. The following is the syntax to use for each supported upstream registry.   Amazon ECR (ecr) – .dkr.ecr..amazonaws.com    Amazon ECR Public (ecr-public) – public.ecr.aws    Docker Hub (docker-hub) – registry-1.docker.io    GitHub Container Registry (github-container-registry) – ghcr.io    GitLab Container Registry (gitlab-container-registry) – registry.gitlab.com    Kubernetes (k8s) – registry.k8s.io    Microsoft Azure Container Registry (azure-container-registry) – .azurecr.io    Quay (quay) – quay.io
+        /// The registry URL of the upstream public registry to use as the source for the pull through cache rule. The following is the syntax to use for each supported upstream registry.   Amazon ECR (ecr) – .dkr.ecr..amazonaws.com    Amazon ECR Public (ecr-public) – public.ecr.aws    Amazon ECR Public Premium (ecr-public-premium) – ecr-premium.aws.com, the registry endpoint for Amazon ECR Public Premium images   Docker Hub (docker-hub) – registry-1.docker.io    GitHub Container Registry (github-container-registry) – ghcr.io    GitLab Container Registry (gitlab-container-registry) – registry.gitlab.com    Kubernetes (k8s) – registry.k8s.io    Microsoft Azure Container Registry (azure-container-registry) – .azurecr.io    Quay (quay) – quay.io
         public let upstreamRegistryUrl: String
         /// The repository name prefix of the upstream registry to match with the upstream repository name. When this field isn't specified, Amazon ECR will use the ROOT.
         public let upstreamRepositoryPrefix: String?
+        /// The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon ECR assumes through customRoleArn to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires customRoleArn.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String, registryId: String? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String, upstreamRepositoryPrefix: String? = nil) {
+        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String, registryId: String? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
             self.ecrRepositoryPrefix = ecrRepositoryPrefix
@@ -618,6 +638,7 @@ extension ECR {
             self.upstreamRegistry = upstreamRegistry
             self.upstreamRegistryUrl = upstreamRegistryUrl
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         public func validate(name: String) throws {
@@ -632,6 +653,7 @@ extension ECR {
             try self.validate(self.upstreamRepositoryPrefix, name: "upstreamRepositoryPrefix", parent: name, max: 30)
             try self.validate(self.upstreamRepositoryPrefix, name: "upstreamRepositoryPrefix", parent: name, min: 2)
             try self.validate(self.upstreamRepositoryPrefix, name: "upstreamRepositoryPrefix", parent: name, pattern: "^([a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*\\/?|ROOT)$")
+            try self.validate(self.upstreamRoleArn, name: "upstreamRoleArn", parent: name, max: 2048)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -642,6 +664,7 @@ extension ECR {
             case upstreamRegistry = "upstreamRegistry"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -662,9 +685,11 @@ extension ECR {
         public let upstreamRegistryUrl: String?
         /// The upstream repository prefix associated with the pull through cache rule.
         public let upstreamRepositoryPrefix: String?
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.createdAt = createdAt
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
@@ -673,6 +698,7 @@ extension ECR {
             self.upstreamRegistry = upstreamRegistry
             self.upstreamRegistryUrl = upstreamRegistryUrl
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -684,6 +710,7 @@ extension ECR {
             case upstreamRegistry = "upstreamRegistry"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -1001,9 +1028,11 @@ extension ECR {
         public let upstreamRegistryUrl: String?
         /// The upstream repository prefix associated with the pull through cache rule.
         public let upstreamRepositoryPrefix: String?
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.createdAt = createdAt
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
@@ -1011,6 +1040,7 @@ extension ECR {
             self.registryId = registryId
             self.upstreamRegistryUrl = upstreamRegistryUrl
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1021,6 +1051,7 @@ extension ECR {
             case registryId = "registryId"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -1043,6 +1074,20 @@ extension ECR {
         private enum CodingKeys: String, CodingKey {
             case policyText = "policyText"
             case registryId = "registryId"
+        }
+    }
+
+    public struct DeleteReplication: AWSEncodableShape & AWSDecodableShape {
+        /// Specifies whether delete replication is enabled. If set to true, the service replicates image deletions and image tag removals from the source registry to each replication destination. If set to false, the service does not replicate image deletions or image tag removals.
+        public let enabled: Bool
+
+        @inlinable
+        public init(enabled: Bool) {
+            self.enabled = enabled
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case enabled = "enabled"
         }
     }
 
@@ -1567,6 +1612,93 @@ extension ECR {
         private enum CodingKeys: String, CodingKey {
             case registryId = "registryId"
             case replicationConfiguration = "replicationConfiguration"
+        }
+    }
+
+    public struct DescribeReplicationBackfillResultsRequest: AWSEncodableShape {
+        /// The maximum number of replication backfill results returned by DescribeReplicationBackfillResults in paginated output. When this parameter is used, DescribeReplicationBackfillResults only returns maxResults results in a single page along with a nextToken response element. The remaining results of the initial request can be seen by sending another DescribeReplicationBackfillResults request with the returned nextToken value. This value can be between 1 and 1000. If this parameter is not used, then DescribeReplicationBackfillResults returns up to 100 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value returned from a previous paginated DescribeReplicationBackfillResults request where maxResults was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. This value is null when there are no more results to return.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The Amazon Web Services account ID associated with the registry that contains the replication backfill to describe. If you do not specify a registry, the default registry is assumed.
+        public let registryId: String?
+        /// The ID of the replication backfill to describe.
+        public let replicationBackfillId: String
+        /// The status used to filter the returned results. Each result has a status of COMPLETE or FAILED. If you omit this parameter, results with both statuses are returned.
+        public let resultStatusFilter: ReplicationBackfillResultStatus?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil, replicationBackfillId: String, resultStatusFilter: ReplicationBackfillResultStatus? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryId = registryId
+            self.replicationBackfillId = replicationBackfillId
+            self.resultStatusFilter = resultStatusFilter
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 1000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.replicationBackfillId, name: "replicationBackfillId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+            case replicationBackfillId = "replicationBackfillId"
+            case resultStatusFilter = "resultStatusFilter"
+        }
+    }
+
+    public struct DescribeReplicationBackfillResultsResponse: AWSDecodableShape {
+        /// The destination Region and registry to which the images are replicated.
+        public let destination: ReplicationDestination?
+        /// The date and time, in JavaScript date format, when the replication backfill ended. This value is null while the replication backfill is still in progress.
+        public let endedAt: Date?
+        /// The failure code for a replication backfill that has failed.
+        public let failureCode: String?
+        /// The nextToken value to include in a future DescribeReplicationBackfillResults request. When the results of a DescribeReplicationBackfillResults request exceed maxResults, this value can be used to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// The progress of the replication backfill, including the total, completed, and failed replication counts. This value is null until the replication backfill finishes preparing the set of images to replicate. It is therefore null while the replication backfill is PREPARING, and remains null if the replication backfill is stopped before preparation completes.
+        public let progress: ReplicationBackfillProgress?
+        /// The registry ID associated with the request.
+        public let registryId: String?
+        /// The ID of the replication backfill.
+        public let replicationBackfillId: String?
+        /// The per-image results for the replication backfill. Results are available only after the replication backfill reaches a terminal status.
+        public let results: [ReplicationBackfillResult]?
+        /// The date and time, in JavaScript date format, when the replication backfill was started.
+        public let startedAt: Date?
+        /// The current status of the replication backfill.
+        public let status: ReplicationBackfillStatus?
+
+        @inlinable
+        public init(destination: ReplicationDestination? = nil, endedAt: Date? = nil, failureCode: String? = nil, nextToken: String? = nil, progress: ReplicationBackfillProgress? = nil, registryId: String? = nil, replicationBackfillId: String? = nil, results: [ReplicationBackfillResult]? = nil, startedAt: Date? = nil, status: ReplicationBackfillStatus? = nil) {
+            self.destination = destination
+            self.endedAt = endedAt
+            self.failureCode = failureCode
+            self.nextToken = nextToken
+            self.progress = progress
+            self.registryId = registryId
+            self.replicationBackfillId = replicationBackfillId
+            self.results = results
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "destination"
+            case endedAt = "endedAt"
+            case failureCode = "failureCode"
+            case nextToken = "nextToken"
+            case progress = "progress"
+            case registryId = "registryId"
+            case replicationBackfillId = "replicationBackfillId"
+            case results = "results"
+            case startedAt = "startedAt"
+            case status = "status"
         }
     }
 
@@ -2977,6 +3109,56 @@ extension ECR {
         }
     }
 
+    public struct ListReplicationBackfillsRequest: AWSEncodableShape {
+        /// The maximum number of replication backfill results returned by ListReplicationBackfills in paginated output. When this parameter is used, ListReplicationBackfills only returns maxResults results in a single page along with a nextToken response element. The remaining results of the initial request can be seen by sending another ListReplicationBackfills request with the returned nextToken value. This value can be between 1 and 50. If this parameter is not used, then ListReplicationBackfills returns up to 25 results and a nextToken value, if applicable.
+        public let maxResults: Int?
+        /// The nextToken value returned from a previous paginated ListReplicationBackfills request where maxResults was used and the results exceeded the value of that parameter. Pagination continues from the end of the previous results that returned the nextToken value. This value is null when there are no more results to return.  This token should be treated as an opaque identifier that is only used to retrieve the next items in a list and not for other programmatic purposes.
+        public let nextToken: String?
+        /// The Amazon Web Services account ID associated with the registry for which to list replication backfills. If you do not specify a registry, the default registry is assumed.
+        public let registryId: String?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, registryId: String? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.registryId = registryId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 50)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "maxResults"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+        }
+    }
+
+    public struct ListReplicationBackfillsResponse: AWSDecodableShape {
+        /// A list of the replication backfills for the registry.
+        public let backfills: [ReplicationBackfillSummary]?
+        /// The nextToken value to include in a future ListReplicationBackfills request. When the results of a ListReplicationBackfills request exceed maxResults, this value can be used to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// The registry ID associated with the request.
+        public let registryId: String?
+
+        @inlinable
+        public init(backfills: [ReplicationBackfillSummary]? = nil, nextToken: String? = nil, registryId: String? = nil) {
+            self.backfills = backfills
+            self.nextToken = nextToken
+            self.registryId = registryId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case backfills = "backfills"
+            case nextToken = "nextToken"
+            case registryId = "registryId"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. Currently, the only supported resource is an Amazon ECR repository.
         public let resourceArn: String
@@ -3074,9 +3256,11 @@ extension ECR {
         public let upstreamRegistryUrl: String?
         /// The upstream repository prefix associated with the pull through cache rule.
         public let upstreamRepositoryPrefix: String?
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, updatedAt: Date? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(createdAt: Date? = nil, credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, updatedAt: Date? = nil, upstreamRegistry: UpstreamRegistry? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.createdAt = createdAt
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
@@ -3086,6 +3270,7 @@ extension ECR {
             self.upstreamRegistry = upstreamRegistry
             self.upstreamRegistryUrl = upstreamRegistryUrl
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -3098,6 +3283,7 @@ extension ECR {
             case upstreamRegistry = "upstreamRegistry"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -3620,6 +3806,100 @@ extension ECR {
         }
     }
 
+    public struct ReplicationBackfillProgress: AWSDecodableShape {
+        /// The number of replications that have completed successfully.
+        public let completedReplicationCount: Int
+        /// The number of replications that have failed.
+        public let failedReplicationCount: Int
+        /// The distinct failure codes for the replications that have failed. Each failure code appears at most once, regardless of how many replications failed with that code.
+        public let failureCodes: [String]
+        /// The total number of replications that the backfill will perform. Each image and tag combination is counted as a single replication.
+        public let totalReplicationCount: Int
+
+        @inlinable
+        public init(completedReplicationCount: Int, failedReplicationCount: Int, failureCodes: [String], totalReplicationCount: Int) {
+            self.completedReplicationCount = completedReplicationCount
+            self.failedReplicationCount = failedReplicationCount
+            self.failureCodes = failureCodes
+            self.totalReplicationCount = totalReplicationCount
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedReplicationCount = "completedReplicationCount"
+            case failedReplicationCount = "failedReplicationCount"
+            case failureCodes = "failureCodes"
+            case totalReplicationCount = "totalReplicationCount"
+        }
+    }
+
+    public struct ReplicationBackfillResult: AWSDecodableShape {
+        /// The failure code for a replication that has failed.
+        public let failureCode: String?
+        /// An object with identifying information for the image.
+        public let imageId: ImageIdentifier
+        /// The name of the repository that contains the image.
+        public let repositoryName: String
+        /// The replication status of the image.
+        public let status: ReplicationBackfillResultStatus
+        /// The distinct failure codes for the images referenced by a manifest list that failed to replicate. Each failure code appears at most once, regardless of how many referenced images failed with that code. This field is present only when the image is a manifest list.
+        public let subImageFailureCodes: [String]?
+
+        @inlinable
+        public init(failureCode: String? = nil, imageId: ImageIdentifier, repositoryName: String, status: ReplicationBackfillResultStatus, subImageFailureCodes: [String]? = nil) {
+            self.failureCode = failureCode
+            self.imageId = imageId
+            self.repositoryName = repositoryName
+            self.status = status
+            self.subImageFailureCodes = subImageFailureCodes
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failureCode = "failureCode"
+            case imageId = "imageId"
+            case repositoryName = "repositoryName"
+            case status = "status"
+            case subImageFailureCodes = "subImageFailureCodes"
+        }
+    }
+
+    public struct ReplicationBackfillSummary: AWSDecodableShape {
+        /// The destination Region and registry to which the images are replicated.
+        public let destination: ReplicationDestination
+        /// The date and time, in JavaScript date format, when the replication backfill ended. This value is null while the replication backfill is still in progress.
+        public let endedAt: Date?
+        /// The failure code for a replication backfill that has failed.
+        public let failureCode: String?
+        /// The progress of the replication backfill, including the total, completed, and failed replication counts. This value is null until the replication backfill finishes preparing the set of images to replicate. It is therefore null while the replication backfill is PREPARING, and remains null if the replication backfill is stopped before preparation completes.
+        public let progress: ReplicationBackfillProgress?
+        /// The ID of the replication backfill.
+        public let replicationBackfillId: String
+        /// The date and time, in JavaScript date format, when the replication backfill was started.
+        public let startedAt: Date
+        /// The current status of the replication backfill.
+        public let status: ReplicationBackfillStatus
+
+        @inlinable
+        public init(destination: ReplicationDestination, endedAt: Date? = nil, failureCode: String? = nil, progress: ReplicationBackfillProgress? = nil, replicationBackfillId: String, startedAt: Date, status: ReplicationBackfillStatus) {
+            self.destination = destination
+            self.endedAt = endedAt
+            self.failureCode = failureCode
+            self.progress = progress
+            self.replicationBackfillId = replicationBackfillId
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "destination"
+            case endedAt = "endedAt"
+            case failureCode = "failureCode"
+            case progress = "progress"
+            case replicationBackfillId = "replicationBackfillId"
+            case startedAt = "startedAt"
+            case status = "status"
+        }
+    }
+
     public struct ReplicationConfiguration: AWSEncodableShape & AWSDecodableShape {
         /// An array of objects representing the replication destinations and repository filters for a replication configuration.
         public let rules: [ReplicationRule]
@@ -3667,13 +3947,16 @@ extension ECR {
     }
 
     public struct ReplicationRule: AWSEncodableShape & AWSDecodableShape {
+        /// The delete replication settings for the replication rule. When delete replication is enabled, the service replicates image deletions and image tag removals from the source registry to the replication destinations. If you do not specify this parameter, the service does not replicate image deletions or image tag removals for the replication rule.
+        public let deleteReplication: DeleteReplication?
         /// An array of objects representing the destination for a replication rule.
         public let destinations: [ReplicationDestination]
         /// An array of objects representing the filters for a replication rule. Specifying a repository filter for a replication rule provides a method for controlling which repositories in a private registry are replicated.
         public let repositoryFilters: [RepositoryFilter]?
 
         @inlinable
-        public init(destinations: [ReplicationDestination], repositoryFilters: [RepositoryFilter]? = nil) {
+        public init(deleteReplication: DeleteReplication? = nil, destinations: [ReplicationDestination], repositoryFilters: [RepositoryFilter]? = nil) {
+            self.deleteReplication = deleteReplication
             self.destinations = destinations
             self.repositoryFilters = repositoryFilters
         }
@@ -3691,6 +3974,7 @@ extension ECR {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case deleteReplication = "deleteReplication"
             case destinations = "destinations"
             case repositoryFilters = "repositoryFilters"
         }
@@ -3708,7 +3992,7 @@ extension ECR {
         public let imageTagMutabilityExclusionFilters: [ImageTagMutabilityExclusionFilter]?
         /// The Amazon Web Services account ID associated with the registry that contains the repository.
         public let registryId: String?
-        /// The Amazon Resource Name (ARN) that identifies the repository. The ARN contains the arn:aws:ecr namespace, followed by the region of the repository, Amazon Web Services account ID of the repository owner, repository namespace, and repository name. For example, arn:aws:ecr:region:012345678910:repository-namespace/repository-name.
+        /// The Amazon Resource Name (ARN) that identifies the repository. The ARN contains the arn:aws:ecr namespace, followed by the region of the repository, Amazon Web Services account ID of the repository owner, and repository name. For example, arn:aws:ecr:region:012345678910:repository/repository-name.
         public let repositoryArn: String?
         /// The name of the repository.
         public let repositoryName: String?
@@ -4193,6 +4477,112 @@ extension ECR {
         }
     }
 
+    public struct StartReplicationBackfillRequest: AWSEncodableShape {
+        /// The destination Region and registry to which the images are replicated.
+        public let destination: ReplicationDestination
+        /// The Amazon Web Services account ID associated with the registry from which to start the replication backfill. If you do not specify a registry, the default registry is assumed.
+        public let registryId: String?
+
+        @inlinable
+        public init(destination: ReplicationDestination, registryId: String? = nil) {
+            self.destination = destination
+            self.registryId = registryId
+        }
+
+        public func validate(name: String) throws {
+            try self.destination.validate(name: "\(name).destination")
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "destination"
+            case registryId = "registryId"
+        }
+    }
+
+    public struct StartReplicationBackfillResponse: AWSDecodableShape {
+        /// The destination Region and registry to which the images are replicated.
+        public let destination: ReplicationDestination?
+        /// The registry ID associated with the request.
+        public let registryId: String?
+        /// The ID of the replication backfill that was started. Use this value to describe or stop the backfill.
+        public let replicationBackfillId: String?
+        /// The date and time, in JavaScript date format, when the replication backfill was started.
+        public let startedAt: Date?
+        /// The current status of the replication backfill. A newly started replication backfill is returned with a status of PREPARING.
+        public let status: ReplicationBackfillStatus?
+
+        @inlinable
+        public init(destination: ReplicationDestination? = nil, registryId: String? = nil, replicationBackfillId: String? = nil, startedAt: Date? = nil, status: ReplicationBackfillStatus? = nil) {
+            self.destination = destination
+            self.registryId = registryId
+            self.replicationBackfillId = replicationBackfillId
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "destination"
+            case registryId = "registryId"
+            case replicationBackfillId = "replicationBackfillId"
+            case startedAt = "startedAt"
+            case status = "status"
+        }
+    }
+
+    public struct StopReplicationBackfillRequest: AWSEncodableShape {
+        /// The Amazon Web Services account ID associated with the registry that contains the replication backfill to stop. If you do not specify a registry, the default registry is assumed.
+        public let registryId: String?
+        /// The ID of the replication backfill to stop.
+        public let replicationBackfillId: String
+
+        @inlinable
+        public init(registryId: String? = nil, replicationBackfillId: String) {
+            self.registryId = registryId
+            self.replicationBackfillId = replicationBackfillId
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.replicationBackfillId, name: "replicationBackfillId", parent: name, pattern: "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case registryId = "registryId"
+            case replicationBackfillId = "replicationBackfillId"
+        }
+    }
+
+    public struct StopReplicationBackfillResponse: AWSDecodableShape {
+        /// The destination Region and registry to which the images are replicated.
+        public let destination: ReplicationDestination?
+        /// The registry ID associated with the request.
+        public let registryId: String?
+        /// The ID of the replication backfill.
+        public let replicationBackfillId: String?
+        /// The date and time, in JavaScript date format, when the replication backfill was started.
+        public let startedAt: Date?
+        /// The current status of the replication backfill. When you stop a replication backfill, its status is STOPPED if the backfill is stopped immediately, or STOPPING if there are replications still in progress that must complete before the backfill stops.
+        public let status: ReplicationBackfillStatus?
+
+        @inlinable
+        public init(destination: ReplicationDestination? = nil, registryId: String? = nil, replicationBackfillId: String? = nil, startedAt: Date? = nil, status: ReplicationBackfillStatus? = nil) {
+            self.destination = destination
+            self.registryId = registryId
+            self.replicationBackfillId = replicationBackfillId
+            self.startedAt = startedAt
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case destination = "destination"
+            case registryId = "registryId"
+            case replicationBackfillId = "replicationBackfillId"
+            case startedAt = "startedAt"
+            case status = "status"
+        }
+    }
+
     public struct SubjectIdentifier: AWSEncodableShape {
         /// The digest of the image.
         public let imageDigest: String
@@ -4346,21 +4736,24 @@ extension ECR {
     }
 
     public struct UpdatePullThroughCacheRuleRequest: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.
+        /// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.
         public let credentialArn: String?
-        /// Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.
+        /// The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring. For an Amazon ECR Public Premium upstream registry, specify this role together with upstreamRoleArn. If you specify neither role, Amazon ECR uses its service-linked role.
         public let customRoleArn: String?
         /// The repository name prefix to use when caching images from the source registry.
         public let ecrRepositoryPrefix: String
         /// The Amazon Web Services account ID associated with the registry associated with the pull through cache rule. If you do not specify a registry, the default registry is assumed.
         public let registryId: String?
+        /// The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon ECR assumes through customRoleArn to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires customRoleArn. If you omit both customRoleArn and upstreamRoleArn, Amazon ECR uses its service-linked role.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String, registryId: String? = nil) {
+        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String, registryId: String? = nil, upstreamRoleArn: String? = nil) {
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
             self.ecrRepositoryPrefix = ecrRepositoryPrefix
             self.registryId = registryId
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         public func validate(name: String) throws {
@@ -4372,6 +4765,7 @@ extension ECR {
             try self.validate(self.ecrRepositoryPrefix, name: "ecrRepositoryPrefix", parent: name, min: 2)
             try self.validate(self.ecrRepositoryPrefix, name: "ecrRepositoryPrefix", parent: name, pattern: "^([a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*(\\/[a-z0-9]+((\\.|_|__|-+)[a-z0-9]+)*)*\\/?|ROOT)$")
             try self.validate(self.registryId, name: "registryId", parent: name, pattern: "^[0-9]{12}$")
+            try self.validate(self.upstreamRoleArn, name: "upstreamRoleArn", parent: name, max: 2048)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4379,6 +4773,7 @@ extension ECR {
             case customRoleArn = "customRoleArn"
             case ecrRepositoryPrefix = "ecrRepositoryPrefix"
             case registryId = "registryId"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -4395,15 +4790,18 @@ extension ECR {
         public let updatedAt: Date?
         /// The upstream repository prefix associated with the pull through cache rule.
         public let upstreamRepositoryPrefix: String?
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, updatedAt: Date? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, registryId: String? = nil, updatedAt: Date? = nil, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
             self.ecrRepositoryPrefix = ecrRepositoryPrefix
             self.registryId = registryId
             self.updatedAt = updatedAt
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4413,6 +4811,7 @@ extension ECR {
             case registryId = "registryId"
             case updatedAt = "updatedAt"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -4612,9 +5011,11 @@ extension ECR {
         public let upstreamRegistryUrl: String?
         /// The upstream repository prefix associated with the pull through cache rule.
         public let upstreamRepositoryPrefix: String?
+        /// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+        public let upstreamRoleArn: String?
 
         @inlinable
-        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, failure: String? = nil, isValid: Bool? = nil, registryId: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil) {
+        public init(credentialArn: String? = nil, customRoleArn: String? = nil, ecrRepositoryPrefix: String? = nil, failure: String? = nil, isValid: Bool? = nil, registryId: String? = nil, upstreamRegistryUrl: String? = nil, upstreamRepositoryPrefix: String? = nil, upstreamRoleArn: String? = nil) {
             self.credentialArn = credentialArn
             self.customRoleArn = customRoleArn
             self.ecrRepositoryPrefix = ecrRepositoryPrefix
@@ -4623,6 +5024,7 @@ extension ECR {
             self.registryId = registryId
             self.upstreamRegistryUrl = upstreamRegistryUrl
             self.upstreamRepositoryPrefix = upstreamRepositoryPrefix
+            self.upstreamRoleArn = upstreamRoleArn
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -4634,6 +5036,7 @@ extension ECR {
             case registryId = "registryId"
             case upstreamRegistryUrl = "upstreamRegistryUrl"
             case upstreamRepositoryPrefix = "upstreamRepositoryPrefix"
+            case upstreamRoleArn = "upstreamRoleArn"
         }
     }
 
@@ -4716,6 +5119,9 @@ public struct ECRErrorType: AWSErrorType {
         case pullThroughCacheRuleNotFoundException = "PullThroughCacheRuleNotFoundException"
         case referencedImagesNotFoundException = "ReferencedImagesNotFoundException"
         case registryPolicyNotFoundException = "RegistryPolicyNotFoundException"
+        case replicationBackfillInProgressException = "ReplicationBackfillInProgressException"
+        case replicationBackfillInvalidStatusException = "ReplicationBackfillInvalidStatusException"
+        case replicationBackfillNotFoundException = "ReplicationBackfillNotFoundException"
         case repositoryAlreadyExistsException = "RepositoryAlreadyExistsException"
         case repositoryNotEmptyException = "RepositoryNotEmptyException"
         case repositoryNotFoundException = "RepositoryNotFoundException"
@@ -4810,6 +5216,12 @@ public struct ECRErrorType: AWSErrorType {
     public static var referencedImagesNotFoundException: Self { .init(.referencedImagesNotFoundException) }
     /// The registry doesn't have an associated registry policy.
     public static var registryPolicyNotFoundException: Self { .init(.registryPolicyNotFoundException) }
+    /// A replication backfill is already in progress for the specified destination Region. This occurs because only one replication backfill can be in progress for a given destination Region at a time. Wait for the in progress backfill to reach a terminal status, or stop it with the StopReplicationBackfill operation, before starting another one.
+    public static var replicationBackfillInProgressException: Self { .init(.replicationBackfillInProgressException) }
+    /// The requested operation can't be performed on the replication backfill because it is not in a valid status for that operation. For example, you can't stop a replication backfill that has already reached a terminal status. Use the DescribeReplicationBackfillResults operation to check the current status before retrying.
+    public static var replicationBackfillInvalidStatusException: Self { .init(.replicationBackfillInvalidStatusException) }
+    /// The specified replication backfill could not be found. Check the specified replication backfill ID and ensure that you are operating on the correct registry.
+    public static var replicationBackfillNotFoundException: Self { .init(.replicationBackfillNotFoundException) }
     /// The specified repository already exists in the specified registry.
     public static var repositoryAlreadyExistsException: Self { .init(.repositoryAlreadyExistsException) }
     /// The specified repository contains images. To delete a repository that contains images, you must force the deletion with the force parameter.

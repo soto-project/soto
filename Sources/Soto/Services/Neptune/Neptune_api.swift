@@ -508,7 +508,7 @@ public struct Neptune: AWSService {
         return try await self.createDBClusterEndpoint(input, logger: logger)
     }
 
-    /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster. A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB cluster. To provide custom values for any of the parameters, you must modify the group after creating it using ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using ModifyDBCluster. When you associate a new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances in the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.  After you create a DB cluster parameter group, you should wait at least 5 minutes before creating your first DB cluster that uses that DB cluster parameter group as the default parameter group. This allows Amazon Neptune to fully complete the create action before the DB cluster parameter group is used as the default for a new DB cluster. This is especially important for parameters that are critical when creating the default database for a DB cluster, such as the character set for the default database defined by the character_set_database parameter. You can use the Parameter Groups option of the Amazon Neptune console or the DescribeDBClusterParameters command to verify that your DB cluster parameter group has been created or modified.
+    /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster. A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB cluster. To provide custom values for any of the parameters, you must modify the group after creating it using ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using ModifyDBCluster. When you associate a new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances in the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.
     @Sendable
     @inlinable
     public func createDBClusterParameterGroup(_ input: CreateDBClusterParameterGroupMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateDBClusterParameterGroupResult {
@@ -521,7 +521,7 @@ public struct Neptune: AWSService {
             logger: logger
         )
     }
-    /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster. A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB cluster. To provide custom values for any of the parameters, you must modify the group after creating it using ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using ModifyDBCluster. When you associate a new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances in the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.  After you create a DB cluster parameter group, you should wait at least 5 minutes before creating your first DB cluster that uses that DB cluster parameter group as the default parameter group. This allows Amazon Neptune to fully complete the create action before the DB cluster parameter group is used as the default for a new DB cluster. This is especially important for parameters that are critical when creating the default database for a DB cluster, such as the character set for the default database defined by the character_set_database parameter. You can use the Parameter Groups option of the Amazon Neptune console or the DescribeDBClusterParameters command to verify that your DB cluster parameter group has been created or modified.
+    /// Creates a new DB cluster parameter group. Parameters in a DB cluster parameter group apply to all of the instances in a DB cluster. A DB cluster parameter group is initially created with the default parameters for the database engine used by instances in the DB cluster. To provide custom values for any of the parameters, you must modify the group after creating it using ModifyDBClusterParameterGroup. Once you've created a DB cluster parameter group, you need to associate it with your DB cluster using ModifyDBCluster. When you associate a new DB cluster parameter group with a running DB cluster, you need to reboot the DB instances in the DB cluster without failover for the new DB cluster parameter group and associated settings to take effect.
     ///
     /// Parameters:
     ///   - dbClusterParameterGroupName: The name of the DB cluster parameter group. Constraints:   Must match the name of an existing DBClusterParameterGroup.    This value is stored as a lowercase string.
@@ -1949,6 +1949,53 @@ public struct Neptune: AWSService {
         return try await self.describePendingMaintenanceActions(input, logger: logger)
     }
 
+    /// Describes the properties of specific platform versions for Neptune Serverless.
+    @Sendable
+    @inlinable
+    public func describeServerlessV2PlatformVersions(_ input: DescribeServerlessV2PlatformVersionsMessage, logger: Logger = AWSClient.loggingDisabled) async throws -> ServerlessV2PlatformVersionsMessage {
+        try await self.client.execute(
+            operation: "DescribeServerlessV2PlatformVersions", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Describes the properties of specific platform versions for Neptune Serverless.
+    ///
+    /// Parameters:
+    ///   - defaultOnly: Specifies whether to return only the default platform versions for each engine. The default platform version is the version used for new DB clusters.
+    ///   - engine: The database engine to return platform version details for.
+    ///   - filters: This parameter isn't currently supported.
+    ///   - includeAll: Specifies whether to also include platform versions which are no longer in use.
+    ///   - marker: An optional pagination token provided by a previous request. If this parameter is specified, the response includes only records beyond the marker, up to the value specified by MaxRecords.
+    ///   - maxRecords: The maximum number of records to include in the response. If more than the MaxRecords value is available, a pagination token called a marker is included in the response so you can retrieve the remaining results. Default: 20 Constraints: Minimum 1, maximum 200.
+    ///   - serverlessV2PlatformVersion: A specific platform version to return details for. Example: 3
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeServerlessV2PlatformVersions(
+        defaultOnly: Bool? = nil,
+        engine: String? = nil,
+        filters: [Filter]? = nil,
+        includeAll: Bool? = nil,
+        marker: String? = nil,
+        maxRecords: Int? = nil,
+        serverlessV2PlatformVersion: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ServerlessV2PlatformVersionsMessage {
+        let input = DescribeServerlessV2PlatformVersionsMessage(
+            defaultOnly: defaultOnly, 
+            engine: engine, 
+            filters: filters, 
+            includeAll: includeAll, 
+            marker: marker, 
+            maxRecords: maxRecords, 
+            serverlessV2PlatformVersion: serverlessV2PlatformVersion
+        )
+        return try await self.describeServerlessV2PlatformVersions(input, logger: logger)
+    }
+
     /// You can call DescribeValidDBInstanceModifications to learn what modifications you can make to your DB instance. You can use this information when you call ModifyDBInstance.
     @Sendable
     @inlinable
@@ -3085,7 +3132,7 @@ public struct Neptune: AWSService {
 extension Neptune {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Neptune, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -3794,6 +3841,55 @@ extension Neptune {
         )
         return self.describePendingMaintenanceActionsPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``describeServerlessV2PlatformVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeServerlessV2PlatformVersionsPaginator(
+        _ input: DescribeServerlessV2PlatformVersionsMessage,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeServerlessV2PlatformVersionsMessage, ServerlessV2PlatformVersionsMessage> {
+        return .init(
+            input: input,
+            command: self.describeServerlessV2PlatformVersions,
+            inputKey: \DescribeServerlessV2PlatformVersionsMessage.marker,
+            outputKey: \ServerlessV2PlatformVersionsMessage.marker,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeServerlessV2PlatformVersions(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - defaultOnly: Specifies whether to return only the default platform versions for each engine. The default platform version is the version used for new DB clusters.
+    ///   - engine: The database engine to return platform version details for.
+    ///   - filters: This parameter isn't currently supported.
+    ///   - includeAll: Specifies whether to also include platform versions which are no longer in use.
+    ///   - maxRecords: The maximum number of records to include in the response. If more than the MaxRecords value is available, a pagination token called a marker is included in the response so you can retrieve the remaining results. Default: 20 Constraints: Minimum 1, maximum 200.
+    ///   - serverlessV2PlatformVersion: A specific platform version to return details for. Example: 3
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeServerlessV2PlatformVersionsPaginator(
+        defaultOnly: Bool? = nil,
+        engine: String? = nil,
+        filters: [Filter]? = nil,
+        includeAll: Bool? = nil,
+        maxRecords: Int? = nil,
+        serverlessV2PlatformVersion: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeServerlessV2PlatformVersionsMessage, ServerlessV2PlatformVersionsMessage> {
+        let input = DescribeServerlessV2PlatformVersionsMessage(
+            defaultOnly: defaultOnly, 
+            engine: engine, 
+            filters: filters, 
+            includeAll: includeAll, 
+            maxRecords: maxRecords, 
+            serverlessV2PlatformVersion: serverlessV2PlatformVersion
+        )
+        return self.describeServerlessV2PlatformVersionsPaginator(input, logger: logger)
+    }
 }
 
 extension Neptune.DescribeDBClusterEndpointsMessage: AWSPaginateToken {
@@ -4004,6 +4100,21 @@ extension Neptune.DescribePendingMaintenanceActionsMessage: AWSPaginateToken {
             marker: token,
             maxRecords: self.maxRecords,
             resourceIdentifier: self.resourceIdentifier
+        )
+    }
+}
+
+extension Neptune.DescribeServerlessV2PlatformVersionsMessage: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Neptune.DescribeServerlessV2PlatformVersionsMessage {
+        return .init(
+            defaultOnly: self.defaultOnly,
+            engine: self.engine,
+            filters: self.filters,
+            includeAll: self.includeAll,
+            marker: token,
+            maxRecords: self.maxRecords,
+            serverlessV2PlatformVersion: self.serverlessV2PlatformVersion
         )
     }
 }

@@ -98,6 +98,7 @@ public struct CodeConnections: AWSService {
     /// Parameters:
     ///   - connectionName: The name of the connection to be created.
     ///   - hostArn: The Amazon Resource Name (ARN) of the host associated with the connection to be created.
+    ///   - providerEndpoint: The endpoint of the ghe.com tenant where your organization resides. Provide this parameter only when ProviderType is GitHubEnterpriseCloudDataResidency. Leave this parameter empty for all other provider types.
     ///   - providerType: The name of the external provider where your third-party code repository is configured.
     ///   - tags: The key-value pair to use when tagging the resource.
     ///   - logger: Logger use during operation
@@ -105,6 +106,7 @@ public struct CodeConnections: AWSService {
     public func createConnection(
         connectionName: String,
         hostArn: String? = nil,
+        providerEndpoint: String? = nil,
         providerType: ProviderType? = nil,
         tags: [Tag]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
@@ -112,6 +114,7 @@ public struct CodeConnections: AWSService {
         let input = CreateConnectionInput(
             connectionName: connectionName, 
             hostArn: hostArn, 
+            providerEndpoint: providerEndpoint, 
             providerType: providerType, 
             tags: tags
         )
@@ -1020,7 +1023,7 @@ public struct CodeConnections: AWSService {
 extension CodeConnections {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: CodeConnections, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

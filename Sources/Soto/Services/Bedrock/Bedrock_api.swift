@@ -141,6 +141,35 @@ public struct Bedrock: AWSService {
 
     // MARK: API Calls
 
+    /// Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.
+    @Sendable
+    @inlinable
+    public func archiveProject(_ input: ArchiveProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ArchiveProjectResponse {
+        try await self.client.execute(
+            operation: "ArchiveProject", 
+            path: "/projects/{projectIdentifier}/archive", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Archives a project. Archiving is terminal; there is no delete. Archiving an already-archived project succeeds without effect. The default project cannot be archived.
+    ///
+    /// Parameters:
+    ///   - projectIdentifier: The id or ARN of the project to archive.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func archiveProject(
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ArchiveProjectResponse {
+        let input = ArchiveProjectRequest(
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.archiveProject(input, logger: logger)
+    }
+
     /// Deletes one or more advanced prompt optimization jobs.
     @Sendable
     @inlinable
@@ -992,6 +1021,41 @@ public struct Bedrock: AWSService {
         return try await self.createModelInvocationJob(input, logger: logger)
     }
 
+    /// Creates a project: a workload boundary within the account that inference requests can be associated with.
+    @Sendable
+    @inlinable
+    public func createProject(_ input: CreateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateProjectResponse {
+        try await self.client.execute(
+            operation: "CreateProject", 
+            path: "/projects", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a project: a workload boundary within the account that inference requests can be associated with.
+    ///
+    /// Parameters:
+    ///   - dataRetention: The project's data-retention mode. If you omit this field, Amazon Bedrock sets the mode to inherit. The project then uses the account setting or the model default.
+    ///   - name: The display name for the project. Project names do not have to be unique.
+    ///   - tags: The tags to associate with the project.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createProject(
+        dataRetention: ProjectDataRetention? = nil,
+        name: String,
+        tags: [Tag]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateProjectResponse {
+        let input = CreateProjectRequest(
+            dataRetention: dataRetention, 
+            name: name, 
+            tags: tags
+        )
+        return try await self.createProject(input, logger: logger)
+    }
+
     /// Creates a prompt router that manages the routing of requests between multiple foundation models based on the routing criteria.
     @Sendable
     @inlinable
@@ -1081,6 +1145,35 @@ public struct Bedrock: AWSService {
             tags: tags
         )
         return try await self.createProvisionedModelThroughput(input, logger: logger)
+    }
+
+    /// Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.
+    @Sendable
+    @inlinable
+    public func deleteAccountDataRetentionStorage(_ input: DeleteAccountDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAccountDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "DeleteAccountDataRetentionStorage", 
+            path: "/v1/data_retention/storage/{modelProvider}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes your account's retention storage configuration for a model provider. Deleting an absent configuration succeeds. You do not need to participate in the program to delete the configuration. You can delete it even if your account is ineligible or its eligibility is revoked.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAccountDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAccountDataRetentionStorageResponse {
+        let input = DeleteAccountDataRetentionStorageRequest(
+            modelProvider: modelProvider
+        )
+        return try await self.deleteAccountDataRetentionStorage(input, logger: logger)
     }
 
     /// Deletes an Automated Reasoning policy or policy version. This operation is idempotent. If you delete a policy more than once, each call succeeds. Deleting a policy removes it permanently and cannot be undone.
@@ -1446,6 +1539,67 @@ public struct Bedrock: AWSService {
         return try await self.deleteModelInvocationLoggingConfiguration(input, logger: logger)
     }
 
+    /// Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.
+    @Sendable
+    @inlinable
+    public func deleteOrganizationDataRetentionStorage(_ input: DeleteOrganizationDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteOrganizationDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "DeleteOrganizationDataRetentionStorage", 
+            path: "/v1/data_retention/organization-storage/{modelProvider}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Deleting an absent configuration succeeds; no program participation is required to delete.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteOrganizationDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteOrganizationDataRetentionStorageResponse {
+        let input = DeleteOrganizationDataRetentionStorageRequest(
+            modelProvider: modelProvider
+        )
+        return try await self.deleteOrganizationDataRetentionStorage(input, logger: logger)
+    }
+
+    /// Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns ResourceNotFoundException. For an archived project, the operation returns ValidationException. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.
+    @Sendable
+    @inlinable
+    public func deleteProjectDataRetentionStorage(_ input: DeleteProjectDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteProjectDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "DeleteProjectDataRetentionStorage", 
+            path: "/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes a project's retention storage configuration for a model provider. Deleting an absent configuration on an active project succeeds. If the project does not exist or your account does not own it, the operation returns ResourceNotFoundException. For an archived project, the operation returns ValidationException. You can read the archived project's stored configuration until Amazon Bedrock purges the project. You do not need to participate in the program to delete the configuration.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - projectIdentifier: The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteProjectDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteProjectDataRetentionStorageResponse {
+        let input = DeleteProjectDataRetentionStorageRequest(
+            modelProvider: modelProvider, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.deleteProjectDataRetentionStorage(input, logger: logger)
+    }
+
     /// Deletes a specified prompt router. This action cannot be undone.
     @Sendable
     @inlinable
@@ -1615,6 +1769,35 @@ public struct Bedrock: AWSService {
         let input = GetAccountDataRetentionRequest(
         )
         return try await self.getAccountDataRetention(input, logger: logger)
+    }
+
+    /// Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns ResourceNotFoundException when no configuration exists.
+    @Sendable
+    @inlinable
+    public func getAccountDataRetentionStorage(_ input: GetAccountDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetAccountDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "GetAccountDataRetentionStorage", 
+            path: "/v1/data_retention/storage/{modelProvider}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns your account's stored retention storage configuration for a model provider. Amazon Bedrock determines whether the configuration applies when processing an inference request. Returns ResourceNotFoundException when no configuration exists.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getAccountDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetAccountDataRetentionStorageResponse {
+        let input = GetAccountDataRetentionStorageRequest(
+            modelProvider: modelProvider
+        )
+        return try await self.getAccountDataRetentionStorage(input, logger: logger)
     }
 
     /// Gets information about an advanced prompt optimization job.
@@ -1980,14 +2163,17 @@ public struct Bedrock: AWSService {
     ///
     /// Parameters:
     ///   - modelIdentifier: The model identifier.
+    ///   - projectIdentifier: The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return the model. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. A model outside the project's available model catalog causes a ResourceNotFoundException.
     ///   - logger: Logger use during operation
     @inlinable
     public func getFoundationModel(
         modelIdentifier: String,
+        projectIdentifier: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetFoundationModelResponse {
         let input = GetFoundationModelRequest(
-            modelIdentifier: modelIdentifier
+            modelIdentifier: modelIdentifier, 
+            projectIdentifier: projectIdentifier
         )
         return try await self.getFoundationModel(input, logger: logger)
     }
@@ -2099,14 +2285,17 @@ public struct Bedrock: AWSService {
     ///
     /// Parameters:
     ///   - inferenceProfileIdentifier: The ID or Amazon Resource Name (ARN) of the inference profile.
+    ///   - projectIdentifier: The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining whether to return a system-defined inference profile. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. Specifying a project other than default for an application inference profile also causes a ValidationException.
     ///   - logger: Logger use during operation
     @inlinable
     public func getInferenceProfile(
         inferenceProfileIdentifier: String,
+        projectIdentifier: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetInferenceProfileResponse {
         let input = GetInferenceProfileRequest(
-            inferenceProfileIdentifier: inferenceProfileIdentifier
+            inferenceProfileIdentifier: inferenceProfileIdentifier, 
+            projectIdentifier: projectIdentifier
         )
         return try await self.getInferenceProfile(input, logger: logger)
     }
@@ -2282,6 +2471,96 @@ public struct Bedrock: AWSService {
         return try await self.getModelInvocationLoggingConfiguration(input, logger: logger)
     }
 
+    /// Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.
+    @Sendable
+    @inlinable
+    public func getOrganizationDataRetentionStorage(_ input: GetOrganizationDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOrganizationDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "GetOrganizationDataRetentionStorage", 
+            path: "/v1/data_retention/organization-storage/{modelProvider}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the organization's retention storage configuration for a model provider. The caller must be the organization's management account or a delegated administrator. Returns ResourceNotFoundException when no configuration exists.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getOrganizationDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetOrganizationDataRetentionStorageResponse {
+        let input = GetOrganizationDataRetentionStorageRequest(
+            modelProvider: modelProvider
+        )
+        return try await self.getOrganizationDataRetentionStorage(input, logger: logger)
+    }
+
+    /// Retrieves a project.
+    @Sendable
+    @inlinable
+    public func getProject(_ input: GetProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectResponse {
+        try await self.client.execute(
+            operation: "GetProject", 
+            path: "/projects/{projectIdentifier}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves a project.
+    ///
+    /// Parameters:
+    ///   - projectIdentifier: The id or ARN of the project to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getProject(
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetProjectResponse {
+        let input = GetProjectRequest(
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.getProject(input, logger: logger)
+    }
+
+    /// Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.
+    @Sendable
+    @inlinable
+    public func getProjectDataRetentionStorage(_ input: GetProjectDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetProjectDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "GetProjectDataRetentionStorage", 
+            path: "/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a project's retention storage configuration for a model provider. Returns ResourceNotFoundException when the project does not exist, is not owned by the calling account, or has no configuration.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - projectIdentifier: The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getProjectDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetProjectDataRetentionStorageResponse {
+        let input = GetProjectDataRetentionStorageRequest(
+            modelProvider: modelProvider, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.getProjectDataRetentionStorage(input, logger: logger)
+    }
+
     /// Retrieves details about a prompt router.
     @Sendable
     @inlinable
@@ -2367,6 +2646,128 @@ public struct Bedrock: AWSService {
             resourceArn: resourceArn
         )
         return try await self.getResourcePolicy(input, logger: logger)
+    }
+
+    /// Gets trusted access program details and resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Returns the same flat summary as a ListTrustedAccessPrograms item. An absent or invisible program returns ResourceNotFoundException.
+    @Sendable
+    @inlinable
+    public func getTrustedAccessProgram(_ input: GetTrustedAccessProgramRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustedAccessProgramResponse {
+        try await self.client.execute(
+            operation: "GetTrustedAccessProgram", 
+            path: "/trusted-access-programs/{programIdentifier}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets trusted access program details and resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Returns the same flat summary as a ListTrustedAccessPrograms item. An absent or invisible program returns ResourceNotFoundException.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: Identifier of the trusted access program.
+    ///   - projectIdentifier: The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTrustedAccessProgram(
+        programIdentifier: String,
+        projectIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTrustedAccessProgramResponse {
+        let input = GetTrustedAccessProgramRequest(
+            programIdentifier: programIdentifier, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.getTrustedAccessProgram(input, logger: logger)
+    }
+
+    /// Gets the calling account's stored enrollment setting for a trusted access program. The account is derived from the authenticated caller. Use GetTrustedAccessProgram to retrieve the resolved participation status, including organization inheritance. If no enrollment is stored, returns inherit without timestamps.
+    @Sendable
+    @inlinable
+    public func getTrustedAccessProgramAccountEnrollment(_ input: GetTrustedAccessProgramAccountEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustedAccessProgramAccountEnrollmentResponse {
+        try await self.client.execute(
+            operation: "GetTrustedAccessProgramAccountEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/account-enrollment", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the calling account's stored enrollment setting for a trusted access program. The account is derived from the authenticated caller. Use GetTrustedAccessProgram to retrieve the resolved participation status, including organization inheritance. If no enrollment is stored, returns inherit without timestamps.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTrustedAccessProgramAccountEnrollment(
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTrustedAccessProgramAccountEnrollmentResponse {
+        let input = GetTrustedAccessProgramAccountEnrollmentRequest(
+            programIdentifier: programIdentifier
+        )
+        return try await self.getTrustedAccessProgramAccountEnrollment(input, logger: logger)
+    }
+
+    /// Gets the current organization's stored enrollment setting for a trusted access program. The organization and payer account are derived from the authenticated context. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. The setting can differ from the caller's resolved status returned by GetTrustedAccessProgram. If no enrollment is stored, returns inherit without timestamps.
+    @Sendable
+    @inlinable
+    public func getTrustedAccessProgramOrganizationEnrollment(_ input: GetTrustedAccessProgramOrganizationEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustedAccessProgramOrganizationEnrollmentResponse {
+        try await self.client.execute(
+            operation: "GetTrustedAccessProgramOrganizationEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/organization-enrollment", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets the current organization's stored enrollment setting for a trusted access program. The organization and payer account are derived from the authenticated context. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. The setting can differ from the caller's resolved status returned by GetTrustedAccessProgram. If no enrollment is stored, returns inherit without timestamps.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTrustedAccessProgramOrganizationEnrollment(
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTrustedAccessProgramOrganizationEnrollmentResponse {
+        let input = GetTrustedAccessProgramOrganizationEnrollmentRequest(
+            programIdentifier: programIdentifier
+        )
+        return try await self.getTrustedAccessProgramOrganizationEnrollment(input, logger: logger)
+    }
+
+    /// Gets a named project's stored enrollment setting for a trusted access program. The project must exist in this Region and be owned by the calling account. Archived projects remain readable until they expire. Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved participation, including account and organization inheritance. If no enrollment is stored, returns inherit without timestamps.
+    @Sendable
+    @inlinable
+    public func getTrustedAccessProgramProjectEnrollment(_ input: GetTrustedAccessProgramProjectEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetTrustedAccessProgramProjectEnrollmentResponse {
+        try await self.client.execute(
+            operation: "GetTrustedAccessProgramProjectEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/project-enrollment/{projectIdentifier}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Gets a named project's stored enrollment setting for a trusted access program. The project must exist in this Region and be owned by the calling account. Archived projects remain readable until they expire. Use GetTrustedAccessProgram with projectIdentifier to retrieve resolved participation, including account and organization inheritance. If no enrollment is stored, returns inherit without timestamps.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - projectIdentifier: The id or ARN of the named Bedrock project. The default project is not supported; use GetTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getTrustedAccessProgramProjectEnrollment(
+        programIdentifier: String,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetTrustedAccessProgramProjectEnrollmentResponse {
+        let input = GetTrustedAccessProgramProjectEnrollmentRequest(
+            programIdentifier: programIdentifier, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.getTrustedAccessProgramProjectEnrollment(input, logger: logger)
     }
 
     /// Get usecase for model access.
@@ -2822,6 +3223,7 @@ public struct Bedrock: AWSService {
     ///   - byInferenceType: Return models that support the inference type that you specify. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     ///   - byOutputModality: Return models that support the output modality that you specify.
     ///   - byProvider: Return models belonging to the model provider that you specify.
+    ///   - projectIdentifier: The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which models to return. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException.
     ///   - logger: Logger use during operation
     @inlinable
     public func listFoundationModels(
@@ -2829,13 +3231,15 @@ public struct Bedrock: AWSService {
         byInferenceType: InferenceType? = nil,
         byOutputModality: ModelModality? = nil,
         byProvider: String? = nil,
+        projectIdentifier: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListFoundationModelsResponse {
         let input = ListFoundationModelsRequest(
             byCustomizationType: byCustomizationType, 
             byInferenceType: byInferenceType, 
             byOutputModality: byOutputModality, 
-            byProvider: byProvider
+            byProvider: byProvider, 
+            projectIdentifier: projectIdentifier
         )
         return try await self.listFoundationModels(input, logger: logger)
     }
@@ -2940,18 +3344,21 @@ public struct Bedrock: AWSService {
     /// Parameters:
     ///   - maxResults: The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
     ///   - nextToken: If the total number of results is greater than the maxResults value provided in the request, enter the token returned in the nextToken field in the response in this field to return the next batch of results.
+    ///   - projectIdentifier: The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. Specifying a project other than default with typeEquals set to APPLICATION also causes a ValidationException. Omit typeEquals or set it to SYSTEM_DEFINED to list system-defined inference profiles for the project.
     ///   - typeEquals: Filters for inference profiles that match the type you specify.    SYSTEM_DEFINED – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.    APPLICATION – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.
     ///   - logger: Logger use during operation
     @inlinable
     public func listInferenceProfiles(
         maxResults: Int? = nil,
         nextToken: String? = nil,
+        projectIdentifier: String? = nil,
         typeEquals: InferenceProfileType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ListInferenceProfilesResponse {
         let input = ListInferenceProfilesRequest(
             maxResults: maxResults, 
             nextToken: nextToken, 
+            projectIdentifier: projectIdentifier, 
             typeEquals: typeEquals
         )
         return try await self.listInferenceProfiles(input, logger: logger)
@@ -3198,6 +3605,41 @@ public struct Bedrock: AWSService {
         return try await self.listModelInvocationJobs(input, logger: logger)
     }
 
+    /// Lists the account's projects. Results are paginated: when the response includes nextToken, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set statusFilter to list only active or only archived projects.
+    @Sendable
+    @inlinable
+    public func listProjects(_ input: ListProjectsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListProjectsResponse {
+        try await self.client.execute(
+            operation: "ListProjects", 
+            path: "/projects", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the account's projects. Results are paginated: when the response includes nextToken, pass it in the next request to fetch the following page. Page size is 1-100, default 20. By default every project is returned regardless of status; set statusFilter to list only active or only archived projects.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of projects to return in one response, from 1 to 100. The default is 20.
+    ///   - nextToken: Continuation token from a previous ListProjects response.
+    ///   - statusFilter: Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the ProjectStatus enum, and with it this filter, compatibly.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listProjects(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        statusFilter: ProjectStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListProjectsResponse {
+        let input = ListProjectsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            statusFilter: statusFilter
+        )
+        return try await self.listProjects(input, logger: logger)
+    }
+
     /// Retrieves a list of prompt routers.
     @Sendable
     @inlinable
@@ -3315,6 +3757,41 @@ public struct Bedrock: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
+    /// Lists all trusted access programs visible to your account, ordered by program ID. Amazon Bedrock resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Amazon Bedrock returns all visible programs in one response.
+    @Sendable
+    @inlinable
+    public func listTrustedAccessPrograms(_ input: ListTrustedAccessProgramsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTrustedAccessProgramsResponse {
+        try await self.client.execute(
+            operation: "ListTrustedAccessPrograms", 
+            path: "/trusted-access-programs", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists all trusted access programs visible to your account, ordered by program ID. Amazon Bedrock resolves participation for your account and its current organization. If you specify a project, Amazon Bedrock resolves participation for the project, including inheritance from the account and organization. Archived projects remain readable until they expire. Amazon Bedrock returns all visible programs in one response.
+    ///
+    /// Parameters:
+    ///   - maxResults: Reserved for future pagination support. Currently ignored; the response includes all visible programs.
+    ///   - nextToken: Reserved for future pagination support. Omit this field.
+    ///   - projectIdentifier: The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTrustedAccessPrograms(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        projectIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTrustedAccessProgramsResponse {
+        let input = ListTrustedAccessProgramsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.listTrustedAccessPrograms(input, logger: logger)
+    }
+
     /// Sets the account-wide data retention mode for Amazon Bedrock.
     @Sendable
     @inlinable
@@ -3342,6 +3819,41 @@ public struct Bedrock: AWSService {
             mode: mode
         )
         return try await self.putAccountDataRetention(input, logger: logger)
+    }
+
+    /// Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    @Sendable
+    @inlinable
+    public func putAccountDataRetentionStorage(_ input: PutAccountDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutAccountDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "PutAccountDataRetentionStorage", 
+            path: "/v1/data_retention/storage/{modelProvider}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or replaces the calling account's retention storage record for a model provider. Amazon Bedrock identifies the account from your authenticated request. Requires resolved trusted access eligibility for a storage-capable program of the provider at a covering scope; otherwise returns ConflictException. Writes replace the whole record; the last write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - storageConfiguration: Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+    ///   - storageDestination: Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putAccountDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        storageConfiguration: DataRetentionStorageConfiguration? = nil,
+        storageDestination: DataRetentionStorageDestination,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutAccountDataRetentionStorageResponse {
+        let input = PutAccountDataRetentionStorageRequest(
+            modelProvider: modelProvider, 
+            storageConfiguration: storageConfiguration, 
+            storageDestination: storageDestination
+        )
+        return try await self.putAccountDataRetentionStorage(input, logger: logger)
     }
 
     /// Sets the account-level enforced guardrail configuration.
@@ -3405,6 +3917,79 @@ public struct Bedrock: AWSService {
         return try await self.putModelInvocationLoggingConfiguration(input, logger: logger)
     }
 
+    /// Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    @Sendable
+    @inlinable
+    public func putOrganizationDataRetentionStorage(_ input: PutOrganizationDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutOrganizationDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "PutOrganizationDataRetentionStorage", 
+            path: "/v1/data_retention/organization-storage/{modelProvider}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or replaces the organization's retention storage record for a model provider. The organization is resolved from the authenticated caller's management context; the caller must be the organization's management account or a delegated administrator. Requires resolved organization-scope trusted access eligibility for a storage-capable program of the provider; otherwise returns ConflictException. Writes replace the whole record; the last write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - storageConfiguration: Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+    ///   - storageDestination: Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putOrganizationDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        storageConfiguration: DataRetentionStorageConfiguration? = nil,
+        storageDestination: DataRetentionStorageDestination,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutOrganizationDataRetentionStorageResponse {
+        let input = PutOrganizationDataRetentionStorageRequest(
+            modelProvider: modelProvider, 
+            storageConfiguration: storageConfiguration, 
+            storageDestination: storageDestination
+        )
+        return try await self.putOrganizationDataRetentionStorage(input, logger: logger)
+    }
+
+    /// Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns ResourceNotFoundException; an archived project returns ValidationException. Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns ConflictException. Enrollment is not required to save the configuration. The request replaces the complete stored configuration. The last successful write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    @Sendable
+    @inlinable
+    public func putProjectDataRetentionStorage(_ input: PutProjectDataRetentionStorageRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutProjectDataRetentionStorageResponse {
+        try await self.client.execute(
+            operation: "PutProjectDataRetentionStorage", 
+            path: "/v1/projects/{projectIdentifier}/data_retention/storage/{modelProvider}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates or replaces a project's retention storage record for a model provider. The project must be active in this AWS Region and owned by the calling account. A missing or unowned project returns ResourceNotFoundException; an archived project returns ValidationException. Requires applicable project, account, or organization approval for a storage-capable trusted access program of the provider, with no applicable revocation. Otherwise, the operation returns ConflictException. Enrollment is not required to save the configuration. The request replaces the complete stored configuration. The last successful write wins. For customer_managed destinations, Amazon Bedrock validates the caller's and service's access to the bucket and key before saving the configuration. The bucket and key must be in the AWS Region where you register the configuration. Validation failures reject the write.
+    ///
+    /// Parameters:
+    ///   - modelProvider: The model provider whose retention storage configuration is addressed by this request.
+    ///   - projectIdentifier: The ID or ARN of a named project owned by the calling account in this AWS Region. The default project is not supported; use the account-level retention storage operations instead.
+    ///   - storageConfiguration: Destination bucket and key. Required when storageDestination is customer_managed; rejected with ValidationException when amazon_managed.
+    ///   - storageDestination: Where retained data is delivered for this scope. customer_managed requires storageConfiguration; amazon_managed forbids it.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putProjectDataRetentionStorage(
+        modelProvider: DataRetentionStorageModelProvider,
+        projectIdentifier: String,
+        storageConfiguration: DataRetentionStorageConfiguration? = nil,
+        storageDestination: DataRetentionStorageDestination,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutProjectDataRetentionStorageResponse {
+        let input = PutProjectDataRetentionStorageRequest(
+            modelProvider: modelProvider, 
+            projectIdentifier: projectIdentifier, 
+            storageConfiguration: storageConfiguration, 
+            storageDestination: storageDestination
+        )
+        return try await self.putProjectDataRetentionStorage(input, logger: logger)
+    }
+
     /// Adds a resource policy for a Bedrock resource.
     @Sendable
     @inlinable
@@ -3435,6 +4020,105 @@ public struct Bedrock: AWSService {
             resourcePolicy: resourcePolicy
         )
         return try await self.putResourcePolicy(input, logger: logger)
+    }
+
+    /// Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns ConflictException and preserves the stored setting. With the required permissions, you can set disabled or inherit even if your account is ineligible or its eligibility is revoked.
+    @Sendable
+    @inlinable
+    public func putTrustedAccessProgramAccountEnrollment(_ input: PutTrustedAccessProgramAccountEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTrustedAccessProgramAccountEnrollmentResponse {
+        try await self.client.execute(
+            operation: "PutTrustedAccessProgramAccountEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/account-enrollment", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets your account's enrollment preference for a trusted access program. Amazon Bedrock identifies the account from your authenticated request. To enable enrollment, your account needs applicable approval and no applicable revocation, including when you repeat an enabled setting. Otherwise, Amazon Bedrock returns ConflictException and preserves the stored setting. With the required permissions, you can set disabled or inherit even if your account is ineligible or its eligibility is revoked.
+    ///
+    /// Parameters:
+    ///   - optIn: The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putTrustedAccessProgramAccountEnrollment(
+        optIn: TrustedAccessProgramOptIn,
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutTrustedAccessProgramAccountEnrollmentResponse {
+        let input = PutTrustedAccessProgramAccountEnrollmentRequest(
+            optIn: optIn, 
+            programIdentifier: programIdentifier
+        )
+        return try await self.putTrustedAccessProgramAccountEnrollment(input, logger: logger)
+    }
+
+    /// Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to disabled or inherit even if your organization is ineligible or its eligibility is revoked.
+    @Sendable
+    @inlinable
+    public func putTrustedAccessProgramOrganizationEnrollment(_ input: PutTrustedAccessProgramOrganizationEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTrustedAccessProgramOrganizationEnrollmentResponse {
+        try await self.client.execute(
+            operation: "PutTrustedAccessProgramOrganizationEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/organization-enrollment", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets the current organization's enrollment preference for a trusted access program. The organization and payer account are derived from the authenticated context. Every write requires operation permission and management-account or Bedrock-specific delegated-administrator authority. Enabling requires approval and no revocation for the organization, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Account approval alone is insufficient. If you have the required permissions, you can set the enrollment preference to disabled or inherit even if your organization is ineligible or its eligibility is revoked.
+    ///
+    /// Parameters:
+    ///   - optIn: The enrollment preference to store for the organization. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putTrustedAccessProgramOrganizationEnrollment(
+        optIn: TrustedAccessProgramOptIn,
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutTrustedAccessProgramOrganizationEnrollmentResponse {
+        let input = PutTrustedAccessProgramOrganizationEnrollmentRequest(
+            optIn: optIn, 
+            programIdentifier: programIdentifier
+        )
+        return try await self.putTrustedAccessProgramOrganizationEnrollment(input, logger: logger)
+    }
+
+    /// Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.
+    @Sendable
+    @inlinable
+    public func putTrustedAccessProgramProjectEnrollment(_ input: PutTrustedAccessProgramProjectEnrollmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutTrustedAccessProgramProjectEnrollmentResponse {
+        try await self.client.execute(
+            operation: "PutTrustedAccessProgramProjectEnrollment", 
+            path: "/trusted-access-programs/{programIdentifier}/project-enrollment/{projectIdentifier}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sets a named project's enrollment preference for a trusted access program. The project must be active in this Region and owned by the calling account. Enabling requires applicable project, account, or organization approval and no applicable revocation, including when repeating an enabled setting; otherwise returns ConflictException and preserves the stored setting. Authorized disable and inherit writes are allowed while ineligible or revoked. Archived projects reject all writes with ValidationException.
+    ///
+    /// Parameters:
+    ///   - optIn: The enrollment preference to store. A transition to enabled accepts the program's terms. Changing the preference records a new updatedAt. Repeating the same stored preference preserves updatedAt.
+    ///   - programIdentifier: The identifier of the trusted access program.
+    ///   - projectIdentifier: The id or ARN of the named Bedrock project. The default project is not supported; use PutTrustedAccessProgramAccountEnrollment for account-level enrollment. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putTrustedAccessProgramProjectEnrollment(
+        optIn: TrustedAccessProgramOptIn,
+        programIdentifier: String,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutTrustedAccessProgramProjectEnrollmentResponse {
+        let input = PutTrustedAccessProgramProjectEnrollmentRequest(
+            optIn: optIn, 
+            programIdentifier: programIdentifier, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.putTrustedAccessProgramProjectEnrollment(input, logger: logger)
     }
 
     /// Put usecase for model access.
@@ -3572,6 +4256,96 @@ public struct Bedrock: AWSService {
             testCaseIds: testCaseIds
         )
         return try await self.startAutomatedReasoningPolicyTestWorkflow(input, logger: logger)
+    }
+
+    /// Prepare a provider application handoff for the calling account. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    @Sendable
+    @inlinable
+    public func startTrustedAccessProgramAccountApplication(_ input: StartTrustedAccessProgramAccountApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTrustedAccessProgramAccountApplicationResponse {
+        try await self.client.execute(
+            operation: "StartTrustedAccessProgramAccountApplication", 
+            path: "/trusted-access-programs/{programIdentifier}/account-application", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Prepare a provider application handoff for the calling account. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: Identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTrustedAccessProgramAccountApplication(
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTrustedAccessProgramAccountApplicationResponse {
+        let input = StartTrustedAccessProgramAccountApplicationRequest(
+            programIdentifier: programIdentifier
+        )
+        return try await self.startTrustedAccessProgramAccountApplication(input, logger: logger)
+    }
+
+    /// Prepare a provider application handoff for the calling account's current organization. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    @Sendable
+    @inlinable
+    public func startTrustedAccessProgramOrganizationApplication(_ input: StartTrustedAccessProgramOrganizationApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTrustedAccessProgramOrganizationApplicationResponse {
+        try await self.client.execute(
+            operation: "StartTrustedAccessProgramOrganizationApplication", 
+            path: "/trusted-access-programs/{programIdentifier}/organization-application", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Prepare a provider application handoff for the calling account's current organization. Requires operation permission and management-account or Bedrock-specific delegated-administrator authority. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: Identifier of the trusted access program.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTrustedAccessProgramOrganizationApplication(
+        programIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTrustedAccessProgramOrganizationApplicationResponse {
+        let input = StartTrustedAccessProgramOrganizationApplicationRequest(
+            programIdentifier: programIdentifier
+        )
+        return try await self.startTrustedAccessProgramOrganizationApplication(input, logger: logger)
+    }
+
+    /// Prepare a provider application handoff for a named project. The project must be active in this Region and owned by the calling account. Archived projects return ValidationException. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    @Sendable
+    @inlinable
+    public func startTrustedAccessProgramProjectApplication(_ input: StartTrustedAccessProgramProjectApplicationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTrustedAccessProgramProjectApplicationResponse {
+        try await self.client.execute(
+            operation: "StartTrustedAccessProgramProjectApplication", 
+            path: "/trusted-access-programs/{programIdentifier}/project-application/{projectIdentifier}", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Prepare a provider application handoff for a named project. The project must be active in this Region and owned by the calling account. Archived projects return ValidationException. This does not submit an application, grant eligibility, or change enrollment. Programs without self-service applications return ValidationException with guidance to contact the AWS account team. Repeated calls can issue fresh tokens. Successful responses use Cache-Control: no-store.
+    ///
+    /// Parameters:
+    ///   - programIdentifier: Identifier of the trusted access program.
+    ///   - projectIdentifier: The id or ARN of the named Bedrock project. The default project is not supported; use StartTrustedAccessProgramAccountApplication for an account-level application. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTrustedAccessProgramProjectApplication(
+        programIdentifier: String,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTrustedAccessProgramProjectApplicationResponse {
+        let input = StartTrustedAccessProgramProjectApplicationRequest(
+            programIdentifier: programIdentifier, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.startTrustedAccessProgramProjectApplication(input, logger: logger)
     }
 
     /// Stops an advanced prompt optimization job that is in progress.
@@ -4012,6 +4786,41 @@ public struct Bedrock: AWSService {
         return try await self.updateMarketplaceModelEndpoint(input, logger: logger)
     }
 
+    /// Updates one mutable project field per call: exactly one of name or dataRetention must be set. The default project and archived projects cannot be updated.
+    @Sendable
+    @inlinable
+    public func updateProject(_ input: UpdateProjectRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateProjectResponse {
+        try await self.client.execute(
+            operation: "UpdateProject", 
+            path: "/projects/{projectIdentifier}", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates one mutable project field per call: exactly one of name or dataRetention must be set. The default project and archived projects cannot be updated.
+    ///
+    /// Parameters:
+    ///   - dataRetention: The project's new data-retention mode. Must be set on its own.
+    ///   - name: The project's new display name. Specify this field only when dataRetention is omitted. Project names do not have to be unique.
+    ///   - projectIdentifier: The id or ARN of the project to update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateProject(
+        dataRetention: ProjectDataRetention? = nil,
+        name: String? = nil,
+        projectIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateProjectResponse {
+        let input = UpdateProjectRequest(
+            dataRetention: dataRetention, 
+            name: name, 
+            projectIdentifier: projectIdentifier
+        )
+        return try await self.updateProject(input, logger: logger)
+    }
+
     /// Updates the name or associated model for a Provisioned Throughput. For more information, see Provisioned Throughput in the Amazon Bedrock User Guide.
     @Sendable
     @inlinable
@@ -4051,7 +4860,7 @@ public struct Bedrock: AWSService {
 extension Bedrock {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Bedrock, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4562,16 +5371,19 @@ extension Bedrock {
     ///
     /// - Parameters:
     ///   - maxResults: The maximum number of results to return in the response. If the total number of results is greater than this value, use the token returned in the response in the nextToken field when making another request to return the next batch of results.
+    ///   - projectIdentifier: The ID or Amazon Resource Name (ARN) of a project. Amazon Bedrock uses the project's trusted access program participation when determining which system-defined inference profiles to return. The project must belong to your account in the same AWS Region and partition as the request. If you omit this parameter or specify default, Amazon Bedrock uses your account's participation, including organization inheritance. A project that doesn't exist or is archived causes a ValidationException. Specifying a project other than default with typeEquals set to APPLICATION also causes a ValidationException. Omit typeEquals or set it to SYSTEM_DEFINED to list system-defined inference profiles for the project.
     ///   - typeEquals: Filters for inference profiles that match the type you specify.    SYSTEM_DEFINED – The inference profile is defined by Amazon Bedrock. You can route inference requests across regions with these inference profiles.    APPLICATION – The inference profile was created by a user. This type of inference profile can track metrics and costs when invoking the model in it. The inference profile may route requests to one or multiple regions.
     ///   - logger: Logger used for logging
     @inlinable
     public func listInferenceProfilesPaginator(
         maxResults: Int? = nil,
+        projectIdentifier: String? = nil,
         typeEquals: InferenceProfileType? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<ListInferenceProfilesRequest, ListInferenceProfilesResponse> {
         let input = ListInferenceProfilesRequest(
             maxResults: maxResults, 
+            projectIdentifier: projectIdentifier, 
             typeEquals: typeEquals
         )
         return self.listInferenceProfilesPaginator(input, logger: logger)
@@ -4828,6 +5640,43 @@ extension Bedrock {
         return self.listModelInvocationJobsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listProjects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProjectsPaginator(
+        _ input: ListProjectsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
+        return .init(
+            input: input,
+            command: self.listProjects,
+            inputKey: \ListProjectsRequest.nextToken,
+            outputKey: \ListProjectsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listProjects(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of projects to return in one response, from 1 to 100. The default is 20.
+    ///   - statusFilter: Returns only the projects in this lifecycle status. When absent, no status filtering is applied and every project is returned. New lifecycle states extend the ProjectStatus enum, and with it this filter, compatibly.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listProjectsPaginator(
+        maxResults: Int? = nil,
+        statusFilter: ProjectStatus? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListProjectsRequest, ListProjectsResponse> {
+        let input = ListProjectsRequest(
+            maxResults: maxResults, 
+            statusFilter: statusFilter
+        )
+        return self.listProjectsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listPromptRouters(_:logger:)``.
     ///
     /// - Parameters:
@@ -4918,6 +5767,43 @@ extension Bedrock {
             statusEquals: statusEquals
         )
         return self.listProvisionedModelThroughputsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listTrustedAccessPrograms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTrustedAccessProgramsPaginator(
+        _ input: ListTrustedAccessProgramsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTrustedAccessProgramsRequest, ListTrustedAccessProgramsResponse> {
+        return .init(
+            input: input,
+            command: self.listTrustedAccessPrograms,
+            inputKey: \ListTrustedAccessProgramsRequest.nextToken,
+            outputKey: \ListTrustedAccessProgramsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTrustedAccessPrograms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: Reserved for future pagination support. Currently ignored; the response includes all visible programs.
+    ///   - projectIdentifier: The ID or ARN of a named Bedrock project owned by the calling account in this Region. When omitted, resolves participation for the calling account, including participation inherited from its current organization. When specified, resolves participation for the project, including participation inherited from the account and its current organization. You cannot specify the default project. Omit this field to resolve its inherited participation. An ARN from another account, Region, or partition returns ValidationException. A project that does not exist in the calling account returns ResourceNotFoundException.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTrustedAccessProgramsPaginator(
+        maxResults: Int? = nil,
+        projectIdentifier: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTrustedAccessProgramsRequest, ListTrustedAccessProgramsResponse> {
+        let input = ListTrustedAccessProgramsRequest(
+            maxResults: maxResults, 
+            projectIdentifier: projectIdentifier
+        )
+        return self.listTrustedAccessProgramsPaginator(input, logger: logger)
     }
 }
 
@@ -5072,6 +5958,7 @@ extension Bedrock.ListInferenceProfilesRequest: AWSPaginateToken {
         return .init(
             maxResults: self.maxResults,
             nextToken: token,
+            projectIdentifier: self.projectIdentifier,
             typeEquals: self.typeEquals
         )
     }
@@ -5154,6 +6041,17 @@ extension Bedrock.ListModelInvocationJobsRequest: AWSPaginateToken {
     }
 }
 
+extension Bedrock.ListProjectsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Bedrock.ListProjectsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            statusFilter: self.statusFilter
+        )
+    }
+}
+
 extension Bedrock.ListPromptRoutersRequest: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> Bedrock.ListPromptRoutersRequest {
@@ -5178,6 +6076,17 @@ extension Bedrock.ListProvisionedModelThroughputsRequest: AWSPaginateToken {
             sortBy: self.sortBy,
             sortOrder: self.sortOrder,
             statusEquals: self.statusEquals
+        )
+    }
+}
+
+extension Bedrock.ListTrustedAccessProgramsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Bedrock.ListTrustedAccessProgramsRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token,
+            projectIdentifier: self.projectIdentifier
         )
     }
 }

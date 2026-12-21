@@ -188,17 +188,17 @@ extension VPCLattice {
     }
 
     public enum ServiceNetworkResourceAssociationStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
-        /// ServiceNetwork and Service association is active
+        /// ServiceNetwork and Resource association is active
         case active = "ACTIVE"
-        /// ServiceNetwork and Service association creation failed.
+        /// ServiceNetwork and Resource association creation failed.
         case createFailed = "CREATE_FAILED"
-        /// ServiceNetwork and Service association creation in progress
+        /// ServiceNetwork and Resource association creation in progress
         case createInProgress = "CREATE_IN_PROGRESS"
-        /// ServiceNetwork and Service association deletion failed
+        /// ServiceNetwork and Resource association deletion failed
         case deleteFailed = "DELETE_FAILED"
-        /// ServiceNetwork and Service association deletion in progress
+        /// ServiceNetwork and Resource association deletion in progress
         case deleteInProgress = "DELETE_IN_PROGRESS"
-        /// ServiceNetwork and Service association is partial
+        /// ServiceNetwork and Resource association is partial
         case partial = "PARTIAL"
         public var description: String { return self.rawValue }
     }
@@ -1111,7 +1111,7 @@ extension VPCLattice {
         public let ipv4AddressesPerEni: Int?
         /// The name of the resource gateway.
         public let name: String
-        /// Indicates how DNS is resolved for resource configurations associated with this resource gateway. This value is set when you create the resource gateway and can't be changed afterward. The default is PUBLIC.    IN_VPC - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses IN_VPC, and an IN_VPC resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations.    PUBLIC - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.
+        /// Indicates how DNS is resolved for resource configurations associated with this resource gateway. The default is PUBLIC. To change the value after you create the resource gateway, use UpdateResourceGateway.    IN_VPC - DNS resolution occurs privately within the resource gateway's VPC. DNS queries for resources behind this resource gateway resolve using the DNS resolvers defined in the VPC's DHCP option sets. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC. A CIDR resource configuration requires a resource gateway that uses IN_VPC, and an IN_VPC resource gateway can't be used for ARN resource configurations, so a single resource gateway can't serve both ARN and CIDR resource configurations. DNS queries for an IN_VPC resource gateway use UDP only, with no TCP fallback. If responses exceed 8.4 KB, DNS resolution fails. The DNS resolver must be recursive. For more information, see Resource Config DNS Resolution in the Amazon VPC Lattice User Guide.    PUBLIC - DNS resolution occurs against public DNS resolvers. DNS queries for resources behind this resource gateway resolve using standard public DNS. Use this when your resource domain names are publicly resolvable.
         public let resourceConfigDnsResolution: ResourceConfigDnsResolution?
         /// The IDs of the security groups to apply to the resource gateway. The security groups must be in the same VPC.
         public let securityGroupIds: [String]?
@@ -1678,18 +1678,21 @@ extension VPCLattice {
         public let customDomainName: String?
         /// The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.
         public let idleTimeoutSeconds: Int?
+        /// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.
+        public let maxRequestDurationSeconds: Int?
         /// The name of the service. The name must be unique within the account. The valid characters are a-z, 0-9, and hyphens (-). You can't use a hyphen as the first or last character, or immediately after another hyphen.
         public let name: String
         /// The tags for the service.
         public let tags: [String: String]?
 
         @inlinable
-        public init(authType: AuthType? = nil, certificateArn: String? = nil, clientToken: String? = CreateServiceRequest.idempotencyToken(), customDomainName: String? = nil, idleTimeoutSeconds: Int? = nil, name: String, tags: [String: String]? = nil) {
+        public init(authType: AuthType? = nil, certificateArn: String? = nil, clientToken: String? = CreateServiceRequest.idempotencyToken(), customDomainName: String? = nil, idleTimeoutSeconds: Int? = nil, maxRequestDurationSeconds: Int? = nil, name: String, tags: [String: String]? = nil) {
             self.authType = authType
             self.certificateArn = certificateArn
             self.clientToken = clientToken
             self.customDomainName = customDomainName
             self.idleTimeoutSeconds = idleTimeoutSeconds
+            self.maxRequestDurationSeconds = maxRequestDurationSeconds
             self.name = name
             self.tags = tags
         }
@@ -1704,6 +1707,8 @@ extension VPCLattice {
             try self.validate(self.customDomainName, name: "customDomainName", parent: name, min: 3)
             try self.validate(self.idleTimeoutSeconds, name: "idleTimeoutSeconds", parent: name, max: 600)
             try self.validate(self.idleTimeoutSeconds, name: "idleTimeoutSeconds", parent: name, min: 60)
+            try self.validate(self.maxRequestDurationSeconds, name: "maxRequestDurationSeconds", parent: name, max: 1800)
+            try self.validate(self.maxRequestDurationSeconds, name: "maxRequestDurationSeconds", parent: name, min: 60)
             try self.validate(self.name, name: "name", parent: name, max: 40)
             try self.validate(self.name, name: "name", parent: name, min: 3)
             try self.validate(self.name, name: "name", parent: name, pattern: "^(?!svc-)(?![-])(?!.*[-]$)(?!.*[-]{2})[a-z0-9-]+$")
@@ -1721,6 +1726,7 @@ extension VPCLattice {
             case clientToken = "clientToken"
             case customDomainName = "customDomainName"
             case idleTimeoutSeconds = "idleTimeoutSeconds"
+            case maxRequestDurationSeconds = "maxRequestDurationSeconds"
             case name = "name"
             case tags = "tags"
         }
@@ -1741,13 +1747,15 @@ extension VPCLattice {
         public let id: String?
         /// The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.
         public let idleTimeoutSeconds: Int?
+        /// The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.
+        public let maxRequestDurationSeconds: Int?
         /// The name of the service.
         public let name: String?
         /// The status. If the status is CREATE_FAILED, you must delete and recreate the service.
         public let status: ServiceStatus?
 
         @inlinable
-        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, customDomainName: String? = nil, dnsEntry: DnsEntry? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, name: String? = nil, status: ServiceStatus? = nil) {
+        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, customDomainName: String? = nil, dnsEntry: DnsEntry? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, maxRequestDurationSeconds: Int? = nil, name: String? = nil, status: ServiceStatus? = nil) {
             self.arn = arn
             self.authType = authType
             self.certificateArn = certificateArn
@@ -1755,6 +1763,7 @@ extension VPCLattice {
             self.dnsEntry = dnsEntry
             self.id = id
             self.idleTimeoutSeconds = idleTimeoutSeconds
+            self.maxRequestDurationSeconds = maxRequestDurationSeconds
             self.name = name
             self.status = status
         }
@@ -1767,6 +1776,7 @@ extension VPCLattice {
             case dnsEntry = "dnsEntry"
             case id = "id"
             case idleTimeoutSeconds = "idleTimeoutSeconds"
+            case maxRequestDurationSeconds = "maxRequestDurationSeconds"
             case name = "name"
             case status = "status"
         }
@@ -3666,13 +3676,15 @@ extension VPCLattice {
         /// The date and time that the service was last updated, in ISO-8601 format.
         @OptionalCustomCoding<ISO8601DateCoder>
         public var lastUpdatedAt: Date?
+        /// The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.
+        public let maxRequestDurationSeconds: Int?
         /// The name of the service.
         public let name: String?
         /// The status of the service.
         public let status: ServiceStatus?
 
         @inlinable
-        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, createdAt: Date? = nil, customDomainName: String? = nil, dnsEntry: DnsEntry? = nil, failureCode: String? = nil, failureMessage: String? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, lastUpdatedAt: Date? = nil, name: String? = nil, status: ServiceStatus? = nil) {
+        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, createdAt: Date? = nil, customDomainName: String? = nil, dnsEntry: DnsEntry? = nil, failureCode: String? = nil, failureMessage: String? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, lastUpdatedAt: Date? = nil, maxRequestDurationSeconds: Int? = nil, name: String? = nil, status: ServiceStatus? = nil) {
             self.arn = arn
             self.authType = authType
             self.certificateArn = certificateArn
@@ -3684,6 +3696,7 @@ extension VPCLattice {
             self.id = id
             self.idleTimeoutSeconds = idleTimeoutSeconds
             self.lastUpdatedAt = lastUpdatedAt
+            self.maxRequestDurationSeconds = maxRequestDurationSeconds
             self.name = name
             self.status = status
         }
@@ -3700,6 +3713,7 @@ extension VPCLattice {
             case id = "id"
             case idleTimeoutSeconds = "idleTimeoutSeconds"
             case lastUpdatedAt = "lastUpdatedAt"
+            case maxRequestDurationSeconds = "maxRequestDurationSeconds"
             case name = "name"
             case status = "status"
         }
@@ -4893,7 +4907,7 @@ extension VPCLattice {
     }
 
     public struct PathMatch: AWSEncodableShape & AWSDecodableShape {
-        /// Indicates whether the match is case sensitive.
+        /// Specifies whether the match is case sensitive. Defaults to true (case-sensitive matching). Set to false to match the path case-insensitively.
         public let caseSensitive: Bool?
         /// The type of path match.
         public let match: PathMatchType
@@ -4952,7 +4966,7 @@ extension VPCLattice {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.policy, name: "policy", parent: name, max: 36864)
+            try self.validate(self.policy, name: "policy", parent: name, max: 102400)
             try self.validate(self.resourceIdentifier, name: "resourceIdentifier", parent: name, max: 200)
             try self.validate(self.resourceIdentifier, name: "resourceIdentifier", parent: name, min: 17)
             try self.validate(self.resourceIdentifier, name: "resourceIdentifier", parent: name, pattern: "^((((sn)|(svc)|(rcfg))-[0-9a-z]{17})|(arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:((servicenetwork/sn)|(resourceconfiguration/rcfg)|(service/svc))-[0-9a-z]{17}))$")
@@ -6391,13 +6405,16 @@ extension VPCLattice {
     }
 
     public struct UpdateResourceGatewayRequest: AWSEncodableShape {
+        /// Indicates how DNS is resolved for resource configurations associated with this resource gateway.    IN_VPC - DNS resolution occurs privately within the resource gateway's VPC. Use this when your resource domain names are hosted in private Route 53 hosted zones or on-premises DNS servers reachable from the VPC.    PUBLIC - DNS resolution occurs against public DNS resolvers. Use this when your resource domain names are publicly resolvable.
+        public let resourceConfigDnsResolution: ResourceConfigDnsResolution?
         /// The ID or ARN of the resource gateway.
         public let resourceGatewayIdentifier: String
         /// The IDs of the security groups associated with the resource gateway.
         public let securityGroupIds: [String]?
 
         @inlinable
-        public init(resourceGatewayIdentifier: String, securityGroupIds: [String]? = nil) {
+        public init(resourceConfigDnsResolution: ResourceConfigDnsResolution? = nil, resourceGatewayIdentifier: String, securityGroupIds: [String]? = nil) {
+            self.resourceConfigDnsResolution = resourceConfigDnsResolution
             self.resourceGatewayIdentifier = resourceGatewayIdentifier
             self.securityGroupIds = securityGroupIds
         }
@@ -6405,6 +6422,7 @@ extension VPCLattice {
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.resourceConfigDnsResolution, forKey: .resourceConfigDnsResolution)
             request.encodePath(self.resourceGatewayIdentifier, key: "resourceGatewayIdentifier")
             try container.encodeIfPresent(self.securityGroupIds, forKey: .securityGroupIds)
         }
@@ -6421,6 +6439,7 @@ extension VPCLattice {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case resourceConfigDnsResolution = "resourceConfigDnsResolution"
             case securityGroupIds = "securityGroupIds"
         }
     }
@@ -6434,6 +6453,8 @@ extension VPCLattice {
         public let ipAddressType: IpAddressType?
         /// The name of the resource gateway.
         public let name: String?
+        /// The DNS resolution type for resource configurations that are associated with this resource gateway.
+        public let resourceConfigDnsResolution: ResourceConfigDnsResolution?
         /// The IDs of the security groups associated with the resource gateway.
         public let securityGroupIds: [String]?
         /// The status of the resource gateway.
@@ -6444,11 +6465,12 @@ extension VPCLattice {
         public let vpcId: String?
 
         @inlinable
-        public init(arn: String? = nil, id: String? = nil, ipAddressType: IpAddressType? = nil, name: String? = nil, securityGroupIds: [String]? = nil, status: ResourceGatewayStatus? = nil, subnetIds: [String]? = nil, vpcId: String? = nil) {
+        public init(arn: String? = nil, id: String? = nil, ipAddressType: IpAddressType? = nil, name: String? = nil, resourceConfigDnsResolution: ResourceConfigDnsResolution? = nil, securityGroupIds: [String]? = nil, status: ResourceGatewayStatus? = nil, subnetIds: [String]? = nil, vpcId: String? = nil) {
             self.arn = arn
             self.id = id
             self.ipAddressType = ipAddressType
             self.name = name
+            self.resourceConfigDnsResolution = resourceConfigDnsResolution
             self.securityGroupIds = securityGroupIds
             self.status = status
             self.subnetIds = subnetIds
@@ -6460,6 +6482,7 @@ extension VPCLattice {
             case id = "id"
             case ipAddressType = "ipAddressType"
             case name = "name"
+            case resourceConfigDnsResolution = "resourceConfigDnsResolution"
             case securityGroupIds = "securityGroupIds"
             case status = "status"
             case subnetIds = "subnetIds"
@@ -6710,14 +6733,17 @@ extension VPCLattice {
         public let certificateArn: String?
         /// The amount of time, in seconds, that a connection can remain idle (no data sent) before VPC Lattice closes it. The valid range is 60 to 600 seconds. If you don't specify a value, the default is 60 seconds. This setting does not change the maximum connection duration of 10 minutes; connections are still closed when they reach that limit.
         public let idleTimeoutSeconds: Int?
+        /// The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.
+        public let maxRequestDurationSeconds: Int?
         /// The ID or ARN of the service.
         public let serviceIdentifier: String
 
         @inlinable
-        public init(authType: AuthType? = nil, certificateArn: String? = nil, idleTimeoutSeconds: Int? = nil, serviceIdentifier: String) {
+        public init(authType: AuthType? = nil, certificateArn: String? = nil, idleTimeoutSeconds: Int? = nil, maxRequestDurationSeconds: Int? = nil, serviceIdentifier: String) {
             self.authType = authType
             self.certificateArn = certificateArn
             self.idleTimeoutSeconds = idleTimeoutSeconds
+            self.maxRequestDurationSeconds = maxRequestDurationSeconds
             self.serviceIdentifier = serviceIdentifier
         }
 
@@ -6727,6 +6753,7 @@ extension VPCLattice {
             try container.encodeIfPresent(self.authType, forKey: .authType)
             try container.encodeIfPresent(self.certificateArn, forKey: .certificateArn)
             try container.encodeIfPresent(self.idleTimeoutSeconds, forKey: .idleTimeoutSeconds)
+            try container.encodeIfPresent(self.maxRequestDurationSeconds, forKey: .maxRequestDurationSeconds)
             request.encodePath(self.serviceIdentifier, key: "serviceIdentifier")
         }
 
@@ -6735,6 +6762,8 @@ extension VPCLattice {
             try self.validate(self.certificateArn, name: "certificateArn", parent: name, pattern: "^(arn(:[a-z0-9]+([.-][a-z0-9]+)*){2}(:([a-z0-9]+([.-][a-z0-9]+)*)?){2}:certificate/[0-9a-z-]+)?$")
             try self.validate(self.idleTimeoutSeconds, name: "idleTimeoutSeconds", parent: name, max: 600)
             try self.validate(self.idleTimeoutSeconds, name: "idleTimeoutSeconds", parent: name, min: 60)
+            try self.validate(self.maxRequestDurationSeconds, name: "maxRequestDurationSeconds", parent: name, max: 1800)
+            try self.validate(self.maxRequestDurationSeconds, name: "maxRequestDurationSeconds", parent: name, min: 60)
             try self.validate(self.serviceIdentifier, name: "serviceIdentifier", parent: name, max: 2048)
             try self.validate(self.serviceIdentifier, name: "serviceIdentifier", parent: name, min: 17)
             try self.validate(self.serviceIdentifier, name: "serviceIdentifier", parent: name, pattern: "^((svc-[0-9a-z]{17})|(arn:[a-z0-9\\-]+:vpc-lattice:[a-zA-Z0-9\\-]+:\\d{12}:service/svc-[0-9a-z]{17}))$")
@@ -6744,6 +6773,7 @@ extension VPCLattice {
             case authType = "authType"
             case certificateArn = "certificateArn"
             case idleTimeoutSeconds = "idleTimeoutSeconds"
+            case maxRequestDurationSeconds = "maxRequestDurationSeconds"
         }
     }
 
@@ -6760,17 +6790,20 @@ extension VPCLattice {
         public let id: String?
         /// The amount of time, in seconds, that a connection can remain idle before VPC Lattice closes it.
         public let idleTimeoutSeconds: Int?
+        /// The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.
+        public let maxRequestDurationSeconds: Int?
         /// The name of the service.
         public let name: String?
 
         @inlinable
-        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, customDomainName: String? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, name: String? = nil) {
+        public init(arn: String? = nil, authType: AuthType? = nil, certificateArn: String? = nil, customDomainName: String? = nil, id: String? = nil, idleTimeoutSeconds: Int? = nil, maxRequestDurationSeconds: Int? = nil, name: String? = nil) {
             self.arn = arn
             self.authType = authType
             self.certificateArn = certificateArn
             self.customDomainName = customDomainName
             self.id = id
             self.idleTimeoutSeconds = idleTimeoutSeconds
+            self.maxRequestDurationSeconds = maxRequestDurationSeconds
             self.name = name
         }
 
@@ -6781,6 +6814,7 @@ extension VPCLattice {
             case customDomainName = "customDomainName"
             case id = "id"
             case idleTimeoutSeconds = "idleTimeoutSeconds"
+            case maxRequestDurationSeconds = "maxRequestDurationSeconds"
             case name = "name"
         }
     }

@@ -109,7 +109,7 @@ public struct Organizations: AWSService {
 
     // MARK: API Calls
 
-    /// Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide.
+    /// Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. Some invitation handshakes require a one-time passcode to join an organization. For these invitations, the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE, and we send a one-time passcode to the primary email address of the invited account. To accept the invitation, specify the passcode in the OneTimePasscode parameter. A passcode is valid for 15 minutes. To get a new passcode, call ResendOneTimePasscode. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide.
     @Sendable
     @inlinable
     public func acceptHandshake(_ input: AcceptHandshakeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptHandshakeResponse {
@@ -122,23 +122,26 @@ public struct Organizations: AWSService {
             logger: logger
         )
     }
-    /// Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide.
+    /// Accepts a handshake by sending an ACCEPTED response to the sender. You can view accepted handshakes in API responses for 30 days before they are deleted.  Only the management account can accept the following handshakes:   Enable all features final confirmation (APPROVE_ALL_FEATURES)   Billing transfer (TRANSFER_RESPONSIBILITY)   For more information, see Enabling all features and Responding to a billing transfer invitation in the Organizations User Guide.  Only a member account can accept the following handshakes:   Invitation to join (INVITE)   Approve all features request (ENABLE_ALL_FEATURES)   For more information, see Responding to invitations and Enabling all features in the Organizations User Guide. Some invitation handshakes require a one-time passcode to join an organization. For these invitations, the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE, and we send a one-time passcode to the primary email address of the invited account. To accept the invitation, specify the passcode in the OneTimePasscode parameter. A passcode is valid for 15 minutes. To get a new passcode, call ResendOneTimePasscode. When a handshake is accepted, Organizations logs membership events in CloudTrail, available only in the management account's event history. If the account was standalone and joined a new organization, an AccountJoinedOrganization event is logged with joinedMethod:INVITED and joinedTime fields. If the account departed one organization and joined another, both an AccountDepartedOrganization event with departureMethod:LEFT and departureTime and an AccountJoinedOrganization event with joinedMethod:INVITED and joinedTime are logged in their respective management accounts. When a billing transfer (TRANSFER_RESPONSIBILITY) handshake is accepted, Organizations publishes a ResponsibilityTransferAccepted service event to CloudTrail. Each affected account receives this event, including upstream participants such as distributors in a chained transfer. For an example log entry, see Example log entries: AcceptResponsibilityTransfer in the Organizations User Guide.
     ///
     /// Parameters:
     ///   - handshakeId: ID for the handshake that you want to accept. The regex pattern for  handshake ID string requires "h-"  followed by from 8 to 32 lowercase letters or digits.
+    ///   - oneTimePasscode: The one-time passcode that we sent to the primary email address of the invited account. Required only when the handshake's Resources includes a VERIFICATION_METHOD entry with the value ONE_TIME_PASSCODE. If you requested a new passcode, specify the most recent one. If you specify this parameter for a handshake that doesn't require a passcode, the operation fails with ConstraintViolationException and the reason ONE_TIME_PASSCODE_NOT_APPLICABLE.
     ///   - logger: Logger use during operation
     @inlinable
     public func acceptHandshake(
         handshakeId: String,
+        oneTimePasscode: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> AcceptHandshakeResponse {
         let input = AcceptHandshakeRequest(
-            handshakeId: handshakeId
+            handshakeId: handshakeId, 
+            oneTimePasscode: oneTimePasscode
         )
         return try await self.acceptHandshake(input, logger: logger)
     }
 
-    /// Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY    You can only call this operation from the management account or a member account that is a delegated administrator.
+    /// Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY    You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
     public func attachPolicy(_ input: AttachPolicyRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -151,7 +154,7 @@ public struct Organizations: AWSService {
             logger: logger
         )
     }
-    /// Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY    You can only call this operation from the management account or a member account that is a delegated administrator.
+    /// Attaches a policy to a root, an organizational unit (OU), or an individual account. How the policy affects accounts depends on the type of policy. Refer to the Organizations User Guide for information about each policy type:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY    You can only call this operation from the management account or a member account that is a delegated administrator.
     ///
     /// Parameters:
     ///   - policyId: ID for the policy that you want to attach to the target. You can get the ID for the policy by calling the ListPolicies operation. The regex pattern for a policy ID string requires "p-" followed  by from 8 to 128 lowercase or uppercase letters, digits, or the underscore character (_).
@@ -394,7 +397,7 @@ public struct Organizations: AWSService {
     ///   - description: An optional description to assign to the policy.
     ///   - name: The friendly name to assign to the policy. The regex pattern  that is used to validate this parameter is a string of any of the characters in the ASCII  character range.
     ///   - tags: A list of tags that you want to attach to the newly created policy. For each tag in the list, you must specify both a tag key and a value. You can set the value to an empty string, but you can't set it to null. For more information about tagging, see Tagging Organizations resources in the Organizations User Guide.  If any one of the tags is not valid or if you exceed the allowed number of tags for a policy, then the entire request fails and the policy is not created.
-    ///   - type: The type of policy to create. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - type: The type of policy to create. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - logger: Logger use during operation
     @inlinable
     public func createPolicy(
@@ -634,7 +637,7 @@ public struct Organizations: AWSService {
     /// Returns the contents of the effective policy for specified policy type and account. The effective policy is the aggregation of any policies of the specified type that the account inherits, plus any policy of that type that is directly attached to the account. This operation applies only to management policies. It does not apply to authorization policies: service control policies (SCPs) and resource control policies (RCPs). For more information about policy inheritance, see Understanding management policy inheritance in the Organizations User Guide. You can call this operation from any account in a organization.
     ///
     /// Parameters:
-    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - targetId: When you're signed in as the management account, specify the ID of the account that you want details about. Specifying an organization root or organizational unit (OU) as the target is not supported.
     ///   - logger: Logger use during operation
     @inlinable
@@ -869,7 +872,7 @@ public struct Organizations: AWSService {
     /// Disables an organizational policy type in a root. A policy of a certain type can be attached to entities in a root only if that type is enabled in the root. After you perform this operation, you no longer can attach policies of the specified type to that root or to any organizational unit (OU) or account in that root. You can undo this by using the EnablePolicyType operation. This is an asynchronous request that Amazon Web Services performs in the background. If you disable a policy type for a root, it still appears enabled for the organization if all features are enabled for the organization. Amazon Web Services recommends that you first use ListRoots to see the status of policy types for a specified root, and then use this operation. You can only call this operation from the management account or a member account that is a delegated administrator. To view the status of available policy types in the organization, use ListRoots.
     ///
     /// Parameters:
-    ///   - policyType: The policy type that you want to disable in this root. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The policy type that you want to disable in this root. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - rootId: ID for the root in which you want to disable a policy type. You can get the ID from the ListRoots operation. The regex pattern for a root ID string requires "r-" followed by  from 4 to 32 lowercase letters or digits.
     ///   - logger: Logger use during operation
     @inlinable
@@ -956,7 +959,7 @@ public struct Organizations: AWSService {
     /// Enables a policy type in a root. After you enable a policy type in a root, you can attach policies of that type to the root, any organizational unit (OU), or account in that root. You can undo this by using the DisablePolicyType operation. This is an asynchronous request that Amazon Web Services performs in the background. Amazon Web Services recommends that you first use ListRoots to see the status of policy types for a specified root, and then use this operation. You can only call this operation from the management account or a member account that is a delegated administrator. You can enable a policy type in a root only if that policy type is available in the organization. To view the status of available policy types in the organization, use ListRoots.
     ///
     /// Parameters:
-    ///   - policyType: The policy type that you want to enable. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The policy type that you want to enable. You can specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - rootId: ID for the root in which you want to enable a policy type. You can get the ID from the ListRoots operation. The regex pattern for a root ID string requires "r-" followed by  from 4 to 32 lowercase letters or digits.
     ///   - logger: Logger use during operation
     @inlinable
@@ -1189,7 +1192,7 @@ public struct Organizations: AWSService {
     /// Parameters:
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - nextToken: The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
-    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - logger: Logger use during operation
     @inlinable
     public func listAccountsWithInvalidEffectivePolicy(
@@ -1376,7 +1379,7 @@ public struct Organizations: AWSService {
     ///   - accountId: The ID of the account that you want details about. Specifying an organization root or organizational unit (OU) as the target is not supported.
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - nextToken: The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
-    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - logger: Logger use during operation
     @inlinable
     public func listEffectivePolicyValidationErrors(
@@ -1652,7 +1655,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     ///
     /// Parameters:
-    ///   - filter: Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - filter: Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - nextToken: The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
     ///   - logger: Logger use during operation
@@ -1691,7 +1694,7 @@ public struct Organizations: AWSService {
     /// Continue making requests until NextToken returns null. A null NextToken value indicates that you have retrieved all available results.  You can only call this operation from the management account or a member account that is a delegated administrator.
     ///
     /// Parameters:
-    ///   - filter: The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - filter: The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - nextToken: The parameter for receiving additional results if you receive a  NextToken response in a previous request. A NextToken response  indicates that more output is available. Set this parameter to the value of the previous  call's NextToken response to indicate where the output should continue  from.
     ///   - targetId: ID for the root, organizational unit, or account whose policies you want to list. The regex pattern for a target ID string requires one of the  following:    Root - A string that begins with "r-" followed by from 4 to 32 lowercase letters or  digits.    Account - A string that consists of exactly 12 digits.    Organizational unit (OU) - A string that begins with "ou-" followed by from 4 to 32  lowercase letters or digits (the ID of the root that the OU is in). This string is followed by a second  "-" dash and from 8 to 32 additional lowercase letters or digits.
@@ -1948,6 +1951,35 @@ public struct Organizations: AWSService {
         return try await self.removeAccountFromOrganization(input, logger: logger)
     }
 
+    /// Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes. You can request up to three new passcodes for each resource. If you request one too soon after the previous one was sent, the operation fails with OneTimePasscodeResendCooldownException, which tells you when you can request the next passcode. Only the account that receives the one-time passcode can call this operation.
+    @Sendable
+    @inlinable
+    public func resendOneTimePasscode(_ input: ResendOneTimePasscodeRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ResendOneTimePasscodeResponse {
+        try await self.client.execute(
+            operation: "ResendOneTimePasscode", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Sends a new one-time passcode for a resource that requires one. We send the passcode to the primary email address of the account. The new passcode replaces the previous one, which no longer works. The new passcode is valid for 15 minutes. You can request up to three new passcodes for each resource. If you request one too soon after the previous one was sent, the operation fails with OneTimePasscodeResendCooldownException, which tells you when you can request the next passcode. Only the account that receives the one-time passcode can call this operation.
+    ///
+    /// Parameters:
+    ///   - resourceId: The ID of the resource that you want a new one-time passcode for, such as a handshake that requires one. The regex pattern for  handshake ID string requires "h-"  followed by from 8 to 32 lowercase letters or digits.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func resendOneTimePasscode(
+        resourceId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ResendOneTimePasscodeResponse {
+        let input = ResendOneTimePasscodeRequest(
+            resourceId: resourceId
+        )
+        return try await self.resendOneTimePasscode(input, logger: logger)
+    }
+
     /// Adds one or more tags to the specified resource. Currently, you can attach tags to the following resources in Organizations.   Amazon Web Services account   Organization root   Organizational unit (OU)   Policy (any type)   You can only call this operation from the management account or a member account that is a delegated administrator.
     @Sendable
     @inlinable
@@ -2150,7 +2182,7 @@ public struct Organizations: AWSService {
 extension Organizations {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Organizations, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2287,7 +2319,7 @@ extension Organizations {
     ///
     /// - Parameters:
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
-    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - logger: Logger used for logging
     @inlinable
     public func listAccountsWithInvalidEffectivePolicyPaginator(
@@ -2476,7 +2508,7 @@ extension Organizations {
     /// - Parameters:
     ///   - accountId: The ID of the account that you want details about. Specifying an organization root or organizational unit (OU) as the target is not supported.
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
-    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - policyType: The type of policy that you want information about. You can specify one of the following values:    DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - logger: Logger used for logging
     @inlinable
     public func listEffectivePolicyValidationErrorsPaginator(
@@ -2662,7 +2694,7 @@ extension Organizations {
     /// Return PaginatorSequence for operation ``listPolicies(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - filter: Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - filter: Specifies the type of policy that you want to include in the response. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - logger: Logger used for logging
     @inlinable
@@ -2699,7 +2731,7 @@ extension Organizations {
     /// Return PaginatorSequence for operation ``listPoliciesForTarget(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - filter: The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY
+    ///   - filter: The type of policy that you want to include in the returned list. You must specify one of the following values:    SERVICE_CONTROL_POLICY     RESOURCE_CONTROL_POLICY     DECLARATIVE_POLICY_EC2     BACKUP_POLICY     TAG_POLICY     CHATBOT_POLICY     AISERVICES_OPT_OUT_POLICY     SECURITYHUB_POLICY     UPGRADE_ROLLOUT_POLICY     INSPECTOR_POLICY     BEDROCK_POLICY     S3_POLICY     NETWORK_SECURITY_DIRECTOR_POLICY     GUARDDUTY_POLICY     SECURITYHUB_CSPM_POLICY
     ///   - maxResults: The maximum number of items to return in the response. If more results exist than the specified MaxResults value, a token is included in the response so that you can retrieve the remaining results.
     ///   - targetId: ID for the root, organizational unit, or account whose policies you want to list. The regex pattern for a target ID string requires one of the  following:    Root - A string that begins with "r-" followed by from 4 to 32 lowercase letters or  digits.    Account - A string that consists of exactly 12 digits.    Organizational unit (OU) - A string that begins with "ou-" followed by from 4 to 32  lowercase letters or digits (the ID of the root that the OU is in). This string is followed by a second  "-" dash and from 8 to 32 additional lowercase letters or digits.
     ///   - logger: Logger used for logging

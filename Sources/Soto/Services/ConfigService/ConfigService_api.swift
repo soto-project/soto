@@ -1427,18 +1427,21 @@ public struct ConfigService: AWSService {
     ///
     /// Parameters:
     ///   - conformancePackNames: Comma-separated list of conformance pack names.
+    ///   - filters: Returns a filtered list of custom or managed conformance pack statuses. By default, if the filter is not defined, Config returns details for all your conformance packs.
     ///   - limit: The maximum number of conformance packs status returned on each page.
     ///   - nextToken: The nextToken string returned in a previous request that you use to request the next page of results in a paginated response.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeConformancePackStatus(
         conformancePackNames: [String]? = nil,
+        filters: DescribeConformancePacksFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeConformancePackStatusResponse {
         let input = DescribeConformancePackStatusRequest(
             conformancePackNames: conformancePackNames, 
+            filters: filters, 
             limit: limit, 
             nextToken: nextToken
         )
@@ -1462,18 +1465,21 @@ public struct ConfigService: AWSService {
     ///
     /// Parameters:
     ///   - conformancePackNames: Comma-separated list of conformance pack names for which you want details. If you do not specify any names, Config returns details for all your conformance packs.
+    ///   - filters: Returns a filtered list of custom or managed conformance packs. By default, if the filter is not defined, Config returns details for all your conformance packs.
     ///   - limit: The maximum number of conformance packs returned on each page.
     ///   - nextToken: The nextToken string returned in a previous request that you use to request the next page of results in a paginated response.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeConformancePacks(
         conformancePackNames: [String]? = nil,
+        filters: DescribeConformancePacksFilters? = nil,
         limit: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeConformancePacksResponse {
         let input = DescribeConformancePacksRequest(
             conformancePackNames: conformancePackNames, 
+            filters: filters, 
             limit: limit, 
             nextToken: nextToken
         )
@@ -3329,7 +3335,7 @@ public struct ConfigService: AWSService {
     /// 				account to create conformance pack resources. This service-linked role includes the
     /// 				permissions to create Config rules and remediation configurations, even
     /// 				if your account IAM policies explicitly deny these actions.  This API creates a service-linked role AWSServiceRoleForConfigConforms in your account.
-    /// 		The service-linked role is created only when the role does not exist in your account.   You must specify only one of the follow parameters: TemplateS3Uri, TemplateBody or TemplateSSMDocumentDetails.    Tags are added at creation and cannot be updated with this operation   PutConformancePack is an idempotent API. Subsequent requests won't create a duplicate resource if one was already created. If a following request has different tags values,
+    /// 		The service-linked role is created only when the role does not exist in your account.   For custom conformance packs, you must specify only one of TemplateS3Uri, TemplateBody, TemplateSSMDocumentDetails. For managed conformance packs, you must specify Source. Do not specify TemplateS3Uri, TemplateBody, TemplateSSMDocumentDetails, DeliveryS3Bucket, or DeliveryS3KeyPrefix.    Tags are added at creation and cannot be updated with this operation   PutConformancePack is an idempotent API. Subsequent requests won't create a duplicate resource if one was already created. If a following request has different tags values,
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     @Sendable
     @inlinable
@@ -3353,14 +3359,16 @@ public struct ConfigService: AWSService {
     /// 				account to create conformance pack resources. This service-linked role includes the
     /// 				permissions to create Config rules and remediation configurations, even
     /// 				if your account IAM policies explicitly deny these actions.  This API creates a service-linked role AWSServiceRoleForConfigConforms in your account.
-    /// 		The service-linked role is created only when the role does not exist in your account.   You must specify only one of the follow parameters: TemplateS3Uri, TemplateBody or TemplateSSMDocumentDetails.    Tags are added at creation and cannot be updated with this operation   PutConformancePack is an idempotent API. Subsequent requests won't create a duplicate resource if one was already created. If a following request has different tags values,
+    /// 		The service-linked role is created only when the role does not exist in your account.   For custom conformance packs, you must specify only one of TemplateS3Uri, TemplateBody, TemplateSSMDocumentDetails. For managed conformance packs, you must specify Source. Do not specify TemplateS3Uri, TemplateBody, TemplateSSMDocumentDetails, DeliveryS3Bucket, or DeliveryS3KeyPrefix.    Tags are added at creation and cannot be updated with this operation   PutConformancePack is an idempotent API. Subsequent requests won't create a duplicate resource if one was already created. If a following request has different tags values,
     /// 			Config will ignore these differences and treat it as an idempotent request of the previous. In this case, tags will not be updated, even if they are different. Use TagResource and UntagResource to update tags after creation.
     ///
     /// Parameters:
-    ///   - conformancePackInputParameters: A list of ConformancePackInputParameter objects.
+    ///   - conformancePackInputParameters: A list of ConformancePackInputParameter objects. Custom conformance packs can have at most 60 input parameters.  Managed conformance packs can have at most 330 input parameters.
     ///   - conformancePackName: The unique name of the conformance pack you want to deploy.
     ///   - deliveryS3Bucket: The name of the Amazon S3 bucket where Config stores conformance pack templates.  This field is optional.
     ///   - deliveryS3KeyPrefix: The prefix for the Amazon S3 bucket.   This field is optional.
+    ///   - scope: An object of type ConformancePackScope that defines which resources can trigger an evaluation for Config rules in the conformance pack. The scope can include a tag key and optional tag value.  Specify a scope to constrain the resources that can trigger an evaluation for rules in the conformance pack. If you do not specify a scope, all rules in the conformance pack are unscoped.  This field is optional and is supported only for managed conformance packs. If you specify a scope, you must also specify Source.
+    ///   - source: An object of type ConformancePackSource, which contains the identifier of the managed conformance pack that you want to deploy. If you specify a source, Config creates a managed conformance pack.
     ///   - tags: The tags for the conformance pack. Each tag consists of a key and an optional value, both of which you define.
     ///   - templateBody: A string that contains the full conformance pack template body. The structure containing the template body has a minimum length of 1 byte and a maximum length of 51,200 bytes.  You can use a YAML template with two resource types: Config rule (AWS::Config::ConfigRule) and remediation action (AWS::Config::RemediationConfiguration).
     ///   - templateS3Uri: The location of the file containing the template body (s3://bucketname/prefix). The uri must point to a conformance pack template (max size: 300 KB) that is located in an Amazon S3 bucket in the same Region as the conformance pack.   You must have access to read Amazon S3 bucket.
@@ -3372,6 +3380,8 @@ public struct ConfigService: AWSService {
         conformancePackName: String,
         deliveryS3Bucket: String? = nil,
         deliveryS3KeyPrefix: String? = nil,
+        scope: ConformancePackScope? = nil,
+        source: ConformancePackSource? = nil,
         tags: [Tag]? = nil,
         templateBody: String? = nil,
         templateS3Uri: String? = nil,
@@ -3383,6 +3393,8 @@ public struct ConfigService: AWSService {
             conformancePackName: conformancePackName, 
             deliveryS3Bucket: deliveryS3Bucket, 
             deliveryS3KeyPrefix: deliveryS3KeyPrefix, 
+            scope: scope, 
+            source: source, 
             tags: tags, 
             templateBody: templateBody, 
             templateS3Uri: templateS3Uri, 
@@ -4381,7 +4393,7 @@ public struct ConfigService: AWSService {
 extension ConfigService {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: ConfigService, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -4798,16 +4810,19 @@ extension ConfigService {
     ///
     /// - Parameters:
     ///   - conformancePackNames: Comma-separated list of conformance pack names.
+    ///   - filters: Returns a filtered list of custom or managed conformance pack statuses. By default, if the filter is not defined, Config returns details for all your conformance packs.
     ///   - limit: The maximum number of conformance packs status returned on each page.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeConformancePackStatusPaginator(
         conformancePackNames: [String]? = nil,
+        filters: DescribeConformancePacksFilters? = nil,
         limit: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<DescribeConformancePackStatusRequest, DescribeConformancePackStatusResponse> {
         let input = DescribeConformancePackStatusRequest(
             conformancePackNames: conformancePackNames, 
+            filters: filters, 
             limit: limit
         )
         return self.describeConformancePackStatusPaginator(input, logger: logger)
@@ -4835,16 +4850,19 @@ extension ConfigService {
     ///
     /// - Parameters:
     ///   - conformancePackNames: Comma-separated list of conformance pack names for which you want details. If you do not specify any names, Config returns details for all your conformance packs.
+    ///   - filters: Returns a filtered list of custom or managed conformance packs. By default, if the filter is not defined, Config returns details for all your conformance packs.
     ///   - limit: The maximum number of conformance packs returned on each page.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeConformancePacksPaginator(
         conformancePackNames: [String]? = nil,
+        filters: DescribeConformancePacksFilters? = nil,
         limit: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<DescribeConformancePacksRequest, DescribeConformancePacksResponse> {
         let input = DescribeConformancePacksRequest(
             conformancePackNames: conformancePackNames, 
+            filters: filters, 
             limit: limit
         )
         return self.describeConformancePacksPaginator(input, logger: logger)
@@ -6165,6 +6183,7 @@ extension ConfigService.DescribeConformancePackStatusRequest: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConformancePackStatusRequest {
         return .init(
             conformancePackNames: self.conformancePackNames,
+            filters: self.filters,
             limit: self.limit,
             nextToken: token
         )
@@ -6176,6 +6195,7 @@ extension ConfigService.DescribeConformancePacksRequest: AWSPaginateToken {
     public func usingPaginationToken(_ token: String) -> ConfigService.DescribeConformancePacksRequest {
         return .init(
             conformancePackNames: self.conformancePackNames,
+            filters: self.filters,
             limit: self.limit,
             nextToken: token
         )

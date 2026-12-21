@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS Health service.
 ///
-/// Health The Health API provides access to the Health information that appears in the Health Dashboard. You can use the API operations to get information about events that might affect your Amazon Web Services services and resources. You must have a Business, Enterprise On-Ramp, or Enterprise Support plan from Amazon Web Services Support to use the Health API. If you call the Health API from an Amazon Web Services account that doesn't have a Business, Enterprise On-Ramp, or Enterprise Support plan, you receive a SubscriptionRequiredException error. For API access, you need an access key ID and a secret access key. Use temporary credentials instead of long-term access keys when possible. Temporary credentials include an access key ID, a secret access key, and a security token that indicates when the credentials expire. For more information, see Best practices for managing Amazon Web Services access keys in the Amazon Web Services General Reference. You can use the Health endpoint health.us-east-1.amazonaws.com (HTTPS) to call the Health API operations. Health supports a multi-Region application architecture and has two regional endpoints in an active-passive configuration. You can use the high availability endpoint example to determine which Amazon Web Services Region is active, so that you can get the latest information from the API. For more information, see Accessing the Health API in the Health User Guide. For authentication of requests, Health uses the Signature Version 4 Signing Process. If your Amazon Web Services account is part of Organizations, you can use the Health organizational view feature. This feature provides a centralized view of Health events across all accounts in your organization. You can aggregate Health events in real time to identify accounts in your organization that are affected by an operational event or get notified of security vulnerabilities. Use the organizational view API operations to enable this feature and return event information. For more information, see Aggregating Health events in the Health User Guide.  When you use the Health API operations to return Health events, see the following recommendations:   Use the eventScopeCode parameter to specify whether to return Health events that are public or account-specific.   Use pagination to view all events from the response. For example, if you call the DescribeEventsForOrganization operation to get all events in your organization, you might receive several page results. Specify the nextToken in the next request to return more results.
+/// Health The Health API provides access to the Health information that appears in the Health Dashboard. You can use the API operations to get information about events that might affect your Amazon Web Services services and resources. You must have an Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan from Amazon Web Services Support to use the Health API. If you're in an Amazon Web Services Region that doesn't offer one of these Amazon Web Services Support plans, or if you haven't transitioned to one of these plans, you can use the Health API with a Business, Enterprise On-Ramp, or Enterprise Support plan. If you call the Health API from an Amazon Web Services account that isn't enrolled in one of these plans, then you receive a SubscriptionRequiredException error. For API access, you need an access key ID and a secret access key. Use temporary credentials instead of long-term access keys when possible. Temporary credentials include an access key ID, a secret access key, and a security token that indicates when the credentials expire. For more information, see Best practices for managing Amazon Web Services access keys in the Amazon Web Services General Reference. You can use the Health endpoint health.us-east-1.amazonaws.com (HTTPS) to call the Health API operations. Health supports a multi-Region application architecture and has two regional endpoints in an active-passive configuration. You can use the high availability endpoint example to determine which Amazon Web Services Region is active, so that you can get the latest information from the API. For more information, see Accessing the Health API in the Health User Guide. For authentication of requests, Health uses the Signature Version 4 Signing Process. If your Amazon Web Services account is part of Organizations, you can use the Health organizational view feature. This feature provides a centralized view of Health events across all accounts in your organization. You can aggregate Health events in real time to identify accounts in your organization that are affected by an operational event or get notified of security vulnerabilities. Use the organizational view API operations to enable this feature and return event information. For more information, see Aggregating Health events in the Health User Guide.  When you use the Health API operations to return Health events, see the following recommendations:   Use the eventScopeCode parameter to specify whether to return Health events that are public or account-specific.   Use pagination to view all events from the response. For example, if you call the DescribeEventsForOrganization operation to get all events in your organization, you might receive several page results. Specify the nextToken in the next request to return more results.
 public struct Health: AWSService {
     // MARK: Member variables
 
@@ -91,6 +91,64 @@ public struct Health: AWSService {
 
     // MARK: API Calls
 
+    /// Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data.
+    @Sendable
+    @inlinable
+    public func configureTags(_ input: ConfigureTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureTagsResponse {
+        try await self.client.execute(
+            operation: "ConfigureTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Configures which resource tag keys are tracked by Health for your account. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data.
+    ///
+    /// Parameters:
+    ///   - tagKeys: The list of resource tag keys to configure for Health event tracking.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func configureTags(
+        tagKeys: [ConfigureTagsTagKey],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ConfigureTagsResponse {
+        let input = ConfigureTagsRequest(
+            tagKeys: tagKeys
+        )
+        return try await self.configureTags(input, logger: logger)
+    }
+
+    /// Configures which tag keys are tracked by Health for all accounts in your organization. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data across the organization.
+    @Sendable
+    @inlinable
+    public func configureTagsForOrganization(_ input: ConfigureTagsForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ConfigureTagsForOrganizationResponse {
+        try await self.client.execute(
+            operation: "ConfigureTagsForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Configures which tag keys are tracked by Health for all accounts in your organization. This operation replaces the existing configuration with the specified tag keys. Only configured tag keys will appear in Health event data across the organization.
+    ///
+    /// Parameters:
+    ///   - tagKeys: The list of tag keys to configure for Health event tracking across the organization.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func configureTagsForOrganization(
+        tagKeys: [TagKeyForOrganization],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ConfigureTagsForOrganizationResponse {
+        let input = ConfigureTagsForOrganizationRequest(
+            tagKeys: tagKeys
+        )
+        return try await self.configureTagsForOrganization(input, logger: logger)
+    }
+
     /// Returns a list of accounts in the organization from Organizations that are affected by the provided event. For more information about the different types of Health events, see Event.  Before you can call this operation, you must first enable Health to work with Organizations. To do this, call the EnableHealthServiceAccessForOrganization operation from your organization's management account.  This API operation uses pagination. Specify the nextToken parameter in the next request to return more results.
     @Sendable
     @inlinable
@@ -108,18 +166,21 @@ public struct Health: AWSService {
     ///
     /// Parameters:
     ///   - eventArn: The unique identifier for the event. The event ARN has the
+    ///   - filter: Values to narrow the results returned.
     ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
     ///   - nextToken: If the results of a search are large, only a portion of the
     ///   - logger: Logger use during operation
     @inlinable
     public func describeAffectedAccountsForOrganization(
         eventArn: String,
+        filter: AffectedAccountFilter? = nil,
         maxResults: Int? = nil,
         nextToken: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeAffectedAccountsForOrganizationResponse {
         let input = DescribeAffectedAccountsForOrganizationRequest(
             eventArn: eventArn, 
+            filter: filter, 
             maxResults: maxResults, 
             nextToken: nextToken
         )
@@ -219,14 +280,17 @@ public struct Health: AWSService {
     ///
     /// Parameters:
     ///   - eventArns: A list of event ARNs (unique identifiers). For example: "arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"
+    ///   - filter: Values to narrow the results returned.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeEntityAggregates(
         eventArns: [String]? = nil,
+        filter: EntityAggregateFilter? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeEntityAggregatesResponse {
         let input = DescribeEntityAggregatesRequest(
-            eventArns: eventArns
+            eventArns: eventArns, 
+            filter: filter
         )
         return try await self.describeEntityAggregates(input, logger: logger)
     }
@@ -249,16 +313,19 @@ public struct Health: AWSService {
     /// Parameters:
     ///   - awsAccountIds: A list of 12-digit Amazon Web Services account numbers that contains the affected entities.
     ///   - eventArns: A list of event ARNs (unique identifiers). For example: "arn:aws:health:us-east-1::event/EC2/EC2_INSTANCE_RETIREMENT_SCHEDULED/EC2_INSTANCE_RETIREMENT_SCHEDULED_ABC123-CDE456", "arn:aws:health:us-west-1::event/EBS/AWS_EBS_LOST_VOLUME/AWS_EBS_LOST_VOLUME_CHI789_JKL101"
+    ///   - filter: Values to narrow the results returned.
     ///   - logger: Logger use during operation
     @inlinable
     public func describeEntityAggregatesForOrganization(
         awsAccountIds: [String]? = nil,
         eventArns: [String],
+        filter: OrganizationEntityAggregateFilter? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> DescribeEntityAggregatesForOrganizationResponse {
         let input = DescribeEntityAggregatesForOrganizationRequest(
             awsAccountIds: awsAccountIds, 
-            eventArns: eventArns
+            eventArns: eventArns, 
+            filter: filter
         )
         return try await self.describeEntityAggregatesForOrganization(input, logger: logger)
     }
@@ -492,6 +559,160 @@ public struct Health: AWSService {
         )
     }
 
+    /// Returns lifecycle information for Amazon Web Services services, including end-of-life dates, version recommendations, and lifecycle events.
+    @Sendable
+    @inlinable
+    public func describeServiceLifecycle(_ input: DescribeServiceLifecycleRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeServiceLifecycleResponse {
+        try await self.client.execute(
+            operation: "DescribeServiceLifecycle", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns lifecycle information for Amazon Web Services services, including end-of-life dates, version recommendations, and lifecycle events.
+    ///
+    /// Parameters:
+    ///   - filter: Values to narrow the results returned.
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - nextToken: If the results of a search are large, only a portion of the
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeServiceLifecycle(
+        filter: ServiceLifecycleFilter? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeServiceLifecycleResponse {
+        let input = DescribeServiceLifecycleRequest(
+            filter: filter, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeServiceLifecycle(input, logger: logger)
+    }
+
+    /// Returns the list of resource tag keys configured for Health event tracking in your account.
+    @Sendable
+    @inlinable
+    public func describeTagKeys(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagKeysResponse {
+        try await self.client.execute(
+            operation: "DescribeTagKeys", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Returns the list of tag keys configured for Health event tracking across your organization.
+    @Sendable
+    @inlinable
+    public func describeTagKeysForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagKeysForOrganizationResponse {
+        try await self.client.execute(
+            operation: "DescribeTagKeysForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Returns the resource tags associated with Health events for your account. Use this operation to retrieve the actual tag key-value pairs attached to affected entities.
+    @Sendable
+    @inlinable
+    public func describeTags(_ input: DescribeTagsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsResponse {
+        try await self.client.execute(
+            operation: "DescribeTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the resource tags associated with Health events for your account. Use this operation to retrieve the actual tag key-value pairs attached to affected entities.
+    ///
+    /// Parameters:
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - nextToken: If the results of a search are large, only a portion of the
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeTags(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeTagsResponse {
+        let input = DescribeTagsRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeTags(input, logger: logger)
+    }
+
+    /// Returns the tags associated with Health events across all accounts in your organization.
+    @Sendable
+    @inlinable
+    public func describeTagsForOrganization(_ input: DescribeTagsForOrganizationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsForOrganizationResponse {
+        try await self.client.execute(
+            operation: "DescribeTagsForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the tags associated with Health events across all accounts in your organization.
+    ///
+    /// Parameters:
+    ///   - filter: Values to narrow the results returned.
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - nextToken: If the results of a search are large, only a portion of the
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeTagsForOrganization(
+        filter: DescribeTagsForOrganizationFilter? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeTagsForOrganizationResponse {
+        let input = DescribeTagsForOrganizationRequest(
+            filter: filter, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.describeTagsForOrganization(input, logger: logger)
+    }
+
+    /// Returns the current onboarding status of the Health tags feature for your account.
+    @Sendable
+    @inlinable
+    public func describeTagsOnboardingStatus(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsOnboardingStatusResponse {
+        try await self.client.execute(
+            operation: "DescribeTagsOnboardingStatus", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Returns the current onboarding status of the Health tags feature for your organization.
+    @Sendable
+    @inlinable
+    public func describeTagsOnboardingStatusForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTagsOnboardingStatusForOrganizationResponse {
+        try await self.client.execute(
+            operation: "DescribeTagsOnboardingStatusForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
     /// Disables Health from working with Organizations. To call this operation, you must sign in to the organization's management account. For more information, see Aggregating Health events in the Health User Guide. This operation doesn't remove the service-linked role from the management account in your organization. You must use the IAM console, API, or Command Line Interface (CLI) to remove the service-linked role. For more information, see Deleting a Service-Linked Role in the IAM User Guide.  You can also disable the organizational feature by using the Organizations DisableAWSServiceAccess API operation. After you call this operation, Health stops aggregating events for all other Amazon Web Services accounts in your organization. If you call the Health API operations for organizational view, Health returns an error. Health continues to aggregate health events for your Amazon Web Services account.
     @Sendable
     @inlinable
@@ -505,7 +726,33 @@ public struct Health: AWSService {
         )
     }
 
-    /// Enables Health to work with Organizations. You can use the organizational view feature to aggregate events from all Amazon Web Services accounts in your organization in a centralized location.  This operation also creates a service-linked role for the management account in the organization.   To call this operation, you must meet the following requirements:   You must have a Business, Enterprise On-Ramp, or Enterprise Support plan from Amazon Web Services Support to use the Health API. If you call the Health API from an Amazon Web Services account that doesn't have a Business, Enterprise On-Ramp, or Enterprise Support plan, you receive a SubscriptionRequiredException error.   You must have permission to call this operation from the organization's management account. For example IAM policies, see Health identity-based policy examples.    If you don't have the required support plan, you can instead use the Health console to enable the organizational view feature. For more information, see Aggregating Health events in the Health User Guide.
+    /// Disables the Health tags feature for your account. After disabling, Health events will no longer include resource tag information. Previously configured tag keys are discarded.
+    @Sendable
+    @inlinable
+    public func disableTags(logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DisableTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Disables the Health tags feature for all accounts in your organization.
+    @Sendable
+    @inlinable
+    public func disableTagsForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "DisableTagsForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Enables Health to work with Organizations. You can use the organizational view feature to aggregate events from all Amazon Web Services accounts in your organization in a centralized location.  This operation also creates a service-linked role for the management account in the organization.   To call this operation, you must meet the following requirements:   You must have a Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan from Amazon Web Services Support to use the Health API. If you call the Health API from an Amazon Web Services account that doesn't have a Amazon Web Services Business Support+, Amazon Web Services Enterprise Support, or Amazon Web Services Unified Operations plan, you receive a SubscriptionRequiredException error.   You must have permission to call this operation from the organization's management account. For example IAM policies, see Health identity-based policy examples.    If you don't have the required support plan, you can instead use the Health console to enable the organizational view feature. For more information, see Aggregating Health events in the Health User Guide.
     @Sendable
     @inlinable
     public func enableHealthServiceAccessForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
@@ -517,12 +764,38 @@ public struct Health: AWSService {
             logger: logger
         )
     }
+
+    /// Enables the Health tags feature for your account. Once enabled, Health events will include resource tag information for affected entities. If the feature is already enabled, this operation has no effect.
+    @Sendable
+    @inlinable
+    public func enableTags(logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "EnableTags", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
+
+    /// Enables the Health tags feature for all accounts in your organization. Once enabled, Health events will include resource tag information for affected entities across your organization.
+    @Sendable
+    @inlinable
+    public func enableTagsForOrganization(logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "EnableTagsForOrganization", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            logger: logger
+        )
+    }
 }
 
 extension Health {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Health, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -554,16 +827,19 @@ extension Health {
     ///
     /// - Parameters:
     ///   - eventArn: The unique identifier for the event. The event ARN has the
+    ///   - filter: Values to narrow the results returned.
     ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
     ///   - logger: Logger used for logging
     @inlinable
     public func describeAffectedAccountsForOrganizationPaginator(
         eventArn: String,
+        filter: AffectedAccountFilter? = nil,
         maxResults: Int? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) -> AWSClient.PaginatorSequence<DescribeAffectedAccountsForOrganizationRequest, DescribeAffectedAccountsForOrganizationResponse> {
         let input = DescribeAffectedAccountsForOrganizationRequest(
             eventArn: eventArn, 
+            filter: filter, 
             maxResults: maxResults
         )
         return self.describeAffectedAccountsForOrganizationPaginator(input, logger: logger)
@@ -808,6 +1084,114 @@ extension Health {
         )
         return self.describeEventsForOrganizationPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``describeServiceLifecycle(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeServiceLifecyclePaginator(
+        _ input: DescribeServiceLifecycleRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeServiceLifecycleRequest, DescribeServiceLifecycleResponse> {
+        return .init(
+            input: input,
+            command: self.describeServiceLifecycle,
+            inputKey: \DescribeServiceLifecycleRequest.nextToken,
+            outputKey: \DescribeServiceLifecycleResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeServiceLifecycle(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filter: Values to narrow the results returned.
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeServiceLifecyclePaginator(
+        filter: ServiceLifecycleFilter? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeServiceLifecycleRequest, DescribeServiceLifecycleResponse> {
+        let input = DescribeServiceLifecycleRequest(
+            filter: filter, 
+            maxResults: maxResults
+        )
+        return self.describeServiceLifecyclePaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeTagsPaginator(
+        _ input: DescribeTagsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeTagsRequest, DescribeTagsResponse> {
+        return .init(
+            input: input,
+            command: self.describeTags,
+            inputKey: \DescribeTagsRequest.nextToken,
+            outputKey: \DescribeTagsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeTags(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeTagsPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeTagsRequest, DescribeTagsResponse> {
+        let input = DescribeTagsRequest(
+            maxResults: maxResults
+        )
+        return self.describeTagsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``describeTagsForOrganization(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeTagsForOrganizationPaginator(
+        _ input: DescribeTagsForOrganizationRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<DescribeTagsForOrganizationRequest, DescribeTagsForOrganizationResponse> {
+        return .init(
+            input: input,
+            command: self.describeTagsForOrganization,
+            inputKey: \DescribeTagsForOrganizationRequest.nextToken,
+            outputKey: \DescribeTagsForOrganizationResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``describeTagsForOrganization(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - filter: Values to narrow the results returned.
+    ///   - maxResults: The maximum number of items to return in one batch, between 10 and 100, inclusive.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func describeTagsForOrganizationPaginator(
+        filter: DescribeTagsForOrganizationFilter? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<DescribeTagsForOrganizationRequest, DescribeTagsForOrganizationResponse> {
+        let input = DescribeTagsForOrganizationRequest(
+            filter: filter, 
+            maxResults: maxResults
+        )
+        return self.describeTagsForOrganizationPaginator(input, logger: logger)
+    }
 }
 
 extension Health.DescribeAffectedAccountsForOrganizationRequest: AWSPaginateToken {
@@ -815,6 +1199,7 @@ extension Health.DescribeAffectedAccountsForOrganizationRequest: AWSPaginateToke
     public func usingPaginationToken(_ token: String) -> Health.DescribeAffectedAccountsForOrganizationRequest {
         return .init(
             eventArn: self.eventArn,
+            filter: self.filter,
             maxResults: self.maxResults,
             nextToken: token
         )
@@ -887,6 +1272,38 @@ extension Health.DescribeEventsRequest: AWSPaginateToken {
         return .init(
             filter: self.filter,
             locale: self.locale,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Health.DescribeServiceLifecycleRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Health.DescribeServiceLifecycleRequest {
+        return .init(
+            filter: self.filter,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Health.DescribeTagsForOrganizationRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Health.DescribeTagsForOrganizationRequest {
+        return .init(
+            filter: self.filter,
+            maxResults: self.maxResults,
+            nextToken: token
+        )
+    }
+}
+
+extension Health.DescribeTagsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Health.DescribeTagsRequest {
+        return .init(
             maxResults: self.maxResults,
             nextToken: token
         )

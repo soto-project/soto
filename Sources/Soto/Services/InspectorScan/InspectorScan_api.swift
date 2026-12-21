@@ -79,7 +79,7 @@ public struct InspectorScan: AWSService {
 
     // MARK: API Calls
 
-    /// Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator.   The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing.
+    ///  Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the Amazon Inspector SBOM generator.   The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor.    This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed).    For information about the operating systems this API supports, see Supported operating systems: Amazon Inspector Scans in the Amazon Inspector User Guide.
     @Sendable
     @inlinable
     public func scanSbom(_ input: ScanSbomRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ScanSbomResponse {
@@ -92,21 +92,30 @@ public struct InspectorScan: AWSService {
             logger: logger
         )
     }
-    /// Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the Amazon Inspector SBOM generator.   The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing.
+    ///  Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the Amazon Inspector SBOM generator.   The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor.    This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed).    For information about the operating systems this API supports, see Supported operating systems: Amazon Inspector Scans in the Amazon Inspector User Guide.
     ///
     /// Parameters:
     ///   - outputFormat: The output format for the vulnerability report.
-    ///   - sbom: The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 2000 components before throwing a ValidException error.
+    ///   - sbom: The JSON file for the SBOM you want to scan. The SBOM must be in CycloneDX 1.5 format. This format limits you to passing 5000 components before throwing a ValidException error.
+    ///   - scanDuplicates: Specifies whether to scan components that the SBOM identifies as duplicates. If true, the scan includes them. If false or not set, the scan skips them.
+    ///   - truncated: Specifies whether to return only the ID and affected components for each vulnerability. The default is false.
+    ///   - useVendorAdvisories: Specifies whether to return vendor advisory IDs as vulnerabilities when available. Currently supported for Amazon Linux 2023 only. The default is false.
     ///   - logger: Logger use during operation
     @inlinable
     public func scanSbom(
         outputFormat: OutputFormat? = nil,
         sbom: AWSDocument,
+        scanDuplicates: Bool? = nil,
+        truncated: Bool? = nil,
+        useVendorAdvisories: Bool? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> ScanSbomResponse {
         let input = ScanSbomRequest(
             outputFormat: outputFormat, 
-            sbom: sbom
+            sbom: sbom, 
+            scanDuplicates: scanDuplicates, 
+            truncated: truncated, 
+            useVendorAdvisories: useVendorAdvisories
         )
         return try await self.scanSbom(input, logger: logger)
     }
@@ -115,7 +124,7 @@ public struct InspectorScan: AWSService {
 extension InspectorScan {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: InspectorScan, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

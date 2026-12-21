@@ -147,6 +147,13 @@ extension WellArchitected {
         public var description: String { return self.rawValue }
     }
 
+    public enum GenerationType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case basic = "BASIC"
+        case ondemand = "ONDEMAND"
+        case scheduled = "SCHEDULED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum ImpactCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case high = "HIGH"
         case low = "LOW"
@@ -223,6 +230,24 @@ extension WellArchitected {
         public var description: String { return self.rawValue }
     }
 
+    public enum OrganizationalReportFormat: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case csv = "CSV"
+        case json = "JSON"
+        case parquet = "PARQUET"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum OrganizationalReportState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case aggregating = "AGGREGATING"
+        case completed = "COMPLETED"
+        case compressing = "COMPRESSING"
+        case deleting = "DELETING"
+        case discovering = "DISCOVERING"
+        case failed = "FAILED"
+        case snapshotting = "SNAPSHOTTING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum PermissionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case contributor = "CONTRIBUTOR"
         case readonly = "READONLY"
@@ -235,6 +260,24 @@ extension WellArchitected {
         case performance = "PERFORMANCE"
         case resilience = "RESILIENCE"
         case security = "SECURITY"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PreferenceKey: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case orgIntegration = "ORG_INTEGRATION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PreferenceState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PreferenceStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        case failed = "FAILED"
         public var description: String { return self.rawValue }
     }
 
@@ -254,6 +297,16 @@ extension WellArchitected {
     public enum ProfileOwnerType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case _self = "SELF"
         case shared = "SHARED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ProfileType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// A zero-configuration profile that generates recommendations without requiring an execution role or aggregation setup. Limited to one basic profile per Region.
+        case basic = "BASIC"
+        /// A profile that uses Amazon Web Services Organizations to define its monitoring boundary, enabling analysis across large multi-account environments without per-account role configuration.
+        case organizational = "ORGANIZATIONAL"
+        /// A standard profile that uses an execution role and aggregation configuration to analyze resources across one or more Amazon Web Services accounts.
+        case standard = "STANDARD"
         public var description: String { return self.rawValue }
     }
 
@@ -288,11 +341,16 @@ extension WellArchitected {
     }
 
     public enum RecommendationSource: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// Recommendation sourced from Amazon CloudWatch metrics analysis.
         case cloudwatch = "CLOUDWATCH"
+        /// Recommendation sourced from Amazon Web Services Cost Explorer analysis.
         case costExplorer = "COST_EXPLORER"
+        /// Recommendation sourced from customer infrastructure-as-code analysis.
         case customerIac = "CUSTOMER_IAC"
         case trustedAdvisor = "TRUSTED_ADVISOR"
+        /// Recommendation sourced from Well-Architected Agent.
         case wellArchitectedAgent = "WELL_ARCHITECTED_AGENT"
+        /// Recommendation sourced from Well-Architected Tool.
         case wellArchitectedTool = "WELL_ARCHITECTED_TOOL"
         public var description: String { return self.rawValue }
     }
@@ -510,8 +568,8 @@ extension WellArchitected {
     }
 
     public struct AgentProfileSummary: AWSDecodableShape {
-        /// The aggregation configuration that defines which Amazon Web Services accounts and Regions to analyze.
-        public let aggregationConfiguration: [AggregationConfiguration]
+        /// The aggregation configuration that defines which Amazon Web Services accounts and Regions to analyze. Not present for basic profiles.
+        public let aggregationConfiguration: [AggregationConfiguration]?
         /// The Amazon Resource Name (ARN) of the optimization profile.
         public let arn: String
         /// The business overview for this profile.
@@ -530,8 +588,8 @@ extension WellArchitected {
         public let eligibleForArchitectureGeneration: Bool?
         /// Indicates whether the profile is valid for scheduled recommendation generation.
         public let eligibleForScheduledGeneration: Bool?
-        /// The ARN of the IAM execution role used for recommendation actions.
-        public let executionRoleArn: String
+        /// The ARN of the IAM execution role used for recommendation actions. Not present for basic profiles.
+        public let executionRoleArn: String?
         /// A map of field paths to error messages for invalid or missing input fields.
         public let fieldErrors: [String: String]?
         /// The timestamp when the profile was last modified.
@@ -540,13 +598,15 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The system name of the profile.
         public let name: String
-        /// The Well-Architected Tool Framework pillars associated with this profile.
-        public let pillars: [Pillar]
-        /// The tags associated with the profile.
-        public let tags: [Tag]?
+        /// The organizational monitoring boundary. Present only for organizational profiles.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The Amazon Web Services Well-Architected Framework pillars associated with this profile. Not present for basic profiles.
+        public let pillars: [Pillar]?
+        /// The type of the profile.
+        public let profileType: ProfileType?
 
         @inlinable
-        public init(aggregationConfiguration: [AggregationConfiguration], arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, pillars: [Pillar], tags: [Tag]? = nil) {
+        public init(aggregationConfiguration: [AggregationConfiguration]? = nil, arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String? = nil, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, pillars: [Pillar]? = nil, profileType: ProfileType? = nil) {
             self.aggregationConfiguration = aggregationConfiguration
             self.arn = arn
             self.businessOverview = businessOverview
@@ -562,8 +622,9 @@ extension WellArchitected {
             self.lastModifiedAt = lastModifiedAt
             self.lastModifiedBy = lastModifiedBy
             self.name = name
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
             self.pillars = pillars
-            self.tags = tags
+            self.profileType = profileType
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -582,8 +643,9 @@ extension WellArchitected {
             case lastModifiedAt = "lastModifiedAt"
             case lastModifiedBy = "lastModifiedBy"
             case name = "name"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
             case pillars = "pillars"
-            case tags = "tags"
+            case profileType = "profileType"
         }
     }
 
@@ -592,8 +654,16 @@ extension WellArchitected {
         public let createdAt: Date
         /// The identifier of the user or system that started this generation.
         public let createdBy: String
+        /// The timestamp when the recommendation generation process completed.
+        public let endedAt: Date?
+        /// Details about the error if the generation status is ERROR.
+        public let errorDetails: ErrorDetails?
         /// The estimated time for the generation to complete.
         public let estimatedCompletionTime: Date?
+        /// The recommendation types the generation covers.
+        public let generationRecommendationTypes: [RecommendationType]?
+        /// How the generation was started.
+        public let generationType: GenerationType?
         /// The unique identifier of the recommendation generation.
         public let id: String
         /// The timestamp when the generation was last modified.
@@ -604,36 +674,50 @@ extension WellArchitected {
         public let name: String?
         /// The Amazon Resource Name (ARN) of the profile used for this generation.
         public let profileArn: String
+        /// The timestamp when the recommendation generation process started.
+        public let startedAt: Date?
         /// The current status of the recommendation generation.
         public let status: GenerationStatus
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, estimatedCompletionTime: Date? = nil, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String? = nil, profileArn: String, status: GenerationStatus) {
+        public init(createdAt: Date, createdBy: String, endedAt: Date? = nil, errorDetails: ErrorDetails? = nil, estimatedCompletionTime: Date? = nil, generationRecommendationTypes: [RecommendationType]? = nil, generationType: GenerationType? = nil, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String? = nil, profileArn: String, startedAt: Date? = nil, status: GenerationStatus) {
             self.createdAt = createdAt
             self.createdBy = createdBy
+            self.endedAt = endedAt
+            self.errorDetails = errorDetails
             self.estimatedCompletionTime = estimatedCompletionTime
+            self.generationRecommendationTypes = generationRecommendationTypes
+            self.generationType = generationType
             self.id = id
             self.lastModifiedAt = lastModifiedAt
             self.lastModifiedBy = lastModifiedBy
             self.name = name
             self.profileArn = profileArn
+            self.startedAt = startedAt
             self.status = status
         }
 
         private enum CodingKeys: String, CodingKey {
             case createdAt = "createdAt"
             case createdBy = "createdBy"
+            case endedAt = "endedAt"
+            case errorDetails = "errorDetails"
             case estimatedCompletionTime = "estimatedCompletionTime"
+            case generationRecommendationTypes = "generationRecommendationTypes"
+            case generationType = "generationType"
             case id = "id"
             case lastModifiedAt = "lastModifiedAt"
             case lastModifiedBy = "lastModifiedBy"
             case name = "name"
             case profileArn = "profileArn"
+            case startedAt = "startedAt"
             case status = "status"
         }
     }
 
     public struct AgentRecommendationItemSummary: AWSDecodableShape {
+        /// The optional per-resource auto-remediation for this affected resource, representing an SSM runbook execution. Present only when the item's check is backed by an SSM automation runbook.
+        public let autoRemediation: AutoRemediation?
         /// The timestamp when the recommendation item was created.
         public let createdAt: Date
         /// The identifier of the user or system that created this recommendation item.
@@ -652,7 +736,8 @@ extension WellArchitected {
         public let type: RecommendationItemType
 
         @inlinable
-        public init(createdAt: Date, createdBy: String, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, metadata: AWSDocument, recommendationArn: String, type: RecommendationItemType) {
+        public init(autoRemediation: AutoRemediation? = nil, createdAt: Date, createdBy: String, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, metadata: AWSDocument, recommendationArn: String, type: RecommendationItemType) {
+            self.autoRemediation = autoRemediation
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.id = id
@@ -664,6 +749,7 @@ extension WellArchitected {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case autoRemediation = "autoRemediation"
             case createdAt = "createdAt"
             case createdBy = "createdBy"
             case id = "id"
@@ -732,7 +818,7 @@ extension WellArchitected {
         public let description: String
         /// The effort required to implement the recommendation.
         public let effort: Effort
-        /// The identifier of the generation process that produced this recommendation.
+        /// The identifier of the generation that produced this recommendation.
         public let generationId: String?
         /// The severity of the recommendation's impact.
         public let impact: ImpactCategory
@@ -742,7 +828,7 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The number of Amazon Web Services resources this recommendation affects.
         public let numberOfResources: Int?
-        /// The Well-Architected Tool Framework pillar that the recommendation addresses.
+        /// The Amazon Web Services Well-Architected Framework pillar that the recommendation addresses.
         public let pillar: Pillar
         /// The priority of the recommendation.
         public let priority: Priority
@@ -1018,6 +1104,24 @@ extension WellArchitected {
 
         private enum CodingKeys: String, CodingKey {
             case profileArns = "ProfileArns"
+        }
+    }
+
+    public struct AutoRemediation: AWSDecodableShape {
+        /// The AWS CLI command that triggers the same SSM runbook execution for this resource. You can copy and run this command as-is.
+        public let cliCommand: String?
+        /// A deep link to the SSM runbook execution page in the AWS Management Console for this resource, with the execution parameters prefilled.
+        public let deepLink: String?
+
+        @inlinable
+        public init(cliCommand: String? = nil, deepLink: String? = nil) {
+            self.cliCommand = cliCommand
+            self.deepLink = deepLink
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cliCommand = "cliCommand"
+            case deepLink = "deepLink"
         }
     }
 
@@ -1361,6 +1465,8 @@ extension WellArchitected {
         public let criticality: Criticality?
         /// The industry vertical for this application.
         public let industry: String?
+        /// The AWS Organizations organizational unit (OU) IDs associated with this application context. Valid only for organizational profiles; rejected for standard profiles.
+        public let organizationalUnitIds: [String]?
         /// The Amazon Web Services Regions where this application operates.
         public let regions: [String]?
         /// Resource tags used to scope this application context.
@@ -1369,7 +1475,7 @@ extension WellArchitected {
         public let resourceTypes: [String]?
 
         @inlinable
-        public init(accountIds: [String]? = nil, additionalContext: String? = nil, applicationOverview: String? = nil, applicationType: ApplicationType? = nil, architectureOverview: String? = nil, awsServices: [String]? = nil, criticality: Criticality? = nil, industry: String? = nil, regions: [String]? = nil, resourceTags: [ContextResourceTag]? = nil, resourceTypes: [String]? = nil) {
+        public init(accountIds: [String]? = nil, additionalContext: String? = nil, applicationOverview: String? = nil, applicationType: ApplicationType? = nil, architectureOverview: String? = nil, awsServices: [String]? = nil, criticality: Criticality? = nil, industry: String? = nil, organizationalUnitIds: [String]? = nil, regions: [String]? = nil, resourceTags: [ContextResourceTag]? = nil, resourceTypes: [String]? = nil) {
             self.accountIds = accountIds
             self.additionalContext = additionalContext
             self.applicationOverview = applicationOverview
@@ -1378,6 +1484,7 @@ extension WellArchitected {
             self.awsServices = awsServices
             self.criticality = criticality
             self.industry = industry
+            self.organizationalUnitIds = organizationalUnitIds
             self.regions = regions
             self.resourceTags = resourceTags
             self.resourceTypes = resourceTypes
@@ -1392,6 +1499,7 @@ extension WellArchitected {
             case awsServices = "awsServices"
             case criticality = "criticality"
             case industry = "industry"
+            case organizationalUnitIds = "organizationalUnitIds"
             case regions = "regions"
             case resourceTags = "resourceTags"
             case resourceTypes = "resourceTypes"
@@ -1470,6 +1578,100 @@ extension WellArchitected {
         }
     }
 
+    public struct CoverageSummary: AWSDecodableShape {
+        /// Number of in-scope accounts that had no Agent Profile at the time of the snapshot.
+        public let accountsWithoutProfile: Int64
+        /// Number of in-scope accounts that had an Agent Profile and were successfully processed.
+        public let accountsWithProfile: Int64
+        /// Number of in-scope accounts that errored during processing. Equal to the length of failedAccounts.
+        public let failedAccountCount: Int64
+        /// Accounts that errored during processing and the reason they failed.
+        public let failedAccounts: [FailedAccount]?
+        /// Organizational units named in the report's filters that could not be expanded into their member accounts, along with the reason each failed. A failed OU means the report is missing whatever accounts it contained. Absent or empty when every requested OU expanded successfully.
+        public let failedOrganizationalUnits: [FailedOrganizationalUnit]?
+        /// Recommendation count grouped by Well-Architected pillar. Each entry pairs a Pillar enum value with a non-negative long. The counts sum to totalRecommendations.
+        public let recommendationCountByPillar: [PillarCount]?
+        /// Recommendation count grouped by Priority. Each entry pairs a Priority enum value with a non-negative long. The counts sum to totalRecommendations.
+        public let recommendationCountByPriority: [PriorityCount]?
+        /// Total number of accounts that were in scope for the report after applying all filters and AWS Organizations membership validation.
+        public let totalAccountsInScope: Int64
+        /// Total number of Agent Profiles contributing to the report.
+        public let totalProfiles: Int64
+        /// Total number of recommendations included in the report across all profiles and all pillars.
+        public let totalRecommendations: Int64
+
+        @inlinable
+        public init(accountsWithoutProfile: Int64, accountsWithProfile: Int64, failedAccountCount: Int64, failedAccounts: [FailedAccount]? = nil, failedOrganizationalUnits: [FailedOrganizationalUnit]? = nil, recommendationCountByPillar: [PillarCount]? = nil, recommendationCountByPriority: [PriorityCount]? = nil, totalAccountsInScope: Int64, totalProfiles: Int64, totalRecommendations: Int64) {
+            self.accountsWithoutProfile = accountsWithoutProfile
+            self.accountsWithProfile = accountsWithProfile
+            self.failedAccountCount = failedAccountCount
+            self.failedAccounts = failedAccounts
+            self.failedOrganizationalUnits = failedOrganizationalUnits
+            self.recommendationCountByPillar = recommendationCountByPillar
+            self.recommendationCountByPriority = recommendationCountByPriority
+            self.totalAccountsInScope = totalAccountsInScope
+            self.totalProfiles = totalProfiles
+            self.totalRecommendations = totalRecommendations
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountsWithoutProfile = "accountsWithoutProfile"
+            case accountsWithProfile = "accountsWithProfile"
+            case failedAccountCount = "failedAccountCount"
+            case failedAccounts = "failedAccounts"
+            case failedOrganizationalUnits = "failedOrganizationalUnits"
+            case recommendationCountByPillar = "recommendationCountByPillar"
+            case recommendationCountByPriority = "recommendationCountByPriority"
+            case totalAccountsInScope = "totalAccountsInScope"
+            case totalProfiles = "totalProfiles"
+            case totalRecommendations = "totalRecommendations"
+        }
+    }
+
+    public struct CreateAgentBasicProfileRequest: AWSEncodableShape {
+        /// Tags to apply to the Basic profile at creation time.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(tags: [Tag]? = nil) {
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateAgentBasicProfileResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the created Basic profile.
+        public let arn: String
+        /// The timestamp when the resource was created.
+        public let createdAt: Date
+        /// The identifier of the user or system that created this resource.
+        public let createdBy: String
+        /// The timestamp when the resource was last modified.
+        public let lastModifiedAt: Date?
+        /// The identifier of the user or system that last modified this resource.
+        public let lastModifiedBy: String?
+
+        @inlinable
+        public init(arn: String, createdAt: Date, createdBy: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil) {
+            self.arn = arn
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.lastModifiedAt = lastModifiedAt
+            self.lastModifiedBy = lastModifiedBy
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case lastModifiedAt = "lastModifiedAt"
+            case lastModifiedBy = "lastModifiedBy"
+        }
+    }
+
     public struct CreateAgentContextRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         public let clientToken: String?
@@ -1533,7 +1735,7 @@ extension WellArchitected {
         public let clientToken: String?
         /// A description of the goal.
         public let description: String?
-        /// The Well-Architected Tool Framework pillars to associate with this goal.
+        /// The Amazon Web Services Well-Architected Framework pillars to associate with this goal.
         public let pillars: [Pillar]
         /// The Amazon Resource Name (ARN) of the profile to associate the goal with.
         public let profileArn: String
@@ -1588,6 +1790,182 @@ extension WellArchitected {
         }
     }
 
+    public struct CreateAgentOrganizationalProfileRequest: AWSEncodableShape {
+        /// The business overview for this organizational profile.
+        public let businessOverview: String?
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// Indicates whether deletion protection is enabled for the organizational profile.
+        public let deletionProtection: Bool?
+        /// A description of the organizational profile.
+        public let description: String?
+        /// The display name of the organizational profile shown to users.
+        public let displayName: String?
+        /// The system name of the organizational profile.
+        public let name: String
+        /// The organizational monitoring boundary. Contains organizational unit or root entries and individual account entries that define the scope for the profile.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The Amazon Web Services Well-Architected Framework pillars to associate with this organizational profile.
+        public let pillars: [Pillar]
+        /// The tags to associate with the organizational profile.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(businessOverview: String? = nil, clientToken: String? = CreateAgentOrganizationalProfileRequest.idempotencyToken(), deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, name: String, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, pillars: [Pillar], tags: [Tag]? = nil) {
+            self.businessOverview = businessOverview
+            self.clientToken = clientToken
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.displayName = displayName
+            self.name = name
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
+            self.pillars = pillars
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.organizationalAggregationConfiguration?.validate(name: "\(name).organizationalAggregationConfiguration")
+            try self.validate(self.pillars, name: "pillars", parent: name, max: 5)
+            try self.validate(self.pillars, name: "pillars", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case businessOverview = "businessOverview"
+            case clientToken = "clientToken"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case displayName = "displayName"
+            case name = "name"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
+            case pillars = "pillars"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateAgentOrganizationalProfileResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the created organizational profile.
+        public let arn: String
+        /// The business overview of the created organizational profile.
+        public let businessOverview: String?
+        /// The timestamp when the organizational profile was created.
+        public let createdAt: Date
+        /// The identifier of the user or system that created this organizational profile.
+        public let createdBy: String
+        /// Indicates whether deletion protection is enabled.
+        public let deletionProtection: Bool?
+        /// A description of the created organizational profile.
+        public let description: String?
+        /// The display name of the created organizational profile.
+        public let displayName: String?
+        /// Indicates whether the profile is valid for manual architecture generation.
+        public let eligibleForArchitectureGeneration: Bool?
+        /// Indicates whether the profile is valid for scheduled recommendation generation.
+        public let eligibleForScheduledGeneration: Bool?
+        /// A map of field paths to error messages for invalid or missing input fields.
+        public let fieldErrors: [String: String]?
+        /// The timestamp when the organizational profile was last modified.
+        public let lastModifiedAt: Date?
+        /// The identifier of the user or system that last modified this organizational profile.
+        public let lastModifiedBy: String?
+        /// The system name of the created organizational profile.
+        public let name: String
+        /// The organizational monitoring boundary for the created profile. Present only for organizational profiles.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The identifier of the Amazon Web Services Organization this profile belongs to.
+        public let organizationId: String
+        /// The Amazon Web Services Well-Architected Framework pillars associated with the created organizational profile.
+        public let pillars: [Pillar]
+        /// The tags associated with the created organizational profile.
+        public let tags: [Tag]?
+
+        @inlinable
+        public init(arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, organizationId: String, pillars: [Pillar], tags: [Tag]? = nil) {
+            self.arn = arn
+            self.businessOverview = businessOverview
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.displayName = displayName
+            self.eligibleForArchitectureGeneration = eligibleForArchitectureGeneration
+            self.eligibleForScheduledGeneration = eligibleForScheduledGeneration
+            self.fieldErrors = fieldErrors
+            self.lastModifiedAt = lastModifiedAt
+            self.lastModifiedBy = lastModifiedBy
+            self.name = name
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
+            self.organizationId = organizationId
+            self.pillars = pillars
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case businessOverview = "businessOverview"
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case displayName = "displayName"
+            case eligibleForArchitectureGeneration = "eligibleForArchitectureGeneration"
+            case eligibleForScheduledGeneration = "eligibleForScheduledGeneration"
+            case fieldErrors = "fieldErrors"
+            case lastModifiedAt = "lastModifiedAt"
+            case lastModifiedBy = "lastModifiedBy"
+            case name = "name"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
+            case organizationId = "organizationId"
+            case pillars = "pillars"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateAgentOrganizationalReportRequest: AWSEncodableShape {
+        /// A caller-supplied idempotency token. Two create calls sharing the same token within the service's idempotency window return the same reportId.
+        public let clientToken: String?
+        /// Optional filters narrowing the report's scope. Absent means the report covers the whole organization.
+        public let filters: OrganizationalReportFilters?
+        /// Optional human-readable label (1-500 characters) that helps callers distinguish reports created with the same filters. Carried through list and get responses.
+        public let label: String?
+
+        @inlinable
+        public init(clientToken: String? = CreateAgentOrganizationalReportRequest.idempotencyToken(), filters: OrganizationalReportFilters? = nil, label: String? = nil) {
+            self.clientToken = clientToken
+            self.filters = filters
+            self.label = label
+        }
+
+        public func validate(name: String) throws {
+            try self.filters?.validate(name: "\(name).filters")
+            try self.validate(self.label, name: "label", parent: name, max: 500)
+            try self.validate(self.label, name: "label", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case filters = "filters"
+            case label = "label"
+        }
+    }
+
+    public struct CreateAgentOrganizationalReportResponse: AWSDecodableShape {
+        /// Unique identifier assigned to the newly-created report.
+        public let reportId: String
+        /// Lifecycle state of the report at the moment the create call returned. For a freshly-created report this is typically DISCOVERING.
+        public let state: OrganizationalReportState
+
+        @inlinable
+        public init(reportId: String, state: OrganizationalReportState) {
+            self.reportId = reportId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reportId = "reportId"
+            case state = "state"
+        }
+    }
+
     public struct CreateAgentProfileRequest: AWSEncodableShape {
         /// The aggregation configuration that defines which Amazon Web Services accounts and Regions to analyze.
         public let aggregationConfiguration: [AggregationConfiguration]
@@ -1605,7 +1983,7 @@ extension WellArchitected {
         public let executionRoleArn: String
         /// The system name of the profile.
         public let name: String
-        /// The Well-Architected Tool Framework pillars to associate with this profile.
+        /// The Amazon Web Services Well-Architected Framework pillars to associate with this profile.
         public let pillars: [Pillar]
         /// The tags to associate with the profile.
         public let tags: [Tag]?
@@ -1628,7 +2006,7 @@ extension WellArchitected {
             try self.aggregationConfiguration.forEach {
                 try $0.validate(name: "\(name).aggregationConfiguration[]")
             }
-            try self.validate(self.aggregationConfiguration, name: "aggregationConfiguration", parent: name, max: 100)
+            try self.validate(self.aggregationConfiguration, name: "aggregationConfiguration", parent: name, max: 1000)
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:([a-z\\-]+):iam::\\d{12}:role/(service-role/)?[a-zA-Z0-9+=,.@\\-_]+$")
             try self.validate(self.pillars, name: "pillars", parent: name, max: 5)
@@ -1680,7 +2058,7 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The system name of the created profile.
         public let name: String
-        /// The Well-Architected Tool Framework pillars associated with the created profile.
+        /// The Amazon Web Services Well-Architected Framework pillars associated with the created profile.
         public let pillars: [Pillar]
         /// The tags associated with the created profile.
         public let tags: [Tag]?
@@ -2441,6 +2819,59 @@ extension WellArchitected {
         public init() {}
     }
 
+    public struct DeleteAgentOrganizationalReportRequest: AWSEncodableShape {
+        /// Identifier of the report to delete.
+        public let reportId: String
+
+        @inlinable
+        public init(reportId: String) {
+            self.reportId = reportId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.reportId, key: "reportId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.reportId, name: "reportId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAgentOrganizationalReportResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteAgentProfilePolicyRequest: AWSEncodableShape {
+        /// The ARN of the Agent Profile whose policy to delete.
+        public let profileArn: String
+
+        @inlinable
+        public init(profileArn: String) {
+            self.profileArn = profileArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.profileArn, key: "profileArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.profileArn, name: "profileArn", parent: name, max: 2048)
+            try self.validate(self.profileArn, name: "profileArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-profile/([a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAgentProfilePolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct DeleteAgentProfileRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the profile to delete.
         public let profileArn: String
@@ -2465,6 +2896,33 @@ extension WellArchitected {
     }
 
     public struct DeleteAgentProfileResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteAgentRecommendationPolicyRequest: AWSEncodableShape {
+        /// The ARN of the Agent Recommendation whose policy to delete.
+        public let recommendationArn: String
+
+        @inlinable
+        public init(recommendationArn: String) {
+            self.recommendationArn = recommendationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.recommendationArn, key: "recommendationArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, max: 2048)
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAgentRecommendationPolicyResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -2847,6 +3305,42 @@ extension WellArchitected {
         }
     }
 
+    public struct FailedAccount: AWSDecodableShape {
+        /// The AWS account ID that failed.
+        public let accountId: String
+        /// A human-readable explanation of why the account could not be processed.
+        public let reason: String
+
+        @inlinable
+        public init(accountId: String, reason: String) {
+            self.accountId = accountId
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case reason = "reason"
+        }
+    }
+
+    public struct FailedOrganizationalUnit: AWSDecodableShape {
+        /// The AWS Organizations OU ID that could not be expanded.
+        public let organizationalUnitId: String
+        /// A human-readable explanation of why the organizational unit could not be expanded.
+        public let reason: String
+
+        @inlinable
+        public init(organizationalUnitId: String, reason: String) {
+            self.organizationalUnitId = organizationalUnitId
+            self.reason = reason
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case organizationalUnitId = "organizationalUnitId"
+            case reason = "reason"
+        }
+    }
+
     public struct GetAgentContextRequest: AWSEncodableShape {
         /// The unique identifier of the context to retrieve.
         public let id: String
@@ -2931,6 +3425,173 @@ extension WellArchitected {
         }
     }
 
+    public struct GetAgentOrganizationalReportDataRequest: AWSEncodableShape {
+        /// Format of the returned artifact (CSV, JSON, or PARQUET).
+        public let format: OrganizationalReportFormat
+        /// Identifier of the report whose data is being retrieved.
+        public let reportId: String
+
+        @inlinable
+        public init(format: OrganizationalReportFormat, reportId: String) {
+            self.format = format
+            self.reportId = reportId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.format, key: "format")
+            request.encodePath(self.reportId, key: "reportId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.reportId, name: "reportId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentOrganizationalReportDataResponse: AWSDecodableShape {
+        /// Presigned URL that can be used to download the artifact.
+        public let downloadUrl: String
+        /// Expiration time of downloadUrl.
+        public let expiresAt: Date
+
+        @inlinable
+        public init(downloadUrl: String, expiresAt: Date) {
+            self.downloadUrl = downloadUrl
+            self.expiresAt = expiresAt
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case downloadUrl = "downloadUrl"
+            case expiresAt = "expiresAt"
+        }
+    }
+
+    public struct GetAgentOrganizationalReportRequest: AWSEncodableShape {
+        /// Identifier of the report to retrieve.
+        public let reportId: String
+
+        @inlinable
+        public init(reportId: String) {
+            self.reportId = reportId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.reportId, key: "reportId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.reportId, name: "reportId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentOrganizationalReportResponse: AWSDecodableShape {
+        /// Coverage and aggregate counts for the report. Present only after the report reaches COMPLETED.
+        public let coverageSummary: CoverageSummary?
+        /// Timestamp at which the report was created.
+        public let createdAt: Date
+        /// Filters captured when the report was created. Absent when no filters were supplied (meaning the report covered the whole organization).
+        public let filters: OrganizationalReportFilters?
+        /// Optional human-readable label supplied by the caller at creation time.
+        public let label: String?
+        /// Identifier of the AWS Organization the report belongs to. Derived from the caller's authorization context at creation time and not accepted as a client-supplied input.
+        public let organizationId: String
+        /// AWS account ID of the caller that created the report. Only this account or a delegated administrator of the same organization may retrieve or delete the report.
+        public let ownerAccountId: String
+        /// Unique identifier of the Organizational Report assigned by the service at creation time.
+        public let reportId: String
+        /// Current lifecycle state of the report.
+        public let state: OrganizationalReportState
+
+        @inlinable
+        public init(coverageSummary: CoverageSummary? = nil, createdAt: Date, filters: OrganizationalReportFilters? = nil, label: String? = nil, organizationId: String, ownerAccountId: String, reportId: String, state: OrganizationalReportState) {
+            self.coverageSummary = coverageSummary
+            self.createdAt = createdAt
+            self.filters = filters
+            self.label = label
+            self.organizationId = organizationId
+            self.ownerAccountId = ownerAccountId
+            self.reportId = reportId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case coverageSummary = "coverageSummary"
+            case createdAt = "createdAt"
+            case filters = "filters"
+            case label = "label"
+            case organizationId = "organizationId"
+            case ownerAccountId = "ownerAccountId"
+            case reportId = "reportId"
+            case state = "state"
+        }
+    }
+
+    public struct GetAgentPreferencesRequest: AWSEncodableShape {
+        public init() {}
+    }
+
+    public struct GetAgentPreferencesResponse: AWSDecodableShape {
+        /// The caller's complete set of preferences.
+        public let preferences: [PreferenceEntry]
+
+        @inlinable
+        public init(preferences: [PreferenceEntry]) {
+            self.preferences = preferences
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case preferences = "preferences"
+        }
+    }
+
+    public struct GetAgentProfilePolicyRequest: AWSEncodableShape {
+        /// The ARN of the Agent Profile whose policy to retrieve.
+        public let profileArn: String
+
+        @inlinable
+        public init(profileArn: String) {
+            self.profileArn = profileArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.profileArn, key: "profileArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.profileArn, name: "profileArn", parent: name, max: 2048)
+            try self.validate(self.profileArn, name: "profileArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-profile/([a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentProfilePolicyResponse: AWSDecodableShape {
+        /// The IAM resource-based policy document in JSON format.
+        public let policy: String
+        /// The ARN of the Agent Profile.
+        public let profileArn: String
+
+        @inlinable
+        public init(policy: String, profileArn: String) {
+            self.policy = policy
+            self.profileArn = profileArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policy = "policy"
+            case profileArn = "profileArn"
+        }
+    }
+
     public struct GetAgentProfileRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) of the optimization profile to retrieve.
         public let profileArn: String
@@ -2955,8 +3616,8 @@ extension WellArchitected {
     }
 
     public struct GetAgentProfileResponse: AWSDecodableShape {
-        /// The aggregation configuration.
-        public let aggregationConfiguration: [AggregationConfiguration]
+        /// The aggregation configuration. Not present for basic profiles.
+        public let aggregationConfiguration: [AggregationConfiguration]?
         /// The Amazon Resource Name (ARN) of the profile.
         public let arn: String
         /// The business overview of the profile.
@@ -2975,8 +3636,8 @@ extension WellArchitected {
         public let eligibleForArchitectureGeneration: Bool?
         /// Indicates whether the profile is valid for scheduled recommendation generation.
         public let eligibleForScheduledGeneration: Bool?
-        /// The ARN of the IAM execution role.
-        public let executionRoleArn: String
+        /// The ARN of the IAM execution role. Not present for basic profiles.
+        public let executionRoleArn: String?
         /// A map of field paths to error messages for invalid or missing input fields.
         public let fieldErrors: [String: String]?
         /// The timestamp when the profile was last modified.
@@ -2985,13 +3646,17 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The system name of the profile.
         public let name: String
-        /// The Well-Architected Tool Framework pillars associated with the profile.
-        public let pillars: [Pillar]
+        /// The organizational monitoring boundary. Present only for organizational profiles.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The Amazon Web Services Well-Architected Framework pillars associated with the profile. Not present for basic profiles.
+        public let pillars: [Pillar]?
+        /// The type of the profile.
+        public let profileType: ProfileType?
         /// The tags associated with the profile.
         public let tags: [Tag]?
 
         @inlinable
-        public init(aggregationConfiguration: [AggregationConfiguration], arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, pillars: [Pillar], tags: [Tag]? = nil) {
+        public init(aggregationConfiguration: [AggregationConfiguration]? = nil, arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String? = nil, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, pillars: [Pillar]? = nil, profileType: ProfileType? = nil, tags: [Tag]? = nil) {
             self.aggregationConfiguration = aggregationConfiguration
             self.arn = arn
             self.businessOverview = businessOverview
@@ -3007,7 +3672,9 @@ extension WellArchitected {
             self.lastModifiedAt = lastModifiedAt
             self.lastModifiedBy = lastModifiedBy
             self.name = name
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
             self.pillars = pillars
+            self.profileType = profileType
             self.tags = tags
         }
 
@@ -3027,7 +3694,9 @@ extension WellArchitected {
             case lastModifiedAt = "lastModifiedAt"
             case lastModifiedBy = "lastModifiedBy"
             case name = "name"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
             case pillars = "pillars"
+            case profileType = "profileType"
             case tags = "tags"
         }
     }
@@ -3061,7 +3730,7 @@ extension WellArchitected {
     }
 
     public struct GetAgentRecommendationGenerationResponse: AWSDecodableShape {
-        /// Additional context information provided to guide the recommendation generation process.
+        /// The additional context that was provided when the generation was started. For ARCHITECTURE generations, this includes the location of the reviewed IaC template and the lenses used.
         public let additionalContext: AWSDocument?
         /// The timestamp when the generation was started.
         public let createdAt: Date
@@ -3073,6 +3742,10 @@ extension WellArchitected {
         public let errorDetails: ErrorDetails?
         /// The estimated time for the generation to complete.
         public let estimatedCompletionTime: Date?
+        /// The recommendation types the generation covers.
+        public let generationRecommendationTypes: [RecommendationType]?
+        /// How the generation was started.
+        public let generationType: GenerationType?
         /// The unique identifier of the recommendation generation.
         public let id: String
         /// The timestamp when the generation was last modified.
@@ -3093,13 +3766,15 @@ extension WellArchitected {
         public let status: GenerationStatus
 
         @inlinable
-        public init(additionalContext: AWSDocument? = nil, createdAt: Date, createdBy: String, endedAt: Date? = nil, errorDetails: ErrorDetails? = nil, estimatedCompletionTime: Date? = nil, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String? = nil, profileArn: String, progress: Progress? = nil, scope: Scope? = nil, startedAt: Date? = nil, status: GenerationStatus) {
+        public init(additionalContext: AWSDocument? = nil, createdAt: Date, createdBy: String, endedAt: Date? = nil, errorDetails: ErrorDetails? = nil, estimatedCompletionTime: Date? = nil, generationRecommendationTypes: [RecommendationType]? = nil, generationType: GenerationType? = nil, id: String, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String? = nil, profileArn: String, progress: Progress? = nil, scope: Scope? = nil, startedAt: Date? = nil, status: GenerationStatus) {
             self.additionalContext = additionalContext
             self.createdAt = createdAt
             self.createdBy = createdBy
             self.endedAt = endedAt
             self.errorDetails = errorDetails
             self.estimatedCompletionTime = estimatedCompletionTime
+            self.generationRecommendationTypes = generationRecommendationTypes
+            self.generationType = generationType
             self.id = id
             self.lastModifiedAt = lastModifiedAt
             self.lastModifiedBy = lastModifiedBy
@@ -3118,6 +3793,8 @@ extension WellArchitected {
             case endedAt = "endedAt"
             case errorDetails = "errorDetails"
             case estimatedCompletionTime = "estimatedCompletionTime"
+            case generationRecommendationTypes = "generationRecommendationTypes"
+            case generationType = "generationType"
             case id = "id"
             case lastModifiedAt = "lastModifiedAt"
             case lastModifiedBy = "lastModifiedBy"
@@ -3127,6 +3804,47 @@ extension WellArchitected {
             case scope = "scope"
             case startedAt = "startedAt"
             case status = "status"
+        }
+    }
+
+    public struct GetAgentRecommendationPolicyRequest: AWSEncodableShape {
+        /// The ARN of the Agent Recommendation whose policy to retrieve.
+        public let recommendationArn: String
+
+        @inlinable
+        public init(recommendationArn: String) {
+            self.recommendationArn = recommendationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.recommendationArn, key: "recommendationArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, max: 2048)
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetAgentRecommendationPolicyResponse: AWSDecodableShape {
+        /// The IAM resource-based policy document in JSON format.
+        public let policy: String
+        /// The ARN of the Agent Recommendation.
+        public let recommendationArn: String
+
+        @inlinable
+        public init(policy: String, recommendationArn: String) {
+            self.policy = policy
+            self.recommendationArn = recommendationArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policy = "policy"
+            case recommendationArn = "recommendationArn"
         }
     }
 
@@ -3174,7 +3892,7 @@ extension WellArchitected {
         public let description: String
         /// The effort required to implement the recommendation.
         public let effort: Effort
-        /// The identifier of the generation process that produced this recommendation.
+        /// The identifier of the generation that produced this recommendation.
         public let generationId: String?
         /// Goals that this recommendation targets.
         public let goals: [RecommendationGoal]?
@@ -3192,7 +3910,7 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The number of Amazon Web Services resources this recommendation affects.
         public let numberOfResources: Int?
-        /// The Well-Architected Tool Framework pillar that the recommendation addresses.
+        /// The Amazon Web Services Well-Architected Framework pillar that the recommendation addresses.
         public let pillar: Pillar
         /// The priority of the recommendation.
         public let priority: Priority
@@ -3941,7 +4659,7 @@ extension WellArchitected {
         public let lastModifiedAt: Date?
         /// The identifier of the user or system that last modified this goal.
         public let lastModifiedBy: String?
-        /// The Well-Architected Tool Framework pillars associated with this goal.
+        /// The Amazon Web Services Well-Architected Framework pillars associated with this goal.
         public let pillars: [Pillar]
         /// The Amazon Resource Name (ARN) of the associated profile.
         public let profileArn: String
@@ -4405,7 +5123,9 @@ extension WellArchitected {
     }
 
     public struct ListAgentContextsRequest: AWSEncodableShape {
+        /// The maximum number of contexts to return in a single call. Default is 100.
         public let maxResults: Int?
+        /// A pagination token returned from a previous call to continue retrieving results.
         public let nextToken: String?
         /// The Amazon Resource Name (ARN) of the profile to list contexts for.
         public let profileArn: String
@@ -4437,6 +5157,7 @@ extension WellArchitected {
     public struct ListAgentContextsResponse: AWSDecodableShape {
         /// A list of context summaries associated with the profile.
         public let items: [ContextSummary]
+        /// A pagination token to retrieve the next set of results, if available.
         public let nextToken: String?
 
         @inlinable
@@ -4491,6 +5212,54 @@ extension WellArchitected {
 
         @inlinable
         public init(items: [GoalSummary], nextToken: String? = nil) {
+            self.items = items
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case items = "items"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListAgentOrganizationalReportsRequest: AWSEncodableShape {
+        /// Maximum number of items to return in a single page. Defaults to 100.
+        public let maxResults: Int?
+        /// Pagination token from a previous ListAgentOrganizationalReports response. Absent on the first page.
+        public let nextToken: String?
+        /// Optional filter restricting the response to reports in a single lifecycle state.
+        public let state: OrganizationalReportState?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, state: OrganizationalReportState? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.state = state
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.state, key: "state")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "^[A-Za-z0-9+\\/=_-]+$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAgentOrganizationalReportsResponse: AWSDecodableShape {
+        /// Page of report summaries, most-recently-created first.
+        public let items: [OrganizationalReportSummary]
+        /// Pagination token to supply on the next request, or absent when there are no more pages.
+        public let nextToken: String?
+
+        @inlinable
+        public init(items: [OrganizationalReportSummary], nextToken: String? = nil) {
             self.items = items
             self.nextToken = nextToken
         }
@@ -5864,6 +6633,200 @@ extension WellArchitected {
         }
     }
 
+    public struct OrganizationalAccountEntry: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Web Services account ID to include in the monitoring boundary.
+        public let accountId: String
+        /// The list of regions to monitor for this account.
+        public let regions: [String]
+
+        @inlinable
+        public init(accountId: String, regions: [String]) {
+            self.accountId = accountId
+            self.regions = regions
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.accountId, name: "accountId", parent: name, pattern: "^\\d{12}$")
+            try self.regions.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 64)
+                try validate($0, name: "regions[]", parent: name, pattern: "^[a-z]{2}-[a-z]+-\\d{1}$")
+            }
+            try self.validate(self.regions, name: "regions", parent: name, max: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountId = "accountId"
+            case regions = "regions"
+        }
+    }
+
+    public struct OrganizationalAggregationConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// A list of individual account entries that define additional accounts to include. Each entry specifies an account ID and the regions to monitor within it.
+        public let accounts: [OrganizationalAccountEntry]?
+        /// A list of organizational unit or root entries that define the organizational scope. Each entry specifies an OU or root ID and the regions to monitor within it.
+        public let organizationalUnits: [OrganizationalUnitEntry]?
+
+        @inlinable
+        public init(accounts: [OrganizationalAccountEntry]? = nil, organizationalUnits: [OrganizationalUnitEntry]? = nil) {
+            self.accounts = accounts
+            self.organizationalUnits = organizationalUnits
+        }
+
+        public func validate(name: String) throws {
+            try self.accounts?.forEach {
+                try $0.validate(name: "\(name).accounts[]")
+            }
+            try self.validate(self.accounts, name: "accounts", parent: name, max: 2500)
+            try self.organizationalUnits?.forEach {
+                try $0.validate(name: "\(name).organizationalUnits[]")
+            }
+            try self.validate(self.organizationalUnits, name: "organizationalUnits", parent: name, max: 2500)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accounts = "accounts"
+            case organizationalUnits = "organizationalUnits"
+        }
+    }
+
+    public struct OrganizationalReportFilters: AWSEncodableShape & AWSDecodableShape {
+        /// AWS account IDs to include in the report. Absent or empty means all accounts in the organization are in scope. Each supplied account is validated against AWS Organizations membership. Accounts that do not belong to the caller's organization are excluded and recorded on the report's coverage summary.
+        public let accountIds: [String]?
+        /// Inclusive window on recommendation creation time. Absent means no lower or upper bound on createdAt.
+        public let createdAtRange: TimeWindow?
+        /// AWS Organizational Unit IDs whose member accounts are included in the report. Absent or empty means no OU-based scoping is applied. Account and OU filters combine as a union.
+        public let organizationalUnitIds: [String]?
+        /// Well-Architected pillars to include. Absent or empty means all pillars.
+        public let pillars: [Pillar]?
+        /// Recommendation priorities (HIGH, MEDIUM, LOW) to include. Absent or empty means all priorities.
+        public let priorities: [Priority]?
+        /// Recommendation types (RESOURCE, ARCHITECTURE, APPLICATION) to include. Absent or empty means all types.
+        public let recommendationTypes: [RecommendationType]?
+        /// Recommendation statuses (ACTIVE, SUPPRESSED, COMPLETED) to include. Absent or empty means all statuses.
+        public let statuses: [RecommendationStatus]?
+        /// Inclusive window on recommendation last-updated time. Absent means no lower or upper bound on updatedAt.
+        public let updatedAtRange: TimeWindow?
+
+        @inlinable
+        public init(accountIds: [String]? = nil, createdAtRange: TimeWindow? = nil, organizationalUnitIds: [String]? = nil, pillars: [Pillar]? = nil, priorities: [Priority]? = nil, recommendationTypes: [RecommendationType]? = nil, statuses: [RecommendationStatus]? = nil, updatedAtRange: TimeWindow? = nil) {
+            self.accountIds = accountIds
+            self.createdAtRange = createdAtRange
+            self.organizationalUnitIds = organizationalUnitIds
+            self.pillars = pillars
+            self.priorities = priorities
+            self.recommendationTypes = recommendationTypes
+            self.statuses = statuses
+            self.updatedAtRange = updatedAtRange
+        }
+
+        public func validate(name: String) throws {
+            try self.accountIds?.forEach {
+                try validate($0, name: "accountIds[]", parent: name, pattern: "^\\d{12}$")
+            }
+            try self.validate(self.accountIds, name: "accountIds", parent: name, max: 10000)
+            try self.organizationalUnitIds?.forEach {
+                try validate($0, name: "organizationalUnitIds[]", parent: name, pattern: "^ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}$")
+            }
+            try self.validate(self.organizationalUnitIds, name: "organizationalUnitIds", parent: name, max: 10000)
+            try self.validate(self.pillars, name: "pillars", parent: name, max: 10)
+            try self.validate(self.priorities, name: "priorities", parent: name, max: 10)
+            try self.validate(self.recommendationTypes, name: "recommendationTypes", parent: name, max: 10)
+            try self.validate(self.statuses, name: "statuses", parent: name, max: 10)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case accountIds = "accountIds"
+            case createdAtRange = "createdAtRange"
+            case organizationalUnitIds = "organizationalUnitIds"
+            case pillars = "pillars"
+            case priorities = "priorities"
+            case recommendationTypes = "recommendationTypes"
+            case statuses = "statuses"
+            case updatedAtRange = "updatedAtRange"
+        }
+    }
+
+    public struct OrganizationalReportSummary: AWSDecodableShape {
+        /// Timestamp at which the report was created.
+        public let createdAt: Date
+        /// Optional human-readable label supplied by the caller at creation time.
+        public let label: String?
+        /// Identifier of the AWS Organization the report belongs to. Derived from the caller's authorization context at creation time and not accepted as a client-supplied input.
+        public let organizationId: String
+        /// AWS account ID of the caller that created the report. Only this account or a delegated administrator of the same organization may retrieve or delete the report.
+        public let ownerAccountId: String
+        /// Unique identifier of the Organizational Report assigned by the service at creation time.
+        public let reportId: String
+        /// Current lifecycle state of the report.
+        public let state: OrganizationalReportState
+
+        @inlinable
+        public init(createdAt: Date, label: String? = nil, organizationId: String, ownerAccountId: String, reportId: String, state: OrganizationalReportState) {
+            self.createdAt = createdAt
+            self.label = label
+            self.organizationId = organizationId
+            self.ownerAccountId = ownerAccountId
+            self.reportId = reportId
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case createdAt = "createdAt"
+            case label = "label"
+            case organizationId = "organizationId"
+            case ownerAccountId = "ownerAccountId"
+            case reportId = "reportId"
+            case state = "state"
+        }
+    }
+
+    public struct OrganizationalUnitEntry: AWSEncodableShape & AWSDecodableShape {
+        /// The AWS Organizations organizational unit ID or root ID. Must match the pattern r-[a-z0-9]{4,32} for roots or ou-[a-z0-9]{4,32}-[a-z0-9]{8,32} for OUs.
+        public let organizationalUnitId: String
+        /// The list of regions to monitor for this organizational unit or root.
+        public let regions: [String]
+
+        @inlinable
+        public init(organizationalUnitId: String, regions: [String]) {
+            self.organizationalUnitId = organizationalUnitId
+            self.regions = regions
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.organizationalUnitId, name: "organizationalUnitId", parent: name, max: 68)
+            try self.validate(self.organizationalUnitId, name: "organizationalUnitId", parent: name, min: 1)
+            try self.validate(self.organizationalUnitId, name: "organizationalUnitId", parent: name, pattern: "^(r-[a-z0-9]{4,32}|ou-[a-z0-9]{4,32}-[a-z0-9]{8,32})$")
+            try self.regions.forEach {
+                try validate($0, name: "regions[]", parent: name, max: 64)
+                try validate($0, name: "regions[]", parent: name, pattern: "^[a-z]{2}-[a-z]+-\\d{1}$")
+            }
+            try self.validate(self.regions, name: "regions", parent: name, max: 25)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case organizationalUnitId = "organizationalUnitId"
+            case regions = "regions"
+        }
+    }
+
+    public struct PillarCount: AWSDecodableShape {
+        /// Non-negative count of recommendations in the report that are attributed to this pillar.
+        public let count: Int64
+        /// Well-Architected pillar this count is attributed to.
+        public let pillar: Pillar
+
+        @inlinable
+        public init(count: Int64, pillar: Pillar) {
+            self.count = count
+            self.pillar = pillar
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case pillar = "pillar"
+        }
+    }
+
     public struct PillarDifference: AWSDecodableShape {
         /// Indicates the type of change to the pillar.
         public let differenceStatus: DifferenceStatus?
@@ -5956,6 +6919,64 @@ extension WellArchitected {
             case pillarName = "PillarName"
             case prioritizedRiskCounts = "PrioritizedRiskCounts"
             case riskCounts = "RiskCounts"
+        }
+    }
+
+    public struct PreferenceEntry: AWSDecodableShape {
+        /// A human-readable explanation present only when status is FAILED, describing what went wrong and how to recover.
+        public let detail: String?
+        /// Which preference this entry describes.
+        public let key: PreferenceKey
+        /// Current state of the preference. ENABLED and DISABLED reflect the result of the most recent successful change. FAILED reflects a stored failure surfaced on a read and is accompanied by a detail message.
+        public let status: PreferenceStatus
+
+        @inlinable
+        public init(detail: String? = nil, key: PreferenceKey, status: PreferenceStatus) {
+            self.detail = detail
+            self.key = key
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case detail = "detail"
+            case key = "key"
+            case status = "status"
+        }
+    }
+
+    public struct PreferenceUpdate: AWSEncodableShape {
+        /// Which preference to update.
+        public let key: PreferenceKey
+        /// State to set the preference to. FAILED is an observed state only and cannot be requested.
+        public let state: PreferenceState
+
+        @inlinable
+        public init(key: PreferenceKey, state: PreferenceState) {
+            self.key = key
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case key = "key"
+            case state = "state"
+        }
+    }
+
+    public struct PriorityCount: AWSDecodableShape {
+        /// Non-negative count of recommendations in the report that are attributed to this priority.
+        public let count: Int64
+        /// Priority this count is attributed to.
+        public let priority: Priority
+
+        @inlinable
+        public init(count: Int64, priority: Priority) {
+            self.count = count
+            self.priority = priority
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case count = "count"
+            case priority = "priority"
         }
     }
 
@@ -6282,6 +7303,65 @@ extension WellArchitected {
         }
     }
 
+    public struct PutAgentPreferencesRequest: AWSEncodableShape {
+        /// Preference updates to apply. A given preference key may appear at most once.
+        public let preferences: [PreferenceUpdate]
+
+        @inlinable
+        public init(preferences: [PreferenceUpdate]) {
+            self.preferences = preferences
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.preferences, name: "preferences", parent: name, max: 50)
+            try self.validate(self.preferences, name: "preferences", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case preferences = "preferences"
+        }
+    }
+
+    public struct PutAgentPreferencesResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct PutAgentProfilePolicyRequest: AWSEncodableShape {
+        /// The IAM resource-based policy document in JSON format. Maximum size 50KB.
+        public let policy: String
+        /// The ARN of the Agent Profile to attach the policy to.
+        public let profileArn: String
+
+        @inlinable
+        public init(policy: String, profileArn: String) {
+            self.policy = policy
+            self.profileArn = profileArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.policy, forKey: .policy)
+            request.encodePath(self.profileArn, key: "profileArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policy, name: "policy", parent: name, max: 51200)
+            try self.validate(self.policy, name: "policy", parent: name, min: 1)
+            try self.validate(self.policy, name: "policy", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.validate(self.profileArn, name: "profileArn", parent: name, max: 2048)
+            try self.validate(self.profileArn, name: "profileArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-profile/([a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policy = "policy"
+        }
+    }
+
+    public struct PutAgentProfilePolicyResponse: AWSDecodableShape {
+        public init() {}
+    }
+
     public struct PutAgentRecommendationFeedbackRequest: AWSEncodableShape {
         /// Optional comments providing additional context about the feedback.
         public let comments: String?
@@ -6322,6 +7402,42 @@ extension WellArchitected {
     }
 
     public struct PutAgentRecommendationFeedbackResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct PutAgentRecommendationPolicyRequest: AWSEncodableShape {
+        /// The IAM resource-based policy document in JSON format. Maximum size 50KB.
+        public let policy: String
+        /// The ARN of the Agent Recommendation to attach the policy to.
+        public let recommendationArn: String
+
+        @inlinable
+        public init(policy: String, recommendationArn: String) {
+            self.policy = policy
+            self.recommendationArn = recommendationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.policy, forKey: .policy)
+            request.encodePath(self.recommendationArn, key: "recommendationArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.policy, name: "policy", parent: name, max: 51200)
+            try self.validate(self.policy, name: "policy", parent: name, min: 1)
+            try self.validate(self.policy, name: "policy", parent: name, pattern: "^[\\u0009\\u000A\\u000D\\u0020-\\u00FF]+$")
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, max: 2048)
+            try self.validate(self.recommendationArn, name: "recommendationArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case policy = "policy"
+        }
+    }
+
+    public struct PutAgentRecommendationPolicyResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -6729,11 +7845,11 @@ extension WellArchitected {
     }
 
     public struct Scope: AWSEncodableShape & AWSDecodableShape {
-        /// Specific goal IDs to focus on during recommendation generation.
+        /// Specific goal IDs to focus on during recommendation generation. Use ListAgentGoals to retrieve goal IDs.
         public let goalIds: [String]?
-        /// Optional per-pillar item filtering configuration.
+        /// An optional per-pillar filter. When you specify items, only the listed items are processed for each pillar. When you omit items, all items are processed.
         public let items: [PillarItem]?
-        /// The Well-Architected Tool Framework pillars to include in the generation scope.
+        /// The Amazon Web Services Well-Architected Framework pillars to include in the generation scope.
         public let pillars: [Pillar]
 
         @inlinable
@@ -6782,6 +7898,63 @@ extension WellArchitected {
         private enum CodingKeys: String, CodingKey {
             case pillarId = "PillarId"
             case selectedQuestionIds = "SelectedQuestionIds"
+        }
+    }
+
+    public struct SendAgentOrganizationalReportDataToS3Request: AWSEncodableShape {
+        /// ARN of the caller-owned S3 bucket that will receive the artifact.
+        public let bucketArn: String
+        /// Format of the delivered artifact (CSV, JSON, or PARQUET).
+        public let format: OrganizationalReportFormat
+        /// S3 object key under bucketArn where the artifact will be written.
+        public let objectKey: String
+        /// Identifier of the report whose data is being delivered.
+        public let reportId: String
+
+        @inlinable
+        public init(bucketArn: String, format: OrganizationalReportFormat, objectKey: String, reportId: String) {
+            self.bucketArn = bucketArn
+            self.format = format
+            self.objectKey = objectKey
+            self.reportId = reportId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.bucketArn, forKey: .bucketArn)
+            try container.encode(self.format, forKey: .format)
+            try container.encode(self.objectKey, forKey: .objectKey)
+            request.encodePath(self.reportId, key: "reportId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.bucketArn, name: "bucketArn", parent: name, max: 2048)
+            try self.validate(self.bucketArn, name: "bucketArn", parent: name, min: 1)
+            try self.validate(self.bucketArn, name: "bucketArn", parent: name, pattern: "^arn:[^:]+:s3:::.+$")
+            try self.validate(self.objectKey, name: "objectKey", parent: name, max: 1024)
+            try self.validate(self.objectKey, name: "objectKey", parent: name, min: 1)
+            try self.validate(self.reportId, name: "reportId", parent: name, pattern: "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case bucketArn = "bucketArn"
+            case format = "format"
+            case objectKey = "objectKey"
+        }
+    }
+
+    public struct SendAgentOrganizationalReportDataToS3Response: AWSDecodableShape {
+        /// S3 URI (format s3://bucket/key) where the artifact was written.
+        public let deliveredTo: String
+
+        @inlinable
+        public init(deliveredTo: String) {
+            self.deliveredTo = deliveredTo
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deliveredTo = "deliveredTo"
         }
     }
 
@@ -6903,19 +8076,19 @@ extension WellArchitected {
     }
 
     public struct StartAgentRecommendationGenerationRequest: AWSEncodableShape {
-        /// Optional additional context to guide the recommendation generation, such as specific business requirements or constraints.
+        /// The location of the infrastructure as code (IaC) template to review, and the lenses to review it against. Required for the ARCHITECTURE type. Must be absent for other types. Specify a JSON object with the following members:    s3Uri: The Amazon S3 URI of the IaC template, .zip archive, or folder to review.    s3VersionId: The version ID of the Amazon S3 object. If you omit this member, the current version is used.    lensArns: The ARNs of the lenses to review against. Only arn:aws:wellarchitected::aws:lens/wellarchitected is supported.
         public let additionalContext: AWSDocument?
-        /// An optional name for this generation process to help identify it in lists and logs.
+        /// An optional name for this generation that identifies the architecture review in the console and in ListAgentRecommendationGenerations results. Applies to ARCHITECTURE type only. Must be absent for other types.
         public let name: String?
         /// The Amazon Resource Name (ARN) of the optimization profile to use for generating recommendations.
         public let profileArn: String
-        /// Scope configuration to focus the generation on specific pillars or goals.
-        public let scope: Scope
-        /// The types of recommendations to generate.
+        /// Defines which pillars, goals, and items the review covers. Required for the ARCHITECTURE type. Must be absent for other types.
+        public let scope: Scope?
+        /// The types of recommendations to generate. You can specify up to two types in a single request. Currently, only ARCHITECTURE is supported for this operation.
         public let types: [RecommendationType]
 
         @inlinable
-        public init(additionalContext: AWSDocument? = nil, name: String? = nil, profileArn: String, scope: Scope, types: [RecommendationType]) {
+        public init(additionalContext: AWSDocument? = nil, name: String? = nil, profileArn: String, scope: Scope? = nil, types: [RecommendationType]) {
             self.additionalContext = additionalContext
             self.name = name
             self.profileArn = profileArn
@@ -6929,15 +8102,15 @@ extension WellArchitected {
             try container.encodeIfPresent(self.additionalContext, forKey: .additionalContext)
             try container.encodeIfPresent(self.name, forKey: .name)
             request.encodePath(self.profileArn, key: "profileArn")
-            try container.encode(self.scope, forKey: .scope)
+            try container.encodeIfPresent(self.scope, forKey: .scope)
             try container.encode(self.types, forKey: .types)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.profileArn, name: "profileArn", parent: name, max: 2048)
             try self.validate(self.profileArn, name: "profileArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-profile/([a-zA-Z0-9_-]+)$")
-            try self.scope.validate(name: "\(name).scope")
-            try self.validate(self.types, name: "types", parent: name, max: 1)
+            try self.scope?.validate(name: "\(name).scope")
+            try self.validate(self.types, name: "types", parent: name, max: 2)
             try self.validate(self.types, name: "types", parent: name, min: 1)
         }
 
@@ -7090,6 +8263,24 @@ extension WellArchitected {
             case message = "Message"
             case quotaCode = "QuotaCode"
             case serviceCode = "ServiceCode"
+        }
+    }
+
+    public struct TimeWindow: AWSEncodableShape & AWSDecodableShape {
+        /// Lower bound of the window (inclusive). Absent means no lower bound.
+        public let from: Date?
+        /// Upper bound of the window (inclusive). Absent means no upper bound.
+        public let to: Date?
+
+        @inlinable
+        public init(from: Date? = nil, to: Date? = nil) {
+            self.from = from
+            self.to = to
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case from = "from"
+            case to = "to"
         }
     }
 
@@ -7285,22 +8476,158 @@ extension WellArchitected {
         }
     }
 
+    public struct UpdateAgentOrganizationalProfileRequest: AWSEncodableShape {
+        /// The updated business overview for the organizational profile. Omit this field to keep the current business overview, or supply an empty string to clear it; a cleared business overview is read back as absent rather than as an empty string.
+        public let businessOverview: String?
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+        public let clientToken: String?
+        /// Indicates whether deletion protection is enabled for the organizational profile.
+        public let deletionProtection: Bool?
+        /// The updated description of the organizational profile. Omit this field to keep the current description, or supply an empty string to clear it; a cleared description is read back as absent rather than as an empty string.
+        public let description: String?
+        /// The updated display name of the organizational profile. Omit this field to keep the current display name. A display name is required, so it cannot be cleared.
+        public let displayName: String?
+        /// The organizational monitoring boundary. Contains organizational unit or root entries and individual account entries that define the scope for the profile. Omit this field to keep the current boundary, or supply this structure with both its organizationalUnits and accounts lists empty to remove every monitored organizational unit and account. The field remains set either way — an emptied boundary is read back as a structure with two empty lists, not as an absent field.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The updated Amazon Web Services Well-Architected Framework pillars for the organizational profile. Omit this field to keep the current pillars. A profile must target at least one pillar, so an empty list is rejected.
+        public let pillars: [Pillar]?
+        /// The Amazon Resource Name (ARN) of the organizational profile to update.
+        public let profileArn: String
+
+        @inlinable
+        public init(businessOverview: String? = nil, clientToken: String? = UpdateAgentOrganizationalProfileRequest.idempotencyToken(), deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, pillars: [Pillar]? = nil, profileArn: String) {
+            self.businessOverview = businessOverview
+            self.clientToken = clientToken
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.displayName = displayName
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
+            self.pillars = pillars
+            self.profileArn = profileArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.businessOverview, forKey: .businessOverview)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.deletionProtection, forKey: .deletionProtection)
+            try container.encodeIfPresent(self.description, forKey: .description)
+            try container.encodeIfPresent(self.displayName, forKey: .displayName)
+            try container.encodeIfPresent(self.organizationalAggregationConfiguration, forKey: .organizationalAggregationConfiguration)
+            try container.encodeIfPresent(self.pillars, forKey: .pillars)
+            request.encodePath(self.profileArn, key: "profileArn")
+        }
+
+        public func validate(name: String) throws {
+            try self.organizationalAggregationConfiguration?.validate(name: "\(name).organizationalAggregationConfiguration")
+            try self.validate(self.pillars, name: "pillars", parent: name, max: 5)
+            try self.validate(self.pillars, name: "pillars", parent: name, min: 1)
+            try self.validate(self.profileArn, name: "profileArn", parent: name, max: 2048)
+            try self.validate(self.profileArn, name: "profileArn", parent: name, pattern: "^arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\\d{12}:agent-profile/([a-zA-Z0-9_-]+)$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case businessOverview = "businessOverview"
+            case clientToken = "clientToken"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case displayName = "displayName"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
+            case pillars = "pillars"
+        }
+    }
+
+    public struct UpdateAgentOrganizationalProfileResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the updated organizational profile.
+        public let arn: String
+        /// The business overview of the updated organizational profile.
+        public let businessOverview: String?
+        /// The timestamp when the organizational profile was created.
+        public let createdAt: Date
+        /// The identifier of the user or system that created this organizational profile.
+        public let createdBy: String
+        /// Indicates whether deletion protection is enabled.
+        public let deletionProtection: Bool?
+        /// A description of the updated organizational profile.
+        public let description: String?
+        /// The display name of the updated organizational profile.
+        public let displayName: String?
+        /// Indicates whether the profile is valid for manual architecture generation.
+        public let eligibleForArchitectureGeneration: Bool?
+        /// Indicates whether the profile is valid for scheduled recommendation generation.
+        public let eligibleForScheduledGeneration: Bool?
+        /// A map of field paths to error messages for invalid or missing input fields.
+        public let fieldErrors: [String: String]?
+        /// The timestamp when the organizational profile was last modified.
+        public let lastModifiedAt: Date?
+        /// The identifier of the user or system that last modified this organizational profile.
+        public let lastModifiedBy: String?
+        /// The system name of the updated organizational profile.
+        public let name: String
+        /// The organizational monitoring boundary for the updated profile.
+        public let organizationalAggregationConfiguration: OrganizationalAggregationConfiguration?
+        /// The identifier of the Amazon Web Services Organization this profile belongs to.
+        public let organizationId: String
+        /// The Amazon Web Services Well-Architected Framework pillars associated with the updated organizational profile.
+        public let pillars: [Pillar]
+
+        @inlinable
+        public init(arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, organizationalAggregationConfiguration: OrganizationalAggregationConfiguration? = nil, organizationId: String, pillars: [Pillar]) {
+            self.arn = arn
+            self.businessOverview = businessOverview
+            self.createdAt = createdAt
+            self.createdBy = createdBy
+            self.deletionProtection = deletionProtection
+            self.description = description
+            self.displayName = displayName
+            self.eligibleForArchitectureGeneration = eligibleForArchitectureGeneration
+            self.eligibleForScheduledGeneration = eligibleForScheduledGeneration
+            self.fieldErrors = fieldErrors
+            self.lastModifiedAt = lastModifiedAt
+            self.lastModifiedBy = lastModifiedBy
+            self.name = name
+            self.organizationalAggregationConfiguration = organizationalAggregationConfiguration
+            self.organizationId = organizationId
+            self.pillars = pillars
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case arn = "arn"
+            case businessOverview = "businessOverview"
+            case createdAt = "createdAt"
+            case createdBy = "createdBy"
+            case deletionProtection = "deletionProtection"
+            case description = "description"
+            case displayName = "displayName"
+            case eligibleForArchitectureGeneration = "eligibleForArchitectureGeneration"
+            case eligibleForScheduledGeneration = "eligibleForScheduledGeneration"
+            case fieldErrors = "fieldErrors"
+            case lastModifiedAt = "lastModifiedAt"
+            case lastModifiedBy = "lastModifiedBy"
+            case name = "name"
+            case organizationalAggregationConfiguration = "organizationalAggregationConfiguration"
+            case organizationId = "organizationId"
+            case pillars = "pillars"
+        }
+    }
+
     public struct UpdateAgentProfileRequest: AWSEncodableShape {
-        /// The updated aggregation configuration.
+        /// The updated aggregation configuration, as a list of per-account entries. Omit this field to keep the current entries, or supply an empty list to remove them all. The field remains set either way — an emptied configuration is read back as an empty list, not as an absent field.
         public let aggregationConfiguration: [AggregationConfiguration]?
-        /// The updated business overview for the profile.
+        /// The updated business overview for the profile. Omit this field to keep the current business overview, or supply an empty string to clear it; a cleared business overview is read back as absent rather than as an empty string.
         public let businessOverview: String?
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
         public let clientToken: String?
         /// Indicates whether deletion protection is enabled for the profile.
         public let deletionProtection: Bool?
-        /// The updated description of the profile.
+        /// The updated description of the profile. Omit this field to keep the current description, or supply an empty string to clear it; a cleared description is read back as absent rather than as an empty string.
         public let description: String?
-        /// The updated display name of the profile.
+        /// The updated display name of the profile. Omit this field to keep the current display name. A display name is required, so it cannot be cleared.
         public let displayName: String?
-        /// The updated ARN of the IAM execution role.
+        /// The updated ARN of the IAM execution role. Omit this field to keep the current execution role.
         public let executionRoleArn: String?
-        /// The updated Well-Architected Tool Framework pillars for the profile.
+        /// The updated Amazon Web Services Well-Architected Framework pillars for the profile. Omit this field to keep the current pillars. A profile must target at least one pillar, so an empty list is rejected.
         public let pillars: [Pillar]?
         /// The Amazon Resource Name (ARN) of the profile to update.
         public let profileArn: String
@@ -7336,7 +8663,7 @@ extension WellArchitected {
             try self.aggregationConfiguration?.forEach {
                 try $0.validate(name: "\(name).aggregationConfiguration[]")
             }
-            try self.validate(self.aggregationConfiguration, name: "aggregationConfiguration", parent: name, max: 100)
+            try self.validate(self.aggregationConfiguration, name: "aggregationConfiguration", parent: name, max: 1000)
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, max: 2048)
             try self.validate(self.executionRoleArn, name: "executionRoleArn", parent: name, pattern: "^arn:([a-z\\-]+):iam::\\d{12}:role/(service-role/)?[a-zA-Z0-9+=,.@\\-_]+$")
             try self.validate(self.pillars, name: "pillars", parent: name, max: 5)
@@ -7388,13 +8715,11 @@ extension WellArchitected {
         public let lastModifiedBy: String?
         /// The system name of the updated profile.
         public let name: String
-        /// The Well-Architected Tool Framework pillars associated with the updated profile.
+        /// The Amazon Web Services Well-Architected Framework pillars associated with the updated profile.
         public let pillars: [Pillar]
-        /// The tags associated with the updated profile.
-        public let tags: [Tag]?
 
         @inlinable
-        public init(aggregationConfiguration: [AggregationConfiguration], arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, pillars: [Pillar], tags: [Tag]? = nil) {
+        public init(aggregationConfiguration: [AggregationConfiguration], arn: String, businessOverview: String? = nil, createdAt: Date, createdBy: String, deletionProtection: Bool? = nil, description: String? = nil, displayName: String? = nil, eligibleForArchitectureGeneration: Bool? = nil, eligibleForScheduledGeneration: Bool? = nil, executionRoleArn: String, fieldErrors: [String: String]? = nil, lastModifiedAt: Date? = nil, lastModifiedBy: String? = nil, name: String, pillars: [Pillar]) {
             self.aggregationConfiguration = aggregationConfiguration
             self.arn = arn
             self.businessOverview = businessOverview
@@ -7411,7 +8736,6 @@ extension WellArchitected {
             self.lastModifiedBy = lastModifiedBy
             self.name = name
             self.pillars = pillars
-            self.tags = tags
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -7431,7 +8755,6 @@ extension WellArchitected {
             case lastModifiedBy = "lastModifiedBy"
             case name = "name"
             case pillars = "pillars"
-            case tags = "tags"
         }
     }
 

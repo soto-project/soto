@@ -122,7 +122,7 @@ extension AppFabric {
     }
 
     public enum Destination: AWSEncodableShape & AWSDecodableShape, Sendable {
-        /// Contains information about an Amazon Kinesis Data Firehose delivery stream.
+        /// Contains information about an Amazon Data Firehose delivery stream.
         case firehoseStream(FirehoseStream)
         /// Contains information about an Amazon S3 bucket.
         case s3Bucket(S3Bucket)
@@ -899,7 +899,7 @@ extension AppFabric {
     }
 
     public struct FirehoseStream: AWSEncodableShape & AWSDecodableShape {
-        /// The name of the Amazon Kinesis Data Firehose delivery stream.
+        /// The name of the Amazon Data Firehose delivery stream.
         public let streamName: String
 
         @inlinable

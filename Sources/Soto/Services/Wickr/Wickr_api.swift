@@ -412,23 +412,29 @@ public struct Wickr: AWSService {
     ///
     /// Parameters:
     ///   - accessLevel: The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.
+    ///   - clientToken: A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
     ///   - enablePremiumFreeTrial: Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period.
     ///   - encryptionKeyArn: The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.
     ///   - networkName: The name for the new network. Must be between 1 and 20 characters.
+    ///   - tags: The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.
     ///   - logger: Logger use during operation
     @inlinable
     public func createNetwork(
         accessLevel: AccessLevel,
+        clientToken: String? = CreateNetworkRequest.idempotencyToken(),
         enablePremiumFreeTrial: Bool? = nil,
         encryptionKeyArn: String? = nil,
         networkName: String,
+        tags: [String: String]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CreateNetworkResponse {
         let input = CreateNetworkRequest(
             accessLevel: accessLevel, 
+            clientToken: clientToken, 
             enablePremiumFreeTrial: enablePremiumFreeTrial, 
             encryptionKeyArn: encryptionKeyArn, 
-            networkName: networkName
+            networkName: networkName, 
+            tags: tags
         )
         return try await self.createNetwork(input, logger: logger)
     }
@@ -773,7 +779,7 @@ public struct Wickr: AWSService {
         return try await self.getNetworkSettings(input, logger: logger)
     }
 
-    /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+    /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
     @Sendable
     @inlinable
     public func getOidcInfo(_ input: GetOidcInfoRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOidcInfoResponse {
@@ -786,42 +792,18 @@ public struct Wickr: AWSService {
             logger: logger
         )
     }
-    /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings and optional token information if access token parameters are provided.
+    /// Retrieves the OpenID Connect (OIDC) configuration for a Wickr network, including SSO settings.
     ///
     /// Parameters:
-    ///   - certificate: The CA certificate for secure communication with the OIDC provider (optional).
-    ///   - clientId: The OAuth client ID for retrieving access tokens (optional).
-    ///   - clientSecret: The OAuth client secret for retrieving access tokens (optional).
-    ///   - code: The authorization code for retrieving access tokens (optional).
-    ///   - codeVerifier: The PKCE code verifier for enhanced security in the OAuth flow (optional).
-    ///   - grantType: The OAuth grant type for retrieving access tokens (optional).
     ///   - networkId: The ID of the Wickr network whose OIDC configuration will be retrieved.
-    ///   - redirectUri: The redirect URI for the OAuth flow (optional).
-    ///   - url: The URL for the OIDC provider (optional).
     ///   - logger: Logger use during operation
     @inlinable
     public func getOidcInfo(
-        certificate: String? = nil,
-        clientId: String? = nil,
-        clientSecret: String? = nil,
-        code: String? = nil,
-        codeVerifier: String? = nil,
-        grantType: String? = nil,
         networkId: String,
-        redirectUri: String? = nil,
-        url: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetOidcInfoResponse {
         let input = GetOidcInfoRequest(
-            certificate: certificate, 
-            clientId: clientId, 
-            clientSecret: clientSecret, 
-            code: code, 
-            codeVerifier: codeVerifier, 
-            grantType: grantType, 
-            networkId: networkId, 
-            redirectUri: redirectUri, 
-            url: url
+            networkId: networkId
         )
         return try await self.getOidcInfo(input, logger: logger)
     }
@@ -885,6 +867,35 @@ public struct Wickr: AWSService {
             networkId: networkId
         )
         return try await self.getSecurityGroup(input, logger: logger)
+    }
+
+    /// Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+    @Sendable
+    @inlinable
+    public func getServerlessDataRetentionResources(_ input: GetServerlessDataRetentionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetServerlessDataRetentionResourcesResponse {
+        try await self.client.execute(
+            operation: "GetServerlessDataRetentionResources", 
+            path: "/networks/{networkId}/data-retention-bots/serverless/resources", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the serverless data retention resources configured for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS keys.
+    ///
+    /// Parameters:
+    ///   - networkId: The ID of the Wickr network for which to retrieve serverless data retention resources.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getServerlessDataRetentionResources(
+        networkId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetServerlessDataRetentionResourcesResponse {
+        let input = GetServerlessDataRetentionResourcesRequest(
+            networkId: networkId
+        )
+        return try await self.getServerlessDataRetentionResources(input, logger: logger)
     }
 
     /// Retrieves detailed information about a specific user in a Wickr network, including their profile, status, and activity history.
@@ -1268,6 +1279,35 @@ public struct Wickr: AWSService {
         return try await self.listSecurityGroups(input, logger: logger)
     }
 
+    /// Lists the tags associated with a specified Wickr network.
+    @Sendable
+    @inlinable
+    public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
+        try await self.client.execute(
+            operation: "ListTagsForResource", 
+            path: "/tags/{arn}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the tags associated with a specified Wickr network.
+    ///
+    /// Parameters:
+    ///   - arn: The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTagsForResource(
+        arn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTagsForResourceResponse {
+        let input = ListTagsForResourceRequest(
+            arn: arn
+        )
+        return try await self.listTagsForResource(input, logger: logger)
+    }
+
     /// Retrieves a paginated list of users in a specified Wickr network. You can filter and sort the results based on various criteria such as name, status, or security group membership.
     @Sendable
     @inlinable
@@ -1322,6 +1362,44 @@ public struct Wickr: AWSService {
             username: username
         )
         return try await self.listUsers(input, logger: logger)
+    }
+
+    /// Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+    @Sendable
+    @inlinable
+    public func putServerlessDataRetentionResources(_ input: PutServerlessDataRetentionResourcesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> PutServerlessDataRetentionResourcesResponse {
+        try await self.client.execute(
+            operation: "PutServerlessDataRetentionResources", 
+            path: "/networks/{networkId}/data-retention-bots/serverless/resources", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Configures the serverless data retention resources for a Wickr network, including the Amazon S3 bucket and Amazon Web Services KMS key used to store retained data.
+    ///
+    /// Parameters:
+    ///   - kmsKeyArn: The ARN of the Amazon Web Services KMS key used to encrypt retained data.
+    ///   - networkId: The ID of the Wickr network for which to configure serverless data retention resources.
+    ///   - passwordRecoveryKmsKeyArn: The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.
+    ///   - s3BucketName: The name of the Amazon S3 bucket where retained data is stored.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func putServerlessDataRetentionResources(
+        kmsKeyArn: String,
+        networkId: String,
+        passwordRecoveryKmsKeyArn: String? = nil,
+        s3BucketName: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> PutServerlessDataRetentionResourcesResponse {
+        let input = PutServerlessDataRetentionResourcesRequest(
+            kmsKeyArn: kmsKeyArn, 
+            networkId: networkId, 
+            passwordRecoveryKmsKeyArn: passwordRecoveryKmsKeyArn, 
+            s3BucketName: s3BucketName
+        )
+        return try await self.putServerlessDataRetentionResources(input, logger: logger)
     }
 
     /// Registers and saves an OpenID Connect (OIDC) configuration for a Wickr network, enabling Single Sign-On (SSO) authentication through an identity provider.
@@ -1460,6 +1538,160 @@ public struct Wickr: AWSService {
             provider: provider
         )
         return try await self.registerOpentdfConfig(input, logger: logger)
+    }
+
+    /// Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+    @Sendable
+    @inlinable
+    public func registerServerlessDataRetentionPortfolio(_ input: RegisterServerlessDataRetentionPortfolioRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> RegisterServerlessDataRetentionPortfolioResponse {
+        try await self.client.execute(
+            operation: "RegisterServerlessDataRetentionPortfolio", 
+            path: "/networks/{networkId}/data-retention-bots/serverless/portfolio", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Registers a Wickr network for serverless data retention by associating the network with a Service Catalog portfolio, and returns the portfolio identifier.
+    ///
+    /// Parameters:
+    ///   - networkId: The ID of the Wickr network to register for serverless data retention.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func registerServerlessDataRetentionPortfolio(
+        networkId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> RegisterServerlessDataRetentionPortfolioResponse {
+        let input = RegisterServerlessDataRetentionPortfolioRequest(
+            networkId: networkId
+        )
+        return try await self.registerServerlessDataRetentionPortfolio(input, logger: logger)
+    }
+
+    /// Starts the serverless data retention bot device for a Wickr network.
+    @Sendable
+    @inlinable
+    public func startServerlessDataRetentionBotDevice(_ input: StartServerlessDataRetentionBotDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartServerlessDataRetentionBotDeviceResponse {
+        try await self.client.execute(
+            operation: "StartServerlessDataRetentionBotDevice", 
+            path: "/networks/{networkId}/data-retention-bots/device/start", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts the serverless data retention bot device for a Wickr network.
+    ///
+    /// Parameters:
+    ///   - networkId: The ID of the Wickr network for which to start the serverless data retention bot device.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startServerlessDataRetentionBotDevice(
+        networkId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartServerlessDataRetentionBotDeviceResponse {
+        let input = StartServerlessDataRetentionBotDeviceRequest(
+            networkId: networkId
+        )
+        return try await self.startServerlessDataRetentionBotDevice(input, logger: logger)
+    }
+
+    /// Stops the data retention bot device for a Wickr network.
+    @Sendable
+    @inlinable
+    public func stopDataRetentionBotDevice(_ input: StopDataRetentionBotDeviceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopDataRetentionBotDeviceResponse {
+        try await self.client.execute(
+            operation: "StopDataRetentionBotDevice", 
+            path: "/networks/{networkId}/data-retention-bots/device/stop", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops the data retention bot device for a Wickr network.
+    ///
+    /// Parameters:
+    ///   - dataRetentionType: The type of data retention bot device to stop. Valid values are serverless or dockerimage.
+    ///   - networkId: The ID of the Wickr network for which to stop the data retention bot device.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopDataRetentionBotDevice(
+        dataRetentionType: String,
+        networkId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StopDataRetentionBotDeviceResponse {
+        let input = StopDataRetentionBotDeviceRequest(
+            dataRetentionType: dataRetentionType, 
+            networkId: networkId
+        )
+        return try await self.stopDataRetentionBotDevice(input, logger: logger)
+    }
+
+    /// Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.
+    @Sendable
+    @inlinable
+    public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "TagResource", 
+            path: "/tags/{arn}", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Adds or updates tags for a specified Wickr network. If a tag key is already associated with the network, this operation replaces its value.
+    ///
+    /// Parameters:
+    ///   - arn: The Amazon Resource Name (ARN) of the network to tag. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+    ///   - tags: The tag key-value pairs to add or update.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func tagResource(
+        arn: String,
+        tags: [String: String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = TagResourceRequest(
+            arn: arn, 
+            tags: tags
+        )
+        return try await self.tagResource(input, logger: logger)
+    }
+
+    /// Removes the specified tag keys from a Wickr network.
+    @Sendable
+    @inlinable
+    public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws {
+        try await self.client.execute(
+            operation: "UntagResource", 
+            path: "/tags/{arn}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the specified tag keys from a Wickr network.
+    ///
+    /// Parameters:
+    ///   - arn: The Amazon Resource Name (ARN) of the network from which to remove tags. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+    ///   - tagKeys: The tag keys to remove from the network.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func untagResource(
+        arn: String,
+        tagKeys: [String],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws {
+        let input = UntagResourceRequest(
+            arn: arn, 
+            tagKeys: tagKeys
+        )
+        return try await self.untagResource(input, logger: logger)
     }
 
     /// Updates the properties of an existing bot in a Wickr network. This operation allows you to modify the bot's display name, security group, password, or suspension status.
@@ -1720,7 +1952,7 @@ public struct Wickr: AWSService {
 extension Wickr {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Wickr, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

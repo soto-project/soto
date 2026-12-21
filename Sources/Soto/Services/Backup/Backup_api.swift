@@ -380,6 +380,47 @@ public struct Backup: AWSService {
         return try await self.createLegalHold(input, logger: logger)
     }
 
+    /// Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance. Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault. Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.  Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+    @Sendable
+    @inlinable
+    public func createLocalBackupVault(_ input: CreateLocalBackupVaultInput, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateLocalBackupVaultOutput {
+        try await self.client.execute(
+            operation: "CreateLocalBackupVault", 
+            path: "/local-backup-vaults/{BackupVaultName}", 
+            httpMethod: .PUT, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a local backup vault for a backup appliance. A local backup vault represents, in the Amazon Web Services Cloud, the backup storage on a backup appliance that runs in your own environment. Recovery points in a local backup vault are stored on the appliance. Resources that you register with a backup appliance always back up to the appliance's local backup vault. To store those recovery points in the Amazon Web Services Cloud, copy them to a backup vault or a logically air-gapped backup vault. Each backup appliance can have one local backup vault. A local backup vault must be encrypted with a customer managed KMS key, and you can't change the key after you create the vault.  Do not include sensitive data, such as passport numbers, in the name of a backup vault.
+    ///
+    /// Parameters:
+    ///   - applianceArn: The Amazon Resource Name (ARN) of the backup appliance to associate with the local backup vault. The appliance must be activated and exist in the same account and Region. You cannot create a local backup vault for an appliance that is pending activation or being deleted.
+    ///   - backupVaultName: The name of the local backup vault. The local backup vault represents, in the Amazon Web Services Cloud, the backup storage on the backup appliance. Recovery points in a local backup vault are stored on the appliance, not in the Amazon Web Services Cloud. Backup vault names are unique to the account used to create them and the Amazon Web Services Region where they are created. They consist of letters, numbers, and hyphens.
+    ///   - backupVaultTags: The tags to assign to the local backup vault.
+    ///   - creatorRequestId: A unique string that identifies the request and allows failed requests to be retried without the risk of running the operation twice. This parameter is optional. If used, this parameter must contain 1 to 50 alphanumeric or '-_.' characters.
+    ///   - encryptionKeyArn: The ARN of the customer managed KMS key that is used to encrypt backups in the local backup vault; for example, arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab. A local backup vault can't use an Amazon Web Services owned key. You can't change the key after the vault is created.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createLocalBackupVault(
+        applianceArn: String,
+        backupVaultName: String,
+        backupVaultTags: [String: String]? = nil,
+        creatorRequestId: String? = CreateLocalBackupVaultInput.idempotencyToken(),
+        encryptionKeyArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateLocalBackupVaultOutput {
+        let input = CreateLocalBackupVaultInput(
+            applianceArn: applianceArn, 
+            backupVaultName: backupVaultName, 
+            backupVaultTags: backupVaultTags, 
+            creatorRequestId: creatorRequestId, 
+            encryptionKeyArn: encryptionKeyArn
+        )
+        return try await self.createLocalBackupVault(input, logger: logger)
+    }
+
     /// Creates a logical container to where backups may be copied. This request includes a name, the Region, the maximum number of retention days, the  minimum number of retention days, and optionally can include tags and a creator request  ID.  Do not include sensitive data, such as passport numbers, in the name of a backup vault.
     @Sendable
     @inlinable
@@ -3395,18 +3436,21 @@ public struct Backup: AWSService {
     /// Parameters:
     ///   - backupVaultEvents: An array of events that indicate the status of jobs to back up resources to the backup vault. For the list of supported events, common use cases, and code samples, see Notification options with Backup.
     ///   - backupVaultName: The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Amazon Web Services Region where they are created.
+    ///   - reportsInS3: The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that Backup could not back up or restore during a job. This parameter is supported only for local backup vaults.
     ///   - snsTopicArn: The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, arn:aws:sns:us-west-2:111122223333:MyVaultTopic.
     ///   - logger: Logger use during operation
     @inlinable
     public func putBackupVaultNotifications(
         backupVaultEvents: [BackupVaultEvent],
         backupVaultName: String,
+        reportsInS3: ReportsInS3Configuration? = nil,
         snsTopicArn: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws {
         let input = PutBackupVaultNotificationsInput(
             backupVaultEvents: backupVaultEvents, 
             backupVaultName: backupVaultName, 
+            reportsInS3: reportsInS3, 
             snsTopicArn: snsTopicArn
         )
         return try await self.putBackupVaultNotifications(input, logger: logger)
@@ -3996,16 +4040,19 @@ public struct Backup: AWSService {
     ///
     /// Parameters:
     ///   - resourceTypeManagementPreference: Enables or disables full Backup management of backups for a resource type. To enable full Backup management for DynamoDB along with  Backup's advanced DynamoDB backup features, follow the procedure to  enable advanced DynamoDB backup programmatically.
+    ///   - resourceTypeOptInIncremental: Specifies whether you opt in to incremental backups for each resource type in the Region. Opt in when you want to reduce backup storage and backup time for large resources that change infrequently. Incremental backup opt-in is currently available for Amazon DynamoDB. To view your current incremental backup settings, use the DescribeRegionSettings API. For the resource types that each Backup feature supports, see the Feature availability by resource table.
     ///   - resourceTypeOptInPreference: Updates the list of services along with the opt-in preferences for the Region. If resource assignments are only based on tags, then service opt-in settings are applied.  If a resource type is explicitly assigned to a backup plan, such as Amazon S3,  Amazon EC2, or Amazon RDS, it will be included in the  backup even if the opt-in is not enabled for that particular service.  If both a resource type and tags are specified in a resource assignment,  the resource type specified in the backup plan takes priority over the  tag condition. Service opt-in settings are disregarded in this situation.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateRegionSettings(
         resourceTypeManagementPreference: [String: Bool]? = nil,
+        resourceTypeOptInIncremental: [String: Bool]? = nil,
         resourceTypeOptInPreference: [String: Bool]? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws {
         let input = UpdateRegionSettingsInput(
             resourceTypeManagementPreference: resourceTypeManagementPreference, 
+            resourceTypeOptInIncremental: resourceTypeOptInIncremental, 
             resourceTypeOptInPreference: resourceTypeOptInPreference
         )
         return try await self.updateRegionSettings(input, logger: logger)
@@ -4155,7 +4202,7 @@ public struct Backup: AWSService {
 extension Backup {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Backup, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

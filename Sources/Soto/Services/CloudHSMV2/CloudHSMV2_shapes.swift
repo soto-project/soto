@@ -58,6 +58,7 @@ extension CloudHSMV2 {
         case initializeInProgress = "INITIALIZE_IN_PROGRESS"
         case initialized = "INITIALIZED"
         case modifyInProgress = "MODIFY_IN_PROGRESS"
+        case pendingRollback = "PENDING_ROLLBACK"
         case rollbackInProgress = "ROLLBACK_IN_PROGRESS"
         case uninitialized = "UNINITIALIZED"
         case updateInProgress = "UPDATE_IN_PROGRESS"

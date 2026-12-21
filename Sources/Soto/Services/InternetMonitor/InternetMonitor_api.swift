@@ -178,6 +178,7 @@ public struct InternetMonitor: AWSService {
             "cn-northwest-1": "internetmonitor-fips.cn-northwest-1.api.amazonwebservices.com.cn",
             "il-central-1": "internetmonitor-fips.il-central-1.api.aws",
             "mx-central-1": "internetmonitor-fips.mx-central-1.api.aws",
+            "sa-west-1": "internetmonitor-fips.sa-west-1.api.aws",
             "us-east-1": "internetmonitor-fips.us-east-1.amazonaws.com",
             "us-east-2": "internetmonitor-fips.us-east-2.amazonaws.com",
             "us-gov-east-1": "internetmonitor-fips.us-gov-east-1.api.aws",
@@ -849,7 +850,7 @@ public struct InternetMonitor: AWSService {
 extension InternetMonitor {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: InternetMonitor, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

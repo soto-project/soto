@@ -88,6 +88,21 @@ extension Kinesis {
         public var description: String { return self.rawValue }
     }
 
+    public enum QueueStartingPositionType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case atTimestamp = "AT_TIMESTAMP"
+        case latest = "LATEST"
+        case trimHorizon = "TRIM_HORIZON"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum QueueStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case active = "ACTIVE"
+        case creating = "CREATING"
+        case deleting = "DELETING"
+        case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RecordDistributionStrategy: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case auto = "AUTO"
         case userPartitionKey = "USER_PARTITION_KEY"
@@ -161,6 +176,12 @@ extension Kinesis {
         public var description: String { return self.rawValue }
     }
 
+    public enum TargetType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case builtIn = "BUILT_IN"
+        case none = "NONE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SubscribeToShardEventStream: AWSDecodableShape, Sendable {
         /// The processing of the request failed because of an unknown error, exception, or failure.
         case internalFailureException(InternalFailureException)
@@ -172,7 +193,7 @@ extension Kinesis {
         case kmsThrottlingException(KMSThrottlingException)
         case resourceInUseException(ResourceInUseException)
         case resourceNotFoundException(ResourceNotFoundException)
-        /// After you call SubscribeToShard, Kinesis Data Streams sends events of this type to your consumer. For an example of how to handle these events, see Enhanced Fan-Out Using the Kinesis Data Streams API.
+        /// After you call SubscribeToShard, Kinesis Data Streams sends events of this type to your consumer. For an example of how to handle these events, see Develop enhanced fan-out consumers with the Amazon Web Services SDK for Java.
         case subscribeToShardEvent(SubscribeToShardEvent)
 
         public init(from decoder: Decoder) throws {
@@ -233,6 +254,210 @@ extension Kinesis {
     }
 
     // MARK: Shapes
+
+    public struct AcknowledgeDeadLetterQueueRecordsErrorEntry: AWSDecodableShape {
+        /// A code identifying the type of failure. One of ResourceNotFoundException, InvalidArgumentException, ThrottlingException, or InternalFailureException.
+        public let errorCode: String
+        /// A description of the cause of the failure.
+        public let errorMessage: String?
+        /// The receipt handle of the record that was not acknowledged.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String? = nil, receiptHandle: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct AcknowledgeDeadLetterQueueRecordsInput: AWSEncodableShape {
+        /// The dead-letter records to acknowledge, identified by their receipt handles.
+        public let entries: [AcknowledgeDeadLetterQueueRecordsRequestEntry]
+        /// The ARN of the queue whose dead-letter records are acknowledged.
+        public let queueARN: String
+
+        @inlinable
+        public init(entries: [AcknowledgeDeadLetterQueueRecordsRequestEntry], queueARN: String) {
+            self.entries = entries
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.entries.forEach {
+                try $0.validate(name: "\(name).entries[]")
+            }
+            try self.validate(self.entries, name: "entries", parent: name, max: 10)
+            try self.validate(self.entries, name: "entries", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct AcknowledgeDeadLetterQueueRecordsOutput: AWSDecodableShape {
+        /// The records that were not acknowledged, each with the reason the entry failed.
+        public let failed: [AcknowledgeDeadLetterQueueRecordsErrorEntry]
+        /// The records that were acknowledged.
+        public let successful: [AcknowledgeDeadLetterQueueRecordsResultEntry]
+
+        @inlinable
+        public init(failed: [AcknowledgeDeadLetterQueueRecordsErrorEntry], successful: [AcknowledgeDeadLetterQueueRecordsResultEntry]) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
+    public struct AcknowledgeDeadLetterQueueRecordsRequestEntry: AWSEncodableShape {
+        /// The receipt handle of the record to acknowledge, as returned by ReceiveDeadLetterQueueRecords.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, max: 1024)
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct AcknowledgeDeadLetterQueueRecordsResultEntry: AWSDecodableShape {
+        /// The receipt handle of the record that was acknowledged.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct AcknowledgeQueueRecordsErrorEntry: AWSDecodableShape {
+        /// A code identifying the type of failure. One of ResourceNotFoundException, InvalidArgumentException, ThrottlingException, or InternalFailureException.
+        public let errorCode: String
+        /// A description of the cause of the failure.
+        public let errorMessage: String?
+        /// The receipt handle of the record that was not acknowledged.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String? = nil, receiptHandle: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct AcknowledgeQueueRecordsInput: AWSEncodableShape {
+        /// The records to acknowledge, identified by their receipt handles.
+        public let entries: [AcknowledgeQueueRecordsRequestEntry]
+        /// The ARN of the queue the records were received from.
+        public let queueARN: String
+
+        @inlinable
+        public init(entries: [AcknowledgeQueueRecordsRequestEntry], queueARN: String) {
+            self.entries = entries
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.entries.forEach {
+                try $0.validate(name: "\(name).entries[]")
+            }
+            try self.validate(self.entries, name: "entries", parent: name, max: 10)
+            try self.validate(self.entries, name: "entries", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct AcknowledgeQueueRecordsOutput: AWSDecodableShape {
+        /// The records that were not acknowledged, each with the reason the entry failed.
+        public let failed: [AcknowledgeQueueRecordsErrorEntry]
+        /// The records that were acknowledged.
+        public let successful: [AcknowledgeQueueRecordsResultEntry]
+
+        @inlinable
+        public init(failed: [AcknowledgeQueueRecordsErrorEntry], successful: [AcknowledgeQueueRecordsResultEntry]) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
+    public struct AcknowledgeQueueRecordsRequestEntry: AWSEncodableShape {
+        /// The receipt handle of the record to acknowledge, as returned by ReceiveQueueRecords.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, max: 1024)
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct AcknowledgeQueueRecordsResultEntry: AWSDecodableShape {
+        /// The receipt handle of the record that was acknowledged.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
 
     public struct AddTagsToStreamInput: AWSEncodableShape {
         /// The ARN of the stream.
@@ -721,6 +946,65 @@ extension Kinesis {
         }
     }
 
+    public struct CreateQueueInput: AWSEncodableShape {
+        /// The configuration attributes for the queue, including its visibility timeout and its dead-letter handling configuration.
+        public let queueAttributes: QueueAttributes?
+        /// A name for the queue. The name is scoped to the Amazon Web Services account and Region used by the request, so two queues in different accounts, or in the same account and different Regions, can have the same name.
+        public let queueName: String
+        /// The data stream the queue delivers records from, and the position in that stream where delivery begins. The list must contain exactly one entry, because a queue delivers records from a single data stream.
+        public let streamConfigurationList: [QueueStreamConfiguration]
+        /// A set of up to 50 key-value pairs to apply to the queue. You can also add, change, and remove tags after the queue is created with TagResource and UntagResource.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(queueAttributes: QueueAttributes? = nil, queueName: String, streamConfigurationList: [QueueStreamConfiguration], tags: [String: String]? = nil) {
+            self.queueAttributes = queueAttributes
+            self.queueName = queueName
+            self.streamConfigurationList = streamConfigurationList
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.queueAttributes?.validate(name: "\(name).queueAttributes")
+            try self.validate(self.queueName, name: "queueName", parent: name, max: 128)
+            try self.validate(self.queueName, name: "queueName", parent: name, min: 1)
+            try self.validate(self.queueName, name: "queueName", parent: name, pattern: "^[a-zA-Z0-9_.-]+$")
+            try self.streamConfigurationList.forEach {
+                try $0.validate(name: "\(name).streamConfigurationList[]")
+            }
+            try self.validate(self.streamConfigurationList, name: "streamConfigurationList", parent: name, max: 10000)
+            try self.validate(self.streamConfigurationList, name: "streamConfigurationList", parent: name, min: 1)
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+            try self.validate(self.tags, name: "tags", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueAttributes = "QueueAttributes"
+            case queueName = "QueueName"
+            case streamConfigurationList = "StreamConfigurationList"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateQueueOutput: AWSDecodableShape {
+        /// A description of the queue that was created.
+        public let queueDescription: QueueDescription
+
+        @inlinable
+        public init(queueDescription: QueueDescription) {
+            self.queueDescription = queueDescription
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueDescription = "QueueDescription"
+        }
+    }
+
     public struct CreateStreamInput: AWSEncodableShape {
         /// The maximum record size of a single record in kibibyte (KiB) that you can write to, and read from a stream.
         public let maxRecordSizeInKiB: Int?
@@ -773,6 +1057,29 @@ extension Kinesis {
             case streamName = "StreamName"
             case tags = "Tags"
             case warmThroughputMiBps = "WarmThroughputMiBps"
+        }
+    }
+
+    public struct DeadLetterConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The number of times a record can be received without being acknowledged before it becomes a dead-letter record. Required when TargetType is BUILT_IN. A queue that you create without DeadLetterConfiguration gets a MaxReceiveCount of 6.
+        public let maxReceiveCount: Int?
+        /// Whether dead-letter handling is enabled for the queue. BUILT_IN enables it: when a record has been received MaxReceiveCount times without being acknowledged, it becomes a dead-letter record and ReceiveQueueRecords no longer returns it. NONE disables it, and an unacknowledged record continues to be redelivered until it is acknowledged or its retention period ends.
+        public let targetType: TargetType
+
+        @inlinable
+        public init(maxReceiveCount: Int? = nil, targetType: TargetType) {
+            self.maxReceiveCount = maxReceiveCount
+            self.targetType = targetType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxReceiveCount, name: "maxReceiveCount", parent: name, max: 1000)
+            try self.validate(self.maxReceiveCount, name: "maxReceiveCount", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxReceiveCount = "MaxReceiveCount"
+            case targetType = "TargetType"
         }
     }
 
@@ -868,8 +1175,28 @@ extension Kinesis {
         }
     }
 
+    public struct DeleteQueueInput: AWSEncodableShape {
+        /// The ARN of the queue to delete.
+        public let queueARN: String
+
+        @inlinable
+        public init(queueARN: String) {
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueARN = "QueueARN"
+        }
+    }
+
     public struct DeleteResourcePolicyInput: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the data stream or consumer.
+        /// The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
         public let resourceARN: String
         /// Not Implemented. Reserved for future use.
         public let streamId: String?
@@ -883,7 +1210,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -896,7 +1223,7 @@ extension Kinesis {
     }
 
     public struct DeleteStreamInput: AWSEncodableShape {
-        /// If this parameter is unset (null) or if you set it to false, and the stream has registered consumers, the call to DeleteStream fails with a ResourceInUseException.
+        /// If this parameter is unset (null) or if you set it to false, and the stream has registered enhanced fan-out consumers, the call to DeleteStream fails with a ResourceInUseException. If you set it to true, DeleteStream deletes the stream and every consumer registered with it. This parameter does not apply to queues. A stream that has queues cannot be deleted until every queue on it is deleted with DeleteQueue, whatever this parameter is set to.
         public let enforceConsumerDeletion: Bool?
         /// The ARN of the stream.
         public let streamARN: String?
@@ -1061,6 +1388,40 @@ extension Kinesis {
             case onDemandStreamCountLimit = "OnDemandStreamCountLimit"
             case openShardCount = "OpenShardCount"
             case shardLimit = "ShardLimit"
+        }
+    }
+
+    public struct DescribeQueueInput: AWSEncodableShape {
+        /// The ARN of the queue to describe.
+        public let queueARN: String
+
+        @inlinable
+        public init(queueARN: String) {
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct DescribeQueueOutput: AWSDecodableShape {
+        /// A description of the queue.
+        public let queueDescription: QueueDescription
+
+        @inlinable
+        public init(queueDescription: QueueDescription) {
+            self.queueDescription = queueDescription
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueDescription = "QueueDescription"
         }
     }
 
@@ -1418,7 +1779,7 @@ extension Kinesis {
     }
 
     public struct GetResourcePolicyInput: AWSEncodableShape {
-        /// The Amazon Resource Name (ARN) of the data stream or consumer.
+        /// The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
         public let resourceARN: String
         /// Not Implemented. Reserved for future use.
         public let streamId: String?
@@ -1432,7 +1793,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -1735,6 +2096,58 @@ extension Kinesis {
         }
     }
 
+    public struct ListQueuesInput: AWSEncodableShape {
+        /// The maximum number of queue summaries to return in one response. The response might contain fewer summaries than this value, and might contain a NextToken even when it contains fewer.
+        public let maxResults: Int?
+        /// The NextToken returned by a previous ListQueues request. Use it to retrieve the next page of queue summaries.
+        public let nextToken: String?
+        /// Lists only the queues created on the specified data stream.
+        public let streamFilter: [QueueStreamFilter]?
+
+        @inlinable
+        public init(maxResults: Int? = nil, nextToken: String? = nil, streamFilter: [QueueStreamFilter]? = nil) {
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.streamFilter = streamFilter
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 10000)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 1048576)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.streamFilter?.forEach {
+                try $0.validate(name: "\(name).streamFilter[]")
+            }
+            try self.validate(self.streamFilter, name: "streamFilter", parent: name, max: 10000)
+            try self.validate(self.streamFilter, name: "streamFilter", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case streamFilter = "StreamFilter"
+        }
+    }
+
+    public struct ListQueuesOutput: AWSDecodableShape {
+        /// The token to pass to the next ListQueues request to retrieve the next page of queue summaries. This member is absent when no more queues are available.
+        public let nextToken: String?
+        /// A summary of each queue that matched the request.
+        public let queueSummaries: [QueueSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, queueSummaries: [QueueSummary]) {
+            self.nextToken = nextToken
+            self.queueSummaries = queueSummaries
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case queueSummaries = "QueueSummaries"
+        }
+    }
+
     public struct ListShardsInput: AWSEncodableShape {
         /// Specify this parameter to indicate that you want to list the shards starting with the shard whose ID immediately follows ExclusiveStartShardId. If you don't specify this parameter, the default behavior is for ListShards to list the shards starting with the first one in the stream. You cannot specify this parameter if you specify NextToken.
         public let exclusiveStartShardId: String?
@@ -1946,7 +2359,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -2378,7 +2791,7 @@ extension Kinesis {
     public struct PutResourcePolicyInput: AWSEncodableShape {
         /// Details of the resource policy. It must include the identity of the principal and the actions allowed on this resource. This is formatted as a JSON string.
         public let policy: String
-        /// The Amazon Resource Name (ARN) of the data stream or consumer.
+        /// The Amazon Resource Name (ARN) of a data stream, a queue, or an enhanced fan-out consumer.
         public let resourceARN: String
         /// Not Implemented. Reserved for future use.
         public let streamId: String?
@@ -2393,7 +2806,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -2403,6 +2816,320 @@ extension Kinesis {
             case policy = "Policy"
             case resourceARN = "ResourceARN"
             case streamId = "StreamId"
+        }
+    }
+
+    public struct QueueAttributes: AWSEncodableShape & AWSDecodableShape {
+        /// The dead-letter handling configuration for the queue. If you omit this attribute, dead-letter handling is enabled with a MaxReceiveCount of 6. If you specify it with a TargetType of BUILT_IN, you must also specify MaxReceiveCount.
+        public let deadLetterConfiguration: DeadLetterConfiguration?
+        /// The duration, in seconds, that a record is in flight and not visible to any consumer instance after it is received. A record that is not acknowledged before this duration elapses becomes visible in the queue again and can be received by any consumer instance. If you omit this attribute when you create a queue, the queue uses 30 seconds.
+        public let visibilityTimeoutSeconds: Int?
+
+        @inlinable
+        public init(deadLetterConfiguration: DeadLetterConfiguration? = nil, visibilityTimeoutSeconds: Int? = nil) {
+            self.deadLetterConfiguration = deadLetterConfiguration
+            self.visibilityTimeoutSeconds = visibilityTimeoutSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.deadLetterConfiguration?.validate(name: "\(name).deadLetterConfiguration")
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, max: 43200)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case deadLetterConfiguration = "DeadLetterConfiguration"
+            case visibilityTimeoutSeconds = "VisibilityTimeoutSeconds"
+        }
+    }
+
+    public struct QueueDescription: AWSDecodableShape {
+        /// The ARN of the queue. The resource identifier in the ARN is generated when the queue is created and is not derived from QueueName. Use the returned QueueARN to identify the queue in subsequent requests.
+        public let queueARN: String
+        /// The configuration attributes of the queue.
+        public let queueAttributes: QueueAttributes?
+        /// The time the queue was created.
+        public let queueCreationTimestamp: Date
+        /// The name of the queue.
+        public let queueName: String
+        /// The current status of the queue.
+        public let queueStatus: QueueStatus
+        /// The data stream the queue delivers records from, and the position in that stream where delivery begins. The list contains exactly one entry, because a queue delivers records from a single data stream.
+        public let streamConfigurationList: [QueueStreamConfiguration]
+
+        @inlinable
+        public init(queueARN: String, queueAttributes: QueueAttributes? = nil, queueCreationTimestamp: Date, queueName: String, queueStatus: QueueStatus, streamConfigurationList: [QueueStreamConfiguration]) {
+            self.queueARN = queueARN
+            self.queueAttributes = queueAttributes
+            self.queueCreationTimestamp = queueCreationTimestamp
+            self.queueName = queueName
+            self.queueStatus = queueStatus
+            self.streamConfigurationList = streamConfigurationList
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueARN = "QueueARN"
+            case queueAttributes = "QueueAttributes"
+            case queueCreationTimestamp = "QueueCreationTimestamp"
+            case queueName = "QueueName"
+            case queueStatus = "QueueStatus"
+            case streamConfigurationList = "StreamConfigurationList"
+        }
+    }
+
+    public struct QueueRecord: AWSDecodableShape {
+        /// The approximate time the record arrived in the data stream. The difference between this value and the current time is how long the record took to reach your queue consumer.
+        public let approximateArrivalTimestamp: Date
+        /// The data blob of the record. Amazon Kinesis Data Streams does not inspect, interpret, or change the data.
+        public let data: AWSBase64Data
+        /// The approximate time the record was first received from the queue.
+        public let firstReceiveTimestamp: Date
+        /// The partition key the record was written to the data stream with.
+        public let partitionKey: String?
+        /// The identifier you use to acknowledge this record, change its visibility, or restore it after it becomes a dead-letter record. A new receipt handle is issued each time the record is received.
+        public let receiptHandle: String
+        /// The number of times this record has been received without being acknowledged.
+        public let receiveCount: Int
+        /// The unique identifier of the record. This value stays the same across every delivery of the record, and it is the same in every queue on the stream that delivers the record. To identify a single delivery, use ReceiptHandle instead.
+        public let recordId: String
+
+        @inlinable
+        public init(approximateArrivalTimestamp: Date, data: AWSBase64Data, firstReceiveTimestamp: Date, partitionKey: String? = nil, receiptHandle: String, receiveCount: Int, recordId: String) {
+            self.approximateArrivalTimestamp = approximateArrivalTimestamp
+            self.data = data
+            self.firstReceiveTimestamp = firstReceiveTimestamp
+            self.partitionKey = partitionKey
+            self.receiptHandle = receiptHandle
+            self.receiveCount = receiveCount
+            self.recordId = recordId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case approximateArrivalTimestamp = "ApproximateArrivalTimestamp"
+            case data = "Data"
+            case firstReceiveTimestamp = "FirstReceiveTimestamp"
+            case partitionKey = "PartitionKey"
+            case receiptHandle = "ReceiptHandle"
+            case receiveCount = "ReceiveCount"
+            case recordId = "RecordId"
+        }
+    }
+
+    public struct QueueStartingPosition: AWSEncodableShape & AWSDecodableShape {
+        /// The approximate time from which the queue begins delivering records. Records that arrive at approximately this time or later are delivered. In a request, specify this value only when Type is AT_TIMESTAMP. It is required in that case, and specifying it for any other type returns a ValidationException. In a response, this value is approximate and reflects the queue's effective starting position. While the queue is CREATING, the response echoes what you configured: for AT_TIMESTAMP, the timestamp you provided, and for TRIM_HORIZON and LATEST, this member is absent because the effective position is not yet determined. Once the queue is ACTIVE, the response always includes this member. For AT_TIMESTAMP, it is the timestamp you provided or the earliest time the stream can be read from, whichever is later.
+        public let timestamp: Date?
+        /// You can set the starting position to one of the following values:  LATEST: Delivers records that arrive after you create the queue. This is the default.  TRIM_HORIZON: Start delivering at the last untrimmed record in the stream, which is the oldest record the stream still retains.  AT_TIMESTAMP: Delivers records that arrive at or after a time stamp that you provide.
+        public let type: QueueStartingPositionType
+
+        @inlinable
+        public init(timestamp: Date? = nil, type: QueueStartingPositionType) {
+            self.timestamp = timestamp
+            self.type = type
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case timestamp = "Timestamp"
+            case type = "Type"
+        }
+    }
+
+    public struct QueueStreamConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The position in the stream from which the queue begins delivering records. The default is LATEST.
+        public let startingPosition: QueueStartingPosition?
+        /// The ARN of the data stream.
+        public let streamARN: String
+
+        @inlinable
+        public init(startingPosition: QueueStartingPosition? = nil, streamARN: String) {
+            self.startingPosition = startingPosition
+            self.streamARN = streamARN
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.streamARN, name: "streamARN", parent: name, max: 2048)
+            try self.validate(self.streamARN, name: "streamARN", parent: name, min: 1)
+            try self.validate(self.streamARN, name: "streamARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case startingPosition = "StartingPosition"
+            case streamARN = "StreamARN"
+        }
+    }
+
+    public struct QueueStreamFilter: AWSEncodableShape {
+        /// The ARN of the data stream to filter on.
+        public let streamARN: String
+        /// The time the data stream was created. Specify this value to distinguish between a deleted stream and a stream that was recreated with the same name.
+        public let streamCreationTimestamp: Date?
+
+        @inlinable
+        public init(streamARN: String, streamCreationTimestamp: Date? = nil) {
+            self.streamARN = streamARN
+            self.streamCreationTimestamp = streamCreationTimestamp
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.streamARN, name: "streamARN", parent: name, max: 2048)
+            try self.validate(self.streamARN, name: "streamARN", parent: name, min: 1)
+            try self.validate(self.streamARN, name: "streamARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:stream/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case streamARN = "StreamARN"
+            case streamCreationTimestamp = "StreamCreationTimestamp"
+        }
+    }
+
+    public struct QueueStreamIdentifier: AWSDecodableShape {
+        /// The ARN of the data stream.
+        public let streamARN: String
+        /// The time the data stream was created.
+        public let streamCreationTimestamp: Date
+
+        @inlinable
+        public init(streamARN: String, streamCreationTimestamp: Date) {
+            self.streamARN = streamARN
+            self.streamCreationTimestamp = streamCreationTimestamp
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case streamARN = "StreamARN"
+            case streamCreationTimestamp = "StreamCreationTimestamp"
+        }
+    }
+
+    public struct QueueSummary: AWSDecodableShape {
+        /// The ARN of the queue.
+        public let queueARN: String
+        /// The time the queue was created.
+        public let queueCreationTimestamp: Date
+        /// The name of the queue.
+        public let queueName: String
+        /// The current status of the queue.
+        public let queueStatus: QueueStatus
+        /// The data stream the queue delivers records from.
+        public let streams: [QueueStreamIdentifier]
+
+        @inlinable
+        public init(queueARN: String, queueCreationTimestamp: Date, queueName: String, queueStatus: QueueStatus, streams: [QueueStreamIdentifier]) {
+            self.queueARN = queueARN
+            self.queueCreationTimestamp = queueCreationTimestamp
+            self.queueName = queueName
+            self.queueStatus = queueStatus
+            self.streams = streams
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueARN = "QueueARN"
+            case queueCreationTimestamp = "QueueCreationTimestamp"
+            case queueName = "QueueName"
+            case queueStatus = "QueueStatus"
+            case streams = "Streams"
+        }
+    }
+
+    public struct ReceiveDeadLetterQueueRecordsInput: AWSEncodableShape {
+        /// The maximum number of records to return. The queue never returns more dead-letter records than this value, and might return fewer. The default is 10.
+        public let limit: Int?
+        /// The ARN of the queue whose dead-letter records are received.
+        public let queueARN: String
+        /// The duration, in seconds, that the records returned by this request are in flight and not visible to any consumer instance. If you do not specify this value, the queue's visibility timeout is used.
+        public let visibilityTimeoutSeconds: Int?
+        /// The duration, in seconds, that the call waits for a record to become visible before returning. The default is 9.
+        public let waitTimeSeconds: Int?
+
+        @inlinable
+        public init(limit: Int? = nil, queueARN: String, visibilityTimeoutSeconds: Int? = nil, waitTimeSeconds: Int? = nil) {
+            self.limit = limit
+            self.queueARN = queueARN
+            self.visibilityTimeoutSeconds = visibilityTimeoutSeconds
+            self.waitTimeSeconds = waitTimeSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.limit, name: "limit", parent: name, max: 10)
+            try self.validate(self.limit, name: "limit", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, max: 43200)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, min: 0)
+            try self.validate(self.waitTimeSeconds, name: "waitTimeSeconds", parent: name, max: 20)
+            try self.validate(self.waitTimeSeconds, name: "waitTimeSeconds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case limit = "Limit"
+            case queueARN = "QueueARN"
+            case visibilityTimeoutSeconds = "VisibilityTimeoutSeconds"
+            case waitTimeSeconds = "WaitTimeSeconds"
+        }
+    }
+
+    public struct ReceiveDeadLetterQueueRecordsOutput: AWSDecodableShape {
+        /// The dead-letter records received from the queue. This list is empty when no dead-letter records are visible.
+        public let queueRecords: [QueueRecord]
+
+        @inlinable
+        public init(queueRecords: [QueueRecord]) {
+            self.queueRecords = queueRecords
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueRecords = "QueueRecords"
+        }
+    }
+
+    public struct ReceiveQueueRecordsInput: AWSEncodableShape {
+        /// The maximum number of records to return. The queue never returns more records than this value, and might return fewer. The default is 10.
+        public let limit: Int?
+        /// The ARN of the queue to receive records from.
+        public let queueARN: String
+        /// The duration, in seconds, that the records returned by this request are in flight and not visible to any consumer instance. If you do not specify this value, the queue's visibility timeout is used.
+        public let visibilityTimeoutSeconds: Int?
+        /// The duration, in seconds, that the call waits for a record to become visible before returning. The default is 9.
+        public let waitTimeSeconds: Int?
+
+        @inlinable
+        public init(limit: Int? = nil, queueARN: String, visibilityTimeoutSeconds: Int? = nil, waitTimeSeconds: Int? = nil) {
+            self.limit = limit
+            self.queueARN = queueARN
+            self.visibilityTimeoutSeconds = visibilityTimeoutSeconds
+            self.waitTimeSeconds = waitTimeSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.limit, name: "limit", parent: name, max: 10)
+            try self.validate(self.limit, name: "limit", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, max: 43200)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, min: 0)
+            try self.validate(self.waitTimeSeconds, name: "waitTimeSeconds", parent: name, max: 20)
+            try self.validate(self.waitTimeSeconds, name: "waitTimeSeconds", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case limit = "Limit"
+            case queueARN = "QueueARN"
+            case visibilityTimeoutSeconds = "VisibilityTimeoutSeconds"
+            case waitTimeSeconds = "WaitTimeSeconds"
+        }
+    }
+
+    public struct ReceiveQueueRecordsOutput: AWSDecodableShape {
+        /// The records received from the queue. This list is empty when no records are visible.
+        public let queueRecords: [QueueRecord]
+
+        @inlinable
+        public init(queueRecords: [QueueRecord]) {
+            self.queueRecords = queueRecords
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueRecords = "QueueRecords"
         }
     }
 
@@ -2588,6 +3315,108 @@ extension Kinesis {
 
         private enum CodingKeys: String, CodingKey {
             case message = "message"
+        }
+    }
+
+    public struct RestoreDeadLetterQueueRecordsErrorEntry: AWSDecodableShape {
+        /// A code identifying the type of failure. One of ResourceNotFoundException, InvalidArgumentException, ThrottlingException, or InternalFailureException.
+        public let errorCode: String
+        /// A description of the cause of the failure.
+        public let errorMessage: String?
+        /// The receipt handle of the record that was not restored.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String? = nil, receiptHandle: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct RestoreDeadLetterQueueRecordsInput: AWSEncodableShape {
+        /// The dead-letter records to restore, identified by their receipt handles.
+        public let entries: [RestoreDeadLetterQueueRecordsRequestEntry]
+        /// The ARN of the queue whose dead-letter records are restored.
+        public let queueARN: String
+
+        @inlinable
+        public init(entries: [RestoreDeadLetterQueueRecordsRequestEntry], queueARN: String) {
+            self.entries = entries
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.entries.forEach {
+                try $0.validate(name: "\(name).entries[]")
+            }
+            try self.validate(self.entries, name: "entries", parent: name, max: 10)
+            try self.validate(self.entries, name: "entries", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct RestoreDeadLetterQueueRecordsOutput: AWSDecodableShape {
+        /// The records that were not restored, each with the reason the entry failed.
+        public let failed: [RestoreDeadLetterQueueRecordsErrorEntry]
+        /// The records that were restored.
+        public let successful: [RestoreDeadLetterQueueRecordsResultEntry]
+
+        @inlinable
+        public init(failed: [RestoreDeadLetterQueueRecordsErrorEntry], successful: [RestoreDeadLetterQueueRecordsResultEntry]) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
+    public struct RestoreDeadLetterQueueRecordsRequestEntry: AWSEncodableShape {
+        /// The receipt handle of the record to restore, as returned by ReceiveDeadLetterQueueRecords.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, max: 1024)
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct RestoreDeadLetterQueueRecordsResultEntry: AWSDecodableShape {
+        /// The receipt handle of the record that was restored.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
         }
     }
 
@@ -3099,7 +3928,7 @@ extension Kinesis {
     public struct StreamDescriptionSummary: AWSDecodableShape {
         /// The number of channels associated with the stream.
         public let channelCount: Int?
-        /// The number of enhanced fan-out consumers registered with the stream.
+        /// The number of enhanced fan-out consumers registered with the stream. Queues are not included in this count, even though they share the stream's registered consumer limit with enhanced fan-out consumers. QueueCount reports the number of queues.
         public let consumerCount: Int?
         /// The encryption type used. This value is one of the following:    KMS     NONE
         public let encryptionType: EncryptionType?
@@ -3111,6 +3940,8 @@ extension Kinesis {
         public let maxRecordSizeInKiB: Int?
         /// The number of open shards in the stream.
         public let openShardCount: Int
+        /// The number of queues created on the data stream.
+        public let queueCount: Int?
         /// The record distribution strategy that the stream currently uses. A value of AUTO indicates that Amazon Kinesis Data Streams distributes records across shards using service-managed algorithms. A value of USER_PARTITION_KEY indicates that shard placement is determined by the partition key that producers supply. This field is only present for streams that use the on-demand capacity mode.
         public let recordDistributionStrategy: RecordDistributionStrategy?
         /// The current retention period, in hours.
@@ -3121,7 +3952,7 @@ extension Kinesis {
         public let streamCreationTimestamp: Date
         /// Not Implemented. Reserved for future use.
         public let streamId: String?
-        ///  Specifies the capacity mode to which you want to set your data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand ycapacity mode and a provisioned capacity mode for your data streams.
+        ///  Specifies the capacity mode to which you want to set your data stream. Currently, in Kinesis Data Streams, you can choose between an on-demand capacity mode and a provisioned capacity mode for your data streams.
         public let streamModeDetails: StreamModeDetails?
         /// The name of the stream being described.
         public let streamName: String
@@ -3131,7 +3962,7 @@ extension Kinesis {
         public let warmThroughput: WarmThroughputObject?
 
         @inlinable
-        public init(channelCount: Int? = nil, consumerCount: Int? = nil, encryptionType: EncryptionType? = nil, enhancedMonitoring: [EnhancedMetrics], keyId: String? = nil, maxRecordSizeInKiB: Int? = nil, openShardCount: Int, recordDistributionStrategy: RecordDistributionStrategy? = nil, retentionPeriodHours: Int, streamARN: String, streamCreationTimestamp: Date, streamId: String? = nil, streamModeDetails: StreamModeDetails? = nil, streamName: String, streamStatus: StreamStatus, warmThroughput: WarmThroughputObject? = nil) {
+        public init(channelCount: Int? = nil, consumerCount: Int? = nil, encryptionType: EncryptionType? = nil, enhancedMonitoring: [EnhancedMetrics], keyId: String? = nil, maxRecordSizeInKiB: Int? = nil, openShardCount: Int, queueCount: Int? = nil, recordDistributionStrategy: RecordDistributionStrategy? = nil, retentionPeriodHours: Int, streamARN: String, streamCreationTimestamp: Date, streamId: String? = nil, streamModeDetails: StreamModeDetails? = nil, streamName: String, streamStatus: StreamStatus, warmThroughput: WarmThroughputObject? = nil) {
             self.channelCount = channelCount
             self.consumerCount = consumerCount
             self.encryptionType = encryptionType
@@ -3139,6 +3970,7 @@ extension Kinesis {
             self.keyId = keyId
             self.maxRecordSizeInKiB = maxRecordSizeInKiB
             self.openShardCount = openShardCount
+            self.queueCount = queueCount
             self.recordDistributionStrategy = recordDistributionStrategy
             self.retentionPeriodHours = retentionPeriodHours
             self.streamARN = streamARN
@@ -3158,6 +3990,7 @@ extension Kinesis {
             case keyId = "KeyId"
             case maxRecordSizeInKiB = "MaxRecordSizeInKiB"
             case openShardCount = "OpenShardCount"
+            case queueCount = "QueueCount"
             case recordDistributionStrategy = "RecordDistributionStrategy"
             case retentionPeriodHours = "RetentionPeriodHours"
             case streamARN = "StreamARN"
@@ -3358,7 +4191,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -3396,7 +4229,7 @@ extension Kinesis {
         public func validate(name: String) throws {
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, max: 2048)
             try self.validate(self.resourceARN, name: "resourceARN", parent: name, min: 1)
-            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel)/\\S+$")
+            try self.validate(self.resourceARN, name: "resourceARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:.*(stream|channel|queue)/\\S+$")
             try self.validate(self.streamId, name: "streamId", parent: name, max: 24)
             try self.validate(self.streamId, name: "streamId", parent: name, min: 1)
             try self.validate(self.streamId, name: "streamId", parent: name, pattern: "^[a-z0-9]{20}-[a-z0-9]{3}$")
@@ -3490,6 +4323,114 @@ extension Kinesis {
         }
     }
 
+    public struct UpdateDeadLetterQueueRecordsVisibilityErrorEntry: AWSDecodableShape {
+        /// A code identifying the type of failure. One of ResourceNotFoundException, InvalidArgumentException, ThrottlingException, or InternalFailureException.
+        public let errorCode: String
+        /// A description of the cause of the failure.
+        public let errorMessage: String?
+        /// The receipt handle of the record whose visibility timeout was not changed.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String? = nil, receiptHandle: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct UpdateDeadLetterQueueRecordsVisibilityInput: AWSEncodableShape {
+        /// The dead-letter records whose visibility timeout is changed, identified by their receipt handles, and the new visibility timeout for each.
+        public let entries: [UpdateDeadLetterQueueRecordsVisibilityRequestEntry]
+        /// The ARN of the queue whose dead-letter records are updated.
+        public let queueARN: String
+
+        @inlinable
+        public init(entries: [UpdateDeadLetterQueueRecordsVisibilityRequestEntry], queueARN: String) {
+            self.entries = entries
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.entries.forEach {
+                try $0.validate(name: "\(name).entries[]")
+            }
+            try self.validate(self.entries, name: "entries", parent: name, max: 10)
+            try self.validate(self.entries, name: "entries", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct UpdateDeadLetterQueueRecordsVisibilityOutput: AWSDecodableShape {
+        /// The records whose visibility timeout was not changed, each with the reason the entry failed.
+        public let failed: [UpdateDeadLetterQueueRecordsVisibilityErrorEntry]
+        /// The records whose visibility timeout was changed.
+        public let successful: [UpdateDeadLetterQueueRecordsVisibilityResultEntry]
+
+        @inlinable
+        public init(failed: [UpdateDeadLetterQueueRecordsVisibilityErrorEntry], successful: [UpdateDeadLetterQueueRecordsVisibilityResultEntry]) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
+    public struct UpdateDeadLetterQueueRecordsVisibilityRequestEntry: AWSEncodableShape {
+        /// The receipt handle of the record, as returned by ReceiveDeadLetterQueueRecords.
+        public let receiptHandle: String
+        /// The new duration, in seconds, that the record is in flight and not visible to any consumer instance, measured from when this request is processed. Specify 0 to make the record visible immediately.
+        public let visibilityTimeoutSeconds: Int
+
+        @inlinable
+        public init(receiptHandle: String, visibilityTimeoutSeconds: Int) {
+            self.receiptHandle = receiptHandle
+            self.visibilityTimeoutSeconds = visibilityTimeoutSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, max: 1024)
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, min: 1)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, max: 43200)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+            case visibilityTimeoutSeconds = "VisibilityTimeoutSeconds"
+        }
+    }
+
+    public struct UpdateDeadLetterQueueRecordsVisibilityResultEntry: AWSDecodableShape {
+        /// The receipt handle of the record whose visibility timeout was changed.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
     public struct UpdateMaxRecordSizeInput: AWSEncodableShape {
         /// The maximum record size of a single record in KiB that you can write to, and read from a stream. Specify a value between 1024 and 10240 KiB (1 to 10 MiB). If you specify a value that is out of this range, UpdateMaxRecordSize sends back an ValidationException message.
         public let maxRecordSizeInKiB: Int
@@ -3520,6 +4461,153 @@ extension Kinesis {
             case maxRecordSizeInKiB = "MaxRecordSizeInKiB"
             case streamARN = "StreamARN"
             case streamId = "StreamId"
+        }
+    }
+
+    public struct UpdateQueueInput: AWSEncodableShape {
+        /// The ARN of the queue to update.
+        public let queueARN: String
+        /// The configuration attributes to apply to the queue. Attributes you do not specify are left unchanged.
+        public let queueAttributes: QueueAttributes
+
+        @inlinable
+        public init(queueARN: String, queueAttributes: QueueAttributes) {
+            self.queueARN = queueARN
+            self.queueAttributes = queueAttributes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+            try self.queueAttributes.validate(name: "\(name).queueAttributes")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueARN = "QueueARN"
+            case queueAttributes = "QueueAttributes"
+        }
+    }
+
+    public struct UpdateQueueOutput: AWSDecodableShape {
+        /// A description of the queue, including the updated attributes.
+        public let queueDescription: QueueDescription
+
+        @inlinable
+        public init(queueDescription: QueueDescription) {
+            self.queueDescription = queueDescription
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case queueDescription = "QueueDescription"
+        }
+    }
+
+    public struct UpdateQueueRecordsVisibilityErrorEntry: AWSDecodableShape {
+        /// A code identifying the type of failure. One of ResourceNotFoundException, InvalidArgumentException, ThrottlingException, or InternalFailureException.
+        public let errorCode: String
+        /// A description of the cause of the failure.
+        public let errorMessage: String?
+        /// The receipt handle of the record whose visibility timeout was not changed.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(errorCode: String, errorMessage: String? = nil, receiptHandle: String) {
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorCode = "ErrorCode"
+            case errorMessage = "ErrorMessage"
+            case receiptHandle = "ReceiptHandle"
+        }
+    }
+
+    public struct UpdateQueueRecordsVisibilityInput: AWSEncodableShape {
+        /// The records whose visibility timeout is changed, identified by their receipt handles, and the new visibility timeout for each.
+        public let entries: [UpdateQueueRecordsVisibilityRequestEntry]
+        /// The ARN of the queue the records were received from.
+        public let queueARN: String
+
+        @inlinable
+        public init(entries: [UpdateQueueRecordsVisibilityRequestEntry], queueARN: String) {
+            self.entries = entries
+            self.queueARN = queueARN
+        }
+
+        public func validate(name: String) throws {
+            try self.entries.forEach {
+                try $0.validate(name: "\(name).entries[]")
+            }
+            try self.validate(self.entries, name: "entries", parent: name, max: 10)
+            try self.validate(self.entries, name: "entries", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, max: 2048)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, min: 1)
+            try self.validate(self.queueARN, name: "queueARN", parent: name, pattern: "^arn:aws.*:kinesis:.*:\\d{12}:queue/\\S+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case entries = "Entries"
+            case queueARN = "QueueARN"
+        }
+    }
+
+    public struct UpdateQueueRecordsVisibilityOutput: AWSDecodableShape {
+        /// The records whose visibility timeout was not changed, each with the reason the entry failed.
+        public let failed: [UpdateQueueRecordsVisibilityErrorEntry]
+        /// The records whose visibility timeout was changed.
+        public let successful: [UpdateQueueRecordsVisibilityResultEntry]
+
+        @inlinable
+        public init(failed: [UpdateQueueRecordsVisibilityErrorEntry], successful: [UpdateQueueRecordsVisibilityResultEntry]) {
+            self.failed = failed
+            self.successful = successful
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failed = "Failed"
+            case successful = "Successful"
+        }
+    }
+
+    public struct UpdateQueueRecordsVisibilityRequestEntry: AWSEncodableShape {
+        /// The receipt handle of the record, as returned by ReceiveQueueRecords.
+        public let receiptHandle: String
+        /// The new duration, in seconds, that the record is in flight and not visible to any consumer instance, measured from when this request is processed. Specify 0 to make the record visible in the queue immediately.
+        public let visibilityTimeoutSeconds: Int
+
+        @inlinable
+        public init(receiptHandle: String, visibilityTimeoutSeconds: Int) {
+            self.receiptHandle = receiptHandle
+            self.visibilityTimeoutSeconds = visibilityTimeoutSeconds
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, max: 1024)
+            try self.validate(self.receiptHandle, name: "receiptHandle", parent: name, min: 1)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, max: 43200)
+            try self.validate(self.visibilityTimeoutSeconds, name: "visibilityTimeoutSeconds", parent: name, min: 0)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
+            case visibilityTimeoutSeconds = "VisibilityTimeoutSeconds"
+        }
+    }
+
+    public struct UpdateQueueRecordsVisibilityResultEntry: AWSDecodableShape {
+        /// The receipt handle of the record whose visibility timeout was changed.
+        public let receiptHandle: String
+
+        @inlinable
+        public init(receiptHandle: String) {
+            self.receiptHandle = receiptHandle
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case receiptHandle = "ReceiptHandle"
         }
     }
 
@@ -3760,6 +4848,7 @@ public struct KinesisErrorType: AWSErrorType {
         case provisionedThroughputExceededException = "ProvisionedThroughputExceededException"
         case resourceInUseException = "ResourceInUseException"
         case resourceNotFoundException = "ResourceNotFoundException"
+        case throttlingException = "ThrottlingException"
         case validationException = "ValidationException"
     }
 
@@ -3795,7 +4884,7 @@ public struct KinesisErrorType: AWSErrorType {
     public static var invalidArgumentException: Self { .init(.invalidArgumentException) }
     /// The ciphertext references a key that doesn't exist or that you don't have access to.
     public static var kmsAccessDeniedException: Self { .init(.kmsAccessDeniedException) }
-    /// The request was rejected because the specified customer master key (CMK) isn't enabled.
+    /// The request was rejected because the specified KMS key isn't enabled.
     public static var kmsDisabledException: Self { .init(.kmsDisabledException) }
     /// The request was rejected because the state of the specified resource isn't valid for this request. For more information, see How Key State Affects Use of a Customer Master Key in the Amazon Web Services Key Management Service Developer Guide.
     public static var kmsInvalidStateException: Self { .init(.kmsInvalidStateException) }
@@ -3813,7 +4902,9 @@ public struct KinesisErrorType: AWSErrorType {
     public static var resourceInUseException: Self { .init(.resourceInUseException) }
     /// The requested resource could not be found. The stream might not be specified correctly.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
-    /// Specifies that you tried to invoke this API for a data stream with the on-demand capacity mode. This API is only supported for data streams with the provisioned capacity mode.
+    /// The request was denied because the request rate is too high. Reduce the frequency of your requests, and retry them with exponential backoff.
+    public static var throttlingException: Self { .init(.throttlingException) }
+    /// The request failed validation. For example, a parameter value is not valid, a combination of parameters is not supported, or the operation is not supported for the stream's capacity mode. The error message describes the specific reason.
     public static var validationException: Self { .init(.validationException) }
 }
 

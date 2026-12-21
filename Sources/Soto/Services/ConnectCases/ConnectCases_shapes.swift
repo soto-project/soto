@@ -27,10 +27,21 @@ extension ConnectCases {
 
     public enum AuditEventType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case caseCreated = "Case.Created"
+        case caseMerged = "Case.Merged"
         case caseUpdated = "Case.Updated"
         case relatedItemCreated = "RelatedItem.Created"
         case relatedItemDeleted = "RelatedItem.Deleted"
         case relatedItemUpdated = "RelatedItem.Updated"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AutoIncludeFields: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// All fields on the case
+        case all = "All"
+        /// Custom fields only
+        case custom = "Custom"
+        /// System fields only
+        case system = "System"
         public var description: String { return self.rawValue }
     }
 
@@ -60,6 +71,20 @@ extension ConnectCases {
         case text = "Text"
         case url = "Url"
         case user = "User"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum IdentifierType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case id = "ID"
+        case name = "NAME"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum MergeStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        /// The merge finished and this case was the secondary. The case is closed and permanently read-only, but can be deleted.
+        case completed = "COMPLETED"
+        /// The merge is running. The primary and secondary cases can't be modified until it finishes.
+        case inProgress = "IN_PROGRESS"
         public var description: String { return self.rawValue }
     }
 
@@ -290,6 +315,41 @@ extension ConnectCases {
         }
     }
 
+    public enum CaseIdentifierUnion: AWSEncodableShape, Sendable {
+        /// The unique identifier of the case.
+        case caseId(String)
+        /// The reference ID of the case. Reference IDs are unique within a domain, and uniqueness isn't case sensitive.
+        case referenceId(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .caseId(let value):
+                try container.encode(value, forKey: .caseId)
+            case .referenceId(let value):
+                try container.encode(value, forKey: .referenceId)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .caseId(let value):
+                try self.validate(value, name: "caseId", parent: name, max: 500)
+                try self.validate(value, name: "caseId", parent: name, min: 1)
+                try self.validate(value, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            case .referenceId(let value):
+                try self.validate(value, name: "referenceId", parent: name, max: 50)
+                try self.validate(value, name: "referenceId", parent: name, min: 1)
+                try self.validate(value, name: "referenceId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseId = "caseId"
+            case referenceId = "referenceId"
+        }
+    }
+
     public enum CaseRuleDetails: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Which options are available in a child field based on the selected value in a parent field.
         case fieldOptions(FieldOptionsCaseRule)
@@ -457,6 +517,40 @@ extension ConnectCases {
         }
     }
 
+    public enum FieldIdentifierUnion: AWSEncodableShape, Sendable {
+        /// The unique identifier of the field.
+        case id(String)
+        /// The name of the field.
+        case name(String)
+
+        public func encode(to encoder: Encoder) throws {
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            switch self {
+            case .id(let value):
+                try container.encode(value, forKey: .id)
+            case .name(let value):
+                try container.encode(value, forKey: .name)
+            }
+        }
+
+        public func validate(name: String) throws {
+            switch self {
+            case .id(let value):
+                try self.validate(value, name: "id", parent: name, max: 500)
+                try self.validate(value, name: "id", parent: name, min: 1)
+            case .name(let value):
+                try self.validate(value, name: "name", parent: name, max: 100)
+                try self.validate(value, name: "name", parent: name, min: 1)
+                try self.validate(value, name: "name", parent: name, pattern: "^.*[\\S]$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case id = "id"
+            case name = "name"
+        }
+    }
+
     public enum FieldValueUnion: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Can be either null, or have a Boolean value type. Only one value can be provided.
         case booleanValue(Bool)
@@ -582,7 +676,7 @@ extension ConnectCases {
     public enum RelatedItemContent: AWSDecodableShape, Sendable {
         /// Represents the content of a comment to be returned to agents.
         case comment(CommentContent)
-        /// Represents the Amazon Connect case to be created as a related item.
+        /// Represents the Connect Customer case to be created as a related item.
         case connectCase(ConnectCaseContent)
         /// Represents the content of a contact to be returned to agents.
         case contact(ContactContent)
@@ -637,9 +731,9 @@ extension ConnectCases {
     public enum RelatedItemInputContent: AWSEncodableShape, Sendable {
         /// Represents the content of a comment to be returned to agents.
         case comment(CommentContent)
-        /// Represents the Amazon Connect case to be created as a related item.
+        /// Represents the Connect Customer case to be created as a related item.
         case connectCase(ConnectCaseInputContent)
-        /// Object representing a contact in Amazon Connect as an API request field.
+        /// Object representing a contact in Connect Customer as an API request field.
         case contact(Contact)
         /// Represents the content of a Custom type related item.
         case custom(CustomInputContent)
@@ -696,7 +790,7 @@ extension ConnectCases {
     public enum RelatedItemTypeFilter: AWSEncodableShape, Sendable {
         /// A filter for related items of type Comment.
         case comment(CommentFilter)
-        /// Represents the Amazon Connect case to be created as a related item.
+        /// Represents the Connect Customer case to be created as a related item.
         case connectCase(ConnectCaseFilter)
         /// A filter for related items of type Contact.
         case contact(ContactFilter)
@@ -755,6 +849,8 @@ extension ConnectCases {
     public enum RelatedItemUpdateContent: AWSEncodableShape, Sendable {
         case comment(CommentUpdateContent)
         case custom(CustomUpdateContent)
+        /// Represents the content of an SLA to be updated.
+        case sla(SlaUpdateContent)
 
         public func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
@@ -763,6 +859,8 @@ extension ConnectCases {
                 try container.encode(value, forKey: .comment)
             case .custom(let value):
                 try container.encode(value, forKey: .custom)
+            case .sla(let value):
+                try container.encode(value, forKey: .sla)
             }
         }
 
@@ -772,19 +870,22 @@ extension ConnectCases {
                 try value.validate(name: "\(name).comment")
             case .custom(let value):
                 try value.validate(name: "\(name).custom")
+            case .sla(let value):
+                try value.validate(name: "\(name).sla")
             }
         }
 
         private enum CodingKeys: String, CodingKey {
             case comment = "comment"
             case custom = "custom"
+            case sla = "sla"
         }
     }
 
     public enum UserUnion: AWSEncodableShape & AWSDecodableShape, Sendable {
         /// Any provided entity.
         case customEntity(String)
-        /// Represents the Amazon Connect ARN of the user.
+        /// Represents the Connect Customer ARN of the user.
         case userArn(String)
 
         public init(from decoder: Decoder) throws {
@@ -841,6 +942,8 @@ extension ConnectCases {
         public let eventId: String
         /// A list of Case Audit History event fields.
         public let fields: [AuditEventField]
+        /// Information about the merge that produced this audit event. Present only on audit events produced by a merge. For more information, see StartMergeCases.
+        public let mergeMetadata: AuditMergeMetadata?
         /// Information of the user which performed the audit.
         public let performedBy: AuditEventPerformedBy?
         /// Time at which an Audit History event took place.
@@ -848,13 +951,14 @@ extension ConnectCases {
         public var performedTime: Date
         /// The Type of the related item.
         public let relatedItemType: RelatedItemType?
-        /// The type of audit history event. Valid Values: Case.Created | Case.Updated | RelatedItem.Created | RelatedItem.Updated | RelatedItem.Deleted
+        /// The type of audit history event. Valid Values: Case.Created | Case.Updated | RelatedItem.Created | RelatedItem.Updated | RelatedItem.Deleted | Case.Merged   Case.Merged summarizes a merge on each of the two cases that took part in it.
         public let type: AuditEventType
 
         @inlinable
-        public init(eventId: String, fields: [AuditEventField], performedBy: AuditEventPerformedBy? = nil, performedTime: Date, relatedItemType: RelatedItemType? = nil, type: AuditEventType) {
+        public init(eventId: String, fields: [AuditEventField], mergeMetadata: AuditMergeMetadata? = nil, performedBy: AuditEventPerformedBy? = nil, performedTime: Date, relatedItemType: RelatedItemType? = nil, type: AuditEventType) {
             self.eventId = eventId
             self.fields = fields
+            self.mergeMetadata = mergeMetadata
             self.performedBy = performedBy
             self.performedTime = performedTime
             self.relatedItemType = relatedItemType
@@ -864,6 +968,7 @@ extension ConnectCases {
         private enum CodingKeys: String, CodingKey {
             case eventId = "eventId"
             case fields = "fields"
+            case mergeMetadata = "mergeMetadata"
             case performedBy = "performedBy"
             case performedTime = "performedTime"
             case relatedItemType = "relatedItemType"
@@ -910,6 +1015,28 @@ extension ConnectCases {
         }
     }
 
+    public struct AuditMergeMetadata: AWSDecodableShape {
+        /// The unique identifier of the merge. All audit events produced by the same merge, on both cases, have the same value. Use it to group the changes that a merge made.
+        public let mergeEventId: String
+        /// The unique identifier of the primary case of the merge.
+        public let primaryCaseId: String
+        /// The unique identifier of the secondary case of the merge.
+        public let secondaryCaseId: String
+
+        @inlinable
+        public init(mergeEventId: String, primaryCaseId: String, secondaryCaseId: String) {
+            self.mergeEventId = mergeEventId
+            self.primaryCaseId = primaryCaseId
+            self.secondaryCaseId = secondaryCaseId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case mergeEventId = "mergeEventId"
+            case primaryCaseId = "primaryCaseId"
+            case secondaryCaseId = "secondaryCaseId"
+        }
+    }
+
     public struct BasicLayout: AWSEncodableShape & AWSDecodableShape {
         /// This represents sections in a tab of the page layout.
         public let moreInfo: LayoutSections?
@@ -930,6 +1057,126 @@ extension ConnectCases {
         private enum CodingKeys: String, CodingKey {
             case moreInfo = "moreInfo"
             case topPanel = "topPanel"
+        }
+    }
+
+    public struct BatchCreateRelatedItemErrorEntry: AWSDecodableShape {
+        /// The identifiers of the case that the related item wasn't created for.
+        public let caseIdentifier: CaseIdentifier
+        /// The error code. For possible values, see failedItems.
+        public let errorCode: String
+        /// A message that describes the error.
+        public let errorMessage: String
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifier, errorCode: String, errorMessage: String) {
+            self.caseIdentifier = caseIdentifier
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+        }
+    }
+
+    public struct BatchCreateRelatedItemIdentifier: AWSEncodableShape {
+        /// The identifier of the case to associate the related item with. Specify either the case ID or the reference ID.
+        public let caseIdentifier: CaseIdentifierUnion
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifierUnion) {
+            self.caseIdentifier = caseIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.caseIdentifier.validate(name: "\(name).caseIdentifier")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+        }
+    }
+
+    public struct BatchCreateRelatedItemRequest: AWSEncodableShape {
+        /// The list of cases to associate the related item with. All cases must belong to the same domain.
+        public let cases: [BatchCreateRelatedItemIdentifier]
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs. If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a ConflictException.
+        public let clientToken: String?
+        /// The content of the related item to be created. The same content is applied to every case in the request. Only comment content is supported for batch creation.
+        public let content: RelatedItemInputContent
+        /// The unique identifier of the Cases domain.
+        public let domainId: String
+        /// The entity that created the related item.
+        public let performedBy: UserUnion?
+
+        @inlinable
+        public init(cases: [BatchCreateRelatedItemIdentifier], clientToken: String? = BatchCreateRelatedItemRequest.idempotencyToken(), content: RelatedItemInputContent, domainId: String, performedBy: UserUnion? = nil) {
+            self.cases = cases
+            self.clientToken = clientToken
+            self.content = content
+            self.domainId = domainId
+            self.performedBy = performedBy
+        }
+
+        public func validate(name: String) throws {
+            try self.cases.forEach {
+                try $0.validate(name: "\(name).cases[]")
+            }
+            try self.content.validate(name: "\(name).content")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
+            try self.performedBy?.validate(name: "\(name).performedBy")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cases = "cases"
+            case clientToken = "clientToken"
+            case content = "content"
+            case domainId = "domainId"
+            case performedBy = "performedBy"
+        }
+    }
+
+    public struct BatchCreateRelatedItemResponse: AWSDecodableShape {
+        /// The list of related items that were not created. Each entry includes an error code and message. Possible error codes include:    CASE_NOT_FOUND - No case exists with the specified case ID.    VALIDATION_ERROR - The request contains invalid input.    CONFLICT - Another operation is in progress on the case, such as a concurrent update or a merge of the case into another case.    THROTTLED - The request rate exceeded the allowed limit.    ACCESS_DENIED - The caller lacks permission to perform the operation.    SERVICE_QUOTA_EXCEEDED - The request exceeded a service quota.    DOMAIN_NOT_FOUND - The case domain was deleted while the request was being processed.    INTERNAL_ERROR - An unexpected error occurred on the server.
+        public let failedItems: [BatchCreateRelatedItemErrorEntry]
+        /// The list of related items that were successfully created and associated with their cases.
+        public let successfulItems: [BatchCreateRelatedItemSuccessEntry]
+
+        @inlinable
+        public init(failedItems: [BatchCreateRelatedItemErrorEntry], successfulItems: [BatchCreateRelatedItemSuccessEntry]) {
+            self.failedItems = failedItems
+            self.successfulItems = successfulItems
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failedItems = "failedItems"
+            case successfulItems = "successfulItems"
+        }
+    }
+
+    public struct BatchCreateRelatedItemSuccessEntry: AWSDecodableShape {
+        /// The identifiers of the case that the related item is associated with.
+        public let caseIdentifier: CaseIdentifier
+        /// The Amazon Resource Name (ARN) of the related item.
+        public let relatedItemArn: String
+        /// The unique identifier of the related item.
+        public let relatedItemId: String
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifier, relatedItemArn: String, relatedItemId: String) {
+            self.caseIdentifier = caseIdentifier
+            self.relatedItemArn = relatedItemArn
+            self.relatedItemId = relatedItemId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+            case relatedItemArn = "relatedItemArn"
+            case relatedItemId = "relatedItemId"
         }
     }
 
@@ -1093,6 +1340,141 @@ extension ConnectCases {
         }
     }
 
+    public struct BatchUpdateCaseErrorEntry: AWSDecodableShape {
+        /// The identifiers of the case that wasn't updated.
+        public let caseIdentifier: CaseIdentifier
+        /// The error code. For possible values, see failedCases.
+        public let errorCode: String
+        /// A message that describes the error.
+        public let errorMessage: String
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifier, errorCode: String, errorMessage: String) {
+            self.caseIdentifier = caseIdentifier
+            self.errorCode = errorCode
+            self.errorMessage = errorMessage
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+            case errorCode = "errorCode"
+            case errorMessage = "errorMessage"
+        }
+    }
+
+    public struct BatchUpdateCaseIdentifier: AWSEncodableShape {
+        /// The identifier of the case to update. Specify either the case ID or the reference ID.
+        public let caseIdentifier: CaseIdentifierUnion
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifierUnion) {
+            self.caseIdentifier = caseIdentifier
+        }
+
+        public func validate(name: String) throws {
+            try self.caseIdentifier.validate(name: "\(name).caseIdentifier")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+        }
+    }
+
+    public struct BatchUpdateCaseRequest: AWSEncodableShape {
+        /// The list of cases to update. All cases must belong to the same domain.
+        public let cases: [BatchUpdateCaseIdentifier]
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs. If you retry a request with the same client token, the service returns the original response instead of processing the request again. If you reuse a client token with different request parameters, the request fails with a ConflictException.
+        public let clientToken: String?
+        /// The ARN of the customer profile to associate with all cases in the request.
+        public let customerId: String?
+        /// The unique identifier of the Cases domain.
+        public let domainId: String
+        /// An array of objects, each with a fieldIdentifier and a value. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level title, status, or customerId parameters. Do not include title, status, or customerId in this list; set those values only through their top-level parameters. Duplicating them in fields results in a validation error.
+        public let fields: [FieldValueInput]
+        /// The entity that performed the action.
+        public let performedBy: UserUnion?
+        /// The status to apply to all cases in the request.
+        public let status: String?
+        /// The title to apply to all cases in the request.
+        public let title: String?
+
+        @inlinable
+        public init(cases: [BatchUpdateCaseIdentifier], clientToken: String? = BatchUpdateCaseRequest.idempotencyToken(), customerId: String? = nil, domainId: String, fields: [FieldValueInput], performedBy: UserUnion? = nil, status: String? = nil, title: String? = nil) {
+            self.cases = cases
+            self.clientToken = clientToken
+            self.customerId = customerId
+            self.domainId = domainId
+            self.fields = fields
+            self.performedBy = performedBy
+            self.status = status
+            self.title = title
+        }
+
+        public func validate(name: String) throws {
+            try self.cases.forEach {
+                try $0.validate(name: "\(name).cases[]")
+            }
+            try self.validate(self.customerId, name: "customerId", parent: name, max: 500)
+            try self.validate(self.customerId, name: "customerId", parent: name, min: 1)
+            try self.validate(self.customerId, name: "customerId", parent: name, pattern: "^[a-zA-Z0-9/_\\-:.]+$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
+            try self.fields.forEach {
+                try $0.validate(name: "\(name).fields[]")
+            }
+            try self.performedBy?.validate(name: "\(name).performedBy")
+            try self.validate(self.status, name: "status", parent: name, max: 100)
+            try self.validate(self.status, name: "status", parent: name, min: 1)
+            try self.validate(self.status, name: "status", parent: name, pattern: "^[a-zA-Z0-9_\\-\\s]+$")
+            try self.validate(self.title, name: "title", parent: name, max: 500)
+            try self.validate(self.title, name: "title", parent: name, min: 1)
+            try self.validate(self.title, name: "title", parent: name, pattern: "^[\\s\\S]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case cases = "cases"
+            case clientToken = "clientToken"
+            case customerId = "customerId"
+            case domainId = "domainId"
+            case fields = "fields"
+            case performedBy = "performedBy"
+            case status = "status"
+            case title = "title"
+        }
+    }
+
+    public struct BatchUpdateCaseResponse: AWSDecodableShape {
+        /// The list of cases that were not updated. Each entry includes an error code and message. Possible error codes include:    CASE_NOT_FOUND - No case exists with the specified case ID.    VALIDATION_ERROR - The request contains invalid input.    CONFLICT - Another operation is in progress on the case, such as a concurrent update or a merge of the case into another case.    THROTTLED - The request rate exceeded the allowed limit.    ACCESS_DENIED - The caller lacks permission to perform the operation.    SERVICE_QUOTA_EXCEEDED - The request exceeded a service quota.    DOMAIN_NOT_FOUND - The case domain was deleted while the request was being processed.    INTERNAL_ERROR - An unexpected error occurred on the server.
+        public let failedCases: [BatchUpdateCaseErrorEntry]
+        /// The list of cases that were successfully updated.
+        public let successfulCases: [BatchUpdateCaseSuccessEntry]
+
+        @inlinable
+        public init(failedCases: [BatchUpdateCaseErrorEntry], successfulCases: [BatchUpdateCaseSuccessEntry]) {
+            self.failedCases = failedCases
+            self.successfulCases = successfulCases
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case failedCases = "failedCases"
+            case successfulCases = "successfulCases"
+        }
+    }
+
+    public struct BatchUpdateCaseSuccessEntry: AWSDecodableShape {
+        /// The identifiers of the updated case.
+        public let caseIdentifier: CaseIdentifier
+
+        @inlinable
+        public init(caseIdentifier: CaseIdentifier) {
+            self.caseIdentifier = caseIdentifier
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseIdentifier = "caseIdentifier"
+        }
+    }
+
     public struct BooleanOperands: AWSEncodableShape & AWSDecodableShape {
         /// Represents the left hand operand in the condition.
         public let operandOne: OperandOne
@@ -1120,11 +1502,14 @@ extension ConnectCases {
     }
 
     public struct CaseEventIncludedData: AWSEncodableShape & AWSDecodableShape {
-        /// List of field identifiers.
+        /// Automatically include a category of fields in case event data, combined as a union with any fields specified in fields. Valid values are All (include all fields on the case), System (include all system fields), and Custom (include all custom fields). When this attribute is set, new fields added to the domain are picked up automatically without another call to PutCaseEventConfiguration. For the full behavior matrix and IAM requirements, see Case event streams in Connect Customer Cases in the Connect Customer Administrator Guide.
+        public let autoIncludeFields: AutoIncludeFields?
+        /// List of field identifiers to include in case event data.
         public let fields: [FieldIdentifier]
 
         @inlinable
-        public init(fields: [FieldIdentifier]) {
+        public init(autoIncludeFields: AutoIncludeFields? = nil, fields: [FieldIdentifier]) {
+            self.autoIncludeFields = autoIncludeFields
             self.fields = fields
         }
 
@@ -1135,7 +1520,30 @@ extension ConnectCases {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case autoIncludeFields = "autoIncludeFields"
             case fields = "fields"
+        }
+    }
+
+    public struct CaseIdentifier: AWSDecodableShape {
+        /// The unique identifier of the case.
+        public let caseId: String?
+        /// The reference ID of the case. Cases created before reference IDs were available don't have one.
+        public let referenceId: String?
+        /// The reference number of the case. Reference numbers aren't guaranteed to be unique. BatchUpdateCase and BatchCreateRelatedItem don't return this value.
+        public let referenceNumber: String?
+
+        @inlinable
+        public init(caseId: String? = nil, referenceId: String? = nil, referenceNumber: String? = nil) {
+            self.caseId = caseId
+            self.referenceId = referenceId
+            self.referenceNumber = referenceNumber
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case caseId = "caseId"
+            case referenceId = "referenceId"
+            case referenceNumber = "referenceNumber"
         }
     }
 
@@ -1162,21 +1570,28 @@ extension ConnectCases {
     }
 
     public struct CaseRuleIdentifier: AWSEncodableShape {
-        /// Unique identifier of a case rule.
-        public let id: String
+        /// Unique identifier of a case rule. Provide id or name, not both.
+        public let id: String?
+        /// The name of the case rule. You can provide name instead of id.
+        public let name: String?
 
         @inlinable
-        public init(id: String) {
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
+            self.name = name
         }
 
         public func validate(name: String) throws {
             try self.validate(self.id, name: "id", parent: name, max: 500)
             try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "id"
+            case name = "name"
         }
     }
 
@@ -1325,6 +1740,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1344,6 +1760,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1352,7 +1769,7 @@ extension ConnectCases {
     }
 
     public struct Contact: AWSEncodableShape {
-        /// A unique identifier of a contact in Amazon Connect.
+        /// A unique identifier of a contact in Connect Customer.
         public let contactArn: String
 
         @inlinable
@@ -1376,7 +1793,7 @@ extension ConnectCases {
         /// The difference between the InitiationTimestamp and the DisconnectTimestamp of the contact.
         @CustomCoding<ISO8601DateCoder>
         public var connectedToSystemTime: Date
-        /// A unique identifier of a contact in Amazon Connect.
+        /// A unique identifier of a contact in Connect Customer.
         public let contactArn: String
 
         @inlinable
@@ -1396,7 +1813,7 @@ extension ConnectCases {
     public struct ContactFilter: AWSEncodableShape {
         /// A list of channels to filter on for related items of type Contact.
         public let channel: [String]?
-        /// A unique identifier of a contact in Amazon Connect.
+        /// A unique identifier of a contact in Connect Customer.
         public let contactArn: String?
 
         @inlinable
@@ -1423,44 +1840,66 @@ extension ConnectCases {
     public struct CreateCaseRequest: AWSEncodableShape {
         /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see Making retries safe with idempotent APIs.
         public let clientToken: String?
+        /// The ARN of the customer profile to associate with the case. You can set it here or as the customer_id field in fields, but not both.
+        public let customerId: String?
         /// The unique identifier of the Cases domain.
         public let domainId: String
-        /// An array of objects with field ID (matching ListFields/DescribeField) and value union data.
-        public let fields: [FieldValue]
+        /// An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level title, status, and customerId parameters provide all the values that you set.
+        public let fields: [FieldValue]?
         public let performedBy: UserUnion?
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// The status of the case. You can set the status here or as the status field in fields, but not both.
+        public let status: String?
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
-        /// A unique identifier of a template.
-        public let templateId: String
+        /// A unique identifier of a template. Provide templateId or templateName, not both.
+        public let templateId: String?
+        /// The name of the template. You can provide templateName instead of templateId.
+        public let templateName: String?
+        /// The title of the case. You can set the title here or as the title field in fields, but not both.
+        public let title: String?
 
         @inlinable
-        public init(clientToken: String? = CreateCaseRequest.idempotencyToken(), domainId: String, fields: [FieldValue], performedBy: UserUnion? = nil, tags: [String: String]? = nil, templateId: String) {
+        public init(clientToken: String? = CreateCaseRequest.idempotencyToken(), customerId: String? = nil, domainId: String, fields: [FieldValue]? = nil, performedBy: UserUnion? = nil, status: String? = nil, tags: [String: String]? = nil, templateId: String? = nil, templateName: String? = nil, title: String? = nil) {
             self.clientToken = clientToken
+            self.customerId = customerId
             self.domainId = domainId
             self.fields = fields
             self.performedBy = performedBy
+            self.status = status
             self.tags = tags
             self.templateId = templateId
+            self.templateName = templateName
+            self.title = title
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            try container.encodeIfPresent(self.customerId, forKey: .customerId)
             request.encodePath(self.domainId, key: "domainId")
-            try container.encode(self.fields, forKey: .fields)
+            try container.encodeIfPresent(self.fields, forKey: .fields)
             try container.encodeIfPresent(self.performedBy, forKey: .performedBy)
+            try container.encodeIfPresent(self.status, forKey: .status)
             try container.encodeIfPresent(self.tags, forKey: .tags)
-            try container.encode(self.templateId, forKey: .templateId)
+            try container.encodeIfPresent(self.templateId, forKey: .templateId)
+            try container.encodeIfPresent(self.templateName, forKey: .templateName)
+            try container.encodeIfPresent(self.title, forKey: .title)
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.customerId, name: "customerId", parent: name, max: 500)
+            try self.validate(self.customerId, name: "customerId", parent: name, min: 1)
+            try self.validate(self.customerId, name: "customerId", parent: name, pattern: "^[a-zA-Z0-9/_\\-:.]+$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
-            try self.fields.forEach {
+            try self.fields?.forEach {
                 try $0.validate(name: "\(name).fields[]")
             }
             try self.performedBy?.validate(name: "\(name).performedBy")
+            try self.validate(self.status, name: "status", parent: name, max: 100)
+            try self.validate(self.status, name: "status", parent: name, min: 1)
+            try self.validate(self.status, name: "status", parent: name, pattern: "^[a-zA-Z0-9_\\-\\s]+$")
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
@@ -1471,14 +1910,24 @@ extension ConnectCases {
             try self.validate(self.tags, name: "tags", parent: name, max: 50)
             try self.validate(self.templateId, name: "templateId", parent: name, max: 500)
             try self.validate(self.templateId, name: "templateId", parent: name, min: 1)
+            try self.validate(self.templateName, name: "templateName", parent: name, max: 100)
+            try self.validate(self.templateName, name: "templateName", parent: name, min: 1)
+            try self.validate(self.templateName, name: "templateName", parent: name, pattern: "^.*[\\S]$")
+            try self.validate(self.title, name: "title", parent: name, max: 500)
+            try self.validate(self.title, name: "title", parent: name, min: 1)
+            try self.validate(self.title, name: "title", parent: name, pattern: "^[\\s\\S]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case clientToken = "clientToken"
+            case customerId = "customerId"
             case fields = "fields"
             case performedBy = "performedBy"
+            case status = "status"
             case tags = "tags"
             case templateId = "templateId"
+            case templateName = "templateName"
+            case title = "title"
         }
     }
 
@@ -1733,16 +2182,19 @@ extension ConnectCases {
         public let content: RelatedItemInputContent
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// Represents the creator of the related item.
         public let performedBy: UserUnion?
         /// The type of a related item.
         public let type: RelatedItemType
 
         @inlinable
-        public init(caseId: String, content: RelatedItemInputContent, domainId: String, performedBy: UserUnion? = nil, type: RelatedItemType) {
+        public init(caseId: String, content: RelatedItemInputContent, domainId: String, identifierType: IdentifierType? = nil, performedBy: UserUnion? = nil, type: RelatedItemType) {
             self.caseId = caseId
             self.content = content
             self.domainId = domainId
+            self.identifierType = identifierType
             self.performedBy = performedBy
             self.type = type
         }
@@ -1753,6 +2205,7 @@ extension ConnectCases {
             request.encodePath(self.caseId, key: "caseId")
             try container.encode(self.content, forKey: .content)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.performedBy, forKey: .performedBy)
             try container.encode(self.type, forKey: .type)
         }
@@ -1760,6 +2213,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.content.validate(name: "\(name).content")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
@@ -1800,7 +2254,7 @@ extension ConnectCases {
         public let layoutConfiguration: LayoutConfiguration?
         /// A name for the template. It must be unique per domain.
         public let name: String
-        /// A list of fields that must contain a value for a case to be successfully created with this template.
+        /// A list of fields that must contain a value for a case to be successfully created with this template. To require a Customer Profile when creating cases, include customer_id in this list. If customer_id is omitted, the Customer Profile field is optional and can be added, changed, or removed after case creation.
         public let requiredFields: [RequiredField]?
         /// A list of case rules (also known as case field conditions) on a template.
         public let rules: [TemplateRule]?
@@ -1962,11 +2416,14 @@ extension ConnectCases {
         public let caseId: String
         /// A unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
 
         @inlinable
-        public init(caseId: String, domainId: String) {
+        public init(caseId: String, domainId: String, identifierType: IdentifierType? = nil) {
             self.caseId = caseId
             self.domainId = domainId
+            self.identifierType = identifierType
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -1974,11 +2431,13 @@ extension ConnectCases {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.caseId, key: "caseId")
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
         }
@@ -1995,11 +2454,14 @@ extension ConnectCases {
         public let caseRuleId: String
         /// Unique identifier of a Cases domain.
         public let domainId: String
+        /// Specifies how to read caseRuleId. To identify the case rule by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
 
         @inlinable
-        public init(caseRuleId: String, domainId: String) {
+        public init(caseRuleId: String, domainId: String, identifierType: IdentifierType? = nil) {
             self.caseRuleId = caseRuleId
             self.domainId = domainId
+            self.identifierType = identifierType
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -2007,6 +2469,7 @@ extension ConnectCases {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.caseRuleId, key: "caseRuleId")
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
         }
 
         public func validate(name: String) throws {
@@ -2055,11 +2518,14 @@ extension ConnectCases {
         public let domainId: String
         /// Unique identifier of the field.
         public let fieldId: String
+        /// Specifies how to read fieldId. To identify the field by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
 
         @inlinable
-        public init(domainId: String, fieldId: String) {
+        public init(domainId: String, fieldId: String, identifierType: IdentifierType? = nil) {
             self.domainId = domainId
             self.fieldId = fieldId
+            self.identifierType = identifierType
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -2067,6 +2533,7 @@ extension ConnectCases {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
             request.encodePath(self.fieldId, key: "fieldId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
         }
 
         public func validate(name: String) throws {
@@ -2086,12 +2553,15 @@ extension ConnectCases {
     public struct DeleteLayoutRequest: AWSEncodableShape {
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The unique identifier of the layout.
         public let layoutId: String
 
         @inlinable
-        public init(domainId: String, layoutId: String) {
+        public init(domainId: String, identifierType: IdentifierType? = nil, layoutId: String) {
             self.domainId = domainId
+            self.identifierType = identifierType
             self.layoutId = layoutId
         }
 
@@ -2099,6 +2569,7 @@ extension ConnectCases {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.layoutId, key: "layoutId")
         }
 
@@ -2121,13 +2592,16 @@ extension ConnectCases {
         public let caseId: String
         /// A unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// A unique identifier of a related item.
         public let relatedItemId: String
 
         @inlinable
-        public init(caseId: String, domainId: String, relatedItemId: String) {
+        public init(caseId: String, domainId: String, identifierType: IdentifierType? = nil, relatedItemId: String) {
             self.caseId = caseId
             self.domainId = domainId
+            self.identifierType = identifierType
             self.relatedItemId = relatedItemId
         }
 
@@ -2136,12 +2610,14 @@ extension ConnectCases {
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.caseId, key: "caseId")
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.relatedItemId, key: "relatedItemId")
         }
 
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
             try self.validate(self.relatedItemId, name: "relatedItemId", parent: name, max: 500)
@@ -2158,12 +2634,15 @@ extension ConnectCases {
     public struct DeleteTemplateRequest: AWSEncodableShape {
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// A unique identifier of a template.
         public let templateId: String
 
         @inlinable
-        public init(domainId: String, templateId: String) {
+        public init(domainId: String, identifierType: IdentifierType? = nil, templateId: String) {
             self.domainId = domainId
+            self.identifierType = identifierType
             self.templateId = templateId
         }
 
@@ -2171,6 +2650,7 @@ extension ConnectCases {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.templateId, key: "templateId")
         }
 
@@ -2309,40 +2789,54 @@ extension ConnectCases {
     }
 
     public struct FieldIdentifier: AWSEncodableShape & AWSDecodableShape {
-        /// Unique identifier of a field.
-        public let id: String
+        /// Unique identifier of a field. Provide id or name, not both.
+        public let id: String?
+        /// The name of the field. You can provide name instead of id. PutCaseEventConfiguration and StartMergeCases don't support name.
+        public let name: String?
 
         @inlinable
-        public init(id: String) {
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
+            self.name = name
         }
 
         public func validate(name: String) throws {
             try self.validate(self.id, name: "id", parent: name, max: 500)
             try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "id"
+            case name = "name"
         }
     }
 
     public struct FieldItem: AWSEncodableShape & AWSDecodableShape {
-        /// Unique identifier of a field.
-        public let id: String
+        /// Unique identifier of a field. In a request, provide id or name, not both.
+        public let id: String?
+        /// The name of the field. In a request, you can provide name instead of id.
+        public let name: String?
 
         @inlinable
-        public init(id: String) {
+        public init(id: String? = nil, name: String? = nil) {
             self.id = id
+            self.name = name
         }
 
         public func validate(name: String) throws {
             try self.validate(self.id, name: "id", parent: name, max: 500)
             try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "id"
+            case name = "name"
         }
     }
 
@@ -2468,30 +2962,86 @@ extension ConnectCases {
     }
 
     public struct FieldValue: AWSEncodableShape & AWSDecodableShape {
-        /// Unique identifier of a field.
-        public let id: String
+        /// Unique identifier of a field. In a request, provide id or name, not both.
+        public let id: String?
+        /// The name of the field. In a request, you can provide name instead of id. In GetCase and SearchCases responses, this is the name of the field.
+        public let name: String?
         /// Union of potential field value types.
         public let value: FieldValueUnion
 
         @inlinable
-        public init(id: String, value: FieldValueUnion) {
+        public init(id: String? = nil, name: String? = nil, value: FieldValueUnion) {
             self.id = id
+            self.name = name
             self.value = value
         }
 
         public func validate(name: String) throws {
             try self.validate(self.id, name: "id", parent: name, max: 500)
             try self.validate(self.id, name: "id", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case id = "id"
+            case name = "name"
             case value = "value"
         }
     }
 
+    public struct FieldValueInput: AWSEncodableShape {
+        /// The field to update, identified by field ID or field name.
+        public let fieldIdentifier: FieldIdentifierUnion
+        /// The value to set for the field.
+        public let value: FieldValueUnion
+
+        @inlinable
+        public init(fieldIdentifier: FieldIdentifierUnion, value: FieldValueUnion) {
+            self.fieldIdentifier = fieldIdentifier
+            self.value = value
+        }
+
+        public func validate(name: String) throws {
+            try self.fieldIdentifier.validate(name: "\(name).fieldIdentifier")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldIdentifier = "fieldIdentifier"
+            case value = "value"
+        }
+    }
+
+    public struct FieldsConfiguration: AWSEncodableShape {
+        /// The fields whose values to take from the source case. Each field must exist on the source case and must be a field that can be merged. Don't list the same field more than once.
+        public let fieldIds: [FieldIdentifier]
+        /// The unique identifier of the case to take the field values from. This must be the secondary case.
+        public let sourceCaseId: String
+
+        @inlinable
+        public init(fieldIds: [FieldIdentifier], sourceCaseId: String) {
+            self.fieldIds = fieldIds
+            self.sourceCaseId = sourceCaseId
+        }
+
+        public func validate(name: String) throws {
+            try self.fieldIds.forEach {
+                try $0.validate(name: "\(name).fieldIds[]")
+            }
+            try self.validate(self.sourceCaseId, name: "sourceCaseId", parent: name, max: 500)
+            try self.validate(self.sourceCaseId, name: "sourceCaseId", parent: name, min: 1)
+            try self.validate(self.sourceCaseId, name: "sourceCaseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldIds = "fieldIds"
+            case sourceCaseId = "sourceCaseId"
+        }
+    }
+
     public struct FileContent: AWSEncodableShape & AWSDecodableShape {
-        /// The Amazon Resource Name (ARN) of a File in Amazon Connect.
+        /// The Amazon Resource Name (ARN) of a File in Connect Customer.
         public let fileArn: String
 
         @inlinable
@@ -2558,6 +3108,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 9000)
@@ -2629,16 +3180,19 @@ extension ConnectCases {
         public let caseId: String
         /// The unique identifier of the Cases domain.
         public let domainId: String
-        /// A list of unique field identifiers.
-        public let fields: [FieldIdentifier]
+        /// A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.
+        public let fields: [FieldIdentifier]?
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
         public let nextToken: String?
 
         @inlinable
-        public init(caseId: String, domainId: String, fields: [FieldIdentifier], nextToken: String? = nil) {
+        public init(caseId: String, domainId: String, fields: [FieldIdentifier]? = nil, identifierType: IdentifierType? = nil, nextToken: String? = nil) {
             self.caseId = caseId
             self.domainId = domainId
             self.fields = fields
+            self.identifierType = identifierType
             self.nextToken = nextToken
         }
 
@@ -2647,16 +3201,18 @@ extension ConnectCases {
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.caseId, key: "caseId")
             request.encodePath(self.domainId, key: "domainId")
-            try container.encode(self.fields, forKey: .fields)
+            try container.encodeIfPresent(self.fields, forKey: .fields)
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
-            try self.fields.forEach {
+            try self.fields?.forEach {
                 try $0.validate(name: "\(name).fields[]")
             }
             try self.validate(self.nextToken, name: "nextToken", parent: name, max: 9000)
@@ -2673,7 +3229,7 @@ extension ConnectCases {
         public let fields: [FieldValue]
         /// The token for the next set of results. This is null if there are no more results to return.
         public let nextToken: String?
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// A unique identifier of a template.
         public let templateId: String
@@ -2713,7 +3269,7 @@ extension ConnectCases {
         public let name: String
         /// Represents what rule type should take place, under what conditions.
         public let rule: CaseRuleDetails
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
 
         @inlinable
@@ -2777,7 +3333,7 @@ extension ConnectCases {
         public let domainStatus: DomainStatus
         /// The name of the Cases domain.
         public let name: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
 
         @inlinable
@@ -2821,7 +3377,7 @@ extension ConnectCases {
         public let name: String
         /// Namespace of the field.
         public let namespace: FieldNamespace
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// Type of the field.
         public let type: FieldType
@@ -2859,12 +3415,15 @@ extension ConnectCases {
     public struct GetLayoutRequest: AWSEncodableShape {
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The unique identifier of the layout.
         public let layoutId: String
 
         @inlinable
-        public init(domainId: String, layoutId: String) {
+        public init(domainId: String, identifierType: IdentifierType? = nil, layoutId: String) {
             self.domainId = domainId
+            self.identifierType = identifierType
             self.layoutId = layoutId
         }
 
@@ -2872,6 +3431,7 @@ extension ConnectCases {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.layoutId, key: "layoutId")
         }
 
@@ -2902,7 +3462,7 @@ extension ConnectCases {
         public let layoutId: String
         /// The name of the layout. It must be unique.
         public let name: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
 
         @inlinable
@@ -2929,15 +3489,70 @@ extension ConnectCases {
         }
     }
 
+    public struct GetMergeCasesStatusRequest: AWSEncodableShape {
+        /// The unique identifier of the case. This can be the primary case or the secondary case of a merge.
+        public let caseId: String
+        /// The unique identifier of the Cases domain.
+        public let domainId: String
+
+        @inlinable
+        public init(caseId: String, domainId: String) {
+            self.caseId = caseId
+            self.domainId = domainId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.caseId, key: "caseId")
+            request.encodePath(self.domainId, key: "domainId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
+            try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetMergeCasesStatusResponse: AWSDecodableShape {
+        /// The unique identifier of the primary case of the merge.
+        public let primaryCaseId: String?
+        /// The unique identifiers of the secondary cases of the merge.
+        public let secondaryCaseIds: [String]?
+        /// The merge status of the case.
+        public let status: MergeStatus
+
+        @inlinable
+        public init(primaryCaseId: String? = nil, secondaryCaseIds: [String]? = nil, status: MergeStatus) {
+            self.primaryCaseId = primaryCaseId
+            self.secondaryCaseIds = secondaryCaseIds
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case primaryCaseId = "primaryCaseId"
+            case secondaryCaseIds = "secondaryCaseIds"
+            case status = "status"
+        }
+    }
+
     public struct GetTemplateRequest: AWSEncodableShape {
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// A unique identifier of a template.
         public let templateId: String
 
         @inlinable
-        public init(domainId: String, templateId: String) {
+        public init(domainId: String, identifierType: IdentifierType? = nil, templateId: String) {
             self.domainId = domainId
+            self.identifierType = identifierType
             self.templateId = templateId
         }
 
@@ -2945,6 +3560,7 @@ extension ConnectCases {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             _ = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.templateId, key: "templateId")
         }
 
@@ -2981,7 +3597,7 @@ extension ConnectCases {
         public let status: TemplateStatus
         /// Defines tag propagation configuration for resources created within a domain. Tags specified here will be automatically applied to resources being created for the specified resource type.
         public let tagPropagationConfigurations: [TagPropagationConfiguration]?
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// The Amazon Resource Name (ARN) of the template.
         public let templateArn: String
@@ -3071,21 +3687,28 @@ extension ConnectCases {
     }
 
     public struct LayoutConfiguration: AWSEncodableShape & AWSDecodableShape {
-        ///  Unique identifier of a layout.
+        ///  Unique identifier of a layout. In a request, provide defaultLayout or defaultLayoutName, not both.
         public let defaultLayout: String?
+        /// The name of the default layout. In a request, you can provide defaultLayoutName instead of defaultLayout.
+        public let defaultLayoutName: String?
 
         @inlinable
-        public init(defaultLayout: String? = nil) {
+        public init(defaultLayout: String? = nil, defaultLayoutName: String? = nil) {
             self.defaultLayout = defaultLayout
+            self.defaultLayoutName = defaultLayoutName
         }
 
         public func validate(name: String) throws {
             try self.validate(self.defaultLayout, name: "defaultLayout", parent: name, max: 500)
             try self.validate(self.defaultLayout, name: "defaultLayout", parent: name, min: 1)
+            try self.validate(self.defaultLayoutName, name: "defaultLayoutName", parent: name, max: 100)
+            try self.validate(self.defaultLayoutName, name: "defaultLayoutName", parent: name, min: 1)
+            try self.validate(self.defaultLayoutName, name: "defaultLayoutName", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case defaultLayout = "defaultLayout"
+            case defaultLayoutName = "defaultLayoutName"
         }
     }
 
@@ -3184,7 +3807,7 @@ extension ConnectCases {
     }
 
     public struct ListCasesForContactRequest: AWSEncodableShape {
-        /// A unique identifier of a contact in Amazon Connect.
+        /// A unique identifier of a contact in Connect Customer.
         public let contactArn: String
         /// The unique identifier of the Cases domain.
         public let domainId: String
@@ -3483,7 +4106,7 @@ extension ConnectCases {
     }
 
     public struct ListTagsForResourceResponse: AWSDecodableShape {
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
 
         @inlinable
@@ -3629,6 +4252,32 @@ extension ConnectCases {
         }
     }
 
+    public struct RelatedItemsConfiguration: AWSEncodableShape {
+        /// Whether to move Comment related items to the primary case.
+        public let comment: Bool?
+        /// Whether to move Case related items to the primary case. If the primary case already links to the same case, the secondary case's link is removed instead of moved.
+        public let connectCase: Bool?
+        /// Whether to move Contact related items to the primary case. If the same contact is related to both cases, the primary case keeps its related item and gets any tag keys that only the secondary case's related item has.
+        public let contact: Bool?
+        /// Whether to move Custom related items to the primary case.
+        public let custom: Bool?
+
+        @inlinable
+        public init(comment: Bool? = nil, connectCase: Bool? = nil, contact: Bool? = nil, custom: Bool? = nil) {
+            self.comment = comment
+            self.connectCase = connectCase
+            self.contact = contact
+            self.custom = custom
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case comment = "comment"
+            case connectCase = "connectCase"
+            case contact = "contact"
+            case custom = "custom"
+        }
+    }
+
     public struct RequiredCaseRule: AWSEncodableShape & AWSDecodableShape {
         /// List of conditions for the required rule; the first condition to evaluate to true dictates the value of the rule.
         public let conditions: [BooleanCondition]
@@ -3655,21 +4304,28 @@ extension ConnectCases {
     }
 
     public struct RequiredField: AWSEncodableShape & AWSDecodableShape {
-        /// Unique identifier of a field.
-        public let fieldId: String
+        /// Unique identifier of a field. In a request, provide fieldId or name, not both.
+        public let fieldId: String?
+        /// The name of the field. In a request, you can provide name instead of fieldId.
+        public let name: String?
 
         @inlinable
-        public init(fieldId: String) {
+        public init(fieldId: String? = nil, name: String? = nil) {
             self.fieldId = fieldId
+            self.name = name
         }
 
         public func validate(name: String) throws {
             try self.validate(self.fieldId, name: "fieldId", parent: name, max: 500)
             try self.validate(self.fieldId, name: "fieldId", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, max: 100)
+            try self.validate(self.name, name: "name", parent: name, min: 1)
+            try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
         }
 
         private enum CodingKeys: String, CodingKey {
             case fieldId = "fieldId"
+            case name = "name"
         }
     }
 
@@ -3771,7 +4427,7 @@ extension ConnectCases {
         public let performedBy: UserUnion?
         /// Unique identifier of a related item.
         public let relatedItemId: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// Type of a related item.
         public let type: RelatedItemType
@@ -3905,7 +4561,7 @@ extension ConnectCases {
         public let caseId: String
         /// List of case field values.
         public let fields: [FieldValue]
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// A unique identifier of a template.
         public let templateId: String
@@ -3933,16 +4589,19 @@ extension ConnectCases {
         public let domainId: String
         /// The list of types of related items and their parameters to use for filtering.
         public let filters: [RelatedItemTypeFilter]?
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The maximum number of results to return per page.
         public let maxResults: Int?
         /// The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
         public let nextToken: String?
 
         @inlinable
-        public init(caseId: String, domainId: String, filters: [RelatedItemTypeFilter]? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+        public init(caseId: String, domainId: String, filters: [RelatedItemTypeFilter]? = nil, identifierType: IdentifierType? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
             self.caseId = caseId
             self.domainId = domainId
             self.filters = filters
+            self.identifierType = identifierType
             self.maxResults = maxResults
             self.nextToken = nextToken
         }
@@ -3953,6 +4612,7 @@ extension ConnectCases {
             request.encodePath(self.caseId, key: "caseId")
             request.encodePath(self.domainId, key: "domainId")
             try container.encodeIfPresent(self.filters, forKey: .filters)
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.maxResults, forKey: .maxResults)
             try container.encodeIfPresent(self.nextToken, forKey: .nextToken)
         }
@@ -3960,6 +4620,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
             try self.filters?.forEach {
@@ -4003,7 +4664,7 @@ extension ConnectCases {
         public let performedBy: UserUnion?
         /// Unique identifier of a related item.
         public let relatedItemId: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// Type of a related item.
         public let type: RelatedItemType
@@ -4038,7 +4699,7 @@ extension ConnectCases {
         public let name: String
         /// Status of an SLA.
         public let status: SlaStatus
-        /// Represents a list of target field values for the fieldId specified in SlaConfiguration.
+        /// The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.
         public let targetFieldValues: [FieldValueUnion]?
         /// Target time by which an SLA should be completed.
         @CustomCoding<ISO8601DateCoder>
@@ -4107,11 +4768,13 @@ extension ConnectCases {
     }
 
     public struct SlaInputConfiguration: AWSEncodableShape {
-        /// Unique identifier of a field.
+        /// Unique identifier of the case field that the SLA tracks. The field must be a single-select field, such as the system status field or a custom single-select field.
         public let fieldId: String?
+        /// The name of the field that the SLA tracks. You can provide fieldName instead of fieldId, but not both.
+        public let fieldName: String?
         /// Name of an SLA.
         public let name: String
-        /// Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.
+        /// Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.
         public let targetFieldValues: [FieldValueUnion]?
         /// Target duration in minutes within which an SLA should be completed.
         public let targetSlaMinutes: Int64
@@ -4119,8 +4782,9 @@ extension ConnectCases {
         public let type: SlaType
 
         @inlinable
-        public init(fieldId: String? = nil, name: String, targetFieldValues: [FieldValueUnion]? = nil, targetSlaMinutes: Int64, type: SlaType) {
+        public init(fieldId: String? = nil, fieldName: String? = nil, name: String, targetFieldValues: [FieldValueUnion]? = nil, targetSlaMinutes: Int64, type: SlaType) {
             self.fieldId = fieldId
+            self.fieldName = fieldName
             self.name = name
             self.targetFieldValues = targetFieldValues
             self.targetSlaMinutes = targetSlaMinutes
@@ -4130,10 +4794,13 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.fieldId, name: "fieldId", parent: name, max: 500)
             try self.validate(self.fieldId, name: "fieldId", parent: name, min: 1)
+            try self.validate(self.fieldName, name: "fieldName", parent: name, max: 100)
+            try self.validate(self.fieldName, name: "fieldName", parent: name, min: 1)
+            try self.validate(self.fieldName, name: "fieldName", parent: name, pattern: "^.*[\\S]$")
             try self.validate(self.name, name: "name", parent: name, max: 500)
             try self.validate(self.name, name: "name", parent: name, min: 1)
             try self.validate(self.name, name: "name", parent: name, pattern: "^.*[\\S]$")
-            try self.validate(self.targetFieldValues, name: "targetFieldValues", parent: name, max: 1)
+            try self.validate(self.targetFieldValues, name: "targetFieldValues", parent: name, max: 50)
             try self.validate(self.targetFieldValues, name: "targetFieldValues", parent: name, min: 1)
             try self.validate(self.targetSlaMinutes, name: "targetSlaMinutes", parent: name, max: 1051200)
             try self.validate(self.targetSlaMinutes, name: "targetSlaMinutes", parent: name, min: 1)
@@ -4141,6 +4808,7 @@ extension ConnectCases {
 
         private enum CodingKeys: String, CodingKey {
             case fieldId = "fieldId"
+            case fieldName = "fieldName"
             case name = "name"
             case targetFieldValues = "targetFieldValues"
             case targetSlaMinutes = "targetSlaMinutes"
@@ -4148,10 +4816,29 @@ extension ConnectCases {
         }
     }
 
+    public struct SlaUpdateConfiguration: AWSEncodableShape {
+        /// New target duration in minutes within which an SLA should be completed. The new deadline is counted from when the SLA was created.
+        public let targetSlaMinutes: Int64
+
+        @inlinable
+        public init(targetSlaMinutes: Int64) {
+            self.targetSlaMinutes = targetSlaMinutes
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetSlaMinutes, name: "targetSlaMinutes", parent: name, max: 1051200)
+            try self.validate(self.targetSlaMinutes, name: "targetSlaMinutes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case targetSlaMinutes = "targetSlaMinutes"
+        }
+    }
+
     public struct Sort: AWSEncodableShape {
         /// Unique identifier of a field.
         public let fieldId: String
-        /// A structured set of sort terms
+        /// Whether results should be sorted in ascending or descending order.
         public let sortOrder: Order
 
         @inlinable
@@ -4169,6 +4856,70 @@ extension ConnectCases {
             case fieldId = "fieldId"
             case sortOrder = "sortOrder"
         }
+    }
+
+    public struct StartMergeCasesRequest: AWSEncodableShape {
+        /// The unique identifier of the primary case. The primary case remains active and receives the merged field values and related items. The cases can use different templates, and the primary case keeps its template.
+        public let caseId: String
+        /// The unique identifier of the Cases domain.
+        public let domainId: String
+        /// The fields whose values to take from the secondary case. You can only merge custom fields and the following system fields: assigned_queue, assigned_user, summary, and case_reason. If you select any other system field, the request fails with a ValidationException. For each field that can be merged, the merge works as follows:   If you select the field, the primary case gets the secondary case's value. If the secondary case's value is empty, the primary case's value is cleared.   If you don't select the field and the primary case has a value for it, the primary case keeps its value.   If you don't select the field and the primary case doesn't have the field, or its value is empty, the primary case gets the secondary case's value. This applies even when the field isn't on the primary case's template.   Field values are read from both cases when the merge runs, so changes that you make to the primary case after you start the merge are taken into account. Specify at most one entry, and set its sourceCaseId to the secondary case ID.
+        public let fieldsConfiguration: [FieldsConfiguration]?
+        /// The user who performed the merge. If you provide userArn, you must also have DescribeUser permission on the ARN of that user.
+        public let performedBy: UserUnion?
+        /// The types of related items to move from the secondary case to the primary case. Related items of a type that you don't select, or set to false, stay on the closed secondary case. If you omit this parameter, no related items are moved. File, SLA, and work plan related items are never moved. They stay on the secondary case.
+        public let relatedItemsConfiguration: RelatedItemsConfiguration?
+        /// The unique identifier of the secondary case to merge into the primary case. The secondary case is closed when the merge finishes. Specify exactly one case ID.
+        public let secondaryCaseIds: [String]
+
+        @inlinable
+        public init(caseId: String, domainId: String, fieldsConfiguration: [FieldsConfiguration]? = nil, performedBy: UserUnion? = nil, relatedItemsConfiguration: RelatedItemsConfiguration? = nil, secondaryCaseIds: [String]) {
+            self.caseId = caseId
+            self.domainId = domainId
+            self.fieldsConfiguration = fieldsConfiguration
+            self.performedBy = performedBy
+            self.relatedItemsConfiguration = relatedItemsConfiguration
+            self.secondaryCaseIds = secondaryCaseIds
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.caseId, key: "caseId")
+            request.encodePath(self.domainId, key: "domainId")
+            try container.encodeIfPresent(self.fieldsConfiguration, forKey: .fieldsConfiguration)
+            try container.encodeIfPresent(self.performedBy, forKey: .performedBy)
+            try container.encodeIfPresent(self.relatedItemsConfiguration, forKey: .relatedItemsConfiguration)
+            try container.encode(self.secondaryCaseIds, forKey: .secondaryCaseIds)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
+            try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
+            try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
+            try self.fieldsConfiguration?.forEach {
+                try $0.validate(name: "\(name).fieldsConfiguration[]")
+            }
+            try self.performedBy?.validate(name: "\(name).performedBy")
+            try self.secondaryCaseIds.forEach {
+                try validate($0, name: "secondaryCaseIds[]", parent: name, max: 500)
+                try validate($0, name: "secondaryCaseIds[]", parent: name, min: 1)
+                try validate($0, name: "secondaryCaseIds[]", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case fieldsConfiguration = "fieldsConfiguration"
+            case performedBy = "performedBy"
+            case relatedItemsConfiguration = "relatedItemsConfiguration"
+            case secondaryCaseIds = "secondaryCaseIds"
+        }
+    }
+
+    public struct StartMergeCasesResponse: AWSDecodableShape {
+        public init() {}
     }
 
     public struct TagPropagationConfiguration: AWSEncodableShape & AWSDecodableShape {
@@ -4203,7 +4954,7 @@ extension ConnectCases {
     public struct TagResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN)
         public let arn: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]
 
         @inlinable
@@ -4360,43 +5111,72 @@ extension ConnectCases {
     public struct UpdateCaseRequest: AWSEncodableShape {
         /// A unique identifier of the case.
         public let caseId: String
+        /// The ARN of the customer profile to associate with the case. You can set it here or as the customer_id field in fields, but not both.
+        public let customerId: String?
         /// The unique identifier of the Cases domain.
         public let domainId: String
-        /// An array of objects with fieldId (matching ListFields/DescribeField) and value union data, structured identical to CreateCase.
-        public let fields: [FieldValue]
+        /// An array of objects with fieldId (matching ListFields/DescribeField) and value union data, structured identical to CreateCase. You can omit this list when you update only the top-level title, status, or customerId parameters.
+        public let fields: [FieldValue]?
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         public let performedBy: UserUnion?
+        /// The new status of the case. You can set the status here or as the status field in fields, but not both.
+        public let status: String?
+        /// The new title of the case. You can set the title here or as the title field in fields, but not both.
+        public let title: String?
 
         @inlinable
-        public init(caseId: String, domainId: String, fields: [FieldValue], performedBy: UserUnion? = nil) {
+        public init(caseId: String, customerId: String? = nil, domainId: String, fields: [FieldValue]? = nil, identifierType: IdentifierType? = nil, performedBy: UserUnion? = nil, status: String? = nil, title: String? = nil) {
             self.caseId = caseId
+            self.customerId = customerId
             self.domainId = domainId
             self.fields = fields
+            self.identifierType = identifierType
             self.performedBy = performedBy
+            self.status = status
+            self.title = title
         }
 
         public func encode(to encoder: Encoder) throws {
             let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
             var container = encoder.container(keyedBy: CodingKeys.self)
             request.encodePath(self.caseId, key: "caseId")
+            try container.encodeIfPresent(self.customerId, forKey: .customerId)
             request.encodePath(self.domainId, key: "domainId")
-            try container.encode(self.fields, forKey: .fields)
+            try container.encodeIfPresent(self.fields, forKey: .fields)
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.performedBy, forKey: .performedBy)
+            try container.encodeIfPresent(self.status, forKey: .status)
+            try container.encodeIfPresent(self.title, forKey: .title)
         }
 
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
+            try self.validate(self.customerId, name: "customerId", parent: name, max: 500)
+            try self.validate(self.customerId, name: "customerId", parent: name, min: 1)
+            try self.validate(self.customerId, name: "customerId", parent: name, pattern: "^[a-zA-Z0-9/_\\-:.]+$")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
-            try self.fields.forEach {
+            try self.fields?.forEach {
                 try $0.validate(name: "\(name).fields[]")
             }
             try self.performedBy?.validate(name: "\(name).performedBy")
+            try self.validate(self.status, name: "status", parent: name, max: 100)
+            try self.validate(self.status, name: "status", parent: name, min: 1)
+            try self.validate(self.status, name: "status", parent: name, pattern: "^[a-zA-Z0-9_\\-\\s]+$")
+            try self.validate(self.title, name: "title", parent: name, max: 500)
+            try self.validate(self.title, name: "title", parent: name, min: 1)
+            try self.validate(self.title, name: "title", parent: name, pattern: "^[\\s\\S]*$")
         }
 
         private enum CodingKeys: String, CodingKey {
+            case customerId = "customerId"
             case fields = "fields"
             case performedBy = "performedBy"
+            case status = "status"
+            case title = "title"
         }
     }
 
@@ -4411,16 +5191,19 @@ extension ConnectCases {
         public let description: String?
         /// Unique identifier of a Cases domain.
         public let domainId: String
+        /// Specifies how to read caseRuleId. To identify the case rule by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// Name of the case rule.
         public let name: String?
         /// Represents what rule type should take place, under what conditions.
         public let rule: CaseRuleDetails?
 
         @inlinable
-        public init(caseRuleId: String, description: String? = nil, domainId: String, name: String? = nil, rule: CaseRuleDetails? = nil) {
+        public init(caseRuleId: String, description: String? = nil, domainId: String, identifierType: IdentifierType? = nil, name: String? = nil, rule: CaseRuleDetails? = nil) {
             self.caseRuleId = caseRuleId
             self.description = description
             self.domainId = domainId
+            self.identifierType = identifierType
             self.name = name
             self.rule = rule
         }
@@ -4431,6 +5214,7 @@ extension ConnectCases {
             request.encodePath(self.caseRuleId, key: "caseRuleId")
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.rule, forKey: .rule)
         }
@@ -4467,15 +5251,18 @@ extension ConnectCases {
         public let domainId: String
         /// The unique identifier of a field.
         public let fieldId: String
+        /// Specifies how to read fieldId. To identify the field by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The name of the field.
         public let name: String?
 
         @inlinable
-        public init(attributes: FieldAttributes? = nil, description: String? = nil, domainId: String, fieldId: String, name: String? = nil) {
+        public init(attributes: FieldAttributes? = nil, description: String? = nil, domainId: String, fieldId: String, identifierType: IdentifierType? = nil, name: String? = nil) {
             self.attributes = attributes
             self.description = description
             self.domainId = domainId
             self.fieldId = fieldId
+            self.identifierType = identifierType
             self.name = name
         }
 
@@ -4486,6 +5273,7 @@ extension ConnectCases {
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.domainId, key: "domainId")
             request.encodePath(self.fieldId, key: "fieldId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.name, forKey: .name)
         }
 
@@ -4516,15 +5304,18 @@ extension ConnectCases {
         public let content: LayoutContent?
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read layoutId. To identify the layout by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// The unique identifier of the layout.
         public let layoutId: String
         /// The name of the layout. It must be unique per domain.
         public let name: String?
 
         @inlinable
-        public init(content: LayoutContent? = nil, domainId: String, layoutId: String, name: String? = nil) {
+        public init(content: LayoutContent? = nil, domainId: String, identifierType: IdentifierType? = nil, layoutId: String, name: String? = nil) {
             self.content = content
             self.domainId = domainId
+            self.identifierType = identifierType
             self.layoutId = layoutId
             self.name = name
         }
@@ -4534,6 +5325,7 @@ extension ConnectCases {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.content, forKey: .content)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             request.encodePath(self.layoutId, key: "layoutId")
             try container.encodeIfPresent(self.name, forKey: .name)
         }
@@ -4566,16 +5358,19 @@ extension ConnectCases {
         public let content: RelatedItemUpdateContent
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read caseId. To identify the case by its reference ID, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// Represents the user who performed the update of the related item.
         public let performedBy: UserUnion?
         /// Unique identifier of a related item.
         public let relatedItemId: String
 
         @inlinable
-        public init(caseId: String, content: RelatedItemUpdateContent, domainId: String, performedBy: UserUnion? = nil, relatedItemId: String) {
+        public init(caseId: String, content: RelatedItemUpdateContent, domainId: String, identifierType: IdentifierType? = nil, performedBy: UserUnion? = nil, relatedItemId: String) {
             self.caseId = caseId
             self.content = content
             self.domainId = domainId
+            self.identifierType = identifierType
             self.performedBy = performedBy
             self.relatedItemId = relatedItemId
         }
@@ -4586,6 +5381,7 @@ extension ConnectCases {
             request.encodePath(self.caseId, key: "caseId")
             try container.encode(self.content, forKey: .content)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.performedBy, forKey: .performedBy)
             request.encodePath(self.relatedItemId, key: "relatedItemId")
         }
@@ -4593,6 +5389,7 @@ extension ConnectCases {
         public func validate(name: String) throws {
             try self.validate(self.caseId, name: "caseId", parent: name, max: 500)
             try self.validate(self.caseId, name: "caseId", parent: name, min: 1)
+            try self.validate(self.caseId, name: "caseId", parent: name, pattern: "^[A-Za-z0-9\\-._/:#=+-]*$")
             try self.content.validate(name: "\(name).content")
             try self.validate(self.domainId, name: "domainId", parent: name, max: 500)
             try self.validate(self.domainId, name: "domainId", parent: name, min: 1)
@@ -4621,7 +5418,7 @@ extension ConnectCases {
         public let relatedItemArn: String
         /// The unique identifier of the updated related item.
         public let relatedItemId: String
-        /// A map of of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
+        /// A map of key-value pairs that represent tags on a resource. Tags are used to organize, track, or control access for this resource.
         public let tags: [String: String]?
         /// Type of the updated related item.
         public let type: RelatedItemType
@@ -4655,11 +5452,13 @@ extension ConnectCases {
         public let description: String?
         /// The unique identifier of the Cases domain.
         public let domainId: String
+        /// Specifies how to read templateId. To identify the template by its name, set this to NAME. The default is ID.
+        public let identifierType: IdentifierType?
         /// Configuration of layouts associated to the template.
         public let layoutConfiguration: LayoutConfiguration?
         /// The name of the template. It must be unique per domain.
         public let name: String?
-        /// A list of fields that must contain a value for a case to be successfully created with this template.
+        /// A list of fields that must contain a value for a case to be successfully created with this template. To require a Customer Profile when creating cases, include customer_id in this list. If customer_id is omitted, the Customer Profile field is optional and can be added, changed, or removed after case creation.
         public let requiredFields: [RequiredField]?
         /// A list of case rules (also known as case field conditions) on a template.
         public let rules: [TemplateRule]?
@@ -4671,9 +5470,10 @@ extension ConnectCases {
         public let templateId: String
 
         @inlinable
-        public init(description: String? = nil, domainId: String, layoutConfiguration: LayoutConfiguration? = nil, name: String? = nil, requiredFields: [RequiredField]? = nil, rules: [TemplateRule]? = nil, status: TemplateStatus? = nil, tagPropagationConfigurations: [TagPropagationConfiguration]? = nil, templateId: String) {
+        public init(description: String? = nil, domainId: String, identifierType: IdentifierType? = nil, layoutConfiguration: LayoutConfiguration? = nil, name: String? = nil, requiredFields: [RequiredField]? = nil, rules: [TemplateRule]? = nil, status: TemplateStatus? = nil, tagPropagationConfigurations: [TagPropagationConfiguration]? = nil, templateId: String) {
             self.description = description
             self.domainId = domainId
+            self.identifierType = identifierType
             self.layoutConfiguration = layoutConfiguration
             self.name = name
             self.requiredFields = requiredFields
@@ -4688,6 +5488,7 @@ extension ConnectCases {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encodeIfPresent(self.description, forKey: .description)
             request.encodePath(self.domainId, key: "domainId")
+            request.encodeQuery(self.identifierType, key: "identifierType")
             try container.encodeIfPresent(self.layoutConfiguration, forKey: .layoutConfiguration)
             try container.encodeIfPresent(self.name, forKey: .name)
             try container.encodeIfPresent(self.requiredFields, forKey: .requiredFields)
@@ -4823,6 +5624,24 @@ extension ConnectCases {
         }
     }
 
+    public struct SlaUpdateContent: AWSEncodableShape {
+        /// Represents the SLA configuration to update.
+        public let slaUpdateConfiguration: SlaUpdateConfiguration?
+
+        @inlinable
+        public init(slaUpdateConfiguration: SlaUpdateConfiguration? = nil) {
+            self.slaUpdateConfiguration = slaUpdateConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.slaUpdateConfiguration?.validate(name: "\(name).slaUpdateConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case slaUpdateConfiguration = "slaUpdateConfiguration"
+        }
+    }
+
     public struct TagFilter: AWSEncodableShape {
         /// Object containing tag key and value information.
         public let equalTo: TagValue?
@@ -4882,7 +5701,7 @@ public struct ConnectCasesErrorType: AWSErrorType {
     public static var internalServerException: Self { .init(.internalServerException) }
     /// We couldn't find the requested resource. Check that your resources exists and were created in the same Amazon Web Services Region as your request, and try your request again.
     public static var resourceNotFoundException: Self { .init(.resourceNotFoundException) }
-    /// The service quota has been exceeded. For a list of service quotas, see Amazon Connect Service Quotas in the Amazon Connect Administrator Guide.
+    /// The service quota has been exceeded. For a list of service quotas, see Connect Customer Service Quotas in the Connect Customer Administrator Guide.
     public static var serviceQuotaExceededException: Self { .init(.serviceQuotaExceededException) }
     /// The rate has been exceeded for this API. Please try again after a few minutes.
     public static var throttlingException: Self { .init(.throttlingException) }

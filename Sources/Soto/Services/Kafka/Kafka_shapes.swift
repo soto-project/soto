@@ -25,8 +25,27 @@ import Foundation
 extension Kafka {
     // MARK: Enums
 
+    public enum AssessmentStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case deleting = "DELETING"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum AssessmentType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case updateBrokerType = "UPDATE_BROKER_TYPE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum BrokerAZDistribution: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case `default` = "DEFAULT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum BrokerNodeType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case express = "EXPRESS"
+        case standard = "STANDARD"
         public var description: String { return self.rawValue }
     }
 
@@ -97,6 +116,22 @@ extension Kafka {
         case perBroker = "PER_BROKER"
         case perTopicPerBroker = "PER_TOPIC_PER_BROKER"
         case perTopicPerPartition = "PER_TOPIC_PER_PARTITION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case brokerConfiguration = "BROKER_CONFIGURATION"
+        case capacity = "CAPACITY"
+        case health = "HEALTH"
+        case infrastructure = "INFRASTRUCTURE"
+        case topicConfiguration = "TOPIC_CONFIGURATION"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum FindingSeverity: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case error = "ERROR"
+        case info = "INFO"
+        case warning = "WARNING"
         public var description: String { return self.rawValue }
     }
 
@@ -208,6 +243,28 @@ extension Kafka {
         public var description: String { return self.rawValue }
     }
 
+    public enum TopicReassignment: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case auto = "AUTO"
+        case manual = "MANUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TopicReassignmentMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case auto = "AUTO"
+        case manual = "MANUAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum TopicReassignmentStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case complete = "COMPLETE"
+        case failed = "FAILED"
+        case inProgress = "IN_PROGRESS"
+        case pending = "PENDING"
+        case stopped = "STOPPED"
+        case stopping = "STOPPING"
+        public var description: String { return self.rawValue }
+    }
+
     public enum TopicState: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case active = "ACTIVE"
         case creating = "CREATING"
@@ -273,6 +330,123 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case apacheKafkaClusterId = "apacheKafkaClusterId"
             case bootstrapBrokerString = "bootstrapBrokerString"
+        }
+    }
+
+    public struct AssessmentFinding: AWSDecodableShape {
+        /// The category of this finding.
+        public let category: FindingCategory?
+        /// A deterministic content-based identifier for this finding. Generated from hash(category + resource + check_type). The same resource with the same problem always produces the same findingId across assessment runs.
+        public let findingId: String?
+        /// Human-readable description of what is wrong, why it matters, and what to do.
+        public let message: String?
+        /// Guidance for resolving this finding. Absent when no specific remediation applies.
+        public let remediation: FindingRemediation?
+        /// The specific resource affected (e.g., topic name). Absent for cluster-level findings.
+        public let resource: String?
+        /// The severity of this finding.
+        public let severity: FindingSeverity?
+
+        @inlinable
+        public init(category: FindingCategory? = nil, findingId: String? = nil, message: String? = nil, remediation: FindingRemediation? = nil, resource: String? = nil, severity: FindingSeverity? = nil) {
+            self.category = category
+            self.findingId = findingId
+            self.message = message
+            self.remediation = remediation
+            self.resource = resource
+            self.severity = severity
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case category = "category"
+            case findingId = "findingId"
+            case message = "message"
+            case remediation = "remediation"
+            case resource = "resource"
+            case severity = "severity"
+        }
+    }
+
+    public struct AssessmentInfo: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment.
+        public let assessmentArn: String?
+        /// The type of assessment.
+        public let assessmentType: AssessmentType?
+        /// The Amazon Resource Name (ARN) of the cluster that was assessed.
+        public let clusterArn: String?
+        /// The time when the assessment was created.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var creationTime: Date?
+        /// The current status of the assessment.
+        public let status: AssessmentStatus?
+        /// The tags attached to the assessment.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(assessmentArn: String? = nil, assessmentType: AssessmentType? = nil, clusterArn: String? = nil, creationTime: Date? = nil, status: AssessmentStatus? = nil, tags: [String: String]? = nil) {
+            self.assessmentArn = assessmentArn
+            self.assessmentType = assessmentType
+            self.clusterArn = clusterArn
+            self.creationTime = creationTime
+            self.status = status
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentArn = "assessmentArn"
+            case assessmentType = "assessmentType"
+            case clusterArn = "clusterArn"
+            case creationTime = "creationTime"
+            case status = "status"
+            case tags = "tags"
+        }
+    }
+
+    public struct AssessmentParameters: AWSEncodableShape & AWSDecodableShape {
+        /// The target instance type to assess against (for example, express.m7g.large). Optional: when omitted, the assessment reports a recommended instance type as a CAPACITY finding. Supply it to assess readiness for a specific instance type.
+        public let targetInstanceType: String?
+
+        @inlinable
+        public init(targetInstanceType: String? = nil) {
+            self.targetInstanceType = targetInstanceType
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.targetInstanceType, name: "targetInstanceType", parent: name, max: 256)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case targetInstanceType = "targetInstanceType"
+        }
+    }
+
+    public struct AssessmentSummary: AWSDecodableShape {
+        /// Count of findings grouped by category.
+        public let byCategory: [String: Int]?
+        /// Count of findings grouped by severity.
+        public let bySeverity: [String: Int]?
+        /// True when the assessment detected more findings than it stores. Resolve the reported findings and re-run the assessment to surface the remaining ones.
+        public let findingsCapped: Bool?
+        /// True when the assessment detected at least one ERROR-severity finding. ERROR findings block the migration until resolved.
+        public let hasBlockingFindings: Bool?
+        /// The total number of findings detected by the assessment, including any findings beyond the stored-findings cap.
+        public let totalFindings: Int?
+
+        @inlinable
+        public init(byCategory: [String: Int]? = nil, bySeverity: [String: Int]? = nil, findingsCapped: Bool? = nil, hasBlockingFindings: Bool? = nil, totalFindings: Int? = nil) {
+            self.byCategory = byCategory
+            self.bySeverity = bySeverity
+            self.findingsCapped = findingsCapped
+            self.hasBlockingFindings = hasBlockingFindings
+            self.totalFindings = totalFindings
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case byCategory = "byCategory"
+            case bySeverity = "bySeverity"
+            case findingsCapped = "findingsCapped"
+            case hasBlockingFindings = "hasBlockingFindings"
+            case totalFindings = "totalFindings"
         }
     }
 
@@ -488,7 +662,7 @@ extension Kafka {
         }
 
         public func validate(name: String) throws {
-            try self.validate(self.instanceType, name: "instanceType", parent: name, max: 32)
+            try self.validate(self.instanceType, name: "instanceType", parent: name, max: 64)
             try self.validate(self.instanceType, name: "instanceType", parent: name, min: 5)
             try self.storageInfo?.validate(name: "\(name).storageInfo")
         }
@@ -509,6 +683,8 @@ extension Kafka {
         public let attachedENIId: String?
         /// The ID of the broker.
         public let brokerId: Double?
+        /// Whether this broker is a Standard broker or an Express broker. While an UpdateBrokerType operation upgrades a cluster in place from Standard brokers to Express brokers, the cluster contains brokers of both types and this field tells them apart.
+        public let brokerNodeType: BrokerNodeType?
         /// The client subnet to which this broker node belongs.
         public let clientSubnet: String?
         /// The virtual private cloud (VPC) of the client.
@@ -519,9 +695,10 @@ extension Kafka {
         public let endpoints: [String]?
 
         @inlinable
-        public init(attachedENIId: String? = nil, brokerId: Double? = nil, clientSubnet: String? = nil, clientVpcIpAddress: String? = nil, currentBrokerSoftwareInfo: BrokerSoftwareInfo? = nil, endpoints: [String]? = nil) {
+        public init(attachedENIId: String? = nil, brokerId: Double? = nil, brokerNodeType: BrokerNodeType? = nil, clientSubnet: String? = nil, clientVpcIpAddress: String? = nil, currentBrokerSoftwareInfo: BrokerSoftwareInfo? = nil, endpoints: [String]? = nil) {
             self.attachedENIId = attachedENIId
             self.brokerId = brokerId
+            self.brokerNodeType = brokerNodeType
             self.clientSubnet = clientSubnet
             self.clientVpcIpAddress = clientVpcIpAddress
             self.currentBrokerSoftwareInfo = currentBrokerSoftwareInfo
@@ -531,6 +708,7 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case attachedENIId = "attachedENIId"
             case brokerId = "brokerId"
+            case brokerNodeType = "brokerNodeType"
             case clientSubnet = "clientSubnet"
             case clientVpcIpAddress = "clientVpcIpAddress"
             case currentBrokerSoftwareInfo = "currentBrokerSoftwareInfo"
@@ -557,6 +735,24 @@ extension Kafka {
             case configurationArn = "configurationArn"
             case configurationRevision = "configurationRevision"
             case kafkaVersion = "kafkaVersion"
+        }
+    }
+
+    public struct BrokerTypeUpgradeInfo: AWSDecodableShape {
+        /// How topics are reassigned to the Express brokers.
+        public let topicReassignmentMode: TopicReassignmentMode?
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation that Amazon MSK started for this upgrade. Present once that reassignment has started. Under MANUAL you start reassignments yourself, so Amazon MSK starts none.
+        public let topicReassignmentOperationArn: String?
+
+        @inlinable
+        public init(topicReassignmentMode: TopicReassignmentMode? = nil, topicReassignmentOperationArn: String? = nil) {
+            self.topicReassignmentMode = topicReassignmentMode
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case topicReassignmentMode = "topicReassignmentMode"
+            case topicReassignmentOperationArn = "topicReassignmentOperationArn"
         }
     }
 
@@ -889,6 +1085,8 @@ extension Kafka {
     }
 
     public struct ClusterOperationInfo: AWSDecodableShape {
+        /// Topic reassignment details of the UpdateBrokerType operation that started an upgrade from Standard brokers to Express brokers.
+        public let brokerTypeUpgradeInfo: BrokerTypeUpgradeInfo?
         /// The ID of the API request that triggered this operation.
         public let clientRequestId: String?
         /// ARN of the cluster.
@@ -917,7 +1115,8 @@ extension Kafka {
         public let vpcConnectionInfo: VpcConnectionInfo?
 
         @inlinable
-        public init(clientRequestId: String? = nil, clusterArn: String? = nil, creationTime: Date? = nil, endTime: Date? = nil, errorInfo: ErrorInfo? = nil, operationArn: String? = nil, operationState: String? = nil, operationSteps: [ClusterOperationStep]? = nil, operationType: String? = nil, sourceClusterInfo: MutableClusterInfo? = nil, targetClusterInfo: MutableClusterInfo? = nil, vpcConnectionInfo: VpcConnectionInfo? = nil) {
+        public init(brokerTypeUpgradeInfo: BrokerTypeUpgradeInfo? = nil, clientRequestId: String? = nil, clusterArn: String? = nil, creationTime: Date? = nil, endTime: Date? = nil, errorInfo: ErrorInfo? = nil, operationArn: String? = nil, operationState: String? = nil, operationSteps: [ClusterOperationStep]? = nil, operationType: String? = nil, sourceClusterInfo: MutableClusterInfo? = nil, targetClusterInfo: MutableClusterInfo? = nil, vpcConnectionInfo: VpcConnectionInfo? = nil) {
+            self.brokerTypeUpgradeInfo = brokerTypeUpgradeInfo
             self.clientRequestId = clientRequestId
             self.clusterArn = clusterArn
             self.creationTime = creationTime
@@ -933,6 +1132,7 @@ extension Kafka {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case brokerTypeUpgradeInfo = "brokerTypeUpgradeInfo"
             case clientRequestId = "clientRequestId"
             case clusterArn = "clusterArn"
             case creationTime = "creationTime"
@@ -1033,6 +1233,8 @@ extension Kafka {
     }
 
     public struct ClusterOperationV2Provisioned: AWSDecodableShape {
+        /// Topic reassignment details of the UpdateBrokerType operation that started an upgrade from Standard brokers to Express brokers.
+        public let brokerTypeUpgradeInfo: BrokerTypeUpgradeInfo?
         /// Steps completed during the operation.
         public let operationSteps: [ClusterOperationStep]?
         /// Information about cluster attributes before a cluster is updated.
@@ -1043,7 +1245,8 @@ extension Kafka {
         public let vpcConnectionInfo: VpcConnectionInfo?
 
         @inlinable
-        public init(operationSteps: [ClusterOperationStep]? = nil, sourceClusterInfo: MutableClusterInfo? = nil, targetClusterInfo: MutableClusterInfo? = nil, vpcConnectionInfo: VpcConnectionInfo? = nil) {
+        public init(brokerTypeUpgradeInfo: BrokerTypeUpgradeInfo? = nil, operationSteps: [ClusterOperationStep]? = nil, sourceClusterInfo: MutableClusterInfo? = nil, targetClusterInfo: MutableClusterInfo? = nil, vpcConnectionInfo: VpcConnectionInfo? = nil) {
+            self.brokerTypeUpgradeInfo = brokerTypeUpgradeInfo
             self.operationSteps = operationSteps
             self.sourceClusterInfo = sourceClusterInfo
             self.targetClusterInfo = targetClusterInfo
@@ -1051,6 +1254,7 @@ extension Kafka {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case brokerTypeUpgradeInfo = "brokerTypeUpgradeInfo"
             case operationSteps = "operationSteps"
             case sourceClusterInfo = "sourceClusterInfo"
             case targetClusterInfo = "targetClusterInfo"
@@ -1361,6 +1565,75 @@ extension Kafka {
 
         private enum CodingKeys: String, CodingKey {
             case endpoints = "endpoints"
+        }
+    }
+
+    public struct CreateAssessmentRequest: AWSEncodableShape {
+        /// Optional type-specific parameters for the assessment.
+        public let assessmentParameters: AssessmentParameters?
+        /// The type of assessment to perform.
+        public let assessmentType: AssessmentType?
+        /// The Amazon Resource Name (ARN) of the cluster to assess.
+        public let clusterArn: String
+        /// The tags to attach to the assessment.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(assessmentParameters: AssessmentParameters? = nil, assessmentType: AssessmentType? = nil, clusterArn: String, tags: [String: String]? = nil) {
+            self.assessmentParameters = assessmentParameters
+            self.assessmentType = assessmentType
+            self.clusterArn = clusterArn
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.assessmentParameters, forKey: .assessmentParameters)
+            try container.encodeIfPresent(self.assessmentType, forKey: .assessmentType)
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            try container.encodeIfPresent(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.assessmentParameters?.validate(name: "\(name).assessmentParameters")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentParameters = "assessmentParameters"
+            case assessmentType = "assessmentType"
+            case tags = "tags"
+        }
+    }
+
+    public struct CreateAssessmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment.
+        public let assessmentArn: String?
+        /// The type of assessment.
+        public let assessmentType: AssessmentType?
+        /// The Amazon Resource Name (ARN) of the cluster being assessed.
+        public let clusterArn: String?
+        /// The time when the assessment was created.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var creationTime: Date?
+        /// The current status of the assessment.
+        public let status: AssessmentStatus?
+
+        @inlinable
+        public init(assessmentArn: String? = nil, assessmentType: AssessmentType? = nil, clusterArn: String? = nil, creationTime: Date? = nil, status: AssessmentStatus? = nil) {
+            self.assessmentArn = assessmentArn
+            self.assessmentType = assessmentType
+            self.clusterArn = clusterArn
+            self.creationTime = creationTime
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentArn = "assessmentArn"
+            case assessmentType = "assessmentType"
+            case clusterArn = "clusterArn"
+            case creationTime = "creationTime"
+            case status = "status"
         }
     }
 
@@ -1879,6 +2152,46 @@ extension Kafka {
         }
     }
 
+    public struct DeleteAssessmentRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment to delete.
+        public let assessmentArn: String
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+
+        @inlinable
+        public init(assessmentArn: String, clusterArn: String) {
+            self.assessmentArn = assessmentArn
+            self.clusterArn = clusterArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.assessmentArn, key: "AssessmentArn")
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DeleteAssessmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment being deleted.
+        public let assessmentArn: String?
+        /// The current status of the assessment. Will be DELETING.
+        public let status: AssessmentStatus?
+
+        @inlinable
+        public init(assessmentArn: String? = nil, status: AssessmentStatus? = nil) {
+            self.assessmentArn = assessmentArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentArn = "assessmentArn"
+            case status = "status"
+        }
+    }
+
     public struct DeleteChannelRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that uniquely identifies the channel.
         public let channelArn: String
@@ -2134,6 +2447,80 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case state = "state"
             case vpcConnectionArn = "vpcConnectionArn"
+        }
+    }
+
+    public struct DescribeAssessmentRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment.
+        public let assessmentArn: String
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+
+        @inlinable
+        public init(assessmentArn: String, clusterArn: String) {
+            self.assessmentArn = assessmentArn
+            self.clusterArn = clusterArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.assessmentArn, key: "AssessmentArn")
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeAssessmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment.
+        public let assessmentArn: String?
+        /// The parameters that were provided when creating the assessment.
+        public let assessmentParameters: AssessmentParameters?
+        /// The type of assessment.
+        public let assessmentType: AssessmentType?
+        /// The Amazon Resource Name (ARN) of the cluster that was assessed.
+        public let clusterArn: String?
+        /// The time when the assessment completed. Present only when status is COMPLETE or FAILED.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var completionTime: Date?
+        /// The time when the assessment was created.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var creationTime: Date?
+        /// The current status of the assessment.
+        public let status: AssessmentStatus?
+        /// Additional information about the current status. Present when status is FAILED.
+        public let statusMessage: String?
+        /// Summary of findings by category and severity. Present only when status is COMPLETE.
+        public let summary: AssessmentSummary?
+        /// The tags attached to the assessment.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(assessmentArn: String? = nil, assessmentParameters: AssessmentParameters? = nil, assessmentType: AssessmentType? = nil, clusterArn: String? = nil, completionTime: Date? = nil, creationTime: Date? = nil, status: AssessmentStatus? = nil, statusMessage: String? = nil, summary: AssessmentSummary? = nil, tags: [String: String]? = nil) {
+            self.assessmentArn = assessmentArn
+            self.assessmentParameters = assessmentParameters
+            self.assessmentType = assessmentType
+            self.clusterArn = clusterArn
+            self.completionTime = completionTime
+            self.creationTime = creationTime
+            self.status = status
+            self.statusMessage = statusMessage
+            self.summary = summary
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessmentArn = "assessmentArn"
+            case assessmentParameters = "assessmentParameters"
+            case assessmentType = "assessmentType"
+            case clusterArn = "clusterArn"
+            case completionTime = "completionTime"
+            case creationTime = "creationTime"
+            case status = "status"
+            case statusMessage = "statusMessage"
+            case summary = "summary"
+            case tags = "tags"
         }
     }
 
@@ -2598,6 +2985,92 @@ extension Kafka {
         }
     }
 
+    public struct DescribeTopicReassignmentRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation.
+        public let topicReassignmentOperationArn: String
+
+        @inlinable
+        public init(clusterArn: String, topicReassignmentOperationArn: String) {
+            self.clusterArn = clusterArn
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            request.encodePath(self.topicReassignmentOperationArn, key: "TopicReassignmentOperationArn")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct DescribeTopicReassignmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String?
+        /// Number of topics fully migrated to the target broker type.
+        public let completedTopics: Int?
+        /// When the operation was created.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var creationTime: Date?
+        /// Error details. Present only when status is FAILED.
+        public let errorInfo: ErrorInfo?
+        /// Last time the status or progress counters were updated.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var lastUpdateTime: Date?
+        /// Number of partitions confirmed on the target broker type.
+        public let migratedPartitions: Int?
+        /// The current status of the reassignment operation.
+        public let status: TopicReassignmentStatus?
+        /// The target broker instance type for this reassignment.
+        public let targetInstanceType: String?
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation.
+        public let topicReassignmentOperationArn: String?
+        /// The original exclude patterns provided in the request.
+        public let topicsToExclude: [String]?
+        /// The original include patterns provided in the request.
+        public let topicsToInclude: [String]?
+        /// Total number of partitions across all matched topics.
+        public let totalPartitions: Int?
+        /// Total number of topics matching the selector at resolution time.
+        public let totalTopics: Int?
+
+        @inlinable
+        public init(clusterArn: String? = nil, completedTopics: Int? = nil, creationTime: Date? = nil, errorInfo: ErrorInfo? = nil, lastUpdateTime: Date? = nil, migratedPartitions: Int? = nil, status: TopicReassignmentStatus? = nil, targetInstanceType: String? = nil, topicReassignmentOperationArn: String? = nil, topicsToExclude: [String]? = nil, topicsToInclude: [String]? = nil, totalPartitions: Int? = nil, totalTopics: Int? = nil) {
+            self.clusterArn = clusterArn
+            self.completedTopics = completedTopics
+            self.creationTime = creationTime
+            self.errorInfo = errorInfo
+            self.lastUpdateTime = lastUpdateTime
+            self.migratedPartitions = migratedPartitions
+            self.status = status
+            self.targetInstanceType = targetInstanceType
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+            self.topicsToExclude = topicsToExclude
+            self.topicsToInclude = topicsToInclude
+            self.totalPartitions = totalPartitions
+            self.totalTopics = totalTopics
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "clusterArn"
+            case completedTopics = "completedTopics"
+            case creationTime = "creationTime"
+            case errorInfo = "errorInfo"
+            case lastUpdateTime = "lastUpdateTime"
+            case migratedPartitions = "migratedPartitions"
+            case status = "status"
+            case targetInstanceType = "targetInstanceType"
+            case topicReassignmentOperationArn = "topicReassignmentOperationArn"
+            case topicsToExclude = "topicsToExclude"
+            case topicsToInclude = "topicsToInclude"
+            case totalPartitions = "totalPartitions"
+            case totalTopics = "totalTopics"
+        }
+    }
+
     public struct DescribeTopicRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that uniquely identifies the cluster.
         public let clusterArn: String
@@ -2625,6 +3098,8 @@ extension Kafka {
         public let configs: String?
         /// The partition count of the topic.
         public let partitionCount: Int?
+        /// The broker IDs hosting replicas of this topic's partitions.
+        public let replicaIds: [Int]?
         /// The replication factor of the topic.
         public let replicationFactor: Int?
         /// The status of the topic.
@@ -2635,9 +3110,10 @@ extension Kafka {
         public let topicName: String?
 
         @inlinable
-        public init(configs: String? = nil, partitionCount: Int? = nil, replicationFactor: Int? = nil, status: TopicState? = nil, topicArn: String? = nil, topicName: String? = nil) {
+        public init(configs: String? = nil, partitionCount: Int? = nil, replicaIds: [Int]? = nil, replicationFactor: Int? = nil, status: TopicState? = nil, topicArn: String? = nil, topicName: String? = nil) {
             self.configs = configs
             self.partitionCount = partitionCount
+            self.replicaIds = replicaIds
             self.replicationFactor = replicationFactor
             self.status = status
             self.topicArn = topicArn
@@ -2647,6 +3123,7 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case configs = "configs"
             case partitionCount = "partitionCount"
+            case replicaIds = "replicaIds"
             case replicationFactor = "replicationFactor"
             case status = "status"
             case topicArn = "topicArn"
@@ -2843,6 +3320,24 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case errorCode = "errorCode"
             case errorString = "errorString"
+        }
+    }
+
+    public struct FindingRemediation: AWSDecodableShape {
+        /// The recommended action to resolve this finding.
+        public let action: String?
+        /// A link to documentation with more detail about this finding and how to resolve it.
+        public let documentationUrl: String?
+
+        @inlinable
+        public init(action: String? = nil, documentationUrl: String? = nil) {
+            self.action = action
+            self.documentationUrl = documentationUrl
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case action = "action"
+            case documentationUrl = "documentationUrl"
         }
     }
 
@@ -3494,6 +3989,120 @@ extension Kafka {
         }
     }
 
+    public struct ListAssessmentFindingsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the assessment.
+        public let assessmentArn: String
+        /// Optional filter. Only return findings matching this category.
+        public let category: String?
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+        /// Maximum number of findings to return. Default 100, maximum 500.
+        public let maxResults: Int?
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+        /// Optional filter. Only return findings matching this severity.
+        public let severity: String?
+
+        @inlinable
+        public init(assessmentArn: String, category: String? = nil, clusterArn: String, maxResults: Int? = nil, nextToken: String? = nil, severity: String? = nil) {
+            self.assessmentArn = assessmentArn
+            self.category = category
+            self.clusterArn = clusterArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.severity = severity
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.assessmentArn, key: "AssessmentArn")
+            request.encodeQuery(self.category, key: "category")
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.severity, key: "severity")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 500)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAssessmentFindingsResponse: AWSDecodableShape {
+        /// A list of findings from the assessment.
+        public let findings: [AssessmentFinding]?
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(findings: [AssessmentFinding]? = nil, nextToken: String? = nil) {
+            self.findings = findings
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case findings = "findings"
+            case nextToken = "nextToken"
+        }
+    }
+
+    public struct ListAssessmentsRequest: AWSEncodableShape {
+        /// Optional filter. The type of assessment to filter by.
+        public let assessmentType: String?
+        /// The Amazon Resource Name (ARN) of the cluster to list assessments for.
+        public let clusterArn: String
+        /// Maximum number of assessments to return. Default 25, maximum 100.
+        public let maxResults: Int?
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(assessmentType: String? = nil, clusterArn: String, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.assessmentType = assessmentType
+            self.clusterArn = clusterArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodeQuery(self.assessmentType, key: "assessmentType")
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListAssessmentsResponse: AWSDecodableShape {
+        /// A list of assessment summaries.
+        public let assessments: [AssessmentInfo]?
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(assessments: [AssessmentInfo]? = nil, nextToken: String? = nil) {
+            self.assessments = assessments
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case assessments = "assessments"
+            case nextToken = "nextToken"
+        }
+    }
+
     public struct ListChannelsRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that uniquely identifies the cluster.
         public let clusterArn: String
@@ -4109,6 +4718,59 @@ extension Kafka {
 
         private enum CodingKeys: String, CodingKey {
             case tags = "tags"
+        }
+    }
+
+    public struct ListTopicReassignmentsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+        /// Maximum number of reassignment operations to return. Default 50, maximum 100.
+        public let maxResults: Int?
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+        /// Optional filter. Only return reassignments matching these statuses.
+        public let statusFilter: String?
+
+        @inlinable
+        public init(clusterArn: String, maxResults: Int? = nil, nextToken: String? = nil, statusFilter: String? = nil) {
+            self.clusterArn = clusterArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.statusFilter = statusFilter
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            request.encodeQuery(self.maxResults, key: "maxResults")
+            request.encodeQuery(self.nextToken, key: "nextToken")
+            request.encodeQuery(self.statusFilter, key: "statusFilter")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.maxResults, name: "maxResults", parent: name, max: 100)
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTopicReassignmentsResponse: AWSDecodableShape {
+        /// If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+        public let nextToken: String?
+        /// A list of topic reassignment operation summaries.
+        public let reassignments: [TopicReassignmentInfo]?
+
+        @inlinable
+        public init(nextToken: String? = nil, reassignments: [TopicReassignmentInfo]? = nil) {
+            self.nextToken = nextToken
+            self.reassignments = reassignments
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
+            case reassignments = "reassignments"
         }
     }
 
@@ -5341,6 +6003,82 @@ extension Kafka {
         }
     }
 
+    public struct StartTopicReassignmentRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token within 24 hours, the API returns the original response without creating a duplicate operation.
+        public let clientToken: String?
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+        /// Instance type of the target brokers. Must exist in the cluster. Use Express instance type (e.g., express.m7g.large) for Standard-to-Express migration. Use Standard instance type (e.g., kafka.m7g.large) to move topics back to Standard.
+        public let targetInstanceType: String?
+        /// Regex patterns for topics to exclude from reassignment. Evaluated after include patterns.
+        public let topicsToExclude: [String]?
+        /// Regex patterns for topics to reassign. Use ['.*'] for all topics. Max 10 patterns.
+        public let topicsToInclude: [String]?
+
+        @inlinable
+        public init(clientToken: String? = nil, clusterArn: String, targetInstanceType: String? = nil, topicsToExclude: [String]? = nil, topicsToInclude: [String]? = nil) {
+            self.clientToken = clientToken
+            self.clusterArn = clusterArn
+            self.targetInstanceType = targetInstanceType
+            self.topicsToExclude = topicsToExclude
+            self.topicsToInclude = topicsToInclude
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encodeIfPresent(self.clientToken, forKey: .clientToken)
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            try container.encodeIfPresent(self.targetInstanceType, forKey: .targetInstanceType)
+            try container.encodeIfPresent(self.topicsToExclude, forKey: .topicsToExclude)
+            try container.encodeIfPresent(self.topicsToInclude, forKey: .topicsToInclude)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.targetInstanceType, name: "targetInstanceType", parent: name, max: 256)
+            try self.validate(self.targetInstanceType, name: "targetInstanceType", parent: name, min: 1)
+            try self.topicsToExclude?.forEach {
+                try validate($0, name: "topicsToExclude[]", parent: name, max: 256)
+                try validate($0, name: "topicsToExclude[]", parent: name, min: 1)
+            }
+            try self.topicsToInclude?.forEach {
+                try validate($0, name: "topicsToInclude[]", parent: name, max: 256)
+                try validate($0, name: "topicsToInclude[]", parent: name, min: 1)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientToken = "clientToken"
+            case targetInstanceType = "targetInstanceType"
+            case topicsToExclude = "topicsToExclude"
+            case topicsToInclude = "topicsToInclude"
+        }
+    }
+
+    public struct StartTopicReassignmentResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String?
+        /// The current status of the reassignment operation.
+        public let status: TopicReassignmentStatus?
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation.
+        public let topicReassignmentOperationArn: String?
+
+        @inlinable
+        public init(clusterArn: String? = nil, status: TopicReassignmentStatus? = nil, topicReassignmentOperationArn: String? = nil) {
+            self.clusterArn = clusterArn
+            self.status = status
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clusterArn = "clusterArn"
+            case status = "status"
+            case topicReassignmentOperationArn = "topicReassignmentOperationArn"
+        }
+    }
+
     public struct StateInfo: AWSDecodableShape {
         public let code: String?
         public let message: String?
@@ -5354,6 +6092,46 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case code = "code"
             case message = "message"
+        }
+    }
+
+    public struct StopTopicReassignmentRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the cluster.
+        public let clusterArn: String
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation to stop.
+        public let topicReassignmentOperationArn: String
+
+        @inlinable
+        public init(clusterArn: String, topicReassignmentOperationArn: String) {
+            self.clusterArn = clusterArn
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.clusterArn, key: "ClusterArn")
+            request.encodePath(self.topicReassignmentOperationArn, key: "TopicReassignmentOperationArn")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StopTopicReassignmentResponse: AWSDecodableShape {
+        /// The current status of the operation. Will be STOPPING.
+        public let status: TopicReassignmentStatus?
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation.
+        public let topicReassignmentOperationArn: String?
+
+        @inlinable
+        public init(status: TopicReassignmentStatus? = nil, topicReassignmentOperationArn: String? = nil) {
+            self.status = status
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
+            case topicReassignmentOperationArn = "topicReassignmentOperationArn"
         }
     }
 
@@ -5494,6 +6272,8 @@ extension Kafka {
         public let outOfSyncReplicaCount: Int?
         /// Partition count for a topic.
         public let partitionCount: Int?
+        /// The broker IDs hosting replicas of this topic's partitions.
+        public let replicaIds: [Int]?
         /// Replication factor for a topic.
         public let replicationFactor: Int?
         /// The Amazon Resource Name (ARN) of the topic.
@@ -5502,9 +6282,10 @@ extension Kafka {
         public let topicName: String?
 
         @inlinable
-        public init(outOfSyncReplicaCount: Int? = nil, partitionCount: Int? = nil, replicationFactor: Int? = nil, topicArn: String? = nil, topicName: String? = nil) {
+        public init(outOfSyncReplicaCount: Int? = nil, partitionCount: Int? = nil, replicaIds: [Int]? = nil, replicationFactor: Int? = nil, topicArn: String? = nil, topicName: String? = nil) {
             self.outOfSyncReplicaCount = outOfSyncReplicaCount
             self.partitionCount = partitionCount
+            self.replicaIds = replicaIds
             self.replicationFactor = replicationFactor
             self.topicArn = topicArn
             self.topicName = topicName
@@ -5513,6 +6294,7 @@ extension Kafka {
         private enum CodingKeys: String, CodingKey {
             case outOfSyncReplicaCount = "outOfSyncReplicaCount"
             case partitionCount = "partitionCount"
+            case replicaIds = "replicaIds"
             case replicationFactor = "replicationFactor"
             case topicArn = "topicArn"
             case topicName = "topicName"
@@ -5542,6 +6324,41 @@ extension Kafka {
             case leader = "leader"
             case partition = "partition"
             case replicas = "replicas"
+        }
+    }
+
+    public struct TopicReassignmentInfo: AWSDecodableShape {
+        /// Number of topics fully migrated.
+        public let completedTopics: Int?
+        /// When the operation was created.
+        @OptionalCustomCoding<ISO8601DateCoder>
+        public var creationTime: Date?
+        /// The current status of the reassignment operation.
+        public let status: TopicReassignmentStatus?
+        /// The target broker instance type for this reassignment.
+        public let targetInstanceType: String?
+        /// The Amazon Resource Name (ARN) of the topic reassignment operation.
+        public let topicReassignmentOperationArn: String?
+        /// Total number of topics matching the selector.
+        public let totalTopics: Int?
+
+        @inlinable
+        public init(completedTopics: Int? = nil, creationTime: Date? = nil, status: TopicReassignmentStatus? = nil, targetInstanceType: String? = nil, topicReassignmentOperationArn: String? = nil, totalTopics: Int? = nil) {
+            self.completedTopics = completedTopics
+            self.creationTime = creationTime
+            self.status = status
+            self.targetInstanceType = targetInstanceType
+            self.topicReassignmentOperationArn = topicReassignmentOperationArn
+            self.totalTopics = totalTopics
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case completedTopics = "completedTopics"
+            case creationTime = "creationTime"
+            case status = "status"
+            case targetInstanceType = "targetInstanceType"
+            case topicReassignmentOperationArn = "topicReassignmentOperationArn"
+            case totalTopics = "totalTopics"
         }
     }
 
@@ -5829,14 +6646,17 @@ extension Kafka {
         public let clusterArn: String
         /// The cluster version that you want to change. After this operation completes successfully, the cluster will have a new version.
         public let currentVersion: String?
-        /// The Amazon MSK broker type that you want all of the brokers in this cluster to be.
+        /// The type of Amazon EC2 instances to use for Kafka brokers. For in-place upgrades to Express, use the composite format to initiate mixed mode, the Express instance type to complete the upgrade, or the Standard instance type to rollback.
         public let targetInstanceType: String?
+        /// Controls automatic topic reassignment when entering mixed broker mode. When set to AUTO, MSK automatically reassigns all topics to the target broker type after adding new brokers. When set to MANUAL (default), customers manage topic reassignment using the StartTopicReassignment API. Only valid when targetInstanceType is a composite mixed-mode value. Must be set to MANUAL before completing the upgrade or rolling back.
+        public let topicReassignment: TopicReassignment?
 
         @inlinable
-        public init(clusterArn: String, currentVersion: String? = nil, targetInstanceType: String? = nil) {
+        public init(clusterArn: String, currentVersion: String? = nil, targetInstanceType: String? = nil, topicReassignment: TopicReassignment? = nil) {
             self.clusterArn = clusterArn
             self.currentVersion = currentVersion
             self.targetInstanceType = targetInstanceType
+            self.topicReassignment = topicReassignment
         }
 
         public func encode(to encoder: Encoder) throws {
@@ -5845,11 +6665,13 @@ extension Kafka {
             request.encodePath(self.clusterArn, key: "ClusterArn")
             try container.encodeIfPresent(self.currentVersion, forKey: .currentVersion)
             try container.encodeIfPresent(self.targetInstanceType, forKey: .targetInstanceType)
+            try container.encodeIfPresent(self.topicReassignment, forKey: .topicReassignment)
         }
 
         private enum CodingKeys: String, CodingKey {
             case currentVersion = "currentVersion"
             case targetInstanceType = "targetInstanceType"
+            case topicReassignment = "topicReassignment"
         }
     }
 

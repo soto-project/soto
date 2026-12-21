@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS Interconnect service.
 ///
-/// Provides managed connections between your AWS network resources and select partner network resources.
+/// Provides managed connections between your Amazon Web Services network resources and select partner network resources.
 public struct Interconnect: AWSService {
     // MARK: Member variables
 
@@ -80,7 +80,7 @@ public struct Interconnect: AWSService {
 
     // MARK: API Calls
 
-    /// Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.
+    /// Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected AttachPoint and the network previously selected network on the partner's portal.
     @Sendable
     @inlinable
     public func acceptConnectionProposal(_ input: AcceptConnectionProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AcceptConnectionProposalResponse {
@@ -93,11 +93,11 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the AWS network as accessed via the selected Attach Point and the network previously selected network on the partner's portal.
+    /// Accepts a connection proposal which was generated at a supported partner's portal. The proposal contains the Environment and bandwidth that were chosen on the partner's portal and cannot be modified. Upon accepting the proposal a connection will be made between the Amazon Web Services network as accessed via the selected AttachPoint and the network previously selected network on the partner's portal.
     ///
     /// Parameters:
     ///   - activationKey: An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request. The details of this request can be described using with DescribeConnectionProposal.
-    ///   - attachPoint: The Attach Point to which the connection should be associated.
+    ///   - attachPoint: The AttachPoint to which the connection should be associated.
     ///   - clientToken: Idempotency token used for the request.
     ///   - description: A description to distinguish this Connection.
     ///   - tags: The tags to associate with the resulting Connection.
@@ -121,7 +121,7 @@ public struct Interconnect: AWSService {
         return try await self.acceptConnectionProposal(input, logger: logger)
     }
 
-    /// Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The Attach Point specifies where within the AWS Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal).
+    /// Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The AttachPoint specifies where within the Amazon Web Services Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal).
     @Sendable
     @inlinable
     public func createConnection(_ input: CreateConnectionRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateConnectionResponse {
@@ -134,10 +134,10 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The Attach Point specifies where within the AWS Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal).
+    /// Initiates the process to create a Connection across the specified Environment.  The Environment dictates the specified partner and location to which the other end of the connection should attach. You can see a list of the available Environments by calling ListEnvironments  The AttachPoint specifies where within the Amazon Web Services Network your connection will logically connect. After a successful call to this method, the resulting Connection will return an Activation Key which will need to be brought to the specific partner's portal to confirm the Connection on both sides. (See Environment$activationPageUrl for a direct link to the partner portal).
     ///
     /// Parameters:
-    ///   - attachPoint: The Attach Point to which the connection should be associated."
+    ///   - attachPoint: The AttachPoint to which the connection should be associated.
     ///   - bandwidth: The desired bandwidth of the requested Connection
     ///   - clientToken: Idempotency token used for the request.
     ///   - description: A description to distinguish this Connection.
@@ -200,7 +200,7 @@ public struct Interconnect: AWSService {
         return try await self.deleteConnection(input, logger: logger)
     }
 
-    /// Describes the details of a connection proposal generated at a partner's portal.
+    /// Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key.
     @Sendable
     @inlinable
     public func describeConnectionProposal(_ input: DescribeConnectionProposalRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeConnectionProposalResponse {
@@ -213,7 +213,7 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Describes the details of a connection proposal generated at a partner's portal.
+    /// Describes the details of a connection proposal generated at a partner's portal. This proposal is delivered in the form of an Activation Key.
     ///
     /// Parameters:
     ///   - activationKey: An Activation Key that was generated on a supported partner's portal. This key captures the desired parameters from the initial creation request.
@@ -287,7 +287,36 @@ public struct Interconnect: AWSService {
         return try await self.getEnvironment(input, logger: logger)
     }
 
-    /// Lists all Attach Points the caller has access to that are valid for the specified Environment.
+    /// Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch. Partners add results as they respond. While the search is still running, the response contains the results received so far. The search and its results remain available for 24 hours after the search starts.
+    @Sendable
+    @inlinable
+    public func getPartnerAvailabilitySearch(_ input: GetPartnerAvailabilitySearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPartnerAvailabilitySearchResponse {
+        try await self.client.execute(
+            operation: "GetPartnerAvailabilitySearch", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the status and results of a partner availability search started with StartPartnerAvailabilitySearch. Partners add results as they respond. While the search is still running, the response contains the results received so far. The search and its results remain available for 24 hours after the search starts.
+    ///
+    /// Parameters:
+    ///   - searchIdentifier: The identifier of the search, as returned by StartPartnerAvailabilitySearch.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPartnerAvailabilitySearch(
+        searchIdentifier: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPartnerAvailabilitySearchResponse {
+        let input = GetPartnerAvailabilitySearchRequest(
+            searchIdentifier: searchIdentifier
+        )
+        return try await self.getPartnerAvailabilitySearch(input, logger: logger)
+    }
+
+    /// Lists all AttachPoint options the caller has access to that are valid for the specified Environment.
     @Sendable
     @inlinable
     public func listAttachPoints(_ input: ListAttachPointsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAttachPointsResponse {
@@ -300,7 +329,7 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Lists all Attach Points the caller has access to that are valid for the specified Environment.
+    /// Lists all AttachPoint options the caller has access to that are valid for the specified Environment.
     ///
     /// Parameters:
     ///   - environmentId: The identifier of the Environment for which to list valid Attach Points.
@@ -366,7 +395,7 @@ public struct Interconnect: AWSService {
         return try await self.listConnections(input, logger: logger)
     }
 
-    /// Lists all of the environments that can produce connections that will land in the called AWS region.
+    /// Provides the list of all Environment objects known to the service. When creating a Connection, the selected Environment is used to determine the partner and location the resulting connectivity provides access to.
     @Sendable
     @inlinable
     public func listEnvironments(_ input: ListEnvironmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListEnvironmentsResponse {
@@ -379,7 +408,7 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Lists all of the environments that can produce connections that will land in the called AWS region.
+    /// Provides the list of all Environment objects known to the service. When creating a Connection, the selected Environment is used to determine the partner and location the resulting connectivity provides access to.
     ///
     /// Parameters:
     ///   - location: Filter results to only include Environment objects that connect to a given location distiguisher.
@@ -404,7 +433,39 @@ public struct Interconnect: AWSService {
         return try await self.listEnvironments(input, logger: logger)
     }
 
-    /// List all current tags on the specified resource. Currently this supports Connection resources.
+    /// Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see GetPartnerAvailabilitySearch. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    @Sendable
+    @inlinable
+    public func listPartnerAvailabilitySearches(_ input: ListPartnerAvailabilitySearchesRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPartnerAvailabilitySearchesResponse {
+        try await self.client.execute(
+            operation: "ListPartnerAvailabilitySearches", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists the partner availability searches that you started in the last 24 hours. Each item is a summary that doesn't include the searched address. For more information about the address and the partner results, see GetPartnerAvailabilitySearch. We recommend using pagination to ensure that the operation returns quickly and successfully.
+    ///
+    /// Parameters:
+    ///   - maxResults: The max number of list results in a single paginated response. The default is 100.
+    ///   - nextToken: A pagination token from a previous paginated response indicating you wish to get the next page of results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listPartnerAvailabilitySearches(
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListPartnerAvailabilitySearchesResponse {
+        let input = ListPartnerAvailabilitySearchesRequest(
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listPartnerAvailabilitySearches(input, logger: logger)
+    }
+
+    /// List all current tags on the specified resource. Currently this only supports Connection resources.
     @Sendable
     @inlinable
     public func listTagsForResource(_ input: ListTagsForResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTagsForResourceResponse {
@@ -417,10 +478,10 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// List all current tags on the specified resource. Currently this supports Connection resources.
+    /// List all current tags on the specified resource. Currently this only supports Connection resources.
     ///
     /// Parameters:
-    ///   - arn: The resource ARN for which to list tags.
+    ///   - arn: The resource ARN for which to list tags. Currently this must be an ARN for a Connection resource.
     ///   - logger: Logger use during operation
     @inlinable
     public func listTagsForResource(
@@ -433,7 +494,42 @@ public struct Interconnect: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
-    /// Add new tags to the specified resource.
+    /// Starts a search for Last Mile partners that can provide connectivity at the specified address. The search runs in the background. Use GetPartnerAvailabilitySearch with the returned identifier to get the results.  By calling StartPartnerAvailabilitySearch, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region.
+    @Sendable
+    @inlinable
+    public func startPartnerAvailabilitySearch(_ input: StartPartnerAvailabilitySearchRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartPartnerAvailabilitySearchResponse {
+        try await self.client.execute(
+            operation: "StartPartnerAvailabilitySearch", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts a search for Last Mile partners that can provide connectivity at the specified address. The search runs in the background. Use GetPartnerAvailabilitySearch with the returned identifier to get the results.  By calling StartPartnerAvailabilitySearch, you authorize Amazon Web Services to share the address, Amazon Web Services Region, and bandwidth in your request with the partners that Amazon Web Services queries for availability. You certify that you have the authority to share this information. Providing the partner with your information might involve transferring it to another country or region.
+    ///
+    /// Parameters:
+    ///   - address: The Address to search for partner connectivity.
+    ///   - bandwidth: Limit results to partners that offer this bandwidth, for example 1Gbps.
+    ///   - clientToken: A unique, case-sensitive identifier to ensure that the operation completes no more than one time. If this token matches a previous request, the service returns the result of the original request and does not start a new search.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startPartnerAvailabilitySearch(
+        address: Address,
+        bandwidth: String? = nil,
+        clientToken: String? = StartPartnerAvailabilitySearchRequest.idempotencyToken(),
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartPartnerAvailabilitySearchResponse {
+        let input = StartPartnerAvailabilitySearchRequest(
+            address: address, 
+            bandwidth: bandwidth, 
+            clientToken: clientToken
+        )
+        return try await self.startPartnerAvailabilitySearch(input, logger: logger)
+    }
+
+    /// Add new tags to the specified resource. Currently this only supports Connection resources.
     @Sendable
     @inlinable
     public func tagResource(_ input: TagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> TagResourceResponse {
@@ -446,10 +542,10 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Add new tags to the specified resource.
+    /// Add new tags to the specified resource. Currently this only supports Connection resources.
     ///
     /// Parameters:
-    ///   - arn: The ARN of the resource that should receive the new tags.
+    ///   - arn: The ARN of the resource that should receive the new tags. Currently this must be an ARN for a Connection resource.
     ///   - tags: A map of tags to apply to the specified resource.
     ///   - logger: Logger use during operation
     @inlinable
@@ -465,7 +561,7 @@ public struct Interconnect: AWSService {
         return try await self.tagResource(input, logger: logger)
     }
 
-    /// Removes tags from the specified resource.
+    /// Removes tags from the specified resource. Currently this only supports Connection resources.
     @Sendable
     @inlinable
     public func untagResource(_ input: UntagResourceRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UntagResourceResponse {
@@ -478,10 +574,10 @@ public struct Interconnect: AWSService {
             logger: logger
         )
     }
-    /// Removes tags from the specified resource.
+    /// Removes tags from the specified resource. Currently this only supports Connection resources.
     ///
     /// Parameters:
-    ///   - arn: The ARN of the resource from which the specified tags should be removed.
+    ///   - arn: The ARN of the resource from which the specified tags should be removed. Currently this must be an ARN for a Connection resource.
     ///   - tagKeys: The list of tag keys that should be removed from the resource.
     ///   - logger: Logger use during operation
     @inlinable
@@ -539,7 +635,7 @@ public struct Interconnect: AWSService {
 extension Interconnect {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Interconnect, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -671,6 +767,40 @@ extension Interconnect {
         )
         return self.listEnvironmentsPaginator(input, logger: logger)
     }
+
+    /// Return PaginatorSequence for operation ``listPartnerAvailabilitySearches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPartnerAvailabilitySearchesPaginator(
+        _ input: ListPartnerAvailabilitySearchesRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListPartnerAvailabilitySearchesRequest, ListPartnerAvailabilitySearchesResponse> {
+        return .init(
+            input: input,
+            command: self.listPartnerAvailabilitySearches,
+            inputKey: \ListPartnerAvailabilitySearchesRequest.nextToken,
+            outputKey: \ListPartnerAvailabilitySearchesResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listPartnerAvailabilitySearches(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - maxResults: The max number of list results in a single paginated response. The default is 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listPartnerAvailabilitySearchesPaginator(
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListPartnerAvailabilitySearchesRequest, ListPartnerAvailabilitySearchesResponse> {
+        let input = ListPartnerAvailabilitySearchesRequest(
+            maxResults: maxResults
+        )
+        return self.listPartnerAvailabilitySearchesPaginator(input, logger: logger)
+    }
 }
 
 extension Interconnect.ListAttachPointsRequest: AWSPaginateToken {
@@ -706,6 +836,16 @@ extension Interconnect.ListEnvironmentsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             provider: self.provider
+        )
+    }
+}
+
+extension Interconnect.ListPartnerAvailabilitySearchesRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Interconnect.ListPartnerAvailabilitySearchesRequest {
+        return .init(
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

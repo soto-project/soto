@@ -149,6 +149,7 @@ public struct KendraRanking: AWSService {
             "me-south-1": "kendra-ranking-fips.me-south-1.api.aws",
             "mx-central-1": "kendra-ranking-fips.mx-central-1.api.aws",
             "sa-east-1": "kendra-ranking-fips.sa-east-1.api.aws",
+            "sa-west-1": "kendra-ranking-fips.sa-west-1.api.aws",
             "us-east-1": "kendra-ranking-fips.us-east-1.api.aws",
             "us-east-2": "kendra-ranking-fips.us-east-2.api.aws",
             "us-gov-east-1": "kendra-ranking-fips.us-gov-east-1.api.aws",
@@ -461,7 +462,7 @@ public struct KendraRanking: AWSService {
 extension KendraRanking {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: KendraRanking, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

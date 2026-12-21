@@ -136,7 +136,7 @@ public struct PinpointSMSVoiceV2: AWSService {
 
     // MARK: API Calls
 
-    /// Associates the specified origination identity with a pool. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools. If the origination identity configuration doesn't match the pool's configuration, an error is returned.
+    /// Associates the specified origination identity with a pool. If the origination identity is a phone number or an Amazon Web Services RCS Agent and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools. If the origination identity configuration doesn't match the pool's configuration, an error is returned.
     @Sendable
     @inlinable
     public func associateOriginationIdentity(_ input: AssociateOriginationIdentityRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> AssociateOriginationIdentityResult {
@@ -149,12 +149,12 @@ public struct PinpointSMSVoiceV2: AWSService {
             logger: logger
         )
     }
-    /// Associates the specified origination identity with a pool. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools. If the origination identity configuration doesn't match the pool's configuration, an error is returned.
+    /// Associates the specified origination identity with a pool. If the origination identity is a phone number or an Amazon Web Services RCS Agent and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools. If the origination identity configuration doesn't match the pool's configuration, an error is returned.
     ///
     /// Parameters:
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.
     ///   - isoCountryCode: The new two-character code, in ISO 3166-1 alpha-2 format, for the country or region of the origination identity. This field is optional and is not required for origination identity types that are not country-specific, such as RCS agents.
-    ///   - originationIdentity: The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use DescribePhoneNumbers to find the values for PhoneNumberId and PhoneNumberArn, while DescribeSenderIds can be used to get the values for SenderId and SenderIdArn.  If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).
+    ///   - originationIdentity: The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use DescribePhoneNumbers to find the values for PhoneNumberId and PhoneNumberArn, DescribeSenderIds to get the values for SenderId and SenderIdArn, and DescribeRcsAgents to get the Amazon Web Services RCS Agent ARN.  If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).
     ///   - poolId: The pool to update with the new Identity. This value can be either the PoolId or PoolArn, and you can find these values using DescribePools.  If you are using a shared End User Messaging SMS; resource then you must use the full Amazon Resource Name(ARN).
     ///   - logger: Logger use during operation
     @inlinable
@@ -222,14 +222,17 @@ public struct PinpointSMSVoiceV2: AWSService {
     /// Returns information about a destination phone number, including whether the number type and whether it is valid, the carrier, and more.
     ///
     /// Parameters:
+    ///   - enableCleansing: Specifies whether the service cleanses the phone number that you provide. When set to true, the service normalizes the phone number according to the destination country's national numbering plan and dialing rules. The service returns the cleansed number in E.164 format in the E164PhoneNumber field and returns the number that you provided in the OriginalPhoneNumber field.
     ///   - phoneNumber: The phone number that you want to retrieve information about. You can provide the phone number in various formats including special characters such as parentheses, brackets, spaces, hyphens, periods, and commas. The service automatically converts the input to E164 format for processing.
     ///   - logger: Logger use during operation
     @inlinable
     public func carrierLookup(
+        enableCleansing: Bool? = nil,
         phoneNumber: String,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> CarrierLookupResult {
         let input = CarrierLookupRequest(
+            enableCleansing: enableCleansing, 
             phoneNumber: phoneNumber
         )
         return try await self.carrierLookup(input, logger: logger)
@@ -405,7 +408,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         return try await self.createOptOutList(input, logger: logger)
     }
 
-    /// Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account. The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.
+    /// Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account. The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false. A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If the origination identity you specify already belongs to another pool, this operation returns an error. A sender ID can belong to multiple pools.
     @Sendable
     @inlinable
     public func createPool(_ input: CreatePoolRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreatePoolResult {
@@ -418,7 +421,7 @@ public struct PinpointSMSVoiceV2: AWSService {
             logger: logger
         )
     }
-    /// Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account. The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false. If the origination identity is a phone number and is already associated with another pool, an error is returned. A sender ID can be associated with multiple pools.
+    /// Creates a new pool and associates the specified origination identity to the pool. A pool can include one or more phone numbers and SenderIds that are associated with your Amazon Web Services account. The new pool inherits its configuration from the specified origination identity. This includes keywords, message type, opt-out list, two-way configuration, and self-managed opt-out configuration. Deletion protection isn't inherited from the origination identity and defaults to false. A phone number or an Amazon Web Services RCS Agent can belong to only one pool. If the origination identity you specify already belongs to another pool, this operation returns an error. A sender ID can belong to multiple pools.
     ///
     /// Parameters:
     ///   - clientToken: Unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you don't specify a client token, a randomly generated token is used for the request to ensure idempotency.
@@ -2410,10 +2413,7 @@ public struct PinpointSMSVoiceV2: AWSService {
         return try await self.getResourcePolicy(input, logger: logger)
     }
 
-    /// Search available phone numbers from aggregator inventory, optionally filtered by pattern.
-    /// If NumberPreference is omitted, returns unfiltered available numbers.
-    /// Returns empty list (not an exception) when no numbers match.
-    /// ResourceNotFoundException is thrown only for invalid RegistrationId (campaign not found).
+    /// Retrieves a list of phone numbers that are available to request, based on the country, capabilities, and number type that you specify. You can optionally provide a number preference to return only numbers that match a specific digit pattern. If no numbers match your search, this operation returns an empty list rather than an error. This operation currently supports only TEN_DLC number types in the US.
     @Sendable
     @inlinable
     public func listAvailablePhoneNumbers(_ input: ListAvailablePhoneNumbersRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAvailablePhoneNumbersResult {
@@ -2426,17 +2426,14 @@ public struct PinpointSMSVoiceV2: AWSService {
             logger: logger
         )
     }
-    /// Search available phone numbers from aggregator inventory, optionally filtered by pattern.
-    /// If NumberPreference is omitted, returns unfiltered available numbers.
-    /// Returns empty list (not an exception) when no numbers match.
-    /// ResourceNotFoundException is thrown only for invalid RegistrationId (campaign not found).
+    /// Retrieves a list of phone numbers that are available to request, based on the country, capabilities, and number type that you specify. You can optionally provide a number preference to return only numbers that match a specific digit pattern. If no numbers match your search, this operation returns an empty list rather than an error. This operation currently supports only TEN_DLC number types in the US.
     ///
     /// Parameters:
     ///   - isoCountryCode: The two-character code, in ISO 3166-1 alpha-2 format, for the country or region in which to search for available phone numbers. This operation currently supports only US.
     ///   - maxResults: The maximum number of results to return per page. If you don't specify a value, the default is 10.
     ///   - nextToken: The token returned from a previous request to retrieve the next page of results.
     ///   - numberCapabilities: The capabilities to filter by, such as SMS. Only phone numbers that support all of the specified capabilities are returned.
-    ///   - numberPreference: Optional. If omitted, returns unfiltered available numbers.
+    ///   - numberPreference: An optional selection preference used to return only phone numbers that match a specific digit pattern, such as numbers that start with, end with, or contain a particular sequence. You can specify at most one preference. Number preferences apply only to TEN_DLC numbers in the US.
     ///   - numberType: The type of phone number to search for.
     ///   - registrationId: The registration associated with the request. A registration is required for regulated number types. You can specify either:   The unique identifier of the registration.   The Amazon Resource Name (ARN) of the registration.
     ///   - logger: Logger use during operation
@@ -4188,7 +4185,7 @@ public struct PinpointSMSVoiceV2: AWSService {
 extension PinpointSMSVoiceV2 {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: PinpointSMSVoiceV2, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

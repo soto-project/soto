@@ -32,12 +32,35 @@ extension AgentRegistry {
         public var description: String { return self.rawValue }
     }
 
+    public enum BotCategory: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case advertising = "advertising"
+        case aiAssistant = "ai_assistant"
+        case aiContentOptimization = "ai_content_optimization"
+        case aiSearch = "ai_search"
+        case aiTraining = "ai_training"
+        case archiver = "archiver"
+        case contentFetcher = "content_fetcher"
+        case emailClient = "email_client"
+        case httpLibrary = "http_library"
+        case linkChecker = "link_checker"
+        case miscellaneous = "miscellaneous"
+        case monitoring = "monitoring"
+        case pagePreview = "page_preview"
+        case scrapingFramework = "scraping_framework"
+        case searchEngine = "search_engine"
+        case security = "security"
+        case seo = "seo"
+        case socialMedia = "social_media"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RecordType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case agent = "AGENT"
         case custom = "CUSTOM"
         case gateway = "GATEWAY"
         case mcp = "MCP"
         case skill = "SKILL"
+        case webBot = "WEB_BOT"
         public var description: String { return self.rawValue }
     }
 
@@ -51,13 +74,25 @@ extension AgentRegistry {
     public enum RegistryRecordStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case approved = "APPROVED"
         case createFailed = "CREATE_FAILED"
+        case createPendingAuth = "CREATE_PENDING_AUTH"
         case creating = "CREATING"
         case deprecated = "DEPRECATED"
         case draft = "DRAFT"
         case pendingApproval = "PENDING_APPROVAL"
         case rejected = "REJECTED"
         case updateFailed = "UPDATE_FAILED"
+        case updatePendingAuth = "UPDATE_PENDING_AUTH"
         case updating = "UPDATING"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SearchType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        ///  Combines keyword ranking and semantic ranking. Use this type when a query mixes specific terms with a natural language description.
+        case hybrid = "HYBRID"
+        ///  Ranks records by keyword match between the query terms and the record name, description, descriptors, and custom metadata text values. Use this type for queries built from specific terms, such as tool names or API names.
+        case keyword = "KEYWORD"
+        ///  Ranks records by semantic similarity to the query. Use this type for natural language descriptions of a task. Returns the most similar records even when none of them closely matches the query.
+        case semantic = "SEMANTIC"
         public var description: String { return self.rawValue }
     }
 
@@ -67,6 +102,7 @@ extension AgentRegistry {
         case idempotentParameterMismatchException = "IdempotentParameterMismatchException"
         case resourceConflict = "ResourceConflict"
         case rootEventInOtherSession = "EventInOtherSession"
+        case unsupportedInRegion = "UnsupportedInRegion"
         public var description: String { return self.rawValue }
     }
 
@@ -259,7 +295,7 @@ extension AgentRegistry {
     }
 
     public struct DescriptorSourceFromUrl: AWSDecodableShape {
-        ///  The URL from which the descriptor content is retrieved.
+        ///  The URL from which the descriptor content is retrieved. For an agent skill that synchronizes its SKILL.md from GitHub, this is the GitHub folder URL. The data plane doesn't return Amazon S3 (s3://) source URLs.
         public let url: String
 
         @inlinable
@@ -285,15 +321,18 @@ extension AgentRegistry {
         public let http: HttpDescriptor?
         ///  The MCP server descriptor, populated when the record type is MCP.
         public let mcpServer: McpServerDescriptor?
+        ///  The signature agent card descriptor, populated when the record represents a web bot. It identifies the JSON Web Key Set (JWKS) used to verify the bot's HTTP message signatures.
+        public let signatureAgentCard: SignatureAgentCardDescriptor?
 
         @inlinable
-        public init(a2aAgentCard: A2aAgentCardDescriptor? = nil, agentSkillsDefinition: AgentSkillsDefinitionDescriptor? = nil, agui: AgUiDescriptor? = nil, custom: CustomDescriptor? = nil, http: HttpDescriptor? = nil, mcpServer: McpServerDescriptor? = nil) {
+        public init(a2aAgentCard: A2aAgentCardDescriptor? = nil, agentSkillsDefinition: AgentSkillsDefinitionDescriptor? = nil, agui: AgUiDescriptor? = nil, custom: CustomDescriptor? = nil, http: HttpDescriptor? = nil, mcpServer: McpServerDescriptor? = nil, signatureAgentCard: SignatureAgentCardDescriptor? = nil) {
             self.a2aAgentCard = a2aAgentCard
             self.agentSkillsDefinition = agentSkillsDefinition
             self.agui = agui
             self.custom = custom
             self.http = http
             self.mcpServer = mcpServer
+            self.signatureAgentCard = signatureAgentCard
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -303,6 +342,7 @@ extension AgentRegistry {
             case custom = "custom"
             case http = "http"
             case mcpServer = "mcpServer"
+            case signatureAgentCard = "signatureAgentCard"
         }
     }
 
@@ -500,6 +540,24 @@ extension AgentRegistry {
         }
     }
 
+    public struct RegistryRecordArtifactDownload: AWSDecodableShape {
+        /// A presigned Amazon S3 URL that downloads the package. The URL is valid for up to 5 minutes, and the response doesn't include its expiry time. To get a new URL, call the operation again. Anyone who has the URL can download the package until it expires, so don't log, store, or share it.
+        public let downloadUrl: String?
+        /// The SHA-256 checksum of the package, as 64 lowercase hexadecimal characters. The download response carries no signature that you can check, so compare the checksum of the file that you download with this value before you use the package.
+        public let sha256: String?
+
+        @inlinable
+        public init(downloadUrl: String? = nil, sha256: String? = nil) {
+            self.downloadUrl = downloadUrl
+            self.sha256 = sha256
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case downloadUrl = "downloadUrl"
+            case sha256 = "sha256"
+        }
+    }
+
     public struct RegistryRecordFilter: AWSEncodableShape {
         ///  The attribute to filter on.
         public let name: RegistryRecordFilterName
@@ -528,6 +586,8 @@ extension AgentRegistry {
     }
 
     public struct RegistryRecordSummary: AWSDecodableShape {
+        ///  The skill package of the record's latest approved revision, as the package's SHA-256 checksum and a download URL that is valid for up to 5 minutes. Only BatchGetDiscoverableRegistryRecord returns this member, not SearchDiscoverableRegistryRecords. Absent when the record has no skill package.
+        public let artifact: RegistryRecordArtifactDownload?
         ///  The timestamp when the registry record was created.
         @CustomCoding<ISO8601DateCoder>
         public var createdAt: Date
@@ -558,7 +618,8 @@ extension AgentRegistry {
         public var updatedAt: Date
 
         @inlinable
-        public init(createdAt: Date, customMetadata: AWSDocument? = nil, description: String? = nil, descriptors: Descriptors, displayName: String? = nil, name: String, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String, registryArn: String, status: RegistryRecordStatus, updatedAt: Date) {
+        public init(artifact: RegistryRecordArtifactDownload? = nil, createdAt: Date, customMetadata: AWSDocument? = nil, description: String? = nil, descriptors: Descriptors, displayName: String? = nil, name: String, recordArn: String, recordId: String, recordType: RecordType, recordVersion: String, registryArn: String, status: RegistryRecordStatus, updatedAt: Date) {
+            self.artifact = artifact
             self.createdAt = createdAt
             self.customMetadata = customMetadata
             self.description = description
@@ -575,6 +636,7 @@ extension AgentRegistry {
         }
 
         private enum CodingKeys: String, CodingKey {
+            case artifact = "artifact"
             case createdAt = "createdAt"
             case customMetadata = "customMetadata"
             case description = "description"
@@ -621,21 +683,27 @@ extension AgentRegistry {
     }
 
     public struct SearchDiscoverableRegistryRecordsRequest: AWSEncodableShape {
-        ///  An optional structured JSON metadata filter that narrows the search results. Supports the field-level operators $eq, $ne, and $in, and the logical operators $and and $or on filterable fields.  You can also filter on custom metadata fields using the customMetadata.{key} prefix. For example, to filter by a custom metadata field: {"customMetadata.environment": {"$eq": "production"}}. Filter values must be strings, so match a boolean field on its string form: {"customMetadata.requiresApproval": {"$eq": "true"}}.
+        ///  An optional structured JSON metadata filter that narrows the search results. Supports the field-level operators $eq, $ne, and $in, and the logical operators $and and $or on filterable fields.  Specifies additional filtering on custom metadata fields using the customMetadata.{key} prefix. For example, to filter by a custom metadata field: {"customMetadata.environment": {"$eq": "production"}}. For a Boolean field, you can also use a native JSON boolean value, for example: {"customMetadata.requiresApproval": {"$eq": true}}.
         public let filters: AWSDocument?
-        ///  The maximum number of results to return. Valid values are 1 through 20. The default value is 10.
+        ///  The maximum number of results to return in one page. Valid values are 1 through 50 when searchType is KEYWORD, and 1 through 20 when it is HYBRID or SEMANTIC. The default value is 10.
         public let maxResults: Int?
+        ///  The pagination token from a previous response. Use it to retrieve the next page of results, and send the same searchQuery, registryIds, filters, and searchType that you used for the first page. If any of them differ, the request fails with a ValidationException. A pagination token expires 15 minutes after the service returns the first page.
+        public let nextToken: String?
         ///  The registry identifiers to search within. Currently, you must specify exactly one registry identifier. You can provide either the full Amazon Web Services Resource Name (ARN) or the registry ID.
         public let registryIds: [String]
-        ///  The natural language query to search for matching registry records.
+        ///  The natural language query to search for matching registry records. If you specify an empty string, the operation returns the records that match the filters, most recently updated first, up to the result limit for the searchType.
         public let searchQuery: String
+        ///  Specifies how the service ranks registry records against the search query. If you omit this parameter, the service uses HYBRID in Amazon Web Services Regions that support semantic search and KEYWORD in Regions that do not. The response reports the search type that the service used. Valid values are the following:    KEYWORD – Ranks records by keyword match between the query terms and the record name, description, descriptors, and custom metadata text values. Available in every Amazon Web Services Region.    SEMANTIC – Ranks records by semantic similarity to the query and returns the most similar records, up to maxResults, even when none of them closely matches the query.    HYBRID – Combines keyword ranking and semantic ranking.    HYBRID and SEMANTIC are available in a limited number of Regions. If you specify either one in a Region that does not support semantic search, the request fails with a ValidationException that has the reason UnsupportedInRegion.
+        public let searchType: SearchType?
 
         @inlinable
-        public init(filters: AWSDocument? = nil, maxResults: Int? = nil, registryIds: [String], searchQuery: String) {
+        public init(filters: AWSDocument? = nil, maxResults: Int? = nil, nextToken: String? = nil, registryIds: [String], searchQuery: String, searchType: SearchType? = nil) {
             self.filters = filters
             self.maxResults = maxResults
+            self.nextToken = nextToken
             self.registryIds = registryIds
             self.searchQuery = searchQuery
+            self.searchType = searchType
         }
 
         public func validate(name: String) throws {
@@ -650,22 +718,72 @@ extension AgentRegistry {
         private enum CodingKeys: String, CodingKey {
             case filters = "filters"
             case maxResults = "maxResults"
+            case nextToken = "nextToken"
             case registryIds = "registryIds"
             case searchQuery = "searchQuery"
+            case searchType = "searchType"
         }
     }
 
     public struct SearchDiscoverableRegistryRecordsResponse: AWSDecodableShape {
-        ///  The registry records that match the search query, ordered by relevance.
+        ///  The pagination token to pass to a subsequent request to retrieve the next page of results. This field is absent when there are no more results, or when the search has returned the maximum number of results for its search type.
+        public let nextToken: String?
+        ///  The registry records that match the search query, ordered by relevance. A page can contain fewer than maxResults records, or none, even when the response includes a nextToken. To retrieve every result, continue until the response has no nextToken.
         public let registryRecords: [RegistryRecordSummary]
+        ///  Specifies the search type that the service used to rank the returned records. If you omitted searchType in the request, this is the default for the Amazon Web Services Region: HYBRID where semantic search is supported, and KEYWORD elsewhere.
+        public let searchType: SearchType?
 
         @inlinable
-        public init(registryRecords: [RegistryRecordSummary]) {
+        public init(nextToken: String? = nil, registryRecords: [RegistryRecordSummary], searchType: SearchType? = nil) {
+            self.nextToken = nextToken
             self.registryRecords = registryRecords
+            self.searchType = searchType
         }
 
         private enum CodingKeys: String, CodingKey {
+            case nextToken = "nextToken"
             case registryRecords = "registryRecords"
+            case searchType = "searchType"
+        }
+    }
+
+    public struct SignatureAgentCardAdditionalData: AWSDecodableShape {
+        /// The bot category that describes the purpose of the web bot identified by the signature agent card descriptor.
+        public let category: BotCategory?
+
+        @inlinable
+        public init(category: BotCategory? = nil) {
+            self.category = category
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case category = "category"
+        }
+    }
+
+    public struct SignatureAgentCardDescriptor: AWSDecodableShape {
+        ///  Additional data for the signature agent card, such as its AWS WAF bot category.
+        public let additionalData: SignatureAgentCardAdditionalData?
+        ///  The signature agent card descriptor content, serialized as descriptor payload data.
+        public let data: String?
+        ///  The schema version of the descriptor payload.
+        public let dataSchemaVersion: String?
+        ///  The source location from which the signature agent card descriptor content was retrieved.
+        public let source: DescriptorSource?
+
+        @inlinable
+        public init(additionalData: SignatureAgentCardAdditionalData? = nil, data: String? = nil, dataSchemaVersion: String? = nil, source: DescriptorSource? = nil) {
+            self.additionalData = additionalData
+            self.data = data
+            self.dataSchemaVersion = dataSchemaVersion
+            self.source = source
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalData = "additionalData"
+            case data = "data"
+            case dataSchemaVersion = "dataSchemaVersion"
+            case source = "source"
         }
     }
 

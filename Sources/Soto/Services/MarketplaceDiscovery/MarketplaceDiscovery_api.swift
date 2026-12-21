@@ -24,7 +24,7 @@ import Foundation
 
 /// Service object for interacting with AWS MarketplaceDiscovery service.
 ///
-/// The AWS Marketplace Discovery API provides programmatic access to the AWS Marketplace catalog, including searching and browsing listings, retrieving product details and fulfillment options, and accessing public and private offer pricing and terms.
+/// With the AWS Marketplace Discovery API (Discovery API), you have programmatic access to the AWS Marketplace catalog. You can search and browse listings, retrieve product details and fulfillment options, and access public and private offer pricing and terms. For more information, see Using the AWS Marketplace Discovery API in the AWS Marketplace Developer Guide.
 public struct MarketplaceDiscovery: AWSService {
     // MARK: Member variables
 
@@ -80,6 +80,64 @@ public struct MarketplaceDiscovery: AWSService {
 
     // MARK: API Calls
 
+    /// Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in offers, and failures for individual offer IDs are in errors. An empty errors list means that every requested offer was returned.
+    @Sendable
+    @inlinable
+    public func batchGetOffer(_ input: BatchGetOfferInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetOfferOutput {
+        try await self.client.execute(
+            operation: "BatchGetOffer", 
+            path: "/2026-02-05/batchGetOffer", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves multiple offers in one call. The operation returns partial results: the offers that were found are in offers, and failures for individual offer IDs are in errors. An empty errors list means that every requested offer was returned.
+    ///
+    /// Parameters:
+    ///   - requests: The offers to retrieve. Each entry contains an offer ID and its own locale. Offer IDs must be unique within a request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetOffer(
+        requests: [BatchGetOfferRequestEntry],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetOfferOutput {
+        let input = BatchGetOfferInput(
+            requests: requests
+        )
+        return try await self.batchGetOffer(input, logger: logger)
+    }
+
+    /// Retrieves multiple products in one call. The operation returns partial results: the products that were found are in products, and failures for individual product IDs are in errors. An empty errors list means that every requested product was returned.
+    @Sendable
+    @inlinable
+    public func batchGetProduct(_ input: BatchGetProductInput, logger: Logger = AWSClient.loggingDisabled) async throws -> BatchGetProductOutput {
+        try await self.client.execute(
+            operation: "BatchGetProduct", 
+            path: "/2026-02-05/batchGetProduct", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves multiple products in one call. The operation returns partial results: the products that were found are in products, and failures for individual product IDs are in errors. An empty errors list means that every requested product was returned.
+    ///
+    /// Parameters:
+    ///   - requests: The products to retrieve. Each entry contains a product ID and its own locale. Product IDs must be unique within a request.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func batchGetProduct(
+        requests: [BatchGetProductRequestEntry],
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> BatchGetProductOutput {
+        let input = BatchGetProductInput(
+            requests: requests
+        )
+        return try await self.batchGetProduct(input, logger: logger)
+    }
+
     /// Provides details about a listing, such as descriptions, badges, categories, pricing model summaries, reviews, and associated products and offers.
     @Sendable
     @inlinable
@@ -97,7 +155,7 @@ public struct MarketplaceDiscovery: AWSService {
     ///
     /// Parameters:
     ///   - listingId: The unique identifier of the listing to retrieve.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
     ///   - logger: Logger use during operation
     @inlinable
     public func getListing(
@@ -128,7 +186,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about an offer, such as the pricing model, seller of record, availability dates, badges, and associated products.
     ///
     /// Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
     ///   - offerId: The unique identifier of the offer to retrieve.
     ///   - logger: Logger use during operation
     @inlinable
@@ -160,7 +218,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about an offer set, which is a bundle of offers across multiple products. Includes the seller, availability dates, buyer notes, and associated product-offer pairs.
     ///
     /// Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
     ///   - offerSetId: The unique identifier of the offer set to retrieve.
     ///   - logger: Logger use during operation
     @inlinable
@@ -176,7 +234,7 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.getOfferSet(input, logger: logger)
     }
 
-    /// Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms.
+    /// Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use nextToken to retrieve the next page.
     @Sendable
     @inlinable
     public func getOfferTerms(_ input: GetOfferTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetOfferTermsOutput {
@@ -189,12 +247,12 @@ public struct MarketplaceDiscovery: AWSService {
             logger: logger
         )
     }
-    /// Returns the terms attached to an offer, such as pricing terms (usage-based, contract, BYOL, free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms.
+    /// Retrieves the terms attached to an offer, such as pricing terms (usage-based, contract, Bring Your Own License (BYOL), free trial), legal terms, payment schedules, validity terms, support terms, and renewal terms. The operation returns results in pages. Use nextToken to retrieve the next page.
     ///
     /// Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
-    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of terms to return in each call. If you omit this field, the default is 10. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
     ///   - offerId: The unique identifier of the offer whose terms to retrieve.
     ///   - logger: Logger use during operation
     @inlinable
@@ -214,6 +272,76 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.getOfferTerms(input, logger: logger)
     }
 
+    /// Provides details about a principal offer, such as the seller of record, availability dates, and badges.
+    @Sendable
+    @inlinable
+    public func getPrincipalOffer(_ input: GetPrincipalOfferInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrincipalOfferOutput {
+        try await self.client.execute(
+            operation: "GetPrincipalOffer", 
+            path: "/2026-02-05/getPrincipalOffer", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Provides details about a principal offer, such as the seller of record, availability dates, and badges.
+    ///
+    /// Parameters:
+    ///   - locale: 
+    ///   - principalOfferId: The unique identifier of the principal offer to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPrincipalOffer(
+        locale: String? = nil,
+        principalOfferId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPrincipalOfferOutput {
+        let input = GetPrincipalOfferInput(
+            locale: locale, 
+            principalOfferId: principalOfferId
+        )
+        return try await self.getPrincipalOffer(input, logger: logger)
+    }
+
+    /// Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use nextToken to retrieve the next page.
+    @Sendable
+    @inlinable
+    public func getPrincipalOfferTerms(_ input: GetPrincipalOfferTermsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> GetPrincipalOfferTermsOutput {
+        try await self.client.execute(
+            operation: "GetPrincipalOfferTerms", 
+            path: "/2026-02-05/getPrincipalOfferTerms", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the terms attached to a principal offer, such as discount pricing terms, validity terms, and legal terms. The operation returns results in pages. Use nextToken to retrieve the next page.
+    ///
+    /// Parameters:
+    ///   - locale: 
+    ///   - maxResults: The maximum number of terms to return in each call. If you omit this field, the default is 10. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
+    ///   - principalOfferId: The unique identifier of the principal offer whose terms to retrieve.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getPrincipalOfferTerms(
+        locale: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        principalOfferId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetPrincipalOfferTermsOutput {
+        let input = GetPrincipalOfferTermsInput(
+            locale: locale, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            principalOfferId: principalOfferId
+        )
+        return try await self.getPrincipalOfferTerms(input, logger: logger)
+    }
+
     /// Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.
     @Sendable
     @inlinable
@@ -230,7 +358,7 @@ public struct MarketplaceDiscovery: AWSService {
     /// Provides details about a product, such as descriptions, highlights, categories, fulfillment option summaries, promotional media, and seller engagement options.
     ///
     /// Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
     ///   - productId: The unique identifier of the product to retrieve.
     ///   - logger: Logger use during operation
     @inlinable
@@ -246,7 +374,7 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.getProduct(input, logger: logger)
     }
 
-    /// Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes.
+    /// Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use nextToken to retrieve the next page.
     @Sendable
     @inlinable
     public func listFulfillmentOptions(_ input: ListFulfillmentOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListFulfillmentOptionsOutput {
@@ -259,12 +387,12 @@ public struct MarketplaceDiscovery: AWSService {
             logger: logger
         )
     }
-    /// Returns the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes.
+    /// Retrieves the fulfillment options available for a product, including deployment details such as version information, operating systems, usage instructions, and release notes. The operation returns results in pages. Use nextToken to retrieve the next page.
     ///
     /// Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
-    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of fulfillment options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
     ///   - productId: The unique identifier of the product for which to list fulfillment options.
     ///   - logger: Logger use during operation
     @inlinable
@@ -284,7 +412,48 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.listFulfillmentOptions(input, logger: logger)
     }
 
-    /// Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status.  You must include at least one of the following filters in the request: a PRODUCT_ID filter to specify the product for which to retrieve purchase options, or a VISIBILITY_SCOPE filter to retrieve purchase options by visibility.
+    /// Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use nextToken to retrieve the next page.   Do not depend on the order of attribute types in the response. The order does not follow the order of the values in attributeTypes. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.
+    @Sendable
+    @inlinable
+    public func listListingAttributes(_ input: ListListingAttributesInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListListingAttributesOutput {
+        try await self.client.execute(
+            operation: "ListListingAttributes", 
+            path: "/2026-02-05/listListingAttributes", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Retrieves the requested attributes for a listing, including case studies and trust center information. The operation returns results in pages. Use nextToken to retrieve the next page.   Do not depend on the order of attribute types in the response. The order does not follow the order of the values in attributeTypes. The service does not guarantee any order between attribute types, and the order can change without notice. You should identify each entry by the attribute type it contains instead of relying on its position in the list.
+    ///
+    /// Parameters:
+    ///   - attributeTypes: The attribute types to retrieve. Specify one or more of the following values:  CASE_STUDY  Case studies associated with the listing.  SPECIALIZATION_DETAIL  Specializations earned for the listing.  TRUST_CENTER_CERTIFICATION  Trust center certifications associated with the listing.  TRUST_CENTER_CONTROL  Trust center controls associated with the listing.  TRUST_CENTER_DOCUMENT  Trust center documents associated with the listing.  TRUST_CENTER_FAQ  The trust center FAQ associated with the listing.  TRUST_CENTER_SOURCE  Trust center sources associated with the listing.  TRUST_CENTER_UPDATE  Trust center updates associated with the listing.   The order of these values does not control the order of attribute types in the response.
+    ///   - listingId: The unique identifier of the listing whose attributes are requested.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of attributes to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listListingAttributes(
+        attributeTypes: [ListingAttributeType],
+        listingId: String,
+        locale: String? = nil,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListListingAttributesOutput {
+        let input = ListListingAttributesInput(
+            attributeTypes: attributeTypes, 
+            listingId: listingId, 
+            locale: locale, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listListingAttributes(input, logger: logger)
+    }
+
+    /// Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use nextToken to retrieve the next page.  You must include at least one of the following filters in the request: a PRODUCT_ID filter to specify the product for which to retrieve purchase options, or a VISIBILITY_SCOPE filter to retrieve purchase options by visibility.
     @Sendable
     @inlinable
     public func listPurchaseOptions(_ input: ListPurchaseOptionsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> ListPurchaseOptionsOutput {
@@ -297,13 +466,13 @@ public struct MarketplaceDiscovery: AWSService {
             logger: logger
         )
     }
-    /// Returns the purchase options (offers and offer sets) available to the buyer. You can filter results by product, seller, purchase option type, visibility scope, and availability status.  You must include at least one of the following filters in the request: a PRODUCT_ID filter to specify the product for which to retrieve purchase options, or a VISIBILITY_SCOPE filter to retrieve purchase options by visibility.
+    /// Retrieves the purchase options (offers, offer sets, and principal offers) available to you. You can filter results by product, seller, purchase option type, visibility scope, and availability status. The operation returns results in pages. Use nextToken to retrieve the next page.  You must include at least one of the following filters in the request: a PRODUCT_ID filter to specify the product for which to retrieve purchase options, or a VISIBILITY_SCOPE filter to retrieve purchase options by visibility.
     ///
     /// Parameters:
-    ///   - filters: Filters to narrow the results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
-    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+    ///   - filters: Filters to narrow the results. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of purchase options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
     ///   - logger: Logger use during operation
     @inlinable
     public func listPurchaseOptions(
@@ -322,7 +491,7 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.listPurchaseOptions(input, logger: logger)
     }
 
-    /// Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.
+    /// Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.
     @Sendable
     @inlinable
     public func searchFacets(_ input: SearchFacetsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchFacetsOutput {
@@ -335,13 +504,13 @@ public struct MarketplaceDiscovery: AWSService {
             logger: logger
         )
     }
-    /// Returns available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.
+    /// Retrieves the available facet values for filtering listings, such as categories, pricing models, fulfillment option types, publishers, and customer ratings. Each facet value includes a count of matching listings.
     ///
     /// Parameters:
-    ///   - facetTypes: A list of specific facet types to retrieve. If empty or null, all available facets are returned.
-    ///   - filters: Filters to apply before retrieving facets. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+    ///   - facetTypes: The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:  AVERAGE_CUSTOMER_RATING  Average customer ratings. To filter by rating, use MIN_AVERAGE_CUSTOMER_RATING and MAX_AVERAGE_CUSTOMER_RATING.  CATEGORY  Category identifiers.  CERTIFICATES  Certification identifiers, such as ISO_27001 or SOC2_TYPE_2.  DEPLOYED_ON_AWS  The single value DEPLOYED_ON_AWS, for listings whose products are deployed on AWS infrastructure.  FULFILLMENT_OPTION_TYPE  Fulfillment option types, such as SAAS, AMAZON_MACHINE_IMAGE, or CONTAINER.  NUMBER_OF_PRODUCTS   SINGLE_PRODUCT for single-product listings and MULTI_PRODUCT for multi-product solutions.  PAYMENT_PROTOCOL   PaymentProtocolType values, such as X402.  PRICING_MODEL  Pricing models, such as BYOL or USAGE.  PRICING_UNIT  Pricing units, such as USERS, HOSTS, or REQUESTS.  PUBLISHER  Publisher identifiers.  SELLER_ENGAGEMENT   SellerEngagementType values, such as BUY_NOW or REQUEST_FOR_DEMO.  SPECIALIZATION  Specialization identifiers.  SPECIALIZATION_CATEGORY  Specialization category identifiers.  TRUST_CENTER  The single value HAS_TRUST_CENTER, for listings that have a trust center.
+    ///   - filters: Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
     ///   - searchText: The search query text to filter listings before retrieving facets.
     ///   - logger: Logger use during operation
     @inlinable
@@ -363,7 +532,7 @@ public struct MarketplaceDiscovery: AWSService {
         return try await self.searchFacets(input, logger: logger)
     }
 
-    /// Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating.
+    /// Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use nextToken to retrieve the next page.
     @Sendable
     @inlinable
     public func searchListings(_ input: SearchListingsInput, logger: Logger = AWSClient.loggingDisabled) async throws -> SearchListingsOutput {
@@ -376,16 +545,16 @@ public struct MarketplaceDiscovery: AWSService {
             logger: logger
         )
     }
-    /// Returns a list of product listings based on search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating.
+    /// Searches for listings that match your search criteria and filters. You can search by keyword, filter by category, pricing model, fulfillment type, and other attributes, and sort results by relevance or customer rating. The operation returns results in pages. Use nextToken to retrieve the next page.
     ///
     /// Parameters:
-    ///   - filters: Filters to narrow search results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
-    ///   - nextToken: If nextToken is returned, there are more results available. Make the call again using the returned token to retrieve the next page.
+    ///   - filters: Filters to narrow search results. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of listings to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+    ///   - nextToken: If the service returns nextToken, more results are available. The value of nextToken is a unique pagination token for each page. Make the call again with the returned token to retrieve the next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. An expired pagination token returns a ValidationException.
     ///   - searchText: The search query text to find relevant listings.
-    ///   - sortBy: The field to sort results by. Valid values are RELEVANCE and AVERAGE_CUSTOMER_RATING.
-    ///   - sortOrder: The sort direction. Valid values are DESCENDING and ASCENDING.
+    ///   - sortBy: The field to sort results by. If you do not specify a value, the service sorts by RELEVANCE. This field has one of the following values:  AVERAGE_CUSTOMER_RATING  Sorts by average customer rating.  RELEVANCE  Sorts by relevance to the search query.
+    ///   - sortOrder: The sort direction. If you do not specify a value, the service sorts in DESCENDING order. This field has one of the following values:  ASCENDING  Sorts from lowest to highest.  DESCENDING  Sorts from highest to lowest.
     ///   - logger: Logger use during operation
     @inlinable
     public func searchListings(
@@ -414,7 +583,7 @@ public struct MarketplaceDiscovery: AWSService {
 extension MarketplaceDiscovery {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MarketplaceDiscovery, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -445,8 +614,8 @@ extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``getOfferTerms(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of terms to return in each call. If you omit this field, the default is 10. Use nextToken to retrieve the next page.
     ///   - offerId: The unique identifier of the offer whose terms to retrieve.
     ///   - logger: Logger used for logging
     @inlinable
@@ -462,6 +631,46 @@ extension MarketplaceDiscovery {
             offerId: offerId
         )
         return self.getOfferTermsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``getPrincipalOfferTerms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getPrincipalOfferTermsPaginator(
+        _ input: GetPrincipalOfferTermsInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<GetPrincipalOfferTermsInput, GetPrincipalOfferTermsOutput> {
+        return .init(
+            input: input,
+            command: self.getPrincipalOfferTerms,
+            inputKey: \GetPrincipalOfferTermsInput.nextToken,
+            outputKey: \GetPrincipalOfferTermsOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``getPrincipalOfferTerms(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - locale: 
+    ///   - maxResults: The maximum number of terms to return in each call. If you omit this field, the default is 10. Use nextToken to retrieve the next page.
+    ///   - principalOfferId: The unique identifier of the principal offer whose terms to retrieve.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func getPrincipalOfferTermsPaginator(
+        locale: String? = nil,
+        maxResults: Int? = nil,
+        principalOfferId: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<GetPrincipalOfferTermsInput, GetPrincipalOfferTermsOutput> {
+        let input = GetPrincipalOfferTermsInput(
+            locale: locale, 
+            maxResults: maxResults, 
+            principalOfferId: principalOfferId
+        )
+        return self.getPrincipalOfferTermsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listFulfillmentOptions(_:logger:)``.
@@ -485,8 +694,8 @@ extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``listFulfillmentOptions(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of fulfillment options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
     ///   - productId: The unique identifier of the product for which to list fulfillment options.
     ///   - logger: Logger used for logging
     @inlinable
@@ -502,6 +711,49 @@ extension MarketplaceDiscovery {
             productId: productId
         )
         return self.listFulfillmentOptionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listListingAttributes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listListingAttributesPaginator(
+        _ input: ListListingAttributesInput,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListListingAttributesInput, ListListingAttributesOutput> {
+        return .init(
+            input: input,
+            command: self.listListingAttributes,
+            inputKey: \ListListingAttributesInput.nextToken,
+            outputKey: \ListListingAttributesOutput.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listListingAttributes(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - attributeTypes: The attribute types to retrieve. Specify one or more of the following values:  CASE_STUDY  Case studies associated with the listing.  SPECIALIZATION_DETAIL  Specializations earned for the listing.  TRUST_CENTER_CERTIFICATION  Trust center certifications associated with the listing.  TRUST_CENTER_CONTROL  Trust center controls associated with the listing.  TRUST_CENTER_DOCUMENT  Trust center documents associated with the listing.  TRUST_CENTER_FAQ  The trust center FAQ associated with the listing.  TRUST_CENTER_SOURCE  Trust center sources associated with the listing.  TRUST_CENTER_UPDATE  Trust center updates associated with the listing.   The order of these values does not control the order of attribute types in the response.
+    ///   - listingId: The unique identifier of the listing whose attributes are requested.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of attributes to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listListingAttributesPaginator(
+        attributeTypes: [ListingAttributeType],
+        listingId: String,
+        locale: String? = nil,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListListingAttributesInput, ListListingAttributesOutput> {
+        let input = ListListingAttributesInput(
+            attributeTypes: attributeTypes, 
+            listingId: listingId, 
+            locale: locale, 
+            maxResults: maxResults
+        )
+        return self.listListingAttributesPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listPurchaseOptions(_:logger:)``.
@@ -525,9 +777,9 @@ extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``listPurchaseOptions(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - filters: Filters to narrow the results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
+    ///   - filters: Filters to narrow the results. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of purchase options to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
     ///   - logger: Logger used for logging
     @inlinable
     public func listPurchaseOptionsPaginator(
@@ -565,9 +817,9 @@ extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``searchFacets(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - facetTypes: A list of specific facet types to retrieve. If empty or null, all available facets are returned.
-    ///   - filters: Filters to apply before retrieving facets. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
+    ///   - facetTypes: The facet types to retrieve. If you omit this field or leave it empty, the service returns all available facets. The values for each facet type are as follows:  AVERAGE_CUSTOMER_RATING  Average customer ratings. To filter by rating, use MIN_AVERAGE_CUSTOMER_RATING and MAX_AVERAGE_CUSTOMER_RATING.  CATEGORY  Category identifiers.  CERTIFICATES  Certification identifiers, such as ISO_27001 or SOC2_TYPE_2.  DEPLOYED_ON_AWS  The single value DEPLOYED_ON_AWS, for listings whose products are deployed on AWS infrastructure.  FULFILLMENT_OPTION_TYPE  Fulfillment option types, such as SAAS, AMAZON_MACHINE_IMAGE, or CONTAINER.  NUMBER_OF_PRODUCTS   SINGLE_PRODUCT for single-product listings and MULTI_PRODUCT for multi-product solutions.  PAYMENT_PROTOCOL   PaymentProtocolType values, such as X402.  PRICING_MODEL  Pricing models, such as BYOL or USAGE.  PRICING_UNIT  Pricing units, such as USERS, HOSTS, or REQUESTS.  PUBLISHER  Publisher identifiers.  SELLER_ENGAGEMENT   SellerEngagementType values, such as BUY_NOW or REQUEST_FOR_DEMO.  SPECIALIZATION  Specialization identifiers.  SPECIALIZATION_CATEGORY  Specialization category identifiers.  TRUST_CENTER  The single value HAS_TRUST_CENTER, for listings that have a trust center.
+    ///   - filters: Filters to apply before retrieving facets. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
     ///   - searchText: The search query text to filter listings before retrieving facets.
     ///   - logger: Logger used for logging
     @inlinable
@@ -608,12 +860,12 @@ extension MarketplaceDiscovery {
     /// Return PaginatorSequence for operation ``searchListings(_:logger:)``.
     ///
     /// - Parameters:
-    ///   - filters: Filters to narrow search results. Multiple filters are combined with AND logic. Multiple values within the same filter are combined with OR logic.
-    ///   - locale: A BCP 47 language tag or comma-separated priority list specifying the preferred locale for response content. See Locale for supported values, constraints, fallback behavior, and the default locale. If omitted, the service returns content in the default locale.
-    ///   - maxResults: The maximum number of results that are returned per call. You can use nextToken to get more results.
+    ///   - filters: Filters to narrow search results. A result must match every filter. Within one filter, a result matches if it has any of the values.
+    ///   - locale: The preferred locale for response content, as a Best Current Practice 47 (BCP 47) language tag or a comma-separated priority list of language tags. See Locale for supported values, constraints, fallback behavior, and the default locale. If you omit this field, the service returns content in the default locale.
+    ///   - maxResults: The maximum number of listings to return in each call. If you omit this field, the default is 25. Use nextToken to retrieve the next page.
     ///   - searchText: The search query text to find relevant listings.
-    ///   - sortBy: The field to sort results by. Valid values are RELEVANCE and AVERAGE_CUSTOMER_RATING.
-    ///   - sortOrder: The sort direction. Valid values are DESCENDING and ASCENDING.
+    ///   - sortBy: The field to sort results by. If you do not specify a value, the service sorts by RELEVANCE. This field has one of the following values:  AVERAGE_CUSTOMER_RATING  Sorts by average customer rating.  RELEVANCE  Sorts by relevance to the search query.
+    ///   - sortOrder: The sort direction. If you do not specify a value, the service sorts in DESCENDING order. This field has one of the following values:  ASCENDING  Sorts from lowest to highest.  DESCENDING  Sorts from highest to lowest.
     ///   - logger: Logger used for logging
     @inlinable
     public func searchListingsPaginator(
@@ -649,6 +901,18 @@ extension MarketplaceDiscovery.GetOfferTermsInput: AWSPaginateToken {
     }
 }
 
+extension MarketplaceDiscovery.GetPrincipalOfferTermsInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.GetPrincipalOfferTermsInput {
+        return .init(
+            locale: self.locale,
+            maxResults: self.maxResults,
+            nextToken: token,
+            principalOfferId: self.principalOfferId
+        )
+    }
+}
+
 extension MarketplaceDiscovery.ListFulfillmentOptionsInput: AWSPaginateToken {
     @inlinable
     public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.ListFulfillmentOptionsInput {
@@ -657,6 +921,19 @@ extension MarketplaceDiscovery.ListFulfillmentOptionsInput: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             productId: self.productId
+        )
+    }
+}
+
+extension MarketplaceDiscovery.ListListingAttributesInput: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> MarketplaceDiscovery.ListListingAttributesInput {
+        return .init(
+            attributeTypes: self.attributeTypes,
+            listingId: self.listingId,
+            locale: self.locale,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }

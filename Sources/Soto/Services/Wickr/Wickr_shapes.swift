@@ -944,24 +944,50 @@ extension Wickr {
     public struct CreateNetworkRequest: AWSEncodableShape {
         /// The access level for the network. Valid values are STANDARD or PREMIUM, which determine the features and capabilities available to network members.
         public let accessLevel: AccessLevel
+        /// A unique token used to make CreateNetwork idempotent. Requests using the same token and identical parameters return the original result for eight hours; reusing the token with different parameters returns a validation error.
+        public let clientToken: String?
         /// Specifies whether to enable a premium free trial for the network. It is optional and has a default value as false. When set to true, the network starts with premium features for a limited trial period.
         public let enablePremiumFreeTrial: Bool?
         /// The ARN of the Amazon Web Services KMS customer managed key to use for encrypting sensitive data in the network.
         public let encryptionKeyArn: String?
         /// The name for the new network. Must be between 1 and 20 characters.
         public let networkName: String
+        /// The tag key-value pairs to apply to the network when it is created. If you don't specify tags, the network is created without any.
+        public let tags: [String: String]?
 
         @inlinable
-        public init(accessLevel: AccessLevel, enablePremiumFreeTrial: Bool? = nil, encryptionKeyArn: String? = nil, networkName: String) {
+        public init(accessLevel: AccessLevel, clientToken: String? = CreateNetworkRequest.idempotencyToken(), enablePremiumFreeTrial: Bool? = nil, encryptionKeyArn: String? = nil, networkName: String, tags: [String: String]? = nil) {
             self.accessLevel = accessLevel
+            self.clientToken = clientToken
             self.enablePremiumFreeTrial = enablePremiumFreeTrial
             self.encryptionKeyArn = encryptionKeyArn
             self.networkName = networkName
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.accessLevel, forKey: .accessLevel)
+            request.encodeHeader(self.clientToken, key: "X-Client-Token")
+            try container.encodeIfPresent(self.enablePremiumFreeTrial, forKey: .enablePremiumFreeTrial)
+            try container.encodeIfPresent(self.encryptionKeyArn, forKey: .encryptionKeyArn)
+            try container.encode(self.networkName, forKey: .networkName)
+            try container.encodeIfPresent(self.tags, forKey: .tags)
         }
 
         public func validate(name: String) throws {
+            try self.validate(self.clientToken, name: "clientToken", parent: name, max: 64)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, min: 1)
+            try self.validate(self.clientToken, name: "clientToken", parent: name, pattern: "^[a-zA-Z0-9-_:]+$")
             try self.validate(self.encryptionKeyArn, name: "encryptionKeyArn", parent: name, pattern: "^[\\S\\s]*$")
             try self.validate(self.networkName, name: "networkName", parent: name, pattern: "^[\\S\\s]*$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -969,6 +995,7 @@ extension Wickr {
             case enablePremiumFreeTrial = "enablePremiumFreeTrial"
             case encryptionKeyArn = "encryptionKeyArn"
             case networkName = "networkName"
+            case tags = "tags"
         }
     }
 
@@ -1515,9 +1542,11 @@ extension Wickr {
         public let networkName: String
         /// The current standing or status of the network.
         public let standing: Int?
+        /// The tag key-value pairs associated with the network.
+        public let tags: [String: String]?
 
         @inlinable
-        public init(accessLevel: AccessLevel, awsAccountId: String, encryptionKeyArn: String? = nil, freeTrialExpiration: String? = nil, migrationState: Int? = nil, networkArn: String, networkId: String, networkName: String, standing: Int? = nil) {
+        public init(accessLevel: AccessLevel, awsAccountId: String, encryptionKeyArn: String? = nil, freeTrialExpiration: String? = nil, migrationState: Int? = nil, networkArn: String, networkId: String, networkName: String, standing: Int? = nil, tags: [String: String]? = nil) {
             self.accessLevel = accessLevel
             self.awsAccountId = awsAccountId
             self.encryptionKeyArn = encryptionKeyArn
@@ -1527,6 +1556,7 @@ extension Wickr {
             self.networkId = networkId
             self.networkName = networkName
             self.standing = standing
+            self.tags = tags
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1539,6 +1569,7 @@ extension Wickr {
             case networkId = "networkId"
             case networkName = "networkName"
             case standing = "standing"
+            case tags = "tags"
         }
     }
 
@@ -1581,25 +1612,39 @@ extension Wickr {
     }
 
     public struct GetOidcInfoRequest: AWSEncodableShape {
-        /// The CA certificate for secure communication with the OIDC provider (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The CA certificate for secure communication with the OIDC provider (optional).
         public let certificate: String?
-        /// The OAuth client ID for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth client ID for retrieving access tokens (optional).
         public let clientId: String?
-        /// The OAuth client secret for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth client secret for retrieving access tokens (optional).
         public let clientSecret: String?
-        /// The authorization code for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The authorization code for retrieving access tokens (optional).
         public let code: String?
-        /// The PKCE code verifier for enhanced security in the OAuth flow (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The PKCE code verifier for enhanced security in the OAuth flow (optional).
         public let codeVerifier: String?
-        /// The OAuth grant type for retrieving access tokens (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The OAuth grant type for retrieving access tokens (optional).
         public let grantType: String?
         /// The ID of the Wickr network whose OIDC configuration will be retrieved.
         public let networkId: String
-        /// The redirect URI for the OAuth flow (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The redirect URI for the OAuth flow (optional).
         public let redirectUri: String?
-        /// The URL for the OIDC provider (optional).
+        /// Deprecated. This member is retained only for backward compatibility. Do not send OIDC token exchange data through GetOidcInfo query parameters. The URL for the OIDC provider (optional).
         public let url: String?
 
+        @inlinable
+        public init(networkId: String) {
+            self.certificate = nil
+            self.clientId = nil
+            self.clientSecret = nil
+            self.code = nil
+            self.codeVerifier = nil
+            self.grantType = nil
+            self.networkId = networkId
+            self.redirectUri = nil
+            self.url = nil
+        }
+
+        @available(*, deprecated, message: "Members certificate, clientId, clientSecret, code, codeVerifier, grantType, redirectUri, url have been deprecated")
         @inlinable
         public init(certificate: String? = nil, clientId: String? = nil, clientSecret: String? = nil, code: String? = nil, codeVerifier: String? = nil, grantType: String? = nil, networkId: String, redirectUri: String? = nil, url: String? = nil) {
             self.certificate = certificate
@@ -1647,9 +1692,16 @@ extension Wickr {
     public struct GetOidcInfoResponse: AWSDecodableShape {
         /// The OpenID Connect configuration information for the network, including issuer, client ID, scopes, and other SSO settings.
         public let openidConnectInfo: OidcConfigInfo?
-        /// OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).
+        /// Deprecated. This member is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. OAuth token information including access token, refresh token, and expiration details (only present if token parameters were provided in the request).
         public let tokenInfo: OidcTokenInfo?
 
+        @inlinable
+        public init(openidConnectInfo: OidcConfigInfo? = nil) {
+            self.openidConnectInfo = openidConnectInfo
+            self.tokenInfo = nil
+        }
+
+        @available(*, deprecated, message: "Members tokenInfo have been deprecated")
         @inlinable
         public init(openidConnectInfo: OidcConfigInfo? = nil, tokenInfo: OidcTokenInfo? = nil) {
             self.openidConnectInfo = openidConnectInfo
@@ -1752,6 +1804,52 @@ extension Wickr {
 
         private enum CodingKeys: String, CodingKey {
             case securityGroup = "securityGroup"
+        }
+    }
+
+    public struct GetServerlessDataRetentionResourcesRequest: AWSEncodableShape {
+        /// The ID of the Wickr network for which to retrieve serverless data retention resources.
+        public let networkId: String
+
+        @inlinable
+        public init(networkId: String) {
+            self.networkId = networkId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkId, key: "networkId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkId, name: "networkId", parent: name, max: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, min: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, pattern: "^[0-9]{8}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct GetServerlessDataRetentionResourcesResponse: AWSDecodableShape {
+        /// The ARN of the Amazon Web Services KMS key used to encrypt retained data.
+        public let kmsKeyArn: String?
+        /// The ARN of the Amazon Web Services KMS key used for password recovery.
+        public let passwordRecoveryKmsKeyArn: String?
+        /// The name of the Amazon S3 bucket where retained data is stored.
+        public let s3BucketName: String?
+
+        @inlinable
+        public init(kmsKeyArn: String? = nil, passwordRecoveryKmsKeyArn: String? = nil, s3BucketName: String? = nil) {
+            self.kmsKeyArn = kmsKeyArn
+            self.passwordRecoveryKmsKeyArn = passwordRecoveryKmsKeyArn
+            self.s3BucketName = s3BucketName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "kmsKeyArn"
+            case passwordRecoveryKmsKeyArn = "passwordRecoveryKmsKeyArn"
+            case s3BucketName = "s3BucketName"
         }
     }
 
@@ -2402,6 +2500,44 @@ extension Wickr {
         }
     }
 
+    public struct ListTagsForResourceRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the network whose tags you want to list. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+        public let arn: String
+
+        @inlinable
+        public init(arn: String) {
+            self.arn = arn
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.arn, key: "arn")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 1)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct ListTagsForResourceResponse: AWSDecodableShape {
+        /// The tag key-value pairs associated with the network.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(tags: [String: String]? = nil) {
+            self.tags = tags
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
+        }
+    }
+
     public struct ListUsersRequest: AWSEncodableShape {
         /// Filter results to only include users with first names matching this value.
         public let firstName: String?
@@ -2505,9 +2641,11 @@ extension Wickr {
         public let networkName: String
         /// The current standing or status of the network.
         public let standing: Int?
+        /// The tag key-value pairs associated with the network.
+        public let tags: [String: String]?
 
         @inlinable
-        public init(accessLevel: AccessLevel, awsAccountId: String, encryptionKeyArn: String? = nil, freeTrialExpiration: String? = nil, migrationState: Int? = nil, networkArn: String, networkId: String, networkName: String, standing: Int? = nil) {
+        public init(accessLevel: AccessLevel, awsAccountId: String, encryptionKeyArn: String? = nil, freeTrialExpiration: String? = nil, migrationState: Int? = nil, networkArn: String, networkId: String, networkName: String, standing: Int? = nil, tags: [String: String]? = nil) {
             self.accessLevel = accessLevel
             self.awsAccountId = awsAccountId
             self.encryptionKeyArn = encryptionKeyArn
@@ -2517,6 +2655,7 @@ extension Wickr {
             self.networkId = networkId
             self.networkName = networkName
             self.standing = standing
+            self.tags = tags
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -2529,6 +2668,7 @@ extension Wickr {
             case networkId = "networkId"
             case networkName = "networkName"
             case standing = "standing"
+            case tags = "tags"
         }
     }
 
@@ -2633,19 +2773,19 @@ extension Wickr {
     }
 
     public struct OidcTokenInfo: AWSDecodableShape {
-        /// The OAuth access token that can be used to access protected resources on behalf of the authenticated user.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The OAuth access token that can be used to access protected resources on behalf of the authenticated user.
         public let accessToken: String?
-        /// The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The PKCE code challenge, a transformed version of the code verifier sent during the authorization request for verification.
         public let codeChallenge: String?
-        /// The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The PKCE (Proof Key for Code Exchange) code verifier, a cryptographically random string used to enhance security in the OAuth flow.
         public let codeVerifier: String?
-        /// The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The lifetime of the access token in seconds, indicating when the token will expire and need to be refreshed.
         public let expiresIn: Int64?
-        /// The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The OpenID Connect ID token containing user identity information and authentication context as a signed JWT.
         public let idToken: String?
-        /// The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The OAuth refresh token that can be used to obtain new access tokens without requiring the user to re-authenticate.
         public let refreshToken: String?
-        /// The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.
+        /// Deprecated as part of OidcTokenInfo, which is retained only for backward compatibility. Do not use GetOidcInfo for OIDC token exchange. The type of access token issued, typically 'Bearer', which indicates how the token should be used in API requests.
         public let tokenType: String?
 
         @inlinable
@@ -2722,6 +2862,63 @@ extension Wickr {
         private enum CodingKeys: String, CodingKey {
             case domain = "domain"
             case networkId = "networkId"
+        }
+    }
+
+    public struct PutServerlessDataRetentionResourcesRequest: AWSEncodableShape {
+        /// The ARN of the Amazon Web Services KMS key used to encrypt retained data.
+        public let kmsKeyArn: String
+        /// The ID of the Wickr network for which to configure serverless data retention resources.
+        public let networkId: String
+        /// The optional ARN of the Amazon Web Services KMS key used for password recovery of serverless data retention resources.
+        public let passwordRecoveryKmsKeyArn: String?
+        /// The name of the Amazon S3 bucket where retained data is stored.
+        public let s3BucketName: String
+
+        @inlinable
+        public init(kmsKeyArn: String, networkId: String, passwordRecoveryKmsKeyArn: String? = nil, s3BucketName: String) {
+            self.kmsKeyArn = kmsKeyArn
+            self.networkId = networkId
+            self.passwordRecoveryKmsKeyArn = passwordRecoveryKmsKeyArn
+            self.s3BucketName = s3BucketName
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.kmsKeyArn, forKey: .kmsKeyArn)
+            request.encodePath(self.networkId, key: "networkId")
+            try container.encodeIfPresent(self.passwordRecoveryKmsKeyArn, forKey: .passwordRecoveryKmsKeyArn)
+            try container.encode(self.s3BucketName, forKey: .s3BucketName)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.kmsKeyArn, name: "kmsKeyArn", parent: name, pattern: "^[\\S\\s]*$")
+            try self.validate(self.networkId, name: "networkId", parent: name, max: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, min: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, pattern: "^[0-9]{8}$")
+            try self.validate(self.passwordRecoveryKmsKeyArn, name: "passwordRecoveryKmsKeyArn", parent: name, pattern: "^[\\S\\s]*$")
+            try self.validate(self.s3BucketName, name: "s3BucketName", parent: name, pattern: "^[\\S\\s]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsKeyArn = "kmsKeyArn"
+            case passwordRecoveryKmsKeyArn = "passwordRecoveryKmsKeyArn"
+            case s3BucketName = "s3BucketName"
+        }
+    }
+
+    public struct PutServerlessDataRetentionResourcesResponse: AWSDecodableShape {
+        /// A message indicating the result of the operation.
+        public let message: String?
+
+        @inlinable
+        public init(message: String? = nil) {
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
         }
     }
 
@@ -3063,6 +3260,44 @@ extension Wickr {
         }
     }
 
+    public struct RegisterServerlessDataRetentionPortfolioRequest: AWSEncodableShape {
+        /// The ID of the Wickr network to register for serverless data retention.
+        public let networkId: String
+
+        @inlinable
+        public init(networkId: String) {
+            self.networkId = networkId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkId, key: "networkId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkId, name: "networkId", parent: name, max: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, min: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, pattern: "^[0-9]{8}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct RegisterServerlessDataRetentionPortfolioResponse: AWSDecodableShape {
+        /// The ID of the Service Catalog portfolio associated with the network.
+        public let portfolioId: String
+
+        @inlinable
+        public init(portfolioId: String) {
+            self.portfolioId = portfolioId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case portfolioId = "portfolioId"
+        }
+    }
+
     public struct SecurityGroup: AWSDecodableShape {
         /// The GUID of the Active Directory group associated with this security group, if synchronized with LDAP.
         public let activeDirectoryGuid: String?
@@ -3373,6 +3608,158 @@ extension Wickr {
             case canProcessManually = "canProcessManually"
             case intensity = "intensity"
         }
+    }
+
+    public struct StartServerlessDataRetentionBotDeviceRequest: AWSEncodableShape {
+        /// The ID of the Wickr network for which to start the serverless data retention bot device.
+        public let networkId: String
+
+        @inlinable
+        public init(networkId: String) {
+            self.networkId = networkId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.networkId, key: "networkId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.networkId, name: "networkId", parent: name, max: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, min: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, pattern: "^[0-9]{8}$")
+        }
+
+        private enum CodingKeys: CodingKey {}
+    }
+
+    public struct StartServerlessDataRetentionBotDeviceResponse: AWSDecodableShape {
+        /// A message indicating the result of the start operation.
+        public let message: String?
+
+        @inlinable
+        public init(message: String? = nil) {
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+        }
+    }
+
+    public struct StopDataRetentionBotDeviceRequest: AWSEncodableShape {
+        /// The type of data retention bot device to stop. Valid values are serverless or dockerimage.
+        public let dataRetentionType: String
+        /// The ID of the Wickr network for which to stop the data retention bot device.
+        public let networkId: String
+
+        @inlinable
+        public init(dataRetentionType: String, networkId: String) {
+            self.dataRetentionType = dataRetentionType
+            self.networkId = networkId
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            try container.encode(self.dataRetentionType, forKey: .dataRetentionType)
+            request.encodePath(self.networkId, key: "networkId")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.dataRetentionType, name: "dataRetentionType", parent: name, pattern: "^[\\S\\s]*$")
+            try self.validate(self.networkId, name: "networkId", parent: name, max: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, min: 8)
+            try self.validate(self.networkId, name: "networkId", parent: name, pattern: "^[0-9]{8}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case dataRetentionType = "dataRetentionType"
+        }
+    }
+
+    public struct StopDataRetentionBotDeviceResponse: AWSDecodableShape {
+        /// A message indicating the result of the stop operation.
+        public let message: String?
+
+        @inlinable
+        public init(message: String? = nil) {
+            self.message = message
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case message = "message"
+        }
+    }
+
+    public struct TagResourceRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the network to tag. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+        public let arn: String
+        /// The tag key-value pairs to add or update.
+        public let tags: [String: String]
+
+        @inlinable
+        public init(arn: String, tags: [String: String]) {
+            self.arn = arn
+            self.tags = tags
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            var container = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.arn, key: "arn")
+            try container.encode(self.tags, forKey: .tags)
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 1)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$")
+            try self.tags.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case tags = "tags"
+        }
+    }
+
+    public struct UntagResourceRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the network from which to remove tags. For example, arn:aws:wickr:us-east-1:123456789012:network/12345678.
+        public let arn: String
+        /// The tag keys to remove from the network.
+        public let tagKeys: [String]
+
+        @inlinable
+        public init(arn: String, tagKeys: [String]) {
+            self.arn = arn
+            self.tagKeys = tagKeys
+        }
+
+        public func encode(to encoder: Encoder) throws {
+            let request = encoder.userInfo[.awsRequest]! as! RequestEncodingContainer
+            _ = encoder.container(keyedBy: CodingKeys.self)
+            request.encodePath(self.arn, key: "arn")
+            request.encodeQuery(self.tagKeys, key: "tagKeys")
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.arn, name: "arn", parent: name, max: 2048)
+            try self.validate(self.arn, name: "arn", parent: name, min: 1)
+            try self.validate(self.arn, name: "arn", parent: name, pattern: "^arn:(aws|aws-cn|aws-us-gov|aws-iso|aws-iso-b):wickr:[a-z0-9-]+:[0-9]{12}:network/[0-9]{8}$")
+            try self.tagKeys.forEach {
+                try validate($0, name: "tagKeys[]", parent: name, max: 128)
+                try validate($0, name: "tagKeys[]", parent: name, min: 1)
+            }
+            try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 50)
+        }
+
+        private enum CodingKeys: CodingKey {}
     }
 
     public struct UpdateBotRequest: AWSEncodableShape {
@@ -3809,6 +4196,23 @@ extension Wickr {
         /// The unique identifier of the updated user.
         public let userId: String
 
+        @inlinable
+        public init(firstName: String? = nil, lastName: String? = nil, middleName: String? = nil, modified: Int? = nil, networkId: String, securityGroupIds: [String]? = nil, status: Int? = nil, suspended: Bool, userId: String) {
+            self.codeValidation = nil
+            self.firstName = firstName
+            self.inviteCode = nil
+            self.inviteExpiration = nil
+            self.lastName = lastName
+            self.middleName = middleName
+            self.modified = modified
+            self.networkId = networkId
+            self.securityGroupIds = securityGroupIds
+            self.status = status
+            self.suspended = suspended
+            self.userId = userId
+        }
+
+        @available(*, deprecated, message: "Members codeValidation, inviteCode, inviteExpiration have been deprecated")
         @inlinable
         public init(codeValidation: Bool? = nil, firstName: String? = nil, inviteCode: String? = nil, inviteExpiration: Int? = nil, lastName: String? = nil, middleName: String? = nil, modified: Int? = nil, networkId: String, securityGroupIds: [String]? = nil, status: Int? = nil, suspended: Bool, userId: String) {
             self.codeValidation = codeValidation

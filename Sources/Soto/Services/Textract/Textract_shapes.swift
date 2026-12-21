@@ -87,6 +87,15 @@ extension Textract {
         public var description: String { return self.rawValue }
     }
 
+    public enum ExtractionGranularityType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case document = "DOCUMENT"
+        case element = "ELEMENT"
+        case line = "LINE"
+        case page = "PAGE"
+        case word = "WORD"
+        public var description: String { return self.rawValue }
+    }
+
     public enum FeatureType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case forms = "FORMS"
         case layout = "LAYOUT"
@@ -104,6 +113,62 @@ extension Textract {
         public var description: String { return self.rawValue }
     }
 
+    public enum OutputTextFormatType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case csv = "CSV"
+        case html = "HTML"
+        case markdown = "MARKDOWN"
+        case plainText = "PLAIN_TEXT"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PIIEntityType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case address = "ADDRESS"
+        case age = "AGE"
+        case all = "ALL"
+        case awsAccessKey = "AWS_ACCESS_KEY"
+        case awsSecretKey = "AWS_SECRET_KEY"
+        case caHealthNumber = "CA_HEALTH_NUMBER"
+        case caSocialInsuranceNumber = "CA_SOCIAL_INSURANCE_NUMBER"
+        case creditDebitCardCvv = "CREDIT_DEBIT_CARD_CVV"
+        case creditDebitCardExpiry = "CREDIT_DEBIT_CARD_EXPIRY"
+        case creditDebitCardNumber = "CREDIT_DEBIT_CARD_NUMBER"
+        case driverId = "DRIVER_ID"
+        case email = "EMAIL"
+        case internationalBankAccountNumber = "INTERNATIONAL_BANK_ACCOUNT_NUMBER"
+        case ipAddress = "IP_ADDRESS"
+        case licensePlate = "LICENSE_PLATE"
+        case macAddress = "MAC_ADDRESS"
+        case name = "NAME"
+        case password = "PASSWORD"
+        case phone = "PHONE"
+        case pin = "PIN"
+        case swiftCode = "SWIFT_CODE"
+        case ukNationalHealthServiceNumber = "UK_NATIONAL_HEALTH_SERVICE_NUMBER"
+        case ukNationalInsuranceNumber = "UK_NATIONAL_INSURANCE_NUMBER"
+        case ukUniqueTaxpayerReferenceNumber = "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER"
+        case url = "URL"
+        case usBankAccountNumber = "US_BANK_ACCOUNT_NUMBER"
+        case usBankRoutingNumber = "US_BANK_ROUTING_NUMBER"
+        case usIndividualTaxIdentificationNumber = "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER"
+        case usPassportNumber = "US_PASSPORT_NUMBER"
+        case usSocialSecurityNumber = "US_SOCIAL_SECURITY_NUMBER"
+        case username = "USERNAME"
+        case vehicleIdentificationNumber = "VEHICLE_IDENTIFICATION_NUMBER"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum PIIRedactionMaskMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case entityType = "ENTITY_TYPE"
+        case pii = "PII"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum ProjectStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case completed = "COMPLETED"
+        case failed = "FAILED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum RelationshipType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case answer = "ANSWER"
         case child = "CHILD"
@@ -117,9 +182,28 @@ extension Textract {
         public var description: String { return self.rawValue }
     }
 
+    public enum ResourceOwner: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case account = "ACCOUNT"
+        case service = "SERVICE"
+        public var description: String { return self.rawValue }
+    }
+
     public enum SelectionStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case notSelected = "NOT_SELECTED"
         case selected = "SELECTED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum SensitiveDataDetectionMode: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case detection = "DETECTION"
+        case detectionAndRedaction = "DETECTION_AND_REDACTION"
+        case disabled = "DISABLED"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum State: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
         public var description: String { return self.rawValue }
     }
 
@@ -555,6 +639,94 @@ extension Textract {
         }
     }
 
+    public struct BlueprintFilter: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint to filter by.
+        public let blueprintArn: String
+        /// The version of the blueprint to filter by.
+        public let blueprintVersion: String?
+
+        @inlinable
+        public init(blueprintArn: String, blueprintVersion: String? = nil) {
+            self.blueprintArn = blueprintArn
+            self.blueprintVersion = blueprintVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, max: 128)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, min: 1)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, pattern: "^[0-9]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintVersion = "BlueprintVersion"
+        }
+    }
+
+    public struct BlueprintItem: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint.
+        public let blueprintArn: String
+        /// The version of the blueprint. If omitted, the latest version is used.
+        public let blueprintVersion: String?
+
+        @inlinable
+        public init(blueprintArn: String, blueprintVersion: String? = nil) {
+            self.blueprintArn = blueprintArn
+            self.blueprintVersion = blueprintVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, max: 128)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, min: 1)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, pattern: "^[0-9]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintVersion = "BlueprintVersion"
+        }
+    }
+
+    public struct BlueprintSummary: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint.
+        public let blueprintArn: String
+        /// The name of the blueprint.
+        public let blueprintName: String?
+        /// The version of the blueprint.
+        public let blueprintVersion: String?
+        /// The date and time that the blueprint was created.
+        public let creationTime: Date
+        /// The date and time that the blueprint was last modified.
+        public let lastModifiedTime: Date?
+        /// Whether the blueprint is owned by your account or provided by Amazon Textract.
+        public let resourceOwner: ResourceOwner?
+
+        @inlinable
+        public init(blueprintArn: String, blueprintName: String? = nil, blueprintVersion: String? = nil, creationTime: Date, lastModifiedTime: Date? = nil, resourceOwner: ResourceOwner? = nil) {
+            self.blueprintArn = blueprintArn
+            self.blueprintName = blueprintName
+            self.blueprintVersion = blueprintVersion
+            self.creationTime = creationTime
+            self.lastModifiedTime = lastModifiedTime
+            self.resourceOwner = resourceOwner
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintName = "BlueprintName"
+            case blueprintVersion = "BlueprintVersion"
+            case creationTime = "CreationTime"
+            case lastModifiedTime = "LastModifiedTime"
+            case resourceOwner = "ResourceOwner"
+        }
+    }
+
     public struct BoundingBox: AWSDecodableShape {
         /// The height of the bounding box as a ratio of the overall document page height.
         public let height: Float?
@@ -578,6 +750,20 @@ extension Textract {
             case left = "Left"
             case top = "Top"
             case width = "Width"
+        }
+    }
+
+    public struct BoundingBoxConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Set to ENABLED to return bounding box geometry, or DISABLED to omit it.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
         }
     }
 
@@ -634,7 +820,7 @@ extension Textract {
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
-                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
             }
@@ -702,7 +888,7 @@ extension Textract {
             try self.tags?.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
-                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
             }
@@ -734,6 +920,236 @@ extension Textract {
         private enum CodingKeys: String, CodingKey {
             case adapterId = "AdapterId"
             case adapterVersion = "AdapterVersion"
+        }
+    }
+
+    public struct CreateBlueprintRequest: AWSEncodableShape {
+        /// A unique name for the blueprint.
+        public let blueprintName: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+        public let clientRequestToken: String?
+        /// The AWS KMS encryption configuration used to encrypt the blueprint at rest.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The schema of the blueprint, which defines the fields to extract and their expected structure.
+        public let schema: String
+        /// A set of tags (key-value pairs) to assign to the blueprint.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(blueprintName: String, clientRequestToken: String? = CreateBlueprintRequest.idempotencyToken(), encryptionConfiguration: EncryptionConfiguration? = nil, schema: String, tags: [String: String]? = nil) {
+            self.blueprintName = blueprintName
+            self.clientRequestToken = clientRequestToken
+            self.encryptionConfiguration = encryptionConfiguration
+            self.schema = schema
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintName, name: "blueprintName", parent: name, max: 128)
+            try self.validate(self.blueprintName, name: "blueprintName", parent: name, min: 1)
+            try self.validate(self.blueprintName, name: "blueprintName", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 64)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.validate(self.schema, name: "schema", parent: name, max: 100000)
+            try self.validate(self.schema, name: "schema", parent: name, min: 1)
+            try self.validate(self.schema, name: "schema", parent: name, pattern: "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺\\u4E00-\\u9FFF\\u3040-\\u309F\\u30A0-\\u30FF\\uAC00-\\uD7AF\\u3400-\\u4DBF]+$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintName = "BlueprintName"
+            case clientRequestToken = "ClientRequestToken"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case schema = "Schema"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateBlueprintResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint that was created.
+        public let blueprintArn: String
+
+        @inlinable
+        public init(blueprintArn: String) {
+            self.blueprintArn = blueprintArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+        }
+    }
+
+    public struct CreateBlueprintVersionRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint to create a new version of.
+        public let blueprintArn: String
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+        public let clientRequestToken: String?
+
+        @inlinable
+        public init(blueprintArn: String, clientRequestToken: String? = CreateBlueprintVersionRequest.idempotencyToken()) {
+            self.blueprintArn = blueprintArn
+            self.clientRequestToken = clientRequestToken
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 64)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case clientRequestToken = "ClientRequestToken"
+        }
+    }
+
+    public struct CreateBlueprintVersionResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint.
+        public let blueprintArn: String
+        /// The version of the blueprint that was created.
+        public let blueprintVersion: String
+
+        @inlinable
+        public init(blueprintArn: String, blueprintVersion: String) {
+            self.blueprintArn = blueprintArn
+            self.blueprintVersion = blueprintVersion
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintVersion = "BlueprintVersion"
+        }
+    }
+
+    public struct CreateProjectRequest: AWSEncodableShape {
+        /// A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you use the same token for a request that matches a previous request, the service ignores the request, but does not return an error.
+        public let clientRequestToken: String?
+        /// The configuration that associates blueprints with the project for custom output extraction.
+        public let customConfiguration: CustomConfiguration?
+        /// The AWS KMS encryption configuration used to encrypt the project at rest. If you don't specify a value, Amazon Textract encrypts the project using an AWS owned key.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.
+        public let extractionConfiguration: ExtractionConfiguration
+        /// The configuration that controls generative capabilities such as summarization and figure captioning.
+        public let generativeConfiguration: GenerativeConfiguration?
+        /// A description of the project.
+        public let projectDescription: String?
+        /// A unique name for the project.
+        public let projectName: String
+        /// The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).
+        public let sensitiveDataConfiguration: SensitiveDataConfiguration?
+        /// The configuration that controls whether multi-document packets are split into individual documents.
+        public let splitterConfiguration: SplitterConfiguration?
+        /// A set of tags (key-value pairs) to assign to the project.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(clientRequestToken: String? = CreateProjectRequest.idempotencyToken(), customConfiguration: CustomConfiguration? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, extractionConfiguration: ExtractionConfiguration, generativeConfiguration: GenerativeConfiguration? = nil, projectDescription: String? = nil, projectName: String, sensitiveDataConfiguration: SensitiveDataConfiguration? = nil, splitterConfiguration: SplitterConfiguration? = nil, tags: [String: String]? = nil) {
+            self.clientRequestToken = clientRequestToken
+            self.customConfiguration = customConfiguration
+            self.encryptionConfiguration = encryptionConfiguration
+            self.extractionConfiguration = extractionConfiguration
+            self.generativeConfiguration = generativeConfiguration
+            self.projectDescription = projectDescription
+            self.projectName = projectName
+            self.sensitiveDataConfiguration = sensitiveDataConfiguration
+            self.splitterConfiguration = splitterConfiguration
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, max: 64)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, min: 1)
+            try self.validate(self.clientRequestToken, name: "clientRequestToken", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+            try self.customConfiguration?.validate(name: "\(name).customConfiguration")
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.extractionConfiguration.validate(name: "\(name).extractionConfiguration")
+            try self.validate(self.projectDescription, name: "projectDescription", parent: name, max: 300)
+            try self.validate(self.projectDescription, name: "projectDescription", parent: name, pattern: "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$")
+            try self.validate(self.projectName, name: "projectName", parent: name, max: 128)
+            try self.validate(self.projectName, name: "projectName", parent: name, min: 1)
+            try self.validate(self.projectName, name: "projectName", parent: name, pattern: "^[a-zA-Z0-9-_]+$")
+            try self.sensitiveDataConfiguration?.validate(name: "\(name).sensitiveDataConfiguration")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case clientRequestToken = "ClientRequestToken"
+            case customConfiguration = "CustomConfiguration"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case extractionConfiguration = "ExtractionConfiguration"
+            case generativeConfiguration = "GenerativeConfiguration"
+            case projectDescription = "ProjectDescription"
+            case projectName = "ProjectName"
+            case sensitiveDataConfiguration = "SensitiveDataConfiguration"
+            case splitterConfiguration = "SplitterConfiguration"
+            case tags = "Tags"
+        }
+    }
+
+    public struct CreateProjectResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the project that was created.
+        public let projectArn: String
+        /// The status of the project, indicating whether creation completed successfully or failed.
+        public let status: ProjectStatus?
+
+        @inlinable
+        public init(projectArn: String, status: ProjectStatus? = nil) {
+            self.projectArn = projectArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case projectArn = "ProjectArn"
+            case status = "Status"
+        }
+    }
+
+    public struct CustomConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The blueprints used to extract custom structured output.
+        public let blueprints: [BlueprintItem]
+        /// The blueprint used when a document does not match any of the primary blueprints. Requires at least one blueprint in Blueprints.
+        public let fallbackBlueprints: [BlueprintItem]?
+
+        @inlinable
+        public init(blueprints: [BlueprintItem], fallbackBlueprints: [BlueprintItem]? = nil) {
+            self.blueprints = blueprints
+            self.fallbackBlueprints = fallbackBlueprints
+        }
+
+        public func validate(name: String) throws {
+            try self.blueprints.forEach {
+                try $0.validate(name: "\(name).blueprints[]")
+            }
+            try self.validate(self.blueprints, name: "blueprints", parent: name, max: 1000)
+            try self.fallbackBlueprints?.forEach {
+                try $0.validate(name: "\(name).fallbackBlueprints[]")
+            }
+            try self.validate(self.fallbackBlueprints, name: "fallbackBlueprints", parent: name, max: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprints = "Blueprints"
+            case fallbackBlueprints = "FallbackBlueprints"
         }
     }
 
@@ -786,6 +1202,61 @@ extension Textract {
     }
 
     public struct DeleteAdapterVersionResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteBlueprintRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint to delete.
+        public let blueprintArn: String
+        /// The version of the blueprint to delete. If omitted, the entire blueprint and all of its versions are deleted.
+        public let blueprintVersion: String?
+
+        @inlinable
+        public init(blueprintArn: String, blueprintVersion: String? = nil) {
+            self.blueprintArn = blueprintArn
+            self.blueprintVersion = blueprintVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, max: 128)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, min: 1)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, pattern: "^[0-9]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintVersion = "BlueprintVersion"
+        }
+    }
+
+    public struct DeleteBlueprintResponse: AWSDecodableShape {
+        public init() {}
+    }
+
+    public struct DeleteProjectRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the project to delete.
+        public let projectArn: String
+
+        @inlinable
+        public init(projectArn: String) {
+            self.projectArn = projectArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectArn, name: "projectArn", parent: name, max: 128)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, min: 1)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):project/[a-zA-Z0-9-]{12,36}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case projectArn = "ProjectArn"
+        }
+    }
+
+    public struct DeleteProjectResponse: AWSDecodableShape {
         public init() {}
     }
 
@@ -940,6 +1411,38 @@ extension Textract {
         }
     }
 
+    public struct EncryptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// A set of key-value pairs that Amazon Textract includes as the AWS KMS encryption context when encrypting and decrypting the resource. On UpdateProject and UpdateBlueprint, this member is the one exception to replacing a supplied configuration whole. If you omit it, the stored encryption context is kept. To clear a custom encryption context, specify an empty map ({}).
+        public let kmsEncryptionContext: [String: String]?
+        /// The identifier of the AWS KMS key to use for encryption. This can be a key ID, key ARN, alias name, or alias ARN.
+        public let kmsKeyId: String
+
+        @inlinable
+        public init(kmsEncryptionContext: [String: String]? = nil, kmsKeyId: String) {
+            self.kmsEncryptionContext = kmsEncryptionContext
+            self.kmsKeyId = kmsKeyId
+        }
+
+        public func validate(name: String) throws {
+            try self.kmsEncryptionContext?.forEach {
+                try validate($0.key, name: "kmsEncryptionContext.key", parent: name, max: 2000)
+                try validate($0.key, name: "kmsEncryptionContext.key", parent: name, min: 1)
+                try validate($0.key, name: "kmsEncryptionContext.key", parent: name, pattern: "^.*\\S.*$")
+                try validate($0.value, name: "kmsEncryptionContext[\"\($0.key)\"]", parent: name, max: 2000)
+                try validate($0.value, name: "kmsEncryptionContext[\"\($0.key)\"]", parent: name, min: 1)
+                try validate($0.value, name: "kmsEncryptionContext[\"\($0.key)\"]", parent: name, pattern: "^.*\\S.*$")
+            }
+            try self.validate(self.kmsEncryptionContext, name: "kmsEncryptionContext", parent: name, max: 10)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, max: 2048)
+            try self.validate(self.kmsKeyId, name: "kmsKeyId", parent: name, pattern: "^([A-Za-z0-9][A-Za-z0-9:_/+=,@.-]{0,2047})?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case kmsEncryptionContext = "KmsEncryptionContext"
+            case kmsKeyId = "KmsKeyId"
+        }
+    }
+
     public struct EvaluationMetric: AWSDecodableShape {
         /// The F1 score for an adapter version.
         public let f1Score: Float?
@@ -959,6 +1462,20 @@ extension Textract {
             case f1Score = "F1Score"
             case precision = "Precision"
             case recall = "Recall"
+        }
+    }
+
+    public struct EventBridgeConfiguration: AWSEncodableShape {
+        /// Set to ENABLED to send events to an event bus, or DISABLED to not send them.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
         }
     }
 
@@ -1114,6 +1631,84 @@ extension Textract {
             case expenseDocument = "ExpenseDocument"
             case identityDocument = "IdentityDocument"
             case lendingDocument = "LendingDocument"
+        }
+    }
+
+    public struct ExtractionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Controls whether bounding box geometry is included in the extraction output.
+        public let boundingBox: BoundingBoxConfiguration
+        /// Controls the granularity levels at which content is extracted.
+        public let granularity: ExtractionGranularity
+        /// Controls the format of the extraction output.
+        public let outputFormat: OutputFormat
+
+        @inlinable
+        public init(boundingBox: BoundingBoxConfiguration, granularity: ExtractionGranularity, outputFormat: OutputFormat) {
+            self.boundingBox = boundingBox
+            self.granularity = granularity
+            self.outputFormat = outputFormat
+        }
+
+        public func validate(name: String) throws {
+            try self.granularity.validate(name: "\(name).granularity")
+            try self.outputFormat.validate(name: "\(name).outputFormat")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case boundingBox = "BoundingBox"
+            case granularity = "Granularity"
+            case outputFormat = "OutputFormat"
+        }
+    }
+
+    public struct ExtractionGranularity: AWSEncodableShape & AWSDecodableShape {
+        /// The granularity levels at which Amazon Textract extracts content, from the whole document down to individual lines of text. Each type can appear only once.
+        public let types: [ExtractionGranularityType]?
+
+        @inlinable
+        public init(types: [ExtractionGranularityType]? = nil) {
+            self.types = types
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.types, name: "types", parent: name, max: 5)
+            try self.validate(self.types, name: "types", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case types = "Types"
+        }
+    }
+
+    public struct FigureCaptionConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Set to ENABLED to produce figure captions, or DISABLED to omit them.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
+        }
+    }
+
+    public struct GenerativeConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Controls whether generative captions are produced for figures detected in the document. If you omit it, no figure captions are produced.
+        public let figureCaption: FigureCaptionConfiguration?
+        /// Controls whether a generative summary of the document is produced. If you omit it, no summary is produced.
+        public let summarization: SummarizationConfiguration?
+
+        @inlinable
+        public init(figureCaption: FigureCaptionConfiguration? = nil, summarization: SummarizationConfiguration? = nil) {
+            self.figureCaption = figureCaption
+            self.summarization = summarization
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case figureCaption = "FigureCaption"
+            case summarization = "Summarization"
         }
     }
 
@@ -1274,6 +1869,75 @@ extension Textract {
         }
     }
 
+    public struct GetBlueprintRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint to retrieve.
+        public let blueprintArn: String
+        /// The version of the blueprint to retrieve. If omitted, the latest version is returned.
+        public let blueprintVersion: String?
+
+        @inlinable
+        public init(blueprintArn: String, blueprintVersion: String? = nil) {
+            self.blueprintArn = blueprintArn
+            self.blueprintVersion = blueprintVersion
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, max: 128)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, min: 1)
+            try self.validate(self.blueprintVersion, name: "blueprintVersion", parent: name, pattern: "^[0-9]*$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintVersion = "BlueprintVersion"
+        }
+    }
+
+    public struct GetBlueprintResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint.
+        public let blueprintArn: String
+        /// The name of the blueprint.
+        public let blueprintName: String
+        /// The version of the blueprint.
+        public let blueprintVersion: String?
+        /// The date and time that the blueprint was created.
+        public let creationTime: Date
+        /// The AWS KMS encryption context used when encrypting the blueprint.
+        public let kmsEncryptionContext: [String: String]?
+        /// The identifier of the AWS KMS key used to encrypt the blueprint.
+        public let kmsKeyId: String?
+        /// The date and time that the blueprint was last modified.
+        public let lastModifiedTime: Date
+        /// The schema of the blueprint, which defines the fields to extract and their expected structure.
+        public let schema: String
+
+        @inlinable
+        public init(blueprintArn: String, blueprintName: String, blueprintVersion: String? = nil, creationTime: Date, kmsEncryptionContext: [String: String]? = nil, kmsKeyId: String? = nil, lastModifiedTime: Date, schema: String) {
+            self.blueprintArn = blueprintArn
+            self.blueprintName = blueprintName
+            self.blueprintVersion = blueprintVersion
+            self.creationTime = creationTime
+            self.kmsEncryptionContext = kmsEncryptionContext
+            self.kmsKeyId = kmsKeyId
+            self.lastModifiedTime = lastModifiedTime
+            self.schema = schema
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case blueprintName = "BlueprintName"
+            case blueprintVersion = "BlueprintVersion"
+            case creationTime = "CreationTime"
+            case kmsEncryptionContext = "KmsEncryptionContext"
+            case kmsKeyId = "KmsKeyId"
+            case lastModifiedTime = "LastModifiedTime"
+            case schema = "Schema"
+        }
+    }
+
     public struct GetDocumentAnalysisRequest: AWSEncodableShape {
         /// A unique identifier for the text-detection job. The JobId is returned from StartDocumentAnalysis. A JobId value is only valid for 7 days.
         public let jobId: String
@@ -1340,6 +2004,52 @@ extension Textract {
             case nextToken = "NextToken"
             case statusMessage = "StatusMessage"
             case warnings = "Warnings"
+        }
+    }
+
+    public struct GetDocumentInsightsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the document insights job to retrieve.
+        public let jobArn: String
+
+        @inlinable
+        public init(jobArn: String) {
+            self.jobArn = jobArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.jobArn, name: "jobArn", parent: name, max: 128)
+            try self.validate(self.jobArn, name: "jobArn", parent: name, min: 1)
+            try self.validate(self.jobArn, name: "jobArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:[0-9]{12}:job/[a-zA-Z0-9-_]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobArn = "JobArn"
+        }
+    }
+
+    public struct GetDocumentInsightsResponse: AWSDecodableShape {
+        /// A human-readable description of the error that caused the job to fail. Present only when the job status is a failure state.
+        public let errorMessage: String?
+        /// The type of error that caused the job to fail. Present only when the job status is a failure state.
+        public let errorType: String?
+        /// The Amazon S3 location where the analysis results are written.
+        public let outputConfiguration: OutputConfiguration?
+        /// The current status of the document insights job, indicating whether it is still running, has completed, or has failed. When the job has failed, inspect ErrorType and ErrorMessage for details.
+        public let status: JobStatus
+
+        @inlinable
+        public init(errorMessage: String? = nil, errorType: String? = nil, outputConfiguration: OutputConfiguration? = nil, status: JobStatus) {
+            self.errorMessage = errorMessage
+            self.errorType = errorType
+            self.outputConfiguration = outputConfiguration
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case errorMessage = "ErrorMessage"
+            case errorType = "ErrorType"
+            case outputConfiguration = "OutputConfiguration"
+            case status = "Status"
         }
     }
 
@@ -1604,6 +2314,84 @@ extension Textract {
         }
     }
 
+    public struct GetProjectRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the project to retrieve.
+        public let projectArn: String
+
+        @inlinable
+        public init(projectArn: String) {
+            self.projectArn = projectArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectArn, name: "projectArn", parent: name, max: 128)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, min: 1)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):project/[a-zA-Z0-9-]{12,36}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case projectArn = "ProjectArn"
+        }
+    }
+
+    public struct GetProjectResponse: AWSDecodableShape {
+        /// The date and time that the project was created.
+        public let creationTime: Date
+        /// The configuration that associates blueprints with the project for custom output extraction.
+        public let customConfiguration: CustomConfiguration?
+        /// The AWS KMS encryption configuration used to encrypt the project at rest.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format.
+        public let extractionConfiguration: ExtractionConfiguration?
+        /// The configuration that controls generative capabilities such as summarization and figure captioning.
+        public let generativeConfiguration: GenerativeConfiguration?
+        /// The date and time that the project was last modified.
+        public let lastModifiedTime: Date
+        /// The Amazon Resource Name (ARN) of the project.
+        public let projectArn: String
+        /// The description of the project.
+        public let projectDescription: String?
+        /// The name of the project.
+        public let projectName: String
+        /// The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII).
+        public let sensitiveDataConfiguration: SensitiveDataConfiguration?
+        /// The configuration that controls whether multi-document packets are split into individual documents.
+        public let splitterConfiguration: SplitterConfiguration?
+        /// The status of the project, indicating whether it was created successfully or failed.
+        public let status: ProjectStatus
+
+        @inlinable
+        public init(creationTime: Date, customConfiguration: CustomConfiguration? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, extractionConfiguration: ExtractionConfiguration? = nil, generativeConfiguration: GenerativeConfiguration? = nil, lastModifiedTime: Date, projectArn: String, projectDescription: String? = nil, projectName: String, sensitiveDataConfiguration: SensitiveDataConfiguration? = nil, splitterConfiguration: SplitterConfiguration? = nil, status: ProjectStatus) {
+            self.creationTime = creationTime
+            self.customConfiguration = customConfiguration
+            self.encryptionConfiguration = encryptionConfiguration
+            self.extractionConfiguration = extractionConfiguration
+            self.generativeConfiguration = generativeConfiguration
+            self.lastModifiedTime = lastModifiedTime
+            self.projectArn = projectArn
+            self.projectDescription = projectDescription
+            self.projectName = projectName
+            self.sensitiveDataConfiguration = sensitiveDataConfiguration
+            self.splitterConfiguration = splitterConfiguration
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case customConfiguration = "CustomConfiguration"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case extractionConfiguration = "ExtractionConfiguration"
+            case generativeConfiguration = "GenerativeConfiguration"
+            case lastModifiedTime = "LastModifiedTime"
+            case projectArn = "ProjectArn"
+            case projectDescription = "ProjectDescription"
+            case projectName = "ProjectName"
+            case sensitiveDataConfiguration = "SensitiveDataConfiguration"
+            case splitterConfiguration = "SplitterConfiguration"
+            case status = "Status"
+        }
+    }
+
     public struct HumanLoopActivationOutput: AWSDecodableShape {
         /// Shows the result of condition evaluations, including those conditions which activated a human review.
         public let humanLoopActivationConditionsEvaluationResults: String?
@@ -1753,6 +2541,26 @@ extension Textract {
         private enum CodingKeys: String, CodingKey {
             case type = "Type"
             case valueDetection = "ValueDetection"
+        }
+    }
+
+    public struct InputConfiguration: AWSEncodableShape {
+        /// The Amazon S3 URI of the input document.
+        public let s3Uri: String
+
+        @inlinable
+        public init(s3Uri: String) {
+            self.s3Uri = s3Uri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, max: 1024)
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, min: 1)
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3Uri = "S3Uri"
         }
     }
 
@@ -2096,6 +2904,113 @@ extension Textract {
         }
     }
 
+    public struct ListBlueprintsRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of a blueprint to filter the results by.
+        public let blueprintArn: String?
+        /// The maximum number of blueprints to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+        public let maxResults: Int?
+        /// A pagination token returned from a previous call to ListBlueprints. Use it to retrieve the next page of results.
+        public let nextToken: String?
+        /// A filter that limits the results to blueprints associated with the specified project.
+        public let projectFilter: ProjectFilter?
+        /// A filter that limits the results to blueprints owned by your account or to blueprints provided by Amazon Textract.
+        public let resourceOwner: ResourceOwner?
+
+        @inlinable
+        public init(blueprintArn: String? = nil, maxResults: Int? = nil, nextToken: String? = nil, projectFilter: ProjectFilter? = nil, resourceOwner: ResourceOwner? = nil) {
+            self.blueprintArn = blueprintArn
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+            self.projectFilter = projectFilter
+            self.resourceOwner = resourceOwner
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "\\S")
+            try self.projectFilter?.validate(name: "\(name).projectFilter")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+            case projectFilter = "ProjectFilter"
+            case resourceOwner = "ResourceOwner"
+        }
+    }
+
+    public struct ListBlueprintsResponse: AWSDecodableShape {
+        /// A list of blueprint summaries that match the request.
+        public let blueprints: [BlueprintSummary]
+        /// A pagination token to use in a subsequent call to ListBlueprints to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+
+        @inlinable
+        public init(blueprints: [BlueprintSummary], nextToken: String? = nil) {
+            self.blueprints = blueprints
+            self.nextToken = nextToken
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprints = "Blueprints"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListProjectsRequest: AWSEncodableShape {
+        /// A filter that limits the results to projects associated with the specified blueprint.
+        public let blueprintFilter: BlueprintFilter?
+        /// The maximum number of projects to return in each page of results. If you don't specify a value, the service selects a default page size. Use the NextToken value in the response to retrieve any remaining results.
+        public let maxResults: Int?
+        /// A pagination token returned from a previous call to ListProjects. Use it to retrieve the next page of results.
+        public let nextToken: String?
+
+        @inlinable
+        public init(blueprintFilter: BlueprintFilter? = nil, maxResults: Int? = nil, nextToken: String? = nil) {
+            self.blueprintFilter = blueprintFilter
+            self.maxResults = maxResults
+            self.nextToken = nextToken
+        }
+
+        public func validate(name: String) throws {
+            try self.blueprintFilter?.validate(name: "\(name).blueprintFilter")
+            try self.validate(self.maxResults, name: "maxResults", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, max: 2048)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, min: 1)
+            try self.validate(self.nextToken, name: "nextToken", parent: name, pattern: "\\S")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintFilter = "BlueprintFilter"
+            case maxResults = "MaxResults"
+            case nextToken = "NextToken"
+        }
+    }
+
+    public struct ListProjectsResponse: AWSDecodableShape {
+        /// A pagination token to use in a subsequent call to ListProjects to retrieve the next page of results. This value is null when there are no more results to return.
+        public let nextToken: String?
+        /// A list of project summaries that match the request.
+        public let projects: [ProjectSummary]
+
+        @inlinable
+        public init(nextToken: String? = nil, projects: [ProjectSummary]) {
+            self.nextToken = nextToken
+            self.projects = projects
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case nextToken = "NextToken"
+            case projects = "Projects"
+        }
+    }
+
     public struct ListTagsForResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that specifies the resource to list tags for.
         public let resourceARN: String
@@ -2174,6 +3089,34 @@ extension Textract {
         }
     }
 
+    public struct NotificationConfiguration: AWSEncodableShape {
+        /// Event bus settings.
+        public let eventBridgeConfiguration: EventBridgeConfiguration
+
+        @inlinable
+        public init(eventBridgeConfiguration: EventBridgeConfiguration) {
+            self.eventBridgeConfiguration = eventBridgeConfiguration
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case eventBridgeConfiguration = "EventBridgeConfiguration"
+        }
+    }
+
+    public struct OutputAdditionalFileFormat: AWSEncodableShape & AWSDecodableShape {
+        /// Set to ENABLED to produce an additional file format, or DISABLED to omit it.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
+        }
+    }
+
     public struct OutputConfig: AWSEncodableShape & AWSDecodableShape {
         /// The name of the bucket your output will go to.
         public let s3Bucket: String
@@ -2198,6 +3141,90 @@ extension Textract {
         private enum CodingKeys: String, CodingKey {
             case s3Bucket = "S3Bucket"
             case s3Prefix = "S3Prefix"
+        }
+    }
+
+    public struct OutputConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon S3 URI where the analysis results are written.
+        public let s3Uri: String
+
+        @inlinable
+        public init(s3Uri: String) {
+            self.s3Uri = s3Uri
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, max: 1024)
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, min: 1)
+            try self.validate(self.s3Uri, name: "s3Uri", parent: name, pattern: "^s3://[a-z0-9][\\.\\-a-z0-9]{1,61}[a-z0-9](/.*)?$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case s3Uri = "S3Uri"
+        }
+    }
+
+    public struct OutputFormat: AWSEncodableShape & AWSDecodableShape {
+        /// Controls whether an additional file format is produced alongside the primary output.
+        public let additionalFileFormat: OutputAdditionalFileFormat
+        /// Controls the text formats produced in the extraction output.
+        public let textFormat: OutputTextFormat
+
+        @inlinable
+        public init(additionalFileFormat: OutputAdditionalFileFormat, textFormat: OutputTextFormat) {
+            self.additionalFileFormat = additionalFileFormat
+            self.textFormat = textFormat
+        }
+
+        public func validate(name: String) throws {
+            try self.textFormat.validate(name: "\(name).textFormat")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case additionalFileFormat = "AdditionalFileFormat"
+            case textFormat = "TextFormat"
+        }
+    }
+
+    public struct OutputTextFormat: AWSEncodableShape & AWSDecodableShape {
+        /// The text formats produced in the extraction output. Each type can appear only once, and CSV can't be the only type.
+        public let types: [OutputTextFormatType]?
+
+        @inlinable
+        public init(types: [OutputTextFormatType]? = nil) {
+            self.types = types
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.types, name: "types", parent: name, max: 4)
+            try self.validate(self.types, name: "types", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case types = "Types"
+        }
+    }
+
+    public struct PIIEntitiesConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The list of PII entity types to detect. Each type can appear only once.
+        public let piiEntityTypes: [PIIEntityType]
+        /// How detected PII is masked in the redacted output.
+        public let redactionMaskMode: PIIRedactionMaskMode
+
+        @inlinable
+        public init(piiEntityTypes: [PIIEntityType], redactionMaskMode: PIIRedactionMaskMode) {
+            self.piiEntityTypes = piiEntityTypes
+            self.redactionMaskMode = redactionMaskMode
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.piiEntityTypes, name: "piiEntityTypes", parent: name, max: 32)
+            try self.validate(self.piiEntityTypes, name: "piiEntityTypes", parent: name, min: 1)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case piiEntityTypes = "PiiEntityTypes"
+            case redactionMaskMode = "RedactionMaskMode"
         }
     }
 
@@ -2252,6 +3279,52 @@ extension Textract {
         private enum CodingKeys: String, CodingKey {
             case confidence = "Confidence"
             case value = "Value"
+        }
+    }
+
+    public struct ProjectFilter: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the project to filter by.
+        public let projectArn: String
+
+        @inlinable
+        public init(projectArn: String) {
+            self.projectArn = projectArn
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.projectArn, name: "projectArn", parent: name, max: 128)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, min: 1)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):project/[a-zA-Z0-9-]{12,36}$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case projectArn = "ProjectArn"
+        }
+    }
+
+    public struct ProjectSummary: AWSDecodableShape {
+        /// The date and time that the project was created.
+        public let creationTime: Date
+        /// The date and time that the project was last modified.
+        public let lastModifiedTime: Date?
+        /// The Amazon Resource Name (ARN) of the project.
+        public let projectArn: String
+        /// The name of the project.
+        public let projectName: String?
+
+        @inlinable
+        public init(creationTime: Date, lastModifiedTime: Date? = nil, projectArn: String, projectName: String? = nil) {
+            self.creationTime = creationTime
+            self.lastModifiedTime = lastModifiedTime
+            self.projectArn = projectArn
+            self.projectName = projectName
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case creationTime = "CreationTime"
+            case lastModifiedTime = "LastModifiedTime"
+            case projectArn = "ProjectArn"
+            case projectName = "ProjectName"
         }
     }
 
@@ -2396,6 +3469,28 @@ extension Textract {
         }
     }
 
+    public struct SensitiveDataConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// The detection mode. Valid values:    DETECTION - Only detects sensitive data.    DETECTION_AND_REDACTION - Detects and redacts sensitive data in the output.    DISABLED - Does not detect sensitive data.
+        public let detectionMode: SensitiveDataDetectionMode
+        /// The configuration that specifies which PII entity types to detect and how to mask them. If you omit it, Amazon Textract detects all PII entity types (ALL) and masks them with ENTITY_TYPE.
+        public let piiEntitiesConfiguration: PIIEntitiesConfiguration?
+
+        @inlinable
+        public init(detectionMode: SensitiveDataDetectionMode, piiEntitiesConfiguration: PIIEntitiesConfiguration? = nil) {
+            self.detectionMode = detectionMode
+            self.piiEntitiesConfiguration = piiEntitiesConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.piiEntitiesConfiguration?.validate(name: "\(name).piiEntitiesConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case detectionMode = "DetectionMode"
+            case piiEntitiesConfiguration = "PiiEntitiesConfiguration"
+        }
+    }
+
     public struct ServiceQuotaExceededException: AWSErrorShape {
         public let code: String?
         public let message: String?
@@ -2444,6 +3539,20 @@ extension Textract {
         private enum CodingKeys: String, CodingKey {
             case index = "Index"
             case pages = "Pages"
+        }
+    }
+
+    public struct SplitterConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Set to ENABLED to split multi-document packets, or DISABLED to treat the input as a single document.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
         }
     }
 
@@ -2520,6 +3629,79 @@ extension Textract {
 
         private enum CodingKeys: String, CodingKey {
             case jobId = "JobId"
+        }
+    }
+
+    public struct StartDocumentInsightsRequest: AWSEncodableShape {
+        /// The blueprints used to extract custom structured output from the document.
+        public let blueprints: [BlueprintItem]?
+        /// The AWS KMS encryption configuration used to encrypt the analysis output. If you don't specify a value, Amazon Textract encrypts the output using an AWS owned key.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The Amazon S3 location of the input document to analyze.
+        public let inputConfiguration: InputConfiguration
+        /// Notification settings for the job.
+        public let notificationConfiguration: NotificationConfiguration?
+        /// The Amazon S3 location where the analysis results are written.
+        public let outputConfiguration: OutputConfiguration
+        /// The Amazon Resource Name (ARN) of the project whose configuration is used to analyze the document.
+        public let projectArn: String?
+        /// A set of tags (key-value pairs) to assign to the document insights job.
+        public let tags: [String: String]?
+
+        @inlinable
+        public init(blueprints: [BlueprintItem]? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, inputConfiguration: InputConfiguration, notificationConfiguration: NotificationConfiguration? = nil, outputConfiguration: OutputConfiguration, projectArn: String? = nil, tags: [String: String]? = nil) {
+            self.blueprints = blueprints
+            self.encryptionConfiguration = encryptionConfiguration
+            self.inputConfiguration = inputConfiguration
+            self.notificationConfiguration = notificationConfiguration
+            self.outputConfiguration = outputConfiguration
+            self.projectArn = projectArn
+            self.tags = tags
+        }
+
+        public func validate(name: String) throws {
+            try self.blueprints?.forEach {
+                try $0.validate(name: "\(name).blueprints[]")
+            }
+            try self.validate(self.blueprints, name: "blueprints", parent: name, max: 1000)
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.inputConfiguration.validate(name: "\(name).inputConfiguration")
+            try self.outputConfiguration.validate(name: "\(name).outputConfiguration")
+            try self.validate(self.projectArn, name: "projectArn", parent: name, max: 128)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, min: 1)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):project/[a-zA-Z0-9-]{12,36}$")
+            try self.tags?.forEach {
+                try validate($0.key, name: "tags.key", parent: name, max: 128)
+                try validate($0.key, name: "tags.key", parent: name, min: 1)
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
+                try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
+            }
+            try self.validate(self.tags, name: "tags", parent: name, max: 200)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprints = "Blueprints"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case inputConfiguration = "InputConfiguration"
+            case notificationConfiguration = "NotificationConfiguration"
+            case outputConfiguration = "OutputConfiguration"
+            case projectArn = "ProjectArn"
+            case tags = "Tags"
+        }
+    }
+
+    public struct StartDocumentInsightsResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the document insights job that was started. Use it with GetDocumentInsights to retrieve the results.
+        public let jobArn: String
+
+        @inlinable
+        public init(jobArn: String) {
+            self.jobArn = jobArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case jobArn = "JobArn"
         }
     }
 
@@ -2709,6 +3891,20 @@ extension Textract {
         }
     }
 
+    public struct SummarizationConfiguration: AWSEncodableShape & AWSDecodableShape {
+        /// Set to ENABLED to produce a summary, or DISABLED to omit it.
+        public let state: State
+
+        @inlinable
+        public init(state: State) {
+            self.state = state
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case state = "State"
+        }
+    }
+
     public struct TagResourceRequest: AWSEncodableShape {
         /// The Amazon Resource Name (ARN) that specifies the resource to be tagged.
         public let resourceARN: String
@@ -2727,7 +3923,7 @@ extension Textract {
             try self.tags.forEach {
                 try validate($0.key, name: "tags.key", parent: name, max: 128)
                 try validate($0.key, name: "tags.key", parent: name, min: 1)
-                try validate($0.key, name: "tags.key", parent: name, pattern: "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0.key, name: "tags.key", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, max: 256)
                 try validate($0.value, name: "tags[\"\($0.key)\"]", parent: name, pattern: "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$")
             }
@@ -2808,7 +4004,7 @@ extension Textract {
             try self.tagKeys.forEach {
                 try validate($0, name: "tagKeys[]", parent: name, max: 128)
                 try validate($0, name: "tagKeys[]", parent: name, min: 1)
-                try validate($0, name: "tagKeys[]", parent: name, pattern: "^(?!aws:)[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
+                try validate($0, name: "tagKeys[]", parent: name, pattern: "^[\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*$")
             }
             try self.validate(self.tagKeys, name: "tagKeys", parent: name, max: 200)
         }
@@ -2891,6 +4087,124 @@ extension Textract {
             case creationTime = "CreationTime"
             case description = "Description"
             case featureTypes = "FeatureTypes"
+        }
+    }
+
+    public struct UpdateBlueprintRequest: AWSEncodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint to update.
+        public let blueprintArn: String
+        /// The AWS KMS encryption configuration used to encrypt the blueprint at rest.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The updated schema of the blueprint, which defines the fields to extract and their expected structure.
+        public let schema: String?
+
+        @inlinable
+        public init(blueprintArn: String, encryptionConfiguration: EncryptionConfiguration? = nil, schema: String? = nil) {
+            self.blueprintArn = blueprintArn
+            self.encryptionConfiguration = encryptionConfiguration
+            self.schema = schema
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, max: 128)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, min: 1)
+            try self.validate(self.blueprintArn, name: "blueprintArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):blueprint/(public-[a-zA-Z0-9-_]{1,30}|[a-zA-Z0-9-]{12,36})$")
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.validate(self.schema, name: "schema", parent: name, max: 100000)
+            try self.validate(self.schema, name: "schema", parent: name, min: 1)
+            try self.validate(self.schema, name: "schema", parent: name, pattern: "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺\\u4E00-\\u9FFF\\u3040-\\u309F\\u30A0-\\u30FF\\uAC00-\\uD7AF\\u3400-\\u4DBF]+$")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case schema = "Schema"
+        }
+    }
+
+    public struct UpdateBlueprintResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the blueprint that was updated.
+        public let blueprintArn: String
+
+        @inlinable
+        public init(blueprintArn: String) {
+            self.blueprintArn = blueprintArn
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case blueprintArn = "BlueprintArn"
+        }
+    }
+
+    public struct UpdateProjectRequest: AWSEncodableShape {
+        /// The configuration that associates blueprints with the project for custom output extraction. Replaces the stored custom configuration. To disable custom  configuration, specify an empty Blueprints list.
+        public let customConfiguration: CustomConfiguration?
+        /// The AWS KMS encryption configuration used to encrypt the project at rest.
+        public let encryptionConfiguration: EncryptionConfiguration?
+        /// The configuration that controls how Amazon Textract extracts content from the document, including bounding boxes, granularity, and output format. Replaces the stored extraction configuration.
+        public let extractionConfiguration: ExtractionConfiguration?
+        /// The configuration that controls generative capabilities such as summarization and figure captioning. Replaces the stored generative configuration, so a capability that you omit is turned off.
+        public let generativeConfiguration: GenerativeConfiguration?
+        /// The Amazon Resource Name (ARN) of the project to update.
+        public let projectArn: String
+        /// The updated description of the project.
+        public let projectDescription: String?
+        /// The configuration that controls detection and redaction of sensitive data, such as personally identifiable information (PII). Replaces the stored sensitive data configuration. To turn off detection, set DetectionMode to DISABLED.
+        public let sensitiveDataConfiguration: SensitiveDataConfiguration?
+        /// The configuration that controls whether multi-document packets are split into individual documents. Replaces the stored splitter configuration.
+        public let splitterConfiguration: SplitterConfiguration?
+
+        @inlinable
+        public init(customConfiguration: CustomConfiguration? = nil, encryptionConfiguration: EncryptionConfiguration? = nil, extractionConfiguration: ExtractionConfiguration? = nil, generativeConfiguration: GenerativeConfiguration? = nil, projectArn: String, projectDescription: String? = nil, sensitiveDataConfiguration: SensitiveDataConfiguration? = nil, splitterConfiguration: SplitterConfiguration? = nil) {
+            self.customConfiguration = customConfiguration
+            self.encryptionConfiguration = encryptionConfiguration
+            self.extractionConfiguration = extractionConfiguration
+            self.generativeConfiguration = generativeConfiguration
+            self.projectArn = projectArn
+            self.projectDescription = projectDescription
+            self.sensitiveDataConfiguration = sensitiveDataConfiguration
+            self.splitterConfiguration = splitterConfiguration
+        }
+
+        public func validate(name: String) throws {
+            try self.customConfiguration?.validate(name: "\(name).customConfiguration")
+            try self.encryptionConfiguration?.validate(name: "\(name).encryptionConfiguration")
+            try self.extractionConfiguration?.validate(name: "\(name).extractionConfiguration")
+            try self.validate(self.projectArn, name: "projectArn", parent: name, max: 128)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, min: 1)
+            try self.validate(self.projectArn, name: "projectArn", parent: name, pattern: "^arn:aws(|-cn|-iso|-iso-[a-z]|-us-gov):textract:[a-zA-Z0-9-]*:(aws|[0-9]{12}):project/[a-zA-Z0-9-]{12,36}$")
+            try self.validate(self.projectDescription, name: "projectDescription", parent: name, max: 300)
+            try self.validate(self.projectDescription, name: "projectDescription", parent: name, pattern: "^[a-zA-Z0-9\\s!\"\\#\\$%'&\\(\\)\\*\\+\\,\\-\\./:;=\\?@\\[\\\\\\]\\^_`\\{\\|\\}~><À-ÖØ-Üßà-öø-üẞ¿¡Œ-œ°£¥₹€§©ª®™¹±-µ✓⑆-⑉฿₽₱₦₣₩₫₺]*$")
+            try self.sensitiveDataConfiguration?.validate(name: "\(name).sensitiveDataConfiguration")
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case customConfiguration = "CustomConfiguration"
+            case encryptionConfiguration = "EncryptionConfiguration"
+            case extractionConfiguration = "ExtractionConfiguration"
+            case generativeConfiguration = "GenerativeConfiguration"
+            case projectArn = "ProjectArn"
+            case projectDescription = "ProjectDescription"
+            case sensitiveDataConfiguration = "SensitiveDataConfiguration"
+            case splitterConfiguration = "SplitterConfiguration"
+        }
+    }
+
+    public struct UpdateProjectResponse: AWSDecodableShape {
+        /// The Amazon Resource Name (ARN) of the project that was updated.
+        public let projectArn: String
+        /// The status of the project after the update.
+        public let status: ProjectStatus?
+
+        @inlinable
+        public init(projectArn: String, status: ProjectStatus? = nil) {
+            self.projectArn = projectArn
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case projectArn = "ProjectArn"
+            case status = "Status"
         }
     }
 

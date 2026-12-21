@@ -39,6 +39,14 @@ extension CodeDeploy {
         public var description: String { return self.rawValue }
     }
 
+    public enum AutoScalingGroupProcess: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case azRebalance = "AZRebalance"
+        case instanceRefresh = "InstanceRefresh"
+        case scheduledActions = "ScheduledActions"
+        case terminate = "Terminate"
+        public var description: String { return self.rawValue }
+    }
+
     public enum BundleType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case json = "JSON"
         case tar = "tar"
@@ -79,6 +87,18 @@ extension CodeDeploy {
         public var description: String { return self.rawValue }
     }
 
+    public enum DeploymentPriority: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case expedited = "EXPEDITED"
+        case normal = "NORMAL"
+        public var description: String { return self.rawValue }
+    }
+
+    public enum DeploymentQueueStatus: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case disabled = "DISABLED"
+        case enabled = "ENABLED"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DeploymentReadyAction: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case continueDeployment = "CONTINUE_DEPLOYMENT"
         case stopDeployment = "STOP_DEPLOYMENT"
@@ -111,6 +131,11 @@ extension CodeDeploy {
         public var description: String { return self.rawValue }
     }
 
+    public enum DeploymentWaitReason: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
+        case targetBusy = "TARGET_BUSY"
+        public var description: String { return self.rawValue }
+    }
+
     public enum DeploymentWaitType: String, CustomStringConvertible, Codable, Sendable, CodingKeyRepresentable {
         case readyWait = "READY_WAIT"
         case terminationWait = "TERMINATION_WAIT"
@@ -135,6 +160,7 @@ extension CodeDeploy {
         case codedeployResourceCannotBeFound = "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND"
         case customerApplicationUnhealthy = "CUSTOMER_APPLICATION_UNHEALTHY"
         case deploymentGroupMissing = "DEPLOYMENT_GROUP_MISSING"
+        case deploymentPreempted = "DEPLOYMENT_PREEMPTED"
         case ecsUpdateError = "ECS_UPDATE_ERROR"
         case elasticLoadBalancingInvalid = "ELASTIC_LOAD_BALANCING_INVALID"
         case elbInvalidInstance = "ELB_INVALID_INSTANCE"
@@ -924,8 +950,11 @@ extension CodeDeploy {
         public let deploymentConfigName: String?
         /// The name of a new deployment group for the specified application.
         public let deploymentGroupName: String
+        /// Information about deployment queuing for the deployment group.
+        public let deploymentQueue: DeploymentQueue?
         /// Information about the type of deployment, in-place or blue/green, that you want to run and whether to route deployment traffic behind a load balancer.
         public let deploymentStyle: DeploymentStyle?
+        public let ec2DeploymentOptions: EC2DeploymentOptions?
         /// The Amazon EC2 tags on which to filter. The deployment group includes Amazon EC2 instances with any of the specified tags. Cannot be used in the same call as ec2TagSet.
         public let ec2TagFilters: [EC2TagFilter]?
         /// Information about groups of tags applied to Amazon EC2 instances. The deployment group includes only Amazon EC2 instances identified by all the tag groups. Cannot be used in the same call as ec2TagFilters.
@@ -950,7 +979,7 @@ extension CodeDeploy {
         public let triggerConfigurations: [TriggerConfig]?
 
         @inlinable
-        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [String]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String, deploymentStyle: DeploymentStyle? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String, tags: [Tag]? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
+        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [String]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String, deploymentQueue: DeploymentQueue? = nil, deploymentStyle: DeploymentStyle? = nil, ec2DeploymentOptions: EC2DeploymentOptions? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String, tags: [Tag]? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
             self.alarmConfiguration = alarmConfiguration
             self.applicationName = applicationName
             self.autoRollbackConfiguration = autoRollbackConfiguration
@@ -958,7 +987,9 @@ extension CodeDeploy {
             self.blueGreenDeploymentConfiguration = blueGreenDeploymentConfiguration
             self.deploymentConfigName = deploymentConfigName
             self.deploymentGroupName = deploymentGroupName
+            self.deploymentQueue = deploymentQueue
             self.deploymentStyle = deploymentStyle
+            self.ec2DeploymentOptions = ec2DeploymentOptions
             self.ec2TagFilters = ec2TagFilters
             self.ec2TagSet = ec2TagSet
             self.ecsServices = ecsServices
@@ -982,6 +1013,7 @@ extension CodeDeploy {
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, max: 100)
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, min: 1)
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, pattern: "^[A-Za-z0-9+=,.@_-]*$")
+            try self.ec2DeploymentOptions?.validate(name: "\(name).ec2DeploymentOptions")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -992,7 +1024,9 @@ extension CodeDeploy {
             case blueGreenDeploymentConfiguration = "blueGreenDeploymentConfiguration"
             case deploymentConfigName = "deploymentConfigName"
             case deploymentGroupName = "deploymentGroupName"
+            case deploymentQueue = "deploymentQueue"
             case deploymentStyle = "deploymentStyle"
+            case ec2DeploymentOptions = "ec2DeploymentOptions"
             case ec2TagFilters = "ec2TagFilters"
             case ec2TagSet = "ec2TagSet"
             case ecsServices = "ecsServices"
@@ -1034,12 +1068,15 @@ extension CodeDeploy {
         public let deploymentMode: DeploymentMode?
         /// A comment about the deployment.
         public let description: String?
+        public let ec2DeploymentOptions: EC2DeploymentOptions?
         /// Information about how CodeDeploy handles files that already exist in a deployment target location but weren't part of the previous successful deployment. The fileExistsBehavior parameter takes any of the following values:   DISALLOW: The deployment fails. This is also the default behavior if no option is specified.   OVERWRITE: The version of the file from the application revision currently being deployed replaces the version already on the instance.   RETAIN: The version of the file already on the instance is kept and used as part of the new deployment.
         public let fileExistsBehavior: FileExistsBehavior?
         ///  If true, then if an ApplicationStop, BeforeBlockTraffic, or AfterBlockTraffic deployment lifecycle event to an instance fails, then the deployment continues to the next deployment lifecycle event. For example, if ApplicationStop fails, the deployment continues with DownloadBundle. If BeforeBlockTraffic fails, the deployment continues with BlockTraffic. If AfterBlockTraffic fails, the deployment continues with ApplicationStop.  If false or not specified, then if a lifecycle event fails during a deployment to an instance, that deployment fails. If deployment to that instance is part of an overall deployment and the number of healthy hosts is not less than the minimum number of healthy hosts, then a deployment to the next instance is attempted.  During a deployment, the CodeDeploy agent runs the scripts specified for ApplicationStop, BeforeBlockTraffic, and AfterBlockTraffic in the AppSpec file from the previous successful deployment. (All other scripts are run from the AppSpec file in the current deployment.) If one of these scripts contains an error and does not run successfully, the deployment can fail.  If the cause of the failure is a script from the last successful deployment that will never run successfully, create a new deployment and use ignoreApplicationStopFailures to specify that the ApplicationStop, BeforeBlockTraffic, and AfterBlockTraffic failures should be ignored.
         public let ignoreApplicationStopFailures: Bool?
         /// Allows you to specify information about alarms associated with a deployment. The alarm configuration that you specify here will override the alarm configuration at the deployment group level. Consider overriding the alarm configuration if you have set up alarms at the deployment group level that are causing deployment failures. In this case, you would call CreateDeployment to create a new deployment that uses a previous application revision that is known to work, and set its alarm configuration to turn off alarm polling. Turning off alarm polling ensures that the new deployment proceeds without being blocked by the alarm that was generated by the previous, failed, deployment.  If you specify an overrideAlarmConfiguration, you need the UpdateDeploymentGroup IAM permission when calling CreateDeployment.
         public let overrideAlarmConfiguration: AlarmConfiguration?
+        /// The priority of the deployment. Valid values are NORMAL and EXPEDITED. Values are case-sensitive. If you don't specify a priority, NORMAL is used. Any other value is rejected with an InvalidInputException. To create an EXPEDITED deployment on any deployment group, you need permission for codedeploy:StopDeployment on that deployment group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an AccessDeniedException. On a deployment group that uses deployment queuing, an EXPEDITED deployment replaces the deployment that is waiting, regardless of who created it. The replaced deployment ends with status Stopped and error code DEPLOYMENT_PREEMPTED. Rollbacks are never replaced. On other deployment groups, the priority has no effect.
+        public let priority: DeploymentPriority?
         ///  The type and location of the revision to deploy.
         public let revision: RevisionLocation?
         ///  Information about the instances that belong to the replacement environment in a blue/green deployment.
@@ -1048,16 +1085,18 @@ extension CodeDeploy {
         public let updateOutdatedInstancesOnly: Bool?
 
         @inlinable
-        public init(applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String? = nil, deploymentMode: DeploymentMode? = nil, description: String? = nil, fileExistsBehavior: FileExistsBehavior? = nil, ignoreApplicationStopFailures: Bool? = nil, overrideAlarmConfiguration: AlarmConfiguration? = nil, revision: RevisionLocation? = nil, targetInstances: TargetInstances? = nil, updateOutdatedInstancesOnly: Bool? = nil) {
+        public init(applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String? = nil, deploymentMode: DeploymentMode? = nil, description: String? = nil, ec2DeploymentOptions: EC2DeploymentOptions? = nil, fileExistsBehavior: FileExistsBehavior? = nil, ignoreApplicationStopFailures: Bool? = nil, overrideAlarmConfiguration: AlarmConfiguration? = nil, priority: DeploymentPriority? = nil, revision: RevisionLocation? = nil, targetInstances: TargetInstances? = nil, updateOutdatedInstancesOnly: Bool? = nil) {
             self.applicationName = applicationName
             self.autoRollbackConfiguration = autoRollbackConfiguration
             self.deploymentConfigName = deploymentConfigName
             self.deploymentGroupName = deploymentGroupName
             self.deploymentMode = deploymentMode
             self.description = description
+            self.ec2DeploymentOptions = ec2DeploymentOptions
             self.fileExistsBehavior = fileExistsBehavior
             self.ignoreApplicationStopFailures = ignoreApplicationStopFailures
             self.overrideAlarmConfiguration = overrideAlarmConfiguration
+            self.priority = priority
             self.revision = revision
             self.targetInstances = targetInstances
             self.updateOutdatedInstancesOnly = updateOutdatedInstancesOnly
@@ -1073,6 +1112,7 @@ extension CodeDeploy {
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, max: 100)
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, min: 1)
             try self.validate(self.deploymentGroupName, name: "deploymentGroupName", parent: name, pattern: "^[A-Za-z0-9+=,.@_-]*$")
+            try self.ec2DeploymentOptions?.validate(name: "\(name).ec2DeploymentOptions")
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1082,9 +1122,11 @@ extension CodeDeploy {
             case deploymentGroupName = "deploymentGroupName"
             case deploymentMode = "deploymentMode"
             case description = "description"
+            case ec2DeploymentOptions = "ec2DeploymentOptions"
             case fileExistsBehavior = "fileExistsBehavior"
             case ignoreApplicationStopFailures = "ignoreApplicationStopFailures"
             case overrideAlarmConfiguration = "overrideAlarmConfiguration"
+            case priority = "priority"
             case revision = "revision"
             case targetInstances = "targetInstances"
             case updateOutdatedInstancesOnly = "updateOutdatedInstancesOnly"
@@ -1289,8 +1331,11 @@ extension CodeDeploy {
         public let deploymentGroupId: String?
         /// The deployment group name.
         public let deploymentGroupName: String?
+        /// Information about deployment queuing for the deployment group.
+        public let deploymentQueue: DeploymentQueue?
         /// Information about the type of deployment, either in-place or blue/green, you want to run and whether to route deployment traffic behind a load balancer.
         public let deploymentStyle: DeploymentStyle?
+        public let ec2DeploymentOptions: EC2DeploymentOptions?
         /// The Amazon EC2 tags on which to filter. The deployment group includes EC2 instances with any of the specified tags.
         public let ec2TagFilters: [EC2TagFilter]?
         /// Information about groups of tags applied to an Amazon EC2 instance. The deployment group includes only Amazon EC2 instances identified by all of the tag groups. Cannot be used in the same call as ec2TagFilters.
@@ -1319,7 +1364,7 @@ extension CodeDeploy {
         public let triggerConfigurations: [TriggerConfig]?
 
         @inlinable
-        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String? = nil, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [AutoScalingGroup]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, computePlatform: ComputePlatform? = nil, deploymentConfigName: String? = nil, deploymentGroupId: String? = nil, deploymentGroupName: String? = nil, deploymentStyle: DeploymentStyle? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, lastAttemptedDeployment: LastDeploymentInfo? = nil, lastSuccessfulDeployment: LastDeploymentInfo? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String? = nil, targetRevision: RevisionLocation? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
+        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String? = nil, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [AutoScalingGroup]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, computePlatform: ComputePlatform? = nil, deploymentConfigName: String? = nil, deploymentGroupId: String? = nil, deploymentGroupName: String? = nil, deploymentQueue: DeploymentQueue? = nil, deploymentStyle: DeploymentStyle? = nil, ec2DeploymentOptions: EC2DeploymentOptions? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, lastAttemptedDeployment: LastDeploymentInfo? = nil, lastSuccessfulDeployment: LastDeploymentInfo? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String? = nil, targetRevision: RevisionLocation? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
             self.alarmConfiguration = alarmConfiguration
             self.applicationName = applicationName
             self.autoRollbackConfiguration = autoRollbackConfiguration
@@ -1329,7 +1374,9 @@ extension CodeDeploy {
             self.deploymentConfigName = deploymentConfigName
             self.deploymentGroupId = deploymentGroupId
             self.deploymentGroupName = deploymentGroupName
+            self.deploymentQueue = deploymentQueue
             self.deploymentStyle = deploymentStyle
+            self.ec2DeploymentOptions = ec2DeploymentOptions
             self.ec2TagFilters = ec2TagFilters
             self.ec2TagSet = ec2TagSet
             self.ecsServices = ecsServices
@@ -1355,7 +1402,9 @@ extension CodeDeploy {
             case deploymentConfigName = "deploymentConfigName"
             case deploymentGroupId = "deploymentGroupId"
             case deploymentGroupName = "deploymentGroupName"
+            case deploymentQueue = "deploymentQueue"
             case deploymentStyle = "deploymentStyle"
+            case ec2DeploymentOptions = "ec2DeploymentOptions"
             case ec2TagFilters = "ec2TagFilters"
             case ec2TagSet = "ec2TagSet"
             case ecsServices = "ecsServices"
@@ -1405,6 +1454,7 @@ extension CodeDeploy {
         public let deploymentStyle: DeploymentStyle?
         /// A comment about the deployment.
         public let description: String?
+        public let ec2DeploymentOptions: EC2DeploymentOptions?
         /// Information about any error associated with this deployment.
         public let errorInformation: ErrorInformation?
         /// The unique ID for an external resource (for example, a CloudFormation stack ID) that is linked to this deployment.
@@ -1420,6 +1470,8 @@ extension CodeDeploy {
         public let overrideAlarmConfiguration: AlarmConfiguration?
         /// Information about the application revision that was deployed to the deployment group before the most recent successful deployment.
         public let previousRevision: RevisionLocation?
+        /// The priority from the CreateDeployment request. Valid values are NORMAL and EXPEDITED. If the request didn't specify a priority, the value is NORMAL. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were created before CodeDeploy started recording the priority.
+        public let priority: DeploymentPriority?
         public let relatedDeployments: RelatedDeployments?
         /// Information about the location of stored application artifacts and the service from which to retrieve them.
         public let revision: RevisionLocation?
@@ -1433,9 +1485,11 @@ extension CodeDeploy {
         public let targetInstances: TargetInstances?
         /// Indicates whether only instances that are not running the latest application revision are to be deployed to.
         public let updateOutdatedInstancesOnly: Bool?
+        /// Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's status is Queued and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.
+        public let waitInfo: DeploymentWaitInfo?
 
         @inlinable
-        public init(additionalDeploymentStatusInfo: String? = nil, applicationName: String? = nil, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, completeTime: Date? = nil, computePlatform: ComputePlatform? = nil, createTime: Date? = nil, creator: DeploymentCreator? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String? = nil, deploymentId: String? = nil, deploymentMode: DeploymentMode? = nil, deploymentOverview: DeploymentOverview? = nil, deploymentStatusMessages: [String]? = nil, deploymentStyle: DeploymentStyle? = nil, description: String? = nil, errorInformation: ErrorInformation? = nil, externalId: String? = nil, fileExistsBehavior: FileExistsBehavior? = nil, ignoreApplicationStopFailures: Bool? = nil, instanceTerminationWaitTimeStarted: Bool? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, overrideAlarmConfiguration: AlarmConfiguration? = nil, previousRevision: RevisionLocation? = nil, relatedDeployments: RelatedDeployments? = nil, revision: RevisionLocation? = nil, rollbackInfo: RollbackInfo? = nil, startTime: Date? = nil, status: DeploymentStatus? = nil, targetInstances: TargetInstances? = nil, updateOutdatedInstancesOnly: Bool? = nil) {
+        public init(additionalDeploymentStatusInfo: String? = nil, applicationName: String? = nil, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, completeTime: Date? = nil, computePlatform: ComputePlatform? = nil, createTime: Date? = nil, creator: DeploymentCreator? = nil, deploymentConfigName: String? = nil, deploymentGroupName: String? = nil, deploymentId: String? = nil, deploymentMode: DeploymentMode? = nil, deploymentOverview: DeploymentOverview? = nil, deploymentStatusMessages: [String]? = nil, deploymentStyle: DeploymentStyle? = nil, description: String? = nil, ec2DeploymentOptions: EC2DeploymentOptions? = nil, errorInformation: ErrorInformation? = nil, externalId: String? = nil, fileExistsBehavior: FileExistsBehavior? = nil, ignoreApplicationStopFailures: Bool? = nil, instanceTerminationWaitTimeStarted: Bool? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, overrideAlarmConfiguration: AlarmConfiguration? = nil, previousRevision: RevisionLocation? = nil, priority: DeploymentPriority? = nil, relatedDeployments: RelatedDeployments? = nil, revision: RevisionLocation? = nil, rollbackInfo: RollbackInfo? = nil, startTime: Date? = nil, status: DeploymentStatus? = nil, targetInstances: TargetInstances? = nil, updateOutdatedInstancesOnly: Bool? = nil, waitInfo: DeploymentWaitInfo? = nil) {
             self.additionalDeploymentStatusInfo = additionalDeploymentStatusInfo
             self.applicationName = applicationName
             self.autoRollbackConfiguration = autoRollbackConfiguration
@@ -1452,6 +1506,7 @@ extension CodeDeploy {
             self.deploymentStatusMessages = deploymentStatusMessages
             self.deploymentStyle = deploymentStyle
             self.description = description
+            self.ec2DeploymentOptions = ec2DeploymentOptions
             self.errorInformation = errorInformation
             self.externalId = externalId
             self.fileExistsBehavior = fileExistsBehavior
@@ -1460,6 +1515,7 @@ extension CodeDeploy {
             self.loadBalancerInfo = loadBalancerInfo
             self.overrideAlarmConfiguration = overrideAlarmConfiguration
             self.previousRevision = previousRevision
+            self.priority = priority
             self.relatedDeployments = relatedDeployments
             self.revision = revision
             self.rollbackInfo = rollbackInfo
@@ -1467,6 +1523,7 @@ extension CodeDeploy {
             self.status = status
             self.targetInstances = targetInstances
             self.updateOutdatedInstancesOnly = updateOutdatedInstancesOnly
+            self.waitInfo = waitInfo
         }
 
         private enum CodingKeys: String, CodingKey {
@@ -1486,6 +1543,7 @@ extension CodeDeploy {
             case deploymentStatusMessages = "deploymentStatusMessages"
             case deploymentStyle = "deploymentStyle"
             case description = "description"
+            case ec2DeploymentOptions = "ec2DeploymentOptions"
             case errorInformation = "errorInformation"
             case externalId = "externalId"
             case fileExistsBehavior = "fileExistsBehavior"
@@ -1494,6 +1552,7 @@ extension CodeDeploy {
             case loadBalancerInfo = "loadBalancerInfo"
             case overrideAlarmConfiguration = "overrideAlarmConfiguration"
             case previousRevision = "previousRevision"
+            case priority = "priority"
             case relatedDeployments = "relatedDeployments"
             case revision = "revision"
             case rollbackInfo = "rollbackInfo"
@@ -1501,6 +1560,7 @@ extension CodeDeploy {
             case status = "status"
             case targetInstances = "targetInstances"
             case updateOutdatedInstancesOnly = "updateOutdatedInstancesOnly"
+            case waitInfo = "waitInfo"
         }
     }
 
@@ -1535,6 +1595,20 @@ extension CodeDeploy {
             case ready = "Ready"
             case skipped = "Skipped"
             case succeeded = "Succeeded"
+        }
+    }
+
+    public struct DeploymentQueue: AWSEncodableShape & AWSDecodableShape {
+        /// Indicates whether deployment queuing is turned on for the deployment group. If this option is set to ENABLED, a deployment created while another deployment is in progress waits with status Queued and starts when the deployment group is free. Only one such deployment can wait at a time. If this option is set to DISABLED or is unspecified, a deployment created while another deployment is in progress fails with DeploymentLimitExceededException.
+        public let status: DeploymentQueueStatus?
+
+        @inlinable
+        public init(status: DeploymentQueueStatus? = nil) {
+            self.status = status
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case status = "status"
         }
     }
 
@@ -1603,6 +1677,24 @@ extension CodeDeploy {
         }
     }
 
+    public struct DeploymentWaitInfo: AWSDecodableShape {
+        /// Why the deployment is waiting. The valid value is:    TARGET_BUSY: Another deployment is running in the deployment group, or the group is reserved for a rollback. The deployment starts when the group is free. Rollbacks start before deployments that you create.   A waiting deployment fails with error code TIMEOUT if it waits longer than the maximum wait time, measured from when it was created. The default is 48 hours. Your account can have a different limit, from 1 hour to 7 days. Rollbacks can wait up to 7 days.
+        public let reason: DeploymentWaitReason
+        /// The ID of the deployment that this deployment is waiting behind. It can be a deployment that CodeDeploy created in your account, such as a rollback or an update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts never block a waiting deployment, so they never appear here. Absent when no deployment is running in the deployment group.
+        public let waitingBehindDeploymentId: String?
+
+        @inlinable
+        public init(reason: DeploymentWaitReason, waitingBehindDeploymentId: String? = nil) {
+            self.reason = reason
+            self.waitingBehindDeploymentId = waitingBehindDeploymentId
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case reason = "reason"
+            case waitingBehindDeploymentId = "waitingBehindDeploymentId"
+        }
+    }
+
     public struct DeregisterOnPremisesInstanceInput: AWSEncodableShape {
         /// The name of the on-premises instance to deregister.
         public let instanceName: String
@@ -1640,6 +1732,24 @@ extension CodeDeploy {
             case logTail = "logTail"
             case message = "message"
             case scriptName = "scriptName"
+        }
+    }
+
+    public struct EC2DeploymentOptions: AWSEncodableShape & AWSDecodableShape {
+        /// The Amazon EC2 Auto Scaling processes to suspend during the deployment. CodeDeploy suspends these processes before it deploys to instances in an Auto Scaling group, and resumes them when the deployment succeeds, fails, or is stopped. Valid values are Terminate, AZRebalance, InstanceRefresh, and ScheduledActions. This parameter applies only to in-place deployments on the EC2/On-premises compute platform. If the list is empty, or if the deployment does not target instances in an Auto Scaling group, no processes are suspended. The service role for the deployment group must have permission to call autoscaling:SuspendProcesses and autoscaling:ResumeProcesses on the target Auto Scaling groups. If the processes cannot be suspended, the deployment fails before any instance is updated. If you suspend ScheduledActions, scheduled actions with a start time during the deployment are skipped and do not run after the process resumes.  If CodeDeploy cannot resume the processes, the deployment fails and the processes stay suspended until you resume them with the Auto Scaling ResumeProcesses action. While Terminate is suspended, Auto Scaling does not replace unhealthy instances. If you suspend Terminate, configure a trigger that notifies you when a deployment fails.
+        public let autoScalingGroupProcessesToSuspend: [AutoScalingGroupProcess]?
+
+        @inlinable
+        public init(autoScalingGroupProcessesToSuspend: [AutoScalingGroupProcess]? = nil) {
+            self.autoScalingGroupProcessesToSuspend = autoScalingGroupProcessesToSuspend
+        }
+
+        public func validate(name: String) throws {
+            try self.validate(self.autoScalingGroupProcessesToSuspend, name: "autoScalingGroupProcessesToSuspend", parent: name, max: 4)
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case autoScalingGroupProcessesToSuspend = "autoScalingGroupProcessesToSuspend"
         }
     }
 
@@ -1792,7 +1902,7 @@ extension CodeDeploy {
     }
 
     public struct ErrorInformation: AWSDecodableShape {
-        /// For more information, see Error Codes for CodeDeploy in the CodeDeploy User Guide. The error code:   APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.   DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.   HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.   HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.   IAM_ROLE_MISSING: The service role cannot be accessed.   IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.   INTERNAL_ERROR: There was an internal error.   NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.   NO_INSTANCES: No instances were specified, or no instances can be found.   OVER_MAX_INSTANCES: The maximum number of instances was exceeded.   THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.   TIMEOUT: The deployment has timed out.   REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started.
+        /// For more information, see Error Codes for CodeDeploy in the CodeDeploy User Guide. The error code:   APPLICATION_MISSING: The application was missing. This error code is most likely raised if the application is deleted after the deployment is created, but before it is started.   DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted after the deployment is created, but before it is started.   DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status Stopped. It didn't change any targets, so no rollback is needed.   HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints specified.   HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.   IAM_ROLE_MISSING: The service role cannot be accessed.   IAM_ROLE_PERMISSIONS: The service role does not have the correct permissions.   INTERNAL_ERROR: There was an internal error.   NO_EC2_SUBSCRIPTION: The calling account is not subscribed to Amazon EC2.   NO_INSTANCES: No instances were specified, or no instances can be found.   OVER_MAX_INSTANCES: The maximum number of instances was exceeded.   THROTTLED: The operation was throttled because the calling account exceeded the throttling limits of one or more Amazon Web Services services.   TIMEOUT: The deployment has timed out.   REVISION_MISSING: The revision ID was missing. This error code is most likely raised if the revision is deleted after the deployment is created, but before it is started.
         public let code: ErrorCode?
         /// An accompanying error message.
         public let message: String?
@@ -3478,8 +3588,11 @@ extension CodeDeploy {
         public let currentDeploymentGroupName: String
         /// The replacement deployment configuration name to use, if you want to change it.
         public let deploymentConfigName: String?
+        /// Information about deployment queuing for the deployment group.
+        public let deploymentQueue: DeploymentQueue?
         /// Information about the type of deployment, either in-place or blue/green, you want to run and whether to route deployment traffic behind a load balancer.
         public let deploymentStyle: DeploymentStyle?
+        public let ec2DeploymentOptions: EC2DeploymentOptions?
         /// The replacement set of Amazon EC2 tags on which to filter, if you want to change them. To keep the existing tags, enter their names. To remove tags, do not enter any tag names.
         public let ec2TagFilters: [EC2TagFilter]?
         /// Information about groups of tags applied to on-premises instances. The deployment group includes only Amazon EC2 instances identified by all the tag groups.
@@ -3504,7 +3617,7 @@ extension CodeDeploy {
         public let triggerConfigurations: [TriggerConfig]?
 
         @inlinable
-        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [String]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, currentDeploymentGroupName: String, deploymentConfigName: String? = nil, deploymentStyle: DeploymentStyle? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, newDeploymentGroupName: String? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
+        public init(alarmConfiguration: AlarmConfiguration? = nil, applicationName: String, autoRollbackConfiguration: AutoRollbackConfiguration? = nil, autoScalingGroups: [String]? = nil, blueGreenDeploymentConfiguration: BlueGreenDeploymentConfiguration? = nil, currentDeploymentGroupName: String, deploymentConfigName: String? = nil, deploymentQueue: DeploymentQueue? = nil, deploymentStyle: DeploymentStyle? = nil, ec2DeploymentOptions: EC2DeploymentOptions? = nil, ec2TagFilters: [EC2TagFilter]? = nil, ec2TagSet: EC2TagSet? = nil, ecsServices: [ECSService]? = nil, loadBalancerInfo: LoadBalancerInfo? = nil, newDeploymentGroupName: String? = nil, onPremisesInstanceTagFilters: [TagFilter]? = nil, onPremisesTagSet: OnPremisesTagSet? = nil, outdatedInstancesStrategy: OutdatedInstancesStrategy? = nil, serviceRoleArn: String? = nil, terminationHookEnabled: Bool? = nil, triggerConfigurations: [TriggerConfig]? = nil) {
             self.alarmConfiguration = alarmConfiguration
             self.applicationName = applicationName
             self.autoRollbackConfiguration = autoRollbackConfiguration
@@ -3512,7 +3625,9 @@ extension CodeDeploy {
             self.blueGreenDeploymentConfiguration = blueGreenDeploymentConfiguration
             self.currentDeploymentGroupName = currentDeploymentGroupName
             self.deploymentConfigName = deploymentConfigName
+            self.deploymentQueue = deploymentQueue
             self.deploymentStyle = deploymentStyle
+            self.ec2DeploymentOptions = ec2DeploymentOptions
             self.ec2TagFilters = ec2TagFilters
             self.ec2TagSet = ec2TagSet
             self.ecsServices = ecsServices
@@ -3536,6 +3651,7 @@ extension CodeDeploy {
             try self.validate(self.deploymentConfigName, name: "deploymentConfigName", parent: name, max: 100)
             try self.validate(self.deploymentConfigName, name: "deploymentConfigName", parent: name, min: 1)
             try self.validate(self.deploymentConfigName, name: "deploymentConfigName", parent: name, pattern: "^[A-Za-z0-9+=,.@_-]*$")
+            try self.ec2DeploymentOptions?.validate(name: "\(name).ec2DeploymentOptions")
             try self.validate(self.newDeploymentGroupName, name: "newDeploymentGroupName", parent: name, max: 100)
             try self.validate(self.newDeploymentGroupName, name: "newDeploymentGroupName", parent: name, min: 1)
             try self.validate(self.newDeploymentGroupName, name: "newDeploymentGroupName", parent: name, pattern: "^[A-Za-z0-9+=,.@_-]*$")
@@ -3549,7 +3665,9 @@ extension CodeDeploy {
             case blueGreenDeploymentConfiguration = "blueGreenDeploymentConfiguration"
             case currentDeploymentGroupName = "currentDeploymentGroupName"
             case deploymentConfigName = "deploymentConfigName"
+            case deploymentQueue = "deploymentQueue"
             case deploymentStyle = "deploymentStyle"
+            case ec2DeploymentOptions = "ec2DeploymentOptions"
             case ec2TagFilters = "ec2TagFilters"
             case ec2TagSet = "ec2TagSet"
             case ecsServices = "ecsServices"
@@ -3651,6 +3769,7 @@ public struct CodeDeployErrorType: AWSErrorType {
         case invalidArnException = "InvalidArnException"
         case invalidAutoRollbackConfigException = "InvalidAutoRollbackConfigException"
         case invalidAutoScalingGroupException = "InvalidAutoScalingGroupException"
+        case invalidAutoScalingGroupProcessToSuspendException = "InvalidAutoScalingGroupProcessToSuspendException"
         case invalidBlueGreenDeploymentConfigurationException = "InvalidBlueGreenDeploymentConfigurationException"
         case invalidBucketNameFilterException = "InvalidBucketNameFilterException"
         case invalidComputePlatformException = "InvalidComputePlatformException"
@@ -3778,7 +3897,7 @@ public struct CodeDeployErrorType: AWSErrorType {
     public static var deploymentIdRequiredException: Self { .init(.deploymentIdRequiredException) }
     /// The deployment does not have a status of Ready and can't continue yet.
     public static var deploymentIsNotInReadyStateException: Self { .init(.deploymentIsNotInReadyStateException) }
-    /// The number of allowed deployments was exceeded.
+    /// The number of allowed deployments was exceeded. On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already waiting, unless its priority is EXPEDITED. The error message names the waiting deployment.
     public static var deploymentLimitExceededException: Self { .init(.deploymentLimitExceededException) }
     /// The specified deployment has not started.
     public static var deploymentNotStartedException: Self { .init(.deploymentNotStartedException) }
@@ -3826,6 +3945,8 @@ public struct CodeDeployErrorType: AWSErrorType {
     public static var invalidAutoRollbackConfigException: Self { .init(.invalidAutoRollbackConfigException) }
     /// The Auto Scaling group was specified in an invalid format or does not exist.
     public static var invalidAutoScalingGroupException: Self { .init(.invalidAutoScalingGroupException) }
+    /// The autoScalingGroupProcessesToSuspend list in ec2DeploymentOptions contains a process that is not valid. Valid values are Terminate, AZRebalance, InstanceRefresh, and ScheduledActions. Process names are case sensitive.
+    public static var invalidAutoScalingGroupProcessToSuspendException: Self { .init(.invalidAutoScalingGroupProcessToSuspendException) }
     /// The configuration for the blue/green deployment group was provided in an invalid format. For information about deployment configuration format, see CreateDeploymentConfig.
     public static var invalidBlueGreenDeploymentConfigurationException: Self { .init(.invalidBlueGreenDeploymentConfigurationException) }
     /// The bucket name either doesn't exist or was specified in an invalid format.

@@ -229,6 +229,7 @@ public struct RedshiftServerless: AWSService {
     ///   - dbName: The name of the first database created in the namespace.
     ///   - defaultIamRoleArn: The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace.
     ///   - iamRoles: A list of IAM roles to associate with the namespace.
+    ///   - identityConfiguration: The identity configuration for the namespace.
     ///   - kmsKeyId: The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
     ///   - logExports: The types of logs the namespace can export. Available export types are userlog, connectionlog, and useractivitylog.
     ///   - manageAdminPassword: If true, Amazon Redshift uses Secrets Manager to manage the namespace's admin credentials. You can't use adminUserPassword if manageAdminPassword is true. If manageAdminPassword is false or not set, Amazon Redshift uses adminUserPassword for the admin user account's password.
@@ -244,6 +245,7 @@ public struct RedshiftServerless: AWSService {
         dbName: String? = nil,
         defaultIamRoleArn: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         kmsKeyId: String? = nil,
         logExports: [LogExport]? = nil,
         manageAdminPassword: Bool? = nil,
@@ -259,6 +261,7 @@ public struct RedshiftServerless: AWSService {
             dbName: dbName, 
             defaultIamRoleArn: defaultIamRoleArn, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             kmsKeyId: kmsKeyId, 
             logExports: logExports, 
             manageAdminPassword: manageAdminPassword, 
@@ -302,6 +305,41 @@ public struct RedshiftServerless: AWSService {
             offeringId: offeringId
         )
         return try await self.createReservation(input, logger: logger)
+    }
+
+    /// Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.
+    @Sendable
+    @inlinable
+    public func createRoleAssociation(_ input: CreateRoleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateRoleAssociationResponse {
+        try await self.client.execute(
+            operation: "CreateRoleAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Associates an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. When the principal connects to the regional endpoint, its database user gets the associated system-defined role for monitoring, operational, or administrative tasks. A role association doesn't give access to your data. You must also have separate permissions to obtain credentials and connect to the regional endpoint. To associate multiple principals or role types, submit a separate request for each association. You can associate up to 10 principals with each role type.
+    ///
+    /// Parameters:
+    ///   - principal: The IAM role or IAM user to associate with the role type, specified by its ARN. The principal must exist and must be in the same Amazon Web Services account as the caller.
+    ///   - roleType: The case-sensitive system-defined role to associate the principal with. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. On the express configuration, sys:operator, sys:dba, and sys:superuser give the same permissions.
+    ///   - targetArn: The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createRoleAssociation(
+        principal: PrincipalInput,
+        roleType: String,
+        targetArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateRoleAssociationResponse {
+        let input = CreateRoleAssociationRequest(
+            principal: principal, 
+            roleType: roleType, 
+            targetArn: targetArn
+        )
+        return try await self.createRoleAssociation(input, logger: logger)
     }
 
     /// Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API action. For example, you can create a schedule of when to run the CreateSnapshot API operation.
@@ -491,7 +529,7 @@ public struct RedshiftServerless: AWSService {
     ///
     /// Parameters:
     ///   - baseCapacity: The base data warehouse capacity of the workgroup in Redshift Processing Units (RPUs).
-    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
     ///   - enhancedVpcRouting: The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC instead of over the internet.
     ///   - extraComputeForAutomaticOptimization: If true, allocates additional compute resources for running automatic optimization operations. Default: false
     ///   - ipAddressType: The IP address type that the workgroup supports. Possible values are ipv4 and dualstack.
@@ -668,6 +706,41 @@ public struct RedshiftServerless: AWSService {
             resourceArn: resourceArn
         )
         return try await self.deleteResourcePolicy(input, logger: logger)
+    }
+
+    /// Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.
+    @Sendable
+    @inlinable
+    public func deleteRoleAssociation(_ input: DeleteRoleAssociationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteRoleAssociationResponse {
+        try await self.client.execute(
+            operation: "DeleteRoleAssociation", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Removes the association, if it exists, between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration. This operation is idempotent. If the association doesn't exist, the request still succeeds.
+    ///
+    /// Parameters:
+    ///   - principal: The IAM role or IAM user to remove from the role type. Specify the ARN used to create the association. The IAM principal doesn't need to exist when you delete the association.
+    ///   - roleType: The case-sensitive system-defined role to remove the principal from. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor.
+    ///   - targetArn: The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteRoleAssociation(
+        principal: PrincipalInput,
+        roleType: String,
+        targetArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteRoleAssociationResponse {
+        let input = DeleteRoleAssociationRequest(
+            principal: principal, 
+            roleType: roleType, 
+            targetArn: targetArn
+        )
+        return try await self.deleteRoleAssociation(input, logger: logger)
     }
 
     /// Deletes a scheduled action.
@@ -912,6 +985,32 @@ public struct RedshiftServerless: AWSService {
             endpointName: endpointName
         )
         return try await self.getEndpointAccess(input, logger: logger)
+    }
+
+    /// Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the redshift-serverless:GetExpressConfiguration permission, and the iam:CreateServiceLinkedRole permission if the account doesn't already have the Amazon Redshift service-linked role.
+    @Sendable
+    @inlinable
+    public func getExpressConfiguration(_ input: GetExpressConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> GetExpressConfigurationResponse {
+        try await self.client.execute(
+            operation: "GetExpressConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the configuration of Amazon Redshift Serverless with express configuration. The first call in an Amazon Web Services account and Amazon Web Services Region activates Amazon Redshift Serverless with express configuration in that Region. To use this operation, you must have the redshift-serverless:GetExpressConfiguration permission, and the iam:CreateServiceLinkedRole permission if the account doesn't already have the Amazon Redshift service-linked role.
+    ///
+    /// Parameters:
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func getExpressConfiguration(
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> GetExpressConfigurationResponse {
+        let input = GetExpressConfigurationRequest(
+        )
+        return try await self.getExpressConfiguration(input, logger: logger)
     }
 
     /// Returns an Identity Center authentication token for accessing Amazon Redshift Serverless workgroups. The token provides secure access to data within the specified workgroups using Identity Center identity propagation. The token expires after a specified duration and must be refreshed for continued access. The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken must have appropriate permissions to access the specified workgroups and Identity Center integration must be configured for the workgroups.
@@ -1520,6 +1619,38 @@ public struct RedshiftServerless: AWSService {
             nextToken: nextToken
         )
         return try await self.listReservations(input, logger: logger)
+    }
+
+    /// Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each.
+    @Sendable
+    @inlinable
+    public func listRoleAssociations(_ input: ListRoleAssociationsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListRoleAssociationsResponse {
+        try await self.client.execute(
+            operation: "ListRoleAssociations", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the role associations on Amazon Redshift Serverless with express configuration, grouped by role type. The response isn't paginated: it contains at most five role types with up to 10 principals each.
+    ///
+    /// Parameters:
+    ///   - roleType: The case-sensitive system-defined role to list principals for. Valid values are sys:superuser, sys:operator, sys:dba, sys:secadmin, and sys:monitor. When omitted, returns all existing role associations for the target, grouped by role type.
+    ///   - targetArn: The Amazon Resource Name (ARN) of the default endpoint. Only express-default is supported, and it must be in the same Amazon Web Services account as the caller. The ARN format is arn:aws-partition:redshift-serverless:region:account-id:workgroup/express/express-default, for example arn:aws:redshift-serverless:us-east-1:111122223333:workgroup/express/express-default.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listRoleAssociations(
+        roleType: String? = nil,
+        targetArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListRoleAssociationsResponse {
+        let input = ListRoleAssociationsRequest(
+            roleType: roleType, 
+            targetArn: targetArn
+        )
+        return try await self.listRoleAssociations(input, logger: logger)
     }
 
     /// Returns a list of scheduled actions. You can use the flags to filter the list of returned scheduled actions.
@@ -2174,6 +2305,41 @@ public struct RedshiftServerless: AWSService {
         return try await self.updateEndpointAccess(input, logger: logger)
     }
 
+    /// Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of configParameters, maxCapacity, or loggingConfiguration.
+    @Sendable
+    @inlinable
+    public func updateExpressConfiguration(_ input: UpdateExpressConfigurationRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> UpdateExpressConfigurationResponse {
+        try await self.client.execute(
+            operation: "UpdateExpressConfiguration", 
+            path: "/", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Updates the configuration of Amazon Redshift Serverless with express configuration. Each request can update only one of configParameters, maxCapacity, or loggingConfiguration.
+    ///
+    /// Parameters:
+    ///   - configParameters: An array of parameters to set for advanced control over a database. The update merges with the current parameters: a parameter that you leave out of the request keeps its current value. You can set the following parameters:    datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, and use_fips_ssl.   Query monitoring rules. To remove a rule, set its value to -1. Setting max_query_execution_time to -1 also removes its default limit. The rules and their valid ranges are as follows:    max_io_skew – 0–99    max_join_row_count – 0–999,999,999,999,999    max_nested_loop_join_row_count – 0–999,999,999,999,999    max_query_blocks_read – 0–1,048,575 (1 MB blocks)    max_query_execution_time – 0–86,399 seconds (default 14400)    max_query_queue_time – 0–86,399 seconds    max_query_temp_blocks_to_disk – 0–319,815,679 (1 MB blocks)    max_return_row_count – 0–999,999,999,999,999    max_scan_row_count – 0–999,999,999,999,999     The following parameters, which Amazon Redshift Serverless supports, aren't supported on the express configuration: wlm_json_configuration, require_ssl, max_query_cpu_time, max_query_cpu_usage_percent, and max_cpu_skew. TLS is always required.
+    ///   - loggingConfiguration: The logging configuration to update: either the audit logs exported to Amazon CloudWatch, or publishing system tables to Amazon S3 Tables. You can change only one of the two in a single request.
+    ///   - maxCapacity: The maximum capacity that Amazon Redshift Serverless with express configuration uses to serve queries, in Redshift Processing Units (RPUs). Valid values are 64–1024, in multiples of 8. To remove a previously set maximum capacity, specify -1. Without a maximum capacity, capacity scales up to 512 RPUs.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func updateExpressConfiguration(
+        configParameters: [ConfigParameter]? = nil,
+        loggingConfiguration: LoggingConfiguration? = nil,
+        maxCapacity: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> UpdateExpressConfigurationResponse {
+        let input = UpdateExpressConfigurationRequest(
+            configParameters: configParameters, 
+            loggingConfiguration: loggingConfiguration, 
+            maxCapacity: maxCapacity
+        )
+        return try await self.updateExpressConfiguration(input, logger: logger)
+    }
+
     /// Modifies the lakehouse configuration for a namespace. This operation allows you to manage Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity propagation.
     @Sendable
     @inlinable
@@ -2239,6 +2405,7 @@ public struct RedshiftServerless: AWSService {
     ///   - adminUserPassword: The password of the administrator for the first database created in the namespace. This parameter must be updated together with adminUsername. You can't use adminUserPassword if manageAdminPassword is true.  If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the namespace.
     ///   - defaultIamRoleArn: The Amazon Resource Name (ARN) of the IAM role to set as a default in the namespace. This parameter must be updated together with iamRoles.
     ///   - iamRoles: A list of IAM roles to associate with the namespace. This parameter must be updated together with defaultIamRoleArn.
+    ///   - identityConfiguration: The identity configuration for the namespace.
     ///   - kmsKeyId: The ID of the Amazon Web Services Key Management Service key used to encrypt your data.
     ///   - logDestinationType: The destination for the log data. Valid values are s3table and cloudwatch. Set this to s3table to manage Amazon S3 Tables system-table publishing for the namespace.
     ///   - logExports: The types of logs the namespace can export. The export types are userlog, connectionlog, and useractivitylog.
@@ -2256,6 +2423,7 @@ public struct RedshiftServerless: AWSService {
         adminUserPassword: String? = nil,
         defaultIamRoleArn: String? = nil,
         iamRoles: [String]? = nil,
+        identityConfiguration: IdentityConfiguration? = nil,
         kmsKeyId: String? = nil,
         logDestinationType: LogDestinationType? = nil,
         logExports: [LogExport]? = nil,
@@ -2273,6 +2441,7 @@ public struct RedshiftServerless: AWSService {
             adminUserPassword: adminUserPassword, 
             defaultIamRoleArn: defaultIamRoleArn, 
             iamRoles: iamRoles, 
+            identityConfiguration: identityConfiguration, 
             kmsKeyId: kmsKeyId, 
             logDestinationType: logDestinationType, 
             logExports: logExports, 
@@ -2452,7 +2621,7 @@ public struct RedshiftServerless: AWSService {
     ///
     /// Parameters:
     ///   - baseCapacity: The new base data warehouse capacity in Redshift Processing Units (RPUs).
-    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
+    ///   - configParameters: An array of parameters to set for advanced control over a database. The options are auto_mv, datestyle, enable_case_sensitive_identifier, enable_large_strings_opt_in, enable_user_activity_logging, query_group, search_path, require_ssl, use_fips_ssl, and either wlm_json_configuration or query monitoring metrics that let you define performance boundaries. You can either specify individual query monitoring metrics (such as max_scan_row_count, max_query_execution_time) or use wlm_json_configuration to define query queues with rules, but not both. If you're using wlm_json_configuration, the maximum size of parameterValue is 8000 characters. For more information about query monitoring rules and available metrics, see  Query monitoring metrics for Amazon Redshift Serverless.
     ///   - enhancedVpcRouting: The value that specifies whether to turn on enhanced virtual private cloud (VPC) routing, which forces Amazon Redshift Serverless to route traffic through your VPC.
     ///   - extraComputeForAutomaticOptimization: If true, allocates additional compute resources for running automatic optimization operations. Default: false
     ///   - ipAddressType: The IP address type that the workgroup supports. Possible values are ipv4 and dualstack.
@@ -2504,7 +2673,7 @@ public struct RedshiftServerless: AWSService {
 extension RedshiftServerless {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: RedshiftServerless, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

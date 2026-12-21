@@ -320,7 +320,7 @@ public struct MarketplaceCatalog: AWSService {
     ///   - assessmentTargetFilter: Filters the list of assessments to those performed against a specific entity or change set.
     ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
     ///   - frameworkFilters: Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.
-    ///   - frameworkId: The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity.
+    ///   - frameworkId: The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity. Required when you use EntityIds in AssessmentTargetFilter.
     ///   - maxResults: Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.
     ///   - nextToken: The value of the next token, if it exists. null if there are no more results.
     ///   - logger: Logger use during operation
@@ -403,7 +403,7 @@ public struct MarketplaceCatalog: AWSService {
     ///
     /// Parameters:
     ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
-    ///   - entityType: The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution.
+    ///   - entityType: The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution, SubsidiaryAuthorization.
     ///   - entityTypeFilters: A Union object containing filter shapes for all EntityTypes. Each EntityTypeFilter shape will have filters applicable for that EntityType that can be used to search or filter entities.
     ///   - entityTypeSort: A Union object containing Sort shapes for all EntityTypes. Each EntityTypeSort shape will have SortBy and SortOrder applicable for fields on that EntityType. This can be used to sort the results of the filter query.
     ///   - filterList: An array of filter objects. Each filter object contains two attributes, filterName and filterValues.
@@ -498,6 +498,50 @@ public struct MarketplaceCatalog: AWSService {
             resourceArn: resourceArn
         )
         return try await self.putResourcePolicy(input, logger: logger)
+    }
+
+    /// Starts an assessment of a product entity against a framework. An assessment is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs. The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each control, use the DescribeAssessment action. To find assessments that you started earlier, use the ListAssessments action.
+    @Sendable
+    @inlinable
+    public func startAssessment(_ input: StartAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartAssessmentResponse {
+        try await self.client.execute(
+            operation: "StartAssessment", 
+            path: "/StartAssessment", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Starts an assessment of a product entity against a framework. An assessment is the result of evaluating an entity against the controls of a framework. You choose the controls to run and provide the input that each control needs. The assessment runs asynchronously. This action returns the ID of the assessment immediately. To get its status and the results of each control, use the DescribeAssessment action. To find assessments that you started earlier, use the ListAssessments action.
+    ///
+    /// Parameters:
+    ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
+    ///   - clientToken: A unique token to identify the request to ensure idempotency.
+    ///   - controls: The controls to provide input for. Every control in the framework is included in the assessment, and a control that you don't specify gets no input. You can specify 1–100 controls.
+    ///   - entityId: The unique ID of the product entity to assess.
+    ///   - frameworkId: The unique identifier of the framework that defines the controls to run.
+    ///   - tags: A map of tags to apply to the assessment when you create it. Each tag is a key-value pair. You can specify 1–200 tags.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startAssessment(
+        catalog: String,
+        clientToken: String? = StartAssessmentRequest.idempotencyToken(),
+        controls: [ControlInput]? = nil,
+        entityId: String,
+        frameworkId: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartAssessmentResponse {
+        let input = StartAssessmentRequest(
+            catalog: catalog, 
+            clientToken: clientToken, 
+            controls: controls, 
+            entityId: entityId, 
+            frameworkId: frameworkId, 
+            tags: tags
+        )
+        return try await self.startAssessment(input, logger: logger)
     }
 
     /// Allows you to request changes for your entities. Within a single ChangeSet, you can't start the same change type against the same entity multiple times. Additionally, when a ChangeSet is running, all the entities targeted by the different changes are locked until the change set has completed (either succeeded, cancelled, or failed). If you try to start a change set containing a change against an entity that is already locked, you will receive a ResourceInUseException error. For example, you can't start the ChangeSet described in the example later in this topic because it contains two changes to run the same change type (AddRevisions) against the same entity (entity-id@1). For more information about working with change sets, see  Working with change sets. For information about change types for single-AMI products, see Working with single-AMI products. Also, for more information about change types available for container-based products, see Working with container products. To download "DetailsDocument" shapes, see Python  and Java shapes on GitHub.
@@ -612,7 +656,7 @@ public struct MarketplaceCatalog: AWSService {
 extension MarketplaceCatalog {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: MarketplaceCatalog, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -686,7 +730,7 @@ extension MarketplaceCatalog {
     ///   - assessmentTargetFilter: Filters the list of assessments to those performed against a specific entity or change set.
     ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
     ///   - frameworkFilters: Framework-specific filters. Set exactly one member to filter results to assessments performed against that framework.
-    ///   - frameworkId: The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity.
+    ///   - frameworkId: The unique identifier of a framework. When specified, only assessments performed against this framework are returned. For example, AMISecurity. Required when you use EntityIds in AssessmentTargetFilter.
     ///   - maxResults: Specifies the upper limit of the elements on a single page. If a value isn't provided, the default value is 20. Valid values range from 1 to 100.
     ///   - logger: Logger used for logging
     @inlinable
@@ -773,7 +817,7 @@ extension MarketplaceCatalog {
     ///
     /// - Parameters:
     ///   - catalog: The catalog related to the request. Fixed value: AWSMarketplace
-    ///   - entityType: The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution.
+    ///   - entityType: The type of entities to retrieve. Valid values are: AmiProduct, ContainerProduct, DataProduct, SaaSProduct, ProcurementPolicy, Experience, Audience, BrandingSettings, Offer, OfferSet, Seller, ResaleAuthorization, Solution, SubsidiaryAuthorization.
     ///   - entityTypeFilters: A Union object containing filter shapes for all EntityTypes. Each EntityTypeFilter shape will have filters applicable for that EntityType that can be used to search or filter entities.
     ///   - entityTypeSort: A Union object containing Sort shapes for all EntityTypes. Each EntityTypeSort shape will have SortBy and SortOrder applicable for fields on that EntityType. This can be used to sort the results of the filter query.
     ///   - filterList: An array of filter objects. Each filter object contains two attributes, filterName and filterValues.

@@ -209,19 +209,16 @@ public struct SsmSap: AWSService {
     /// Parameters:
     ///   - applicationArn: The Amazon Resource Name (ARN) of the application.
     ///   - applicationId: The ID of the application.
-    ///   - appRegistryArn: The Amazon Resource Name (ARN) of the application registry.
     ///   - logger: Logger use during operation
     @inlinable
     public func getApplication(
         applicationArn: String? = nil,
         applicationId: String? = nil,
-        appRegistryArn: String? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> GetApplicationOutput {
         let input = GetApplicationInput(
             applicationArn: applicationArn, 
-            applicationId: applicationId, 
-            appRegistryArn: appRegistryArn
+            applicationId: applicationId
         )
         return try await self.getApplication(input, logger: logger)
     }
@@ -1064,7 +1061,7 @@ public struct SsmSap: AWSService {
 extension SsmSap {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: SsmSap, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }

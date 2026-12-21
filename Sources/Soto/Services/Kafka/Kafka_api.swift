@@ -163,6 +163,44 @@ public struct Kafka: AWSService {
         return try await self.batchDisassociateScramSecret(input, logger: logger)
     }
 
+    /// Creates a new assessment for the specified cluster. Kicks off an asynchronous scan.
+    @Sendable
+    @inlinable
+    public func createAssessment(_ input: CreateAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> CreateAssessmentResponse {
+        try await self.client.execute(
+            operation: "CreateAssessment", 
+            path: "/v1/clusters/{ClusterArn}/assessments", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Creates a new assessment for the specified cluster. Kicks off an asynchronous scan.
+    ///
+    /// Parameters:
+    ///   - assessmentParameters: Optional type-specific parameters for the assessment.
+    ///   - assessmentType: The type of assessment to perform.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster to assess.
+    ///   - tags: The tags to attach to the assessment.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func createAssessment(
+        assessmentParameters: AssessmentParameters? = nil,
+        assessmentType: AssessmentType? = nil,
+        clusterArn: String,
+        tags: [String: String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> CreateAssessmentResponse {
+        let input = CreateAssessmentRequest(
+            assessmentParameters: assessmentParameters, 
+            assessmentType: assessmentType, 
+            clusterArn: clusterArn, 
+            tags: tags
+        )
+        return try await self.createAssessment(input, logger: logger)
+    }
+
     /// Creates a Channel that streams records from an Amazon MSK Express cluster topic to Amazon S3 or Apache Iceberg.
     @Sendable
     @inlinable
@@ -486,6 +524,38 @@ public struct Kafka: AWSService {
         return try await self.createVpcConnection(input, logger: logger)
     }
 
+    /// Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota.
+    @Sendable
+    @inlinable
+    public func deleteAssessment(_ input: DeleteAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DeleteAssessmentResponse {
+        try await self.client.execute(
+            operation: "DeleteAssessment", 
+            path: "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}", 
+            httpMethod: .DELETE, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Deletes an assessment and its findings. Frees one slot against the cluster's assessment quota.
+    ///
+    /// Parameters:
+    ///   - assessmentArn: The Amazon Resource Name (ARN) of the assessment to delete.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func deleteAssessment(
+        assessmentArn: String,
+        clusterArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DeleteAssessmentResponse {
+        let input = DeleteAssessmentRequest(
+            assessmentArn: assessmentArn, 
+            clusterArn: clusterArn
+        )
+        return try await self.deleteAssessment(input, logger: logger)
+    }
+
     /// Deletes the channel specified by channelArn from the cluster specified by clusterArn. The channel transitions through DELETING and is removed when the asynchronous delete completes.
     @Sendable
     @inlinable
@@ -699,6 +769,38 @@ public struct Kafka: AWSService {
             arn: arn
         )
         return try await self.deleteVpcConnection(input, logger: logger)
+    }
+
+    /// Returns the status and summary of an assessment.
+    @Sendable
+    @inlinable
+    public func describeAssessment(_ input: DescribeAssessmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeAssessmentResponse {
+        try await self.client.execute(
+            operation: "DescribeAssessment", 
+            path: "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the status and summary of an assessment.
+    ///
+    /// Parameters:
+    ///   - assessmentArn: The Amazon Resource Name (ARN) of the assessment.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeAssessment(
+        assessmentArn: String,
+        clusterArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeAssessmentResponse {
+        let input = DescribeAssessmentRequest(
+            assessmentArn: assessmentArn, 
+            clusterArn: clusterArn
+        )
+        return try await self.describeAssessment(input, logger: logger)
     }
 
     /// Returns the current configuration and state of a channel.
@@ -1009,6 +1111,38 @@ public struct Kafka: AWSService {
         return try await self.describeTopicPartitions(input, logger: logger)
     }
 
+    /// Returns the status and progress of a topic reassignment operation.
+    @Sendable
+    @inlinable
+    public func describeTopicReassignment(_ input: DescribeTopicReassignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> DescribeTopicReassignmentResponse {
+        try await self.client.execute(
+            operation: "DescribeTopicReassignment", 
+            path: "/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the status and progress of a topic reassignment operation.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - topicReassignmentOperationArn: The Amazon Resource Name (ARN) of the topic reassignment operation.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func describeTopicReassignment(
+        clusterArn: String,
+        topicReassignmentOperationArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> DescribeTopicReassignmentResponse {
+        let input = DescribeTopicReassignmentRequest(
+            clusterArn: clusterArn, 
+            topicReassignmentOperationArn: topicReassignmentOperationArn
+        )
+        return try await self.describeTopicReassignment(input, logger: logger)
+    }
+
     /// Returns a description of this MSK VPC connection.
     @Sendable
     @inlinable
@@ -1123,6 +1257,88 @@ public struct Kafka: AWSService {
             clusterArn: clusterArn
         )
         return try await self.getCompatibleKafkaVersions(input, logger: logger)
+    }
+
+    /// Returns the findings for a completed assessment. Paginated.
+    @Sendable
+    @inlinable
+    public func listAssessmentFindings(_ input: ListAssessmentFindingsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentFindingsResponse {
+        try await self.client.execute(
+            operation: "ListAssessmentFindings", 
+            path: "/v1/clusters/{ClusterArn}/assessments/{AssessmentArn}/findings", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns the findings for a completed assessment. Paginated.
+    ///
+    /// Parameters:
+    ///   - assessmentArn: The Amazon Resource Name (ARN) of the assessment.
+    ///   - category: Optional filter. Only return findings matching this category.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - maxResults: Maximum number of findings to return. Default 100, maximum 500.
+    ///   - nextToken: If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+    ///   - severity: Optional filter. Only return findings matching this severity.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAssessmentFindings(
+        assessmentArn: String,
+        category: String? = nil,
+        clusterArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        severity: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAssessmentFindingsResponse {
+        let input = ListAssessmentFindingsRequest(
+            assessmentArn: assessmentArn, 
+            category: category, 
+            clusterArn: clusterArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            severity: severity
+        )
+        return try await self.listAssessmentFindings(input, logger: logger)
+    }
+
+    /// Returns a list of assessments for the specified cluster. Optionally filterable by assessment type.
+    @Sendable
+    @inlinable
+    public func listAssessments(_ input: ListAssessmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListAssessmentsResponse {
+        try await self.client.execute(
+            operation: "ListAssessments", 
+            path: "/v1/clusters/{ClusterArn}/assessments", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Returns a list of assessments for the specified cluster. Optionally filterable by assessment type.
+    ///
+    /// Parameters:
+    ///   - assessmentType: Optional filter. The type of assessment to filter by.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster to list assessments for.
+    ///   - maxResults: Maximum number of assessments to return. Default 25, maximum 100.
+    ///   - nextToken: If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listAssessments(
+        assessmentType: String? = nil,
+        clusterArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListAssessmentsResponse {
+        let input = ListAssessmentsRequest(
+            assessmentType: assessmentType, 
+            clusterArn: clusterArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken
+        )
+        return try await self.listAssessments(input, logger: logger)
     }
 
     /// Returns the list of channels in a cluster.
@@ -1574,6 +1790,44 @@ public struct Kafka: AWSService {
         return try await self.listTagsForResource(input, logger: logger)
     }
 
+    /// Lists topic reassignment operations for a cluster.
+    @Sendable
+    @inlinable
+    public func listTopicReassignments(_ input: ListTopicReassignmentsRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> ListTopicReassignmentsResponse {
+        try await self.client.execute(
+            operation: "ListTopicReassignments", 
+            path: "/v1/clusters/{ClusterArn}/topic-reassignments", 
+            httpMethod: .GET, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Lists topic reassignment operations for a cluster.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - maxResults: Maximum number of reassignment operations to return. Default 50, maximum 100.
+    ///   - nextToken: If the response is truncated, it returns a nextToken. Send this in the subsequent request to get the remaining results.
+    ///   - statusFilter: Optional filter. Only return reassignments matching these statuses.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func listTopicReassignments(
+        clusterArn: String,
+        maxResults: Int? = nil,
+        nextToken: String? = nil,
+        statusFilter: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> ListTopicReassignmentsResponse {
+        let input = ListTopicReassignmentsRequest(
+            clusterArn: clusterArn, 
+            maxResults: maxResults, 
+            nextToken: nextToken, 
+            statusFilter: statusFilter
+        )
+        return try await self.listTopicReassignments(input, logger: logger)
+    }
+
     /// List topics in a MSK cluster.
     @Sendable
     @inlinable
@@ -1743,6 +1997,79 @@ public struct Kafka: AWSService {
         return try await self.rejectClientVpcConnection(input, logger: logger)
     }
 
+    /// Initiates topic partition reassignment between broker types in a mixed-mode cluster.
+    @Sendable
+    @inlinable
+    public func startTopicReassignment(_ input: StartTopicReassignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StartTopicReassignmentResponse {
+        try await self.client.execute(
+            operation: "StartTopicReassignment", 
+            path: "/v1/clusters/{ClusterArn}/topic-reassignments", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Initiates topic partition reassignment between broker types in a mixed-mode cluster.
+    ///
+    /// Parameters:
+    ///   - clientToken: A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token within 24 hours, the API returns the original response without creating a duplicate operation.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - targetInstanceType: Instance type of the target brokers. Must exist in the cluster. Use Express instance type (e.g., express.m7g.large) for Standard-to-Express migration. Use Standard instance type (e.g., kafka.m7g.large) to move topics back to Standard.
+    ///   - topicsToExclude: Regex patterns for topics to exclude from reassignment. Evaluated after include patterns.
+    ///   - topicsToInclude: Regex patterns for topics to reassign. Use ['.*'] for all topics. Max 10 patterns.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func startTopicReassignment(
+        clientToken: String? = nil,
+        clusterArn: String,
+        targetInstanceType: String? = nil,
+        topicsToExclude: [String]? = nil,
+        topicsToInclude: [String]? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StartTopicReassignmentResponse {
+        let input = StartTopicReassignmentRequest(
+            clientToken: clientToken, 
+            clusterArn: clusterArn, 
+            targetInstanceType: targetInstanceType, 
+            topicsToExclude: topicsToExclude, 
+            topicsToInclude: topicsToInclude
+        )
+        return try await self.startTopicReassignment(input, logger: logger)
+    }
+
+    /// Stops an active topic reassignment operation.
+    @Sendable
+    @inlinable
+    public func stopTopicReassignment(_ input: StopTopicReassignmentRequest, logger: Logger = AWSClient.loggingDisabled) async throws -> StopTopicReassignmentResponse {
+        try await self.client.execute(
+            operation: "StopTopicReassignment", 
+            path: "/v1/clusters/{ClusterArn}/topic-reassignments/{TopicReassignmentOperationArn}/stop", 
+            httpMethod: .POST, 
+            serviceConfig: self.config, 
+            input: input, 
+            logger: logger
+        )
+    }
+    /// Stops an active topic reassignment operation.
+    ///
+    /// Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - topicReassignmentOperationArn: The Amazon Resource Name (ARN) of the topic reassignment operation to stop.
+    ///   - logger: Logger use during operation
+    @inlinable
+    public func stopTopicReassignment(
+        clusterArn: String,
+        topicReassignmentOperationArn: String,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) async throws -> StopTopicReassignmentResponse {
+        let input = StopTopicReassignmentRequest(
+            clusterArn: clusterArn, 
+            topicReassignmentOperationArn: topicReassignmentOperationArn
+        )
+        return try await self.stopTopicReassignment(input, logger: logger)
+    }
+
     /// Adds tags to the specified MSK resource.
     @Sendable
     @inlinable
@@ -1895,19 +2222,22 @@ public struct Kafka: AWSService {
     /// Parameters:
     ///   - clusterArn: The Amazon Resource Name (ARN) that uniquely identifies the cluster.
     ///   - currentVersion: The cluster version that you want to change. After this operation completes successfully, the cluster will have a new version.
-    ///   - targetInstanceType: The Amazon MSK broker type that you want all of the brokers in this cluster to be.
+    ///   - targetInstanceType: The type of Amazon EC2 instances to use for Kafka brokers. For in-place upgrades to Express, use the composite format to initiate mixed mode, the Express instance type to complete the upgrade, or the Standard instance type to rollback.
+    ///   - topicReassignment: Controls automatic topic reassignment when entering mixed broker mode. When set to AUTO, MSK automatically reassigns all topics to the target broker type after adding new brokers. When set to MANUAL (default), customers manage topic reassignment using the StartTopicReassignment API. Only valid when targetInstanceType is a composite mixed-mode value. Must be set to MANUAL before completing the upgrade or rolling back.
     ///   - logger: Logger use during operation
     @inlinable
     public func updateBrokerType(
         clusterArn: String,
         currentVersion: String? = nil,
         targetInstanceType: String? = nil,
+        topicReassignment: TopicReassignment? = nil,
         logger: Logger = AWSClient.loggingDisabled        
     ) async throws -> UpdateBrokerTypeResponse {
         let input = UpdateBrokerTypeRequest(
             clusterArn: clusterArn, 
             currentVersion: currentVersion, 
-            targetInstanceType: targetInstanceType
+            targetInstanceType: targetInstanceType, 
+            topicReassignment: topicReassignment
         )
         return try await self.updateBrokerType(input, logger: logger)
     }
@@ -2346,7 +2676,7 @@ public struct Kafka: AWSService {
 extension Kafka {
     /// Initializer required by `AWSService.with(middlewares:timeout:byteBufferAllocator:options)`. You are not able to use this initializer directly as there are not public
     /// initializers for `AWSServiceConfig.Patch`. Please use `AWSService.with(middlewares:timeout:byteBufferAllocator:options)` instead.
-    public init(from: Kafka, patch: AWSServiceConfig.Patch) {
+    public init(from: Self, patch: AWSServiceConfig.Patch) {
         self.client = from.client
         self.config = from.config.with(patch: patch)
     }
@@ -2394,6 +2724,92 @@ extension Kafka {
             topicName: topicName
         )
         return self.describeTopicPartitionsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAssessmentFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAssessmentFindingsPaginator(
+        _ input: ListAssessmentFindingsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAssessmentFindingsRequest, ListAssessmentFindingsResponse> {
+        return .init(
+            input: input,
+            command: self.listAssessmentFindings,
+            inputKey: \ListAssessmentFindingsRequest.nextToken,
+            outputKey: \ListAssessmentFindingsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAssessmentFindings(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - assessmentArn: The Amazon Resource Name (ARN) of the assessment.
+    ///   - category: Optional filter. Only return findings matching this category.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - maxResults: Maximum number of findings to return. Default 100, maximum 500.
+    ///   - severity: Optional filter. Only return findings matching this severity.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAssessmentFindingsPaginator(
+        assessmentArn: String,
+        category: String? = nil,
+        clusterArn: String,
+        maxResults: Int? = nil,
+        severity: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAssessmentFindingsRequest, ListAssessmentFindingsResponse> {
+        let input = ListAssessmentFindingsRequest(
+            assessmentArn: assessmentArn, 
+            category: category, 
+            clusterArn: clusterArn, 
+            maxResults: maxResults, 
+            severity: severity
+        )
+        return self.listAssessmentFindingsPaginator(input, logger: logger)
+    }
+
+    /// Return PaginatorSequence for operation ``listAssessments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAssessmentsPaginator(
+        _ input: ListAssessmentsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
+        return .init(
+            input: input,
+            command: self.listAssessments,
+            inputKey: \ListAssessmentsRequest.nextToken,
+            outputKey: \ListAssessmentsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listAssessments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - assessmentType: Optional filter. The type of assessment to filter by.
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster to list assessments for.
+    ///   - maxResults: Maximum number of assessments to return. Default 25, maximum 100.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listAssessmentsPaginator(
+        assessmentType: String? = nil,
+        clusterArn: String,
+        maxResults: Int? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListAssessmentsRequest, ListAssessmentsResponse> {
+        let input = ListAssessmentsRequest(
+            assessmentType: assessmentType, 
+            clusterArn: clusterArn, 
+            maxResults: maxResults
+        )
+        return self.listAssessmentsPaginator(input, logger: logger)
     }
 
     /// Return PaginatorSequence for operation ``listClientVpcConnections(_:logger:)``.
@@ -2800,6 +3216,46 @@ extension Kafka {
         return self.listScramSecretsPaginator(input, logger: logger)
     }
 
+    /// Return PaginatorSequence for operation ``listTopicReassignments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - input: Input for operation
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTopicReassignmentsPaginator(
+        _ input: ListTopicReassignmentsRequest,
+        logger: Logger = AWSClient.loggingDisabled
+    ) -> AWSClient.PaginatorSequence<ListTopicReassignmentsRequest, ListTopicReassignmentsResponse> {
+        return .init(
+            input: input,
+            command: self.listTopicReassignments,
+            inputKey: \ListTopicReassignmentsRequest.nextToken,
+            outputKey: \ListTopicReassignmentsResponse.nextToken,
+            logger: logger
+        )
+    }
+    /// Return PaginatorSequence for operation ``listTopicReassignments(_:logger:)``.
+    ///
+    /// - Parameters:
+    ///   - clusterArn: The Amazon Resource Name (ARN) of the cluster.
+    ///   - maxResults: Maximum number of reassignment operations to return. Default 50, maximum 100.
+    ///   - statusFilter: Optional filter. Only return reassignments matching these statuses.
+    ///   - logger: Logger used for logging
+    @inlinable
+    public func listTopicReassignmentsPaginator(
+        clusterArn: String,
+        maxResults: Int? = nil,
+        statusFilter: String? = nil,
+        logger: Logger = AWSClient.loggingDisabled        
+    ) -> AWSClient.PaginatorSequence<ListTopicReassignmentsRequest, ListTopicReassignmentsResponse> {
+        let input = ListTopicReassignmentsRequest(
+            clusterArn: clusterArn, 
+            maxResults: maxResults, 
+            statusFilter: statusFilter
+        )
+        return self.listTopicReassignmentsPaginator(input, logger: logger)
+    }
+
     /// Return PaginatorSequence for operation ``listTopics(_:logger:)``.
     ///
     /// - Parameters:
@@ -2883,6 +3339,32 @@ extension Kafka.DescribeTopicPartitionsRequest: AWSPaginateToken {
             maxResults: self.maxResults,
             nextToken: token,
             topicName: self.topicName
+        )
+    }
+}
+
+extension Kafka.ListAssessmentFindingsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Kafka.ListAssessmentFindingsRequest {
+        return .init(
+            assessmentArn: self.assessmentArn,
+            category: self.category,
+            clusterArn: self.clusterArn,
+            maxResults: self.maxResults,
+            nextToken: token,
+            severity: self.severity
+        )
+    }
+}
+
+extension Kafka.ListAssessmentsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Kafka.ListAssessmentsRequest {
+        return .init(
+            assessmentType: self.assessmentType,
+            clusterArn: self.clusterArn,
+            maxResults: self.maxResults,
+            nextToken: token
         )
     }
 }
@@ -3003,6 +3485,18 @@ extension Kafka.ListScramSecretsRequest: AWSPaginateToken {
             clusterArn: self.clusterArn,
             maxResults: self.maxResults,
             nextToken: token
+        )
+    }
+}
+
+extension Kafka.ListTopicReassignmentsRequest: AWSPaginateToken {
+    @inlinable
+    public func usingPaginationToken(_ token: String) -> Kafka.ListTopicReassignmentsRequest {
+        return .init(
+            clusterArn: self.clusterArn,
+            maxResults: self.maxResults,
+            nextToken: token,
+            statusFilter: self.statusFilter
         )
     }
 }
