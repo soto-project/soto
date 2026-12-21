@@ -3354,7 +3354,7 @@ public struct APIGateway: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func importApiKeys(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         failOnWarnings: Bool? = nil,
         format: ApiKeysFormat,
         logger: Logger = .current        
@@ -3390,7 +3390,7 @@ public struct APIGateway: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func importDocumentationParts(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         failOnWarnings: Bool? = nil,
         mode: PutMode? = nil,
         restApiId: String,
@@ -3427,7 +3427,7 @@ public struct APIGateway: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func importRestApi(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         failOnWarnings: Bool? = nil,
         parameters: [String: String]? = nil,
         logger: Logger = .current        
@@ -3741,7 +3741,7 @@ public struct APIGateway: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func putRestApi(
-        body: AWSHTTPBody,
+        body: AWSHTTPRequestBody,
         failOnWarnings: Bool? = nil,
         mode: PutMode? = nil,
         parameters: [String: String]? = nil,

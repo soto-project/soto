@@ -427,7 +427,7 @@ public struct IoTDataPlane: AWSService {
         contentType: String? = nil,
         correlationData: String? = nil,
         messageExpiry: Int64? = nil,
-        payload: AWSHTTPBody? = nil,
+        payload: AWSHTTPRequestBody? = nil,
         payloadFormatIndicator: PayloadFormatIndicator? = nil,
         qos: Int? = nil,
         responseTopic: String? = nil,
@@ -484,7 +484,7 @@ public struct IoTDataPlane: AWSService {
         confirmation: Bool? = nil,
         contentType: String? = nil,
         correlationData: String? = nil,
-        payload: AWSHTTPBody? = nil,
+        payload: AWSHTTPRequestBody? = nil,
         payloadFormatIndicator: PayloadFormatIndicator? = nil,
         responseTopic: String? = nil,
         timeout: Int? = nil,
@@ -529,7 +529,7 @@ public struct IoTDataPlane: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func updateThingShadow(
-        payload: AWSHTTPBody,
+        payload: AWSHTTPRequestBody,
         shadowName: String? = nil,
         thingName: String,
         logger: Logger = .current        

@@ -478,7 +478,7 @@ public struct AppConfig: AWSService {
     public func createHostedConfigurationVersion(
         applicationId: String,
         configurationProfileId: String,
-        content: AWSHTTPBody,
+        content: AWSHTTPRequestBody,
         contentType: String,
         description: String? = nil,
         latestVersionNumber: Int? = nil,

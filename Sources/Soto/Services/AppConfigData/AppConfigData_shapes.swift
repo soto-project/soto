@@ -115,7 +115,7 @@ extension AppConfigData {
     public struct GetLatestConfigurationResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The data of the configuration. This may be empty if the client already has the latest version of configuration.
-        public let configuration: AWSHTTPBody
+        public let configuration: AWSHTTPResponseBody
         /// A standard MIME type describing the format of the configuration content.
         public let contentType: String?
         /// The latest token describing the current state of the configuration session. This must be provided to the next call to GetLatestConfiguration.   This token should only be used once. To support long poll use cases, the token is valid for up to 24 hours. If a GetLatestConfiguration call uses an expired token, the system returns BadRequestException.
@@ -126,7 +126,7 @@ extension AppConfigData {
         public let versionLabel: String?
 
         @inlinable
-        public init(configuration: AWSHTTPBody, contentType: String? = nil, nextPollConfigurationToken: String? = nil, nextPollIntervalInSeconds: Int? = nil, versionLabel: String? = nil) {
+        public init(configuration: AWSHTTPResponseBody, contentType: String? = nil, nextPollConfigurationToken: String? = nil, nextPollIntervalInSeconds: Int? = nil, versionLabel: String? = nil) {
             self.configuration = configuration
             self.contentType = contentType
             self.nextPollConfigurationToken = nextPollConfigurationToken
@@ -137,7 +137,7 @@ extension AppConfigData {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.configuration = try container.decode(AWSHTTPBody.self)
+            self.configuration = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.nextPollConfigurationToken = try response.decodeHeaderIfPresent(String.self, key: "Next-Poll-Configuration-Token")
             self.nextPollIntervalInSeconds = try response.decodeHeaderIfPresent(Int.self, key: "Next-Poll-Interval-In-Seconds")

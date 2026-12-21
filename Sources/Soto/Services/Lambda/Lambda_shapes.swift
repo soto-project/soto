@@ -5978,14 +5978,14 @@ extension Lambda {
         /// Set to Tail to include the execution log in the response. Applies to synchronously invoked functions only.
         public let logType: LogType?
         /// The JSON that you want to provide to your Lambda function as input. The maximum payload size is 6 MB for synchronous invocations and 1 MB for asynchronous invocations. You can enter the JSON directly. For example, --payload '{ "key": "value" }'. You can also specify a file path. For example, --payload file://payload.json.
-        public let payload: AWSHTTPBody?
+        public let payload: AWSHTTPRequestBody?
         /// Specify a version or alias to invoke a published version of the function.
         public let qualifier: String?
         /// The identifier of the tenant in a multi-tenant Lambda function.
         public let tenantId: String?
 
         @inlinable
-        public init(clientContext: String? = nil, durableExecutionName: String? = nil, functionName: String, invocationType: InvocationType? = nil, logType: LogType? = nil, payload: AWSHTTPBody? = nil, qualifier: String? = nil, tenantId: String? = nil) {
+        public init(clientContext: String? = nil, durableExecutionName: String? = nil, functionName: String, invocationType: InvocationType? = nil, logType: LogType? = nil, payload: AWSHTTPRequestBody? = nil, qualifier: String? = nil, tenantId: String? = nil) {
             self.clientContext = clientContext
             self.durableExecutionName = durableExecutionName
             self.functionName = functionName
@@ -6038,12 +6038,12 @@ extension Lambda {
         /// The last 4 KB of the execution log, which is base64-encoded.
         public let logResult: String?
         /// The response from the function, or an error object.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
         /// The HTTP status code is in the 200 range for a successful request. For the RequestResponse invocation type, this status code is 200. For the Event invocation type, this status code is 202. For the DryRun invocation type, the status code is 204.
         public let statusCode: Int?
 
         @inlinable
-        public init(durableExecutionArn: String? = nil, executedVersion: String? = nil, functionError: String? = nil, logResult: String? = nil, payload: AWSHTTPBody, statusCode: Int? = nil) {
+        public init(durableExecutionArn: String? = nil, executedVersion: String? = nil, functionError: String? = nil, logResult: String? = nil, payload: AWSHTTPResponseBody, statusCode: Int? = nil) {
             self.durableExecutionArn = durableExecutionArn
             self.executedVersion = executedVersion
             self.functionError = functionError
@@ -6059,7 +6059,7 @@ extension Lambda {
             self.executedVersion = try response.decodeHeaderIfPresent(String.self, key: "X-Amz-Executed-Version")
             self.functionError = try response.decodeHeaderIfPresent(String.self, key: "X-Amz-Function-Error")
             self.logResult = try response.decodeHeaderIfPresent(String.self, key: "X-Amz-Log-Result")
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
             self.statusCode = response.decodeStatus()
         }
 
@@ -6071,10 +6071,10 @@ extension Lambda {
         /// The name or ARN of the Lambda function.  Name formats     Function name – my-function.    Function ARN – arn:aws:lambda:us-west-2:123456789012:function:my-function.    Partial ARN – 123456789012:function:my-function.   The length constraint applies only to the full ARN. If you specify only the function name, it is limited to 64 characters in length.
         public let functionName: String
         /// The JSON that you want to provide to your Lambda function as input.
-        public let invokeArgs: AWSHTTPBody
+        public let invokeArgs: AWSHTTPRequestBody
 
         @inlinable
-        public init(functionName: String, invokeArgs: AWSHTTPBody) {
+        public init(functionName: String, invokeArgs: AWSHTTPRequestBody) {
             self.functionName = functionName
             self.invokeArgs = invokeArgs
         }
@@ -6161,14 +6161,14 @@ extension Lambda {
         /// Set to Tail to include the execution log in the response. Applies to synchronously invoked functions only.
         public let logType: LogType?
         /// The JSON that you want to provide to your Lambda function as input. You can enter the JSON directly. For example, --payload '{ "key": "value" }'. You can also specify a file path. For example, --payload file://payload.json.
-        public let payload: AWSHTTPBody?
+        public let payload: AWSHTTPRequestBody?
         /// The alias name.
         public let qualifier: String?
         /// The identifier of the tenant in a multi-tenant Lambda function.
         public let tenantId: String?
 
         @inlinable
-        public init(clientContext: String? = nil, functionName: String, invocationType: ResponseStreamingInvocationType? = nil, logType: LogType? = nil, payload: AWSHTTPBody? = nil, qualifier: String? = nil, tenantId: String? = nil) {
+        public init(clientContext: String? = nil, functionName: String, invocationType: ResponseStreamingInvocationType? = nil, logType: LogType? = nil, payload: AWSHTTPRequestBody? = nil, qualifier: String? = nil, tenantId: String? = nil) {
             self.clientContext = clientContext
             self.functionName = functionName
             self.invocationType = invocationType
@@ -8920,10 +8920,10 @@ extension Lambda {
         /// The unique identifier for the callback operation.
         public let callbackId: String
         /// The result data from the successful callback operation. Maximum size is 1 MB.
-        public let result: AWSHTTPBody?
+        public let result: AWSHTTPRequestBody?
 
         @inlinable
-        public init(callbackId: String, result: AWSHTTPBody? = nil) {
+        public init(callbackId: String, result: AWSHTTPRequestBody? = nil) {
             self.callbackId = callbackId
             self.result = result
         }

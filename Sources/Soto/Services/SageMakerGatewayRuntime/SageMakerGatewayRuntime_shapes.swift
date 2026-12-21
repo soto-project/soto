@@ -82,7 +82,7 @@ extension SageMakerGatewayRuntime {
         /// different values, is rejected with a 400 validation error. A body larger
         /// than 10 MiB is rejected with PayloadTooLargeException (413). The gateway
         /// reads only `model` and `stream`, and does not store the body.
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// The MIME type of the request body. Pass `application/json` (parameters
         /// such as `charset=utf-8` are allowed): the body is one OpenAI JSON object.
         /// The Global Inference Gateway rejects other content types with a 415 error.
@@ -98,7 +98,7 @@ extension SageMakerGatewayRuntime {
         public let gatewayId: String
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody, contentType: String, customerIdentityToken: String? = nil, gatewayId: String) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody, contentType: String, customerIdentityToken: String? = nil, gatewayId: String) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -132,16 +132,16 @@ extension SageMakerGatewayRuntime {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The model server's OpenAI completion JSON, returned unchanged. A response
         /// larger than 10 MiB fails with BadGatewayException (502).
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPResponseBody
 
         @inlinable
-        public init(body: AWSHTTPBody) {
+        public init(body: AWSHTTPResponseBody) {
             self.body = body
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -155,7 +155,7 @@ extension SageMakerGatewayRuntime {
         /// returns an event stream, so a `"stream": false` in the body (or no
         /// `stream` key) is overridden. A body larger than 10 MiB is rejected with
         /// PayloadTooLargeException (413).
-        public let body: AWSHTTPBody
+        public let body: AWSHTTPRequestBody
         /// The MIME type of the request body, as for InvokeGlobalInferenceGateway.
         /// Pass `application/json`.
         public let contentType: String
@@ -167,7 +167,7 @@ extension SageMakerGatewayRuntime {
         public let gatewayId: String
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody, contentType: String, customerIdentityToken: String? = nil, gatewayId: String) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody, contentType: String, customerIdentityToken: String? = nil, gatewayId: String) {
             self.accept = accept
             self.body = body
             self.contentType = contentType

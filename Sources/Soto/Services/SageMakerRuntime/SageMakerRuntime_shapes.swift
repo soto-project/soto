@@ -74,7 +74,7 @@ extension SageMakerRuntime {
         /// The desired MIME type of the inference response from the model container.
         public let accept: String?
         /// Provides inline input data for the inference request, in the format specified in the ContentType request header. Use this parameter to send the request payload directly in the API call instead of uploading it to Amazon S3 and referencing it with InputLocation. The inline payload can be up to 128,000 bytes.  Body and InputLocation are mutually exclusive. Provide exactly one of them. For information about the format of the request body, see Common Data Formats-Inference.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request body.
         public let contentType: String?
         /// Provides additional information about a request for an inference submitted to a model hosted at an Amazon SageMaker AI endpoint. The information is an opaque value that is forwarded verbatim. You could use this value, for example, to provide an ID that you can use to track a request or to provide other metadata that a service endpoint was programmed to process. The value must consist of no more than 1024 visible US-ASCII characters as specified in Section 3.3.6. Field Value Components of the Hypertext Transfer Protocol (HTTP/1.1).  The code in your model is responsible for setting or updating any custom attributes in the response. If your code does not set this value in the response, an empty value is returned. For example, if a custom attribute represents the trace ID, your model can prepend the custom attribute with Trace ID: in your post-processing function.  This feature is currently supported in the Amazon Web Services SDKs but not in the Amazon SageMaker AI Python SDK.
@@ -95,7 +95,7 @@ extension SageMakerRuntime {
         public let s3OutputPathExtension: String?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, customAttributes: String? = nil, endpointName: String, filename: String? = nil, inferenceId: String? = nil, inputLocation: String? = nil, invocationTimeoutSeconds: Int? = nil, requestTTLSeconds: Int? = nil, s3OutputPathExtension: String? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, customAttributes: String? = nil, endpointName: String, filename: String? = nil, inferenceId: String? = nil, inputLocation: String? = nil, invocationTimeoutSeconds: Int? = nil, requestTTLSeconds: Int? = nil, s3OutputPathExtension: String? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -188,7 +188,7 @@ extension SageMakerRuntime {
         /// The desired MIME type of the inference response from the model container.
         public let accept: String?
         /// Provides input data, in the format specified in the ContentType request header. Amazon SageMaker AI passes all of the data in the body to the model.  For information about the format of the request body, see Common Data Formats-Inference.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request body.
         public let contentType: String?
         /// Provides additional information about a request for an inference submitted to a model hosted at an Amazon SageMaker AI endpoint. The information is an opaque value that is forwarded verbatim. You could use this value, for example, to provide an ID that you can use to track a request or to provide other metadata that a service endpoint was programmed to process. The value must consist of no more than 1024 visible US-ASCII characters as specified in Section 3.3.6. Field Value Components of the Hypertext Transfer Protocol (HTTP/1.1).  The code in your model is responsible for setting or updating any custom attributes in the response. If your code does not set this value in the response, an empty value is returned. For example, if a custom attribute represents the trace ID, your model can prepend the custom attribute with Trace ID: in your post-processing function.  This feature is currently supported in the Amazon Web Services SDKs but not in the Amazon SageMaker AI Python SDK.
@@ -213,7 +213,7 @@ extension SageMakerRuntime {
         public let targetVariant: String?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, customAttributes: String? = nil, enableExplanations: String? = nil, endpointName: String, inferenceComponentName: String? = nil, inferenceId: String? = nil, prefixAwareId: String? = nil, sessionId: String? = nil, targetContainerHostname: String? = nil, targetModel: String? = nil, targetVariant: String? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, customAttributes: String? = nil, enableExplanations: String? = nil, endpointName: String, inferenceComponentName: String? = nil, inferenceId: String? = nil, prefixAwareId: String? = nil, sessionId: String? = nil, targetContainerHostname: String? = nil, targetModel: String? = nil, targetVariant: String? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType
@@ -285,7 +285,7 @@ extension SageMakerRuntime {
     public struct InvokeEndpointOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Includes the inference provided by the model.  For information about the format of the response body, see Common Data Formats-Inference. If the explainer is activated, the body includes the explanations provided by the model. For more information, see the Response section under Invoke the Endpoint in the Developer Guide.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPResponseBody?
         /// If you closed a stateful session with your request, the ID of that session.
         public let closedSessionId: String?
         /// The MIME type of the inference returned from the model container.
@@ -298,7 +298,7 @@ extension SageMakerRuntime {
         public let newSessionId: String?
 
         @inlinable
-        public init(body: AWSHTTPBody? = nil, closedSessionId: String? = nil, contentType: String? = nil, customAttributes: String? = nil, invokedProductionVariant: String? = nil, newSessionId: String? = nil) {
+        public init(body: AWSHTTPResponseBody? = nil, closedSessionId: String? = nil, contentType: String? = nil, customAttributes: String? = nil, invokedProductionVariant: String? = nil, newSessionId: String? = nil) {
             self.body = body
             self.closedSessionId = closedSessionId
             self.contentType = contentType
@@ -310,7 +310,7 @@ extension SageMakerRuntime {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.body = try container.decode(AWSHTTPBody.self)
+            self.body = try container.decode(AWSHTTPResponseBody.self)
             self.closedSessionId = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-Closed-Session-Id")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.customAttributes = try response.decodeHeaderIfPresent(String.self, key: "X-Amzn-SageMaker-Custom-Attributes")
@@ -325,7 +325,7 @@ extension SageMakerRuntime {
         /// The desired MIME type of the inference response from the model container.
         public let accept: String?
         /// Provides input data, in the format specified in the ContentType request header. Amazon SageMaker AI passes all of the data in the body to the model.  For information about the format of the request body, see Common Data Formats-Inference.
-        public let body: AWSHTTPBody?
+        public let body: AWSHTTPRequestBody?
         /// The MIME type of the input data in the request body.
         public let contentType: String?
         /// Provides additional information about a request for an inference submitted to a model hosted at an Amazon SageMaker AI endpoint. The information is an opaque value that is forwarded verbatim. You could use this value, for example, to provide an ID that you can use to track a request or to provide other metadata that a service endpoint was programmed to process. The value must consist of no more than 1024 visible US-ASCII characters as specified in Section 3.3.6. Field Value Components of the Hypertext Transfer Protocol (HTTP/1.1).  The code in your model is responsible for setting or updating any custom attributes in the response. If your code does not set this value in the response, an empty value is returned. For example, if a custom attribute represents the trace ID, your model can prepend the custom attribute with Trace ID: in your post-processing function.  This feature is currently supported in the Amazon Web Services SDKs but not in the Amazon SageMaker AI Python SDK.
@@ -346,7 +346,7 @@ extension SageMakerRuntime {
         public let targetVariant: String?
 
         @inlinable
-        public init(accept: String? = nil, body: AWSHTTPBody? = nil, contentType: String? = nil, customAttributes: String? = nil, endpointName: String, inferenceComponentName: String? = nil, inferenceId: String? = nil, prefixAwareId: String? = nil, sessionId: String? = nil, targetContainerHostname: String? = nil, targetVariant: String? = nil) {
+        public init(accept: String? = nil, body: AWSHTTPRequestBody? = nil, contentType: String? = nil, customAttributes: String? = nil, endpointName: String, inferenceComponentName: String? = nil, inferenceId: String? = nil, prefixAwareId: String? = nil, sessionId: String? = nil, targetContainerHostname: String? = nil, targetVariant: String? = nil) {
             self.accept = accept
             self.body = body
             self.contentType = contentType

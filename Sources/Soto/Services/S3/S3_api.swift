@@ -4539,7 +4539,7 @@ public struct S3: AWSService {
         confirmRemoveSelfBucketAccess: Bool? = nil,
         contentMD5: String? = nil,
         expectedBucketOwner: String? = nil,
-        policy: AWSHTTPBody,
+        policy: AWSHTTPRequestBody,
         logger: Logger = .current        
     ) async throws {
         let input = PutBucketPolicyRequest(
@@ -4845,7 +4845,7 @@ public struct S3: AWSService {
     @inlinable
     public func putObject(
         acl: ObjectCannedACL? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         bucket: String,
         bucketKeyEnabled: Bool? = nil,
         cacheControl: String? = nil,
@@ -5057,7 +5057,7 @@ public struct S3: AWSService {
     @inlinable
     public func putObjectAnnotation(
         annotationName: String,
-        annotationPayload: AWSHTTPBody,
+        annotationPayload: AWSHTTPRequestBody,
         bucket: String,
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         checksumCRC32: String? = nil,
@@ -5742,7 +5742,7 @@ public struct S3: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func uploadPart(
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         bucket: String,
         checksumAlgorithm: ChecksumAlgorithm? = nil,
         checksumCRC32: String? = nil,
@@ -5947,7 +5947,7 @@ public struct S3: AWSService {
     @inlinable
     public func writeGetObjectResponse(
         acceptRanges: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         bucketKeyEnabled: Bool? = nil,
         cacheControl: String? = nil,
         checksumCRC32: String? = nil,

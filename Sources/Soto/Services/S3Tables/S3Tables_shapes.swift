@@ -3310,14 +3310,14 @@ extension S3Tables {
         /// (Optional) The algorithm to use to calculate the checksum of the payload. Each PutRows request must include a payload checksum. If you use an AWS SDK, the SDK calculates the checksum for you. If the checksum doesn't match the payload, the request fails with a BadRequestException error.
         public let checksumAlgorithm: ChecksumAlgorithm?
         /// The rows to write, encoded in the format that you specify in payloadFormat. The maximum payload size is 50 MiB (52,428,800 bytes), and the maximum number of rows is 100,000.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPRequestBody
         /// Specifies the format of the rows in payload. The following values are valid:    JSON – Newline-delimited JSON: each row is one JSON object on its own line.    AVRO – Apache Avro data in the Object Container File (OCF) format. Other Avro encodings, such as single-object encoding or Avro data without the container, aren't accepted. Each field of the writer schema must match a column of the table.
         public let payloadFormat: PayloadFormat
         /// The Amazon Resource Name (ARN) of the table to write rows to.
         public let tableARN: String
 
         @inlinable
-        public init(channelId: String? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, payload: AWSHTTPBody, payloadFormat: PayloadFormat, tableARN: String) {
+        public init(channelId: String? = nil, checksumAlgorithm: ChecksumAlgorithm? = nil, payload: AWSHTTPRequestBody, payloadFormat: PayloadFormat, tableARN: String) {
             self.channelId = channelId
             self.checksumAlgorithm = checksumAlgorithm
             self.payload = payload

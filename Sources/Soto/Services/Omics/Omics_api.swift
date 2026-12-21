@@ -4192,7 +4192,7 @@ public struct Omics: AWSService {
     public func uploadReadSetPart(
         partNumber: Int,
         partSource: ReadSetPartSource,
-        payload: AWSHTTPBody,
+        payload: AWSHTTPRequestBody,
         sequenceStoreId: String,
         uploadId: String,
         logger: Logger = .current        

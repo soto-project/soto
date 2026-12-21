@@ -1364,16 +1364,16 @@ extension SageMakerGeospatial {
     public struct GetTileOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The output binary file.
-        public let binaryFile: AWSHTTPBody
+        public let binaryFile: AWSHTTPResponseBody
 
         @inlinable
-        public init(binaryFile: AWSHTTPBody) {
+        public init(binaryFile: AWSHTTPResponseBody) {
             self.binaryFile = binaryFile
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.binaryFile = try container.decode(AWSHTTPBody.self)
+            self.binaryFile = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

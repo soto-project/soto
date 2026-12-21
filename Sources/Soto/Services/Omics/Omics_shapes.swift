@@ -4412,16 +4412,16 @@ extension Omics {
     public struct GetReadSetResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The read set file payload.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -4638,16 +4638,16 @@ extension Omics {
     public struct GetReferenceResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The reference file payload.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -10562,14 +10562,14 @@ extension Omics {
         /// The source file for an upload part.
         public let partSource: ReadSetPartSource
         /// The read set data to upload for a part.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPRequestBody
         /// The Sequence Store ID used for the multipart upload.
         public let sequenceStoreId: String
         /// The ID for the initiated multipart upload.
         public let uploadId: String
 
         @inlinable
-        public init(partNumber: Int, partSource: ReadSetPartSource, payload: AWSHTTPBody, sequenceStoreId: String, uploadId: String) {
+        public init(partNumber: Int, partSource: ReadSetPartSource, payload: AWSHTTPRequestBody, sequenceStoreId: String, uploadId: String) {
             self.partNumber = partNumber
             self.partSource = partSource
             self.payload = payload

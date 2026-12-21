@@ -192,7 +192,7 @@ public struct SageMakerRuntime: AWSService {
     @inlinable
     public func invokeEndpoint(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         customAttributes: String? = nil,
         enableExplanations: String? = nil,
@@ -255,7 +255,7 @@ public struct SageMakerRuntime: AWSService {
     @inlinable
     public func invokeEndpointAsync(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         customAttributes: String? = nil,
         endpointName: String,
@@ -316,7 +316,7 @@ public struct SageMakerRuntime: AWSService {
     @inlinable
     public func invokeEndpointWithResponseStream(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         customAttributes: String? = nil,
         endpointName: String,

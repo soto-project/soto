@@ -1410,7 +1410,7 @@ public struct Glacier: AWSService {
     public func uploadArchive(
         accountId: String,
         archiveDescription: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         checksum: String? = nil,
         vaultName: String,
         logger: Logger = .current        
@@ -1459,7 +1459,7 @@ public struct Glacier: AWSService {
     @inlinable
     public func uploadMultipartPart(
         accountId: String,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         checksum: String? = nil,
         range: String? = nil,
         uploadId: String,

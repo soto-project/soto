@@ -309,7 +309,7 @@ public struct EBS: AWSService {
     ///   - logger: Logger use during operation
     @inlinable
     public func putSnapshotBlock(
-        blockData: AWSHTTPBody,
+        blockData: AWSHTTPRequestBody,
         blockIndex: Int,
         checksum: String,
         checksumAlgorithm: ChecksumAlgorithm,

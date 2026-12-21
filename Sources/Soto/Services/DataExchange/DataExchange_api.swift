@@ -1072,7 +1072,7 @@ public struct DataExchange: AWSService {
     @inlinable
     public func sendApiAsset(
         assetId: String,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         dataSetId: String,
         method: String? = nil,
         path: String? = nil,

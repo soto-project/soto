@@ -289,7 +289,7 @@ public struct SageMakerTrainingSessionRuntime: AWSService {
     @inlinable
     public func sampleTrainingSession(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         modelPackageArn: String? = nil,
         trainingSessionName: String,
@@ -330,7 +330,7 @@ public struct SageMakerTrainingSessionRuntime: AWSService {
     @inlinable
     public func sampleTrainingSessionWithResponseStream(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         modelPackageArn: String? = nil,
         trainingSessionName: String,

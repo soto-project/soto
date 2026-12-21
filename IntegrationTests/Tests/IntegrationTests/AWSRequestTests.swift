@@ -28,7 +28,7 @@ import Testing
 @testable import SotoSES
 @testable import SotoSNS
 
-extension AWSHTTPBody {
+extension AWSHTTPRequestBody {
     func asString() -> String? {
         switch self.storage {
         case .byteBuffer(let buffer):

@@ -1250,16 +1250,16 @@ extension NeptuneGraph {
     public struct ExecuteQueryOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The query results.
-        public let payload: AWSHTTPBody
+        public let payload: AWSHTTPResponseBody
 
         @inlinable
-        public init(payload: AWSHTTPBody) {
+        public init(payload: AWSHTTPResponseBody) {
             self.payload = payload
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.payload = try container.decode(AWSHTTPBody.self)
+            self.payload = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

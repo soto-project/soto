@@ -1434,14 +1434,14 @@ extension Polly {
     public struct SynthesizeSpeechOutput: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         ///  Stream containing the synthesized speech.
-        public let audioStream: AWSHTTPBody
+        public let audioStream: AWSHTTPResponseBody
         ///  Specifies the type audio stream. This should reflect the OutputFormat parameter in your request.    If you request mp3 as the OutputFormat, the ContentType returned is audio/mpeg.    If you request ogg_vorbis as the OutputFormat, the ContentType returned is audio/ogg.    If you request ogg_opus as the OutputFormat, the ContentType returned is audio/ogg.    If you request pcm as the OutputFormat, the ContentType returned is audio/pcm in a signed 16-bit, 1 channel (mono), little-endian format.    If you request mu-law as the OutputFormat, the ContentType returned is audio/mulaw.    If you request a-law as the OutputFormat, the ContentType returned is audio/alaw.    If you request json as the OutputFormat, the ContentType returned is application/x-json-stream.
         public let contentType: String?
         /// Number of characters synthesized.
         public let requestCharacters: Int?
 
         @inlinable
-        public init(audioStream: AWSHTTPBody, contentType: String? = nil, requestCharacters: Int? = nil) {
+        public init(audioStream: AWSHTTPResponseBody, contentType: String? = nil, requestCharacters: Int? = nil) {
             self.audioStream = audioStream
             self.contentType = contentType
             self.requestCharacters = requestCharacters
@@ -1450,7 +1450,7 @@ extension Polly {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.audioStream = try container.decode(AWSHTTPBody.self)
+            self.audioStream = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.requestCharacters = try response.decodeHeaderIfPresent(Int.self, key: "x-amzn-RequestCharacters")
         }

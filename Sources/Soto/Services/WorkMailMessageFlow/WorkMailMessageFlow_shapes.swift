@@ -56,16 +56,16 @@ extension WorkMailMessageFlow {
     public struct GetRawMessageContentResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The raw content of the email message, in MIME format.
-        public let messageContent: AWSHTTPBody
+        public let messageContent: AWSHTTPResponseBody
 
         @inlinable
-        public init(messageContent: AWSHTTPBody) {
+        public init(messageContent: AWSHTTPResponseBody) {
             self.messageContent = messageContent
         }
 
         public init(from decoder: Decoder) throws {
             let container = try decoder.singleValueContainer()
-            self.messageContent = try container.decode(AWSHTTPBody.self)
+            self.messageContent = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}

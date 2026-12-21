@@ -3211,14 +3211,14 @@ extension Location {
     public struct GetMapGlyphsResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// The glyph, as binary blob.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// The HTTP Cache-Control directive for the value.
         public let cacheControl: String?
         /// The map glyph content type. For example, application/octet-stream.
         public let contentType: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -3227,7 +3227,7 @@ extension Location {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
@@ -3271,14 +3271,14 @@ extension Location {
     public struct GetMapSpritesResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Contains the body of the sprite sheet or JSON offset ﬁle.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// The HTTP Cache-Control directive for the value.
         public let cacheControl: String?
         /// The content type of the sprite sheet and offsets. For example, the sprite sheet content type is image/png, and the sprite offset JSON document is application/json.
         public let contentType: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -3287,7 +3287,7 @@ extension Location {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
@@ -3327,14 +3327,14 @@ extension Location {
     public struct GetMapStyleDescriptorResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Contains the body of the style descriptor.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// The HTTP Cache-Control directive for the value.
         public let cacheControl: String?
         /// The style descriptor's content type. For example, application/json.
         public let contentType: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -3343,7 +3343,7 @@ extension Location {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }
@@ -3395,14 +3395,14 @@ extension Location {
     public struct GetMapTileResponse: AWSDecodableShape {
         public static let _options: AWSShapeOptions = [.rawPayload]
         /// Contains Mapbox Vector Tile (MVT) data.
-        public let blob: AWSHTTPBody
+        public let blob: AWSHTTPResponseBody
         /// The HTTP Cache-Control directive for the value.
         public let cacheControl: String?
         /// The map tile's content type. For example, application/vnd.mapbox-vector-tile.
         public let contentType: String?
 
         @inlinable
-        public init(blob: AWSHTTPBody, cacheControl: String? = nil, contentType: String? = nil) {
+        public init(blob: AWSHTTPResponseBody, cacheControl: String? = nil, contentType: String? = nil) {
             self.blob = blob
             self.cacheControl = cacheControl
             self.contentType = contentType
@@ -3411,7 +3411,7 @@ extension Location {
         public init(from decoder: Decoder) throws {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
-            self.blob = try container.decode(AWSHTTPBody.self)
+            self.blob = try container.decode(AWSHTTPResponseBody.self)
             self.cacheControl = try response.decodeHeaderIfPresent(String.self, key: "Cache-Control")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
         }

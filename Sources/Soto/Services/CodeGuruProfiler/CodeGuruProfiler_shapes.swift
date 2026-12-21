@@ -869,10 +869,10 @@ extension CodeGuruProfiler {
         /// The content type of the profile in the payload. It is either application/json or the default  application/x-amzn-ion.
         public let contentType: String
         /// Information about the profile.
-        public let profile: AWSHTTPBody
+        public let profile: AWSHTTPResponseBody
 
         @inlinable
-        public init(contentEncoding: String? = nil, contentType: String, profile: AWSHTTPBody) {
+        public init(contentEncoding: String? = nil, contentType: String, profile: AWSHTTPResponseBody) {
             self.contentEncoding = contentEncoding
             self.contentType = contentType
             self.profile = profile
@@ -883,7 +883,7 @@ extension CodeGuruProfiler {
             let container = try decoder.singleValueContainer()
             self.contentEncoding = try response.decodeHeaderIfPresent(String.self, key: "Content-Encoding")
             self.contentType = try response.decodeHeader(String.self, key: "Content-Type")
-            self.profile = try container.decode(AWSHTTPBody.self)
+            self.profile = try container.decode(AWSHTTPResponseBody.self)
         }
 
         private enum CodingKeys: CodingKey {}
@@ -1287,7 +1287,7 @@ extension CodeGuruProfiler {
 
     public struct PostAgentProfileRequest: AWSEncodableShape {
         ///  The submitted profiling data.
-        public let agentProfile: AWSHTTPBody
+        public let agentProfile: AWSHTTPRequestBody
         ///  The format of the submitted profiling data. The format maps to the  Accept and Content-Type headers of the  HTTP request. You can specify one of the following:  or the default .      application/json — standard JSON format      application/x-amzn-ion — the Amazon Ion data format. For more information,  see Amazon Ion.
         public let contentType: String
         ///  Amazon CodeGuru Profiler uses this universally unique identifier (UUID) to prevent the accidental submission of duplicate profiling data if there are failures and retries.
@@ -1296,7 +1296,7 @@ extension CodeGuruProfiler {
         public let profilingGroupName: String
 
         @inlinable
-        public init(agentProfile: AWSHTTPBody, contentType: String, profileToken: String? = PostAgentProfileRequest.idempotencyToken(), profilingGroupName: String) {
+        public init(agentProfile: AWSHTTPRequestBody, contentType: String, profileToken: String? = PostAgentProfileRequest.idempotencyToken(), profilingGroupName: String) {
             self.agentProfile = agentProfile
             self.contentType = contentType
             self.profileToken = profileToken

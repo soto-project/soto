@@ -247,7 +247,7 @@ public struct CloudSearchDomain: AWSService {
     @inlinable
     public func uploadDocuments(
         contentType: ContentType,
-        documents: AWSHTTPBody,
+        documents: AWSHTTPRequestBody,
         logger: Logger = .current        
     ) async throws -> UploadDocumentsResponse {
         let input = UploadDocumentsRequest(

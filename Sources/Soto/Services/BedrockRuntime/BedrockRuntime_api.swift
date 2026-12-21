@@ -421,7 +421,7 @@ public struct BedrockRuntime: AWSService {
     @inlinable
     public func invokeModel(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         guardrailIdentifier: String? = nil,
         guardrailVersion: String? = nil,
@@ -516,7 +516,7 @@ public struct BedrockRuntime: AWSService {
     @inlinable
     public func invokeModelWithResponseStream(
         accept: String? = nil,
-        body: AWSHTTPBody? = nil,
+        body: AWSHTTPRequestBody? = nil,
         contentType: String? = nil,
         guardrailIdentifier: String? = nil,
         guardrailVersion: String? = nil,

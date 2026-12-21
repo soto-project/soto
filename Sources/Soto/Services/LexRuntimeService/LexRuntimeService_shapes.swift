@@ -465,7 +465,7 @@ extension LexRuntimeService {
         ///  You pass this value as the Content-Type HTTP header.  Indicates the audio format or text. The header value must start with one of the following prefixes:    PCM format, audio data must be in little-endian byte order.   audio/l16; rate=16000; channels=1   audio/x-l16; sample-rate=16000; channel-count=1   audio/lpcm; sample-rate=8000; sample-size-bits=16; channel-count=1; is-big-endian=false      Opus format   audio/x-cbr-opus-with-preamble; preamble-size=0; bit-rate=256000; frame-size-milliseconds=4     Text format   text/plain; charset=utf-8
         public let contentType: String
         ///  User input in PCM or Opus audio format or text format as described in the Content-Type HTTP header.  You can stream audio data to Amazon Lex or you can create a local buffer that captures all of the audio data before sending. In general, you get better performance if you stream audio data rather than buffering the data locally.
-        public let inputStream: AWSHTTPBody
+        public let inputStream: AWSHTTPRequestBody
         /// You pass this value as the x-amz-lex-request-attributes HTTP header. Request-specific information passed between Amazon Lex and a client application. The value must be a JSON serialized and base64 encoded map with string keys and values. The total size of the requestAttributes and sessionAttributes headers is limited to 12 KB. The namespace x-amz-lex: is reserved for special attributes. Don't create any request attributes with the prefix x-amz-lex:. For more information, see Setting Request Attributes.
         public let requestAttributes: String?
         /// You pass this value as the x-amz-lex-session-attributes HTTP header. Application-specific information passed between Amazon Lex and a client application. The value must be a JSON serialized and base64 encoded map with string keys and values. The total size of the sessionAttributes and requestAttributes headers is limited to 12 KB. For more information, see Setting Session Attributes.
@@ -474,7 +474,7 @@ extension LexRuntimeService {
         public let userId: String
 
         @inlinable
-        public init(accept: String? = nil, activeContexts: String? = nil, botAlias: String, botName: String, contentType: String, inputStream: AWSHTTPBody, requestAttributes: String? = nil, sessionAttributes: String? = nil, userId: String) {
+        public init(accept: String? = nil, activeContexts: String? = nil, botAlias: String, botName: String, contentType: String, inputStream: AWSHTTPRequestBody, requestAttributes: String? = nil, sessionAttributes: String? = nil, userId: String) {
             self.accept = accept
             self.activeContexts = activeContexts
             self.botAlias = botAlias
@@ -516,7 +516,7 @@ extension LexRuntimeService {
         /// One to four alternative intents that may be applicable to the user's intent. Each alternative includes a score that indicates how confident Amazon Lex is that the intent matches the user's intent. The intents are sorted by the confidence score.
         public let alternativeIntents: String?
         /// The prompt (or statement) to convey to the user. This is based on the bot configuration and context. For example, if Amazon Lex did not understand the user intent, it sends the clarificationPrompt configured for the bot. If the intent requires confirmation before taking the fulfillment action, it sends the confirmationPrompt. Another example: Suppose that the Lambda function successfully fulfilled the intent, and sent a message to convey to the user. Then Amazon Lex sends that message in the response.
-        public let audioStream: AWSHTTPBody
+        public let audioStream: AWSHTTPResponseBody
         /// The version of the bot that responded to the conversation. You can use this information to help determine if one version of a bot is performing better than another version.
         public let botVersion: String?
         /// Content type as specified in the Accept HTTP header in the request.
@@ -549,7 +549,7 @@ extension LexRuntimeService {
         public let slotToElicit: String?
 
         @inlinable
-        public init(activeContexts: String? = nil, alternativeIntents: String? = nil, audioStream: AWSHTTPBody, botVersion: String? = nil, contentType: String? = nil, dialogState: DialogState? = nil, encodedInputTranscript: String? = nil, encodedMessage: String? = nil, intentName: String? = nil, messageFormat: MessageFormatType? = nil, nluIntentConfidence: String? = nil, sentimentResponse: String? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
+        public init(activeContexts: String? = nil, alternativeIntents: String? = nil, audioStream: AWSHTTPResponseBody, botVersion: String? = nil, contentType: String? = nil, dialogState: DialogState? = nil, encodedInputTranscript: String? = nil, encodedMessage: String? = nil, intentName: String? = nil, messageFormat: MessageFormatType? = nil, nluIntentConfidence: String? = nil, sentimentResponse: String? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
             self.activeContexts = activeContexts
             self.alternativeIntents = alternativeIntents
             self.audioStream = audioStream
@@ -572,7 +572,7 @@ extension LexRuntimeService {
 
         @available(*, deprecated, message: "Members inputTranscript, message have been deprecated")
         @inlinable
-        public init(activeContexts: String? = nil, alternativeIntents: String? = nil, audioStream: AWSHTTPBody, botVersion: String? = nil, contentType: String? = nil, dialogState: DialogState? = nil, encodedInputTranscript: String? = nil, encodedMessage: String? = nil, inputTranscript: String? = nil, intentName: String? = nil, message: String? = nil, messageFormat: MessageFormatType? = nil, nluIntentConfidence: String? = nil, sentimentResponse: String? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
+        public init(activeContexts: String? = nil, alternativeIntents: String? = nil, audioStream: AWSHTTPResponseBody, botVersion: String? = nil, contentType: String? = nil, dialogState: DialogState? = nil, encodedInputTranscript: String? = nil, encodedMessage: String? = nil, inputTranscript: String? = nil, intentName: String? = nil, message: String? = nil, messageFormat: MessageFormatType? = nil, nluIntentConfidence: String? = nil, sentimentResponse: String? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
             self.activeContexts = activeContexts
             self.alternativeIntents = alternativeIntents
             self.audioStream = audioStream
@@ -598,7 +598,7 @@ extension LexRuntimeService {
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")
             self.alternativeIntents = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-alternative-intents")
-            self.audioStream = try container.decode(AWSHTTPBody.self)
+            self.audioStream = try container.decode(AWSHTTPResponseBody.self)
             self.botVersion = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-bot-version")
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.dialogState = try response.decodeHeaderIfPresent(DialogState.self, key: "x-amz-lex-dialog-state")
@@ -838,7 +838,7 @@ extension LexRuntimeService {
         /// A list of active contexts for the session.
         public let activeContexts: String?
         /// The audio version of the message to convey to the user.
-        public let audioStream: AWSHTTPBody
+        public let audioStream: AWSHTTPResponseBody
         /// Content type as specified in the Accept HTTP header in the request.
         public let contentType: String?
         ///     ConfirmIntent - Amazon Lex is expecting a "yes" or "no" response to confirm the intent before fulfilling an intent.    ElicitIntent - Amazon Lex wants to elicit the user's intent.    ElicitSlot - Amazon Lex is expecting the value of a slot for the current intent.    Failed - Conveys that the conversation with the user has failed. This can happen for various reasons, including the user does not provide an appropriate response to prompts from the service, or if the Lambda function fails to fulfill the intent.    Fulfilled - Conveys that the Lambda function has sucessfully fulfilled the intent.    ReadyForFulfillment - Conveys that the client has to fulfill the intent.
@@ -861,7 +861,7 @@ extension LexRuntimeService {
         public let slotToElicit: String?
 
         @inlinable
-        public init(activeContexts: String? = nil, audioStream: AWSHTTPBody, contentType: String? = nil, dialogState: DialogState? = nil, encodedMessage: String? = nil, intentName: String? = nil, messageFormat: MessageFormatType? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
+        public init(activeContexts: String? = nil, audioStream: AWSHTTPResponseBody, contentType: String? = nil, dialogState: DialogState? = nil, encodedMessage: String? = nil, intentName: String? = nil, messageFormat: MessageFormatType? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
             self.activeContexts = activeContexts
             self.audioStream = audioStream
             self.contentType = contentType
@@ -878,7 +878,7 @@ extension LexRuntimeService {
 
         @available(*, deprecated, message: "Members message have been deprecated")
         @inlinable
-        public init(activeContexts: String? = nil, audioStream: AWSHTTPBody, contentType: String? = nil, dialogState: DialogState? = nil, encodedMessage: String? = nil, intentName: String? = nil, message: String? = nil, messageFormat: MessageFormatType? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
+        public init(activeContexts: String? = nil, audioStream: AWSHTTPResponseBody, contentType: String? = nil, dialogState: DialogState? = nil, encodedMessage: String? = nil, intentName: String? = nil, message: String? = nil, messageFormat: MessageFormatType? = nil, sessionAttributes: String? = nil, sessionId: String? = nil, slots: String? = nil, slotToElicit: String? = nil) {
             self.activeContexts = activeContexts
             self.audioStream = audioStream
             self.contentType = contentType
@@ -897,7 +897,7 @@ extension LexRuntimeService {
             let response = decoder.awsResponseContainer
             let container = try decoder.singleValueContainer()
             self.activeContexts = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-active-contexts")
-            self.audioStream = try container.decode(AWSHTTPBody.self)
+            self.audioStream = try container.decode(AWSHTTPResponseBody.self)
             self.contentType = try response.decodeHeaderIfPresent(String.self, key: "Content-Type")
             self.dialogState = try response.decodeHeaderIfPresent(DialogState.self, key: "x-amz-lex-dialog-state")
             self.encodedMessage = try response.decodeHeaderIfPresent(String.self, key: "x-amz-lex-encoded-message")
